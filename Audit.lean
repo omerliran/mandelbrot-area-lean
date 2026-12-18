@@ -19,6 +19,7 @@ import MandelbrotArea.HeightAreas
 import MandelbrotArea.InfiniteSatellites
 import MandelbrotArea.LauricellaRadial
 import MandelbrotArea.LocalCubicAbundance
+import MandelbrotArea.LocalCubicRateCoverage
 import MandelbrotArea.LocalCubicTargetCoverage
 import MandelbrotArea.MissedReturns
 import MandelbrotArea.OptimalSublevel
@@ -26,14 +27,13 @@ import MandelbrotArea.PairedCoverage
 import MandelbrotArea.PerturbCriterion
 import MandelbrotArea.PerturbTest
 import MandelbrotArea.PrincipalNestInjectivity
-import MandelbrotArea.PrincipalNestLift
 import MandelbrotArea.PushInverseFind
 import MandelbrotArea.PushObstruction
 import MandelbrotArea.PushRealCoverage
 import MandelbrotArea.PushRealPolynomial
 import MandelbrotArea.PushRingPowers
 import MandelbrotArea.QuarticEquation
-import MandelbrotArea.RadialSumDeformBand
+import MandelbrotArea.RadialSumForwardSharp
 import MandelbrotArea.RadicalLength
 import MandelbrotArea.RealAnyGap
 import MandelbrotArea.RealFixedGap
@@ -47,7 +47,7 @@ import MandelbrotArea.RescaleAbsoluteVisits
 import MandelbrotArea.RescaleRootTime
 import MandelbrotArea.RescaleSuffixTubeWindow
 import MandelbrotArea.RescaleWeightedWindow
-import MandelbrotArea.RimReturnGapTimeSupply
+import MandelbrotArea.RimReturnGapFactorUniform
 import MandelbrotArea.RimReturnStop
 import MandelbrotArea.SatelliteBudget
 import MandelbrotArea.SingleDifferential
@@ -56,6 +56,7 @@ import MandelbrotArea.SmallReturn
 import MandelbrotArea.SparseRuns
 import MandelbrotArea.SquareRadial
 import MandelbrotArea.SummableLevels
+import MandelbrotArea.SurgeryProductCopyAlternative
 import MandelbrotArea.TargetDensity
 import MandelbrotArea.TerminalCoverage
 import MandelbrotArea.ThirdBoundary
@@ -86,5 +87,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 3897 do throwError "Expected 3897 project modules, checked {found}"
+  unless found == 4009 do throwError "Expected 4009 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

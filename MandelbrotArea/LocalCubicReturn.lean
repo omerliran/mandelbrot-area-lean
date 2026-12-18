@@ -41,18 +41,30 @@ public lemma radius_pos (s : NoShort c (n+1)) : 0 < ‖critical n c‖ := by
   rw [le_antisymm e (norm_nonneg _),mul_zero,zero_mul] at p
   exact lt_irrefl _ p
 
-/-- Let X_j = f^j(0). If there is no visit |X_j| < 16|X_p| for
-0 < j < m, then |(f^p)'(c)| ≥ (m/p)^3/4096. -/
-public theorem returns (s : NoShort c (n+1)) (u : 0 < m)
+namespace Rate
+variable {θ : ℝ}
+
+/-- Let X_j = f^j(0). If the multiplier rate is at least θ and there is no visit |X_j| < 16|X_p| for
+0 < j < m, then |(f^p)'(c)| ≥ θ^p (m/p)^3/4096. -/
+public theorem returns (s : Safe c (n+1) θ) (u : 0 < m)
     (h : ∀ i : ℕ, i+1 < m → 16*‖critical n c‖ ≤ ‖critical i c‖) :
-    ((m:ℝ)/(n+1))^3 ≤ 4096*‖dyn c (n+1)‖ := by
+    ((m:ℝ)/(n+1))^3 ≤ 4096*speed c θ (n+1) := by
   have v : Prefix c m (‖critical n c‖^2) := by
     rintro (_|i) p j
     · omega
     rw [Gap.square_distance]
     linarith only [pow_le_pow_left₀ (by positivity) (h i j) 2]
   simpa only [share,Nat.cast_add,Nat.cast_one] using
-    lower s v (sq_pos_of_pos (radius_pos s)) u (Nat.succ_pos n) (Gap.square_distance c n).le
+    lower s v (sq_pos_of_pos (norm_pos_iff.mpr s.avoids)) u (Nat.succ_pos n) (Gap.square_distance c n).le
+
+end Rate
+
+/-- Let X_j = f^j(0). If there is no visit |X_j| < 16|X_p| for
+0 < j < m, then |(f^p)'(c)| ≥ (m/p)^3/4096. -/
+public theorem returns (s : NoShort c (n+1)) (u : 0 < m)
+    (h : ∀ i : ℕ, i+1 < m → 16*‖critical n c‖ ≤ ‖critical i c‖) :
+    ((m:ℝ)/(n+1))^3 ≤ 4096*‖dyn c (n+1)‖ := by
+  simpa only [Rate.speed_one] using Rate.returns (Rate.safe_one s) u h
 
 /-- In particular the radius factor of the earlier visit is absolute,
 independent of how small a fraction of the orbit is requested. -/

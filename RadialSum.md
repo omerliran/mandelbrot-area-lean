@@ -866,6 +866,158 @@ $$
 These are finite evaluations beyond the growing zero range.
 They do not yet determine the response to $I$.
 
+### A closed form for the exterior Cauchy transform limit
+
+The preceding coefficient limits can be summed without a formal
+interchange. Write $S_{q,r}$ for the scaled response on the left
+in the fixed offset limit. For odd primes $q$ the estimates
+[uniform_bound](MandelbrotArea/RadialSumDeformMajorant.lean) and
+[upper_tail](MandelbrotArea/RadialSumDeformCoarse.lean) give
+$$
+ |S_{q,r}|\le\begin{cases}
+ (2^{25})^r/(r-1)! & 0<2r<q,\\
+ (16^9\,4^5/q^2)^r & 2r\ge q.
+ \end{cases}
+$$
+The first bound comes from the degree of the cleared numerator and
+a factorial estimate on its convolution with a binomial series.
+The second uses absolute values of chart traces. Together they
+give [generating_limit](MandelbrotArea/RadialSumDeformTail.lean) for
+every complex $z$. The series also sums to a single geometric test.
+This requires absolute convergence across both chart coefficients and
+return times, as shown in
+[absolutely](MandelbrotArea/RadialSumDeformSeriesBound.lean) and
+[geometric_test](MandelbrotArea/RadialSumDeformGeometric.lean).
+The result [resolvent_limit](MandelbrotArea/RadialSumDeformGeometric.lean) is
+$$
+ \boxed{\displaystyle
+ \lim_{q\to\infty,\ q\ {\rm prime}}\frac{\pi}{30}q^3 4^q
+ T_q\!\left(\frac{X^{q-1}}{1-zX/q^2}\right)
+  ={}_0F_1(\,;1;z)-2.}
+$$
+Here [bessel_formula](MandelbrotArea/RadialSumDeformHypergeometric.lean)
+identifies the Mathlib function `Complex.regularizedHGFun 0 {1} z`
+with $\sum_{r\ge0} z^r/(r!)^2$.
+
+For $z\ne0$, put $b_q=q^2/z$ and $\Theta_q(b)=T_q((b-X)^{-1})$.
+Lower powers in the geometric expansion vanish by the moment gap.
+Consequently [transform_identity and exterior_limit](MandelbrotArea/RadialSumDeformCauchy.lean)
+give the same closed form for
+$$
+ \lim_{q\to\infty,\ q\ {\rm prime}}
+ \frac{\pi}{30}q^3(4b_q)^q\Theta_q(b_q).
+$$
+The evaluation is for centers tending to infinity. It does not
+determine the jump on the positive real axis needed to recover
+the unweighted area sum.
+
+### A closed form at the first nonzero inverse order
+
+The inner expansion of the Cauchy transform involves the reciprocal
+multipliers. In `TracePair.Forward` let $n>0$ and let
+$\lambda_z(c)$ be the multiplier of $f_c^n$ at the moving branch
+from $z$ with $z^{2^n-1}=1$. For $k\ge0$,
+[reciprocal_trace](MandelbrotArea/RadialSumForwardReciprocal.lean) proves
+$$
+ \boxed{\displaystyle
+ [c^n]\sum_z\lambda_z(c)^{-k}
+   =2^{-nk}\left((2k+2)^n-(k+2)^n\right).}
+$$
+The coefficients in orders $1$ through $n-1$ vanish by the binary
+gap below. This fills in its first missing coefficient for every
+power. In particular, for $k>0$ define
+$S_j(n,nk)=\sum_{p\mid n}R_j(p,nk/p)$. By
+[short_coeff, short_wall and row_wall](MandelbrotArea/RadialSumForwardShort.lean),
+$$
+ S_{n-1}(n,nk)=\frac{(2k+2)^n-(k+2)^n}{k\,2^{nk}}.
+$$
+For prime $n$ this gives the exact row $R_{n-1}(n,k)$ on subtracting
+$2^{-nk}\binom{nk+2n-1}{n-1}$. The formulas concern the first
+inverse order beyond the cancellation range. Summing the full
+response to $I$ remains open.
+
+The proof starts with *positive* multiplier powers. For a
+nonnegative integer $p$ define the weighted transfer operator by
+$$
+ (L_p h)(y)=\sum_{w^2=y-c}(2w)^p h(w)
+$$
+counting both roots with multiplicity. On $X^m$ its value is zero
+for $m+p$ odd, and $2^{p+1}(X-c)^{(p+m)/2}$ otherwise. It therefore
+preserves polynomials of degree below $2^n$ for $p<2^n$. For a
+regular parameter, [trace_eq](MandelbrotArea/RadialSumForwardTrace.lean)
+evaluates the trace on this space as
+$$
+ \mathrm{tr}\,L_p^n
+   =\sum_{z:f_c^n(z)=z}\frac{\lambda_z^{p+1}}{\lambda_z-1}.
+$$
+Indeed the [Lagrange basis](MandelbrotArea/RadialSumForwardLagrange.lean)
+at the fixed points has value $-1/(\lambda_z-1)$ at every
+other preimage of $z$ under $f_c^n$. The extra term involving
+$L_p^n1$ disappears by its degree bound. Taking the difference
+of successive traces gives the sum of $\lambda_z^p$.
+
+In the trace coefficient at $c^n$, the only possible initial
+monomial is $X^{p-2}$. In a surviving closed sequence of
+monomials, each exponent $m$ is at most $p-2$ and
+$p+m$ is even. A step to exponent $i$ contributes degree
+$(p+m)/2-i$ in $c$. The sum around the sequence is
+$\sum (p-m)/2$, which can equal $n$ only at constant exponent
+$p-2$. [Edge and off_order](MandelbrotArea/RadialSumForwardWeight.lean)
+formalize this argument. For $1\le p<2^n$ the trace coefficient
+is $[2^{p+1}(1-p)]^n$.
+
+The [small fixed point](MandelbrotArea/RadialSumForwardBranches.lean)
+contributes $2^n$ for $p=1$ and zero for larger powers in degree $n$.
+After removing it and dividing the multipliers by $2^n$,
+[scaled](MandelbrotArea/RadialSumForwardPower.lean) gives
+$(2-2p)^n-(2-p)^n$ for $0\le p<2^n$. Each normalized multiplier
+equals $1$ at $c=0$. Hence the coefficient of its $p$th power
+at $c^n$ is polynomial of degree at most $n$ in $p$.
+[Finite differences](MandelbrotArea/RadialSumForwardDifference.lean)
+extend the evaluation to $p=-k$.
+
+### The sharp support of every inverse response
+
+The original factorial cutoff can be replaced throughout by
+$(j+1)^2$. The improvement uses all pairs of divisors.
+For the coefficient $C_{j,n}(k)$ of the inverse response let
+$H_r=\mu_{\rm ar}(n/r)S_j(r,nk)$. Then
+[autocorrelation](MandelbrotArea/RadialSumForwardAutocorrelation.lean)
+proves
+$$
+ C_{j,n}(k)=\sum_{\substack{r,s\mid n\\n\mid rs}} H_r\overline{H_s}.
+$$
+To see the divisibility constraint, expand each $R_j$ by Möbius
+inversion. For fixed $r,s\mid n$, the coefficient of
+$S_j(r,nk)\overline{S_j(s,nk)}$ is
+$$
+ \mu_{\rm ar}(n/r)\mu_{\rm ar}(n/s)
+   \sum_{\substack{d\mid n/r\\(d,s)=1}}\mu_{\rm ar}(d).
+$$
+If the prefactor is nonzero, $n/r$ is squarefree. The inner sum
+is one precisely for $n/r\mid s$ and is zero otherwise.
+See [pair_weight and pair_sum](MandelbrotArea/RadialSumForwardMobius.lean).
+
+For $k>0$ the binary gap forces $r,s\le j+1$. Hence
+[sharp_support and evaluation](MandelbrotArea/RadialSumForwardSupport.lean)
+give
+$$
+ \widetilde G_n(X^{-j-2};a,v)=0\qquad(n>(j+1)^2).
+$$
+This threshold is attained for every squarefree $m=j+1>1$.
+Only $r=s=m$ survives at $n=m^2$. Put
+$Z(m,k)=((2k+2)^m-(k+2)^m)/(k\,2^{mk})$ for $k>0$.
+For every $0<|a|\le1$,
+[extreme_sum and strict_negative](MandelbrotArea/RadialSumForwardSharp.lean)
+give the strictly negative value
+$$
+ \Re \widetilde G_{m^2}(X^{-m-1};a,1)=
+ -\frac{\pi c(m^2)}m
+ \sum_{k\ge1}|a|^{2m^2k} k\, Z(m,mk)^2 <0.
+$$
+The sum on the right is also covered by the finite forward difference
+rule given earlier.
+
 ### A single critical orbit calculation with finite polynomial tests
 
 The construction above requires a Taylor inversion for each period.

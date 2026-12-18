@@ -1,8 +1,6 @@
 module
 
-public import MandelbrotArea.RimReturnGapDescent
-public import MandelbrotArea.RescaleRise
-public import MandelbrotArea.CubicCenter
+public import MandelbrotArea.LocalCubicRateSegment
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -44,10 +42,13 @@ public lemma Prefix.time (h : Prefix c m R) (u : 0 < i)
     (d : dist (critical i c) c < 256*R) : m ≤ i :=
   le_of_not_gt fun w ↦ d.not_ge (h i u w)
 
-public lemma neighbors (s : NoShort c n) (v : Near c n n k) :
-    ‖dyn c k‖ ≤ 8*‖dyn c n‖ ∧
+namespace Rate
+variable {θ : ℝ}
+
+public lemma neighbors (s : Safe c n θ) (v : Near c n n k) :
+    speed c θ k ≤ 8*speed c θ n ∧
     dist (critical k c) c ≤ 2*dist (critical n c) c ∧
-    dist (critical k c) (critical n c) ≤ 8*‖dyn c n‖*dist (critical n c) c := by
+    dist (critical k c) (critical n c) ≤ 8*speed c θ n*dist (critical n c) c := by
   have l := v.1
   have a := Nat.zero_lt_of_lt l
   have r := v.2 0 a
@@ -56,21 +57,22 @@ public lemma neighbors (s : NoShort c n) (v : Near c n n k) :
     linarith only [dist_triangle (critical k c) (critical n c) c,r]
   rcases (dist_nonneg (x:=critical k c) (y:=critical n c)).eq_or_lt with e|e
   · rw [← e]
-    exact ⟨by linarith only [equal_segment s l (dist_eq_zero.mp e.symm),norm_nonneg (dyn c n)],
-      g,by positivity⟩
+    exact ⟨by linarith only [equal_segment s l (dist_eq_zero.mp e.symm),s.speed_pos.le],
+      g,mul_nonneg (mul_nonneg (by norm_num) s.speed_pos.le) dist_nonneg⟩
   refine ⟨?_,g,?_⟩
   · have J := segment_bound s l e (fun j w ↦ v.2 _ (by omega)) one_pos le_rfl
     apply le_of_mul_le_mul_left _ e
     linarith only [J]
   have K := segment_bound s a e (fun j w ↦ v.2 _ (by omega)) one_pos le_rfl
-  rw [show ‖dyn c 0‖ = 1 by simp [dyn,orbit],show critical 0 c = c by rfl,
+  rw [speed_zero,show critical 0 c = c by rfl,
     dist_comm c (critical n c)] at K
-  linarith only [K,mul_le_mul_of_nonneg_right r (norm_nonneg (dyn c n))]
+  linarith only [K,mul_le_mul_of_nonneg_right r (s.speed_pos.le)]
 
-public lemma gap (s : NoShort c n) (u : k < n)
+public lemma gap (s : Safe c n θ) (u : k < n)
     (a : dist (critical k c) c ≤ 2*dist (critical n c) c)
-    (b : ‖dyn c n‖ ≤ 2*‖dyn c k‖) :
+    (b : speed c θ n ≤ 2*speed c θ k) :
     ∃ j, 0 < j ∧ j ≤ n-k ∧ dist (critical j c) c ≤ 100*dist (critical n c) c := by
+  replace b := compare_speed s u.le (by norm_num) b
   obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.zero_lt_of_lt u).ne'
   have t := norm_pos_iff.mpr s.nonzero
   rw [Rescaling.critical_step] at t b
@@ -99,6 +101,20 @@ public lemma gap (s : NoShort c n) (u : k < n)
   rw [Gap.square_distance,Gap.square_distance]
   linarith only [pow_le_pow_left₀ (norm_nonneg (critical i c))
     (show ‖critical i c‖ ≤ 10*‖critical n c‖ by linarith only [m,d]) 2]
+
+end Rate
+
+public lemma neighbors (s : NoShort c n) (v : Near c n n k) :
+    ‖dyn c k‖ ≤ 8*‖dyn c n‖ ∧
+    dist (critical k c) c ≤ 2*dist (critical n c) c ∧
+    dist (critical k c) (critical n c) ≤ 8*‖dyn c n‖*dist (critical n c) c := by
+  simpa only [Rate.speed_one] using Rate.neighbors (Rate.safe_one s) v
+
+public lemma gap (s : NoShort c n) (u : k < n)
+    (a : dist (critical k c) c ≤ 2*dist (critical n c) c)
+    (b : ‖dyn c n‖ ≤ 2*‖dyn c k‖) :
+    ∃ j, 0 < j ∧ j ≤ n-k ∧ dist (critical j c) c ≤ 100*dist (critical n c) c := by
+  exact Rate.gap (Rate.safe_one s) u a (by simpa only [Rate.speed_one] using b)
 
 end
 end MandelbrotArea.Periods.Renorm.Visits.LocalCubic

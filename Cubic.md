@@ -334,3 +334,106 @@ Use $qN$ for $q$ and take $B$ large compared with $N$ and
 $N/\epsilon$. [Iteration](MandelbrotArea/LocalCubicTargetProgression.lean)
 gives the progression. The existence of sufficiently many gains and
 the exclusion of the two alternatives remain open.
+
+## Early returns near a parameter with weak derivative
+
+Put $X_j(x)=f_x^j(0)$ and $D_j(x)=(f_x^j)'(x)$. The following
+estimates apply **inside attracting components** as well. They concern
+the initial fraction of the orbit where the first comparable return
+can occur. All constants are explicit in the derivative bounds.
+
+### Periodic multipliers and the first visit
+
+Assume $0<\theta\le1$ and for every $j\le p$ and every point fixed
+by $f_x^j$ the multiplier of that iterate has modulus at least
+$\theta^j$. If $p,m>0$ and $|X_j(x)|\ge16|X_p(x)|$ for $0<j<m$,
+[Rate.returns](MandelbrotArea/LocalCubicReturn.lean) gives
+$$
+ |D_p(x)|\ge \frac{\theta^p}{4096}\left(\frac{m}{p}\right)^3.
+$$
+
+Use $a_j=|D_j(x)|/\theta^j$ in the local induction above. By
+[Schwarz-Pick](MandelbrotArea/LocalCubicRatePick.lean), an iterate of
+length $j$ mapping $B(z,R)$ into $\overline B(z,r)$ satisfies
+$\theta^j R\le r$. Indeed if $r<R$ the map has a fixed point with
+derivative of modulus at most $r/R$. This gives the same
+[segment estimate](MandelbrotArea/LocalCubicRateSegment.lean)
+for the normalized derivatives. In the argument with $h=n-k$,
+$a_n\le 2a_k$ implies $|D_n|\le2|D_k|$ since $\theta\le1$.
+The same induction therefore proves both bounds.
+
+Suppose $c$ has no attracting cycle and $B(c,d)$ omits centers through
+period $N\ge p$. The [log multiplier estimate](Surgery.md#a-sharp-interior-barrier-from-an-arbitrary-marked-parameter)
+gives [Rate.parameter](MandelbrotArea/LocalCubicRateParameter.lean).
+Thus [Rate.floor](MandelbrotArea/LocalCubicRateFloor.lean) allows
+$$
+ \theta^p=\exp\!\left(-10^{24}\frac p N\frac d{d-|x-c|}\right)
+ \qquad (|x-c|<d).
+$$
+
+### A disk centered at a different parameter
+
+Fix an integer $q\ge1$. Say a parameter $x$ has a delayed return at
+$p=n+1$ if $|X_i(x)|\ge16|X_p(x)|$ for every positive $i$ with
+$qi<p$. Suppose $c$ has no attracting cycle, $|x-c|\le Ld$, $L\ge1$
+and **the disk centered at $x$** of radius $d>0$ omits centers through
+period $p$. Then [Rate.delayed](MandelbrotArea/LocalCubicRateDelayed.lean)
+proves the period-independent estimate
+$$
+ \boxed{1\le4096 q^3 [512(L+1)]^{16q}|D_p(x)|.}
+$$
+The point $c$ can be outside this disk. The power of $q$ in the
+exponent accounts for repeated laps of a short attracting orbit.
+
+* For an attracting component of period $h\le p$ containing $x$,
+  write $\lambda$ for the modulus of its multiplier. The [center
+  clearance](MandelbrotArea/LocalCubicRateClearance.lean) and Koebe
+  growth give $1\le B\lambda$ with $B=512(L+1)$.
+* In the dynamical plane take the [basin chart](MandelbrotArea/SurgeryCaptureRadius.lean)
+  at the attracting point in the critical phase. On the coordinate
+  disk $|z|<\lambda/16$, the normalized return derivative differs from
+  its central value by at most $\lambda/2$. Thus [every prefix](MandelbrotArea/LocalCubicRateInner.lean)
+  through length $h-1$ is univalent there and omits zero. If
+  $512\lambda^k<\lambda$, the critical orbit after $kh$ steps is in
+  the chart at a coordinate of modulus at most $2\lambda^k$.
+  The quarter theorem and distortion give
+  [Rate.repeat_phase](MandelbrotArea/LocalCubicRatePhase.lean),
+  $$
+   |X_{kh+i}(x)|\le3|X_{mh+i}(x)|\qquad(0\le i<h,\ m\ge k).
+  $$
+* If $8qh\le p$, take $m=\lfloor p/h\rfloor$, $i=p\bmod h$ and
+  $k=1+\lfloor p/(2qh)\rfloor$. Then $q(kh+i)<p$.
+  [Rate.revisit](MandelbrotArea/LocalCubicRateLaps.lean) rules out
+  $512^{8q}\lambda^m<1$. If $8qh>p$, the bound $1\le B\lambda$
+  already suffices. In both cases [Rate.contraction](MandelbrotArea/LocalCubicRateContraction.lean)
+  shows $\theta^h\le\lambda$ for $\theta^p=B^{-16q}$. The common
+  multiplier identity handles all multiples of $h$. Apply the
+  first-visit bound with $m=\lfloor (p-1)/q\rfloor+1$.
+
+### A surrounding set with delayed returns
+
+[Rate.coverage](MandelbrotArea/LocalCubicRateCoverage.lean) gives a
+sufficient condition for $c$ without an attracting cycle to satisfy
+[coverage](Towers.md). Fix $q\ge1$ integral and $L,A\ge1$.
+Require arbitrarily small $D>0$, with a period cutoff $p$ and a compact
+connected set $S$ for each such $D$, satisfying all the following.
+
+1. $c\in S\subseteq\overline B(c,LD)$ and $|D_p(c)|\le A$.
+2. The distance from $S$ to every center through period $p$ is at
+   least $3D$, and the entire-function hull of $S$ contains such a center.
+3. Every parameter at distance less than $2D$ from $S$ has a delayed
+   return at $p$ for the same $q$.
+
+There is no assumption on the distances to preimages of zero in the
+dynamical plane. First use the lower bound above on the $2D$ neighborhood,
+with $L+2$ in place of $L$. [Harnack along the connected set](MandelbrotArea/LocalCubicRateWalk.lean)
+then bounds $|D_p|$ from above on its hull. Take a center $a$ of
+minimum period $h$ in that hull. If $r=p\bmod h$ is positive then
+$X_r(a)=X_p(a)$. For $qi<r$, the quotient $X_p/X_i$ has no poles
+in the hull, so the maximum principle gives $16|X_r(a)|\le|X_i(a)|$.
+The [remainder estimate](MandelbrotArea/LocalCubicRateRemainder.lean)
+is therefore $1\le4096q^3|D_r(a)|$, also true for $r=0$.
+The [center estimate](MandelbrotArea/LocalCubicRateEnclosure.lean)
+bounds $|a-c|J(a)$ uniformly. Existence of the required surrounding
+sets with delayed returns is open for general infinitely renormalizable
+parameters.

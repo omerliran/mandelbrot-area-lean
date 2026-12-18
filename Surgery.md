@@ -2948,6 +2948,143 @@ by increasing the initial product coefficient. The gain hypotheses
 and the possibility of all these earlier visits remain open for the
 full infinitely renormalizable case.
 
+## Short targets or an interval of failed tests
+
+[`ProductPath.obstruction`](MandelbrotArea/SurgeryProductPathGains.lean)
+allows an arbitrary fixed number of blocks. Fix $H\ge2$, $A\ge
+H\,\texttt{Span.scaleCost}$, a gain threshold and an integer $q$.
+It gives one uniform $C$ such that, at all sufficiently late gains
+above the threshold with bounded $E_n$ under failure of coverage, the
+following holds. Take any low record $m\le n$ of constant $H$,
+including $m=0$, and positive integers $N,L$ with
+$N(n-m)\le q L$. Define failure at $b$ with cutoff $s$ by requiring
+some $i+j<s$, $2i+j<b$, with
+$$
+  A |P_j|^2|D_i|<\rho_n |D_b|,
+  \qquad |P_i-P_b|\le C\rho_n |D_b|.
+$$
+The pair can also be required to satisfy $i+j+h<b$ at every low
+record $h\le b$. Either there is failure at $n$ with cutoff $L$,
+or there is an $a\ge m$, $a+L<n$, such that every integer
+$b\in[a+L/N,a+L]$ has failure with cutoff $b-a$. In particular
+the right side always uses the **final** scale $\rho_n$, even at
+the intermediate values of $b$.
+
+[`ProductPath.advance`](MandelbrotArea/SurgeryProductPathAdvance.lean)
+carries the corridor along a tested block with a quantitative mesh size.
+[Iterate this](MandelbrotArea/SurgeryProductPathReach.lean) any fixed
+number of times. If a target cannot be reached in one more block,
+use the [last reachable prefix](MandelbrotArea/SurgeryProductPathFailure.lean)
+to bound the length of the necessary obstruction. If both alternatives
+above failed, [each step](MandelbrotArea/SurgeryProductPathPlateau.lean)
+could advance at least $L/N$ until the final gap was at most $L$.
+The same proof works starting at any local record in the sense of
+`ResidualProduct.NearRecord`.
+
+## Both indices together fit in half the orbit
+
+[`HalfProduct.obstruction`](MandelbrotArea/SurgeryHalfProductGain.lean)
+improves $2i+j<n$ to
+$$2(i+j)+1<n.$$
+The small product, complex proximity and comparisons against all the
+records stay in force. [`HalfProduct.coverage`](MandelbrotArea/SurgeryHalfProductGain.lean)
+is the resulting sufficient test.
+
+Take the last length $m$ at which uniform injection along the
+corridor has been proved by either of the two constructions below.
+The constants in these constructions are chosen before applying the
+test for the remaining length. As above this gives a pair $i+j+m<n$
+with $i$ a local record, $P_i$ close to $P_n$, and small product
+$|P_j|^2|D_i|$. We can afford an arbitrary fixed factor in both
+comparisons.
+
+* Local records yield the first construction. In particular $i\le m$.
+  Also choose the minimum of $|P_k|$ over $k\le j$ and apply
+  `Span.free_slope` there. The descent then gives a
+  [local record $h\le j$](MandelbrotArea/SurgeryHalfProductMinimum.lean)
+  with both $|P_h|$ and $d|D_h|$ at most a constant times $|P_j|$.
+* One further squaring after this record preserves injection on
+  smaller disks, by the quarter theorem and omission of zero.
+  It puts the images [in a disk about $c$](MandelbrotArea/SurgeryHalfProductReturn.lean)
+  of radius a fixed multiple of $|P_j|^2$. If the local inverse test
+  for $f_c^i$ holds at a sufficiently large fixed multiple of
+  $|P_j|^2 |D_i|$ around $P_i$, this gives
+  [injection for length $i+h+1$](MandelbrotArea/SurgeryHalfProductWindow.lean).
+  Hence $m\ge i+h+1$, and $i,h$ satisfy the new bound.
+
+If this last inverse test fails it gives indices $x,y$ with
+$x+y<i$, $P_x$ close to $P_i$ at that product scale, and
+$|P_y|^2|D_x|$ at most a fixed multiple of the product. Since
+$i\le m$, the [replacement pair](MandelbrotArea/SurgeryHalfProductTighten.lean)
+satisfies the required bound as well.
+
+## A protected prefix for a product chosen by minimization
+
+Fix the gain threshold and coefficient $A\ge\texttt{Span.scaleCost}$.
+[`OptimalProduct.obstruction`](MandelbrotArea/SurgeryOptimalProductObstruction.lean)
+retains $2(i+j)+1<n$ and all the earlier bounds, with the following
+extra conclusion. Let $C$ be the resulting proximity constant.
+The selected pair minimizes
+$$ |P_x-P_n|+C A\,|P_y|^2 |D_x| $$
+over $x+y\le i+j$. In particular, $|P_j|\le |P_k|$ for $k\le j$.
+To obtain the minimizer, use twice the product coefficient in
+the preceding argument, then minimize with twice its proximity
+constant.
+
+Set $U=|P_j|^2|D_i|$. For all $x+y<i$ with $|P_x-P_i|\le U/2$,
+minimality gives $U/2\le |P_y|^2|D_x|$. Hence
+[`Best.disk`](MandelbrotArea/SurgeryOptimalProductInverse.lean)
+gives an inverse of $f_c^i$ through $c$ on the disk of radius
+$U/40000$ around $P_i$. In particular $|P_j|^2\le160000|z-c|$ for
+every precritical point $z$ of depth strictly below $i$.
+When $i\le j$ and $E_i\le1$, [`Best.inclusive`](MandelbrotArea/SurgeryOptimalProductSafe.lean)
+adds roots of depth $i$.
+
+For any integer $q\ge1$ and $T\ge1$, [`OptimalProduct.alternative`](MandelbrotArea/SurgeryOptimalProductAlternative.lean)
+therefore gives a pair satisfying the half-length, proximity and
+product bounds for which either
+
+* $q(j+1)\le n+1$, or
+* $i<j$ and $T|P_j|<|P_k|$ for **all** $k\le i$,
+  with $|P_j|^2\le 160000\rho_i$.
+
+Indeed if $k\le\min(i,j)$ has $|P_k|\le T|P_j|$, the prefix
+clearance gives shielding at $k$. The fixed gain at $n$ and
+[`Gap.Subperiod.short`](MandelbrotArea/RimReturnGapSubperiodShort.lean)
+then allow replacing $j$ by a second index in the prescribed first
+fraction at bounded cost. The remaining alternative concerns a much
+smaller critical value arriving strictly after the weak return.
+
+## An expanding return followed by a second weak visit
+
+[`ProductCopy.alternative`](MandelbrotArea/SurgeryProductCopyAlternative.lean)
+strengthens the preceding alternative. Fix $B\ge1$ in advance,
+independently of the upper bound on $E_n$. In the case where
+$q(j+1)>n+1$, we can take $i<j$ with $T|P_j|<|P_k|$ for all $k\le i$,
+$E_j>B$ and $f_c^i$ injective on $B(c,128B|P_j|^2)$.
+For $a=i+j+1$ the two weak visits satisfy
+$$ A |P_a-P_i|<\rho_n |D_n|,\qquad A|D_a|<|D_n|. $$
+Their complex displacement and derivative satisfy
+$$ B |P_a-P_i-D_iP_j^2|\le |P_j|^2|D_i|,\qquad
+   B |D_a-D_i D_{j+1}|\le |D_iD_{j+1}|. $$
+
+The proof starts with a minimizing pair $(i,j_0)$ for a larger
+coefficient. [`ProductCopy.scan`](MandelbrotArea/SurgeryProductCopyScan.lean)
+repeatedly halves $j_0+1$ at bounded cost in critical value until
+the new index $j$ is early or $E_j>B$. If the prefix through $i$
+comes comparably close to zero, the preceding shielding argument
+already gives an early index. Otherwise the prefix stays far away
+and minimization controls its derivatives near $P_i$. This gives
+the enlarged injectivity disk via [`ProductCopy.window`](MandelbrotArea/SurgeryProductCopyWindow.lean).
+Koebe estimates along $c$ to $P_{j+1}$ then give the two complex
+bounds. For the small final slope, [`ProductCopy.rate`](MandelbrotArea/SurgeryProductCopyReplica.lean)
+uses $|P_j|\le F|P_{j_0}|$ and minimality of $|P_{j_0}|$ to get
+$\rho_n E_j\le256 F|P_j|^2$ via the free disk estimate.
+
+This still requires a fixed gain at the late bounded-derivative time.
+Neither the early second index nor the later expanding return
+has yet been ruled out in general.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

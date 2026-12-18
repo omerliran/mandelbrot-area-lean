@@ -13,9 +13,15 @@ $$
 $$
 `Supply c A` asks for such preimages with $|z|$ arbitrarily small.
 
+[Factor.twelve](MandelbrotArea/RimReturnGapFactorUniform.lean)
+gives one **absolute** $A>0$ such that `Supply c A` holds for
+every parameter under consideration. In fact, [the construction](RimReturn.md#arbitrarily-prescribed-comparison-factor)
+works with any prescribed comparison factor $B>1$ and a bound $A(B)$.
+
 If the [coverage inequality](Towers.md) fails at $c$,
-[`failure`](MandelbrotArea/LandingCases.lean) proves that at least one
-of the following holds.
+[Factor.synchronized](MandelbrotArea/RimReturnGapFactorUniform.lean)
+therefore forces the **first** possibility of the original
+[alternative](MandelbrotArea/LandingCases.lean).
 
 * **Synchronized radii and nearby centers.** For some $A>0$, every
   $N\in\mathbb N$ and $\epsilon>0$, there are arbitrarily small
@@ -27,17 +33,12 @@ of the following holds.
   $a$ has a rival center $b$ with $|a-b|<\epsilon |a-c|$. Both periods
   $p_a,p_b$ and both scores exceed $N$, with either $p_b+N<p_a$ or
   $p_b=2p_a$ and $2p_a+N<n$.
-* **Slow returns and a special two-sided orbit.** All assertions in
-  the next two sections hold together. In particular the least radii
-  of the little filled Julia sets must decay slowly relative to period,
-  and points on the two-sided orbit are subject to strong restrictions
-  on their distances to earlier critical values.
 
-The [first case](MandelbrotArea/LandingFailure.lean) follows if
-`Supply c A` holds for any $A>0$. The second follows if no such bound
-exists. The first four tests below each imply supply. Ruling out the
-simultaneous radius and center conditions as well would give coverage.
-Neither exclusion has been proved for all $c$.
+The second possibility concerned a special two-sided orbit derived
+under failure of supply. The supply theorem removes this case.
+It remains to rule out the simultaneous radius and center conditions,
+or deduce coverage by another method. The conditional estimates
+below record the earlier route and its auxiliary lemmas.
 
 ## Estimates when supply fails
 

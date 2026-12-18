@@ -17,7 +17,8 @@ $$
 $$
 This proves `¬ Missing c`. The comparability constant $B$ here is
 unspecified. The predicate `Supply` in [Landing](Landing.md) uses
-the specific constant $12$.
+the specific constant $12$. Any prescribed factor $B>1$ is now
+available [below](#arbitrarily-prescribed-comparison-factor).
 
 [`Gap.uniform_pairs` and `Gap.coverage_of_no_pairs`](MandelbrotArea/RimReturnGapPairs.lean)
 reduce coverage to excluding the simultaneous parameter-space
@@ -1556,6 +1557,181 @@ needed in [`Landing.bridge`](MandelbrotArea/LandingBridge.lean).
 If this supply fails, [`no_supply` and `all_last`](MandelbrotArea/RimReturnGapTimeSupply.lean)
 therefore force 1 and 2 at **every** sufficiently late shielded $n$
 for each fixed $m$, retaining a common radius factor.
+
+## Uniform approach to the identity if the factor twelve fails
+
+The following results are in `Gap.RigidReturn`. For a fixed chart
+parameter $0<\eta<1$, [`uniform_on_disk`](MandelbrotArea/RimReturnGapRigidLimit.lean)
+gives $T\ge1$ and $0<\kappa<1$ with this property. Suppose
+`InfiniteReturns c` and no `Supply c A` holds for any $A>0$.
+For any cofinal family of samples `Guided c n k L η`, there is a
+single $\alpha>0$ such that for every $\epsilon>0$, arbitrarily
+late samples in that family admit $0<m<i\le k+1$, $q=i-m$ with
+$
+ |P_m-c|\le(2T^2+1)L^2,\qquad D_i\le\epsilon,\qquad
+ \sup_{|z-P_m|\le\alpha L^2}|f^q(z)-z|\le\epsilon L^2.
+$
+Here $q$ has a shorter guide `Guided c n' (q-1) W κ` with $W\le L$.
+The [`Patch`](MandelbrotArea/RimReturnGapRigidPatch.lean)
+also provides a univalent inverse through $P_m$ over the disk
+of radius $512\alpha L^2$ at $P_i$.
+[`alternative`](MandelbrotArea/RimReturnGapRigidLimit.lean)
+uses `guided_samples` to supply the initial family unconditionally
+at infinitely renormalizable complex parameters.
+
+### Why an entire disk occurs
+
+1. At a late guided sample choose the [marked orbit](MandelbrotArea/RimReturnGapRigidMark.lean)
+   $Y_j=f^j(y)$ ending at $Y_k=0$. Its minimum
+   $r=\min_{j<k}|Y_j|$ satisfies
+   [$L/2\le r\le TL$](MandelbrotArea/RimReturnGapRigidMinimum.lean).
+   For each $1\le t\le2$, take the first $Y_j$ with
+   $|Y_j|\le\sqrt{t}r$. The suffix is admissible for the factor
+   twelve, hence its derivative must become uniformly large. The
+   [first entrance estimate](MandelbrotArea/RimReturnGapRigidFirst.lean)
+   makes $D_jL$ and $(\sqrt{t}r-|Y_j|)/L$ uniformly small.
+   By [`weak`](MandelbrotArea/RimReturnGapRigidWeak.lean), for every
+   $\theta>0$ at every sufficiently late sample the radii therefore
+   satisfy
+   $
+     \forall t\in[1,2]\quad\exists j'\le k+1,\qquad
+      D_{j'}\le\theta,\quad \big||P_{j'}-c|-tr^2\big|\le\theta L^2 .
+   $
+
+2. The [descent](MandelbrotArea/RimReturnGapRigidDescent.lean)
+   retains both bounds on the radius. Choose a small $\beta>0$.
+   [`improve`](MandelbrotArea/RimReturnGapRigidRefine.lean)
+   either produces an approximate fixed point $P_m$ of $f^q$
+   at the required radius with a regular patch of size $\beta$,
+   or gives $j''<q\le j'$ with $D_{j''}\le1024\beta$ and radial
+   error at most $(\epsilon'+16\beta)L^2$ for a prescribed
+   $\epsilon'>0$. Both alternatives give a label for $q$.
+
+3. If an entire subinterval yields regular patches, the
+   [radial mesh](MandelbrotArea/RimReturnGapRigidGrid.lean)
+   supplies separated points. A [finite covering](MandelbrotArea/RimReturnGapRigidColor.lean)
+   and the bound on labels give many points in a single small disk
+   for the same $q$. Interpolate $f^q-\mathrm{id}$ at those points.
+   Each [division](MandelbrotArea/RimReturnGapRigidDivide.lean)
+   subtracts the sample value and divides by the displacement in
+   units of the disk radius. On the full disk each division costs
+   a bounded factor by the maximum principle. On the small disk
+   reconstruction yields geometric decay. This gives
+   [`many_small`](MandelbrotArea/RimReturnGapRigidSmall.lean)
+   and [`cluster`](MandelbrotArea/RimReturnGapRigidCluster.lean).
+
+4. Otherwise every radial target has a nearby target in the
+   second alternative. [`stage`](MandelbrotArea/RimReturnGapRigidStage.lean)
+   recovers the whole interval at the cost of a larger tolerance,
+   adding a strictly shorter label for each target. By the
+   [finite bound](MandelbrotArea/RimReturnGapRigidFinite.lean)
+   this process terminates even with requested accuracy depending
+   arbitrarily on the disk radius. This permits choosing $\alpha$
+   before $\epsilon$ in `uniform_on_disk`.
+
+The next argument treats the case when the disk stays away
+from the critical value. It needs no lower bound on $q/k$.
+
+## Elimination of the no-supply alternative
+
+[`Gap.RigidReturn.Extension.supply`](MandelbrotArea/RimReturnGapExtendSupply.lean)
+proves for **every complex parameter** satisfying `InfiniteReturns c`
+that there is an $A>0$ with `Supply c A`, using exactly the comparison
+factor twelve. Thus the second alternative in the
+[landing argument](Landing.md) is unnecessary. For the coverage
+inequality the simultaneous obstructions `Synchronized c A` remain.
+
+### Propagation of an approximate identity
+
+Fix a guided sample. Say a point $x$ is free at level $\delta$ for
+depth $q\le k+1$ if every $P_j$ with $j<q$ and $D_j\le\delta$
+lies farther than $\delta L^2$ from $x$.
+
+* Suppose $x$ is free. Consider any connected preimage piece through
+  $x$ whose $f^q$ image lies within $\delta L^2/4096$ of $x$.
+  [`one`](MandelbrotArea/RimReturnGapExtendObstacle.lean)
+  gives a single possible obstructing value for all inverse disks
+  of radius at most $\delta L^2/4096$ based on that piece.
+  Indeed, failure of the inverse based at $z$ gives a critical
+  value $P_j$ in the target disk with $j<q$ and $D_j>\delta$.
+  The [crossing bound](MandelbrotArea/RescaleBlocker.lean)
+  forces $f^{q-j}(z)$ within $L^2/128$ of $c$. Otherwise the
+  pullback reaching $c$ is too wide. By the
+  [quarter theorem and connectedness](MandelbrotArea/RimReturnGapExtendAttached.lean)
+  $f^{q-j}(x)$ also lies in that closed disk. Two such indices
+  would force a return between points of this disk, contradicting
+  [`escape`](MandelbrotArea/RimReturnGapExtendUnique.lean).
+* A sufficiently accurate approximation $f^q\simeq\mathrm{id}$
+  on any fixed relative disk about $x$ propagates to the entire
+  disk of radius $\delta L^2/16384$ there.
+  [`step`](MandelbrotArea/RimReturnGapExtendStep.lean)
+  bounds the derivative by two, uses the inverse disk for a forward
+  bound and [interpolates](MandelbrotArea/RimReturnGapExtendDouble.lean)
+  to double a small disk. Follow a
+  [ray away from the exceptional value and a complete circle](MandelbrotArea/RimReturnGapExtendBridge.lean).
+  The number of steps is [uniformly bounded](MandelbrotArea/RimReturnGapExtendWalk.lean).
+  The [maximum principle](MandelbrotArea/RimReturnGapExtendExpand.lean)
+  fills the circle, so the exceptional value no longer matters.
+* If the approximate identity starts on a disk centered on a
+  circle around $c$ of radius $R\le TL^2$ and the entire circle
+  is free, apply this argument a bounded number of times around
+  the circle. Another maximum principle would give
+  $|P_q-c|\le L^2/2$, whereas $|P_{q-1}|\ge L$.
+  Consequently [`circle`](MandelbrotArea/RimReturnGapExtendAcross.lean)
+  gives $j<q$ with $D_j\le\delta$ and
+  $\big||P_j-c|-R\big|\le\delta L^2$. The required starting
+  accuracy depends only on $T,\delta$ and the relative disk radius.
+
+### Why the descent terminates
+
+[`not_rich` and `not_net`](MandelbrotArea/RimReturnGapExtendFinite.lean)
+exclude uniformly dense weak derivative radii, contradicting
+`RigidReturn.weak` under the no-supply assumption.
+In `not_rich` the targeted radii squared are
+$(\xi+t\mu)L^2$ for $1\le t\le2$, with $\mu$ bounded below,
+$\mu\le T$ and $\xi+2\mu\le T$. At every target one records a
+witness $j$ and a set of longer labels, which may depend on $t$.
+
+The [induction step](MandelbrotArea/RimReturnGapExtendDescent.lean)
+adds a label in **both** alternatives. If failures are dense enough
+the earlier descent applies on the same interval. Otherwise a
+[subinterval gives a regular return](MandelbrotArea/RimReturnGapExtendBand.lean)
+with its own label $q$ and all the previously recorded longer ones.
+[`reverse`](MandelbrotArea/RimReturnGapExtendReverse.lean)
+then applies `circle` on a narrower interval of radii just inside
+$|P_m-c|$. Each new witness has $j<q$. The proof chooses the
+tolerance for the same interval first, determining the width of
+the narrower interval. It then chooses the tolerance for the
+narrower interval, followed by the required accuracy of the
+regular return. The finite label bound completes the induction.
+
+### Arbitrarily prescribed comparison factor
+
+The same argument gives a stronger result.
+[`Gap.RigidReturn.Factor.uniform`](MandelbrotArea/RimReturnGapFactorUniform.lean)
+proves that for **every** $B>1$ there exists an $A>0$ working
+simultaneously for all complex $c$ satisfying `InfiniteReturns c`.
+There are arbitrarily small precritical $z$ of depth $q>0$ with
+$
+  |(f^q)'(z)|\le A,\qquad |z|\le B|f^i(z)|\quad (i<q).
+$
+In particular `Factor.twelve` gives an absolute $A$ in `Supply` and
+`Factor.synchronized` gives one absolute $A$ in the remaining
+necessary condition `Synchronized c A` if coverage fails.
+
+At each guided sample `Factor.guided` gives such a point with
+$q\le k+1$ and $L/2\le|z|\le TL$, with constants depending on
+$\eta,B$. For the marked orbit $Y_j$ ending at zero, consider a
+preimage $x$ with $f(x)=Y_0$. Use $x$ directly if admissible.
+Otherwise put $r=\min_{j<k}|Y_j|$, so $L/2\le r\le TL$.
+Choose $\alpha=\min(1/2,(B-1)/2)$ and target radii
+$\sqrt{1+t\alpha}\,r$ for $1\le t\le 2$.
+[`absent`](MandelbrotArea/RimReturnGapFactorThin.lean) gives a
+target at which no approximation by weak derivatives is possible.
+By [`entry`](MandelbrotArea/RimReturnGapFactorEntry.lean) the first
+entrance at that radius has $D_iL$ bounded below by a positive
+constant. Thus the [suffix starting at $Y_i$](MandelbrotArea/RimReturnGapFactorMarked.lean)
+has a bounded derivative and satisfies the chosen comparison factor.
 
 ## Other inverse estimates
 

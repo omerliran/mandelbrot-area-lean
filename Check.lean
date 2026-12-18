@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnGapFactorUniform
+import MandelbrotArea.LocalCubicRateCoverage
+import MandelbrotArea.SurgeryProductPathGains
+import MandelbrotArea.SurgeryHalfProductGain
+import MandelbrotArea.SurgeryProductCopyAlternative
+import MandelbrotArea.RimReturnGapExtendSupply
+import MandelbrotArea.RimReturnGapRigidLimit
+import MandelbrotArea.RadialSumDeformCauchy
+import MandelbrotArea.RadialSumForwardSharp
+import MandelbrotArea.PrincipalNestInjectivity
 import MandelbrotArea.LocalCubicTargetCoverage
 import MandelbrotArea.RimReturnGapTimeSupply
 import MandelbrotArea.RadialSumDeformBand
@@ -156,6 +166,81 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.entry
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.thin
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.absent
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.select
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.guided
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.uniform
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.twelve
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.synchronized
+#check Periods.Renorm.Visits.LocalCubic.Rate.pick
+#check Periods.Renorm.Visits.LocalCubic.Rate.Safe.disk
+#check Periods.Renorm.Visits.LocalCubic.Rate.equal_segment
+#check Periods.Renorm.Visits.LocalCubic.Rate.segment_bound
+#check Periods.Renorm.Visits.LocalCubic.Rate.neighbors
+#check Periods.Renorm.Visits.LocalCubic.Rate.gap
+#check Periods.Renorm.Visits.LocalCubic.Rate.corrected
+#check Periods.Renorm.Visits.LocalCubic.Rate.lower
+#check Periods.Renorm.Visits.LocalCubic.Rate.returns
+#check Periods.Renorm.Visits.LocalCubic.Rate.parameter
+#check Periods.Renorm.Visits.LocalCubic.Rate.floor
+#check Periods.Renorm.Visits.LocalCubic.Rate.fraction
+#check Periods.Renorm.Visits.LocalCubic.Rate.inner_inj
+#check Periods.Renorm.Visits.LocalCubic.Rate.phase_inner
+#check Periods.Renorm.Visits.LocalCubic.Rate.repeat_phase
+#check Periods.Renorm.Visits.LocalCubic.Rate.laps
+#check Periods.Renorm.Visits.LocalCubic.Rate.revisit
+#check Periods.Renorm.Visits.LocalCubic.Rate.accumulated
+#check Periods.Renorm.Visits.LocalCubic.Rate.contraction
+#check Periods.Renorm.Visits.LocalCubic.Rate.away
+#check Periods.Renorm.Visits.LocalCubic.Rate.Away.safe
+#check Periods.Renorm.Visits.LocalCubic.Rate.Away.lower
+#check Periods.Renorm.Visits.LocalCubic.Rate.Delayed.lower
+#check Periods.Renorm.Visits.LocalCubic.Rate.delayed
+#check Periods.Renorm.Visits.LocalCubic.Rate.walk
+#check Periods.Renorm.Visits.LocalCubic.Rate.ratio
+#check Periods.Renorm.Visits.LocalCubic.Rate.remainder
+#check Periods.Renorm.Visits.LocalCubic.Rate.ceiling
+#check Periods.Renorm.Visits.LocalCubic.Rate.enclosure
+#check Periods.Renorm.Visits.LocalCubic.Rate.excluded
+#check Periods.Renorm.Visits.LocalCubic.Rate.coverage
+#check Periods.Surgery.ProductPath.obstruction
+#check Periods.Surgery.ProductPath.advance
+#check Periods.Surgery.HalfProduct.obstruction
+#check Periods.Surgery.HalfProduct.coverage
+#check Periods.Surgery.OptimalProduct.obstruction
+#check Periods.Surgery.OptimalProduct.alternative
+#check Periods.Surgery.ProductCopy.alternative
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.weak
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.uniform_on_disk
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.alternative
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Extension.expand
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Extension.circle
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Extension.descend_interval
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Extension.not_net
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Extension.supply
+#check Periods.RadialSum.TracePair.Deform.resolvent_limit
+#check Periods.RadialSum.TracePair.Deform.exterior_limit
+#check Periods.RadialSum.TracePair.Forward.reciprocal_trace
+#check Periods.RadialSum.TracePair.Forward.short_wall
+#check Periods.RadialSum.TracePair.Forward.row_wall
+#check Periods.RadialSum.TracePair.Forward.autocorrelation
+#check Periods.RadialSum.TracePair.Forward.sharp_support
+#check Periods.RadialSum.TracePair.Forward.strict_negative
+#check Periods.Parapuzzle.external_neg
+#check Periods.Parapuzzle.neg_mem_yoccozCut
+#check Periods.Parapuzzle.isConnected_compl_yoccozPiece
+#check Periods.Parapuzzle.exists_continuousOn_exp_lift
+#check Periods.Parapuzzle.loopWind_eq_of_isPreconnected
+#check Periods.Parapuzzle.odd_loopWind_zero_of_antipodal
+#check Periods.Parapuzzle.injOn_quad_yoccozPiece_of_zero_not_mem
+#check Periods.Parapuzzle.injOn_iter_quad_image_yoccozPrincipalSubpiece
+#check Periods.Parapuzzle.exists_hasDerivAt_exp_lift_periodic
+#check Periods.Parapuzzle.exists_antipodal_double_lift_quad
+#check Periods.Parapuzzle.two_mul_outer_add_image_inner_le_two_mul_succ_of_odd_winding
+#check Periods.Parapuzzle.loopWind_circleCurve
+#check Periods.Parapuzzle.pos_curveModulus_yoccozOuterSubannulus_of_diam_le
 #check Periods.Renorm.Visits.LocalCubic.Target.separate
 #check Periods.Renorm.Visits.LocalCubic.Target.approach
 #check Periods.Renorm.Visits.LocalCubic.Target.Loss.long
@@ -839,6 +924,81 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.entry
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.thin
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.absent
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.select
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.guided
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.uniform
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.twelve
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.synchronized
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.pick
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.Safe.disk
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.equal_segment
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.segment_bound
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.neighbors
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.gap
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.corrected
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.lower
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.returns
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.parameter
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.floor
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.fraction
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.inner_inj
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.phase_inner
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.repeat_phase
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.laps
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.revisit
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.accumulated
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.contraction
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.away
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.Away.safe
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.Away.lower
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.Delayed.lower
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.delayed
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.walk
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.ratio
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.remainder
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.ceiling
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.enclosure
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.excluded
+#print axioms Periods.Renorm.Visits.LocalCubic.Rate.coverage
+#print axioms Periods.Surgery.ProductPath.obstruction
+#print axioms Periods.Surgery.ProductPath.advance
+#print axioms Periods.Surgery.HalfProduct.obstruction
+#print axioms Periods.Surgery.HalfProduct.coverage
+#print axioms Periods.Surgery.OptimalProduct.obstruction
+#print axioms Periods.Surgery.OptimalProduct.alternative
+#print axioms Periods.Surgery.ProductCopy.alternative
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.weak
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.uniform_on_disk
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.alternative
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Extension.expand
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Extension.circle
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Extension.descend_interval
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Extension.not_net
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Extension.supply
+#print axioms Periods.RadialSum.TracePair.Deform.resolvent_limit
+#print axioms Periods.RadialSum.TracePair.Deform.exterior_limit
+#print axioms Periods.RadialSum.TracePair.Forward.reciprocal_trace
+#print axioms Periods.RadialSum.TracePair.Forward.short_wall
+#print axioms Periods.RadialSum.TracePair.Forward.row_wall
+#print axioms Periods.RadialSum.TracePair.Forward.autocorrelation
+#print axioms Periods.RadialSum.TracePair.Forward.sharp_support
+#print axioms Periods.RadialSum.TracePair.Forward.strict_negative
+#print axioms Periods.Parapuzzle.external_neg
+#print axioms Periods.Parapuzzle.neg_mem_yoccozCut
+#print axioms Periods.Parapuzzle.isConnected_compl_yoccozPiece
+#print axioms Periods.Parapuzzle.exists_continuousOn_exp_lift
+#print axioms Periods.Parapuzzle.loopWind_eq_of_isPreconnected
+#print axioms Periods.Parapuzzle.odd_loopWind_zero_of_antipodal
+#print axioms Periods.Parapuzzle.injOn_quad_yoccozPiece_of_zero_not_mem
+#print axioms Periods.Parapuzzle.injOn_iter_quad_image_yoccozPrincipalSubpiece
+#print axioms Periods.Parapuzzle.exists_hasDerivAt_exp_lift_periodic
+#print axioms Periods.Parapuzzle.exists_antipodal_double_lift_quad
+#print axioms Periods.Parapuzzle.two_mul_outer_add_image_inner_le_two_mul_succ_of_odd_winding
+#print axioms Periods.Parapuzzle.loopWind_circleCurve
+#print axioms Periods.Parapuzzle.pos_curveModulus_yoccozOuterSubannulus_of_diam_le
 #print axioms Periods.Renorm.Visits.LocalCubic.Target.separate
 #print axioms Periods.Renorm.Visits.LocalCubic.Target.approach
 #print axioms Periods.Renorm.Visits.LocalCubic.Target.Loss.long
