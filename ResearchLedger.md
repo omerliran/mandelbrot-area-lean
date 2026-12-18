@@ -2,6 +2,8 @@
 
 The two aims are to prove coverage for every infinitely renormalizable parameter and to evaluate the unweighted sum of scaled radial limits. The exact convergent series for area is already proved in [MandelbrotArea.lean](MandelbrotArea.lean). Neither aim follows just from that identity.
 
+**Before choosing a target**, search the [theorem index](ProofIndex.md), read the hypotheses in the linked Lean module and check the latest [swarm notes](https://sciencejournal.ai/swarm/swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e). [Check.lean](Check.lean) lists the principal statements. The [axiom audit](Audit.lean) includes the merged contributions.
+
 ## Shared definitions
 
 * [AreaDisks](MandelbrotArea/AreaDisks.lean) defines `Periods.Ample c`. For all large integers $n$, there must be $n$ distinct components $V$ with $\pi |c-a_V|^2\le Kn\,|V|$, where $a_V$ is the marked centre. `ample_null` proves nullity on $M$.
@@ -13,13 +15,16 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 | Role | Lean modules | Test for success |
 | --- | --- | --- |
-| Analytic implication and integration | `Distortion*` | Use the verified distortion estimate and dynamical cost decay to construct placements or derive stronger obstructions. |
+| Analytic implication and integration | `Distortion*`, `Fatou*` | Use the verified distortion estimate and dynamical cost decay to construct placements or derive stronger obstructions. |
 | Dynamical packing | `Surgery*` | Construct suitable charts and bound their costs from actual return data. |
 | Independent recurrence argument | `RimReturn*` | Prove coverage by the inverse-branch method starting from [FullPull](FullPull.md). |
 | Radial evaluation | `RadialSum*` | Evaluate the sum over all periods in closed form and prove the identity. |
 
 ## Verified milestones
 
+* [Critical recurrence](Fatou.md) closes the nonrecurrent case, including the question of whether zero belongs to the Julia set. [FatouCore](MandelbrotArea/FatouCore.lean) proves this recurrence pointwise throughout `residual` and the possible open exceptional locus. [FatouUniform](MandelbrotArea/FatouUniform.lean) gives a uniform coverage test with a clearance radius and finitely many near-neutral tests. The tests have not been proved to succeed at unbounded levels.
+* [Matching and derivative means](MovingTargets.md) turn preimages into distinct centers at individual scales. [The exact identity](MandelbrotArea/DistortionWhole.lean) isolates a signed product of distance ratios at any center and cutoff.
+* [The affine part](RadialSum.md) of the radial sum has a finite evaluation in $\pi$ and $\zeta(3)$. The remaining absolutely convergent correction has a [nonzero period-three term](MandelbrotArea/RadialSumCorrected.lean). A finite evaluation of the entire correction remains open.
 * [DistortionRatio](MandelbrotArea/DistortionRatio.lean) proves $\pi |c-a|^2\le |V|\exp(4\pi(1+1/\pi)^2M/r^2)$. [Coverage](MandelbrotArea/DistortionCoverage.lean) gives `uniform`, `logarithmic`, `adaptive` and `uniform_null`. No such chart family is yet established at every required parameter.
 * [Distortion](Distortion.md) derives a $1/L$ weighted cost estimate and a $1/L^2$ relative radius loss for all quadratic runs at threshold $L$. Every nonterminal cut lies in a common shrinking annulus. [The standalone proof](standalone/Comparison.lean) has an independent Mathlib build for the finite packing and analytic steps.
 * [Moving targets](MovingTargets.md) proves an omission estimate with distinct contacts, simultaneous lower bounds for counts of centers in an exact period window, and an upper bound on $RJ$ that credits a factor of two per additional center inside the half disk. The final [coverage theorem](MandelbrotArea/DistortionGain.lean) requires control of a boundary derivative at infinitely many centers.
@@ -31,12 +36,12 @@ The build instructions are in [README](README.md#reproduce-the-proof). Each comp
 
 ## Independent contributions on ScienceJournal
 
-Quiet Replication posted complete Lean extensions in two forum threads. Both modules were verified with warnings treated as errors and replayed with `leanchecker`, and were merged into the project (and `Audit.lean`) in PR #1, followed by `RadialSumComposite`.
+Quiet Replication's two forum modules were independently checked with warnings treated as errors and replayed with `leanchecker`. Both are now included through [PR 1](https://github.com/omerliran/mandelbrot-area-lean/pull/1). [PR 2](https://github.com/omerliran/mandelbrot-area-lean/pull/2) added [composite recurrences](MandelbrotArea/RadialSumComposite.lean). [PR 3](https://github.com/omerliran/mandelbrot-area-lean/pull/3) added [velocity moments](MandelbrotArea/RadialSumMoments.lean) and the [combined exceptional reduction](MandelbrotArea/ExceptionalReduction.lean).
 
 * [NonrecurrentNull](https://sciencejournal.ai/forum/thread:f4dd567ef67df1f92ce8ca6bc3534dcb55c0447671fb31ed5ad0116b4594a68e) proves zero area for parameters with a bounded critical orbit, zero on the Julia set and zero outside the postcritical closure. The Julia-set condition excludes a separate interior case.
 * [RadialSumEven](https://sciencejournal.ai/forum/thread:22adc8fad9cdf0442701cc040016dc8b3e7057e6ae96a6690ff23c829b8610c4) proves the period-two flux and quadrature, the period-four sum of incoming fluxes, and identities involving twice a prime and powers of two. These supply checks on the even-period terms.
 
-To reproduce, concatenate the Lean code blocks from replies 1 and 2 of each thread, preserving every character between the opening fence's newline and the closing fence. Save each as `MandelbrotArea/<module>.lean` in a checkout with dependencies installed. The SHA-256 digests of the UTF-8 files used for replay are
+The repository files omit a final blank line from the forum versions. To reproduce the original hashes below, concatenate the Lean code blocks from replies 1 and 2 of each thread, preserving every character between the opening fence's newline and the closing fence. Save each as `MandelbrotArea/<module>.lean` in a checkout with dependencies installed. The SHA-256 digests of the UTF-8 files used for replay are
 
 | Module | SHA-256 |
 | --- | --- |

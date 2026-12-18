@@ -217,6 +217,69 @@ claimed.
    map. In particular the whole $T_j$ lies in the desired annulus.
    See [`Missing.final_visits`](MandelbrotArea/RimReturnLast.lean).
 
+## Growth of stopping times
+
+Fix $0<\tau\le1/8$. At any [first wide pullback](FullPull.md)
+$(R,\tau,n,S)$ write $i(d)$ for the stopping depth over $B(0,d)$.
+Assume `Missing c`. For **every** $1<A<B$ and positive integer $N$,
+[`Missing.growth`](MandelbrotArea/RimReturnStopGrowth.lean) gives
+$
+ N i(BR)<i(AR)\le n
+$
+at all sufficiently small $R$. In particular $i(BR)=o(n)$ for every
+fixed $B>1$. These estimates are uniform over the choice of pullback.
+The proof uses both the critical orbit and the geometry of its inverse.
+
+1. Fix $0\le r<1$ and $L,C>0$. Take a stop with inverse $G$ over $B(0,d)$,
+   $R\le rd$ and $d\le LR$. If $k<i=i(d)$ and a point
+   $x\in f^k G(\overline B(0,rd))$ has $|x|\le CR$, then
+   $|(f^{i-k})'(x)|\to\infty$, $|x|\ge R-o(R)$, and the whole image
+   $f^k G(\overline B(0,rd))$ has diameter $o(R)$. Indeed each intermediate
+   image contains a point of modulus at least $R$ by minimality.
+   Each omits zero by univalence of the full iterate. Distortion
+   therefore gives a uniform lower bound proportional to $R$ on the
+   central orbit, which ends at zero. A bounded derivative on the
+   central orbit when this point is $O(R)$ would contradict `Missing c`.
+   Transfer the estimates to the compact disk by distortion.
+   See [`Missing.small_sheet`](MandelbrotArea/RimReturnCompact.lean)
+   and [`Missing.stopped`](MandelbrotArea/RimReturnStopped.lean).
+2. At a second stop of depth $j\ge i$ with $|P_j|\le rd$ one has
+   $G(P_j)=P_{j-i}$. For **every** $j-i\le k<j$ with $|P_k|\le CR$,
+   [`Missing.window`](MandelbrotArea/RimReturnWindow.lean) now gives
+   $D_j\ge K D_k$ for any fixed $K>0$ at sufficiently small scales.
+3. Write $\Delta_i=d-|P_i|$. [`Stop.forward` and `Stop.backward`](MandelbrotArea/RimReturnPayment.lean)
+   give $\Delta_i\le 4d^2 D_i$ and
+   $\Delta_i D_i\le U=10L^2/((1-r)^2\tau)$ by Koebe's theorem
+   and the absence of a trapping disk. Suppose $R\le re$, $e\le d$
+   and the derivatives at distinct stops in $[e,d]$ grow by at least
+   a factor two with increasing depth. Moving from $d$ to $|P_i|$
+   strictly increases the depth if the latter radius is still in the
+   interval. Summing the two bounds by geometric series gives
+   $d-e\le 8(LR)^2 D_{i(e)}$ and $(d-e)D_i\le 2U$.
+   See [`sweep`](MandelbrotArea/RimReturnSweep.lean).
+4. Suppose $i(AR)\le 2i(BR)$. Choose $A<X<Y<Z<B$.
+   Every pair of distinct stopping depths from $[AR,ZR]$
+   then differs by at most $i(BR)$. Step 2 on the disk $BR$
+   gives derivative growth by an arbitrary fixed $K\ge2$.
+   Since $XR<|P_{i(YR)}|$ at small scales by
+   [`Missing.peripheral`](MandelbrotArea/FullPullAnnulus.lean),
+   $i(YR)<i(XR)$. Step 3 for $[YR,ZR]$ and $[AR,XR]$
+   with $L=Z$, $r=1/A$ gives
+   $K(X-A)(Z-Y)\le16 Z^2 U$ by [`Steep.bound`](MandelbrotArea/RimReturnGrowth.lean).
+   This contradicts the choice of a large enough $K$.
+   Hence [`Missing.double`](MandelbrotArea/RimReturnDoubling.lean)
+   gives $2i(BR)<i(AR)$. Subdividing the band gives the general result.
+
+For **any** wide pullback ending at time $n$, choose the first one with
+the same $R,\tau$ and use three stops with radii $BR,CR,AR$, $A<C<B$.
+Then $p=i(BR)+1$ satisfies $Np<n$ and $AR<|X_p|<BR$.
+[`Missing.wide_early` and `Missing.level_early`](MandelbrotArea/RimReturnEarly.lean)
+give this conclusion on every sufficiently small level of period $n+1$
+with filled radius $R$. For levels apply the wide pullback result to
+$f(K)$ with target $DR$, $1<D<A$, and constants $A/D,B/D$.
+The point at this early time need not be the synchronized translate
+obtained above.
+
 ## What is still needed for coverage
 
 [`failure_cases`](MandelbrotArea/RimReturnCoverage.lean) proves that
@@ -230,10 +293,12 @@ Here the comparability constant may be any fixed $B\ge1$.
   and fixed tolerance failing the whole-translate condition on a sequence
   of levels with $R\to0$. If no such levels are available, the ordered
   condition on general wide pullbacks or a bounded derivative quotient
-  can be used instead.
+  can be used instead. Even an annulus missed by the critical orbit
+  during a fixed initial fraction of the period suffices now.
 * A sufficient parameter-side result would exclude `PersistentPairs c`
   on the same class. The exact combinations are `coverage_of_level_gap`,
-  `coverage_of_trace_gap` and `coverage_of_ratio`.
+  `coverage_of_trace_gap`, `coverage_of_ratio`, `coverage_of_stops`,
+  `coverage_of_outer_stop` and `coverage_of_early_gap`.
 
 These criteria leave both exclusions open in general.
 
@@ -377,3 +442,80 @@ uses $|Q_q(t)|/R\le20/23$ and the omitted-value distortion factor
 $((1+20/23)/(1-20/23))^2$. The remaining inequalities follow by
 the quarter theorem. In particular [`Protected.mark_gap`](MandelbrotArea/RimReturnMarkGap.lean)
 gives $16d^2(x_i-x_n)\ge1$ for all $i<n$.
+
+### Bounds for the reciprocal coefficients
+
+Write $V_j=D_j/D_{j+1}^2$, $L_i=\sum_{j<i} V_j$.
+On every [intermediate inverse branch](MandelbrotArea/RimReturnSheets.lean)
+$G_i(u)=f_t^{n-i}(G(Ru))$, expand the reciprocal
+$$
+ \frac{u G_i'(0)}{G_i(u)-G_i(0)}
+ = 1 + R L_i u - R^2\left(\sum_{j<i} V_j^2\right) u^2 + O(u^3).
+$$
+The first two coefficients are proved by iterating the
+[quadratic recurrence](MandelbrotArea/ReciprocalStep.lean).
+In particular [univalence gives](MandelbrotArea/RimReturnCoefficients.lean)
+$R|L_i|\le 2$ and $R^2\sum_{j<i}V_j^2\le1$. By $4Rd\ge1$, this yields
+[uniform bounds](MandelbrotArea/RimReturnMoments.lean)
+$$
+ |L_i|\le 8d,\qquad \sum_{j<i} V_j^2\le16d^2,\qquad
+ |V_j|\le4d \quad (j<i\le n).
+$$
+
+Set $T_j=\sum_{r=0}^j D_r$, $Z_i=\sum_{j<i} V_j T_j^2$ and
+$N_i=\sum_{j<i} V_j T_j^2(V_j-L_j)$.
+Then [`quadratic` and `curvature`](MandelbrotArea/RimReturnSecond.lean) give
+$$
+ \begin{aligned}
+ S_i &= \sum_{j<i}V_j T_j, \qquad
+ C_i=4S_i^2-2(L_i Z_i + N_i),\\
+ E_i &=4S_i H_i-8g_i S_i^2-Z_i/D_i-4g_i(L_i Z_i + N_i).
+ \end{aligned}
+$$
+The cancellation in the expression for $C_i$ follows directly from
+$C_{i+1}-C_i=2V_i(4S_i T_i-Z_i)$.
+The [absolute bound](MandelbrotArea/RimReturnEnergy.lean)
+$|L_i Z_i + N_i|\le20d\sum_{j<i}|V_j|T_j^2$ is uniform in $i$.
+
+### A weighted moment test
+
+For $A\ge1$ and $K,L\ge0$, keep the terminal fractions
+$[b,a]$ and only test points with $-(a-b)P_n'>L$ as above.
+For coverage it suffices to prove
+$$
+ \sum_{j<n}|V_j|\,|T_j|\,(dH_n+|T_j|)
+ \ \le\ K d^3 H_n^2.
+$$
+This inequality is open. All its inputs are functions of the signed
+derivatives and the final gap $g_n$. In particular $H_n>0$ here and
+$H_n=T_n/D_n + 4g_n \sum_{j<n} V_j T_j$.
+The [curvature bound](MandelbrotArea/RimReturnEnergyBound.lean)
+uses $d^2g_n\le128$, $|S_n|\le Kd^2H_n$ and the absolute bound above
+to obtain $|E_n|\le(10245K+1024K^2)d^2H_n^2$.
+As before, the test is needed on arbitrarily late returns.
+[`moment_coverage` and `moment_failure`](MandelbrotArea/RimReturnEnergyCoverage.lean)
+also show that failure forces violations of the moment test and the
+curvature test with the same $K$ at a common point on every such
+terminal fraction for all sufficiently late returns.
+
+### Finite differences for the real right factor
+
+For the [signed comparison](Records.md) there is also a finite
+displacement identity. Let $u_l,\ldots,u_r$ satisfy
+$u_j=u_{j+1}^2+t$ and $x_{j+1}u_{j+1}\ge0$.
+Put $\delta_j=D_j(u_j-x_j)$ and assume $\delta_l\ne0$.
+Then all $\delta_j$ have the same sign and
+$$
+ 1+\delta_l\sum_{l\le j<r} V_j =
+ \frac{\delta_l}{\delta_r}+
+ \sum_{l\le j<r}\frac{\delta_l}{\delta_j}
+     (V_j\delta_{j+1})^2>0 .
+$$
+See [`Chain.identity`](MandelbrotArea/RimReturnDifference.lean).
+For $l=i+1$, a continuation with $u_l=3x_l$ thus gives a
+[strict sign](MandelbrotArea/RimReturnSign.lean) for the right factor
+$\sum_{i\le j<r} V_j$ relative to $V_i$. There is no small-visit
+count in this test. When $u_r\le t$ prevents further continuation,
+[`Chain.stop_at`](MandelbrotArea/RimReturnStop.lean) gives an intervening
+chain ending at zero one step later. I have no general exclusion of
+such stops, and the right sign alone would not prove coverage.

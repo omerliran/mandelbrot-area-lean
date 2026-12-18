@@ -43,6 +43,38 @@ then $RJ\le B$. Indeed, $RJ>B$ forces $N$ distinct extra centers inside the half
 
 Given $K>0$, [gain_coverage](MandelbrotArea/DistortionGain.lean) proves `Ample c` if these tests succeed at infinitely many distinct components with $|c-a|\le KR$ and fixed $K,B$. Another [sufficient test](MandelbrotArea/DistortionSigns.lean) uses just one small preimage and a count of at most one root at its postponed return. This also permits a bound growing as $\sqrt{j+1}$ along an injective sequence indexed by $j$.
 
+## A comparison of geometric means with no exclusion of shorter periods
+
+Use $M=|D_{p-1}(a)|$ and $C=202752\pi$. Write $G_k(a,R)$ for the geometric mean of $|D_k|$ on the parameter circle of center $a$ and radius $R$. Set
+$$
+ S_m(a,r)=2^m\prod_{i=1}^m\prod_{f_a^i(z)=0}\max(r,|z|).
+$$
+[spatial_mean](MandelbrotArea/DistortionCompare.lean) identifies $S_m$ with the geometric mean of $|(f_a^m)'(a+r^2e^{2i\theta})|$. For $R>0$, $m<p$, $m(2^{m+1}-2)\le p$, [unrestricted](MandelbrotArea/DistortionRecover.lean) proves
+$$
+ \boxed{\displaystyle RJ\,S_m\left(a,\frac{RJ}{CM}\right)\ \le\ G_{p+m}(a,R).}
+$$
+
+* First suppose the disk misses centers of periods through $m$. [Finite matching](MandelbrotArea/DistortionMatch.lean) assigns every marked preimage $z$ of depth $i$ with $CM|z|<RJ$ to a distinct root $y$ of $P_{p+i-1}$ satisfying $J|y-a|\le CM|z|$. Apply the counting argument at each marked distance and use Hall's marriage theorem.
+* [Jensen's formula](MandelbrotArea/DistortionMean.lean) permits the same zero removal as the earlier supremum bound, with the geometric mean on the right. The [preimage product](MandelbrotArea/DistortionFiber.lean) is $2^m\prod|z|=|D_m(a)|$. Substitution gives the [two-circle inequality](MandelbrotArea/DistortionCompare.lean) with no restriction on $m$ beyond $m<p$ in this case.
+* Otherwise shrink to the distance $r$ of a nearest shorter center of period $q\le m$. It is on the smaller circle and contributes at least $\lfloor(p+m)/q\rfloor$ repeated factors to $G_{p+m}$. Each factor grows by $R/r$, by [cap_circuits](MandelbrotArea/DistortionGrowth.lean). There are $2^{m+1}-2$ dynamical factors on the left and one extra radius. The numerical condition ensures the right side grows by at least the required power.
+
+[mean_coverage](MandelbrotArea/DistortionMeanCoverage.lean) therefore needs only
+$$
+ G_{p+m}(a,R)\le B\, S_m\left(a,\frac{B}{CM}\right),\qquad
+ |c-a|\le K R
+$$
+for fixed positive $B,K$ at infinitely many distinct centers, with $m,R$ allowed to vary. Monotonicity forces $RJ\le B$. [mean_sequence](MandelbrotArea/DistortionMeanCoverage.lean) permits $K$ to grow as $\sqrt{j+1}$ along an injective sequence.
+
+## Accounting exactly for all competing centers at a return
+
+Write $a=a_H$ and let $c$ have no attracting cycle. For any $N\ge p$, put $k=\lfloor N/p\rfloor$, $r=N\bmod p$, and $e_G=\lfloor N/p_G\rfloor-\lfloor r/p_G\rfloor$. [whole_identity](MandelbrotArea/DistortionWhole.lean) gives
+$$
+ (|c-a|J)^k |D_r(c)| =
+ |D_N(c)| \prod_{\substack{G\ne H\\p_G\le N}}
+ \left(\frac{|a-a_G|}{|c-a_G|}\right)^{e_G}.
+$$
+Factor each $P_j$ by the centers of period dividing $j+1$ and multiply through time $N$. Remove the factor of order $k$ at $a$. Its leading coefficient contains $D_r(a)$, which cancels by the same factorization through time $r$. This version uses every center through the cutoff and any $H$, with no estimate for distant centers. At a [derivative record](Isolation.md), $|D_N(c)|/|D_r(c)|$ is already bounded by a universal constant. The remaining product can have factors on both sides of one.
+
 ## What still has to be proved
 
-The [return estimates](Packing.md) supply small critical values and bounded dynamical derivatives at the prescribed parameter. The tests above use **nearby centers** and either root counts or circle bounds. Continuity at each fixed time gives no uniform comparison between its available radius and the distance to the required center. A useful next step would be to control the growth of $D_{p+m}$ relative to $D_m(a)$ and the preimage count on disks reaching a fixed fraction of that distance. The [surgery approach](Surgery.md) explores this issue through derivative tails on analytic parameter disks.
+The [return estimates](Packing.md) supply small critical values and bounded dynamical derivatives at the prescribed parameter. The upper comparison uses centers nearby. Continuity at a fixed time gives no uniform comparison between the available radius and the distance to a center. It remains to prove the upper comparison, bound the signed sum of logarithms in the last product, or establish coverage by another argument.

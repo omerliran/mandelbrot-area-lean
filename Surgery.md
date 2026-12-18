@@ -433,6 +433,209 @@ Here are the quantitative and compactness steps.
    Then choose $\eta$ using the terminal estimate at the accuracy
    required for those $N$ backward steps.
 
+## A criterion on any fixed renormalization level
+
+Fix a genuine [`Level c q U W`](MandelbrotArea/Renormalizations.lean),
+write $K$ for its little filled Julia set, and set $x_i(t)=f_t^{iq}(0)$.
+[`Tower.gate`](MandelbrotArea/SurgeryGate.lean) gives $\delta>0$
+such that the $\delta$-neighborhood of $K$ lies in $U$ and
+$$
+  |f_t^r(y)|\ge\delta
+  \quad(0<r<q,\ |t-c|<\delta,\ {\rm dist}(y,K)<\delta).
+$$
+Indeed an intermediate zero on $K$ would place zero in a nontrivial
+overlap of the tiles, forcing $f_c^q(0)=0$. The uniform version follows
+from compactness. Independently, the [tower labels](MandelbrotArea/SurgerySeparation.lean)
+of orbit points distance less than $3\delta$ apart at $c$ agree.
+Thus on any orbit staying within $\delta$ of that at $c$, critical hits
+occur only at times divisible by $q$. A tracked center of period at
+most $n$ has period divisible by $q$.
+
+A [`Frame`](MandelbrotArea/SurgerySplit.lean) of length $m$ at $t$
+requires $|t-c|<\delta$ and only the following return checks,
+$$
+  {\rm dist}(x_i(t),K)<\delta,\qquad |T_{mq,iq}(t)|\le B
+       \quad(0\le i\le m).
+$$
+[`Tower.frequent`](MandelbrotArea/SurgeryReturnFrames.lean)
+proves **unconditionally** that $c$ itself satisfies a fixed bound
+$B$ at arbitrarily large $m$, for this $q$. Round an ordinary derivative
+record down to $m=\lfloor n/q\rfloor$. The lost factors are bounded below
+by $\delta^q$ because no intermediate label is zero.
+Conversely, [`Frame.region`](MandelbrotArea/SurgerySplit.lean)
+bounds every tail of length at most $mq$ by $B/\delta^q$.
+
+[`Tower.return_iff`](MandelbrotArea/SurgeryLanding.lean) proves the
+following equivalence for each fixed level and gate.
+
+* For some $B\ge1$ and $0<s<1$, at arbitrarily large $n$, a univalent
+  $F:\mathbb D\to\Omega_n(B)$ with $F(0)=c$ satisfies $D_n(F(w))=0$
+  at some $|w|<s$.
+* For some $B\ge1$ and $0<s<1$, at arbitrarily large $m$, a univalent
+  $F$ with $F(0)=c$ has the frame property throughout the disk and
+  $x_i(F(w))=0$ at some $1\le i\le m$, $|w|<s$.
+
+The constants can change with the chosen level. The forward direction
+works even without assuming $c\in\partial M$. A disk reaching a center
+must meet the frontier on the path to $c$. A uniform Koebe estimate
+then gives [shrinkage on compact subdisks](MandelbrotArea/SurgeryCrossing.lean).
+The full-orbit estimate puts every return inside the prescribed
+neighborhood of $K$. [`Tower.equivalent`](MandelbrotArea/SurgeryFrameDisk.lean)
+rounds the time down while retaining the center on a smaller disk.
+The reverse direction uses the intermediate-phase bound above.
+At arbitrarily large times this criterion yields coverage by
+[`region_coverage`](MandelbrotArea/SurgeryRegion.lean). Existence of
+the required off-center contact is still open.
+
+## One bound simultaneously for all towers
+
+[`Tower.uniform_frames`](MandelbrotArea/SurgeryUniform.lean) strengthens
+`Tower.frequent`. There is **one absolute** $B\ge1$, independent of $c$,
+$q$ and $\delta$, such that every gate on every fixed level admits
+unboundedly many $m$ with the frame property at $c$ itself. More
+generally, [`Tower.uniform_records`](MandelbrotArea/SurgeryUniform.lean)
+proves for each offset $r\ge0$ that
+$$
+   |T_{mq+r,iq+r}(c)|\le B\quad(0\le i\le m)
+$$
+for arbitrarily large $m$. The times may depend on the offset.
+
+The first input is [`Carve.uniform_return`](MandelbrotArea/UniformReturn.lean).
+Large enough returns sufficiently near zero must have time divisible
+by $q$ by the postcritical partition. Thus all the return copies needed
+in the proof of derivative records can be made at multiples of $q$.
+[`Tower.copies`](MandelbrotArea/SurgeryCopies.lean) proves more. For
+every $\epsilon>0$ and $M$, at unboundedly many $m$,
+$$
+  |x_m(c)|<\epsilon,\quad |D_{mq}(c)|<K,\quad
+  |D_{j+mq}(c)/D_{mq}(c)-D_j(c)|<\epsilon |D_j(c)|\quad(0\le j\le M).
+$$
+The constant $K$ is absolute. This follows by continuity of the
+finite derivative block started at $f_c(x_m(c))$. Apply the copy
+estimate to a minimum over an initial time interval in the chosen
+residue class and take a new minimum farther along that class.
+
+There is also a price bound independent of the tower. For a univalent
+$F$ as in the second criterion above, put $a=F(w)$ and let $p$ be its
+exact period. By [`Frame.divides`](MandelbrotArea/SurgeryLanding.lean),
+$q\mid p$. Then $mq\bmod p$ is a multiple of $q$. A single full-block
+tail at this index suffices. The Koebe estimate places
+$B(a,\kappa(s)|a-c|)$ inside the parameter image, where
+$\kappa(s)=(1-s)^4/64$. Apply the tail estimate to a concentric disk
+of half this radius. [`one_tail`](MandelbrotArea/SurgeryOneTail.lean)
+and [`mobile.price`](MandelbrotArea/SurgeryMobile.lean) yield
+$$
+  |a-c|J(a)\le 2B/\kappa(s).
+$$
+Consequently [`mobile.charts` and `mobile.coverage`](MandelbrotArea/SurgeryMobile.lean)
+allow the tower period $q$ to grow without any lower bound on the
+width $\delta$. They require a contact at each selected period by
+radius $s<1$ with $B$ uniform.
+
+## One scalar derivative suffices for orbit continuity
+
+The conclusion about all critical phases admits a stronger form.
+[`Slope.variation`](MandelbrotArea/SurgeryScalar.lean) needs only
+$|D_n(F(z))|\le B$ throughout $\mathbb D$, $F(0)=c$, and the image
+in a small ball about $c$. The parameter map need only be analytic.
+The same estimate extends through $j=n+L$ for any fixed $L$, after
+choosing the ball small enough. At $c\in\partial M$,
+[`frontier_variation`](MandelbrotArea/SurgeryScalar.lean)
+again removes the small ball requirement for sufficiently large $n$.
+
+Here the key step is pointwise, before introducing a parameter disk.
+For every fixed $B\ge1$ and $K$, [`Slope.all`](MandelbrotArea/SurgeryProlong.lean)
+gives $\eta>0$ such that
+$$
+  |t-c|<\eta,\quad |D_n(t)|\le B
+  \ \Longrightarrow\quad |P_j(t)|<6\quad(0\le j\le n+K).
+$$
+To see the mechanism, suppose $n>0$ and $|P_n(t)|\ge6$. Every earlier
+critical orbit value has modulus at most $|P_n(t)|/2$. Therefore the
+inverse of $f_t^n$ taking $P_n(t)$ to $t$ exists on the ball of this
+radius centered at $P_n(t)$. Its image omits zero. The quarter theorem
+gives [`far_value`](MandelbrotArea/SurgeryEscapeLift.lean),
+$|P_n(t)|\le8|t||D_n(t)|$. The image also contains a ball about $t$
+of radius $3/(4B)$ if $|D_n(t)|\le B$. But at $c$ there is a dynamical
+point arbitrarily close to $c$ escaping beyond $40B$. It escapes
+uniformly for all nearby parameters. For $|t|\le3$ the pullback
+forces this same point to have $n$th image of modulus below $40B$,
+an impossibility for large $n$. This is
+[`Slope.nearby`](MandelbrotArea/SurgeryDelay.lean).
+Repeat for the next iterate with bound $12B$ and absorb the finite
+initial interval by continuity. This pointwise result followed by
+the uniform escaping-target argument controls the entire orbit on
+a compact parameter subdisk.
+
+## Following a return all the way to a center or a width obstruction
+
+A fixed level $f_c^q:U\to W$ persists in a useful form.
+[`Perturb.persists`](MandelbrotArea/SurgeryPersist.lean)
+finds a single open $S$ containing the old little filled Julia set
+with $\overline S\subset U$. For every $|t-c|<\eta$ the actual
+polynomial $f_t^q:S\to D_t$ is quadratic-like,
+$\overline U\subset D_t$. Start from the original source chart
+$\phi$ and write $g(z^2)=f_c(\phi(z))$. The new target chart on a
+smaller disk is $w\mapsto f_t^{q-1}(g(w)+t-c)$.
+[`Perturb.injective`](MandelbrotArea/SurgeryMovedInjective.lean)
+uses compactness to exclude antipodal pairs at every intermediate
+stage. The boundary stays outside $\overline U$.
+[`Perturb.restriction`](MandelbrotArea/SurgeryRestriction.lean)
+proves properness in these coordinates.
+
+Write $x_i(t)=f_t^{iq}(0)$. On **any connected parameter set** $E$
+containing $c$ in this neighborhood, if $x_m(E)\subset U$ then
+$x_i(E)\subset S$ for every $i<m$. Indeed, properness excludes
+$x_i(E)$ crossing $\partial S$ when $x_{i+1}(E)\subset U$.
+[`Perturb.Fixed.no_exit`](MandelbrotArea/SurgeryNoExit.lean)
+applies inductively without any assumption about orbit variation
+inside $E$. At a zero of $x_m$ this produces a genuine level of the
+new parameter. The center period $p$ satisfies $q\mid p\mid mq$
+by [`Terminal.Trace.contact`](MandelbrotArea/SurgeryContact.lean).
+
+Here is the exact parameter-plane alternative.
+Take $x_m(c)$ small enough that the disk of this radius about zero
+lies in $U$. Prescribe $L>0$ and an open neighborhood
+$K\subset B(c,\eta)$ with $|D_{mq}|\le B$ there, $B\ge1$.
+[`Terminal.lift_width`](MandelbrotArea/SurgeryLiftWidth.lean)
+finds a compact connected $E\subset K$, $c\in E$, such that
+$$
+ x_m(E)\subset[x_m(c),0],\qquad
+ x_i(E)\subset S\ (i<m),\qquad
+ B(t,|t-c|/L)\subset K\quad(t\in E).
+$$
+The lift either contains a zero $a$ of $x_m$ or reaches a point
+$t$ where the displayed ball touches the complement of $K$.
+To see this, restrict to $|t-c|<L\,d(t,K^c)$ and lift the
+closed line segment in the component of $c$. Any relatively clopen
+neighborhood of $c$ in its compact preimage that misses the
+parameter frontier has relatively open and closed image in the
+target by the open mapping theorem. It must attain zero. Intersecting
+these neighborhoods gives [`Terminal.lift`](MandelbrotArea/SurgeryClopen.lean).
+This is a connected lift. A single continuous inverse branch is
+unnecessary.
+
+In the zero case [`Terminal.Trace.chart`](MandelbrotArea/SurgeryTraceChart.lean)
+constructs an actual affine chart with
+$|a-c|J\le2BL$, inner radius $1/(8BL)$ and integral $16\pi$.
+This requires control of $D_{mq}$ only in the single ball at $a$.
+
+In particular [`Terminal.recurrent_passages`](MandelbrotArea/SurgeryPassages.lean)
+gives an absolute $A\ge1$. Suppose an infinitely renormalizable $c$
+fails coverage. For every $B\ge A$ and $L>0$, every sufficiently
+high level has a fixed $S,\eta$ as above, with arbitrarily late $m$
+where $|x_m(c)|$ is arbitrarily small, $|D_{mq}(c)|<A$ and the
+following holds **simultaneously for all** $0<r\le\eta$.
+Take $K=B(c,r)\cap\{|D_{mq}|<B\}$. The connected lift has no zero
+and reaches $t$ with some $z$ satisfying
+$$
+ 0<|t-c|=L|z-t|,\qquad |z-c|\le r,\quad |D_{mq}(z)|\le B,
+ \qquad |z-c|=r\quad\text{or}\quad |D_{mq}(z)|=B.
+$$
+Ruling out these contacts for some fixed $B,L$ at arbitrarily
+high levels would yield coverage. Compactness alone permits both
+boundary contacts.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

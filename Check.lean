@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FatouCore
+import MandelbrotArea.RadialSumMoments
+import MandelbrotArea.DistortionWhole
+import MandelbrotArea.FatouUniform
+import MandelbrotArea.RimReturnEarly
+import MandelbrotArea.RimReturnStop
+import MandelbrotArea.RadialSumCorrected
+import MandelbrotArea.SurgeryPassages
 import MandelbrotArea.DistortionGain
 import MandelbrotArea.SurgeryPolynomial
 import MandelbrotArea.RimReturnProduct
@@ -43,6 +51,35 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Recurrence.Fatou.residual_eq_recurrent
+#check Periods.Renorm.Recurrence.Fatou.interior_recurrent
+#check Periods.Renorm.Recurrence.Fatou.core_iff
+#check Periods.Renorm.Recurrence.Fatou.interior_core_eq
+#check Periods.exceptional_eq_core
+#check Periods.exceptional_null_split
+#check Periods.Renorm.Recurrence.nonrecurrent_null
+#check Periods.RadialSum.shell_one_recurrence
+#check Periods.RadialSum.velocity_moment_critical
+#check Periods.RadialSum.velocity_conj_moment_vanish
+#check Periods.Distortion.match_all
+#check Periods.Distortion.spatial_mean
+#check Periods.Distortion.unrestricted
+#check Periods.Distortion.mean_coverage
+#check Periods.Distortion.whole_identity
+#check Periods.Distortion.whole_record
+#check Periods.Renorm.Recurrence.Fatou.on_julia
+#check Periods.Renorm.Recurrence.Fatou.nonrecurrent_null
+#check Periods.Renorm.Recurrence.Fatou.area_recurrence
+#check Periods.Renorm.Recurrence.Fatou.quantitative
+#check Periods.Renorm.Recurrence.Fatou.ample
+#check Periods.Ramified.Landing.FullPull.Missing.level_early
+#check Periods.Ramified.Landing.FullPull.coverage_of_early_gap
+#check Periods.Surgery.Terminal.recurrent_passages
+#check Periods.RadialSum.Affine.finite_part
+#check Periods.RadialSum.Affine.unweighted
+#check Periods.RadialSum.Affine.cubic_defect
+#check Periods.RadialSum.Affine.corrected_sum
+#check Rigidity.Segment.Inverse.Chain.stop_at
 #check Periods.Distortion.finite_zero
 #check Periods.Distortion.two_graphs
 #check Periods.Distortion.sign_count
@@ -78,6 +115,35 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Recurrence.Fatou.residual_eq_recurrent
+#print axioms Periods.Renorm.Recurrence.Fatou.interior_recurrent
+#print axioms Periods.Renorm.Recurrence.Fatou.core_iff
+#print axioms Periods.Renorm.Recurrence.Fatou.interior_core_eq
+#print axioms Periods.exceptional_eq_core
+#print axioms Periods.exceptional_null_split
+#print axioms Periods.Renorm.Recurrence.nonrecurrent_null
+#print axioms Periods.RadialSum.shell_one_recurrence
+#print axioms Periods.RadialSum.velocity_moment_critical
+#print axioms Periods.RadialSum.velocity_conj_moment_vanish
+#print axioms Periods.Distortion.match_all
+#print axioms Periods.Distortion.spatial_mean
+#print axioms Periods.Distortion.unrestricted
+#print axioms Periods.Distortion.mean_coverage
+#print axioms Periods.Distortion.whole_identity
+#print axioms Periods.Distortion.whole_record
+#print axioms Periods.Renorm.Recurrence.Fatou.on_julia
+#print axioms Periods.Renorm.Recurrence.Fatou.nonrecurrent_null
+#print axioms Periods.Renorm.Recurrence.Fatou.area_recurrence
+#print axioms Periods.Renorm.Recurrence.Fatou.quantitative
+#print axioms Periods.Renorm.Recurrence.Fatou.ample
+#print axioms Periods.Ramified.Landing.FullPull.Missing.level_early
+#print axioms Periods.Ramified.Landing.FullPull.coverage_of_early_gap
+#print axioms Periods.Surgery.Terminal.recurrent_passages
+#print axioms Periods.RadialSum.Affine.finite_part
+#print axioms Periods.RadialSum.Affine.unweighted
+#print axioms Periods.RadialSum.Affine.cubic_defect
+#print axioms Periods.RadialSum.Affine.corrected_sum
+#print axioms Rigidity.Segment.Inverse.Chain.stop_at
 #print axioms Periods.Distortion.finite_zero
 #print axioms Periods.Distortion.two_graphs
 #print axioms Periods.Distortion.sign_count

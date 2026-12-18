@@ -7,22 +7,20 @@ import MandelbrotArea.ClockCoverage
 import MandelbrotArea.CriticalRank
 import MandelbrotArea.DirectBoundary
 import MandelbrotArea.DiskJetOscillation
-import MandelbrotArea.DistortionGain
 import MandelbrotArea.DistortionRim
 import MandelbrotArea.DistortionSurgery
+import MandelbrotArea.DistortionWhole
 import MandelbrotArea.DoubleCoverage
 import MandelbrotArea.Dyadic
 import MandelbrotArea.EscapeWindow
 import MandelbrotArea.ExceptionalIntegral
-import MandelbrotArea.ExceptionalReduction
+import MandelbrotArea.FatouCore
 import MandelbrotArea.GenericCoverage
 import MandelbrotArea.HankelEndpoint
 import MandelbrotArea.HeightAreas
 import MandelbrotArea.InfiniteSatellites
 import MandelbrotArea.LauricellaRadial
 import MandelbrotArea.MissedReturns
-import MandelbrotArea.NonrecurrentNull
-import MandelbrotArea.OpenExceptions
 import MandelbrotArea.OptimalSublevel
 import MandelbrotArea.PairedCoverage
 import MandelbrotArea.PeerExtraction
@@ -34,10 +32,7 @@ import MandelbrotArea.PushRealCoverage
 import MandelbrotArea.PushRealPolynomial
 import MandelbrotArea.PushRingPowers
 import MandelbrotArea.QuarticEquation
-import MandelbrotArea.RadialSumComposite
-import MandelbrotArea.RadialSumEven
-import MandelbrotArea.RadialSumIndependent
-import MandelbrotArea.RadialSumMoments
+import MandelbrotArea.RadialSumEnergy
 import MandelbrotArea.RadicalLength
 import MandelbrotArea.RealAnyGap
 import MandelbrotArea.RealFixedGap
@@ -47,8 +42,8 @@ import MandelbrotArea.RecoverCutoff
 import MandelbrotArea.RelativeGeneric
 import MandelbrotArea.Remainder
 import MandelbrotArea.RenormCover
-import MandelbrotArea.RimReturnCoefficients
-import MandelbrotArea.RimReturnProduct
+import MandelbrotArea.RimReturnAngular
+import MandelbrotArea.RimReturnStop
 import MandelbrotArea.SatelliteBudget
 import MandelbrotArea.SingleDifferential
 import MandelbrotArea.SingleScale
@@ -56,11 +51,10 @@ import MandelbrotArea.SmallReturn
 import MandelbrotArea.SparseRuns
 import MandelbrotArea.SquareRadial
 import MandelbrotArea.SummableLevels
-import MandelbrotArea.SurgeryBlocks
+import MandelbrotArea.SurgeryDeepTube
 import MandelbrotArea.TargetDensity
 import MandelbrotArea.TerminalCoverage
 import MandelbrotArea.ThirdBoundary
-import MandelbrotArea.ThirdMoment
 import MandelbrotArea.TipCoverage
 import MandelbrotArea.TransportCoverage
 import MandelbrotArea.TreeFilterCount
@@ -88,5 +82,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 2240 do throwError "Expected 2240 project modules, checked {found}"
+  unless found == 2357 do throwError "Expected 2357 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

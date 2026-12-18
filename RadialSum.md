@@ -17,6 +17,126 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Closed evaluation of the affine contribution at every depth
+
+There is an exact separation using Apéry's constant $\zeta(3)$ and
+$\zeta(4)=\pi^4/90$. It uses the contact identity between a component
+and every satellite attached to it. The Lean namespace here is `Affine`.
+
+For a component $U$ write $g_U(z)=\sum_{n\ge0}b_{U,n}z^n$ for its
+inverse multiplier, and use the nonlinear part
+$$
+ N_U(w)=\pi\sum_{n\ge2}n|b_{U,n}|^2
+ -\pi\operatorname{Re}\left[
+ (g'_U(w)-g'_U(0))\overline{(g'_U(w)+g'_U(0))}\right].
+$$
+Each term involves order at least two, either explicitly or through
+the derivative difference. In particular $N_U$ vanishes for an affine chart.
+[nonlinear_eq](MandelbrotArea/RadialSumNonlinear.lean) gives
+$N_U(w)=|U|-\pi|g'_U(w)|^2$.
+
+For the main cardioid $U_0$ put $E_{U_0}=0$. For $V\ne U_0$ put
+$$
+ E_V=N_V(1)-
+ \begin{cases}
+ q^{-4}N_U(w)&\text{if }V\text{ is attached to }U\ne U_0
+               \text{ at }w\text{ of order }q>1,\\
+ 0&\text{otherwise.}
+ \end{cases}
+$$
+[correction_total](MandelbrotArea/RadialSumNonlinear.lean) proves
+absolute summability of these **paired** corrections.
+[finite_part and unweighted](MandelbrotArea/RadialSumLinearPart.lean) give
+$$
+ \boxed{\displaystyle
+ -\frac12\sum_{|w|=1}R(w)=|H|
+ =\frac{3\pi}{8}+
+ \frac{\pi(\zeta(3)-1)}{2(2\zeta(4)-\zeta(3))}
+ +\frac{\zeta(4)}{2\zeta(4)-\zeta(3)}\sum_V E_V .}
+$$
+Thus the main chart and the terms coming solely from affine dependence
+are summed in closed form through the whole satellite tree. The first
+two terms are about $1.50782265774$. This is the value of the displayed
+finite part alone. There is no estimate on the sign or size of the full
+correction here.
+
+### Why the zeta values occur
+
+Over nontrivial roots of unity write $q(w)=\operatorname{ord}(w)$ and
+use each distinct root once. Then
+$$
+ \kappa=\sum_w q(w)^{-4}=\frac{\zeta(3)-\zeta(4)}{\zeta(4)}<1,\qquad
+ \tau=\sum_w \frac{|1-w|^2}{4q(w)^4}=\frac{\zeta(3)-1}{2\zeta(4)}.
+$$
+To verify these sums count a root at every multiple of its order with
+weight $m^{-4}$, introducing the common factor $\zeta(4)$ by
+[primitive_filter](MandelbrotArea/RadialSumApery.lean). At each $m>1$
+the count is $m-1$ and the sum of $|1-w|^2/4$ is $m/2$ by finite
+Fourier orthogonality. See [weights and slopes](MandelbrotArea/RadialSumAngles.lean).
+
+Each such $w$ determines a child $V$ of any parent $U$, with
+$$
+ \pi|g'_V(1)|^2 = q(w)^{-4}\pi|g'_U(w)|^2 .
+$$
+The [parent and angle are unique](MandelbrotArea/RadialSumTangent.lean).
+Every chart with nonzero $g'_V(1)$ has this form. For $U_0$ the
+derivative equals $(1-w)/2$. Hence the sum over the tangent disk
+areas of all its direct children is exactly $\pi\tau$.
+
+For a child $V$ whose parent $U$ differs from $U_0$, cancellation
+in $E_V$ gives $|V|-q(w)^{-4}|U|$. These inherited terms have total
+$\kappa(|H|-3\pi/8)$. For a child of $U_0$ the subtraction instead
+uses the exact tangent disk area above. A primitive component other
+than $U_0$ contributes $E_V=|V|$. [inherited_total](MandelbrotArea/RadialSumTransfer.lean)
+therefore gives
+$$
+ \sum_V E_V=(1-\kappa)(|H|-3\pi/8)-\pi\tau .
+$$
+Both the total area and the total inherited amount are finite, which
+proves absolute convergence without assuming that the two derivative
+terms in the definition of $E_V$ have separately summable absolute values.
+
+### The first nonzero correction
+
+Write $E_p=\sum_{U:\,\operatorname{period}(U)=p}E_U$. Uniqueness of
+the parent and the prime divisor test give
+[prime_correction](MandelbrotArea/RadialSumPrimeBalance.lean)
+$$
+ E_p=A_p-\frac{\pi}{2p^3}\qquad(p\text{ prime}).
+$$
+In particular $E_2=0$. At the next period, [cubic_defect](MandelbrotArea/RadialSumCubicDefect.lean)
+proves the strict estimate
+$$
+ E_3=A_3-\frac{\pi}{54}<-\frac{\pi}{15000}.
+$$
+The test is entirely rational after removing the common factor $\pi$.
+For [the three labels](MandelbrotArea/CubicRoots.lean) the center slope
+$u=g'_U(0)$ satisfies $11776u^3+104u=1$. A real root label exists by
+the intermediate value theorem, and its slope has absolute value at most
+$1/104$. For a nonreal slope $u=x+iy$,
+$$
+ 11776y^2=35328x^2+104,\qquad x(94208x^2+208)=-1 .
+$$
+Consequently [every slope](MandelbrotArea/RadialSumCubicSlope.lean)
+has absolute value at most $189/2000$. Combine these with the
+[coefficient bounds through order four](MandelbrotArea/RadialSumCubicBounds.lean)
+and the [geometric tail](MandelbrotArea/CubicTail.lean).
+
+For $C$ the finite part in the boxed formula, define
+$$
+ C_3=C+\frac{\zeta(4)}{2\zeta(4)-\zeta(3)}
+     \left(A_3-\frac{\pi}{54}\right).
+$$
+Here $A_3$ is the [finite special-function expression](MandelbrotArea/ThirdMoment.lean).
+[corrected_lt and corrected_sum](MandelbrotArea/RadialSumCorrected.lean)
+prove $C_3<C$ and
+$$
+ -\tfrac12\sum_w R(w)=C_3+
+ \frac{\zeta(4)}{2\zeta(4)-\zeta(3)}\sum_{p\ge4}E_p .
+$$
+The [numerical cross-check for $A_3$](AtOne.md) gives $C_3\approx1.50598403351$.
+No conclusion about the total sign of the corrections follows from $E_3<0$.
+
 ## A formula using only two integer polynomials
 
 A particularly simple sequence uses neither the choice of primes
@@ -142,6 +262,77 @@ The first inequality uses $k\le m$ and $i\ge1$ in the exponential
 weight. The second uses $\log16>2$ and the main cardioid
 $T_1\subseteq T_m$ of area $3\pi/8$. This deficit absorbs the entire
 quadrature error.
+
+### Every direction is visible in the same data
+
+For $|w|=1$, let
+$$
+ C_N(w)=\frac1N\sum_{m=0}^{N-1}D_m\bar w^m,\qquad
+ I(w)=\sum_{p:\,w^p=1}\frac{A_p}{p}.
+$$
+Here $D_0=0$, and the series for $I$ uses $p\ge1$.
+[listen_limit and all_radii](MandelbrotArea/RadialSumExtract.lean) prove
+$$
+ \lim_N C_N(w)=\frac{2\log16}{\pi}I(w),\qquad
+ R(w)=\frac{\pi}{\log16}\lim_N(C_N(w)-C_N(w^2)).
+$$
+In fact $|T_m|=\sum_z I(z)z^m$ for $m>0$ by the finite root filter.
+The sum is absolutely convergent and $\sum_z I(z)=|H|$
+by [expansion and intensity_total](MandelbrotArea/RadialSumTones.lean).
+[Frequency extraction](MandelbrotArea/RadialSumFourier.lean) uses
+the Cesàro mean of $(z\bar w)^m$ and dominated convergence.
+The replacement of $(2\log16)|T_m|/\pi$ by $D_m$ in this mean
+is valid by the vanishing discrepancy proved above.
+
+There is an obstruction to summing these algebraic numbers by finding
+a linear recurrence. For any finite set $J$ and complex polynomials
+$P_j$, [no_polynomial](MandelbrotArea/RadialSumIndependent.lean) proves
+$$
+ \sum_{j\in J} P_j(m)D_{m+j}\longrightarrow0
+ \quad\Longrightarrow\quad \forall j\in J,\ P_j=0.
+$$
+After dividing by the largest power of $m$, write $b_j$ for the limit
+of the normalized coefficient at each shift. The shifted Fourier
+means show that $\sum_j b_j w^j=0$ at every root of unity, since
+$I(w)>0$ at each one. Infinitely many zeros force all $b_j$ to vanish.
+This contradicts the choice of the degree for any nontrivial relation.
+
+### Nonlinear recurrences face the same obstruction
+
+For distinct nonnegative shifts $J_i$ let $x_m=(D_{m+J_i})_i$.
+If $G_0,\ldots,G_d$ are real analytic on the entire coordinate space,
+[no_analytic_recurrence](MandelbrotArea/RadialSumDifference.lean) proves
+$$
+ \sum_{k=0}^d m^k G_k(x_m)\longrightarrow 0
+ \quad\Longrightarrow\quad G_0=\dots=G_d=0.
+$$
+In particular no fixed finite polynomial recurrence can generate
+$D_m$, even after discarding finitely many terms.
+
+For the proof write $v(a)=(2\log16)|T_a|/\pi$. Call a positive integer
+tuple $(a_i)_i$ attained if along some $m\to\infty$, the divisibility
+pattern of each $m+J_i$ eventually agrees with that of $a_i$ at every
+fixed positive divisor. Such a sequence gives $x_m\to(v(a_i))_i$ by
+[Attained.limit](MandelbrotArea/RadialSumAccumulation.lean). Dividing
+by $m^d$ shows that $G_d$ vanishes at every such vector.
+
+* The tuple $a_i=1+J_i$ is attained along $m=n!+1$.
+* For any sufficiently large prime $q$, multiply just one entry
+  $a_j$ by $q$. The new tuple remains attained. To preserve all
+  divisibility tests prime to $q$, keep the old residue modulo the
+  product of the numbers through $n$ prime to $q$. Also impose
+  $m+J_j\equiv q\pmod{q^2}$. The Chinese remainder theorem allows
+  both conditions, and $q$ can divide no other $m+J_i$.
+  See [enlarge](MandelbrotArea/RadialSumResidue.lean).
+* As these primes tend to infinity, $v(a_jq)\to v(a_j)$.
+  The additional exact-period layer of period $a_jq$ has positive
+  area, so each value is strictly larger. By one-variable analytic
+  uniqueness $G_d$ still vanishes if this coordinate is changed
+  arbitrarily. [propagate](MandelbrotArea/RadialSumRigidity.lean)
+  repeats this argument until every coordinate is free.
+
+Now descend on the degree. This rules out a family of strategies
+for summing $D_m$. It leaves open a closed form for its supremum.
 
 ## One fixed multiplier in every prime-period component
 
@@ -374,7 +565,8 @@ depth exists. It supplies no optimized numerical implementation.
 
 ## Actionable gaps
 
-The principal unresolved task is evaluation of the resulting limit.
+The principal unresolved task is a finite evaluation of the paired nonlinear
+corrections above, or equivalently the polynomial supremum.
 The certified error controls quadrature through $N$ and leaves the
 area tail open. Summing all incoming velocities first would require
 controlling the divergence exhibited by the prime-period terms.
