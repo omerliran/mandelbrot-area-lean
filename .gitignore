@@ -5,3 +5,4 @@
 *.ir
 *.ir.sig
 __pycache__/
+/standalone/.lake/

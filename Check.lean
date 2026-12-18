@@ -7,10 +7,55 @@ import MandelbrotArea.Remainder
 import MandelbrotArea.Targets
 import MandelbrotArea.Link
 import MandelbrotArea.Synthesis
+import MandelbrotArea.DistortionSurgery
+import MandelbrotArea.DistortionRim
+import MandelbrotArea.SurgeryFractional
+import MandelbrotArea.RimReturnCoverage
+import MandelbrotArea.RadialSumRemote
 meta import MandelbrotArea.Coefficients
 meta import MandelbrotArea.Arithmetic
 
 open MandelbrotArea
+
+/- Verified comparisons, return data and remaining hypotheses. -/
+#check Periods.Distortion.Regular.area
+#check Periods.Distortion.Payment.threshold
+#check Periods.Distortion.Payment.area_threshold
+#check Periods.Distortion.logarithmic
+#check Periods.Distortion.decay
+#check Periods.Distortion.decay_radius
+#check Periods.Distortion.small_cost
+#check Periods.Distortion.critical_rim
+#check Periods.Distortion.charged_coverage
+#check Periods.Distortion.gap
+#check Periods.Surgery.available
+#check Periods.Surgery.allowances
+#check Periods.Surgery.fractional
+#check Periods.Ramified.Landing.FullPull.failure_cases
+#check Periods.Ramified.Landing.FullPull.coverage_of_level_gap
+#check Periods.RadialSum.prime
+#check Periods.RadialSum.sample_cancellation
+#check Periods.RadialSum.unweighted_roots
+#check Periods.RadialSum.algebraic
+#print axioms Periods.Distortion.Regular.area
+#print axioms Periods.Distortion.Payment.threshold
+#print axioms Periods.Distortion.Payment.area_threshold
+#print axioms Periods.Distortion.logarithmic
+#print axioms Periods.Distortion.decay
+#print axioms Periods.Distortion.decay_radius
+#print axioms Periods.Distortion.small_cost
+#print axioms Periods.Distortion.critical_rim
+#print axioms Periods.Distortion.charged_coverage
+#print axioms Periods.Distortion.gap
+#print axioms Periods.Surgery.available
+#print axioms Periods.Surgery.allowances
+#print axioms Periods.Surgery.fractional
+#print axioms Periods.Ramified.Landing.FullPull.failure_cases
+#print axioms Periods.Ramified.Landing.FullPull.coverage_of_level_gap
+#print axioms Periods.RadialSum.prime
+#print axioms Periods.RadialSum.sample_cancellation
+#print axioms Periods.RadialSum.unweighted_roots
+#print axioms Periods.RadialSum.algebraic
 
 #check b_correct
 #check area_exact

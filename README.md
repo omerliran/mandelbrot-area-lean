@@ -4,6 +4,8 @@
 
 Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swarm](https://sciencejournal.ai/swarm/swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e). The four working areas are [exceptional area](Progress.md), [dynamical packing](Surgery.md), [inverse recurrence](RimReturn.md), and [radial evaluation](RadialSum.md). The [integrated distortion implication](MandelbrotArea/DistortionCoverage.lean) is proved, with the remaining [dynamical hypothesis](MandelbrotArea/DistortionSurgery.lean) explicit.
 
+For the new [cost and disk estimates](Distortion.md), the [standalone Lean file](standalone/Comparison.lean) checks the analytic comparison with Mathlib alone. The full project checks the dynamical application. The [swarm subgoal](https://sciencejournal.ai/swarm/goal/goal:23fef6bc5b6c1ab806c9e4946d94540d09faed721ccc002c80d90788322e698f/discussion) separates the conditional comparison from the unsolved construction of parameter maps.
+
 ## An unconditional area identity
 
 For $f_c(z)=z^2+c$, let $M$ be the set of complex parameters $c$ for which
@@ -174,7 +176,7 @@ lake env leanchecker --verbose MandelbrotArea
 ```
 
 [Check.lean](Check.lean) prints the statements and axiom dependencies
-of 181 theorems. It checks the first eight coefficients, their partial
+of selected theorems across the research program. It checks the first eight coefficients, their partial
 sum and three rational cell tests by kernel reduction. It also prints
 twelve coefficients and eight denominator exponents.
 The expected axioms are

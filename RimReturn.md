@@ -133,11 +133,106 @@ Thus the derivative at zero in unit disk coordinates is $o(L^2)$.
 [`slope_inside`](MandelbrotArea/RimReturnExpansion.lean) propagates
 this to the marked point, proving the claim.
 
-## Remaining work
+There is a more general derivative estimate. Choose $0<\kappa\le\beta<1<A$
+and $C\ge\beta$. It suffices to have
+$
+  |x-c|\le (C L)^2,\qquad |f^m(x)|\le\beta L,\qquad
+  |f^j(x)|\in[\kappa L,\beta L]\cup[AL,\infty)\quad(0\le j<m).
+$
+Again $L\,|(f^m)'(x)|\to\infty$ uniformly.
+There is no bound on the number of visits to the inner interval.
+[`Missing.product`](MandelbrotArea/RimReturnProduct.lean)
+cuts the orbit at each such visit. The step through $y$ in the inner
+interval has derivative at least $2\kappa L$ in modulus. Its image
+satisfies the same starting condition, so the derivative of each
+following block exceeds $1/(2\kappa L)$ for all sufficiently small $L$.
 
-The estimates are conditional on `Missing c`. Two different obstacles
-remain. Can the earlier points on the common inverse orbit be shown
-incompatible with a first wide pullback at arbitrarily small scales?
-And in the presence of bounded comparable landings, can one exclude
-the [simultaneous obstructions to parameter continuation](Landing.md)?
-Neither implication is assumed by these proofs.
+## Whole pullbacks and filled sets
+
+The preceding inverse-orbit condition has a stronger geometric
+consequence. Fix $1<A<B$, $C>0$ and $\epsilon,\kappa>0$. For all
+sufficiently small $R>0$, consider **any connected** $S$ containing $c$
+with some pair at distance at least $\kappa R^2$ and
+$f^m(S)\subseteq\overline B(0,R)$. Write $T_i=f^i(S)$.
+[`Missing.synchronized`](MandelbrotArea/RimReturnTrace.lean) gives a
+single $j<m$ such that
+$$
+ T_j\subset\{z:AR<|z|<BR\},\qquad
+ |u-v|<\epsilon R\quad(u,v\in T_j).
+$$
+Moreover, whenever $j\le i<m$ and $T_i$ meets $\overline B(0,CR)$,
+all its points are pairwise closer than $\epsilon R$ too. The final
+image $T_m$ is excluded.
+
+This applies to a stopped inverse over the **whole open disk** of
+radius $d\in[R,LR]$ for fixed $L$, using $d$ as the reference radius.
+It also applies to every sufficiently small level with
+$K=\operatorname{filled}(f^q,U)$ and $R=\max_{x\in K}|x|$. Indeed
+$S=f(K)$ contains $c$ and a point at distance $R^2$ from $c$.
+Therefore one **entire translate** $f^i(K)$, $0<i<q$, is small in
+the stated annulus with the same conclusion for each later translate
+meeting $\overline B(0,CR)$. See
+[`Missing.stop_trace` and `Missing.level_trace`](MandelbrotArea/RimReturnLevel.lean).
+These statements impose no lower bound on the moduli at earlier
+intermediate times.
+
+There is also an ordered version. Choose an arbitrary fixed integer
+$N$. After further shrinking the threshold, the same $S$ has indices
+$$
+ m>j_0>j_1>\cdots>j_{N-1}
+$$
+such that $T_{j_i}$ has all pairwise distances below $\epsilon B^i R$
+and lies in $A B^i R<|z|< B^{i+1}R$ for $0\le i<N$.
+[`Missing.cascade` and `Cascade.times`](MandelbrotArea/RimReturnCascade.lean)
+use induction on the shorter pullback ending at $T_{j_0}$ with radius
+$BR$ and threshold $\kappa/B^2$. No uniformity as $N\to\infty$ is
+claimed.
+
+### Why a single marked orbit suffices
+
+1. In the [first entrance estimate](MandelbrotArea/RimReturnSmall.lean),
+   let $S$ be a connected pullback of a strictly smaller disk and let
+   the marked point belong to $S$. Its branch contains $S$ by openness
+   and compact containment. If **any** point of $S$ lies at distance
+   $O(L^2)$ from $c$, the slope estimate gives $\operatorname{diam} S=o(L^2)$.
+2. Fix $0<\beta<r<1<A$. Suppose a marked orbit ends in $B(0,rL)$,
+   as does the whole connected set, and avoids
+   $\beta L<|z|<A L$ at each preceding step. Use induction on the
+   number of iterates. If the first preceding visit to
+   $\overline B(0,\beta L)$ occurs at $i<m$, apply the induction hypothesis
+   to $T_{i+1}$. It contains a point at distance at most $\beta^2 L^2$
+   from $c$. The bound on its diameter puts $T_i$ in $B(0,rL)$.
+   Apply step 1 to the orbit ending at $i$.
+   This is [`Missing.gap`](MandelbrotArea/RimReturnGap.lean). Consequently
+   every point of a wide pullback must cross each prescribed annulus
+   above its target. See
+   [`Missing.crosses`](MandelbrotArea/RimReturnCrossing.lean)
+   and [`Missing.turn`](MandelbrotArea/RimReturnTurns.lean).
+3. Mark a point, and take its last visit $j<m$ to a slightly narrower
+   annulus. For $j\le i<m$, if $T_i$ meets $\overline B(0,CR)$,
+   then $T_{i+1}$ meets $\overline B(c,C^2R^2)$.
+   Apply step 2 to $T_{i+1}$ with the remainder of the marked orbit.
+   It avoids the narrower annulus, so $T_{i+1}$ has diameter $o(R^2)$.
+   Connectedness gives diameter $o(R)$ for $T_i$ through the quadratic
+   map. In particular the whole $T_j$ lies in the desired annulus.
+   See [`Missing.final_visits`](MandelbrotArea/RimReturnLast.lean).
+
+## What is still needed for coverage
+
+[`failure_cases`](MandelbrotArea/RimReturnCoverage.lean) proves that
+failure of coverage implies either `Missing c` or `PersistentPairs c`.
+In the latter case bounded comparable landings exist with arbitrarily
+small starting point, arbitrarily long prefixes of nearly equal
+continuation radii, and the [simultaneous rival-center conditions](Landing.md).
+Here the comparability constant may be any fixed $B\ge1$.
+
+* To exclude `Missing c` it would suffice to exhibit a fixed annulus
+  and fixed tolerance failing the whole-translate condition on a sequence
+  of levels with $R\to0$. If no such levels are available, the ordered
+  condition on general wide pullbacks or a bounded derivative quotient
+  can be used instead.
+* A sufficient parameter-side result would exclude `PersistentPairs c`
+  on the same class. The exact combinations are `coverage_of_level_gap`,
+  `coverage_of_trace_gap` and `coverage_of_ratio`.
+
+These criteria leave both exclusions open in general.

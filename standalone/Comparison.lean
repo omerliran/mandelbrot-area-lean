@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Complex
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
@@ -27,6 +28,7 @@ public import Mathlib.Algebra.QuadraticDiscriminant
 public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.MeasureTheory.Integral.Average
+public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 
 /-!
 # Integrated distortion on a fixed annulus
@@ -1030,6 +1032,448 @@ public theorem infinite_coverage (finite : ∀ i, volume (regions i) ≠ ∞)
   obtain ⟨r,h,κ,hr,u,H,l,x,m,k⟩ := (e j).property
   exact ⟨r,h,κ,hr,u,H,l,x,m,k.trans (le_add_of_nonneg_right (Real.log_nonneg
     (le_add_of_nonneg_left (Nat.cast_nonneg _))))⟩
+
+end
+end MandelbrotArea.Periods.Distortion
+
+/-!
+# Dilatation under complex rescaling and real-linear composition
+-/
+
+open Set Filter Function Metric MeasureTheory
+open scoped Topology Real ENNReal
+
+namespace MandelbrotArea.Periods.Surgery
+noncomputable section
+
+
+variable {c x y z w v a : ℂ} {n i j k m : ℕ}
+  {r R t b s τ L C P M B A ε δ σ : ℝ} {S U E : Set ℂ}
+  {f g φ ψ : ℂ → ℂ} {κ β : ℂ → ℝ} {h : ℂ ≃ₜ ℂ}
+
+public abbrev PlaneMap := ℂ →L[ℝ] ℂ
+
+/-- The operator inequality also allows a vanishing real differential. -/
+@[expose] public def Dilatation (A : PlaneMap) (B : ℝ) := ‖A‖^2 ≤ B * |A.det|
+
+variable {F G : PlaneMap}
+
+public lemma det_comp (F G : PlaneMap) : (F.comp G).det = F.det * G.det :=
+  LinearMap.det_comp F.toLinearMap G.toLinearMap
+
+public lemma complex_slope {a : ℂ} (d : HasDerivAt f a x) :
+    fderiv ℝ f x = a • ContinuousLinearMap.id ℝ ℂ := by
+  rw [(d.hasFDerivAt.restrictScalars ℝ).fderiv]
+  ext t
+  simp [mul_comm]
+
+public lemma det_scale (a : ℂ) :
+    (a • ContinuousLinearMap.id ℝ ℂ).det = ‖a‖^2 := by
+  change Algebra.norm ℝ a = ‖a‖^2
+  rw [Algebra.norm_complex_apply, Complex.normSq_eq_norm_sq]
+
+public lemma det_rescale (a : ℂ) (F : PlaneMap) : (a • F).det = ‖a‖^2 * F.det := by
+  have e : a • F = (a • ContinuousLinearMap.id ℝ ℂ).comp F := rfl
+  rw [e,det_comp,det_scale]
+
+public lemma Dilatation.scale (u : Dilatation F B) (a : ℂ) : Dilatation (a • F) B := by
+  unfold Dilatation
+  rw [norm_smul,det_rescale,abs_mul,abs_sq,mul_pow,mul_left_comm B]
+  exact mul_le_mul_of_nonneg_left u (sq_nonneg _)
+
+public lemma scale_iff (e : a ≠ 0) : Dilatation (a • F) B ↔ Dilatation F B := by
+  refine ⟨fun d ↦ ?_,fun d ↦ d.scale _⟩
+  simpa only [inv_smul_smul₀ e] using d.scale a⁻¹
+
+public lemma Dilatation.one : Dilatation (ContinuousLinearMap.id ℝ ℂ) 1 := by
+  simp [Dilatation,ContinuousLinearMap.det]
+
+public lemma Dilatation.holomorphic (d : DifferentiableAt ℂ f x) :
+    Dilatation (fderiv ℝ f x) 1 := by
+  rw [complex_slope d.hasDerivAt]
+  exact one.scale _
+
+public lemma Dilatation.mono (u : Dilatation F B) (l : B ≤ M) :
+    Dilatation F M :=
+  le_trans u (mul_le_mul_of_nonneg_right l (abs_nonneg _))
+
+public lemma Dilatation.comp (u : Dilatation F B) (v : Dilatation G M) :
+    Dilatation (F.comp G) (B*M) := by
+  unfold Dilatation at *
+  refine le_trans (pow_le_pow_left₀ (norm_nonneg _) (F.opNorm_comp_le G) 2) ?_
+  rw [det_comp,abs_mul,mul_pow,mul_mul_mul_comm B M]
+  exact mul_le_mul u v (sq_nonneg _) (le_trans (sq_nonneg _) u)
+
+public lemma Dilatation.compose (d : DifferentiableAt ℝ f (g x))
+    (e : DifferentiableAt ℝ g x)
+    (u : Dilatation (fderiv ℝ f (g x)) B) (v : Dilatation (fderiv ℝ g x) M) :
+    Dilatation (fderiv ℝ (f ∘ g) x) (B*M) := by
+  rw [fderiv_comp x d e]
+  exact u.comp v
+
+end
+end MandelbrotArea.Periods.Surgery
+
+/-!
+# Exact distortion transfer along an implicit parameter mark
+-/
+
+open Set Filter Function Metric MeasureTheory
+open scoped Topology Real ENNReal
+
+namespace MandelbrotArea.Periods.Surgery
+noncomputable section
+
+
+variable {c x y z w v a : ℂ} {n i j k m : ℕ}
+  {r R t b s τ L C P M B A ε δ σ : ℝ} {S U E : Set ℂ}
+  {f g φ ψ : ℂ → ℂ} {κ β : ℂ → ℝ} {h : ℂ ≃ₜ ℂ}
+
+open Asymptotics
+
+variable {F : ℂ × ℂ → ℂ}
+
+/-- Real differential of a slice, with the parameter held fixed. -/
+@[expose] public def slice (F : ℂ × ℂ → ℂ) (t x : ℂ) : PlaneMap :=
+  fderiv ℝ (fun w ↦ F (t,w)) x
+
+/-- A local relation for a continuous parameter selection. Transversality
+is required only at the selected point and only in the complex parameter. -/
+public structure Mark (f : ℂ → ℂ) (x : ℂ) (F : ℂ × ℂ → ℂ) (a : ℂ) : Prop where
+  graph : ∀ᶠ y in 𝓝 x, F (f y,y) = 0
+  joint : DifferentiableAt ℝ F (f x,x)
+  parameter : HasDerivAt (fun t ↦ F (t,x)) a (f x)
+  regular : a ≠ 0
+
+public lemma Mark.differential (g : Mark f x F a) (z w : ℂ) :
+    fderiv ℝ F (f x,x) (z,w) = a*z + slice F (f x) x w := by
+  have b := (g.joint.hasFDerivAt.comp (f x)
+    ((hasFDerivAt_id (𝕜:=ℝ) (f x)).prodMk (hasFDerivAt_const x (f x)))).fderiv
+  have d := (g.joint.hasFDerivAt.comp x
+    ((hasFDerivAt_const (𝕜:=ℝ) (f x) x).prodMk (hasFDerivAt_id x))).fderiv
+  have u := complex_slope g.parameter
+  have e : fderiv ℝ F (f x,x) (z,0) = a*z := by
+    have h := congrArg (fun L : PlaneMap ↦ L z) (b.symm.trans u)
+    simpa using h
+  have h : fderiv ℝ F (f x,x) (0,w) = slice F (f x) x w := by
+    have h := congrArg (fun L : PlaneMap ↦ L w) d.symm
+    simpa [slice,Function.comp_def] using h
+  rw [← e,← h,← map_add]
+  simp
+
+public lemma Mark.error (g : Mark f x F a) (p : ContinuousAt f x) :
+    (fun y ↦ a*(f y-f x) + slice F (f x) x (y-x)) =o[𝓝 x]
+      (fun y ↦ (f y-f x,y-x)) := by
+  have q : Tendsto (fun y ↦ (f y,y)) (𝓝 x) (𝓝 (f x,x)) :=
+    p.prodMk continuousAt_id
+  have e := (g.joint.hasFDerivAt.isLittleO.comp_tendsto q).neg_left
+  refine e.congr' ?_ EventuallyEq.rfl
+  filter_upwards [g.graph] with y hy
+  simp only [comp_apply,hy,g.graph.self_of_nhds,sub_self,zero_sub,neg_neg]
+  exact g.differential _ _
+
+public lemma Mark.bound (g : Mark f x F a) (p : ContinuousAt f x) :
+    (fun y ↦ (f y-f x,y-x)) =O[𝓝 x] (fun y ↦ y-x) := by
+  let A := slice F (f x) x
+  have b := norm_pos_iff.mpr g.regular
+  apply isBigO_iff.mpr
+  refine ⟨1 + 2*‖A‖/‖a‖,?_⟩
+  filter_upwards [(g.error p).def (half_pos b)] with y e
+  simp only [Prod.norm_mk] at e ⊢
+  rcases le_total ‖f y-f x‖ ‖y-x‖ with s|s
+  · rw [max_eq_right s]
+    exact le_mul_of_one_le_left (norm_nonneg _) (by simp; positivity)
+  rw [max_eq_left s] at e ⊢
+  have d := norm_le_norm_sub_add (a * (f y-f x)) (-A (y-x))
+  rw [norm_mul, sub_neg_eq_add, norm_neg] at d
+  have v := d.trans (add_le_add e (A.le_opNorm _))
+  apply le_of_mul_le_mul_left _ b
+  field_simp
+  linarith only [v,mul_nonneg b.le (norm_nonneg (y-x))]
+
+/-- The chosen parameter is differentiable without any regularity of the
+motion away from the graph beyond the derivative at this point. -/
+public theorem Mark.derivative (g : Mark f x F a) (p : ContinuousAt f x) :
+    HasFDerivAt f ((-a⁻¹) • slice F (f x) x) x := by
+  rw [hasFDerivAt_iff_isLittleO]
+  have e := ((g.error p).trans_isBigO (g.bound p)).const_mul_left a⁻¹
+  refine e.congr (fun y ↦ ?_) (fun _ ↦ rfl)
+  rw [mul_add,inv_mul_cancel_left₀ g.regular,smul_apply,
+    smul_eq_mul,neg_mul,sub_neg_eq_add]
+
+/-- No lower bound on the transverse speed enters the distortion. -/
+public theorem Mark.distortion (g : Mark f x F a) (p : ContinuousAt f x) :
+    Dilatation (fderiv ℝ f x) B ↔ Dilatation (slice F (f x) x) B := by
+  rw [(g.derivative p).fderiv]
+  exact scale_iff (neg_ne_zero.mpr (inv_ne_zero g.regular))
+
+end
+end MandelbrotArea.Periods.Surgery
+
+/-!
+# Integrating finite families of charges on the annulus
+-/
+
+open Set Filter Function Metric MeasureTheory
+open scoped Topology Real ENNReal
+
+namespace MandelbrotArea.Periods.Surgery
+noncomputable section
+
+
+variable {c x y z w v a : ℂ} {n i j k m : ℕ}
+  {r R t b s τ L C P M B A ε δ σ : ℝ} {S U E : Set ℂ}
+  {f g φ ψ : ℂ → ℂ} {κ β : ℂ → ℝ} {h : ℂ ≃ₜ ℂ}
+
+open Distortion
+
+public lemma band_small (r : ℝ) : band r ⊆ ball (0 : ℂ) 4 :=
+  fun _ e ↦ mem_ball_zero_iff.mpr e.2
+
+public lemma band_finite (r : ℝ) : volume (band r) ≠ ∞ :=
+  measure_ne_top_of_subset (band_small r) measure_ball_lt_top.ne
+
+public lemma band_area (r : ℝ) : volume.real (band r) ≤ 16 * π := by
+  have p := measureReal_mono (μ:=volume) (band_small r) measure_ball_lt_top.ne
+  rw [ball_area _ (by norm_num)] at p
+  linarith
+
+public structure Estimate (r : ℝ) (κ : ℂ → ℝ) (M : ℝ) : Prop where
+  cost : IntegrableOn κ (band r)
+  nonneg : ∀ᵐ x ∂volume.restrict (band r), 0 ≤ κ x
+  upper : (∫ x in band r, κ x) ≤ M
+
+variable {A₀ : ℕ → ℝ} {W : ℕ → ℂ → ℝ} {I : Finset ℕ}
+
+public lemma Estimate.mono (b : Estimate r κ B) (s : B ≤ M) :
+    Estimate r κ M := ⟨b.cost,b.nonneg,b.upper.trans s⟩
+
+public lemma Estimate.constant (r : ℝ) (e : 0 ≤ B) :
+    Estimate r (fun _ ↦ B) (16 * π * B) := by
+  refine ⟨integrableOn_const (band_finite _),Eventually.of_forall (fun _ ↦ e),?_⟩
+  rw [setIntegral_const,smul_eq_mul]
+  exact mul_le_mul_of_nonneg_right (band_area _) e
+
+public lemma Estimate.mul (b : Estimate r κ B) (p : 0 ≤ t) :
+    Estimate r (fun x ↦ t * κ x) (t*B) := by
+  refine ⟨Integrable.const_mul b.cost _,?_,?_⟩
+  · filter_upwards [b.nonneg] with x e using mul_nonneg p e
+  rw [integral_const_mul]
+  exact mul_le_mul_of_nonneg_left b.upper p
+
+public lemma Estimate.add (b : Estimate r κ B) (q : Estimate r β M) :
+    Estimate r (fun x ↦ κ x + β x) (B+M) := by
+  refine ⟨Integrable.add b.cost q.cost,?_,?_⟩
+  · filter_upwards [b.nonneg,q.nonneg] with x e u using add_nonneg e u
+  rw [integral_add b.cost q.cost]
+  exact add_le_add b.upper q.upper
+
+public lemma Estimate.sum (q : ∀ j ∈ I, Estimate r (W j) (A₀ j)) :
+    Estimate r (fun x ↦ ∑ j ∈ I, W j x) (∑ j ∈ I, A₀ j) := by
+  have a (j) (m : j ∈ I) : Integrable (W j) (volume.restrict (band r)) := (q j m).cost
+  refine ⟨integrable_finsetSum I a,?_,?_⟩
+  · filter_upwards [(eventually_all_finset I).mpr (fun j m ↦ (q j m).nonneg)]
+      with x e using Finset.sum_nonneg e
+  rw [integral_finsetSum I a]
+  exact Finset.sum_le_sum fun j m ↦ (q j m).upper
+
+public lemma Estimate.patch (r : ℝ) (u : MeasurableSet E) (m : volume E ≠ ∞)
+    (t : volume.real E ≤ M) :
+    Estimate r (E.indicator (fun _ ↦ 1)) M := by
+  refine ⟨(integrableOn_const (band_finite _)).indicator u,?_,?_⟩
+  · exact Eventually.of_forall fun x ↦ indicator_nonneg (fun _ _ ↦ zero_le_one) _
+  rw [integral_indicator u,Measure.restrict_restrict u,setIntegral_const,smul_eq_mul,mul_one]
+  exact (measureReal_mono inter_subset_left m).trans t
+
+public lemma Estimate.disk (r : ℝ) (z : ℂ) (e : 0 ≤ s) (p : 0 ≤ t) :
+    Estimate r ((ball z (s*t)).indicator (fun _ ↦ 1)) ((s^2*π)*t^2) := by
+  refine Estimate.patch _ measurableSet_ball measure_ball_lt_top.ne ?_
+  rw [ball_area _ (mul_nonneg e p)]
+  exact le_of_eq (by ring)
+
+
+end
+end MandelbrotArea.Periods.Surgery
+
+/-!
+# A sufficient local condition on implicit parameter charts
+-/
+
+open Set Filter Function Metric MeasureTheory
+open scoped Topology Real ENNReal
+
+namespace MandelbrotArea.Periods.Surgery
+noncomputable section
+
+
+variable {c x y z w v a : ℂ} {n i j k m : ℕ}
+  {r R t b s τ L C P M B A ε δ σ : ℝ} {S U E : Set ℂ}
+  {f g φ ψ : ℂ → ℂ} {κ β : ℂ → ℝ} {h : ℂ ≃ₜ ℂ}
+
+open Distortion
+
+/-- The only Sobolev input on the parameter selection. The a.e. derivative
+and distortion will come from the implicit equation. -/
+public structure Polar (h : ℂ ≃ₜ ℂ) (r : ℝ) : Prop where
+  circles : ∀ᵐ s ∂volume.restrict (Ioo (r/2) 4),
+    AbsolutelyContinuousOnInterval (fun t ↦ h (circleMap 0 s t)) (-π) π
+  rays : ∀ᵐ t ∂volume.restrict (Ioo (-π) π),
+    AbsolutelyContinuousOnInterval (fun s ↦ h (circleMap 0 s t)) (r/2) 4
+
+/-- Piecewise implicit relations are allowed, for instance on lifted sheets. -/
+@[expose] public def Slices (h : ℂ ≃ₜ ℂ) (r : ℝ) (κ : ℂ → ℝ) : Prop :=
+  ∀ᵐ x ∂volume.restrict (band r), ∃ (F : ℂ × ℂ → ℂ) (a : ℂ),
+    Mark h x F a ∧ Dilatation (slice F (h x) x) (κ x)
+
+public theorem Slices.regular (q : Slices h r κ) (p : Polar h r) (m : Estimate r κ M) :
+    Distortion.Regular h r κ := by
+  refine ⟨p.circles,p.rays,?_,m.cost,m.nonneg,?_⟩
+  · filter_upwards [q] with x e
+    obtain ⟨_,_,b,_⟩ := e
+    exact (b.derivative h.continuous.continuousAt).differentiableAt
+  filter_upwards [q] with x e
+  obtain ⟨_,_,b,y⟩ := e
+  exact (b.distortion h.continuous.continuousAt).mpr y
+
+
+end
+end MandelbrotArea.Periods.Surgery
+
+/-!
+# Integrated distortion from two squared packing sums and implicit markings
+-/
+
+open Set Filter Function Metric MeasureTheory
+open scoped Topology Real ENNReal
+
+namespace MandelbrotArea.Periods.Distortion
+noncomputable section
+
+variable {a c z x w : ℂ} {p q r s t u v b d D K L M A B ε : ℝ}
+  {i j n m : ℕ} {κ f g E W : ℂ → ℝ} {h : ℂ ≃ₜ ℂ} {U S : Set ℂ}
+  {F : ℂ → ℂ} {γ : ℝ → ℂ} {φ ψ : ℝ → ℝ}
+
+open Surgery
+
+/-- Prices and two independent area accounts for a finite set of cuts. -/
+public structure Payment (I : Finset ℕ) (P m t a : ℕ → ℝ) (C D : ℝ) : Prop where
+  prices : ∀ j ∈ I, 0 ≤ P j
+  product : ∀ j ∈ I, P j * (a j)^2 = 1024 * m j * t j
+  mass : ∑ j ∈ I, (m j)^2 ≤ C
+  widths : ∑ j ∈ I, (t j)^2 ≤ D
+
+variable {I : Finset ℕ} {P m₀ t₀ a₀ : ℕ → ℝ} {C : ℝ} {w₀ : ℕ → ℂ → ℝ}
+
+public theorem Payment.total (q : Payment I P m₀ t₀ a₀ C D) :
+    ∑ j ∈ I, P j * (a₀ j)^2 ≤ 1024 * √C * √D := by
+  calc
+    _ = 1024 * ∑ j ∈ I, m₀ j * t₀ j := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun j u ↦ (q.product j u).trans (mul_assoc ..)
+    _ ≤ 1024 * (√C * √D) :=
+      mul_le_mul_of_nonneg_left ((Real.sum_mul_le_sqrt_mul_sqrt I m₀ t₀).trans
+        (mul_le_mul (Real.sqrt_le_sqrt q.mass) (Real.sqrt_le_sqrt q.widths)
+          (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))) (by norm_num)
+    _ = _ := (mul_assoc ..).symm
+
+public lemma Payment.estimate (q : Payment I P m₀ t₀ a₀ C D) (b : 0 ≤ B) (y : 0 ≤ A)
+    (e : ∀ j ∈ I, Estimate r (w₀ j) (A*(a₀ j)^2)) :
+    Estimate r (fun x ↦ B + ∑ j ∈ I, P j * w₀ j x) (16*π*B + A*(1024*√C*√D)) := by
+  have u := Estimate.sum (I:=I) (W:=fun j x ↦ P j * w₀ j x) (A₀:=fun j ↦ P j*(A*(a₀ j)^2))
+    (fun j d ↦ (e j d).mul (q.prices j d))
+  refine ((Estimate.constant r b).add u).mono (add_le_add_right ?_ _)
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left q.total y)
+  rw [Finset.mul_sum]
+  exact Finset.sum_le_sum fun j _ ↦ (mul_left_comm _ _ _).le
+
+/-- The separate implicit equations are local and may depend on the point.
+The prices multiply measurable profiles. The profiles may overlap. -/
+public theorem Payment.area (q : Payment I P m₀ t₀ a₀ C D)
+    (b : 0 ≤ B) (y : 0 ≤ A) (hr : 0 < r) (hr' : r ≤ 1)
+    (e : ∀ j ∈ I, Estimate r (w₀ j) (A*(a₀ j)^2))
+    (ac : Surgery.Polar h r)
+    (mark : Surgery.Slices h r (fun x ↦ B + ∑ j ∈ I, P j * w₀ j x))
+    (hx : ‖x‖ ≤ 2) (sub : MapsTo h (ball 0 r) U) (fin : volume U ≠ ∞) :
+    dist (h x) (h 0)^2 * π ≤
+      Real.exp (rate r * (16*π*B + A*(1024*√C*√D))) * volume.real U := by
+  have g := q.estimate b y e
+  exact ((mark.regular ac g).area hr hr' hx sub fin).trans
+    (mul_le_mul_of_nonneg_right (Real.exp_monotone
+      (mul_le_mul_of_nonneg_left g.upper (rate_pos hr).le)) measureReal_nonneg)
+
+/-- If the normalized final conformal radius is y, the spent target area and
+the loss at the origin bound each other in the following directions. -/
+public structure Retained (I : Finset ℕ) (P a : ℕ → ℝ) (L D y : ℝ) : Prop where
+  large : ∀ j ∈ I, L ≤ P j
+  final : D + y^2 ≤ 1024^2
+  loss : 1024 - y ≤ 2048 * ∑ j ∈ I, a j ^ 2
+
+variable {y : ℝ}
+
+public lemma Retained.control (r : Retained I P a₀ L D y) :
+    L * (∑ j ∈ I, a₀ j ^ 2) ≤ ∑ j ∈ I, P j * (a₀ j)^2 := by
+  rw [Finset.mul_sum]
+  exact Finset.sum_le_sum fun j v ↦ mul_le_mul_of_nonneg_right (r.large j v) (sq_nonneg _)
+
+/-- The price-weighted total is O(1/L), with no restriction on the number of cuts. -/
+public theorem Payment.threshold (q : Payment I P m₀ t₀ a₀ C D)
+    (r : Retained I P a₀ L D y) (l : 0 < L) :
+    L * (∑ j ∈ I, P j * (a₀ j)^2) ≤ 2^42 * C := by
+  have k : 0 ≤ C := le_trans (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _) q.mass
+  let T := ∑ j ∈ I, P j * (a₀ j)^2
+  have w : T = 1024 * ∑ j ∈ I, m₀ j * t₀ j := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j u ↦ (q.product j u).trans (mul_assoc ..)
+  have z : T ^ 2 ≤ 1024^2 * (C * D) := by
+    rw [w,mul_pow]
+    exact mul_le_mul_of_nonneg_left ((Finset.sum_mul_sq_le_sq_mul_sq I m₀ t₀).trans
+      (mul_le_mul q.mass q.widths (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _) k)) (sq_nonneg _)
+  have d : L * D ≤ 2^22 * T := by
+    have t : D ≤ 2^22 * ∑ j ∈ I, a₀ j ^ 2 := by
+      linarith only [r.final,r.loss,sq_nonneg (1024-y)]
+    change _ ≤ 2^22 * (∑ j ∈ I, P j * (a₀ j)^2)
+    linarith only [mul_le_mul_of_nonneg_left t l.le,r.control]
+  change L*T ≤ 2^42*C
+  by_cases v : 0 < T
+  · apply le_of_mul_le_mul_right _ v
+    linarith only [mul_le_mul_of_nonneg_left z l.le,mul_le_mul_of_nonneg_left d k]
+  exact le_trans (mul_nonpos_of_nonneg_of_nonpos l.le (le_of_not_gt v)) (by positivity)
+
+public theorem Payment.margins (q : Payment I P m₀ t₀ a₀ C D)
+    (r : Retained I P a₀ L D y) (l : 0 < L) :
+    L^2 * (∑ j ∈ I, a₀ j ^ 2) ≤ 2^42 * C := by
+  linarith only [mul_le_mul_of_nonneg_left r.control l.le,q.threshold r l]
+
+public theorem Payment.shrink (q : Payment I P m₀ t₀ a₀ C D)
+    (r : Retained I P a₀ L D y) (l : 0 < L) :
+    L^2 * (1024 - y) ≤ 2^53 * C := by
+  linarith only [mul_le_mul_of_nonneg_left r.loss (sq_nonneg L),q.margins r l]
+
+/-- The integral allowed on each cut may now grow linearly in the threshold. -/
+public theorem Payment.estimate_threshold (q : Payment I P m₀ t₀ a₀ C D)
+    (u : Retained I P a₀ L D y) (l : 0 < L) (b : 0 ≤ B) (v : 0 ≤ A)
+    (e : ∀ j ∈ I, Estimate r (w₀ j) ((A*L)*(a₀ j)^2)) :
+    Estimate r (fun x ↦ B + ∑ j ∈ I, P j * w₀ j x) (16*π*B + A*(2^42*C)) := by
+  have g := Estimate.sum (I:=I) (W:=fun j x ↦ P j * w₀ j x)
+    (A₀:=fun j ↦ P j*((A*L)*(a₀ j)^2)) (fun j d ↦ (e j d).mul (q.prices j d))
+  refine ((Estimate.constant r b).add g).mono (add_le_add_right ?_ _)
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left (q.threshold u l) v)
+  rw [← mul_assoc,Finset.mul_sum]
+  exact Finset.sum_le_sum fun j _ ↦ (mul_left_comm _ _ _).le
+
+public theorem Payment.area_threshold (q : Payment I P m₀ t₀ a₀ C D)
+    (u : Retained I P a₀ L D y) (l : 0 < L) (b : 0 ≤ B) (v : 0 ≤ A)
+    (hr : 0 < r) (hr' : r ≤ 1)
+    (e : ∀ j ∈ I, Estimate r (w₀ j) ((A*L)*(a₀ j)^2))
+    (ac : Surgery.Polar h r)
+    (mark : Surgery.Slices h r (fun x ↦ B + ∑ j ∈ I, P j * w₀ j x))
+    (hx : ‖x‖ ≤ 2) (sub : MapsTo h (ball 0 r) U) (fin : volume U ≠ ∞) :
+    dist (h x) (h 0)^2 * π ≤
+      Real.exp (rate r * (16*π*B + A*(2^42*C))) * volume.real U := by
+  have g := q.estimate_threshold u l b v e
+  exact ((mark.regular ac g).area hr hr' hx sub fin).trans
+    (mul_le_mul_of_nonneg_right (Real.exp_monotone
+      (mul_le_mul_of_nonneg_left g.upper (rate_pos hr).le)) measureReal_nonneg)
 
 end
 end MandelbrotArea.Periods.Distortion

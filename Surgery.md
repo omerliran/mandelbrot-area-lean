@@ -70,9 +70,9 @@ second variable is bounded by $B+\sum_j P_j W_j(x)$ with nonnegative
 integrable $W_j$ satisfying $\int_A W_j\le D a_j^2$.
 [`History.integrate`](MandelbrotArea/SurgeryEstimate.lean) and
 [`Run.chart`](MandelbrotArea/SurgeryTransfer.lean) give
-$
+$$
   \int_A K_s \le 16\pi B + 512D(C+1048576).
-$
+$$
 This is the [integrated distortion hypothesis](MandelbrotArea/DistortionData.lean)
 for $V$. Overlap among the $W_j$ is allowed. `Available.charts` constructs
 infinitely many distinct such components if these deformations exist
@@ -106,11 +106,98 @@ in a disk of radius $t_E$ with $b_E t_E\le d a_j$, `Sheets.uniform`
 gives $D=m d^2\pi$. `Sheets.disks` also allows unbounded multiplicity
 when the corresponding sum of squared scaled radii is bounded.
 
+## Actual pulled back source regions
+
+The following estimates do not assume a parameter selection. For the
+terminal time $i$, terminal target $h$ and source $g$, define
+$$
+  \psi_j(z)=h_j^{-1}(h(z/4)),\qquad
+  Y_j(z)= f_c^{i-j}(g(z/4)),\qquad |z|<4.
+$$
+[`Run.projection`](MandelbrotArea/SurgeryProjection.lean) proves that
+$\psi_j$ is holomorphic into the unit disk and fixes zero. By continuing
+the branches from a shared mark, [`Run.orbit_project`](MandelbrotArea/SurgeryOrbit.lean)
+gives $Y_j=g_j\circ\psi_j$ on the entire disk.
+
+### Area estimate for a holomorphic projection
+
+For **any** holomorphic $\psi:B_4\to\mathbb D$ with $\psi(0)=0$,
+$|v|<1$, $a=1-|v|$ and $s\ge0$,
+[`Projection.area`](MandelbrotArea/SurgeryWindowArea.lean) gives
+$$
+ \left|\{z\in B_4:|\psi(z)-v|<s a\}\right|
+ \le 32\pi(1+s)(2+s)^2 a^2.
+$$
+The Schwarz lemma puts this region in the outer shell of thickness at
+most $4(1+s)a$. Inside the region the positive harmonic function
+$\operatorname{Re}(1-\bar v\psi(z))^{-1}$ is at least
+$1/[(2+s)^2a]$. Its [mean](MandelbrotArea/SurgeryMean.lean) on the
+shell equals its value $1$ at zero. This argument uses no lower
+bound on $|\psi'|$ and no bound on the number of sheets.
+
+### Orbit encounters
+
+Put $\rho_j=a_j |g_j'(v_j)|/32$ and $t_j=R T_j=|D_j|\rho_j$.
+[`Run.offset` and `Run.area`](MandelbrotArea/SurgeryFootprint.lean)
+show that on $B_4$,
+$$
+  |Y_j-c|=|Y_{j+1}|^2\ge\rho_j,\qquad
+  |h(z/4)-f_c^j(c)|\ge t_j.
+$$
+The union $E_j$ of the regions where either distance is less than
+eight times its lower bound has area at most $576\pi a_j^2$.
+By the quarter theorem in the disk $B(v_j,a_j)$, either encounter
+implies $|\psi_j-v_j|<a_j$. The projection estimate applies with
+$s=1$, controlling the entire prefix of changes of coordinates.
+
+On the two sides of the unit circle use $m(x)=4x$ for $|x|<1$ and
+$m(x)=\overline{4/x}$ for $|x|>1$. The two formulas agree on the
+circle. Each $E_j$ lies in $15/4\le |z|<4$ by the margin bound and
+the Schwarz lemma. The absolute Jacobians of $m$ are $16$ and at
+least $8$ on the respective pullbacks. Thus
+[`Run.patch_area`](MandelbrotArea/SurgeryReflected.lean) gives
+$|m^{-1}(E_j)|\le 108\pi a_j^2$. Omitting the circle has no area cost.
+
+For $A,B\ge0$, [`allowances`](MandelbrotArea/SurgeryAllowance.lean)
+proves unconditionally, on arbitrarily small runs past each prescribed
+index, that
+$$
+  \int_{\{r/2<|x|<4\}}
+  \left(B+A\sum_j P_j\mathbf 1_{m^{-1}(E_j)}(x)\right)\,d^2 x
+  \le 16\pi B+108\pi A\cdot 512(C+1048576).
+$$
+The function on the left is an explicit upper allowance for distortion.
+To use it one still needs a parameter homeomorphism whose distortion
+respects the allowance.
+
+[`Run.chart_of_active`](MandelbrotArea/SurgeryActivation.lean) is a
+local sufficient condition. Away from a charged encounter, an implicit
+equation of slice distortion at most $B$ suffices. At an encounter,
+an equation of the form $F(s(x),q(m(x)))=0$ can instead have slice
+distortion as high as $B+A P_j$. Here $q$ may be any one of $Y_j$,
+$h(\cdot/4)$ or $\psi_j$ for that encounter. The equation and plane
+may vary pointwise. The same transverse derivative, polar absolute
+continuity and placement hypotheses apply.
+
+## Fractional reserve
+
+The area weights satisfy a stronger summability law.
+[`fractional`](MandelbrotArea/SurgeryFractional.lean) supplies universal
+$2/3<\sigma<1$ and $M>0$ such that
+$$
+  \sum_j (P_j a_j^2)^\sigma \le M.
+$$
+If $\sum W_j^\alpha\le D$ is the [sheet packing bound](MandelbrotArea/SheetPacking.lean)
+with $1<\alpha<2$, take $\sigma=2\alpha/(2+\alpha)$. The weighted
+arithmetic geometric mean inequality for $W_j^\alpha,T_j^2$ then gives
+$M=1024^\sigma(D+1048576)$.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce
 parameter selections on the fixed annulus, put the inner disk into an
 actual attracting component and match its center and the prescribed
-parameter. One must also control the area of the regions carrying
-distortion when pulled back to the source annulus. The disjoint physical
-disks above do not by themselves supply this comparison.
+parameter. The source area estimates apply to the indicated orbit
+encounters. It remains to show that the high distortion of the
+parameter selection is confined to these encounters with the stated
+pointwise cost, or give another bound for its integral.

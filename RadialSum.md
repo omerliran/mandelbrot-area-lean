@@ -7,7 +7,9 @@ $\sum_{|w|=1}R(w)=-2|H|$.
 
 **Status.** Lean verifies a cancellation law, an explicit formula at every
 prime period, and a limit recovering the full sum from arbitrarily high
-periods. The limit still requires infinitely many terms. I have no finite
+periods. A second form of the limit has algebraic terms and samples
+only multipliers of arbitrarily high order. The limit still requires
+infinitely many terms. I have no finite
 evaluation of the full sum in classical constants. No coverage assumption
 or exceptional-area hypothesis is used here.
 
@@ -126,10 +128,74 @@ positive period. Dominated convergence gives $|H|$. **The $1/N$ bound
 concerns only the quadrature error.** It gives no effective rate for
 the remaining area tail. The finite choices here are existence results.
 
+## Eliminating components, inverse functions and derivatives
+
+For $p>0$ and a nontrivial root of unity $w$, let $X_{p,w}$ consist of
+the solutions $(c,z)$ of
+$$
+ f_c^p(z)=z,\quad f_c^j(z)\ne z\ (0<j<p),\quad (f_c^p)'(z)=w.
+$$
+Here $f_c(z)=z^2+c$ and $(f_c^p)'$ differentiates in $z$. Set
+$$
+ J_p(c,z)=\det\frac{\partial(f_c^p(z)-z,\,(f_c^p)'(z))}{\partial(c,z)},
+ \qquad
+ T_p(w)=\frac1p\sum_{(c,z)\in X_{p,w}}
+          \frac{w(1-w)\bar c}{J_p(c,z)}.
+$$
+All entries of the determinant are polynomial evaluations, by
+[the tangent recurrence](MandelbrotArea/RegularCycle.lean).
+The equations have exactly $p$ marks per component at this angle.
+An analytic inverse at a mark gives an attracting cycle on the
+inside of the multiplier disk. Its component determines the parameter
+and [the derivative](MandelbrotArea/RadialSumVelocity.lean)
+$(1-w)/J_p(c,z)$. The determinant is nonzero. All $p$ shifts of a
+periodic point occur. To exclude extra marks for the same component,
+take interior multipliers tending to $w$. The attracting cycle is
+unique there, and the finite set of possible shifts survives in the
+limit. The nonzero scaled velocity determines the component uniquely.
+
+See [Realizes](MandelbrotArea/RadialSumRealizes.lean),
+[labeling](MandelbrotArea/RadialSumMarked.lean) and
+[count_marks, trace_eq](MandelbrotArea/RadialSumTrace.lean). The result
+is $T_p(w)=\sum_{\mathrm{period}(U)=p}w g'_U(w)\overline{g_U(w)}$.
+Both $c$ and $\bar c$ are algebraic over $\mathbb Q$ by elimination at
+$w$ and $\bar w$, and $z$ is integral over the field of algebraic
+numbers by the periodicity equation. Thus these traces are
+[algebraic](MandelbrotArea/RadialSumAlgebraic.lean).
+
+[Exact-order cancellation](MandelbrotArea/RadialSumMinimal.lean)
+restricts each mark in the cancellation law to $p\,\mathrm{ord}(w)=n$.
+Consequently even the singular multiplier $1$ is unnecessary, since
+$$
+ \frac{S_n(1)}\pi=
+ -\frac1{n^2}\sum_{p\mid n}p^2
+   \sum_{\substack{\mathrm{ord}(w)=n/p\\ w\ne1}}T_p(w),\qquad
+ \frac{qS_n(q)}\pi=\frac{S_n(1)}\pi+\sum_{\substack{w^q=1\\w\ne1}}T_n(w).
+$$
+
+## A limit using only roots of large order
+
+For the same primes $q=q_N$ as above, put
+$$
+ C(N,q)=\frac1{Nq}\sum_{m=1}^N\sum_{pk=m}\frac{p}{k}
+              \sum_{\substack{w^{qk}=1\\ w^k\ne1}} T_p(w).
+$$
+All sampled multipliers have order divisible by $q$. Every $C(N,q)$
+is algebraic. For the proof, subtract $S_p(k)/q$ from $S_p(qk)$.
+Only the new angles remain, and the amounts subtracted sum to zero
+after weighting each $p$ by $p$. This gives
+$\pi C(N,q)=N^{-1}\sum_{m=1}^N D_m(q)$ exactly.
+[large_order, rootsOnly_eq, algebraic and unweighted_roots](MandelbrotArea/RadialSumRemote.lean)
+prove
+$$
+ \boxed{\displaystyle \sum_{|w|=1}R(w)=-2\pi\lim_{N\to\infty} C(N,q_N).}
+$$
+
 ## Actionable gaps
 
-A useful next step is to eliminate the inverse functions and their
-derivatives from the sampling formula, exploiting algebraic constraints
-at roots of unity. The principal unresolved task remains evaluation of
-the resulting single limit. Summing all incoming velocities first would
-require controlling the divergence exhibited by the prime-period terms.
+The sequence above still uses existence of analytic continuation widths
+to choose the primes $q_N$. A useful next step is to choose $q_N$
+using only finite polynomial tests. The principal unresolved task
+remains evaluation of the resulting single limit. Summing all incoming
+velocities first would require controlling the divergence exhibited by
+the prime-period terms.

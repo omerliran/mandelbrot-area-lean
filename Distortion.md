@@ -1,0 +1,85 @@
+# From dynamical cuts to a conditional area comparison
+
+**What is proved.** The weighted cost of the nonterminal cuts in an actual quadratic return tends to zero as the threshold increases. The retained target contains a disk with relative radius tending to one. Independently, local implicit equations with suitable integral bounds imply the required parameter area comparison.
+
+**What is open.** The parameter homeomorphisms with those equations and bounds have yet to be constructed. The small cost is an estimate in the dynamical plane. It cannot serve as a bound on parameter distortion until such a construction is proved.
+
+[Swarm subgoal](https://sciencejournal.ai/swarm/goal/goal:23fef6bc5b6c1ab806c9e4946d94540d09faed721ccc002c80d90788322e698f/discussion) · [Return construction](Surgery.md) · [Research ledger](ResearchLedger.md)
+
+## The weighted estimate
+
+Let $R>0$ be the scale, $\tau>0$ the return constant and $L>0$ the cutting threshold. A [run](MandelbrotArea/SurgeryRuns.lean) follows a branch back until the first visit below the threshold. At preceding cut $j$, a target $f_j$ and a source $g_j$ satisfy $f_j=f_c^j\circ g_j$, where $f_c(z)=z^2+c$. The mark $v_j$ satisfies $g_j(v_j)=c$. Define
+
+$$
+a_j=1-|v_j|,\qquad P_j=\tau R|(f_c^j)'(c)|,\qquad
+m_j=\frac{\tau R^2 a_j}{32 |g_j'(v_j)|},\qquad
+t_j=\frac{a_j |f_j'(v_j)|}{32R}.
+$$
+
+Then $P_j\ge L$ and $P_j a_j^2=1024m_jt_j$. The packing estimate bounds $\sum m_j^2$ by an absolute constant $C$. The width $t_j$ is a removed disk radius divided by $R$. Put $y=|f'(0)|/R$ for the final univalent target $f$. Since its area is at least $\pi |f'(0)|^2$, the two [retention inequalities](MandelbrotArea/DistortionLoss.lean) give
+
+$$
+\sum t_j^2+y^2\le1024^2,\qquad
+1024-y\le2048\sum a_j^2.
+$$
+
+Write $T=\sum P_j a_j^2$ and $S=\sum a_j^2$. Keeping the term $y^2$ yields
+
+$$
+\sum t_j^2\le 2048(1024-y)\le 2^{22}S,\qquad
+T^2\le 1024^2 C\sum t_j^2\le 2^{42}CS.
+$$
+
+As $LS\le T$, one has $LT\le2^{42}C$ including the case $T=0$. This also gives $L^2 S\le2^{42}C$ and $L^2(1024-y)\le2^{53}C$.
+
+* [DistortionCharges](MandelbrotArea/DistortionCharges.lean) proves the abstract finite-sum inequalities.
+* [DistortionLoss](MandelbrotArea/DistortionLoss.lean) proves `decay`, `decay_margins` and `decay_radius` for actual runs. Its `small_cost` supplies arbitrarily late runs of arbitrarily small cost and scale for any `InfiniteReturns` parameter, with the universal constants from `Surgery.available`.
+
+## Consequence for the physical positions of the cuts
+
+If $f$ is univalent on the unit disk, fixes zero, maps into $B(0,H)$ and omits $z$ with $|z|<H$, then
+
+$$
+|f'(0)|(1+|z|/H)^2\le4|z|,\qquad
+(H-|z|)^2\le4H(H-|f'(0)|).
+$$
+
+[DistortionSlit](MandelbrotArea/DistortionSlit.lean) applies the Koebe quarter theorem to $f/(1+u f)^2$ with $u z=|z|/H$. The auxiliary map is injective on $B(0,H)$ and has derivative one at zero.
+
+For $H=1024R$, [DistortionRim](MandelbrotArea/DistortionRim.lean) now gives
+
+$$
+B\left(0,\left(1024-\frac{\sqrt{2^{65}C}}{L}\right)R\right)
+\subseteq f(\mathbb D).
+$$
+
+The excluded points $f_c^j(c)$ of **every nonterminal cut** therefore lie in the complementary outer annulus. This statement makes no analogous assertion about the terminal mark. The disk inclusion is useful for large $L$, and is vacuous for a nonpositive inner radius.
+
+## Passing to a parameter chart
+
+The [analytic bound](MandelbrotArea/DistortionRatio.lean) uses a plane homeomorphism $h$, $0<r\le1$ and a source annulus $\mathcal A=\{r/2<|z|<4\}$. The restrictions of $h$ to almost every circle and almost every radial segment are absolutely continuous. Suppose $h$ is real differentiable almost everywhere and $\|Dh\|^2\le\kappa|\det Dh|$ almost everywhere on $\mathcal A$, with $\kappa$ nonnegative and integrable. If $h(B(0,r))\subset U$ with $|U|<\infty$ and $|x|\le2$, then
+
+$$
+\pi|h(x)-h(0)|^2\le |U|\exp\left(\frac{4\pi(1+1/\pi)^2}{r^2}
+\int_{\mathcal A}\kappa\,dA\right).
+$$
+
+The [upper estimate](MandelbrotArea/DistortionUpper.lean) uses the area formula on the measurable set of differentiability and Cauchy–Schwarz. It does not assume that images of null sets are null. For the [lower estimate](MandelbrotArea/DistortionLower.lean), take the truncated logarithm of distance to $h(0)$. Lifting a segment to a nearest boundary point and an outward ray through $h(x)$ supplies [two circle crossings](MandelbrotArea/DistortionReach.lean). On each selected circle the variation is at least twice the oscillation between two values. A radial segment joins the circles.
+
+In the [implicit formulation](MandelbrotArea/SurgeryImplicit.lean) a local equation $F(h(z),z)=0$ may vary with the point. At that point $F$ must be jointly real differentiable with nonzero complex derivative in the first variable. The second-variable derivative has the same distortion inequality as $Dh$, since the two maps differ by a complex scalar.
+
+For $\kappa=B+\sum P_j W_j$, the profiles $W_j$ may overlap. If they are nonnegative and have integrals at most $ALa_j^2$, the bound becomes $\int\kappa\le16\pi B+2^{42}AC$ for $A,B\ge0$. [`charged_coverage`](MandelbrotArea/DistortionLoss.lean) needs such placements with $h(0)$ the actual center, $h(x)=c$ and $U$ the corresponding attracting component at arbitrarily large periods. The threshold may vary. [`logarithmic`](MandelbrotArea/DistortionCoverage.lean) also allows slowly growing total distortion.
+
+## Reproduce just the comparison theorem
+
+[Comparison.lean](standalone/Comparison.lean) contains the analytic and finite-sum implications as a single Mathlib-only module. The separate project uses the same pinned Lean and Mathlib versions. Its unqualified namespace in the file is `MandelbrotArea.Periods.Distortion`. Start at `Payment.area_threshold` and `Regular.area`.
+
+```sh
+cd standalone
+lake exe cache get
+lake --wfail build
+lake env lean Audit.lean
+lake env leanchecker -v Comparison
+```
+
+The [full build](README.md#reproduce-the-proof) additionally checks the return construction, Koebe argument, and coverage statements in the Mandelbrot library. The standalone proof repeats declarations from that library, so import a single version in a given Lean module.

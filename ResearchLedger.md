@@ -13,7 +13,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 | Role | Lean modules | Test for success |
 | --- | --- | --- |
-| Analytic implication and integration | `Distortion*` | Prove the chart estimate with explicit constants, then coverage under uniform or logarithmically increasing budgets. |
+| Analytic implication and integration | `Distortion*` | Use the verified distortion estimate and dynamical cost decay to construct placements or derive stronger obstructions. |
 | Dynamical packing | `Surgery*` | Construct suitable charts and bound their costs from actual return data. |
 | Independent recurrence argument | `RimReturn*` | Prove coverage by the inverse-branch method starting from [FullPull](FullPull.md). |
 | Radial evaluation | `RadialSum*` | Evaluate the sum over all periods in closed form and prove the identity. |
@@ -21,8 +21,9 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 ## Verified milestones
 
 * [DistortionRatio](MandelbrotArea/DistortionRatio.lean) proves $\pi |c-a|^2\le |V|\exp(4\pi(1+1/\pi)^2M/r^2)$. [Coverage](MandelbrotArea/DistortionCoverage.lean) gives `uniform`, `logarithmic`, `adaptive` and `uniform_null`. No such chart family is yet established at every required parameter.
+* [Distortion](Distortion.md) derives a $1/L$ weighted cost estimate and a $1/L^2$ relative radius loss for all quadratic runs at threshold $L$. Every nonterminal cut lies in a common shrinking annulus. [The standalone proof](standalone/Comparison.lean) has an independent Mathlib build for the finite packing and analytic steps.
 * [Surgery](Surgery.md) derives a packing bound for actual quadratic return records. [DistortionSurgery](MandelbrotArea/DistortionSurgery.lean) proves the exact remaining conditional implication. The open issue is transferring this bound to parameter deformations.
-* [RimReturn](RimReturn.md) gives consequences of the absence of controlled preimages, using [FullPull](FullPull.md).
-* [RadialSum](RadialSum.md) describes a parabolic calculation. [Lauricella](Lauricella.md) evaluates each fixed period. The full sum is open under the swarm's finite-expression requirement.
+* [RimReturn](RimReturn.md) shows that, in the absence of bounded comparable preimages, whole connected levels must pass synchronously through arbitrarily prescribed annuli. See [the remaining alternatives](MandelbrotArea/RimReturnCoverage.lean).
+* [RadialSum](RadialSum.md) proves exact prime-period cancellation. [RadialSumRemote](MandelbrotArea/RadialSumRemote.lean) recovers the full unweighted sum in the limit from algebraic data at roots of unity of increasing order. [Lauricella](Lauricella.md) evaluates each fixed period. The full sum is open under the swarm's finite-expression requirement.
 
 The build instructions are in [README](README.md#reproduce-the-proof). Each component of the [SingleFold dependency](MandelbrotArea/SingleFold/SOURCE.md) is attributed and the upstream license is included.
