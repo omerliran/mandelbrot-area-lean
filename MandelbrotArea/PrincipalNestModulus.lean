@@ -228,19 +228,19 @@ public lemma injOn_quad_lowerHalfPlane0 (c : ℂ) : InjOn (quad c) lowerHalfPlan
   · exact False.elim ((Set.disjoint_left.mp disjoint_upperHalfPlane0_lowerHalfPlane0)
       (neg_mem_upperHalfPlane0_of_lower hw) hz)
 
-/-- **Concrete `quad c` 2-sheeted covering pullback bound** (no branch-partition or
-measurability hypotheses): on any measurable `A ⊆ {0}ᶜ`, if every `γ' ∈ Γ'` admits a
-measurable double lift `γ ∈ Γ` whose two halves lie in `A ∩ upperHalfPlane0` and
-`A ∩ lowerHalfPlane0`, then `curveModulus (quad c '' A) Γ' ≤ 2 * curveModulus A Γ`. -/
+/-- **Concrete `quad c` 2-sheeted covering pullback bound** (no branch-partition,
+half-plane, or measurability hypotheses): on any measurable `A ⊆ {0}ᶜ`, if every `γ' ∈ Γ'`
+admits a measurable antipodal double lift `γ ∈ Γ` (`γ (t / 2 + 1 / 2) = -γ (t / 2)` in `A`
+for `t ∈ Ioo 0 1`) projecting to `γ'` under `quad c`, then
+`curveModulus (quad c '' A) Γ' ≤ 2 * curveModulus A Γ`. -/
 public theorem curveModulus_quad_le_two_mul_of_double_lift {c : ℂ} {A : Set ℂ} {Γ Γ' : Set (ℝ → ℂ)}
     (hA_meas : MeasurableSet A) (hA0 : (0 : ℂ) ∉ A)
     (hlift : ∀ γ' ∈ Γ', ∃ γ ∈ Γ,
       Measurable γ ∧ Measurable (deriv γ) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1,
-        γ (t / 2) ∈ A ∩ upperHalfPlane0 ∧ γ (t / 2 + 1 / 2) ∈ A ∩ lowerHalfPlane0) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1,
-        quad c (γ (t / 2)) = γ' t ∧ quad c (γ (t / 2 + 1 / 2)) = γ' t) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1,
+      (∀ t ∈ Ioo (0 : ℝ) 1,
+        γ (t / 2) ∈ A ∧ γ (t / 2 + 1 / 2) = -γ (t / 2) ∧ γ (t / 2 + 1 / 2) ∈ A) ∧
+      (∀ t ∈ Ioo (0 : ℝ) 1, quad c (γ (t / 2)) = γ' t) ∧
+      (∀ t ∈ Ioo (0 : ℝ) 1,
         ‖deriv γ' t‖ = ‖2 * γ (t / 2)‖ * ((1 / 2 : ℝ) * ‖deriv γ (t / 2)‖) ∧
         ‖deriv γ' t‖ = ‖2 * γ (t / 2 + 1 / 2)‖ * ((1 / 2 : ℝ) * ‖deriv γ (t / 2 + 1 / 2)‖))) :
     curveModulus (quad c '' A) Γ' ≤ 2 * curveModulus A Γ := by
@@ -282,7 +282,20 @@ public theorem curveModulus_quad_le_two_mul_of_double_lift {c : ℂ} {A : Set �
     hU_sub hU_disj hf_deriv hf_inj hf'_ne
     (fun ρ hρ i ↦ measurable_indicator_comp_invFunOn (hU_meas i) (hf_cont i) (hf_inj i)
       (hρ.div (ENNReal.measurable_ofReal.comp hf'_meas.norm)))
-    hlift
+    (fun γ' hγ' ↦ by
+      obtain ⟨γ, hγ, hmγ, hmdγ, hanti, hproj, hnorm⟩ := hlift γ' hγ'
+      refine ⟨γ, hγ, hmγ, hmdγ, fun t ht ↦ ?_, fun t ht ↦ ?_, hnorm⟩
+      · obtain ⟨h1, heq, h2⟩ := hanti t ht
+        have hne : γ (t / 2) ∈ ({0} : Set ℂ)ᶜ := fun hz ↦ hA0 (hz ▸ h1)
+        rw [← upperHalfPlane0_union_lowerHalfPlane0] at hne
+        rcases hne with hu | hl
+        · exact Or.inl ⟨⟨h1, hu⟩, ⟨h2, heq ▸ neg_mem_lowerHalfPlane0_of_upper hu⟩⟩
+        · exact Or.inr ⟨⟨h1, hl⟩, ⟨h2, heq ▸ neg_mem_upperHalfPlane0_of_lower hl⟩⟩
+      · obtain ⟨_, heq, _⟩ := hanti t ht
+        refine ⟨hproj t ht, ?_⟩
+        rw [heq]
+        have hq : quad c (-γ (t / 2)) = quad c (γ (t / 2)) := by unfold quad; ring
+        rw [hq, hproj t ht])
 
 /-! ### 3. Exact derivative of `(quad c)^[m]` and critical-free principal-nest orbits -/
 
@@ -333,11 +346,10 @@ public theorem curveModulus_iter_quad_le_two_mul_of_double_lift {c : ℂ} {r : �
         HasDerivAt γ'' (deriv ((quad c)^[r - 1]) (γ' t) * deriv γ' t) t))
     (hlift2 : ∀ γ' ∈ Γ', ∃ γ ∈ Γ,
       Measurable γ ∧ Measurable (deriv γ) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1,
-        γ (t / 2) ∈ A ∩ upperHalfPlane0 ∧ γ (t / 2 + 1 / 2) ∈ A ∩ lowerHalfPlane0) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1,
-        quad c (γ (t / 2)) = γ' t ∧ quad c (γ (t / 2 + 1 / 2)) = γ' t) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1,
+      (∀ t ∈ Ioo (0 : ℝ) 1,
+        γ (t / 2) ∈ A ∧ γ (t / 2 + 1 / 2) = -γ (t / 2) ∧ γ (t / 2 + 1 / 2) ∈ A) ∧
+      (∀ t ∈ Ioo (0 : ℝ) 1, quad c (γ (t / 2)) = γ' t) ∧
+      (∀ t ∈ Ioo (0 : ℝ) 1,
         ‖deriv γ' t‖ = ‖2 * γ (t / 2)‖ * ((1 / 2 : ℝ) * ‖deriv γ (t / 2)‖) ∧
         ‖deriv γ' t‖ = ‖2 * γ (t / 2 + 1 / 2)‖ * ((1 / 2 : ℝ) * ‖deriv γ (t / 2 + 1 / 2)‖))) :
     curveModulus ((quad c)^[r] '' A) Γ'' ≤ 2 * curveModulus A Γ := by
@@ -875,14 +887,14 @@ public theorem two_mul_outer_add_image_inner_le_two_mul_succ
         (yoccozPrincipalSubpiece c angles R d₀ k \ yoccozPrincipalPiece c angles R d₀ (k + 2))
         (yoccozPrincipalPiece c angles R d₀ (k + 2)),
       Measurable γ ∧ Measurable (deriv γ) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1,
+      (∀ t ∈ Ioo (0 : ℝ) 1,
         γ (t / 2) ∈ (yoccozPrincipalSubpiece c angles R d₀ k \
-          yoccozPrincipalPiece c angles R d₀ (k + 2)) ∩ upperHalfPlane0 ∧
+          yoccozPrincipalPiece c angles R d₀ (k + 2)) ∧
+        γ (t / 2 + 1 / 2) = -γ (t / 2) ∧
         γ (t / 2 + 1 / 2) ∈ (yoccozPrincipalSubpiece c angles R d₀ k \
-          yoccozPrincipalPiece c angles R d₀ (k + 2)) ∩ lowerHalfPlane0) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1,
-        quad c (γ (t / 2)) = γ' t ∧ quad c (γ (t / 2 + 1 / 2)) = γ' t) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1,
+          yoccozPrincipalPiece c angles R d₀ (k + 2))) ∧
+      (∀ t ∈ Ioo (0 : ℝ) 1, quad c (γ (t / 2)) = γ' t) ∧
+      (∀ t ∈ Ioo (0 : ℝ) 1,
         ‖deriv γ' t‖ = ‖2 * γ (t / 2)‖ * ((1 / 2 : ℝ) * ‖deriv γ (t / 2)‖) ∧
         ‖deriv γ' t‖ = ‖2 * γ (t / 2 + 1 / 2)‖ * ((1 / 2 : ℝ) * ‖deriv γ (t / 2 + 1 / 2)‖))) :
     2 * curveModulus
