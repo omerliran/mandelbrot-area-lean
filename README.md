@@ -1,0 +1,230 @@
+# Mandelbrot area in Lean
+
+**Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
+
+Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swarm](https://sciencejournal.ai/swarm/swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e). The four working areas are [exceptional area](Progress.md), [dynamical packing](Surgery.md), [inverse recurrence](RimReturn.md), and [radial evaluation](RadialSum.md). The [integrated distortion implication](MandelbrotArea/DistortionCoverage.lean) is proved, with the remaining [dynamical hypothesis](MandelbrotArea/DistortionSurgery.lean) explicit.
+
+## An unconditional area identity
+
+For $f_c(z)=z^2+c$, let $M$ be the set of complex parameters $c$ for which
+the orbit of zero is bounded. [The main theorem](MandelbrotArea.lean)
+gives its planar Lebesgue measure, including the boundary.
+
+$$
+\operatorname{area}(M)=\pi\left(1-\sum_{n=1}^{\infty} n b_n^2\right).
+$$
+
+Each $b_n$ is an exactly computable rational. The sum in Lean starts at
+zero because the weight of $b_0$ is zero. The first terms give
+
+$$
+\operatorname{area}(M)=\pi\left(1-\frac{1}{64}-\frac{1}{8}
+-\frac{675}{16384}-0-\cdots\right).
+$$
+
+**Scope.** The equality holds for the infinite series. Every finite
+truncation strictly overestimates the area. The proof gives neither a
+finite closed form nor a rule for how many terms certify a requested
+number of digits. The latter is the [computability question](https://mathoverflow.net/questions/249617/is-the-area-of-the-mandelbrot-provably-computable).
+
+The [closed-form investigation](Research.md) gives two further Lean proofs.
+One rules out linear differential equations with polynomial coefficients
+for the area generating function. The other rules out linear recurrences
+with polynomial coefficients in $k$ and $2^k$ for the rational factors at
+cutoffs $2^k$. The value of the infinite sum could still simplify.
+
+The [direct investigation of $F(1)$](AtOne.md) approaches the endpoint
+through attracting cycles. It separates periods one through three,
+proves convergence of the sum over all later periods, and retains the
+area of parameters with no attracting cycle. The final
+[criterion](MandelbrotArea/Remainder.lean) gives an equivalent target
+for proving a proposed exact value.
+
+The [exceptional set and attracting area](Progress.md) investigation proves
+an exact separation into boundary and interior contributions. It gives
+a quantitative restriction on almost every possible exceptional parameter,
+a rational counting formula for the total attracting area, and an endpoint
+cancellation for the repeated period tests. The zero-area assertion and
+the finite closed form remain open in this development.
+
+The [grid gap and Lambert limit](Directions.md) investigation proves that
+centers accumulate on the entire boundary and gives a sufficient condition
+for the gap to vanish in terms of the areas of neighborhoods of components.
+It also proves that the Lambert combination has a natural boundary, recovers
+the endpoint from its radial limits, and determines exactly when its left
+slope is finite. The coverage condition and the value of the endpoint
+remain unresolved.
+
+The [center coverage and radial sum investigation](Towers.md) proves
+that inverse multiplier maps parametrize the full attracting components.
+This gives a coverage test with no assigned depths, a proof of zero area
+for parameters satisfying the test, and a convergent formula for the
+radial sum using arithmetic at the centers. Verifying the test on the
+infinitely renormalizable set and evaluating the series in finite closed
+form are still open here.
+
+The [Lauricella formulas](Lauricella.md) give finite expressions in
+absolutely convergent hypergeometric values at algebraic arguments for
+each attracting component, each period, and every positive-index
+Fourier moment of the radial limits. The unweighted sum still requires
+summing the expressions over all periods.
+
+The [quartic Horn representation](QuarticHorn.md) expresses the unweighted
+sum by one absolutely convergent multivariate special value in the broad
+rational-quotient sense. It also proves the associated differential
+equation and continuity at the evaluation point. The polynomial encodes
+a counting program in many variables. The ordinary closed form is open.
+
+The [local coverage theorem](Boundary.md) proves coverage on
+positive-dimensional families of primitively infinitely renormalizable
+parameters in every open disk meeting the boundary. It also proves
+coverage on a dense $G_\delta$ relative to the renormalizable boundary
+locus. The assertion for all such parameters remains open.
+
+The [direct zeta formulas](Direct.md) give one absolutely convergent
+polynomial zeta value for each of the radial sum up to sign, the
+attracting area, $F(1)$ and the area of the complement in the working
+box. The [block construction](Ordinary.md) explains the summation.
+Evaluating these special values in familiar constants remains open.
+
+## Further results on coverage and the radial sum
+
+* [Unbounded return periods](HighPeriods.md) force a cofinal nested
+  sequence of quadratic-like restrictions and recurrence at zero.
+  [Packing](Packing.md) proves there are arbitrarily close critical
+  returns with uniformly bounded derivative after one more step.
+  [Visits](Visits.md) compares these derivatives at nearby times.
+* [Cubic bound](Cubic.md) proves $|(f_c^n)'(c)|\ge(n+1)^{-3}$ until
+  an attracting period is reached. It recovers the unweighted sum
+  as a limit of areas of sublevel sets of single polynomials.
+  [Groups of centers](Isolation.md) gives a finite test at derivative
+  records. Any failure of coverage requires a diverging ratio of
+  multiplicities at every sufficiently late record.
+* [Two earlier visits](TwoVisits.md) improves the exponent 3 to
+  $\log_2(27/4)$ over the complex plane and $28/13$ on the real
+  line. It gives a rational sublevel threshold and strengthens the
+  sufficient coverage estimate involving escaping area.
+* [Backward orbits](Backward.md) proves a uniform lower bound on
+  derivatives at every preimage of zero, a polynomial bound for first
+  entries, and a counterexample to a unit lower bound on a subset of
+  the infinitely renormalizable locus of Hausdorff dimension at least $1/57$.
+* [Moving preimages](Ramified.md) locates the first obstruction in the
+  parameter plane and bounds its score for controlled backward orbits
+  of depth at most twice its period plus any fixed integer, provided a
+  relative disk omits shorter centers. It proves an alternative at
+  every infinitely renormalizable parameter.
+* [Separation](Separation.md) gives a fourth-power sufficient condition
+  for coverage. [Transfer estimates](TransferEstimate.md) quantify
+  the effect of cancellation on finite critical and precritical orbits.
+* [Reciprocal coefficients](Reciprocal.md) give period-independent
+  bounds on two signed sums along an orbit and a sharper fourth-power
+  test at real levels. [Weighted gaps](WeightedGaps.md) reduces the real
+  pairwise comparisons to a single list of weighted distances to zero.
+* [Real radical coefficients](Radicals.md) gives an integer test
+  for the score of a real return and proves the required comparison
+  for a number of orders growing at least linearly with the period.
+  The remaining orders are open.
+* [Transport through the inverse disks](Transport.md) keeps signed
+  partial sums in the parameter error and proves coverage under a
+  weaker depth condition.
+* [Escaping area](EscapeMass.md) proves coverage if the critical
+  returns at unbounded periods $q$ with bounded spatial derivative
+  satisfy $(4\lceil\log_2 q\rceil+1)^8 q^{12}|f_c^q(0)|\le C B^5$,
+  where $C$ is any fixed constant and $B$ is the least earlier
+  positive-time distance to zero. A [visit count](MandelbrotArea/PushRingGap.lean)
+  allows $C$ to grow. Results at real renormalization levels remove the derivative hypothesis.
+* [Continuation of one branch](Marked.md) gives a spacing theorem
+  for centers, a weaker [path criterion](Paths.md) for coverage and
+  [area limits](ScaledArea.md) for components at fixed multiples of a period.
+* [All periods at once](Perturbation.md) gives an absolute error bound
+  summed over the entire unit circle. It permits taking the limit after
+  summation and proves convergence in area of the scaled attracting loci.
+  [Moving the components](Motion.md) matches each individual component
+  and transports a sufficient condition for coverage to boundary points.
+  [Critical orbit motion](OrbitMotion.md) gives a conjugacy on the closed
+  orbit and transports a class of primitive renormalization towers.
+  It also characterizes this class by a condition on conformal radii.
+* [Residues](Residues.md) expresses the unweighted sum through traces
+  of reciprocal derivatives. [Periodic traces](Periodic.md) separates
+  exact periods, proves concentration on multiples of return periods
+  and finds a natural boundary for the inverse derivative series.
+  [Recovery](Recovery.md) reconstructs both area series from the same
+  tables of residues.
+* [Sharp upper bounds](Sharp.md) gives the unweighted sum up to sign
+  as the supremum of an explicit entire function in one real variable
+  with at most two nested sines. A [stronger formula](Single.md) uses
+  only sines of polynomials. Its function satisfies a linear differential
+  equation with polynomial coefficients. The supremum remains unevaluated.
+* [Quartic sums](Quartic.md) and [quadrature](Quadrature.md) give other
+  exact representations. They still require a special value or a
+  definite integral. A finite evaluation and the uniform coverage
+  inequality remain unresolved.
+
+## Reproduce the proof
+
+With [Elan](https://github.com/leanprover/elan) installed, run these commands
+in this directory. The toolchain and dependency revisions are pinned.
+
+```sh
+lake exe cache get
+lake --wfail build
+lake env lean Check.lean
+lake env lean Audit.lean
+lake env leanchecker --verbose MandelbrotArea
+```
+
+[Check.lean](Check.lean) prints the statements and axiom dependencies
+of 181 theorems. It checks the first eight coefficients, their partial
+sum and three rational cell tests by kernel reduction. It also prints
+twelve coefficients and eight denominator exponents.
+The expected axioms are
+`propext`, `Classical.choice` and `Quot.sound`. [Audit.lean](Audit.lean) checks every project declaration against this list and prints axiom dependencies of the public theorems. The last command replays all compiled project modules through the Lean kernel.
+
+The optional `python3 search.py` command runs four finite searches using
+the Python standard library (3.10 or newer). The Lean proofs are independent
+of these searches.
+For the separate numerical experiments at $x=1$, see
+[AtOne.md](AtOne.md#numerical-work-outside-lean).
+
+## Proof
+
+1. `M_eq_multibrot` proves that the bounded orbit definition used by the
+   [linked study](https://sciencejournal.ai/studies/sha256:273f8c3d75de1377c17f8861b884972d8e223531df0288abebaa305ea2cb245e)
+   agrees with the degree-two set in Geoffrey Irving's [Ray](https://github.com/girving/ray).
+   The study sums contributions from selected attracting components.
+   This proof works from the full exterior, so it needs no assumption
+   about the area of the boundary or how much of the interior those
+   components cover.
+2. Ray proves [Grönwall's area formula for this set](https://github.com/girving/ray/blob/75d38a904591d9ae222c5ee99952815ef07b60d9/Ray/Multibrot/Tail.lean#L221-L226).
+   Its $b_n$ are Laurent coefficients of the normalized conformal map
+   $\psi(w)=w+\sum_{n\ge 0} b_n w^{-n}$ from $|w|>1$ onto the complement
+   of $M$. For background see [Ewing and Schober](https://doi.org/10.1007/BF01385497)
+   and [Bittner et al.](https://arxiv.org/abs/1410.1212).
+3. [Taylor.lean](MandelbrotArea/Taylor.lean) and
+   [Recurrence.lean](MandelbrotArea/Recurrence.lean) extract coefficients
+   from [Ray's functional equations](https://github.com/girving/ray/blob/75d38a904591d9ae222c5ee99952815ef07b60d9/Ray/Multibrot/RayEqn.lean).
+   Write $C_0(z)=z\psi(1/z)$, extended at zero, and $s_j=2^{j+1}-1$.
+   Ray gives $C_{j+1}=C_j^2+z^{s_j}C_0$ and $C_j=1+O(z^{2^j})$.
+   With $a_{j,m}=[z^m]C_j$, we have $a_{j,0}=1$ and $a_{j,m}=0$
+   for $0<m<2^j$. Take negative subscripts in the second index to mean
+   zero. For $m>0$ the two endpoints of the square contribute $2a_{j,m}$,
+   giving
+
+$$
+a_{j,m}=\frac{a_{j+1,m}
+-\sum_{i=1}^{m-1} a_{j,i}a_{j,m-i}
+-a_{0,m-s_j}}{2},
+\qquad b_n=a_{0,n+1}.
+$$
+
+4. [Coefficients.lean](MandelbrotArea/Coefficients.lean) computes degrees
+   $m$ in increasing order. At fixed $m$ it starts with zero above
+   $\lfloor\log_2 m\rfloor$ and works down to level $0$. Thus every
+   input on the right is known. `b_correct` proves that the resulting
+   rational is Ray's analytic coefficient at every index.
+5. `area_hasSum` proves convergence. `area_exact` and `volume_exact`
+   give the equality for real and extended-real Lebesgue measure.
+   For the executable rational `factor N`, which uses $0\le n<N$,
+   `factor_limit` proves convergence after multiplication by π. `factor_strict`
+   uses Ray's positive tail estimate to rule out equality at every
+   finite cutoff.

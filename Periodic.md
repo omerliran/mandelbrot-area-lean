@@ -1,0 +1,179 @@
+# Periodic multiplier traces and a natural boundary
+
+Keep the notation of [Residues](Residues.md).
+For $f=f_c$, set $P_j=f^j(c)$, $D_j=(f^j)'(c)$, $d_j=1/D_j$,
+$H_c(t)=\sum_{j\ge0}d_jt^j$ and $T_n=[t^n]tH_c'/H_c$.
+For $p>0$ put $\lambda_p(z)=(f^p)'(z)$.
+The Lean namespace is `MandelbrotArea.Periods.Susceptibility`.
+
+Every parameter satisfying [`InfiniteReturns`](HighPeriods.md) has
+only repelling periodic points by [PeriodicRoots](MandelbrotArea/PeriodicRoots.lean).
+For these parameters the following three conclusions hold.
+
+* On every open arc the maximum modulus of $H_c$ tends to infinity
+  as the radius tends to one. There is no continuous extension at any
+  point of the unit circle.
+* For every return period $q$, $\sum_{q\nmid n}|T_n|/n<\infty$.
+  Nevertheless $\limsup_N N^{-1}\sum_{1\le n\le N}|T_n|^2=\infty$.
+* The latter conclusion still holds if the Cauchy sum defining $T_n$
+  keeps **only centers with period divisible by $q$**. The same
+  divergence holds for the mean squares of the nonnegative numbers
+  $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
+
+## The exact-period identities
+
+For parameters with repelling periodic points, [PeriodicTrace](MandelbrotArea/PeriodicTrace.lean)
+and [PeriodicIndex](MandelbrotArea/PeriodicIndex.lean) give, for $n>0$,
+
+$$
+ T_n=\sum_{f^n(z)=z}\lambda_n(z)^{-1}
+   =-\sum_{f^n(z)=z}\frac{1}{\lambda_n(z)(\lambda_n(z)-1)}.
+$$
+
+For the first equality use the preimage functions
+$$
+ F_i(z)=\sum_{f^i(x)=0}\frac1{2((f^i)'(x))^2(z-x)} .
+$$
+They satisfy $F_0(z)=1/(2z)$ and
+$2z F_{i+1}(z)=F_i(f(z))-F_i(c)$ away from the poles.
+The [resolvent identity](MandelbrotArea/PeriodicResolvent.lean) is
+$\sum_{i=0}^n d_{n-i}F_i(z)=1/(f^{n+1})'(z)$.
+For $i<m$ and $f^i(x)=0$, the logarithmic derivative of $f^m(z)-z$
+at $x$ gives
+$\sum_{f^m(w)=w}1/(w-x)=1/(P_{m-i-1}-x)$.
+Summing the resulting triangular array gives the trace recursion
+$\sum_{m=1}^n d_{n-m}T_m=nd_n$.
+The second equality follows by interpolating the constant polynomial
+on the roots of $f^n(z)-z$ to get $\sum_z1/(\lambda_n(z)-1)=0$.
+
+For any $p,k\ge1$, let $C_p$ be the set of centers of exact period
+$p$ and $g_a$ the inverse multiplier map at $a\in C_p$.
+[`exact_trace`](MandelbrotArea/PowerExact.lean) separates *exact*
+periods and all powers at once,
+
+$$
+ \boxed{\displaystyle
+ B_{p,k}:=\sum_{\mathrm{per}(z)=p}\lambda_p(z)^{-k}
+  =p\sum_{a\in C_p}[w^{k-1}]\,\frac{g'_a(w)}{c-g_a(w)}.}
+$$
+
+Here is how the proof deals with collisions of periodic points.
+
+1. For the sum over all points fixed by $f^m$, continue the power
+   traces analytically off a finite set by [local analytic labeling](MandelbrotArea/PowerRegular.lean).
+   For the first power the identity with $T_m$ continues from the
+   exterior, see [PowerContinuation](MandelbrotArea/PowerContinuation.lean).
+2. For the $k$th power subtract the polar contributions in $T_{mk}$
+   from centers of period dividing $m$. Away from $f^m(0)=0$ use the
+   multiplier polynomial at multiplier zero to bound the trace
+   locally. Near such a center $f^m$ has an attracting fixed point.
+   Each additional fixed point of $f^{mk}$ outside the $f^m$ fixed
+   set has multiplier of modulus at least one. Hence the difference
+   from the first power trace for $mk$ is bounded by $2^{mk}$.
+   See [PowerLocal](MandelbrotArea/PowerLocal.lean).
+3. [Remove the singularities](MandelbrotArea/PowerRemoval.lean) and
+   apply Liouville's theorem using decay at infinity. This gives the
+   [formula for all fixed points](MandelbrotArea/PowerFormula.lean).
+   Subtracting proper divisors gives the displayed identity.
+
+## Concentration on multiples of return periods
+
+[`mass_outside`](MandelbrotArea/PeriodicOutside.lean) proves that
+for an open neighborhood $U$ of the closed critical orbit,
+
+$$
+ \sum_{n\ge1}\ \sum_{\substack{f^n(z)=z\\z\notin U}}
+ |\lambda_n(z)|^{-2}<\infty .
+$$
+
+The proof packs disks. Near a Julia point off that orbit use inverse
+branches over $B(z,R)$ fixing $z$, and put $s=R/|\lambda_n(z)|$.
+For large $n$ the inverse contracts. Other fixed points of the same
+iterate stay at least $s/4$ away. Find a small escaping disk of
+radius $\delta R$ within $R/128$ of the fixed points under consideration.
+The escape coordinate $v$ obeys $v(f(z))=v(z)^2$. Choose the disk
+so $a<v<b<1$ there, with $b^2\le a$. Its inverse image contains
+a [disk of radius $\delta s/64$](MandelbrotArea/PeriodicWindow.lean)
+inside $B(z,s/16)$. For each $n$ these disks are disjoint by separation.
+Across distinct $n$ they are disjoint by the height bands. Compactness
+finishes the sum.
+
+For a return of period $q$ use the [cyclic partition](HighPeriods.md)
+to choose $U$ such that every orbit staying in $U$ and fixed by $f^n$
+has $q\mid n$ and lies in the tower.
+[PeriodicTube](MandelbrotArea/PeriodicTube.lean) and
+[PeriodicVisits](MandelbrotArea/PeriodicVisits.lean) charge all other
+orbits to a point outside $U$, with at most $n$ choices of the cyclic
+starting point. Multipliers at such points eventually exceed two in
+modulus. The second trace identity now gives
+[`off_multiples`](MandelbrotArea/PeriodicRemainder.lean), and the same
+summability with $Q_n$ in place of $|T_n|$.
+
+In the other direction, [PeriodicCopies](MandelbrotArea/PeriodicCopies.lean)
+shows there is an absolute $C$ such that every $|d_m|$ has arbitrarily
+late copies $|d_n|>|d_m|/C$. Use [uniform returns](Packing.md) with
+$P_i\to0$ and $|D_{i+1}|$ bounded, then
+$D_{m+i+1}=D_{i+1}(f^m)'(c+P_i^2)$.
+If $\sum_{j=1}^n|T_j|\le n/(1+C)$ eventually, the trace recursion
+bounds $|d_n|$ by $1/(1+C)$ times its preceding maximum. That forces
+the global maximum to occur in an initial segment and contradicts
+the copies. Thus the mean of $|T_j|$ exceeds an absolute positive
+threshold infinitely often.
+
+[PeriodicRepeated](MandelbrotArea/PeriodicRepeated.lean) bounds the
+absolute trace sum through $N$ by summing
+$(|\lambda_p(z)|-1)^{-2}$ over points of exact periods $p\le N$.
+If the prefix sum of $Q_p$ stayed below $uN$ eventually for small
+$u\le 1/4$, all sufficiently late multipliers would have modulus
+at least two, since an orbit contributes $p$ equal terms. This would
+bound the last costs by $4Q_p$ in each late row, contradicting the
+absolute trace bound for sufficiently small $u$.
+See [PeriodicPressure](MandelbrotArea/PeriodicPressure.lean).
+
+The terms off multiples of $q$ contribute $o(N)$ to either prefix
+sum. Cauchy–Schwarz on the remaining $\lfloor N/q\rfloor$ terms and
+arbitrarily large $q$ give [unbounded upper mean squares](MandelbrotArea/PeriodicSpikes.lean).
+One can delete all centers below any fixed period by
+[PeriodicCenters](MandelbrotArea/PeriodicCenters.lean). More precisely,
+[PowerBudget](MandelbrotArea/PowerBudget.lean) proves
+
+$$
+ \sum_{n\ge1}\frac{1}{n}\sum_{\substack{p\mid n\\q\nmid p}}|B_{p,n/p}|<\infty .
+$$
+
+The terms with $n/p\ge2$ use a geometric series. For the first powers
+subtract the repeats from the full trace. Hence
+[PowerSpikes](MandelbrotArea/PowerSpikes.lean) permits deleting any set
+of periods disjoint from $q\mathbb N$. The repeated appearances of a
+single center in different rows matter. This proves no lower bound yet
+on the number of distinct nearby components.
+
+## The inverse derivative series
+
+The [cubic bound](Cubic.md) makes $H_c$ analytic on the unit disk.
+[DiskDeterminant](MandelbrotArea/DiskDeterminant.lean) proves it
+has no zeros there. A zero $t$ would make the summable pole series
+$Q(z)=\sum_{i\ge0}d_it^i/(z-P_i)$ satisfy
+
+$$
+ t(Q(z)+Q(-z))=(2z)^2Q(f(z)).
+$$
+
+The transfer inequality on the exterior forces silence there, incompatible
+with the atom at $c$ on the Julia set. The same mechanism gives the
+[summable transversality theorem](MandelbrotArea/SummableTransversality.lean)
+at $t=1$ when the reciprocal derivatives are absolutely summable.
+
+[TraceLogarithm](MandelbrotArea/TraceLogarithm.lean) proves
+$\log H_c(t)=\sum_{n\ge1}T_nt^n/n$, normalized by $\log H_c(0)=0$.
+For $\omega^q=1$ the difference of the logarithms at $\omega t$ and
+$t$ is bounded by $2\sum_{q\nmid n}|T_n|/n$.
+[CircleEnergy](MandelbrotArea/CircleEnergy.lean) uses finite Fourier
+orthogonality and the frequent lower bounds on $|d_n|$ to prove that
+$\max_{|t|=r}|H_c(t)|\to\infty$. Choose a sufficiently large **fixed**
+return period so rotations by its roots of unity can move every point
+into a prescribed arc. The bound on the logarithms transfers this growth
+to that arc. [DeterminantBoundary](MandelbrotArea/DeterminantBoundary.lean)
+rules out a continuous extension through any boundary point.
+The function $H_c$ differs from both the area generating function $F$
+and the Lambert combination $B$ in the radial sum.

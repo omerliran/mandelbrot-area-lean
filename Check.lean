@@ -1,0 +1,395 @@
+module
+
+import MandelbrotArea
+import MandelbrotArea.Obstruction
+import MandelbrotArea.Dyadic
+import MandelbrotArea.Remainder
+import MandelbrotArea.Targets
+import MandelbrotArea.Link
+import MandelbrotArea.Synthesis
+meta import MandelbrotArea.Coefficients
+meta import MandelbrotArea.Arithmetic
+
+open MandelbrotArea
+
+#check b_correct
+#check area_exact
+#check volume_exact
+#check area_hasSum
+#check factor_limit
+#check factor_strict
+#check area_endpoint
+#check slow_gap
+#check no_polynomial_ode
+#check Binary.denominator
+#check Binary.no_dyadic_recurrence
+#check Binary.no_block_ratio
+#check mem_of_attracting
+#check Attracts.same_orbit
+#check Interior.core_area
+#check Interior.F_one
+#check Three.mem_iff
+#check Three.area
+#check Periods.period_sum
+#check Periods.balance
+#check Periods.F_one
+#check Periods.full_measure_iff
+#check Periods.pending_limit
+#check Periods.candidate_iff
+#check Periods.pending_zero_iff
+#check Periods.doubleRes_iff
+#check Periods.level_null
+#check Periods.neutral_null
+#check Periods.disk_bound
+#check Periods.slow_ae
+#check Periods.derivative_ratio
+#check Periods.slow_dynamical
+#check Periods.cancellation
+#check Periods.ae_no_expansion_of_nonvanishing
+#check Periods.aperiodic_ae
+#check Periods.exceptional_reduction
+#check Periods.frontier_subset
+#check Periods.interior_separation
+#check Periods.exceptional_split
+#check Periods.exceptional_null_iff
+#check Periods.interior_sum
+#check Periods.enlarge_area
+#check Periods.controlled_ae
+#check Periods.rate_ae
+#check Periods.boundary_reduction
+#check Periods.remaining_iff
+#check Periods.passes_sound
+#check Periods.passes_complete
+#check Periods.Grid.checkCell_iff
+#check Periods.Grid.inside_limit
+#check Periods.Grid.exceptional_le_gap
+#check Periods.Grid.gap_limit
+#check Periods.Grid.zero_iff
+#check Periods.divisor_transform
+#check Periods.lambert_endpoint
+#check Periods.intervals
+#check Periods.joint_iff
+#check Periods.return_lower
+#check Periods.eventual_lower
+#check Periods.center_free_disk
+#check Periods.boundary_centers
+#check Periods.attracting_disk
+#check Periods.boundary_obstruction
+#check Periods.regular_null
+#check Periods.real_center
+#check Periods.isOpen_layer
+#check Periods.layer_pos
+#check Periods.B_real
+#check Periods.B_holomorphic
+#check Periods.atom_pos
+#check Periods.atom_total
+#check Periods.radial_limit
+#check Periods.natural_boundary
+#check Periods.component_endpoint
+#check Periods.Neighborhoods.integral
+#check Periods.Neighborhoods.thin_ae
+#check Periods.Neighborhoods.linear_null
+#check Periods.Neighborhoods.gap_zero_of_cover
+#check Periods.gap_zero_iff
+#check Periods.gap_zero_geometry
+#check Periods.mass_total
+#check Periods.endpoint_mass
+#check Periods.gap_mass
+#check Periods.approach
+#check Periods.finite_slope
+#check Periods.infinite_slope
+#check Periods.finite_slope_iff
+#check Periods.weighted_components
+#check Periods.Neighborhoods.weighted_integral
+#check Periods.Neighborhoods.weighted_ae
+#check Periods.Neighborhoods.weighted_cover_null
+#check Periods.Neighborhoods.gap_zero_of_slope_and_cover
+#check Periods.ReturnBound.disk
+#check Periods.ReturnBound.area
+#check Periods.bound_exists
+#check Periods.Neighborhoods.Level.area
+#check Periods.Neighborhoods.Tower.coverage
+#check Periods.Neighborhoods.inverse_fourth_ae
+#check Periods.Neighborhoods.slow_towers_null
+#check Periods.moment_summable
+#check Periods.moment_formula
+#check Periods.moment_zero
+#check Periods.moment_finite
+#check Periods.moment_one
+#check Periods.moment_two
+#check Periods.moment_strict
+#check Periods.moment_factorial
+#check Periods.finite_data
+#check Periods.center_integral
+#check Periods.center_simple
+#check Periods.centerDerivative_ne
+#check Periods.cycleSystem_deriv
+#check Periods.cycleSystem_bijective
+#check Periods.branch_exists
+#check Periods.Branch.derivative
+#check Periods.same_multiplier
+#check Periods.Branch.injective
+#check Periods.Branch.inner_disk
+#check Periods.Branch.area
+#check Periods.BlockBound.divergent
+#check Periods.Neighborhoods.Tower.charts_exist
+#check Periods.Neighborhoods.moderate_null
+#check Periods.Neighborhoods.gap_of_blocks
+#check Periods.exterior_zero
+#check Periods.double_pole
+#check Periods.cycle_separated
+#check Periods.no_invariant
+#check Periods.transfer_residue
+#check Periods.system_regular
+#check Periods.marked_regular
+#check Periods.domain_compact
+#check Periods.multiplier_cover
+#check Periods.continuous_lift
+#check Periods.analytic_lift
+#check Periods.full_branch
+#check Periods.center_geometry
+#check Periods.component_center
+#check Periods.Branch.onto
+#check Periods.center_unique
+#check Periods.center_bijection
+#check Periods.coefficient_one
+#check Periods.center_hasSum
+#check Periods.center_series
+#check Periods.radial_center_series
+#check Periods.Jet.step_correct
+#check Periods.Jet.step_delta
+#check Periods.Jet.build_spec
+#check Periods.Jet.value_eq
+#check Periods.Jet.all_terms
+#check Periods.Jet.radial_total
+#check Periods.center_estimate
+#check Periods.prefix_sum
+#check Periods.Neighborhoods.orbit_comparison
+#check Periods.Neighborhoods.orbit_linear
+#check Periods.Neighborhoods.orbit_ae
+#check Periods.Neighborhoods.finite_cover_iff
+#check Periods.disksAt_area
+#check Periods.disksAt_linear
+#check Periods.depth_coverage
+#check Periods.depth_null
+#check Periods.Successive.converges
+#check Periods.Successive.bounded_score
+#check Periods.Successive.coverage
+#check Periods.successive_null
+#check Periods.energy_sum
+#check Periods.energy_gap_iff
+#check Periods.raw_radial
+#check Periods.covered_null
+#check Periods.Neighborhoods.mean_limit
+#check Periods.Neighborhoods.sparse
+#check Periods.areaDisks_bound
+#check Periods.ample_coverage
+#check Periods.ample_null
+#check Periods.ample_iff_prefix
+#check Periods.ample_of_scores
+#check Periods.covered_of_eventual
+#check Periods.covered_of_depth
+#check Periods.covered_of_successive
+#check Periods.almost_every_growth
+#check Periods.residual_gap
+#check Periods.gap_from_centers
+
+#print axioms b_correct
+#print axioms area_hasSum
+#print axioms area_exact
+#print axioms volume_exact
+#print axioms factor_limit
+#print axioms factor_strict
+#print axioms area_endpoint
+#print axioms slow_gap
+#print axioms no_polynomial_ode
+#print axioms Binary.denominator
+#print axioms Binary.no_dyadic_recurrence
+#print axioms Binary.no_block_ratio
+#print axioms mem_of_attracting
+#print axioms Attracts.same_orbit
+#print axioms Interior.core_area
+#print axioms Interior.F_one
+#print axioms Three.mem_iff
+#print axioms Three.area
+#print axioms Periods.period_sum
+#print axioms Periods.balance
+#print axioms Periods.F_one
+#print axioms Periods.full_measure_iff
+#print axioms Periods.pending_limit
+#print axioms Periods.candidate_iff
+#print axioms Periods.pending_zero_iff
+#print axioms Periods.doubleRes_iff
+#print axioms Periods.level_null
+#print axioms Periods.neutral_null
+#print axioms Periods.disk_bound
+#print axioms Periods.slow_ae
+#print axioms Periods.derivative_ratio
+#print axioms Periods.slow_dynamical
+#print axioms Periods.cancellation
+#print axioms Periods.ae_no_expansion_of_nonvanishing
+#print axioms Periods.aperiodic_ae
+#print axioms Periods.exceptional_reduction
+#print axioms Periods.frontier_subset
+#print axioms Periods.interior_separation
+#print axioms Periods.exceptional_split
+#print axioms Periods.exceptional_null_iff
+#print axioms Periods.interior_sum
+#print axioms Periods.enlarge_area
+#print axioms Periods.controlled_ae
+#print axioms Periods.rate_ae
+#print axioms Periods.boundary_reduction
+#print axioms Periods.remaining_iff
+#print axioms Periods.passes_sound
+#print axioms Periods.passes_complete
+#print axioms Periods.Grid.checkCell_iff
+#print axioms Periods.Grid.inside_limit
+#print axioms Periods.Grid.exceptional_le_gap
+#print axioms Periods.Grid.gap_limit
+#print axioms Periods.Grid.zero_iff
+#print axioms Periods.divisor_transform
+#print axioms Periods.lambert_endpoint
+#print axioms Periods.intervals
+#print axioms Periods.joint_iff
+#print axioms Periods.return_lower
+#print axioms Periods.eventual_lower
+#print axioms Periods.center_free_disk
+#print axioms Periods.boundary_centers
+#print axioms Periods.attracting_disk
+#print axioms Periods.boundary_obstruction
+#print axioms Periods.regular_null
+#print axioms Periods.real_center
+#print axioms Periods.isOpen_layer
+#print axioms Periods.layer_pos
+#print axioms Periods.B_real
+#print axioms Periods.B_holomorphic
+#print axioms Periods.atom_pos
+#print axioms Periods.atom_total
+#print axioms Periods.radial_limit
+#print axioms Periods.natural_boundary
+#print axioms Periods.component_endpoint
+#print axioms Periods.Neighborhoods.integral
+#print axioms Periods.Neighborhoods.thin_ae
+#print axioms Periods.Neighborhoods.linear_null
+#print axioms Periods.Neighborhoods.gap_zero_of_cover
+#print axioms Periods.gap_zero_iff
+#print axioms Periods.gap_zero_geometry
+#print axioms Periods.mass_total
+#print axioms Periods.endpoint_mass
+#print axioms Periods.gap_mass
+#print axioms Periods.approach
+#print axioms Periods.finite_slope
+#print axioms Periods.infinite_slope
+#print axioms Periods.finite_slope_iff
+#print axioms Periods.weighted_components
+#print axioms Periods.Neighborhoods.weighted_integral
+#print axioms Periods.Neighborhoods.weighted_ae
+#print axioms Periods.Neighborhoods.weighted_cover_null
+#print axioms Periods.Neighborhoods.gap_zero_of_slope_and_cover
+#print axioms Periods.ReturnBound.disk
+#print axioms Periods.ReturnBound.area
+#print axioms Periods.bound_exists
+#print axioms Periods.Neighborhoods.Level.area
+#print axioms Periods.Neighborhoods.Tower.coverage
+#print axioms Periods.Neighborhoods.inverse_fourth_ae
+#print axioms Periods.Neighborhoods.slow_towers_null
+#print axioms Periods.moment_summable
+#print axioms Periods.moment_formula
+#print axioms Periods.moment_zero
+#print axioms Periods.moment_finite
+#print axioms Periods.moment_one
+#print axioms Periods.moment_two
+#print axioms Periods.moment_strict
+#print axioms Periods.moment_factorial
+#print axioms Periods.finite_data
+#print axioms Periods.center_integral
+#print axioms Periods.center_simple
+#print axioms Periods.centerDerivative_ne
+#print axioms Periods.cycleSystem_deriv
+#print axioms Periods.cycleSystem_bijective
+#print axioms Periods.branch_exists
+#print axioms Periods.Branch.derivative
+#print axioms Periods.same_multiplier
+#print axioms Periods.Branch.injective
+#print axioms Periods.Branch.inner_disk
+#print axioms Periods.Branch.area
+#print axioms Periods.BlockBound.divergent
+#print axioms Periods.Neighborhoods.Tower.charts_exist
+#print axioms Periods.Neighborhoods.moderate_null
+#print axioms Periods.Neighborhoods.gap_of_blocks
+#print axioms Periods.exterior_zero
+#print axioms Periods.double_pole
+#print axioms Periods.cycle_separated
+#print axioms Periods.no_invariant
+#print axioms Periods.transfer_residue
+#print axioms Periods.system_regular
+#print axioms Periods.marked_regular
+#print axioms Periods.domain_compact
+#print axioms Periods.multiplier_cover
+#print axioms Periods.continuous_lift
+#print axioms Periods.analytic_lift
+#print axioms Periods.full_branch
+#print axioms Periods.center_geometry
+#print axioms Periods.component_center
+#print axioms Periods.Branch.onto
+#print axioms Periods.center_unique
+#print axioms Periods.center_bijection
+#print axioms Periods.coefficient_one
+#print axioms Periods.center_hasSum
+#print axioms Periods.center_series
+#print axioms Periods.radial_center_series
+#print axioms Periods.Jet.step_correct
+#print axioms Periods.Jet.step_delta
+#print axioms Periods.Jet.build_spec
+#print axioms Periods.Jet.value_eq
+#print axioms Periods.Jet.all_terms
+#print axioms Periods.Jet.radial_total
+#print axioms Periods.center_estimate
+#print axioms Periods.prefix_sum
+#print axioms Periods.Neighborhoods.orbit_comparison
+#print axioms Periods.Neighborhoods.orbit_linear
+#print axioms Periods.Neighborhoods.orbit_ae
+#print axioms Periods.Neighborhoods.finite_cover_iff
+#print axioms Periods.disksAt_area
+#print axioms Periods.disksAt_linear
+#print axioms Periods.depth_coverage
+#print axioms Periods.depth_null
+#print axioms Periods.Successive.converges
+#print axioms Periods.Successive.bounded_score
+#print axioms Periods.Successive.coverage
+#print axioms Periods.successive_null
+#print axioms Periods.energy_sum
+#print axioms Periods.energy_gap_iff
+#print axioms Periods.raw_radial
+#print axioms Periods.covered_null
+#print axioms Periods.Neighborhoods.mean_limit
+#print axioms Periods.Neighborhoods.sparse
+#print axioms Periods.areaDisks_bound
+#print axioms Periods.ample_coverage
+#print axioms Periods.ample_null
+#print axioms Periods.ample_iff_prefix
+#print axioms Periods.ample_of_scores
+#print axioms Periods.covered_of_eventual
+#print axioms Periods.covered_of_depth
+#print axioms Periods.covered_of_successive
+#print axioms Periods.almost_every_growth
+#print axioms Periods.residual_gap
+#print axioms Periods.gap_from_centers
+
+-- Small rational certificates near two centers, and a rejection.
+example : Periods.Grid.checkCell (0,0) (1/256) 1 0 4 = true := by decide +kernel
+example : Periods.Grid.checkCell (-1,0) (1/65536) 2 0 9 = true := by decide +kernel
+example : Periods.Grid.checkCell (1,0) (1/256) 1 0 4 = false := by decide +kernel
+
+-- These checks reduce the rational calculations in the kernel.
+example : (List.range 8).map b =
+    [-1/2, 1/8, -1/4, 15/128, 0, -47/1024, -1/16, 987/32768] := by
+  decide +kernel
+
+example : factor 8 = 835214993 / 1073741824 := by decide +kernel
+
+-- A longer prefix, printed for inspection.
+#eval (List.range 12).map b
+
+-- Logarithms of the actual reduced denominators at cutoffs 2, 4, ..., 256.
+#eval (List.range 8).map fun k ↦ (factor (2^(k+1))).den.log2

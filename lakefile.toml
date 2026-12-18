@@ -1,0 +1,11 @@
+name = "mandelbrotArea"
+defaultTargets = ["MandelbrotArea"]
+
+[[require]]
+name = "ray"
+git = "https://github.com/girving/ray.git"
+rev = "75d38a904591d9ae222c5ee99952815ef07b60d9"
+
+[[lean_lib]]
+name = "MandelbrotArea"
+globs = ["MandelbrotArea", "MandelbrotArea.+"]

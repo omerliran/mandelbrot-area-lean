@@ -1,0 +1,251 @@
+# The exceptional set and the sum of attracting areas
+
+**Status.** I proved reductions of both problems in Lean. I have no proof
+that the exceptional area vanishes and no finite closed form for the sum
+of the attracting areas. The results below give the two geometric
+obstacles, a quantitative restriction on exceptional parameters, and
+two independent ways to recover the exact sum.
+
+| Target | Main theorem in the namespace `MandelbrotArea.Periods` |
+| --- | --- |
+| Zero area of the exceptional set | [`exceptional_null_iff`](MandelbrotArea/Split.lean) |
+| Growth at almost every parameter | [`rate_ae`](MandelbrotArea/Rate.lean) |
+| Area carried by the remaining boundary | [`boundary_reduction`](MandelbrotArea/Targets.lean) |
+| Sum from rational counts | [`Grid.inside_limit`](MandelbrotArea/Count.lean) |
+| Arithmetic test of zero area | [`Grid.zero_iff`](MandelbrotArea/Count.lean) |
+| Sum from repeated period tests | [`lambert_endpoint`](MandelbrotArea/Lambert.lean) |
+| Simultaneous test of both goals | [`joint_iff`](MandelbrotArea/Targets.lean) |
+
+Write $f_c(z)=z^2+c$, $P_n(c)=f_c^{\circ n}(c)$ and $M=\{c:(P_n(c))_n
+\text{ is bounded}\}$. Use planar Lebesgue measure throughout. Let $T_q$
+be the parameters at which $f_c^{\circ q}$ has an attracting fixed point.
+Let $H_q$ be the part of $T_q$ outside all earlier tests. Put
+
+$$
+H=\bigcup_{q\ge1}T_q,\qquad E=M\setminus H,\qquad
+S=\sum_{q\ge1}|H_q|=|H|.
+$$
+
+In Lean $T_0$ is empty. The sets $H_q$ group the attracting components
+by exact period. Counting each parameter at its first successful period
+avoids duplicating cycles when $T_q$ also detects smaller periods.
+See [AllPeriods.lean](MandelbrotArea/AllPeriods.lean) and
+[Divisors.lean](MandelbrotArea/Divisors.lean).
+
+## Two separate obstacles
+
+[Split.lean](MandelbrotArea/Split.lean) proves the following identities.
+
+$$
+\begin{aligned}
+|E| &= |\partial M|+|\operatorname{int} E|,\\
+\operatorname{int} E &= \operatorname{int} M\setminus\overline H,\\
+S &= |\operatorname{int} M|-|\operatorname{int} E|.
+\end{aligned}
+$$
+
+Consequently
+
+$$
+\boxed{|E|=0\ \Longleftrightarrow\
+   |\partial M|=0\ \text{ and }\ \operatorname{int}M\subseteq\overline H.}
+$$
+
+The first equality is the substantive step. A general closed subset
+of the plane can have a boundary of positive area inside another
+closed set. Here the portion of the boundary of $E$ interior to $M$
+has measure zero. The proof uses the dynamics.
+
+1. [Stability.lean](MandelbrotArea/Stability.lean) uses the divided
+   difference of an iterate to obtain a single contracting disk for
+   nearby parameters. Thus $H$ is open and $\partial M\subseteq E$.
+2. [Eliminate.lean](MandelbrotArea/Eliminate.lean) and
+   [Neutral.lean](MandelbrotArea/Neutral.lean) use a double resultant.
+   A cycle with multiplier modulus $r$ gives a pair of periodic points
+   at $c,\bar c$ whose multipliers multiply to $r^2$. For any fixed
+   $q\ge1$ and $0<r\le1$, the polynomial condition fails at the origin.
+   Restrict it first to the real line, then to vertical lines. Almost
+   all vertical lines have only finitely many solutions. Fubini gives
+   area zero. Taking $r=1$ and a countable union over $q$ removes all
+   neutral cycles, including irrational rotations.
+3. [Residual.lean](MandelbrotArea/Residual.lean) also removes all
+   parameters where two distinct critical iterates agree. The polynomials
+   have different degrees. Almost every point of $E$ has an infinite
+   critical orbit and every periodic point is strictly repelling.
+4. [Continuation.lean](MandelbrotArea/Continuation.lean) considers such a
+   point $c$ in the interior of $M$. If an attracting parameter $a$ is
+   sufficiently close, there is a closed disk in $M$ centered at $a$
+   containing $c$ in its interior. For some $m,q$, $q>0$, the differences
+
+$$
+g_n(w)=P_{m+q(n+1)}(w)-P_{m+qn}(w)
+$$
+
+decay geometrically on a neighborhood of $a$ and have modulus at most
+four on the disk. Apply the maximum modulus principle to
+$g_n(w)/(w-a)^j$ on an annulus. For every $j$, the resulting upper bound
+at $c$ is eventually $4(|c-a|/R)^j$, with $R$ the outer radius.
+Thus $g_n(c)\to0$. Yet on the compact dynamical disk of radius two,
+a sufficiently small return to a point with a repelling fixed-point
+limit cannot decrease on the next step. This follows by continuity
+of the divided difference on the diagonal. The nonzero gaps cannot
+converge to zero, giving a contradiction.
+
+This leaves two genuine problems. The boundary-area question is
+explicitly posed in the [introduction of Astorg et al.](https://www.idpoisson.fr/astorg/papiers/lebesgue.pdf#page=2).
+Even an affirmative zero-area result for the boundary would still leave
+the possibility of open regions in $M$ without attraction.
+
+## A restriction at almost every possible exceptional parameter
+
+[Rate.lean](MandelbrotArea/Rate.lean) proves, simultaneously for every
+fixed order $k\ge0$ at almost every $c\in M$,
+
+$$
+\boxed{\lim_{n\to\infty}
+  \frac{\big(\log\max\{1,|P_n^{(k)}(c)|\}\big)^3}{n^2}=0.}
+$$
+
+The derivative is with respect to the parameter. The equivalent
+growth estimate is $\log^+|P_n^{(k)}(c)|=o(n^{2/3})$.
+It is stronger than the subexponential bound from
+[Density.lean](MandelbrotArea/Density.lean).
+
+* In [Shells.lean](MandelbrotArea/Shells.lean), define the escape shells
+  $B_n=\{w: |w|\le5/2,\ 5/2\le |P_n(w)|\le7/2\}$.
+  After a visit the next modulus is at least $15/4$ and subsequent
+  moduli exceed $7/2$. The shells are disjoint and have finite total area.
+* [Enlargement.lean](MandelbrotArea/Enlargement.lean) enlarges every disk
+  of radius at most one contained in $B_n$ by $K\ge1$ about its own center.
+  Vitali covering bounds the area of the union by $16K^2|B_n|$.
+  With $K=256\cdot 2^j$, the weighted total over $n,j$ using weights
+  $8^{-j}$ is finite. This gives a choice of scales at almost every
+  parameter.
+* Suppose $|P_n|\le3$ on the disk of radius $R\le1/4$ about $c\in M$.
+  If the next iterate exceeds three in the disk of radius $(1-d)R$,
+  it reaches modulus three somewhere in that disk. Schwarz's lemma
+  gives a disk of radius $dR/96$ inside $B_{n+1}$. Taking $d=2^{-j}$,
+  its enlargement would contain $c$. Avoiding those enlargements yields
+  radii $R_n=\delta\prod_{i<n}(1-d_i)$ with $\delta>0$, $0\le d_i\le1/2$,
+  $\sum_i d_i^3<\infty$, and $|P_n|\le3$ on the whole disk of radius $R_n$.
+* The inequality $(\sum_{i<n}d_i)^3\le n^2\sum_{i<n}d_i^3$ applied to
+  tails gives $\sum_{i<n}d_i=o(n^{2/3})$. Cauchy's estimates give the
+  result at every fixed order.
+
+[Targets.lean](MandelbrotArea/Targets.lean) proves that the part of
+$\partial M$ satisfying these restrictions still has the entire boundary
+area. Nothing here rules out a positive area of such slowly growing orbits.
+
+### A separate dynamical implication
+
+Write $D_n=(f_c^{\circ n})'(c)$, where the derivative is in the dynamical
+variable. [Expansion.lean](MandelbrotArea/Expansion.lean) proves
+
+$$
+\frac{P_n'(c)}{D_n}=\sum_{j=0}^n D_j^{-1}
+$$
+
+when the denominators are nonzero. At a parameter with subexponential
+parameter derivatives, eventual growth $|D_n|\ge b^n$ for some $b>1$
+would force the absolutely convergent sum to vanish.
+[Avila, Corollary A.4](https://arxiv.org/pdf/math/0109172#page=9)
+gives nonvanishing in the summable case.
+[SummableTransversality.lean](MandelbrotArea/SummableTransversality.lean)
+now proves this for the quadratic family in $M$ by studying the pole
+series on the exterior. Applying the conditional Lean corollary
+**ae_no_expansion_of_nonvanishing** gives **ae_no_expansion** without
+an external premise.
+
+## Computing the sum without component areas as inputs
+
+For each $n$, tile $[-3,3)^2$ by half-open squares of side $h=2^{-n}$.
+Let $A_n$ count the squares accepted by the contraction test and $B_n'$
+count those certified to escape. The implementation uses rational
+arithmetic. [Count.lean](MandelbrotArea/Count.lean) proves
+
+$$
+\boxed{
+S=\lim_{n\to\infty}4^{-n} A_n,\qquad
+|E|=\lim_{n\to\infty}\bigl(36-4^{-n}(A_n+B_n')\bigr).
+}
+$$
+
+These limits are unconditional. They are not finite closed forms.
+
+For the implementation, see [Arithmetic.lean](MandelbrotArea/Arithmetic.lean).
+At a lower left corner $a$, set $\eta=2h$. For each $0\le q,m,j\le n$,
+put $p=P_m(a)$ and $r=2^{-j}$. Start $z_0=p$, $D_0=1$. Iterate
+
+$$
+z_{i+1}=z_i^2+a,\qquad D_{i+1}=2z_iD_i,\qquad
+e_{i+1}=(2+|z_i|^2+|D_i|^2+2e_i)e_i+\eta .
+$$
+
+Use $e_i(r)$ and $e_i(0)$ to distinguish the two initial radii.
+A square is accepted if one triple satisfies
+
+$$
+|D_q|^2<1/16,\quad |z_q-p|^2<r^2/16,\quad
+e_q(r)<1/4,\quad e_q(0)<r/4.
+$$
+
+[Certificate.lean](MandelbrotArea/Certificate.lean) proves that the
+entire square then shares a contracting disk. Conversely, take a
+multiple of an attracting period with multiplier modulus below $1/4$.
+Choose a small trapping radius and approximate the periodic point by
+a critical return. Strict inequalities persist at nearby corners as
+the mesh shrinks, so every attracting parameter is eventually covered.
+
+For the escape test put $p=a$ and $e_0=\eta$. A square is excluded
+if $|P_m(a)|^2>(2+e_m)^2$ for any $m\le n$. Every escaping parameter
+in the initial square is eventually excluded.
+[Cells.lean](MandelbrotArea/Cells.lean) derives the area limit using
+intersections of tails. The selected sets need not be nested.
+
+The algorithm is designed for exact proofs. Exhaustive grids and exact
+rational orbits become expensive very quickly. The proof supplies no
+rate of convergence to zero for the gap. In particular,
+**Grid.zero_iff** reduces the first problem to
+$\forall j\,\exists n,\ 36-4^{-n}(A_n+B_n')<2^{-j}$.
+A finite computation alone cannot establish this statement.
+
+## Cancellation at the endpoint
+
+[Lambert.lean](MandelbrotArea/Lambert.lean) gives a second approach.
+For $0\le x<1$ put $L(x)=\sum_{n\ge1}|T_n|x^n$.
+Each exact period $q$ is detected precisely at its positive multiples,
+so $|T_n|=\sum_{q\mid n}|H_q|$. Hence
+
+$$
+L(x)=\sum_{q\ge1}|H_q|\frac{x^q}{1-x^q},\qquad
+2L(x)-4L(x^2)=\sum_{q\ge1}|H_q|\frac{2x^q}{1+x^q}.
+$$
+
+The last weights are in $[0,1]$ and tend to one. Lean proves
+
+$$
+S=\lim_{x\uparrow1}\left(2L(x)-4L(x^2)\right).
+$$
+
+The divergence cancels exactly. The remaining finite limit is unevaluated.
+
+## How to test a proposed answer
+
+For $a_n=4^{-n} A_n$ and $u_n=36-4^{-n}B_n'$, the last two results in
+[Targets.lean](MandelbrotArea/Targets.lean) are
+
+$$
+\bigcap_n [a_n,u_n]=[S,|M|],
+$$
+
+$$
+\boxed{
+|E|=0\ \text{ and }\ S=K
+\quad\Longleftrightarrow\quad
+\forall j\ge0\ \exists n\ge0:\quad
+K-2^{-j}<a_n\ \text{ and }\ u_n<K+2^{-j}.}
+$$
+
+The second test needs a proof uniform in $j$. Simply placing a candidate
+inside every interval would leave open a positive gap. For the build
+commands and dependency pins, see the [README](README.md).
