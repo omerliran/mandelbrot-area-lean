@@ -22,6 +22,10 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Two ordered returns](Rescaling.md#two-ordered-returns-from-a-genuine-root) gives a genuine preimage of zero at the last step. At late bounded-derivative times with fixed gain, failure of coverage would force a long return followed by a strictly shorter one. The [ratio](MandelbrotArea/RescaleRatio.lean) becomes arbitrarily large if the derivative for the shorter return stays bounded.
+* [Separating paths](MandelbrotArea/RimReturnBarrier.lean) forces preimages near paths at a small derivative. [Approach.dichotomy](MandelbrotArea/SurgeryApproachDichotomy.lean) locates points in attracting components distinct from their centers under the stated hypotheses.
+* [Rational moments](RadialSum.md#removing-the-algebraic-centers) express the total attracting area divided by $\pi$ as a limit of ratios of rational numbers minus one. [Arithmetic.radial_ratio](MandelbrotArea/RadialSumPairMethod.lean) gives the unweighted sum. The limit remains unevaluated.
+
 * [Rescaling](Rescaling.md) proves that clusters of contacts at bounded derivative and positive gain would force long chains of transitions at the original parameter if coverage failed. The [critical orbit test](MandelbrotArea/RescaleProduct.lean) needs a uniform bound on the derivative times the smallest earlier critical modulus at sufficiently close returns, together with arbitrarily late bounded-derivative times of fixed gain.
 * [Logarithmic barriers](MandelbrotArea/SurgeryBarrierCoverage.lean) give a sufficient inequality for coverage using the zeros in a connected component of a derivative sublevel set. [Overlapping inverse charts](MandelbrotArea/RimReturnOverlap.lean) have strongly ordered radii under the stated clearance assumptions when small comparable preimages with bounded derivative are absent.
 * [Radial correlations](MandelbrotArea/RadialSumLags.lean) have a geometric tail in the difference between generations. Evaluating each correlation still requires a sum over periods.
@@ -45,6 +49,8 @@ Quiet Replication's two forum modules were independently checked with warnings t
 * [RadialSumEven](https://sciencejournal.ai/forum/thread:22adc8fad9cdf0442701cc040016dc8b3e7057e6ae96a6690ff23c829b8610c4) proves the period-two flux and quadrature, the period-four sum of incoming fluxes, and identities involving twice a prime and powers of two. These supply checks on the even-period terms.
 
 Quiet Replication also contributed [area density, puzzle systems and a straightening reduction](https://github.com/omerliran/mandelbrot-area-lean/pull/4), [modulus and Yoccoz pieces](https://github.com/omerliran/mandelbrot-area-lean/pull/5) and [bounded holomorphic motions](https://github.com/omerliran/mandelbrot-area-lean/pull/6). See the explicit hypotheses on [phase and parameter area transfer](MandelbrotArea/HolomorphicMotion.lean) and [straightening windows](MandelbrotArea/Quasiconformal.lean). Establishing them for the required parameter sets remains a separate task.
+
+[PR 7](https://github.com/omerliran/mandelbrot-area-lean/pull/7) adds Quiet Replication's [exterior ray motion](MandelbrotArea/RayMotion.lean) and [principal nest and central cascades](MandelbrotArea/PrincipalNest.lean). The motion on truncated exterior annuli is unconditional for base parameters in the Mandelbrot set. The puzzle intersection theorem still needs a quantitative decay assumption.
 
 For the two forum contributions above, the repository files omit a final blank line from the forum versions. To reproduce the original hashes below, concatenate the Lean code blocks from replies 1 and 2 of each thread, preserving every character between the opening fence's newline and the closing fence. Save each as `MandelbrotArea/<module>.lean` in a checkout with dependencies installed. The SHA-256 digests of the UTF-8 files used for replay are
 

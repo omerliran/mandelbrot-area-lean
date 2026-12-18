@@ -306,6 +306,222 @@ give the finite evaluation for each pair $(k,V)$ and absolute
 convergence over the pairs. The missing infinite sum over $V$
 already occurs at $k=0$.
 
+## Eliminating conjugation in finite sums
+
+For a finite set $J$ of pairs $(p,k)$ let
+$$
+ S_J=\sum_{(p,k)\in J}k\!\sum_{U:\,p(U)=p}|b_{U,k}|^2,\qquad
+ \lim_J S_J=|H|/\pi.
+$$
+The limit is over inclusion. A direct algebraic trace faces a problem
+here. Embeddings of the algebraic numbers need not commute with complex
+conjugation. The following procedure uses only holomorphic arithmetic
+before a single greatest real root selection. Its Lean namespace is
+`TracePair`.
+
+Let $G_p$ be the group of all permutations of the components of exact
+period $p$. For each $(p,k)\in J$ choose $\sigma_{pk},\tau_{pk}\in G_p$.
+For this joint choice $h$ put
+$$
+ B_h = \sum_{(p,k)\in J} k\sum_{U:\,p(U)=p}
+          b_{\sigma_{pk}U,k}\,b_{\tau_{pk}U,k},
+ \qquad P_J(X)=\prod_h (X-B_h).
+$$
+Use all centers and the [orbit recursion](MandelbrotArea/InverseRecurrence.lean)
+for the coefficients. Then $P_J$ is monic with **rational** coefficients,
+and $S_J$ is its greatest real root. Every other root $z$ satisfies
+$|z|\le S_J$. See [equation_monic, coefficients_rational and root_peak](MandelbrotArea/RadialSumPairPolynomial.lean).
+The same modulus inequality holds for every algebraic conjugate of $S_J$,
+by [section_extreme](MandelbrotArea/RadialSumPairEigen.lean).
+
+To prove rationality, [PairLift](MandelbrotArea/RadialSumPairLift.lean)
+shows the orbit recursion commutes with embeddings of the algebraic
+closure of the rationals. [PairField](MandelbrotArea/RadialSumPairField.lean)
+shows that one permutation of the period-$p$ centers implements an
+embedding for **every order $k$ simultaneously**. Reindexing the product
+leaves $P_J$ fixed. Cauchy–Schwarz bounds all pairings by $S_J$.
+Complex conjugation supplies an attaining choice.
+
+There is additional positivity. For each $p,k,j$ the sum over
+$\sigma,\tau$ of the $j$th powers of the pairing is a nonnegative
+rational. [expand and nonnegative_rational](MandelbrotArea/RadialSumPairOrbit.lean)
+express it as
+$$
+ \sum_{a:\{1,\ldots,j\}\to\{U:\,p(U)=p\}}
+ \left(\sum_{\sigma\in G_p}\prod_{\ell=1}^j b_{\sigma a(\ell),k}\right)^2.
+$$
+Each quantity squared here is rational. These exact finite results do
+not by themselves evaluate the infinite limit in
+[radial_limit](MandelbrotArea/RadialSumPairRadius.lean).
+The permutation product can also be much larger than needed for
+practical computation.
+
+### Removing the greatest-root selection
+
+A limit of **positive rational moments** now gives the full sum.
+It uses no choice among the roots of a polynomial and no conjugate
+products to define the input numbers.
+
+Use `Nat.unpair` to enumerate pairs $(p_i,k_i)$ of nonnegative
+integers, starting at $i=0$. Each index has independent choices
+$h_i=(\sigma_i,\tau_i)\in G_{p_i}^2$. Define
+$$
+ C_i(h_i)=k_i\sum_{U:\ p(U)=p_i}
+       b_{\sigma_i U,k_i}\,b_{\tau_i U,k_i},\qquad
+ D_{i,j}=\sum_{h_i} C_i(h_i)^j.
+$$
+These $D_{i,j}$ are nonnegative rationals by the square formula.
+Use the [binomial recursion](MandelbrotArea/RadialSumPairBinomial.lean)
+$$
+ J_{0,j}=1,\qquad
+ J_{n+1,j}=\sum_{\ell=0}^j
+   \binom{j}{\ell}D_{n,\ell} J_{n,j-\ell}.
+$$
+In particular $J_{n,j}=\sum_h (1+\sum_{i<n}C_i(h_i))^j$.
+[area_quotient and radial_quotient](MandelbrotArea/RadialSumPairRational.lean)
+prove
+$$
+ \boxed{\displaystyle
+ -\frac1{2\pi}\sum_w R(w)=\frac{|H|}{\pi}
+  =\lim_{n\to\infty}\left(\frac{J_{n+1,n+1}}{J_{n+1,n}}-1\right).}
+$$
+For fixed $n$ the normalized moments $Q_{n,j}=J_{n,j}/J_{n,0}$
+are averages. Every base $1+\sum_{i<n}C_i$ is in the closed
+disk centered at $1$ of radius
+$S_n=\sum_{i<n} k_i\sum_{U:\ p(U)=p_i}|b_{U,k_i}|^2$.
+The positive real point $1+S_n$ occurs and is the unique value of
+greatest modulus. Thus
+[concentration](MandelbrotArea/RadialSumPairConcentration.lean)
+gives a positive limit for $Q_{n,j}/(1+S_n)^j$ at fixed $n$.
+Since $Q_{n,j}$ increases with $n$, the diagonal
+$G_n=Q_{n,n}^{1/n}$ tends to $1+|H|/\pi$
+by [rate](MandelbrotArea/RadialSumPairGrowth.lean).
+
+To remove even the $n$th root, put $d_n=J_{n,n-1}/J_{n,n}$.
+Replace the constant $1$ in every base by a variable $x$.
+All coefficients of the resulting polynomial are nonnegative.
+The sum of the coefficients is $J_{n,n}$ and their first moment
+is $nJ_{n,n-1}$. Evaluate at $x=e^t$. The exponential tangent
+inequality gives the following bound for all real $t$ and $n>0$
+by [tangent_line](MandelbrotArea/RadialSumPairTangent.lean),
+$$
+ G_n(1+t d_n)\le e^t+|H|/\pi.
+$$
+Let $n$ grow and then use the two one-sided secants at $t=0$.
+This forces $G_n d_n\to1$ and proves the quotient formula.
+
+### Removing the algebraic centers
+
+The [arithmetic recursion](MandelbrotArea/RadialSumPairMethod.lean)
+computes the input moments $D_{i,j}$ by finite operations on rational
+numbers. Neither the centers nor the permutations of components are
+inputs to this recursion. The Lean proofs use noncomputable Mathlib
+polynomial operations. They specify the arithmetic and prove the
+identities without providing an optimized executable.
+
+For period $p=n+1$, put $P_0=X,\ P_{m+1}=P_m^2+X$,
+$G_0=1,\ G_{m+1}=2P_mG_m$. Form the monic polynomial
+$$
+ Q_p=P_n/\gcd(P_n,G_n), \qquad N_p=\deg Q_p.
+$$
+Use the monic gcd and set $Q_0=1$. Its zeros are exactly the centers
+of period $p$, each with multiplicity one, by
+[primitive_iff and simple](MandelbrotArea/RadialSumPairPrimitive.lean).
+Carry out the [Taylor recursion](MandelbrotArea/InverseRecurrence.lean)
+at $X$ modulo $Q_p$ to obtain $B_{p,k}$. Its two denominators are
+$2G_n$ and $P_n'$, both units modulo $Q_p$. The
+[extended Euclidean algorithm](MandelbrotArea/RadialSumPairInverse.lean)
+implements the divisions. Period zero has no centers and all power
+traces vanish there.
+
+For $d\ge0$ put
+$$
+ r(d)=[X^{N_p-1}]\big(Q_p' B_{p,k}^d\bmod Q_p\big).
+$$
+Here a negative-index coefficient is zero. By
+[Lagrange interpolation](MandelbrotArea/RadialSumPairTrace.lean)
+and [power_trace](MandelbrotArea/RadialSumPairJet.lean),
+$r(d)=\sum_{U:\,p(U)=p} b_{U,k}^d$. The following recursion eliminates
+all products with distinct labels. Start with $T(\varnothing)=1$ and
+use
+$$
+ T(h_0,\ldots,h_m)=
+ r(h_0)T(h_1,\ldots,h_m)-
+ \sum_{t=1}^m T(h_1,\ldots,h_t+h_0,\ldots,h_m).
+$$
+The subtracted terms remove collisions with the $m$ distinct labels
+already assigned, by [eliminate](MandelbrotArea/RadialSumPairDistinct.lean).
+For $p=p_i,\ k=k_i$ this gives
+$$
+ D_{i,j}=k^j\!\!\sum_{a:\{1,\ldots,j\}\to\{1,\ldots,N_p\}}
+ T\big(|a^{-1}(1)|,\ldots,|a^{-1}(N_p)|\big)^2.
+$$
+Together [Arithmetic.area_ratio and Arithmetic.radial_ratio](MandelbrotArea/RadialSumPairMethod.lean)
+prove the displayed quotient limit using only these inputs. The exact
+asymptotic quotient remains open. No uniform error bound in $n$ is
+proved here.
+
+## A finite mean across all Taylor orders
+
+The following is a different decomposition from the affine one.
+It separates the part computed by holomorphic traces from two
+nonnegative residuals. Its Lean namespace is `Tip`.
+
+For $n\ge0$ take $m=n+3$ and form a row with $2^{m-1}$ entries,
+one per component $U$ whose period $p$ divides $m$. For $k=m/p$
+write
+$$
+ Z_{n,U}=\frac{1}{k\,4^{n+1}}[w^{k-1}]
+       g_U(w)^n(g_U(w)+2)g'_U(w).
+$$
+The trace calculation [trace_zero and channel_zero](MandelbrotArea/RadialSumTipTrace.lean)
+gives $\sum_U Z_{n,U}=0$. It uses the two degrees $n,n+1$ in
+[the power moments](MandelbrotArea/TraceAssembly.lean).
+The factor $c+2$ has a specific purpose. For the period-two chart
+$g(w)=-1+w/4$ one needs the middle coefficient of
+$(-1+w/4)^n(1+w/4)$ with $n$ odd. It vanishes by binomial symmetry.
+The main cardioid contributes $(n-1)/(32\cdot 8^n)$ by extracting
+a coefficient of $g(w)=w/2-w^2/4$. Both are proved in
+[TipPowers](MandelbrotArea/RadialSumTipPowers.lean), using
+[Quiet Replication's period-two formula](MandelbrotArea/RadialSumEven.lean).
+
+Put $z_{n,U}=Z_{n,U}$ for $p\ge3$ and $z_{n,U}=0$ otherwise. The
+mean $\mu_n$ of this whole row and the sum of squared norms of
+all its constant projections are therefore
+$$
+ \mu_n=\frac{1-n}{128\cdot16^n},\qquad
+ \sum_{n\ge0}2^{n+2}\mu_n^2
+ =\sum_{n\ge0}\frac{(n-1)^2}{4096\cdot128^n}
+ =\frac{4001}{8\cdot127^3}.
+$$
+This evaluates one projection which involves every period $p\ge3$
+and every order $k\ge1$ in the tested derivatives. See
+[signals, decompose and masses](MandelbrotArea/RadialSumTipMean.lean).
+
+For a component with $p\ge3$ put
+$B_U=|U|-\pi\sum_{n:\ p\mid n+3}|Z_{n,U}|^2$, and put $B_U=0$
+otherwise. The inequality
+$$
+ \pi|Z_{n,U}|^2\le \frac{9}{16}\,4^{-n}|U|
+$$
+follows by Cauchy estimates and Cauchy–Schwarz in the Taylor
+convolution. Here $|c+2|\le3$ on $M$ follows from $|c(c+1)|\le2$.
+See [channel_bound](MandelbrotArea/RadialSumTipUpper.lean).
+In particular $B_U\ge |U|/4$ for $p\ge3$. Write
+$V_n=\sum_{U:\ p\mid n+3}|z_{n,U}-\mu_n|^2$.
+[unweighted_sum and variance_tail](MandelbrotArea/RadialSumTipVariance.lean) give
+$$
+ -\tfrac12\sum_w R(w)
+ =\frac{7\pi}{16}+\frac{4001\pi}{8\cdot127^3}
+    +\pi\sum_{n\ge0} V_n +\sum_U B_U,\qquad
+ \pi\sum_{n\ge N} V_n\le
+ \frac{3}{4^{N+1}}\left(|H|-\frac{7\pi}{16}\right).
+$$
+Both remainders are absolutely summable. Every variance is a finite
+sum using finitely many Taylor coefficients. A finite evaluation still
+requires the variations within the rows and the remaining chart
+energies. The geometric estimate only controls the former.
+
 ## A formula using only two integer polynomials
 
 A particularly simple sequence uses neither the choice of primes

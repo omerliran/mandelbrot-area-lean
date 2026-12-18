@@ -893,6 +893,210 @@ The [chain rule](MandelbrotArea/SurgeryCircuitLift.lean) cancels the
 initial conformal radius. The estimate controls dynamical derivatives
 inside the actual attracting component.
 
+
+On each inverse multiplier chart,
+[`Circuit.multiplier`](MandelbrotArea/SurgeryCircuitMultiplier.lean)
+divides out the exact multiplier power $w^{\lfloor n/p\rfloor}$.
+On the circle of radius $1-1/(2(n+1))$ this costs at most two.
+Consequently [`Circuit.cumulative`](MandelbrotArea/SurgeryCircuitInterior.lean)
+and [`Circuit.prefix_bound`](MandelbrotArea/SurgeryCircuitPrefix.lean) give
+$$
+ \min(1,|D_n|) \le 128(n+1)^2\,4^{n\bmod p}|w|^{\lfloor n/p\rfloor}
+ \le 128(n+1)^5\,4^{n\bmod p}|D_i|,\quad i\le n
+$$
+at $g(w)$. If $|w|\ge1/32$ one also has the cubic lower bound for
+$|D_i|$ with multiplier cost at most $32^{\lfloor n/p\rfloor}$.
+[`Circuit.away`](MandelbrotArea/SurgeryCircuitAway.lean) splits at
+$p=\sqrt{n+1}$. Thus whenever $c\notin H$, $|D_n(x)|\le B$, $B\ge1$
+and $|c-a|\le 2|x-a|$ for every center $a$ of period at most $n$,
+[`Circuit.tail_bound`](MandelbrotArea/SurgeryCircuitTail.lean) proves
+$$
+ |D_n(x)/D_i(x)|\le B F_n,\qquad
+ F_n=128(n+1)^5\exp(32\sqrt{n+1}),\quad \log F_n\le170\sqrt{n+1}.
+$$
+Indeed any prefix below the cubic cutoff places $x$ in an attracting
+chart of period at most $n$, and the distance condition rules out
+$|w|<1/32$ by the parameter chart estimate.
+
+## A sublevel degree criterion without the incomplete-period factor
+
+Take a record $|D_n(c)|\le C |D_i(c)|$ for all $i\le n$, with
+$c\notin H$ and $C\ge1$. For a fixed integer $m\ge0$ put
+$$
+ L=4^{m+1}\sqrt{n+1},\qquad B=2C(12L)^m.
+$$
+Let $I$ be the centers of period at most $n$ in the single component
+of $\{|D_n|<B\}$ containing $c$. Count $a$ with its exact multiplicity
+$k_a=\lfloor n/p_a\rfloor$. If $\sum_{a\in I}k_a\le m$,
+[`Circuit.contact` and `chart`](MandelbrotArea/SurgeryCircuitDegree.lean)
+give an actual parameter chart at any nearest center $a_*$ among
+all periods at most $n$. Explicitly,
+$$
+ |c-a_*|J_* \le 2^m C \exp(170+\log(2K)),
+ \qquad K=2C(12\cdot4^{m+1})^m e^m .
+$$
+This result uses no separate assumption on $D_{n\bmod p_a}(a)$.
+The mechanism also works with any smaller fixed threshold $B\ge1$
+provided $(12L)^m |D_n(c)|<B$, with $K=B$ in the bound.
+See [`Circuit.radial_contact`](MandelbrotArea/SurgeryCircuitCoverage.lean).
+
+1. By [radial projection](MandelbrotArea/SurgeryCircuitProjection.lean)
+   some center in the selected component has $u_a>2L$, since
+   $P(u)\le12L$ for $0\le u\le2L$. Thus the component contains
+   the entire closed disk of radius $L|c-a_*|$ about $c$.
+2. A [vacant annulus](MandelbrotArea/SurgeryCircuitGap.lean)
+   $r<|x-c|<4r$ exists there with $r\ge\sqrt{n+1}|c-a_*|$,
+   by the degree bound. On its middle circle $|x-c|=2r$
+   the preceding tail comparison applies.
+3. Set $i=n\bmod p_*$. From the
+   [exact factorization](MandelbrotArea/SurgeryCircuitFactors.lean)
+   of $D_n/D_i$, divide out the normalized factors of all centers
+   within $r$ of $c$. Each factor has modulus at least one on the
+   middle circle. The [remaining function](MandelbrotArea/SurgeryCircuitOutside.lean)
+   $G$ is analytic and zero-free in the middle disk, with
+   $|G|\le B F_n$ there, $|G(c)|\le C$.
+   [Harnack](MandelbrotArea/SurgeryCircuitHarnack.lean) for
+   $\log(2B F_n/|G|)$ bounds
+   $|G(a_*)| \le C\exp(170+\log(2K))$ by the
+   [threshold estimate](MandelbrotArea/SurgeryCircuitThreshold.lean).
+4. [`Circuit.local_identity`](MandelbrotArea/SurgeryCircuitContact.lean)
+   expresses $(|c-a_*|J_*)^{k_*}$ as $|G(a_*)|$ times the exact
+   normalized influence of the other local zeros, at most $2^m$
+   by nearestness. The same argument gives
+   [`Circuit.disk_contact`](MandelbrotArea/SurgeryCircuitDisk.lean)
+   directly from the disk and its degree.
+
+[`Circuit.alternative`](MandelbrotArea/SurgeryCircuitDegree.lean)
+applies to every infinitely renormalizable parameter. There is an
+absolute $C$ giving arbitrarily late records. If coverage fails,
+then for every fixed $m$ all sufficiently late records have
+$\sum_{a\in I} k_a>m$ at the stated polynomial threshold.
+This leaves open the behavior of the high-degree components.
+
+## A local test using a count of distinct centers
+
+Fix $c\notin H$ and a derivative record $n$ with constant $C\ge1$.
+Write $d_G=|c-a_G|$, $p_G$ for the period,
+$k_G=\lfloor n/p_G\rfloor$. Choose a center $F$ minimizing
+$d_F/k_F^2$ among $p_F\le n$. Such a choice is
+[available](MandelbrotArea/SurgeryCrowdWeighted.lean) at all late indices.
+Set $d=d_F$ and
+$$
+ L=\max\{4,\log(C(n+1)^3)/k_F\},\qquad
+ I=\{G:p_G\le n,\ d_G\le 2Ld\}.
+$$
+If $\#I\le m$, [`Crowd.Selected.contact` and `chart`](MandelbrotArea/SurgeryCrowdWindow.lean)
+give $dJ_F\le C\exp(529(2m+1))$ and an actual chart at $F$. The radius
+of this single disk is the same for all competitors. It is enough to
+count each center once regardless of its period or repeated zeros.
+
+The underlying [`Crowd.contact`](MandelbrotArea/SurgeryCrowdContact.lean)
+allows any $F$ of period at most $n$. For $L\ge4$, $B=A k_F\ge1$ suppose
+$\log(C(n+1)^3)\le LB$ and
+$$
+ \sum_{G\in I} k_G\log(1+d/d_G)\le B.
+$$
+For $G\notin I$ of period at most $n$ the required control is
+$k_G(1-|w|)\le 2LB$ whenever $|w|<1$ and the multiplier chart
+$g_G(w)$ lies in $\overline B(c,Ld)$. A sufficient purely geometric
+condition by [`Crowd.rim`](MandelbrotArea/SurgeryCrowdDistance.lean)
+is $k_G^2d \le LB^2 d_G$. These bounds imply $dJ_F\le C\exp(529A)$.
+
+* In the minimizing case, $k_G^2d\le k_F^2d_G$.
+  Each term of the sum is at most $2k_F$, using
+  $\log(1+u^2)\le 2u$ for $u\ge0$.
+* In general, factor $D_i$ for $i\le n$ by its normalized local
+  center factors, leaving $g_i$ analytic with $g_i(c)=D_i(c)$.
+  The [logarithmic estimate](MandelbrotArea/SurgeryCrowdCharge.lean)
+  $\log(1+Lu)\le L\log(1+u)$ bounds the product of removed factors by
+  $\exp(LB)$ on the radius-$Ld$ disk. At an
+  [interior component](MandelbrotArea/SurgeryCrowdInside.lean)
+  in $I$, the corresponding factor also supplies the required
+  multiplier power against the cubic lower estimate. For an
+  [exterior component](MandelbrotArea/SurgeryCrowdGeometry.lean)
+  the depth bound suffices.
+* Consequently $|g_i|\ge \exp(-65LB)/(n+1)^3$ throughout that disk.
+  The [two-point comparison](MandelbrotArea/SurgeryCrowdMinimum.lean)
+  from $c$ to $a_F$ costs $\exp(264B)$ on the numerator and
+  the same [in reverse](MandelbrotArea/SurgeryCrowdOutside.lean)
+  on the denominator $i=n\bmod p_F$ if its endpoint value is at most
+  $C$. Larger denominator values already suffice.
+  Restore the normalized influence at $a_F$, at most $\exp(B)$,
+  and take the $k_F$-th root.
+
+[`Crowd.alternative`](MandelbrotArea/SurgeryCrowdCoverage.lean) gives an
+unconditional concentration conclusion for infinitely renormalizable
+parameters failing coverage. For each fixed $m$ all sufficiently late
+records have $\# I>m$ at every minimizing center. Even if one fixed center
+were a minimizer infinitely often, it could not produce the bounded-count
+case infinitely often. There are infinitely many closer centers by
+[`Cluster.closer`](MandelbrotArea/ClusterNearest.lean).
+
+## Off-center access and the cost of an older component
+
+Let $c\notin H$, $x=g_G(z)$ in a component, $|z|<1$,
+$D=|c-a_G|$, $r=|x-c|$ and $\Lambda=\pi D^2/|G|$.
+When $r\le\eta D$, $0<\eta<1$,
+[`Approach.area`](MandelbrotArea/SurgeryApproachArea.lean) gives
+$$
+ (1-|z|)^2\,\eta D\,\exp(2(1-\eta)^2\Lambda)\le4r.
+$$
+For $2r\le D$ one also has
+[`Approach.jacobian`](MandelbrotArea/SurgeryApproachChart.lean),
+$$
+ (1-|z|)^2 D^2 J_G\le16r .
+$$
+To see both estimates, choose the intermediate mark $y=tz$,
+$0\le t\le1$, with $|g_G(y)-c|=\eta D$.
+[Koebe applied on the remaining radius](MandelbrotArea/SurgeryApproachRadial.lean)
+gives $(1-|z|)^2\eta D\le4(1-|y|)^2r$.
+Now $|g_G(y)-a_G|\ge(1-\eta)D$.
+Use the [Dirichlet area estimate](MandelbrotArea/MultiplierAccess.lean)
+up to $y$ to obtain the first result, and ordinary Koebe growth
+with $\eta=1/2$ for the second.
+In particular [`Approach.successive`](MandelbrotArea/SurgeryApproachCoverage.lean)
+proves coverage for any sequence of distinct such components with
+$2r_j\le D_j$ and
+$8r_j\le e^{K(j+1)}(1-|z_j|)^2 D_j$, $j\ge0$, $K>0$.
+The [actual chart](MandelbrotArea/SurgeryApproachChart.lean) has radius
+$1/(64A)$ and cost $16\pi$ if $r\le A(1-|z|)^2D$.
+
+### Where an off-center point must occur
+
+Choose an ordinary nearest center $F$ through period $n$.
+Use $d=d_F$, $L$ and $I$ as in the local test. Assume the record
+condition and the local sum bound by $A k_F$ for fixed $A\ge1$.
+[`Approach.alternative`](MandelbrotArea/SurgeryApproachPassage.lean)
+yields $dJ_F\le C\exp(529A)$ or a genuine component $G$ with
+$p_G\le n$, $D=d_G>2Ld$, and a multiplier mark $z$ satisfying
+$$
+ r=|g_G(z)-c|\le Ld,\qquad 2LAk_F < k_G(1-|z|).
+$$
+This is an exterior obstruction to the local test. For example,
+[`Passage.encounter`](MandelbrotArea/SurgeryApproachPassage.lean)
+shows $8r\le e^K (1-|z|)^2 D$ as soon as
+$2dk_G^2\le e^K L(Ak_F)^2 D$.
+And [`Passage.period_cost`](MandelbrotArea/SurgeryApproachPeriod.lean)
+bounds the area ratio by $4K$ if $2p_F\le e^K LA p_G$.
+
+For infinitely renormalizable $c$, no fixed $G$ can realize this
+obstruction arbitrarily late. [`Approach.exclude`](MandelbrotArea/SurgeryApproachProfile.lean)
+uses the logarithmic sum and growth of the nearest period to rule
+each fixed center out of $I$ eventually. Therefore $Ld$
+[shrinks to zero](MandelbrotArea/SurgeryApproachShrink.lean)
+on these profiles. Every fixed closed multiplier disk stays
+[a positive distance away](MandelbrotArea/SurgeryApproachRepulsion.lean)
+by repulsion of every periodic point at $c$.
+
+Thus failure of coverage forces the following
+[dichotomy](MandelbrotArea/SurgeryApproachDichotomy.lean).
+For each fixed $A\ge1$ and real $K$, every sufficiently late record
+either violates the local sum bound or gives the stated off-center
+point in a component satisfying $e^K LA p_G<2p_F$.
+It remains to control the frequency of large local sums and
+how quickly the period ratios of these contacts can grow relative
+to the number of distinct components.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

@@ -53,12 +53,10 @@ include h
 
 /-- A significant transition produces an actual preimage inside
 the hole of the omitted annulus. -/
-public theorem branch (a : Step L ε i (i+1+q)) (l : i+1+q < n)
+public theorem branch_of_univalent (a : Step L ε i (i+1+q)) (l : i+1+q < n)
     (b : 32 ≤ B) (e : 3*ε ≤ slope L i) (k : 2*(Real.log B + π) < R*slope L i)
-    (f : 16*ε*R ≤ 1) : Branch c n q B (‖(quad c)^[i] w‖^2) := by
+    (s : InjOn ((quad c)^[q]) (ball c (B*‖(quad c)^[i] w‖^2))) : Branch c n q B (‖(quad c)^[i] w‖^2) := by
   have z := norm_pos_iff.mpr (h.free i (a.lt.trans l))
-  have s := h.univalent a l (by linarith only [b] : 1 ≤ B)
-    (by linarith only [e,h.error]) k f
   refine ⟨by positivity,b,by omega,s,?_⟩
   let x := (quad c)^[i+1] w
   have m : dist x c = ‖(quad c)^[i] w‖^2 := by
@@ -84,6 +82,12 @@ public theorem branch (a : Step L ε i (i+1+q)) (l : i+1+q < n)
   refine ⟨y,y0,lt_of_not_ge fun p ↦ ?_⟩
   exact h.annulus_free (a.lt.trans l) (by linarith only [b] : 1 ≤ B)
     (by linarith only [e,h.error]) k p (mem_ball.mp (v t)).le l y0
+
+public theorem branch (a : Step L ε i (i+1+q)) (l : i+1+q < n)
+    (b : 32 ≤ B) (e : 3*ε ≤ slope L i) (k : 2*(Real.log B + π) < R*slope L i)
+    (f : 16*ε*R ≤ 1) : Branch c n q B (‖(quad c)^[i] w‖^2) := by
+  exact h.branch_of_univalent a l b e k
+    (h.univalent a l (by linarith only [b]) (by linarith only [e,h.error]) k f)
 
 end Window
 

@@ -167,3 +167,88 @@ allows the [equal-period estimate](EqualPeriods.md). This proves
 The argument does not bound the number of transitions independently
 of $n$. In particular, having arbitrarily many finite chains does
 not produce an infinite descending chain of natural numbers.
+
+## Two ordered returns from a genuine root
+
+[ordered](MandelbrotArea/RescaleOrdered.lean) sharpens the last part of
+the trace. Given $\delta>0$ there is a $K\ge1$ with the following
+property. Suppose $c\in M$ has no attracting cycle and fails coverage.
+For any $A>0$, $B\ge10^5$ with $2K+1\le4B^4$, every sufficiently
+late $n$ with $E_n\le A$ and $g_n\ge\delta$ has a point $w$ and
+indices $i,j,\ell$ with
+$$
+ f^n(w)=0,\quad |w-c|\le K\rho_n,\quad q=j-i-1,\quad
+ 0<\ell<q<i,\qquad n=j+1+\ell.
+$$
+Set $s_h=|f^h(w)|^2$. The transition $i,j$
+has all the properties above with $2B^2$ in place of $B$.
+In addition,
+
+* A [single zero](MandelbrotArea/RescaleIsolated.lean) $y$ of $f^q$
+  accounts for **all** the zeros of $f^p$ in $B(c,2B^2s_i)$
+  for $0\le p\le q+\ell$. Every other such zero has distance from
+  $c$ greater than $4B^4|y-c|$.
+* $f^\ell$ is univalent on $B(c,2B^2s_j)$ with zero
+  $x=f^{j+1}(w)$ at distance exactly $s_j$. Earlier iterates have no
+  zeros there. This forces $\ell<q$ since $y$ is closer.
+* [The two critical returns](MandelbrotArea/RescaleShortReturn.lean)
+  satisfy $B^2 |P_\ell|\le64$ and $4B^4 |P_q|\le64$.
+  Both indices therefore tend to infinity as $B$ increases.
+
+### The ratio of the lengths
+
+[Two.ratio](MandelbrotArea/RescaleRatio.lean) gives for every $a\ge1$
+and every integer $k\ge0$
+$$
+ E_\ell\le a,\qquad 4(81a)^{2^k}\le B^2
+ \quad\Longrightarrow\quad
+ q\ge (k+1)(\ell+1).
+$$
+In particular, bounded $E_\ell$ forces $(q+1)/(\ell+1)$ to
+diverge as $B$ increases. The available bound on $E_n$ is at a
+different index. This distinction matters for any attempt to use
+return periods with bounded ratios.
+
+Here is the argument. Put $r_0=1$ and $r_{m+1}=81a r_m^2$.
+The [block estimates](MandelbrotArea/RescaleBlock.lean) give
+$s_j|D_\ell|\le4|P_\ell|$ and $|P_\ell|^2\le a s_j$.
+For $8r_m<2B^2$, univalent growth therefore gives
+$$
+ |f^\ell(z)|\le9r_m |P_\ell|\quad (|z-c|\le r_m s_j).
+$$
+One more step reaches the disk of radius $r_{m+1}s_j$ about $c$.
+Since $81a r_m=(81a)^{2^m}$, [iterate this bound](MandelbrotArea/RescaleRun.lean)
+up to $m=k$. If $q=m(\ell+1)+h$ with $m\le k$ and $0\le h\le\ell$,
+apply the disk inclusion to $y$. When $h<\ell$ this produces a forbidden
+earlier zero. When $h=\ell$, Cauchy's estimate on the original disk
+gives $s_j|D_q|\le9r_m|P_\ell|$, contradicting
+$2B^2<46|P_\ell||D_q|$.
+
+### Keeping the center at a preimage of zero
+
+[NearPair.centered](MandelbrotArea/RescaleSelect.lean) obtains a window
+based at a genuine terminal zero. In an earlier zero-free disk $B(x,r)$,
+select two distinct terminal zeros $w,z$ maximizing
+$(r-|w-x|)/|w-z|$. A sufficiently close original pair makes this
+ratio arbitrarily large. With $s=|w-z|$, all terminal zeros well
+inside the selected disk are separated by at least $s/2$.
+
+On disks of radius $Ts$ there are consequently $O(T^2)$ terminal zeros.
+For $i<n$ the phase $f^i(u)/f^i(w)$ is nonzero and equals one
+only at terminal zeros. The [bounded valence estimate](MandelbrotArea/RescaleValence.lean)
+and [packing](MandelbrotArea/RescalePacking.lean) bound
+$s|(f^i)'/f^i|$ by $O(T)$ on smaller concentric disks and by an
+absolute constant at $w$. Each logarithmic derivative is nonzero.
+Its [analytic square root](MandelbrotArea/RescaleSquare.lean) grows at
+most as $\sqrt T$ in the scaled coordinate, so Schwarz's lemma makes
+its variation arbitrarily small on fixed subdisks by increasing $T$.
+If all logarithmic derivatives at $w$ were too small, the terminal
+iterate would be injective at both marked points. The resulting
+[window](MandelbrotArea/RescaleCentered.lean) has its peak slope
+normalized to one.
+
+The [cap estimate](MandelbrotArea/RescaleRimDisk.lean) controls the
+intervening iterates using short arcs on an outer circle followed by
+the maximum principle. The [final transition](MandelbrotArea/RescaleLast.lean)
+and [terminal disk](MandelbrotArea/RescaleEndpoint.lean) then give
+[Window.two](MandelbrotArea/RescaleTwo.lean).

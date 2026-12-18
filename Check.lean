@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RescaleRatio
+import MandelbrotArea.RimReturnBarrier
+import MandelbrotArea.RimReturnBoundary
+import MandelbrotArea.SurgeryApproachDichotomy
+import MandelbrotArea.SurgeryApproachArea
+import MandelbrotArea.SurgeryCrowdWindow
+import MandelbrotArea.RadialSumPairMethod
+import MandelbrotArea.RadialSumPairPolynomial
+import MandelbrotArea.RadialSumTipVariance
+import MandelbrotArea.RayMotion
+import MandelbrotArea.PrincipalNest
 import MandelbrotArea.RescaleProduct
 import MandelbrotArea.RimReturnCrosses
 import MandelbrotArea.RimReturnOverlap
@@ -62,6 +73,21 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.Rescaling.NearPair.centered
+#check Periods.Renorm.Visits.Rescaling.Terminal.isolated
+#check Periods.Renorm.Visits.Rescaling.ordered
+#check Periods.Renorm.Visits.Rescaling.Two.ratio
+#check Periods.Ramified.Landing.FullPull.Barrier.separates
+#check Periods.Ramified.Landing.FullPull.Missing.level_rims
+#check Periods.Surgery.Approach.dichotomy
+#check Periods.Surgery.Approach.half
+#check Periods.Surgery.Crowd.Selected.chart
+#check Periods.RadialSum.TracePair.coefficients_rational
+#check Periods.RadialSum.TracePair.root_peak
+#check Periods.RadialSum.TracePair.Arithmetic.radial_ratio
+#check Periods.RadialSum.Tip.variances
+#check Periods.Parapuzzle.exists_boundedHolomorphicMotion_exteriorAnnulus
+#check Periods.Parapuzzle.mapsTo_iterate_yoccozPrincipalPiece
 #check Periods.Renorm.Visits.Rescaling.forced
 #check Periods.Renorm.Visits.Rescaling.Branch.compare
 #check Periods.Renorm.Visits.Rescaling.products
@@ -142,6 +168,21 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.Rescaling.NearPair.centered
+#print axioms Periods.Renorm.Visits.Rescaling.Terminal.isolated
+#print axioms Periods.Renorm.Visits.Rescaling.ordered
+#print axioms Periods.Renorm.Visits.Rescaling.Two.ratio
+#print axioms Periods.Ramified.Landing.FullPull.Barrier.separates
+#print axioms Periods.Ramified.Landing.FullPull.Missing.level_rims
+#print axioms Periods.Surgery.Approach.dichotomy
+#print axioms Periods.Surgery.Approach.half
+#print axioms Periods.Surgery.Crowd.Selected.chart
+#print axioms Periods.RadialSum.TracePair.coefficients_rational
+#print axioms Periods.RadialSum.TracePair.root_peak
+#print axioms Periods.RadialSum.TracePair.Arithmetic.radial_ratio
+#print axioms Periods.RadialSum.Tip.variances
+#print axioms Periods.Parapuzzle.exists_boundedHolomorphicMotion_exteriorAnnulus
+#print axioms Periods.Parapuzzle.mapsTo_iterate_yoccozPrincipalPiece
 #print axioms Periods.Renorm.Visits.Rescaling.forced
 #print axioms Periods.Renorm.Visits.Rescaling.Branch.compare
 #print axioms Periods.Renorm.Visits.Rescaling.products

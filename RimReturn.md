@@ -351,6 +351,86 @@ $\eta$ of $U$ and in $B(0,1024)$. The map may depend on the endpoint.
   [Rescaling](MandelbrotArea/RimReturnScale.lean) now gives the
   two charts needed by `Missing.shape_factor`.
 
+## First entrances near every point of a small level
+
+Assume `Missing c`. Given $A>1$ and $\epsilon>0$, consider any
+sufficiently small level of period $n+1$ with filled set $K$ and
+$R=\max_{z\in K}|z|$. At **every** point $y\in f(K)$ there is a
+point $x\in f(K)$ with $|x-y|\le\epsilon R^2$ satisfying all the
+following first entrance restrictions simultaneously. For every
+$d\in[R,256R]$, the first index $i\ge0$ with $|f^i(x)|<Ad$ has
+$
+ i<n,\qquad d<|f^i(x)|<Ad .
+$
+See [`Missing.level_rims`](MandelbrotArea/RimReturnBoundary.lean).
+The index depends on $d$, while one $x$ works on the entire interval.
+In particular this concerns the first visit to each outer disk, quite
+apart from the ordered last visits along a single inverse orbit.
+
+### Intersections of inverse branches
+
+All the estimates are uniform over depths and over the number of
+branches. Let $g,G$ be univalent on the unit disk with $f^i g=h$,
+$f^j G=H$ for $i<j$. Assume $h,H$ are univalent, fix zero, have images
+inside $B(0,1024R)$ and $|h'(0)|\ge R$. Suppose
+$|f^k G(0)|\ge R$ for $k<j$.
+For each fixed $r<1$, intersection of
+$g(\overline B(0,r))$ and $G(\overline B(0,r))$ implies
+$
+ |G'(0)|=o(|g'(0)|)\quad\text{as }R\downarrow0 .
+$
+[`Missing.overlap`](MandelbrotArea/RimReturnOverlap.lean)
+uses $J=f^i G$. At an intersection $G(w)=g(v)$ one has
+$J(w)=h(v)$. Since $J$ omits zero, distortion gives $|J(0)|=O(R)$.
+The orbit of $J(0)$ lands at zero in $j-i$ steps with all earlier
+moduli at least $R$. Its derivative tends to infinity under `Missing c`,
+so $|J'(0)|=o(R)$. Compare derivatives at $v,w$ by the chain rule,
+then apply Koebe distortion to return to the origins.
+
+For $r<\alpha<1$, if the $r$ part of $g$ meets the $\alpha$ part
+of $G$, the latter fits entirely in the $\alpha$ part of $g$ by
+[`Missing.inside`](MandelbrotArea/RimReturnOverlapInside.lean).
+This also controls indirect intersections. A connected set covered by
+finitely many $r$ parts, one per depth with the same estimates at each,
+lies in the $\alpha$ part of the earliest branch it meets.
+[`Overlap.union`](MandelbrotArea/RimReturnClusterUnion.lean)
+removes the earliest branch and applies induction to each remaining
+connected component. Every relevant component touches the removed
+$r$ part. The open version
+[`Missing.cover`](MandelbrotArea/RimReturnCover.lean)
+allows arbitrarily many branches and multiple branches of the same
+depth over a common target.
+
+### Varying the radius and depth
+
+For disk targets with radii between $R$ and $1024R$, use the same
+induction ordering first by depth, then by **decreasing** radius.
+When two branches of equal depth meet, the smaller target gives the
+restriction of the other branch, by analytic continuation.
+See [`Missing.group`](MandelbrotArea/RimReturnDepthOrder.lean).
+This leads to the following uniform estimate. Suppose $S$ is connected
+and meets $\overline B(c,(CR)^2)$ for a fixed $C>0$. Assume **each**
+$x\in S$ has some $m\ge0$ and some $R\le d\le256R$ with
+$
+ |f^m(x)|\le d,\qquad |f^j(x)|\ge Ad\quad(j<m).
+$
+Then $\operatorname{diam} S=o(R^2)$ by
+[`Missing.varying`](MandelbrotArea/RimReturnVariable.lean).
+Both $d$ and $m$ can depend on $x$. Indeed the first entrance result
+places each such point in a compact part of a guarded inverse disk,
+with a fixed margin. Join two points by a finite chain, apply the
+ordered union estimate, and use the diameter bound on a single disk.
+
+In the open union of these inverse subdisks, each connected component
+meeting the indicated neighborhood is therefore small. If $S$ has
+larger diameter, it must meet the complement near its marked point.
+Otherwise the component's intersection with $S$ is relatively open
+and closed in $S$. [`Missing.near_rims`](MandelbrotArea/RimReturnBoundary.lean)
+applies this to a connected set mapped into $\overline B(0,R)$ after
+$m$ steps. The point in the complement must enter every outer disk
+through its peripheral annulus before step $m$. For a level take
+$S=f(K)$ and $m=n$.
+
 ## Growth of stopping times
 
 Fix $0<\tau\le1/8$. At any [first wide pullback](FullPull.md)
@@ -414,6 +494,49 @@ $f(K)$ with target $DR$, $1<D<A$, and constants $A/D,B/D$.
 The point at this early time need not be the synchronized translate
 obtained above.
 
+## A barrier of preimages at small derivative
+
+The following obstruction holds for every `InfiniteReturns c` without
+assuming `Missing c` or any failure of coverage. Put
+$D=|P_n|^2=|P_{n+1}-c|$.
+For each $\eta>0$ there exists $\delta>0$ such that if
+$| (f^{n+1})'(c)|<\delta$, every connected set
+$U\subset\overline B(c,256D)$ containing $c$ and $P_{n+1}$ has
+$
+   \exists j\le 2n+1,\qquad f^j(z)=0,\qquad
+   \operatorname{dist}(z,U)<\eta D
+$
+for some $z$. See [`Barrier.separates`](MandelbrotArea/RimReturnBarrier.lean).
+In [`Barrier.corridor`](MandelbrotArea/RimReturnBarrier.lean) one can
+replace $2n+1$ by $m+n+1$ given $f^m(y)=0$ and $|y-c|\le K D$,
+with the threshold also depending on $K$. This is most informative
+when the initial disk $B(c,\eta D)$ is known to contain no preimage by
+the indicated depth. The statements also cover the case of an earlier
+preimage already in that disk.
+
+Indeed the [clearance estimate](CuspPacking.md) supplies such a
+$y$ with $m\le n$ and $K=2\cdot10^{121}$. If the neighborhood of
+$U$ contains no indicated preimage, $|y-c|\ge\eta D$. Choose a
+univalent chart $g$ on the unit disk based at $c$ with image in the
+neighborhood, $|g'(0)|\le1024D$, and $g(v)=P_{n+1}$ at a uniformly
+bounded $|v|\le r<1$ by the connected access result. The function
+$
+ H=\frac{f^{n+1}g-c}{y-c}
+$
+omits $0,1$ and has no critical point. It satisfies $|H(0)|\le1/\eta$
+and $|H'(0)|\le1024 |(f^{n+1})'(c)|/\eta$. By
+[`Barrier.small`](MandelbrotArea/RimReturnBarrierSlope.lean),
+$H$ is uniformly close to $H(0)$ on each fixed compact subdisk when
+the return derivative is small. First bound $H$ by Schottky's
+theorem, then $H'$ by the Cauchy estimate. Apply Schottky again to
+a constant times $1/H'$ starting at any point where $H'$ would stay
+large. This would bound $1/H'(0)$, giving a contradiction.
+Koebe at $v$ supplies a disk around $P_{n+1}$ of radius comparable
+to $D$ inside the image of a fixed larger compact subdisk.
+By [`Barrier.trap`](MandelbrotArea/RimReturnBarrierChart.lean),
+$f^{n+1}$ would map this disk strictly inside itself, giving an
+attracting cycle.
+
 ## What is still needed for coverage
 
 [`failure_cases`](MandelbrotArea/RimReturnCoverage.lean) proves that
@@ -434,7 +557,10 @@ Here the comparability constant may be any fixed $B\ge1$.
   `coverage_of_trace_gap`, `coverage_of_ratio`, `coverage_of_stops`,
   `coverage_of_outer_stop`, `coverage_of_early_gap`, `coverage_of_record_separation` and
   `coverage_of_band_gap`. The last allows the derivative threshold
-  $B$ to depend arbitrarily on $R$.
+  $B$ to depend arbitrarily on $R$. The additional test
+  `coverage_of_rim_gap` only asks for one neighborhood on arbitrarily
+  small levels where no point satisfies the simultaneous first entrance
+  restrictions.
 
 These criteria leave both exclusions open in general.
 

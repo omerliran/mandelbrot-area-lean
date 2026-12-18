@@ -47,24 +47,32 @@ public lemma marks_zero (h : x ∈ marks c n R r) (p : 0 < R) :
   obtain ⟨g,t,rfl,_⟩ := h
   exact t.ends _ (mem_ball_self p)
 
-public theorem bounded_marks (L : ℝ) :
-    ∃ K : ℝ, 1 ≤ K ∧ ∀ B : ℝ, 144 ≤ B → ∀ k : ℕ, ∃ q : ℕ,
+/-- Two distinct terminal zeros, one with a buffer from every
+earlier zero and with parameter distance on the minimum scale. -/
+@[expose] public def NearPair (c : ℂ) (n : ℕ) (K M : ℝ) :=
+  ∃ (d A : ℝ) (x y : ℂ), 0 < d ∧ 1 ≤ A ∧
+    (∀ z ∈ zeros c n, d ≤ dist z c) ∧
+    (quad c)^[n] x = 0 ∧ dist x c ≤ K*d ∧
+    (∀ z, Earlier c n z → dist c z ≤ A * dist x z) ∧
+    (quad c)^[n] y = 0 ∧ y ≠ x ∧ M*A*dist y x < d
+
+public theorem count_or_pair (L : ℝ) :
+    ∃ K : ℝ, 1 ≤ K ∧ ∀ M : ℝ, 0 < M → ∃ q : ℕ,
       ∀ {c : ℂ} {R D r : ℝ} {n : ℕ}, c ∈ exceptional →
         0 < D → 0 < r → r + 6*D ≤ R → r ≤ D*L →
-        clear c R n → clear c (2*D) (n+1) → ¬ Trace c n K B k → Few c r n q := by
+        clear c R n → clear c (2*D) (n+1) → ¬ NearPair c n K M → Few c r n q := by
   classical
   obtain ⟨K,a,loc⟩ := Contacts.locate L
   obtain ⟨A,b,buff⟩ := buffer L
-  refine ⟨K+1,by linarith,?_⟩
-  intro B e k
-  have pos := one_pos.trans_le (factor_one e k)
+  refine ⟨K,a,?_⟩
+  intro M pos
   have vp := one_pos.trans_le b
-  let η := (factor B k*A)⁻¹
+  let η := (M*A)⁻¹
   have y : 0 < η := by unfold η; positivity
   obtain ⟨m,v⟩ := capacity K y
   obtain ⟨j,u⟩ := capacity L Contacts.width_pos
   refine ⟨m*j,?_⟩
-  intro c R D r n s d p l g t t' z
+  intro c R D r n _ d p l g t t' z
   have o : 0 < R := by linarith
   obtain ⟨w,w',r',low⟩ := least_zero t' (by positivity)
   let S := marks c n R r
@@ -76,9 +84,9 @@ public theorem bounded_marks (L : ℝ) :
   have far (x) (i : x ∈ S) (y) (j : y ∈ S) (a' : x ≠ y) :
       η*dist w c ≤ dist x y := by
     by_contra! bad
-    rw [show η = (factor B k*A)⁻¹ from rfl,lt_inv_mul_iff₀ (by positivity)] at bad
+    rw [show η = (M*A)⁻¹ from rfl,lt_inv_mul_iff₀ (by positivity)] at bad
     apply z
-    refine trace_pair s r' b low (marks_zero j o) (near y j) ?_ (marks_zero i o) a' a e bad
+    refine ⟨_,_,y,x,r',b,low,marks_zero j o,near y j,?_,marks_zero i o,a',bad⟩
     obtain ⟨Y,m,rfl,x,j,h⟩ := j
     exact fun _ q ↦ buff d p l g t m (ball_subset_closedBall j) h q
   let I := f.toFinset
@@ -91,6 +99,21 @@ public theorem bounded_marks (L : ℝ) :
     (fun m x i a ↦ f.mem_toFinset.mpr ⟨_,m,rfl,x,i,a⟩)
   obtain ⟨J,o,y⟩ := hh.level
   exact ⟨hh.free,J,o.trans (Nat.mul_le_mul_right j card),y⟩
+
+public theorem bounded_marks (L : ℝ) :
+    ∃ K : ℝ, 1 ≤ K ∧ ∀ B : ℝ, 144 ≤ B → ∀ k : ℕ, ∃ q : ℕ,
+      ∀ {c : ℂ} {R D r : ℝ} {n : ℕ}, c ∈ exceptional →
+        0 < D → 0 < r → r + 6*D ≤ R → r ≤ D*L →
+        clear c R n → clear c (2*D) (n+1) → ¬ Trace c n K B k → Few c r n q := by
+  obtain ⟨K,a,h⟩ := count_or_pair L
+  refine ⟨K+1,by linarith,?_⟩
+  intro B b k
+  obtain ⟨q,u⟩ := h (factor B k) (one_pos.trans_le (factor_one b k))
+  refine ⟨q,?_⟩
+  intro c R D r n s d p l g t t' z
+  apply u s d p l g t t'
+  rintro ⟨r,A,x,y,m,e,v,o,w,f,W,j,U⟩
+  exact z (trace_pair s m e v o w f W j a b U)
 
 end
 end MandelbrotArea.Periods.Renorm.Visits.Rescaling
