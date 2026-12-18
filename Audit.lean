@@ -26,6 +26,7 @@ import MandelbrotArea.PairedCoverage
 import MandelbrotArea.PeerExtraction
 import MandelbrotArea.PerturbCriterion
 import MandelbrotArea.PerturbTest
+import MandelbrotArea.PrincipalNest
 import MandelbrotArea.PushInverseFind
 import MandelbrotArea.PushObstruction
 import MandelbrotArea.PushRealCoverage
@@ -34,6 +35,7 @@ import MandelbrotArea.PushRingPowers
 import MandelbrotArea.QuarticEquation
 import MandelbrotArea.RadialSumTipMean
 import MandelbrotArea.RadicalLength
+import MandelbrotArea.RayMotion
 import MandelbrotArea.RealAnyGap
 import MandelbrotArea.RealFixedGap
 import MandelbrotArea.RealTravel
@@ -84,5 +86,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 2475 do throwError "Expected 2475 project modules, checked {found}"
+  unless found == 2477 do throwError "Expected 2477 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"
