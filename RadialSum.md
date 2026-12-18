@@ -572,6 +572,143 @@ Then $j^d b_j$ would be eventually nondecreasing.
 both options. This rules out that particular term-ratio calculation.
 It says nothing about which constants could occur as $L$.
 
+## A second mean from the center of the main cardioid
+
+Write $g_U$ for an inverse multiplier chart and $N_p$ for the number of
+components of exact period $p$. Lean proves the following exact identity
+for every $p\ge2$ and $k\ge1$ in
+[LogMean.log_sum](MandelbrotArea/RadialSumLogResidue.lean).
+
+$$
+ p\sum_{U:p(U)=p}[w^{k-1}]\,\frac{-g_U'(w)}{g_U(w)}
+ =2N_p\,2^{-pk}.
+$$
+
+At parameters sufficiently close to $0$, a cycle of exact period $p>1$
+cannot intersect $|z|\le1/3$, where $z^2+c$ contracts. Thus the
+product of $2z_i^2/z_{i+1}=2(1-c/z_{i+1})$ tends uniformly to $2^p$.
+[LogLocal](MandelbrotArea/RadialSumLogLocal.lean) proves the multiplier
+estimate. [LogRegular](MandelbrotArea/RadialSumLogRegular.lean) passes
+to the sum over exact periodic points while excluding finitely many
+parameters. The exact-period partial fractions extend to $c=0$ because
+no period-$p$ center equals $0$.
+
+### A complete dilogarithm contribution
+
+Use $\theta(c)=1/2-3/(8c)$. For any $c$ outside the main cardioid
+write $v^2=1-4c$. The conditions $|1\pm v|\ge1$ imply
+$|4c-3|\le|8c|$, hence $|\theta(c)|\le1$.
+[LogDisk](MandelbrotArea/RadialSumLogDisk.lean) verifies the inequality.
+
+For $p(U)\ge3$ define
+$$
+ h_{U,k}=\frac1k[w^{k-1}]\,\theta(g_U(w))g'_U(w),\qquad k\ge1.
+$$
+[LogSchur](MandelbrotArea/RadialSumLogSchur.lean) and
+[Schur.contract](MandelbrotArea/RadialSumLogContraction.lean) prove that
+multiplying a power series by any analytic Schur function contracts the
+sum of squared coefficients over every initial segment with any decreasing
+nonnegative weights. The proof uses the Schwarz lemma on the next Schur
+iterate. For weights $\pi/k^2$ it gives the nonnegative remainder
+$$
+ E_U=|U|-\pi\sum_{k\ge1}|h_{U,k}|^2\ge0
+$$
+by the [chart area estimate](MandelbrotArea/RadialSumLogChart.lean).
+Set $E_U=0$ for periods one and two.
+
+For $p\ge3$, the earlier zero means and the formula for the logarithmic
+derivative give the
+[exact block sum](MandelbrotArea/RadialSumLogProjection.lean)
+$\sum_{p(U)=p}h_{U,k}=N_p\mu_{pk}$ with
+$\mu_n=3/(4n2^n)$.
+[LogRows](MandelbrotArea/RadialSumLogRows.lean) groups the pairs
+$(U,k)$ by $p(U)k=n$. The row size is
+$2^{n-1}-1-\mathbf1_{2\mid n}$. Write $V_n$ for the sum of
+$|h_{U,k}-\mu_n|^2$ on that row, setting $V_0=0$.
+
+[LogMean.masses](MandelbrotArea/RadialSumLogDilog.lean) evaluates the
+sum of the squared means with the full row multiplicities as
+$$
+ D=\frac9{64}\left(2\operatorname{Li}_2(1/2)
+    -4\operatorname{Li}_2(1/4)-\operatorname{Li}_2(1/16)\right).
+$$
+The Lean definition of the dilogarithm uses its classical power series
+$\sum_{n\ge1}x^n/n^2$ at arguments in $(0,1)$.
+
+Finally [LogMean.unweighted_sum](MandelbrotArea/RadialSumLogRemainder.lean)
+gives the exact identity
+$$
+ -\frac12\sum_{|w|=1} R(w)=\frac{7\pi}{16}+\pi D
+      +\pi\sum_{n\ge1}V_n+\sum_U E_U.
+$$
+Both remaining series converge and have nonnegative terms. The computed
+contribution $\pi D$ is about $0.0134152055963$. A finite evaluation of
+the combined remainders is still missing.
+
+### The first variation and a larger closed contribution
+
+The first variation distinguishes periods with the classical Möbius
+function $\mu_{\rm ar}$. For all $p>1$ and $k\ge1$,
+[LogMean.double_sum](MandelbrotArea/RadialSumLogDouble.lean) gives
+$$
+ \sum_{U:p(U)=p}[w^{k-1}]\,\frac{g'_U(w)}{g_U(w)^2}
+      =-k\,2^{-pk}\mu_{\rm ar}(p).
+$$
+The identity follows by taking the first difference of the Cauchy
+kernel at $c=0$. [LogVieta](MandelbrotArea/RadialSumLogVieta.lean)
+proves that the sum of the reciprocals of the exact period-$p$ points tends
+to $\mu_{\rm ar}(p)$ by logarithmic differentiation of the periodic
+polynomial and divisor inversion. Then
+[LogFirst](MandelbrotArea/RadialSumLogFirst.lean) and
+[LogLinear](MandelbrotArea/RadialSumLogLinear.lean) expand the product
+of multiplier factors uniformly on these periodic points. The resulting
+first variation is $pk\,2^{-pk}\mu_{\rm ar}(p)$.
+
+Replace $\theta$ throughout the preceding construction with
+$$
+ J(c)=-\frac{27}{44c}+\frac9{88c^2}.
+$$
+[LogLens](MandelbrotArea/RadialSumLogLens.lean) proves $|J|\le1$ outside
+the cardioid. A useful sharper geometric inequality is
+$2|1-4c|\le|4c|^2-1$. For $|4c|\le3$ it gives
+$|2-3(4c)|^2\le(3|4c|^4-1)/2$. For $|4c|\ge3$ the triangle inequality
+suffices.
+
+Write $r_n=2^{n-1}-1-\mathbf1_{2\mid n}$ for $n\ge1$.
+[LogMean.lens_mean](MandelbrotArea/RadialSumLogLensMean.lean) gives the
+new mean on every nonempty row as
+$$
+ M_n=\frac{18}{11}\mu_n
+       +\mathbf1_{2\nmid n}\,\frac{9}{88\,2^n r_n}.
+$$
+The odd term remains because the sum of $\mu_{\rm ar}(p)$ over divisors
+$p\ge3$ of $n>1$ is $-1+\mathbf1_{2\mid n}$.
+
+The new sum $D_J=\sum_{n\ge3}r_n M_n^2$ has a finite closed form.
+The [cross term](MandelbrotArea/RadialSumLogOdd.lean) gives a logarithm,
+and the [squared odd correction](MandelbrotArea/RadialSumLogPsi.lean)
+uses the classical $q$-digamma function in its Lambert expansion,
+[Yang and Tian, equation (4)](https://www.pmf.ni.ac.rs/filomat-content/2025/39-3/39-3-25-24323.pdf#page=2).
+Indeed $\sum_{n\ge3\,\mathrm{odd}}4^{-n}/r_n$ equals
+$\frac14\sum_{k\ge1}q^{3k}/(1-q^k)$ at $q=1/4$.
+With $D$ the earlier dilogarithm expression, this yields
+$$
+ D_J=\frac{324}{121}D+
+ \frac{243}{968}\left(\frac12\log\frac53-\frac14\right)+
+ \frac{81}{30976}\,\frac{\psi_{1/4}(3)+\log(3/4)}{\log(1/4)}.
+$$
+[LogMean.lens_unweighted_sum](MandelbrotArea/RadialSumLogPsi.lean) proves
+$$
+ -\frac12\sum_{|w|=1}R(w)
+   =\frac{7\pi}{16}+\pi D_J+\pi\sum_{n\ge3}V_n(J)+\sum_U E_U(J).
+$$
+Here $V_n(J)$ and $E_U(J)$ use $J$ and $M_n$ in place of $\theta$ and
+$\mu_n$. [LogTest](MandelbrotArea/RadialSumLogTest.lean) supplies
+convergence and nonnegativity. The evaluated part $\pi D_J$ is about
+$0.0403638053369$. This replaces the earlier $\pi D$ contribution.
+Evaluating the within-row variance and the loss from the test still
+requires new identities.
+
 ## A finite mean across all Taylor orders
 
 The following is a different decomposition from the affine one.

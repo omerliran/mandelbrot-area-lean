@@ -348,3 +348,84 @@ The [frequent record theorem](MandelbrotArea/CubicRecord.lean)
 supplies records at arbitrarily late indices. Establishing the gain
 at the required indices and excluding the permitted close approaches
 remain separate problems.
+
+## What happens at a derivative record
+
+Write `Low c A n` for $|D_n|\le A|D_i|$ at all $i\le n$.
+At any $c\in E$ where coverage fails, [quiet](MandelbrotArea/RescaleQuiet.lean)
+proves, for each fixed $A\ge1$ and $m$,
+$$
+ \max_{0\le h\le m}g_{n+h}\longrightarrow0
+ \qquad\text{along }\mathrm{Low}(c,A,n).
+$$
+In particular, `block_coverage` only needs an arbitrarily late gain
+bounded below somewhere in these blocks.
+
+Here is the argument. With $w,j,\ell,B$ from the preimage construction,
+put $s=|f^j(w)|^2$ and $d=\max(s,|P_j|^2)$. The
+[transport estimate](MandelbrotArea/RescaleAccelerate.lean) excludes
+all preimages of zero of depth below $\ell$ in $B(c,10^{10}d)$.
+For $F=f^\ell$ the [logarithmic estimate](MandelbrotArea/RescaleLog.lean)
+then gives
+$$
+ d|D_\ell|^3\le 10^{10}|F'(P_{j+1})|^2.
+$$
+This uses a bound for $F'$ on the larger disk and Harnack's inequality
+for the logarithm of its reciprocal times a constant. Combining this
+with $1<32s|D_\ell|^2$ and $B<10^6|D_\ell|$ gives
+$B<10^{18}|F'(P_{j+1})|^2$. Thus
+[acceleration](MandelbrotArea/RescaleRecord.lean) gives $K E_j<|D_n|$
+for arbitrarily large fixed $K$ by taking the threshold on $n$ large.
+Since $E_i\le E_j$ and $j-i$ also becomes arbitrarily large,
+there is a much smaller derivative at least $m+1$ steps earlier.
+The factor of four bound per step now proves the block assertion.
+
+At the shifted index `Low c A (n+1)` the second alternative in the
+preceding section can be discarded. Specifically,
+[TwoMinima.deep](MandelbrotArea/RescaleFall.lean) gives
+$$
+ K|P_n|< A|P_i|\qquad (K\ge1,\ K^2\ge1536 A).
+$$
+To see how the earlier comparison improves, take
+$r=8|P_j|^2 |(f^\ell)'(P_{j+1})|$.
+A [pullback](MandelbrotArea/RescaleBlocker.lean) about $P_n$ must meet
+$c$ at some depth $m\le\ell$. The marked point of this pullback is
+outside $B(c,K^2 |P_i|^2)$. Crossing this circle in a disk of univalence
+gives [three bounds](MandelbrotArea/RescaleObstruction.lean)
+$$
+ |P_m-P_n|<r,\qquad K^2|P_i|^2|D_m|<8r,\qquad
+ rE_i\le24|P_i|^2|D_n|.
+$$
+The [copy of the first segment](MandelbrotArea/RescaleCopy.lean)
+satisfies $E_{i+1+m}\le4E_i E_m$. Applying the shifted record bound
+there gives $K^2|P_n|<768A|P_m|$. Thus $2|P_n|<|P_m|<2r$,
+and $32K|P_i|\le |P_m|$ supplies the claimed depth.
+
+## Counting visits in the last half
+
+For every $\delta>0$ and nonnegative integer $b$ there is $K>1$ such that
+if $c\notin H$, $A>0$ and coverage fails, every sufficiently late
+$n$ with $E_n\le A$ and $g_n\ge\delta$ satisfies
+$$
+ \#\{ i:\lfloor n/2\rfloor\le i<n,\ |P_i|<K|P_n|\}>b.
+$$
+[final_visits and final_visits_coverage](MandelbrotArea/RescaleHalfMany.lean)
+give the count and the corresponding coverage criterion. The constant
+$K$ depends on $b$ and $\delta$. The estimate allows the number of visits
+to stay bounded at each fixed radius factor.
+
+Starting from more than $2b$ distinct pullback encounters, either more
+than $b$ of the times are already in the second half or more than $b$
+of their reflections $n-1-i$ are there. A single reflected time
+[forces a visit](MandelbrotArea/RescaleAcross.lean) between it and
+the endpoint. To count distinct visits, take the last one and
+[shorten the pullback](MandelbrotArea/RescaleReduce.lean) for each earlier
+reflected time. [First entry](MandelbrotArea/RescaleEntry.lean) controls
+the new radius. [Induction](MandelbrotArea/RescaleVisits.lean) keeps
+each previously selected endpoint out of the new count.
+At shifted records the [encounter times](MandelbrotArea/RescaleMiddle.lean)
+themselves can be placed in $[n-i,i)$, where $i$ is the earlier of
+the two minima.
+
+It remains to force sufficient gains and control the corresponding
+returns from infinite renormalizability alone.

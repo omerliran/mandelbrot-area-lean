@@ -22,6 +22,10 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Derivative records](Rescaling.md#what-happens-at-a-derivative-record) force all gains in any fixed block starting at a record to vanish asymptotically if coverage fails. At the shifted record a late fixed gain forces a deep return. [Counting visits](Rescaling.md#counting-visits-in-the-last-half) gives a test involving only the last half of the critical orbit. The radius factor depends on the required count.
+* [Gap.rapid](MandelbrotArea/RimReturnGapSelf.lean) gives returns faster than every fixed power of the small scale for a flat orbit. [Flow.period_bound](MandelbrotArea/SurgeryFlowPeriod.lean) bounds the earliest nearby period using the multiplier deficit and its logarithm.
+* [The quadratic test](RadialSum.md#the-first-variation-and-a-larger-closed-contribution) evaluates a contribution of about $0.040364$ beyond periods one and two using dilogarithms, logarithms and the $q$-digamma function. The two remaining nonnegative sums are unevaluated.
+
 * [Transfer to the critical orbit](Rescaling.md#transfer-to-the-critical-orbit) forces the index of any sufficiently late fixed gain at bounded derivative, increased by one, to be divisible by every fixed renormalization period if coverage fails. [Two minima](Rescaling.md#two-minima-and-a-derivative-test) then force either a deep return or a close approach to the first third of the critical orbit at derivative records.
 * [First entry](MandelbrotArea/RimReturnGapInverse.lean) gives an inverse disk and a derivative estimate in terms of the landing depth. [Horizon.center](MandelbrotArea/SurgeryHorizonPeriod.lean) bounds the first nearby center period using the multiplier of a nearby attracting parameter.
 * [Moment ratios](MandelbrotArea/RadialSumPairHypergeometric.lean) of the full and diagonal moment sequences cannot eventually be rational functions of the index. This rules out direct ordinary hypergeometric formulas for those sequences. The value of the radial sum is still open.

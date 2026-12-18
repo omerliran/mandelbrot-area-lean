@@ -1242,6 +1242,128 @@ for every constant $A\ge1$ every sufficiently late derivative record
 fails one of these two center tests for every nearest center.
 The argument has yet to rule out either type of failure.
 
+## Removing the absolute period from the loss
+
+With the same $c,G,x,z,\tau,R,F$ as in the preceding section,
+[`Flow.period_bound`](MandelbrotArea/SurgeryFlowPeriod.lean) gives
+$$
+ p_F\tau \le 8194(1-\log\tau)p_G.
+$$
+This estimate and `Horizon.First.control` apply simultaneously.
+In particular the ratio $p_F/p_G$ is uniformly bounded on each fixed
+smaller multiplier disk, independently of the period and geometry.
+
+The new argument compares two interior marks in the same component.
+The image of the closed multiplier disk of radius $1-\tau/512$ contains
+$x$ and omits $c$. Its [nearest boundary point](MandelbrotArea/SurgeryFlowBoundary.lean)
+$y$ lies within $|x-c|$ of $x$. At either mark let $s$ denote the
+multiplier depth. For $m=kp_G$ the bounds are
+$$
+ -25ks-111+50\log s \ \le\ \log|D_m|\ \le\ 63-2\log s-ks/2,
+$$
+where the lower bound requires $s\le1/2$ and the upper bound
+requires nonvanishing. Use the [upper bound](MandelbrotArea/SurgeryFlowDecay.lean)
+at $x$ and the [lower bound](MandelbrotArea/SurgeryFlowReverse.lean)
+at $y$. The parameter disk comparison from `Horizon.uniform`,
+now using $y$ in place of $c$, yields
+[$k\tau\le8192(1-\log\tau)$](MandelbrotArea/SurgeryFlowCompare.lean)
+when $m+p_G$ is within the center-free cutoff.
+
+### The lower bound in the dynamical plane
+
+Write $\eta(v)=1-|v|^2$, $\rho(a,v)=|(a-v)/(1-\bar a v)|$ and
+$Q(f,v)=\eta(v)|f'(v)|/\eta(f(v))$.
+For a holomorphic disk self-map the following
+[quantitative Schwarz-Pick estimate](MandelbrotArea/SurgeryFlowCentered.lean)
+holds at any two marks.
+$$
+ (1-\rho(a,v))^2(1-Q(f,v))\le8(1-Q(f,a)).
+$$
+Take the [attracting-phase charts](MandelbrotArea/SurgeryFlowModel.lean)
+with slack $s^3/256$. The transition $f$ takes $a=w^2$ to $w$,
+has $Q(f,a)\ge1-s^3/256$, and the return map in the critical value
+chart is $S(v)=f(v)^2$. For $\rho(a,v)\le|w|^2$, a region preserved
+by $S$ and containing zero, [`Flow.Model.variation`](MandelbrotArea/SurgeryFlowCore.lean)
+gives
+$$
+ |w-f(v)|^2\le4\left[\log(1-\rho(a,S(v))^2)-\log(1-\rho(a,v)^2)\right].
+$$
+This follows from [the exact identity for squaring](MandelbrotArea/SurgeryFlowSquare.lean).
+For $b=f(v)$ the ratio $(1-\rho(w^2,b^2)^2)/(1-\rho(w,b)^2)$
+equals $(1+|w|^2)(1+|b|^2)/|1+\bar w b|^2$.
+
+Since $Q(S,v)=Q(f,v)\,2|b|/(1+|b|^2)$, the negative log of this
+derivative is bounded by $25s$ plus $48$ times the same log difference
+[for every step](MandelbrotArea/SurgeryFlowFactor.lean).
+The difference [telescopes](MandelbrotArea/SurgeryFlowIterate.lean).
+The conformal factors at the two endpoints are controlled by
+[reverse Koebe growth](MandelbrotArea/SurgeryFlowPhysical.lean).
+This proves the stated lower bound for $D_m$.
+
+## Recovery of the multiplier along the late critical orbit
+
+[`Capture.tail`](MandelbrotArea/SurgeryCaptureTail.lean) proves the
+following complex estimate, uniform in both the period $q=p_G$ and
+the number $k$ of further turns. At $x=g_G(z)$, whenever
+$|z|^i\le1/256$,
+$$
+ \left|(f_x^{qk})'(f_x^{qi}(0))-z^k\right|\le784|z|^i .
+$$
+The derivative here starts at the indicated point of the critical
+orbit, in the phase of the critical point. The assertion includes
+arbitrary multiplier angles.
+
+Choose a [stable disk in this phase](MandelbrotArea/SurgeryCaptureRadius.lean)
+centered at its attracting periodic point with conformal radius at
+least half that of every other such disk. All concentric subdisks in
+these coordinates are stable by Schwarz. If one of coordinate radius
+$r$ avoids every critical value through time $qi$, there is a
+[regular inverse branch](MandelbrotArea/SurgeryCaptureInverse.lean)
+of $f_x^{qi}$ on it fixing the periodic point. Its image is again a
+stable disk, by commutation and analytic continuation.
+Thus $r\le2|z|^i$. Every larger subdisk contains a critical value,
+and the exact period forces its time to be divisible by $q$.
+Forward invariance now puts $f_x^{qi}(0)$ at
+[coordinate norm at most $2|z|^i$](MandelbrotArea/SurgeryCaptureEntry.lean).
+The [derivative estimate](MandelbrotArea/SurgeryCaptureCompare.lean)
+follows by applying Schwarz to derivatives on the half disk.
+
+One remaining obstacle is transferring this last, period-independent
+control to a parameter neighborhood. A bound on the full derivative
+from time zero alone retains the factor involving $\log(1/\tau)$ above.
+
+## Choosing a larger search radius
+
+[`Depth.period_bound`](MandelbrotArea/SurgeryDepthPeriod.lean) separates
+the distance of the interior mark from the search radius for centers.
+Take $0\le s\le 1/10000$, $|g_G(z)-c|\le2s R$, $c\notin H$ and
+$\tau=1-|z|$. For a center $F$ of least period within $200000001 R$
+of $c$,
+$$
+ p_F\tau\le\bigl(326+500000s(1-\log\tau)\bigr)p_G.
+$$
+In particular [`Depth.absolute`](MandelbrotArea/SurgeryDepthPeriod.lean)
+places a center with $p_F\tau\le376p_G$ within
+$200000001\cdot5000(1-\log\tau)r$ of $c$ if the mark is within $r>0$.
+
+The calculation uses $D_{5kq}$ and $D_{4kq}$ with $q=p_G$.
+When $|z|\ge1/32$ and $k\tau\ge8$,
+[`Depth.recover`](MandelbrotArea/SurgeryDepthRecovery.lean) gives
+$$
+ \left|\log|D_{5kq}|-\log|D_{4kq}|-k\log|z|\right|\le7
+$$
+assuming $D_{4kq}\ne0$. To use `Capture.tail` one moves between
+the marked phases using [`Depth.relation`](MandelbrotArea/SurgeryDepthTransition.lean)
+and bounds both critical-point returns by
+[`Capture.Large.location`](MandelbrotArea/SurgeryCaptureLocation.lean).
+The derivative ratio must [change by at least $k\tau/2-14$](MandelbrotArea/SurgeryDepthShift.lean)
+on the log scale between this mark and the nearer multiplier circle of
+depth $\tau/2$, when $k\tau\ge16$.
+Conversely [two-sided Harnack variation](MandelbrotArea/SurgeryDepthCompare.lean)
+costs only a factor proportional to $s$ on the center-free disk.
+The remaining logarithmic factor comes from controlling the two full
+derivatives separately.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

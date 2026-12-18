@@ -6,7 +6,7 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
-The [critical orbit estimates](Rescaling.md#two-minima-and-a-derivative-test) locate two minima and compare the final point with the first third of the orbit at fixed gains with bounded derivative. The [rational moment formula](RadialSum.md#removing-the-algebraic-centers) computes the unweighted radial sum through a single limit of ratios. Neither proves the two outstanding claims.
+The [record theorem](Rescaling.md#what-happens-at-a-derivative-record) and [visit count](Rescaling.md#counting-visits-in-the-last-half) give new sufficient tests for coverage. The [quadratic test](RadialSum.md#the-first-variation-and-a-larger-closed-contribution) evaluates part of the unweighted sum in terms of dilogarithms, logarithms and a special value of the $q$-digamma function. It leaves two nonnegative series.
 
 The [nonrecurrent exceptional locus](Fatou.md) has zero area. Even pointwise, all parameters in `residual` have recurrent critical points on their Julia sets. The [rescaling argument](Rescaling.md) gives a conditional test for coverage using only critical derivatives, orbit distances and gains in proximity to centers. The [affine radial contribution](RadialSum.md) has a finite evaluation and the first nonzero correction occurs at period three. A [geometric error estimate](MandelbrotArea/RadialSumLags.lean) controls truncation in the generation difference, with all periods retained.
 

@@ -81,6 +81,124 @@ See `Gap.inverse` and `Gap.travel` in the same files.
    same trapping argument. Its derivative at zero is at most $36R^2$
    by the quarter theorem, which gives the two return inequalities.
 
+### An arbitrary target with no radius restriction
+
+One can remove the comparison with $R$ completely when the initial
+point is closest to the critical value. Write $x_j=f^j(x)$ and assume
+$n>0$, `NoShort c n`, $x_1,\ldots,x_n\ne c$ and
+$
+ |x-c|\le |x_j-c| \quad(1\le j\le n).
+$
+Put $d=\min_{0\le j<n}|x_n-x_j|$ and
+$b=\min_{1\le j\le n}|x_j-x|$. Then
+[`Gap.protected_inverse` and `Gap.ratio`](MandelbrotArea/RimReturnGapRatio.lean)
+give an inverse through $x$ over $B(x_n,d/(4E))$ for $d>0$, and
+$
+ d\le 12 E b\, |(f^n)'(x)|.
+$
+The terminal value can lie anywhere. Every chart at a depth $i<n$
+omits $x$, since $f^i(x)$ lies outside the target. Use this extra
+[omission](MandelbrotArea/RimReturnGapOrigin.lean) to keep encounters
+with $c$ away from the origin. At the final chart each $x_j$ for
+$0<j<n$ is omitted since it would land at $x_n$ in $n-j$ steps.
+A point at distance at most $2d$ from $x_n$ is omitted by the
+trapping argument. The quarter theorem gives the derivative estimate.
+
+There is a consequence for the
+[two-sided weighted orbit](Landing.md) $(Y_j,w_j)$ forced by
+`Missing c`. For each fixed integer $j$, $p\in\mathbb N$ and
+$\epsilon>0$, whenever $|Y_{j-n}|\le R$ with $R$ small enough,
+[`Gap.rapid`](MandelbrotArea/RimReturnGapSelf.lean) gives
+$
+ 0<k\le n,\qquad |Y_{j-k+1}-Y_{j+1}|<\epsilon R^p.
+$
+This time both points are on the **same orbit**. Indeed take
+$Y_{j-m}$ of minimum modulus in the specified segment and start at
+$Y_{j-m+1}$. The derivative to $Y_{j+1}$ is $w_{j-m}/w_j$,
+so [`Gap.revisit`](MandelbrotArea/RimReturnGapOrbit.lean)
+bounds the nearest return distance by $48 E w_{j-m}/w_j$.
+Use the weight estimate at exponent $p+1$. At $j=0$, given any level
+of period $q$ with all $|X_{lq}|\le R$, one can take $0<k<q$
+and $|(f^k)'(Y_{1-k})|\le 1$ by `Gap.level`.
+
+### One possible deep encounter for an arbitrary initial point
+
+Keep the previous notation $x_j,d,b$ and assume $n>0$, `NoShort c n`,
+$d>0$, $x_1,\ldots,x_n\ne c$. Let $q$ minimize $|x_q-c|$ among
+$1\le q\le n$. For any $0<\kappa\le1$, suppose
+$\kappa |x_j-c|\le|x_q-c|$ for some $0\le j\le n$ distinct from $q$.
+A positive $\kappa$ always exists by taking $j=0$.
+
+* [`Gap.single_inverse` and `Gap.single_ratio`](MandelbrotArea/RimReturnGapSingle.lean)
+  give an inverse over $B(x_n,\kappa d/(4E))$ and the bound
+  $\kappa d\le 12 E b\, |(f^n)'(x)|$.
+* In fact, write $L_i=|(f^i)'(x)|$. For every $i<n$, $j\le n$ with
+  $i\ne j$,
+  $
+     \kappa d L_i\le 12 E L_n |x_i-x_j|.
+  $
+  For $I\subseteq\{0,\ldots,n-1\}$ and $R\ge|x_n|$ with
+  $|x_i|\le R$ on $I$, this implies
+  $
+     \sum_{i\in I}(\kappa d L_i)^2 \le (48 E R L_n)^2 .
+  $
+  Apply [`Gap.Route.spread`](MandelbrotArea/RimReturnGapSpread.lean)
+  and [`Gap.Route.area`](MandelbrotArea/RimReturnGapArea.lean) to the
+  chart in `Gap.single_size`.
+
+Indeed, after the cut at $x_n$, a chart centered at $x_l$ omits all
+other marks. Earlier marks would violate target avoidance. Later ones
+would hit $x_n$ too soon. Thus at a cut $g_i(v)=c$ with $l\ne q$,
+the omitted $x_q$ keeps $|v|\ge1/128$. At $l=q$ use the omitted
+$x_j$ instead. Then $\kappa\le128|v|$ by
+[`Gap.relative`](MandelbrotArea/RimReturnGapPenalty.lean). The
+[derivative calculation](MandelbrotArea/RimReturnGapWeighted.lean)
+therefore incurs the factor $\kappa$ only once. Apply the quarter
+theorem to all intermediate charts for separation and pack disks
+of radii $\kappa d L_i/(24 E L_n)$ for the square sum.
+
+### Application at derivative records
+
+On the critical orbit write $d_n=\min_{i<n}|P_i-P_n|$ for $n>0$.
+For `NoShort c n`, let $j\le n$, $i<n$, $i\ne j$. Then
+$
+ d_n D_i \le 12 E D_n |P_i-P_j|.
+$
+In particular $d_n/D_n \le 12 E d_i/D_i$ for $0<i<n$.
+At a derivative record `Low c A n`, meaning $D_n\le A D_i$ for
+all $i\le n$, every earlier pair is separated by $d_n/(12 E A)$.
+For any closed disk of radius $R$ containing $P_n$, take $I$ to be
+any set of earlier times with $P_i$ in that disk. Then
+$
+ d_n^2\sum_{i\in I} D_i^2\le (48 E D_n R)^2,\qquad
+ d_n^2 |I|\le (48 E A R)^2 .
+$
+The first bound holds without `Low`. See
+[`Gap.critical_spread`, `Gap.normalized`, `Gap.low_spread`,
+`Gap.critical_area` and `Gap.low_count`](MandelbrotArea/RimReturnGapCritical.lean).
+
+### Weights retained at the closest returns
+
+For the weighted orbit above, fix $j$ and $m>0$ minimizing
+$|Y_{j-i}|$ at $i=m$ among $0\le i\le m$. Put $Z_i=Y_{j-i+1}$,
+and choose a closest return $k$, so
+$d=|Z_k-Z_0|=\min_{1\le i\le m}|Z_i-Z_0|$. The full segment starts
+closest to $c$, so take $\kappa=1$. Then
+[`Gap.orbit_spread` and `Gap.orbit_area`](MandelbrotArea/RimReturnGapOrbitSpread.lean)
+give
+$
+ d w_j\le 12 E w_{j-i}|Z_i-Z_l|
+ \quad(1\le i\le m,\ 0\le l\le m,\ l\ne i),
+ \qquad
+ \sum_{i=1}^m(d w_j/w_{j-i})^2\le(96E)^2.
+$
+Taking $i=k$, $l=0$ yields $w_{j-k}\ge w_j/(12E)$.
+[`Gap.retained`](MandelbrotArea/RimReturnGapRetained.lean) gives this
+additional conclusion for the return in `Gap.rapid`. In particular the
+multiplier in `Gap.level` can be chosen in $[1/(12E),1]$ by
+`Gap.level_retained`. These conclusions still permit both very small
+terminal clearance and very small intermediate weights.
+
 ### Results assuming `Missing c`
 
 **An inverse on almost the entire disk.** Assume `Missing c`. For fixed
@@ -213,6 +331,44 @@ cuts the orbit at each such visit. The step through $y$ in the inner
 interval has derivative at least $2\kappa L$ in modulus. Its image
 satisfies the same starting condition, so the derivative of each
 following block exceeds $1/(2\kappa L)$ for all sufficiently small $L$.
+
+## A weighted inequality along every finite orbit segment
+
+Assume `Missing c`. Write $z_i=f^i(x)$ and
+$L_i=|(f^i)'(x)|$ for **any** starting point $x$. For every fixed
+$K>0$, at all sufficiently small $R>0$, every segment ending at
+$|z_n|\le R$ satisfies
+$
+ K\sum_{\substack{0\le i<n\\ |z_i|\le R}}\sqrt{L_{i+1}}
+ \ \le\
+ \sqrt R\sum_{\substack{0\le j\le n\\ |z_j|<2R}}\sqrt{L_j}.
+$
+The threshold on $R$ is independent of $x,n$.
+See [`Gap.transfer` and `Gap.failed_mass`](MandelbrotArea/RimReturnGapTransfer.lean).
+This is another test for excluding `Missing c`. In particular, one may
+restrict the left side to $R/2\le|z_i|\le R$ and replace
+$\sqrt{L_{i+1}}$ by $\sqrt{R L_i}$ there.
+
+* Start a segment at $u$ with $|u-c|\le R^2$. At the first entrance
+  $v=f^j(u)$ into $B(0,d)$, $R\le d\le2R$, put $h=d-|v|$ and
+  $W=\sqrt{R |(f^j)'(u)|}$. Then
+  [`Gap.gain`](MandelbrotArea/RimReturnGapStep.lean)
+  gives $Kh\le RW$. For $h\ge\eta R$, take the previous
+  `Missing.factor` at a fixed ratio depending on $\eta$ to get
+  $W\ge2K$. For $h\le\eta R$, the unconditional `Gap.derivative`
+  yields $h\le132 E R W^2$. Use $\eta=1/(132 E K^2)$.
+* Start at $d=2R$. Charge the interval from $\max(R,|v|)$ to $d$
+  to $W$, then use that new lower endpoint as the next radius.
+  On any segment reaching the closed disk of radius $R$,
+  [`Gap.entered`](MandelbrotArea/RimReturnGapSweep.lean)
+  bounds the sum of the charged weights below by $K$.
+* Apply this for each $i<n$ with $|z_i|\le R$, starting at
+  $u=f(z_i)$ and ending at the next visit to the closed disk.
+  Multiplication by $\sqrt{L_{i+1}}$ [changes each weight](MandelbrotArea/RimReturnGapWeights.lean)
+  to $\sqrt{R L_j}$ at its global index $j$. These indices lie
+  in [disjoint intervals](MandelbrotArea/RimReturnGapPartition.lean)
+  because the initial visit is excluded and the next is included.
+  Summation gives the claim.
 
 ## Whole pullbacks and filled sets
 
