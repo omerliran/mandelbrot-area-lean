@@ -18,6 +18,7 @@ import MandelbrotArea.FatouCore
 import MandelbrotArea.GenericCoverage
 import MandelbrotArea.HankelEndpoint
 import MandelbrotArea.HeightAreas
+import MandelbrotArea.HolomorphicMotion
 import MandelbrotArea.InfiniteSatellites
 import MandelbrotArea.LauricellaRadial
 import MandelbrotArea.MissedReturns
@@ -84,5 +85,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 2362 do throwError "Expected 2362 project modules, checked {found}"
+  unless found == 2363 do throwError "Expected 2363 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"
