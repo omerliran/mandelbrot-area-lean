@@ -22,6 +22,9 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* A [weighted inverse derivative test](TransferEstimate.md#a-deep-return-with-small-weighted-inverse-derivatives) gives $|s'_n|\to\infty$ and $d_n\to0$ along deep returns with bounded $|D_{n+1}|$ and $\sum_{i<n}|P_n/P_i|^2/|D_{i+1}|\to0$ at a nonattracting $c\in M$. The proof [removes double poles](MandelbrotArea/QuadCutComparison.lean) and [compares pairs of annuli](MandelbrotArea/QuadBandStack.lean). Whether the weighted test holds often enough and how the center distances compare to component areas remain open.
+* [Initial clearance](Surgery.md#fixed-disks-and-clearance-through-only-an-initial-fraction) suffices to force early close visits under a small derivative or a late failed gain. [Inverse branch estimates](MandelbrotArea/RimReturnGapPowerFlatEarly.lean) use clearance only to the depth of the proposed inverse.
+* The [interior radial transform](RadialSum.md#a-closed-exponential-limit-at-bzq) has normalized limit $\exp(9z/2)$ at $z/q$. A [balanced hypergeometric approximation](MandelbrotArea/RadialSumHyperLimit.lean) covers arguments of modulus at most $1/1024$. The unweighted jump remains unevaluated.
 * [Laps.distortion](MandelbrotArea/LocalCubicLapDistortion.lean) compares $|D_{i+kh}|$ with $\lambda^k|D_i|$ to within a factor $((1+\lambda)/(1-\lambda))^2$ on any attracting component of period $h$ and multiplier modulus $\lambda$. [Laps.separation](MandelbrotArea/LocalCubicLapShield.lean) excludes precritical points of every depth at the same scale. [Laps.twice](MandelbrotArea/LocalCubicLapTwice.lean) detects period $p$ or $p/2$ and controls the center distance. [Proof](Cubic.md#one-disk-for-all-iterates-in-an-attracting-component).
 * [Sweep.hole and Sweep.count](MandelbrotArea/RimReturnGapSweepHole.lean) give gaps in the finite critical orbit and a uniform count of strong returns at a shielded scale. [ProductLeap.alternative](MandelbrotArea/SurgeryProductLeapAlternative.lean) supplies expansion up to almost twice the second index in the late case.
 * [Jump.exact_jump](MandelbrotArea/RadialSumJumpAxis.lean) evaluates the filtered positive-axis indicator divided by $X$ at every prime. [Jump.ordinary_limit](MandelbrotArea/RadialSumJumpSignal.lean) shows the limit to evaluate for the original problem. [Forward.inner_limit](MandelbrotArea/RadialSumForwardLimit.lean) normalizes the first inverse response at the prime threshold.
@@ -131,6 +134,8 @@ lake env leanchecker -v MandelbrotArea.RadialSumEven
 ```
 
 [PR 9](https://github.com/omerliran/mandelbrot-area-lean/pull/9) adds [modulus and shrinkage](MandelbrotArea/ModulusShrinkage.lean). Divergence of the enclosing-curve modulus now suffices to prove a singleton fiber. The parameter argument still needs both modulus divergence and the density bound. For the principal pieces a uniform positive modulus increment at noncentral returns would suffice.
+
+[PR 13](https://github.com/omerliran/mandelbrot-area-lean/pull/13) proves [surjectivity on puzzle pieces and the factor-two modulus inequality for odd winding](MandelbrotArea/PrincipalNestWinding.lean). It gives a counterexample for the convex-hull enclosure condition alone. The exact-domain principal-nest recurrence still assumes odd winding of the pulled-back curves.
 
 [PR 12](https://github.com/omerliran/mandelbrot-area-lean/pull/12) proves [injectivity on the principal subpiece and existence of opposite lifts](MandelbrotArea/PrincipalNestInjectivity.lean). Its two-term modulus bound requires odd winding for the inverse image curve and the stated hypotheses on the puzzle cuts. A uniform lower bound on the parameter modulus increments is still missing.
 

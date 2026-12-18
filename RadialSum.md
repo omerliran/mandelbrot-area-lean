@@ -1102,6 +1102,191 @@ bounded by $104\cdot65536\, Cq^{13}6^q/B_q$, which tends to zero.
 The origin and exterior expansions give no evaluation yet at the
 positive-ray discontinuity.
 
+### A binomial trace across a full band of inverse orders
+
+The previous single inverse coefficient admits an extension to
+all $n\le m<2n$ with $3m<2^n$. The following identities use
+positive integer transfer sums in `TracePair.Transfer`.
+For a cyclic sequence $i_1,\ldots,i_n$ of positive integers with
+$i_{n+1}=i_1$, consider
+$$
+  F_k(n,m)=
+   \sum_{\substack{\sum i_\nu=m\\ i_\nu\le2i_{\nu+1}}}
+   \prod_{\nu=1}^n
+   \binom{k+2i_{\nu+1}-1}{2i_{\nu+1}-i_\nu}
+   \qquad(k\ge1).
+$$
+[Walk](MandelbrotArea/RadialSumTransferWalk.lean) implements this
+by recursion, with `trace k n m` indexing $F_{k+1}$.
+[Short_formula](MandelbrotArea/RadialSumTransferDifference.lean)
+gives, for every $k\ge1$,
+$$
+ S_{m-1}(n,nk)=
+ \frac{m}{nk\,2^{nk}}\left(2^n F_k(n,m)-F_{k+1}(n,m)\right).
+$$
+The first trace has a closed form. Put
+$D(n,m)=\binom{2m-n-1}{m-n}$. Then
+[first_band](MandelbrotArea/RadialSumTransferCatalan.lean)
+and [trace_bound](MandelbrotArea/RadialSumTransferWalk.lean) give
+$$
+ m F_1(n,m)=2^n nD(n,m),\qquad
+ 0\le m F_{k+1}(n,m)\le(k+2)^n nD(n,m)2^{k(m-n)}.
+$$
+
+Each edge $i\to j$ has degree $2j-i$ in $k$ and carries the
+coefficient of that order in $c$. The closed paths have total degree
+$m$. At $k=-p$ with $2m\le p<2^n$, the
+[corresponding matrix entries](MandelbrotArea/RadialSumTransferEntry.lean)
+are exactly the normalized polynomial transfer entries on the
+monomials of degree $p-2i$.
+[Diagonal_coeff](MandelbrotArea/RadialSumTransferDiagonal.lean)
+sums them. The attracting point contributes zero at this order
+by [local_vanish](MandelbrotArea/RadialSumTransferIndex.lean).
+Writing $\lambda_z$ for the continuing repelling multipliers,
+[inverse_index](MandelbrotArea/RadialSumTransferInterpolation.lean)
+extends the identity from $m+1$ consecutive values of $p$ to give
+$$
+ 2^n F_k(n,m)=[c^m]\sum_z
+   \left(\frac{2^n}{\lambda_z}\right)^k
+   \frac{\lambda_z}{\lambda_z-1}.
+$$
+Taking adjacent differences proves the short trace formula. At $k=1$
+the [fixed point index](MandelbrotArea/RadialSumTransferAttracting.lean)
+reduces $F_1(n,m)$ to $[c^m](1-\sqrt{1-4c})^n$ because $m<2n$.
+Lagrange inversion supplies the binomial. The bound for all higher
+traces follows by comparing consecutive exponents edge by edge.
+It makes the error in $S_{m-1}(n,n)$ relative to $2^n D(n,m)$
+at most $(3/4)^n2^{m-n}$.
+
+### A closed exponential limit at $b=z/q$
+
+The first full band gives a larger scale for the interior
+Cauchy transform. For fixed $z\ne0$,
+[inner_limit](MandelbrotArea/RadialSumBandExponential.lean)
+proves
+$$
+ \boxed{\displaystyle
+ \lim_{q\to\infty,\ q\ {\rm prime}}
+ \frac{-\pi q^3\,\Theta_q(z/q)}
+      {60 B_q (z/q)^q}
+   =\exp(9z/2).}
+$$
+The removable form
+[exponential_limit](MandelbrotArea/RadialSumBandExponential.lean)
+works at $z=0$ as well.
+
+Here is the error control. Assume $q\ge5$ is prime and $4r\le q$.
+Write $m=q+r$, $D=D(q,m)$ and $A=\binom{3q+2r-1}{q+r-1}$.
+[Main_short and high_bound](MandelbrotArea/RadialSumBandCoefficients.lean)
+show
+$$
+ 0\le2^q D-S_{m-1}(q,q)\le(3/2)^q2^rD,\qquad
+ |S_{m-1}(q,qk)|\le(3/2)^q2^rD \quad(k\ge2).
+$$
+The polar term is explicit in
+[polar_eq](MandelbrotArea/RadialSumBandPolar.lean).
+[Pair_error](MandelbrotArea/RadialSumBandHead.lean)
+bounds $|C_{m-1,q}(1)+2DA|$ by $3\cdot6^q8^rD$.
+[All remaining pairs](MandelbrotArea/RadialSumBandPairs.lean)
+satisfy $|C_{m-1,qd}(k)|\le 2^d(20m)6^q8^rD$ for $dk>1$.
+
+With $U_{q,r}=\pi q^3 T_q(X^{-q-r-1})/(60B_q q^r)$,
+[normalized_error](MandelbrotArea/RadialSumBandSum.lean) gives
+$$
+ \left| U_{q,r}-\frac q{q+r} c(q)\frac A{B_q}\frac D{q^r} \right|
+ \le\frac{405}2\frac{q^{11}6^q}{B_q}\,8^r\frac D{q^r}.
+$$
+For fixed $r$ the ratios
+[$A/B_q$](MandelbrotArea/RadialSumBandRatio.lean)
+and [$D/q^r$](MandelbrotArea/RadialSumBandBinomial.lean)
+converge to $(9/2)^r$ and $1/r!$. In the window they are bounded
+by $6^r$ and $2^r/r!$. Outside it, the
+[coarser estimate](MandelbrotArea/RadialSumBandTail.lean)
+$|U_{q,r}|\le52(16^{13}256^5/q)^r$ suffices for dominated
+convergence. This identifies the interior scaling law directly.
+Its evaluation point still tends to zero. Computing the integrated
+discontinuity along the positive ray remains necessary.
+
+### The full disk up to the first positive product
+
+There is a useful estimate for **all** offsets. Drop the restriction
+$m<2n$ and assume $3m<2^n$, $n,m\ge1$.
+[Trace_step](MandelbrotArea/RadialSumDiskOrder.lean)
+gives $F_{k+1}(n,m)\le2^nF_k(n,m)$ term by term in the
+normalized transfer matrix comparison.
+[Local_sum](MandelbrotArea/RadialSumDiskLocal.lean)
+retains every power of the small multiplier.
+With $P_i=2^i\binom{2m-i}{m}$ for $i\le m$ and zero thereafter,
+[trace_stair and trace_central](MandelbrotArea/RadialSumDiskCentral.lean)
+give the finite formula
+$$
+ F_1(n,m)=\sum_{j=1}^m(P_{nj}-P_{nj+1})
+   \le\binom{2m}m.
+$$
+Here the $P_i$ decrease because their differences equal coefficients
+of powers of $1-\sqrt{1-4c}$. Thus
+$|S_{m-1}(n,nk)|\le m4^m$.
+For $2^n\le3m$ the old chart bound instead gives $15m^24^m$.
+
+Put $\nu_q=16/a_q^2$. The
+[autocorrelation](MandelbrotArea/RadialSumDiskEnergy.lean)
+and [polar estimate](MandelbrotArea/RadialSumDiskBoundary.lean)
+give the [sharper absolute bound](MandelbrotArea/RadialSumDiskBounds.lean)
+$$
+ \sum_{q\mid n}|\widetilde G_n(X^{-m-1};a_q,1)|
+ \le904\pi m^{10}\nu_q^m.
+$$
+The [Cauchy expansion](MandelbrotArea/RadialSumDiskSeries.lean)
+holds for $|b|\nu_q<1$. For every integer $d\ge0$, every
+$|w|\ge1$ and $|w b_q|\le R<1/16$, [decay](MandelbrotArea/RadialSumDiskLimit.lean)
+proves
+$$
+ \lim_{q\to\infty,\ q\ {\rm prime}} w^q q^d\Theta_q(b_q)=0 .
+$$
+This reaches the exact obstruction for the pointwise geometric method.
+[Product_min, attained, minimum_limit and obstruction](MandelbrotArea/RadialSumDiskMinimum.lean)
+prove that the smallest sampled modulus is
+$[a_q(2-a_q)/4]^2$, realized on the positive ray at the main
+chart with both angles zero. This tends to $1/16$ from below.
+At any $|b|$ at least this large the inverse geometric expansion
+already fails to converge at that sampled point.
+Other methods of continuation could still reach the unknown jump.
+
+### A balanced hypergeometric expression at fixed arguments
+
+The binomial part has an exact finite special function expression. Put
+$$
+ H_q(b)={}_4F_3\!\left(
+ \begin{matrix}q/2,(q+1)/2,3q/2,(3q+1)/2\\ q,q+1,2q+1\end{matrix};16 b\right).
+$$
+[Model](MandelbrotArea/RadialSumHyperModel.lean) uses mathlib's
+regularized function divided by its value at zero.
+[Representation](MandelbrotArea/RadialSumHyperCoefficient.lean)
+computes
+$$
+ H_q(b)=\sum_{r\ge0}\frac q{q+r}
+   \frac{\binom{3q+2r-1}{q+r-1}}{B_q}
+   \binom{q+2r-1}{r}\, b^r
+$$
+where the defining series converges.
+
+For any sequence $0<|b_q|\le1/1024$ eventually, the
+[transform_limit](MandelbrotArea/RadialSumHyperLimit.lean)
+is an absolute error statement
+$$
+ \boxed{\displaystyle
+  \frac{-\pi q^3 \Theta_q(b_q)}{60 B_q\,b_q^q}
+      - c(q)H_q(b_q)\ \longrightarrow\ 0.}
+$$
+The removable version `Hyper.approximation` allows $b_q=0$.
+The [near orders](MandelbrotArea/RadialSumHyperNear.lean)
+use $D\le(49/48)^q(49^2/48)^r$, so their summed error is
+$O(q^{11}(49/8)^q/B_q)$. For $4r>q$ the
+[far orders](MandelbrotArea/RadialSumHyperFar.lean) use
+$\nu_q\le65/4$ eventually and the sharper disk estimate.
+This calculation stops short of the singular argument $b=1/16$.
+The approximation has only been justified in the stated range.
+
 ### The discontinuity itself with one inverse factor
 
 Working with a test discontinuous on the positive real axis now

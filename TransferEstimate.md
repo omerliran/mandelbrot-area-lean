@@ -91,3 +91,127 @@ Consequently the absolute bounds alone cannot certify a nonzero
 parameter derivative at these visits. For truly summable orbits,
 [SummableTransversality](MandelbrotArea/SummableTransversality.lean)
 uses the infinite pole series to prove nonvanishing directly.
+
+## A deep return with small weighted inverse derivatives
+
+Use `Periods.Renorm.Visits.QuadTransfer`. Write $P_i=f_c^i(c)$,
+$D_i=(f_c^i)'(c)$, $E_i=|D_{i+1}|$ and $s_n=D_nP_n$. Define
+
+$$
+ W_n=\sum_{i<n}\frac{|P_n/P_i|^2}{E_i}.
+$$
+
+For every $A\ge1$, $X\ge0$ and $\delta>0$ there exist $L\ge1000$
+and $C>0$ with the following property. Suppose $|c|\le2$, $c$ has
+no attracting cycle, $n>0$, $E_n\le A$, and
+$$
+ L|P_n|\le |P_i|\quad(i<n),\qquad C W_n\le1.
+$$
+Then
+$$
+ |s'_n(c)|>X,\qquad d_n(c)<\delta .
+$$
+Here $d_n$ is the distance to the nearest center through period $n+1$.
+[Bands.Weight.fast and proximity_test](MandelbrotArea/QuadBandBoundary.lean)
+give the two tests separately, so take the larger of their thresholds.
+Along a sequence of returns of increasing depth, bounded $E_n$ and
+$W_n\to0$, the derivative diverges in modulus and $c$ belongs to
+$\partial M$. The result does not establish such a sequence for all
+infinitely renormalizable parameters. To prove coverage one would also
+need information on component sizes relative to the center distances.
+
+### A finite chain of double poles
+
+Put $u=P_n\ne0$. [Choose](MandelbrotArea/QuadTransferChain.lean)
+$b_n=1/u$ and $b_i=2P_i b_{i+1}+1/P_i$ backwards. The
+[variation formula](MandelbrotArea/QuadTransferTangent.lean) gives
+$J=\sum_{i=0}^n b_i=s_n'/s_n$. Set
+$$
+ H(z)=\sum_{i<n}\left(\frac{1}{(z-P_i)^2}+\frac{b_i}{z-P_i}\right),
+ \qquad Q(z)=\frac2{z^2}+\frac{1/u-J}z+H(z).
+$$
+If $f_*Q(f(z))=(Q(z)+Q(-z))/(2z)^2$, then
+[the exact defect](MandelbrotArea/QuadTransferTransport.lean) is
+$$
+ Q(z)-f_*Q(z)=\frac{u(2u-3z)}{z^2(z-u)^2}
+     +J\left(\frac1{z-c}-\frac1z\right).
+$$
+For $G(z)=u^2H(uz)$ and $|P_i|\ge(B+1)|u|$ for all $i<n$,
+[the constant term](MandelbrotArea/QuadTransferLocal.lean) satisfies
+$$ B|G(0)+2u^2J-2s_n|\le8|s_n|.$$
+Indeed $H(0)=2(b_0-J)$, and $b_0-D_n/u$ equals the logarithmic
+derivative of the spatial derivative of $f_c^n$ at $c$.
+An [inverse branch](MandelbrotArea/QuadTransferBend.lean) on the disk
+of radius $B|u|$ about $u$ gives the estimate.
+
+### Integrating the transfer equation
+
+Fix $K\ge1$, $K^{-1}\le |s_n|\le K$ and a depth of at least $6000R$
+with $R\ge K$. On any measurable subset of
+$|u|<|z|<\min(3000R|u|,4)$, [Cutoff.comparison](MandelbrotArea/QuadCutComparison.lean)
+gives
+$$
+ \int (|Q(z)|+|Q(-z)|-|Q(z)+Q(-z)|)\,dA(z)
+ \le 2\big(\Lambda(K)+16\pi|J|\big),
+ \qquad
+ \Lambda(K)=\pi\left((24+16K^2)(4K)^2+16K+8\right).
+$$
+
+* For $i\le n$, put $U_i=f^i(\overline B(c,|u|^2))$. On $U_i$
+  remove the pullback $S_i$ of $1/(z-u)^2$ by $f^{n-i}$, extended
+  by zero outside. At zero remove $S_*(z)=2z^2 S_0(f(z))$.
+  The [adjusted function](MandelbrotArea/QuadCutEquation.lean)
+  uses $Q-S_*-\sum_{i<n}S_i$. It agrees with $Q$ throughout the
+  tested annulus and is [integrable](MandelbrotArea/QuadCutMass.lean)
+  on every bounded disk.
+* [Exact matching](MandelbrotArea/QuadCutMatch.lean) cancels all
+  intermediate terms. Only $-S_*+S_n$ remains in the defect.
+  At the initial endpoint the [pointwise error](MandelbrotArea/QuadCutRatio.lean)
+  is at most $24/|u|^2$, and at the terminal endpoint it is at most
+  [$16K^2/|u|^2$](MandelbrotArea/QuadCutPointwise.lean).
+  Use these estimates in $B(0,4K|u|)$ and $16|u|/|z|^3$ outside for
+  the part independent of $J$. This yields the
+  [total allowance](MandelbrotArea/QuadCutBudget.lean) without any
+  factor proportional to the length of the orbit.
+* [Two-sheet change of variables](MandelbrotArea/QuadCutLoss.lean)
+  bounds the integral loss by twice the integral of the absolute defect.
+
+### A lower bound from pairs of annuli
+
+[Normalize](MandelbrotArea/QuadBandCoordinate.lean) the simple pole
+and regular constant term to one. The new function is
+$F(z)=2a/z^2+1/z+h(z)$, $h(0)=1$. If $|J|$ is bounded, both
+[scale changes](MandelbrotArea/QuadBandEffective.lean) are bounded
+above and away from zero for sufficiently deep returns.
+
+Write $E$ and $O$ for the even and odd parts. On $3<|z|<4$ the
+difference $OF(tz)-OF(2tz)/2$ equals $3/(4tz)$ plus a holomorphic
+function vanishing to order at least two. The
+[area integral](MandelbrotArea/QuadBandMoment.lean) against
+$z-\bar z$ therefore reads off $7\pi\cdot3/(4t)$ exactly.
+A [projection inequality](MandelbrotArea/QuadBandProjection.lean)
+then gives a [cost](MandelbrotArea/QuadBandStack.lean) of at least
+$7\pi/1024$ in the integral loss on $t<|z|<8t$ whenever
+$$
+ t\ge\max(1,4096|a|),\qquad
+ |Eh(z)-1|\le 1/(2048t)\quad (|z|\le8t).
+$$
+This argument requires no bound on the higher odd coefficients.
+
+If $|J|\le X$, the upper bound permits only a bounded number of
+such disjoint annuli. As $(Eh)'(0)=0$, applying Schwarz twice shows
+that the variation of $Eh$ on a larger disk must grow at least
+quadratically with its radius. Returning to the original coordinates,
+[Bands.bounded_growth](MandelbrotArea/QuadBandStationary.lean)
+gives a constant $D=D(K,X)$ such that for $R>D$ and depth at least
+$6000R$,
+$$
+ R^2 < D\,|EG(z)-G(0)|\quad\text{for some } |z|<R.
+$$
+But [the explicit pole calculation](MandelbrotArea/QuadBandEnergy.lean)
+gives $|EG(z)-G(0)|\le352|s_n|\,|z|^2 W_n$. Thus a sufficiently
+small $W_n$ forces [large parameter derivative](MandelbrotArea/QuadBandCriterion.lean).
+The [derivative floor](MandelbrotArea/RescaleMotionFloor.lean)
+handles the lower bound on $|s_n|$ at nonattracting parameters.
+Cauchy's inequality on the [inner parameter disk](MandelbrotArea/RescalePowerDisk.lean)
+then gives the distance conclusion.

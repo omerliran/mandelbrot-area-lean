@@ -27,15 +27,15 @@ import MandelbrotArea.OptimalSublevel
 import MandelbrotArea.PairedCoverage
 import MandelbrotArea.PerturbCriterion
 import MandelbrotArea.PerturbTest
-import MandelbrotArea.PrincipalNestInjectivity
 import MandelbrotArea.PrincipalNestWinding
 import MandelbrotArea.PushInverseFind
 import MandelbrotArea.PushObstruction
 import MandelbrotArea.PushRealCoverage
 import MandelbrotArea.PushRealPolynomial
 import MandelbrotArea.PushRingPowers
+import MandelbrotArea.QuadBandBoundary
 import MandelbrotArea.QuarticEquation
-import MandelbrotArea.RadialSumInnerLimit
+import MandelbrotArea.RadialSumHyperLimit
 import MandelbrotArea.RadicalLength
 import MandelbrotArea.RealAnyGap
 import MandelbrotArea.RealFixedGap
@@ -49,7 +49,7 @@ import MandelbrotArea.RescaleAbsoluteVisits
 import MandelbrotArea.RescaleRootTime
 import MandelbrotArea.RescaleSuffixTubeWindow
 import MandelbrotArea.RescaleWeightedWindow
-import MandelbrotArea.RimReturnGapSweepHole
+import MandelbrotArea.RimReturnGapPowerFlatEarly
 import MandelbrotArea.RimReturnStop
 import MandelbrotArea.SatelliteBudget
 import MandelbrotArea.SingleDifferential
@@ -58,7 +58,7 @@ import MandelbrotArea.SmallReturn
 import MandelbrotArea.SparseRuns
 import MandelbrotArea.SquareRadial
 import MandelbrotArea.SummableLevels
-import MandelbrotArea.SurgeryProductLeapAlternative
+import MandelbrotArea.SurgeryWideFlatScaled
 import MandelbrotArea.TargetDensity
 import MandelbrotArea.TerminalCoverage
 import MandelbrotArea.ThirdBoundary
@@ -89,5 +89,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 4074 do throwError "Expected 4074 project modules, checked {found}"
+  unless found == 4226 do throwError "Expected 4226 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

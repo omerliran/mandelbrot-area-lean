@@ -3117,6 +3117,172 @@ parameter gain at $j$. The outstanding issue is to control the
 composition after this expanding return or eliminate it from the
 product test.
 
+## Moving from a root-free disk with only the initial returns tested
+
+[`ShortLift.control`](MandelbrotArea/SurgeryShortLiftControl.lean)
+is a dynamical estimate valid at every nonattracting parameter.
+Fix $q\in\mathbb N$ and $K\ge1$. There is $C\ge1$ such that for
+$n\le qm$, $r,d>0$, $|x-z|\le Kd$, one has
+$$ |f_c^n(x)|\le Cr,\qquad d|(f_c^n)'(x)|\le Cr $$
+provided that
+
+* $B(z,d)$ contains no root through depth $n$,
+* $|f_c^n(z)|\le r$, and
+* $|P_j|\ge Cr$ for $j<m$.
+
+There is no condition on small critical returns at times $j\ge m$.
+
+To prove it, lift a disk about $y=f_c^n(z)$ one step at a time
+through the orbit of $z$. At an inverse of length $i$ and radius $R$
+write $g$ for the univalent inverse in unit disk coordinates. If
+$g(v)=c$, then $|P_i-y|=R|v|$, and for $|w|<1/8$
+[`ShortLift.distance`](MandelbrotArea/SurgeryShortLiftDistance.lean)
+gives
+$$ (R-|P_i-y|)|D_i|\,|g(w)-c|\le4R^2. $$
+If $|v|$ is very small this gives a [central encounter](MandelbrotArea/SurgeryShortLiftInterior.lean).
+Otherwise a substantial loss $R-|P_i-y|$ allows
+[skipping the rest of the block](MandelbrotArea/SurgeryShortLiftSkip.lean)
+on a smaller disk, since $g(w)$ cannot equal any of the next $m$
+critical values. A tiny loss is paid by shrinking to radius
+$|P_i-y|$ and lifting one step. The [lower bound and growth](MandelbrotArea/SurgeryShortLiftGrowth.lean)
+for $|D_i|$ at the relevant visits come from the local cubic
+estimate and the earlier critical omissions. Within each block of
+$m$ steps the derivatives grow at least geometrically. Hence
+[all tiny losses together](MandelbrotArea/SurgeryShortLiftBlock.lean)
+cost at most half the starting radius.
+
+A full inverse allows direct Koebe estimates. In the central case,
+$i\ge m$ and $|f_c^{n-i-1}(z)|^2\le4\varepsilon R/|D_i|$. Apply the
+induction hypothesis with $q-1$ to this shortened orbit, then use
+the [univalent suffix](MandelbrotArea/SurgeryShortLiftJoin.lean)
+near $c$. The required small $\varepsilon$ depends only on $q,K$.
+
+## A short second index or two nearby times
+
+Fix a gain threshold, $A>0$ and an integer $q\ge1$.
+[`ShortLift.alternative`](MandelbrotArea/SurgeryShortLiftGain.lean)
+gives $C\ge1$ so that under failure of coverage at an exceptional
+parameter, every sufficiently late gain above the threshold with
+bounded $E_n$ has one of the two properties below. Call $i<n$
+near if $|P_i-P_n|\le C\rho_n|D_n|$.
+
+* There is a near $i$ and a $j$ with $q(j+1)\le n$ and
+  $A|P_j|^2 |D_i|<\rho_n|D_n|$.
+* There are near $i<j$ with $q(j-i)\le n$ and $|D_j|<2|D_i|$.
+
+The first alternative places no bound on $i+j$. The second involves
+the same small target disk, at the scale of the nearest root.
+For the proof, reuse the inverse argument with an arbitrary target,
+requiring the growth condition only at the near visits. In the
+central case, use `ShortLift.control` at the preceding near-zero
+point. This gives [derivative transfer](MandelbrotArea/SurgeryShortLiftRate.lean)
+and [injection](MandelbrotArea/SurgeryShortLiftStation.lean)
+along the actual contact corridor. The [coverage criterion](MandelbrotArea/SurgeryShortLiftGain.lean)
+still requires infinitely many suitable gains and control of these
+two alternatives.
+
+## An inverse derivative sum and an almost identity return
+
+There is a separate result with no growth assumption. Fix $A,\delta>0$
+and a positive integer $q$. Under failure of coverage at an exceptional
+parameter, [`MassLift.necessary`](MandelbrotArea/SurgeryMassLiftGain.lean)
+gives $C\ge1$ such that every sufficiently late gain at least $\delta$
+with bounded $E_n$ satisfies
+$$ A\min_{q(j+1)\le n}|P_j|^2
+  < \rho_n |D_n| \sum_{\substack{i<n\\|P_i-P_n|\le C\rho_n|D_n|}} |D_i|^{-1}. $$
+The minimum can be taken over the specified **initial** fraction
+even if the smallest value through $n$ occurs much later.
+
+The proof uses the same lifting algorithm. In a block with starting
+radius $R$, a tiny loss at depth $i$ is at most $A' R/|D_i|$, where
+$A'$ is a fixed multiple of the target radius divided by the minimum
+on the left. [Summing over the visits](MandelbrotArea/SurgeryMassLiftBlock.lean)
+replaces the geometric estimate. This gives the
+[coverage test](MandelbrotArea/SurgeryMassLiftGain.lean).
+
+[`ProductFlat.alternative`](MandelbrotArea/SurgeryProductFlatReturn.lean)
+retains the two alternatives above and strengthens the second:
+for any fixed $B\ge1$, the pair can satisfy
+$$ B |(f_c^{j-i})'(P_i)-1| < 1. $$
+Indeed the absence of such a pair allows
+[packing the complex derivatives](MandelbrotArea/SurgeryProductFlatMass.lean)
+within each factor of 16 in size. Geometric summation would then
+bound the entire sum by a fixed multiple of its largest term.
+
+[`ProductFlat.scaled`](MandelbrotArea/SurgeryProductFlatScaled.lean)
+converts this into a single $0<k\le n/q$ such that whenever
+$16 B C\rho_n |D_n|\le r$ and
+$|P_i-P_n|\ge16384 B r$ through $q(i+1)\le n$, one has
+$$ 2B |f_c^k(w)-w|\le r,\qquad B |(f_c^k)'(w)-1|\le1 $$
+on the closed disk of radius $r$ about $P_n$. There may be no
+admissible radius if an early value already approaches the target.
+The previous short-product alternative also remains possible.
+
+## Fixed disks and clearance through only an initial fraction
+
+For every $B\ge1,\alpha>0$ and positive integer $q$,
+[`WideFlat.weak`](MandelbrotArea/SurgeryWideFlatInitial.lean)
+gives an $\eta>0$ valid for every infinitely renormalizable $c$.
+If
+$$ E_n\le\eta,\qquad |P_n|^2\le B\rho_{\lfloor n/q\rfloor}, $$
+some $i$ satisfies $q(i+1)\le n$ and $|P_i-P_n|<\alpha|P_n|$.
+The distance treats the two sides of zero separately.
+[`WideFlat.initial`](MandelbrotArea/SurgeryWideFlatInitial.lean)
+gives the same conclusion under the same clearance hypothesis
+at every sufficiently late positive gain bounded away from zero,
+if $E_n$ stays bounded and coverage fails.
+
+Here is the proof.
+
+* [`WideFlat.packed`](MandelbrotArea/SurgeryWideFlatPacked.lean)
+  packs maps on a disk of fixed radius. Suppose $P_i$ stays outside
+  $B(y,R)$ for $i+1<m$. Group visits to $B(y,R/10^9)$ in a block
+  of length $m$ by factors of 16 in derivative. Each iterate from
+  the first visit to another visit in that group is univalent on
+  a [uniform disk](MandelbrotArea/SurgeryWideFlatWindow.lean)
+  around the first visit. A [finite sampling argument](MandelbrotArea/RimReturnGapSweepCompact.lean)
+  gives a bound on group size depending only on $\epsilon>0$,
+  unless some $0<k<m$ satisfies
+  $$ |f_c^k(w)-w|\le\epsilon R\qquad (|w-y|\le R/10^8). $$
+  The radius is independent of $\epsilon$.
+  [Summation over blocks](MandelbrotArea/SurgeryWideFlatBlocks.lean)
+  and the [visit count](MandelbrotArea/LocalCubicTargetCounts.lean)
+  imply this near identity at an omitted target during a sufficiently
+  weak visit. [`WideFlat.gain_return`](MandelbrotArea/SurgeryWideFlatReturn.lean)
+  also applies the conclusion to late gains using the earlier weak
+  visit from `ResidualProduct.timing`.
+
+* [`WideFlat.root_free`](MandelbrotArea/SurgeryWideFlatOmitted.lean)
+  extends the [disk exclusion](MandelbrotArea/RimReturnGapSweepDisk.lean)
+  to every scale $r^2\le B\rho_k$. At distance $r^2$ from $c$,
+  the iterate $f_c^k$ cannot be arbitrarily close to the identity
+  on a disk of fixed relative size. To prove this one needs injectivity
+  at $c$ only through the **last** time $j\le k$ with
+  $|P_j-c|\le 2r^2$. For $j>0$, the [injectivity argument](MandelbrotArea/SurgeryWideFlatFloor.lean)
+  uses $|P_{j-1}|^2\le2r^2$ and the given root clearance.
+  Later images cannot obstruct the [inverse continuations](MandelbrotArea/SurgeryWideFlatTrim.lean)
+  used to [propagate on circles](MandelbrotArea/SurgeryWideFlatExclude.lean)
+  of radius at most $r^2$. The [finite bound on distinct return labels](MandelbrotArea/RimReturnGapExtendFinite.lean)
+  then rules out the disk.
+
+* Take $y=P_n$, $R=\min(\alpha,1)|P_n|$ and $m=\lfloor n/q\rfloor+1$.
+  [Squaring](MandelbrotArea/SurgeryWideFlatSquare.lean) transfers the
+  near identity from $y$ to $P_{n+1}$ at distance $|P_n|^2$ from $c$.
+  The assumed clearance through $m-1$ excludes it.
+
+A different application uses the [weighted derivative sum](MandelbrotArea/SurgeryWideFlatMass.lean).
+[`WideFlat.scaled`](MandelbrotArea/SurgeryWideFlatScaled.lean)
+gives the short product as before, or a near identity for every
+$R\ge 10^9 C\rho_n|D_n|$ with no earlier value satisfying
+$q(i+1)\le n$ and $|P_i-P_n|<R$. The disk radius is $R/10^8$ and
+the displacement bound is $\epsilon R$ for any prescribed $\epsilon>0$.
+The constant $C$ may depend on $\epsilon$. Different $R$ may use
+different return times $k$.
+
+If the early clearance fails, there is a root much closer than the
+scale $|P_n|^2$ already in the initial block. The argument leaves this
+possibility open, as well as the early visits themselves.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

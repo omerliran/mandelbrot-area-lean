@@ -1809,6 +1809,272 @@ such a term even with $m(h+1)\le n+1$ for any prescribed $m$.
 The individual term has yet to be excluded or used to produce
 the required parameter estimates.
 
+## Earlier weak visits near a prescribed orbit point
+
+Let $r=|P_k|$ with $r^2\le B\rho_k$, and let $c$ satisfy
+`InfiniteReturns c`. Write $E_i=D_{i+1}$ as above. Fix $B,T\ge1$,
+an integer $q\ge1$ and $\epsilon>0$. There is a uniform
+$\theta>0$ such that **every** $n\le k$ with $|P_n|\le Tr$ and
+$E_n\le\theta$ has an earlier or equal $j$ satisfying
+$
+   q(j+1)\le n+1,\qquad E_j\le\epsilon,\qquad
+   |P_j-P_n|\le\epsilon r,\qquad |P_{j+1}-P_{n+1}|\le\epsilon r^2 .
+$
+See [`Sweep.Packet.shielded`](MandelbrotArea/RimReturnGapPacketFraction.lean).
+The derivative threshold depends on the requested fraction and
+accuracy. No gain assumption is needed. The first distance keeps
+track of the side of zero. In particular a uniformly separated target
+through some fixed fraction of the time gives a positive derivative
+floor, even if the separation excludes only weak visits.
+
+### How to halve the time
+
+Write $L=\alpha(B)r$ as for `Extension.Base`. Index the visits by
+the time after squaring, so $u=n+1$, and use
+$
+ d(i,j)=\max\{|P_i-P_j|,L|P_{i-1}-P_{j-1}|\}
+$
+for positive indices.
+
+* At a [first obstruction](MandelbrotArea/RimReturnGapPacketSide.lean)
+  of depth $m>0$ at $P_i$, with $|P_m-P_i|<L^2$, the inverse for
+  the final step joins $P_{i-1}$ to $P_{m-1}$ over the segment
+  between $P_i$ and $P_m$. If the lift reached distance $L$ from
+  $P_{i-1}$, the other factor in the difference of squares would
+  have modulus at least $L$. Thus $d(m,i)=|P_m-P_i|$.
+  [`earlier`](MandelbrotArea/RimReturnGapPacketStep.lean) gives
+  $D_m\le8D_i$ and $d(m,i)\le8T^2 D_i L^2$ for $|P_i-c|\le T^2L^2$
+  and $16T^2 D_i\le1$.
+* Consequently for any fixed $N$ a sufficiently weak visit gives
+  a [chain](MandelbrotArea/RimReturnGapPacketChain.lean) of more
+  than $N$ such near returns. First [minimize](MandelbrotArea/RimReturnGapPacketRecord.lean)
+  $d(i,u)+2C D_i L^2$ over $1\le i\le u$, where $C$ is the cost
+  of the chain. At the minimizing time $a$, all chain indices $i$
+  satisfy $D_a\le2D_i$ by the triangle inequality.
+* Assume there is no nearby weak visit by time $u/2$. All chain
+  indices then exceed $u/2$. The [blocked inverse estimate](MandelbrotArea/RimReturnGapPacketStep.lean)
+  gives a univalent inverse from $P_j$ through $P_i$ on a disk of
+  fixed radius $\delta L^2$ for every $i<j$ among these indices
+  and $a$. A failure would supply a nearby weak index below
+  $j-i\le u/2$. By `Rotor.inverse_ratio` we now have $D_i\le8D_a$.
+* From the earliest chain position, all the
+  [forward maps](MandelbrotArea/RimReturnGapPacketForward.lean)
+  are univalent on the same disk of radius $\delta L^2/64$ with
+  derivative modulus at least $1/16$ and bounded image on the
+  scale $L^2$. The [uniform count](MandelbrotArea/RimReturnGapPacketCount.lean)
+  for these maps again follows by finite sampling, the quarter
+  theorem and `Sweep.no_disk`. Choosing $N$ equal to that count
+  proves [`half`](MandelbrotArea/RimReturnGapPacketHalf.lean).
+  Iteration gives the stated time fractions.
+
+## Decomposition into a strong prefix and a reflected visit
+
+Suppose $r=|P_n|$, $r^2\le B\rho_n$ with $B\ge1$, and
+`InfiniteReturns c`. For any $C\ge1$, let $j<n$ satisfy $|P_j|\le Cr$.
+[`Sweep.split`](MandelbrotArea/RimReturnGapSweepSplit.lean)
+gives $T\ge1$ and $\delta>0$ depending only on $B,C$. One can find
+$m\le j$ and $i$ such that
+$
+  (m+1)+(i+1)=n+1,\qquad
+  \max(|P_m|,|P_i|)\le Tr,\qquad E_m\ge\delta,\qquad
+  \delta E_n\le E_i,\quad\delta E_i\le E_n .
+$
+
+* At a [fixed cumulative gain](MandelbrotArea/RimReturnGapSweepWindow.lean)
+  from $d_{n-1}$ through $d_{k(n+1)-1}$ under failure of coverage,
+  `Sweep.fixed_gain` allows $q(m+1)\le n+1$ for every prescribed
+  integer $q$ and all sufficiently late such $n$. In this case
+  $T,\delta$ may depend on $q$, $k$ and the gain. See also
+  `Sweep.split_coverage`.
+* At a sufficiently weak return `Sweep.weak_split` gives the same
+  short prefix for each $q$ with $T,\delta$ independent of $q$.
+  Only the derivative threshold depends on $q$ at fixed $B$.
+  This uses `Packet.shielded` with $C=2$.
+* More generally [`Sweep.finite`](MandelbrotArea/RimReturnGapSweepFinite.lean)
+  works at **all** $n\le k$ with $|P_n|\le C|P_k|$ in a single
+  shielded sample at $k$. There is a set of at most $M$ possible
+  prefix indices $m$ for all the decompositions, all with
+  $E_m\ge\delta$. One may require $q(m+1)\le n+1$ after excepting
+  $N(q)$ visits. The bounds $T,\delta,M$ depend only on $B,C$.
+  The exceptional count uses `Sweep.count` at the derivative
+  threshold for the early weak visits.
+
+### The complementary derivative
+
+Use [`Sweep.deep`](MandelbrotArea/RimReturnGapSweepDeep.lean)
+to take a radius $4r\le R\le Ar$ avoiding all the values $P_l$,
+$l\le n$, by a fixed relative margin $\epsilon R$ on the circle
+centered at $P_n$. The first obstruction over that disk has
+depth $m\le j$ and inverse $g$ with $g(0)=P_{n-m}$, $g(v)=c$ and
+$|v|\le1-\epsilon$. The quarter theorem at $v$ gives
+$\epsilon\le64R D_m$, since otherwise $f^{m+1}$ sends $B(0,4R)$
+into $\overline B(0,2R)$ and creates attraction. This and the
+uniform floor for $|P_m|$ give the lower bound for $E_m$.
+
+[Distortion between $0$ and $v$](MandelbrotArea/RimReturnGapSweepCarry.lean)
+now gives
+$
+  \epsilon D_m E_i\le8D_n,\qquad \epsilon^3D_n\le 2D_m E_i .
+$
+The upper bound on $r D_m$ follows from `PhaseTube.Scale.slope`
+because $|P_m|\le(A+1)r$. The two estimates thus compare
+$E_i$ to $E_n$. Finally $|P_i|^2\epsilon^2D_n\le R E_i$ by growth
+of $g$, which gives $|P_i|\le32R/\epsilon^2$.
+
+These conclusions allow arbitrarily many weak visits with the
+same short prefix length. An argument excluding the remaining
+gain patterns or controlling the nearby components is still needed.
+
+## Inverse branches at weak visits
+
+[`Sweep.Branches.terminal`](MandelbrotArea/RimReturnGapBranchesVisit.lean)
+gives a stronger conclusion about **the actual inverse branch** of
+a terminal segment. Let $r=|P_k|$ with $r^2\le B\rho_k$, and suppose
+`InfiniteReturns c`. Fix $B,T\ge1$, $\epsilon>0$ and $q\ge1$.
+For some uniform $\theta>0$, whenever $n\le k$,
+$|P_n|\le Tr$ and $E_n\le\theta$, the following holds.
+
+* If $m\le n$ and $f^m$ has an inverse on $B(P_n,\epsilon r)$
+  taking $P_n$ to $P_{n-m}$, then $q(m+1)<n+1$.
+  Thus `Branches.encounter` gives a contact of depth $m$ with
+  $q(m+1)<n+1$ on every such disk or larger disk.
+* At $k=n$, [`Branches.matched`](MandelbrotArea/RimReturnGapBranchesMatched.lean)
+  gives a choice of radius $R$ with $\eta r\le R\le\epsilon r$.
+  The inverse over $B(P_n,R)$ of depth $m$ meets $c$ at relative
+  radius at most $1-\eta$. Moreover $\eta\le E_m\le\epsilon$
+  and the preceding `Split` holds with lower factor $\eta$ and
+  upper size factor $T'$. Both $\eta$ and $T'$ depend only on
+  $B,\epsilon$. Again $q(m+1)<n+1$ and the smallness threshold
+  for $E_n$ may depend on $q$.
+
+### Descent on one inverse branch
+
+Let $g$ parametrize a branch of $f^m$ over $B(x,R)$. Call $i$
+[carried by this branch](MandelbrotArea/RimReturnGapBranchesCompatible.lean)
+if $m\le i$ and $g$ takes $P_i$ to $P_{i-m}$ in the disk coordinates.
+When the actual obstruction at $P_i$ has depth $j$ and $P_j$
+is inside the same disk, then $j$ is also carried. If $j<m$, the
+branch would lift past the critical point on the intersection of
+the two disks. Otherwise the two lifts of depth $m$ agree on that
+intersection by analytic continuation.
+
+1. [`Branches.chain`](MandelbrotArea/RimReturnGapBranchesChain.lean)
+   retains the common inverse during descent. Minimize the weighted
+   cost used for `Packet.half` over **carried indices**. If all the
+   newly obtained visits are in the last $m$ steps, the common
+   inverse gives a uniform chart from each later position back
+   through every earlier one. Again `Packet.count` gives a
+   contradiction.
+2. [`Branches.previous`](MandelbrotArea/RimReturnGapBranchesPrevious.lean)
+   therefore finds a carried visit at least $m$ steps earlier.
+   [Iteration](MandelbrotArea/RimReturnGapBranchesShort.lean)
+   proves the time fraction bound near $c$. To handle the scale
+   $r$ at $P_n$, [lift the final squaring step](MandelbrotArea/RimReturnGapBranchesSquare.lean)
+   to get a branch of depth $m+1$ near $P_{n+1}$ on a disk of
+   radius proportional to $r^2$.
+3. For `Branches.matched` apply `Sweep.hole` on a smaller annulus
+   centered at $P_n$. The [quarter theorem and crossing bounds](MandelbrotArea/RimReturnGapBranchesBounds.lean)
+   give
+   $
+     (1-|v|)R\le16(r+R)^2D_m,\qquad L^2 D_m<64R,\qquad L=\alpha(B)r .
+   $
+   Choose the annulus sufficiently small to make $E_m\le\epsilon$.
+   The [remaining estimates](MandelbrotArea/RimReturnGapBranchesLocal.lean)
+   follow from the relative margin as for `Sweep.split`.
+
+### A cubic bound on the same branch
+
+[`Branches.Power.terminal`](MandelbrotArea/RimReturnGapPowerTerminal.lean)
+removes both the dependence on $q$ and the smallness assumption.
+Under the same shielding and size hypotheses on $k,n$, every inverse of
+depth $m$ over $B(P_n,\epsilon r)$ taking $P_n$ to $P_{n-m}$ satisfies
+$
+   \theta\left(\frac{m+1}{n+1}\right)^3 < E_n .
+$
+Here $\theta>0$ depends only on $B,T,\epsilon$. This even covers disks
+meeting earlier critical values on different sheets.
+[`Power.encounter` and `Power.matched`](MandelbrotArea/RimReturnGapPowerMatched.lean)
+provide actual contacts and the preceding split, respectively, with
+this cubic estimate whenever $E_n\le\theta$ for suitable uniform $\theta$.
+
+The proof proceeds after the last squaring step, on the $L^2$ scale.
+Suppose a branch of positive depth $m$ carries $N\le k+1$ over the
+disk $B(x,8\rho L^2)$, where $x=P_N$, $|x-c|\le T L^2$ and
+$0<2\rho\le1$. Choose a sufficiently large $K=K(T,\rho)$.
+
+1. If $10^{12}KN^3 D_N\le\rho m^3$, [minimize](MandelbrotArea/RimReturnGapPowerRecord.lean)
+   $1000K i^3 D_i L^2+m^3|P_i-x|$ over carried $i\le N$.
+   The minimum at $n$ satisfies $10^{10}Kn^3 D_n\le\rho m^3$. If $\beta\ge m/n$,
+   the comparison with a carried $j\le n$ gives
+   $
+   \beta^3 |P_j-P_n|\le\delta K D_n L^2
+     \quad\Longrightarrow\quad
+   (1-\delta/1000)D_n\le(j/n)^3D_j .
+   $
+2. Consider carried $i$ with $n-m<i\le n$ and $|P_i-P_n|\le K D_nL^2$.
+   By [distortion](MandelbrotArea/RimReturnGapPowerNear.lean) and
+   the preceding comparison, $D_n/2\le D_i\le (1+\beta/1000)D_n$
+   whenever $m/n\le\beta\le1$. Hence `Packet.count` bounds the
+   number of these $i$ independently of $K$.
+   [Rank selection](MandelbrotArea/RimReturnGapPowerRank.lean)
+   produces such an $i$ whose [first obstruction](MandelbrotArea/RimReturnGapPowerExit.lean)
+   has index $j\le n-m$. This $j$ is carried, $D_j\le8D_i$, and
+   $a=|P_j-P_i|$ and $|P_j-P_n|$ are both bounded by $K D_n L^2$.
+3. Put $\beta=1-j/n$. The [time comparison](MandelbrotArea/RimReturnGapPowerBand.lean)
+   yields $(1-\beta/1000)D_n\le(1-\beta)^3D_j$, so $\beta\le13/25$.
+   An inverse of depth $i-j$ taking $P_i$ to $P_j$ on the disk of radius
+   $R=(99-400\beta^3)a/(400\beta^3)$ would imply
+   $\beta R D_j\le(1+\beta)^2(a+\beta R)D_i$.
+   This contradicts the preceding bounds via a
+   [polynomial inequality](MandelbrotArea/RimReturnGapPowerArithmetic.lean).
+4. The [new obstruction](MandelbrotArea/RimReturnGapPowerEarlier.lean)
+   gives a carried $\ell<i-j$ at distance below $R$ from $P_i$.
+   The full inverse of depth $i$ exists up to radius $a$, so
+   $a D_\ell\le4(R+a)D_i$. Thus $\beta^3D_\ell\le(99/100)D_i$.
+   The cost comparison with $\delta=2$ gives
+   $(998/1000)D_n\le\beta^3D_\ell$, a contradiction.
+
+This controls the derivative by the duration of a single inverse. The
+duration can still be a vanishing fraction of the return time, so this
+does not yet force `Ample`.
+
+### Testing precritical clearance only through the inverse depth
+
+[`Power.Flat.local_floor`](MandelbrotArea/RimReturnGapPowerFlatEarly.lean)
+strengthens the cubic estimate. With $r=|P_n|$, require $r^2\le B\rho_m$
+only through the **proposed inverse depth** $m\le n$. For every
+$\epsilon>0$ and $B\ge1$ there is a uniform $\theta>0$ with
+$
+  E_n > \theta \left(\frac{m+1}{n+1}\right)^3
+$
+if the branch of $f^{-m}$ over $B(P_n,\epsilon r)$ through $P_{n-m}$
+exists. Equivalently, when the derivative is at most that threshold,
+`root_or_hit` gives a precritical point of depth $\le m$ strictly within
+$r^2/B$ of $c$ or an actual contact of depth $<m$ on this disk.
+Both alternatives concern early indices. Neither requires avoiding
+unrelated critical values in the disk.
+
+* Without any clearance, [`Flat.inverse`](MandelbrotArea/RimReturnGapPowerFlatInverse.lean)
+  gives a precise alternative after the last squaring step. Given $T\ge1$
+  and $\eta>0$ take $\gamma=\gamma(T,\eta)>0$. Assume $0<m\le n$,
+  $|P_n-c|\le TL^2$, $0<R\le L^2$ and a branch of depth $m$ from
+  $P_n$ to $P_{n-m}$ on $B(P_n,R)$. If
+  $n^3D_n L^2\le\gamma R m^3$, then for some $0<s<m$
+  $
+     |f^s(z)-z|\le\eta R/4\quad
+       (|z-P_n|\le R/(4\cdot10^8)).
+  $
+* The preceding minimum argument needs just a bound on the count
+  in step 2. With $8\rho L^2=R$, all these positions are within
+  $R/(4\cdot10^9)$ of $P_n$. The [common inverse charts](MandelbrotArea/RimReturnGapPowerFlatCount.lean)
+  give the `WideFlat.Window` estimates. If there are too many
+  positions, two forward maps agree to the requested accuracy on
+  a disk. Their time difference $s<m$ gives the displayed conclusion.
+* [`WideFlat.root_free`](MandelbrotArea/SurgeryWideFlatOmitted.lean)
+  excludes such a return when the roots through $s$ have clearance.
+  Applying this at $P_{n+1}$ proves the early test. In general an
+  earlier root, possibly with a large derivative, can still intervene.
+
 ## Other inverse estimates
 
 The following sections retain the earlier estimates. Those assuming

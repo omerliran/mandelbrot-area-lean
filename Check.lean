@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.QuadBandBoundary
+import MandelbrotArea.PrincipalNestWinding
+import MandelbrotArea.RimReturnGapSweepFinite
+import MandelbrotArea.RimReturnGapPowerMatched
+import MandelbrotArea.RimReturnGapPowerFlatEarly
+import MandelbrotArea.SurgeryProductFlatScaled
+import MandelbrotArea.SurgeryWideFlatScaled
+import MandelbrotArea.RadialSumBandExponential
+import MandelbrotArea.RadialSumDiskMinimum
+import MandelbrotArea.RadialSumHyperLimit
 import MandelbrotArea.RadialSumInnerLimit
 import MandelbrotArea.LocalCubicLapTwice
 import MandelbrotArea.SurgeryProductLeapAlternative
@@ -173,6 +183,43 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.QuadTransfer.construct
+#check Periods.Renorm.Visits.QuadTransfer.Chain.variation
+#check Periods.Renorm.Visits.QuadTransfer.Chain.origin
+#check Periods.Renorm.Visits.QuadTransfer.Chain.transport
+#check Periods.Renorm.Visits.QuadTransfer.Chain.constant_term
+#check Periods.Renorm.Visits.QuadTransfer.Cutoff.Tube.budget
+#check Periods.Renorm.Visits.QuadTransfer.Cutoff.comparison
+#check Periods.Renorm.Visits.QuadTransfer.Bands.signal
+#check Periods.Renorm.Visits.QuadTransfer.Bands.growth
+#check Periods.Renorm.Visits.QuadTransfer.Bands.bounded_growth
+#check Periods.Renorm.Visits.QuadTransfer.Bands.stationary_growth
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Weight.even
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Weight.bounded
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Weight.fast
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Weight.proximity_test
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Weight.boundary
+#check Periods.Parapuzzle.image_iter_quad_yoccozPiece
+#check Periods.Parapuzzle.exists_enclosingCurve_quad_zero_wind_no_enclosing_lift
+#check Periods.Parapuzzle.curveModulus_quad_oddWindingCurves_le_two_mul
+#check Periods.Parapuzzle.two_mul_outer_add_prev_annulus_le_two_mul_succ_of_odd_winding
+#check Periods.RadialSum.TracePair.Band.inner_limit
+#check Periods.RadialSum.TracePair.Band.exponential_limit
+#check Periods.RadialSum.TracePair.Disk.minimum_limit
+#check Periods.RadialSum.TracePair.Disk.obstruction
+#check Periods.RadialSum.TracePair.Disk.decay
+#check Periods.RadialSum.TracePair.Hyper.transform_limit
+#check Periods.RadialSum.TracePair.Hyper.approximation
+#check Periods.Surgery.ProductFlat.scaled
+#check Periods.Surgery.WideFlat.root_free
+#check Periods.Surgery.WideFlat.initial
+#check Periods.Surgery.WideFlat.weak
+#check Periods.Surgery.WideFlat.scaled
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.finite
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.inverse
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.matched
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Flat.local_floor
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Flat.root_or_hit
 #check Periods.RadialSum.TracePair.Inner.core_bound
 #check Periods.RadialSum.TracePair.Inner.core_limit
 #check Periods.RadialSum.TracePair.Inner.normalized_limit
@@ -989,6 +1036,43 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.QuadTransfer.construct
+#print axioms Periods.Renorm.Visits.QuadTransfer.Chain.variation
+#print axioms Periods.Renorm.Visits.QuadTransfer.Chain.origin
+#print axioms Periods.Renorm.Visits.QuadTransfer.Chain.transport
+#print axioms Periods.Renorm.Visits.QuadTransfer.Chain.constant_term
+#print axioms Periods.Renorm.Visits.QuadTransfer.Cutoff.Tube.budget
+#print axioms Periods.Renorm.Visits.QuadTransfer.Cutoff.comparison
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.signal
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.growth
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.bounded_growth
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.stationary_growth
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Weight.even
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Weight.bounded
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Weight.fast
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Weight.proximity_test
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Weight.boundary
+#print axioms Periods.Parapuzzle.image_iter_quad_yoccozPiece
+#print axioms Periods.Parapuzzle.exists_enclosingCurve_quad_zero_wind_no_enclosing_lift
+#print axioms Periods.Parapuzzle.curveModulus_quad_oddWindingCurves_le_two_mul
+#print axioms Periods.Parapuzzle.two_mul_outer_add_prev_annulus_le_two_mul_succ_of_odd_winding
+#print axioms Periods.RadialSum.TracePair.Band.inner_limit
+#print axioms Periods.RadialSum.TracePair.Band.exponential_limit
+#print axioms Periods.RadialSum.TracePair.Disk.minimum_limit
+#print axioms Periods.RadialSum.TracePair.Disk.obstruction
+#print axioms Periods.RadialSum.TracePair.Disk.decay
+#print axioms Periods.RadialSum.TracePair.Hyper.transform_limit
+#print axioms Periods.RadialSum.TracePair.Hyper.approximation
+#print axioms Periods.Surgery.ProductFlat.scaled
+#print axioms Periods.Surgery.WideFlat.root_free
+#print axioms Periods.Surgery.WideFlat.initial
+#print axioms Periods.Surgery.WideFlat.weak
+#print axioms Periods.Surgery.WideFlat.scaled
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.finite
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.inverse
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.matched
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Flat.local_floor
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Flat.root_or_hit
 #print axioms Periods.RadialSum.TracePair.Inner.core_bound
 #print axioms Periods.RadialSum.TracePair.Inner.core_limit
 #print axioms Periods.RadialSum.TracePair.Inner.normalized_limit
