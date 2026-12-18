@@ -1538,6 +1538,41 @@ The coefficient is positive at each fixed prime. This local calculation
 does not identify the integrated discontinuity or the unweighted sum of
 the scaled radial limits.
 
+### Absolute error after removing the first singularity
+
+The full complex transform has a finite limit after one subtraction.
+For $a,b_0$ as above let $C_q=\sqrt{a^3/8}\,\pi(1-a)(2-a)/a$.
+[TracePair.Cusp.subtract](MandelbrotArea/RadialSumCuspSubtract.lean)
+and [finite_part](MandelbrotArea/RadialSumCuspFinitePart.lean) prove
+$$
+ \lim_{b\uparrow b_0}\big(\Re\Theta_q(b)-2\Re K_q(b)\big)=E_q,\qquad
+ \lim_{b\uparrow b_0}\left(\Theta_q(b)-\frac{C_q}{\sqrt{b_0-b}}\right)
+    =E_q+3\pi .
+$$
+Here $E_q$ is given by the convergent expression `regularTerm q 1`.
+In particular $3\pi$ is the contribution from the principal kernel
+alone. The remaining constant has no finite evaluation here.
+
+To control the arithmetic error, the [angular estimate](MandelbrotArea/RadialSumCuspSlope.lean)
+and [Poisson average](MandelbrotArea/RadialSumCuspBound.lean) yield the
+[uniform envelope](MandelbrotArea/RadialSumCuspDecay.lean)
+$$
+ H_j(x)\le \frac{1+(1-a)^{-1}}{2\sqrt{1+2jf}}\le\frac{B_q}{\sqrt j}
+ \qquad (0<x\le1),\qquad
+ B_q=\frac{1+(1-a)^{-1}}{2\sqrt{2f}}.
+$$
+The [block differences](MandelbrotArea/RadialSumCuspBlocks.lean)
+$$
+ D_n(x)=\sum_{k\ge0}\left(\sum_{i=1}^n H_{nk+i}(x)-nH_{n(k+1)}(x)\right)
+$$
+are nonnegative. Each summand is bounded by the difference between two
+consecutive block sums, so the series has a
+[finite continuous extension](MandelbrotArea/RadialSumCuspDrop.lean)
+to $x=1$ and $D_n(x)\le 2B_q\sqrt n$. Removing the principal term
+therefore leaves the divisor error bounded by
+$|B(1,n)|D_n(x)/n\le 2B_q n^{-3/2}$. This justifies the subtraction
+even at contact. The earlier continuous remainder then gives $E_q$.
+
 ### The discontinuity itself with one inverse factor
 
 Working with a test discontinuous on the positive real axis now
@@ -1592,6 +1627,102 @@ These series of imaginary parts converge absolutely. The remaining
 gap is evaluation of the latter quantity. Omitting the factor
 $1/X$ changes each diagonal contour integral from a winding
 number to an area.
+
+### A uniform limit on the entire positive cut
+
+The principal logarithm can be tested on every initial interval
+at once. For $r\ge0$, write
+$$
+ L_r(X)=\frac{\min(r,\sqrt{|X|})^2}{X},\qquad
+ S_q(r)=Y_q(L L_r),\qquad P(r)=|B(0,r)\cap H|.
+$$
+Only nonzero $X$ occur in these circle integrals. The jump
+[calculation](MandelbrotArea/RadialSumCutRows.lean) gives
+$S_q(r)=T_q(I L_r)$, where $I L_r$ equals $1$ on $(0,r^2]$,
+$r^2/X$ on $(r^2,\infty)$ and zero off the positive ray.
+Both sums converge absolutely.
+The [support theorem](MandelbrotArea/RadialSumCutSupport.lean) gives
+$$
+ S_q(r)=-2\pi r^2 \quad(0\le r\le f),
+ \qquad S_q(r)=Y_q(L)\quad(r\ge2)
+$$
+for each prime, where $f=a_q(2-a_q)/4$.
+
+The [potential identity](MandelbrotArea/RadialSumCutPotential.lean)
+$\int_{|c|<r}(z-c)^{-1}\,dA(c)=\pi\min(r,|z|)^2/z$,
+[exchange of integrals](MandelbrotArea/RadialSumCutSwap.lean)
+and [winding count](MandelbrotArea/RadialSumCutTurn.lean) prove
+[TracePair.Cut.disk_area](MandelbrotArea/RadialSumCutArea.lean).
+For a map $g$ analytic on the closed unit disk and injective in its interior,
+$$
+ \operatorname{avg}_{|w|=1}
+    \pi w g'(w)\frac{\min(r,|g(w)|)^2}{g(w)}
+    =|g(\mathbb D)\cap B(0,r)|.
+$$
+The quotient is extended by zero at a zero of $g$. For $0<a\le1$
+put $A_p(a,r)=\sum_{p(U)=p}|g_U(a\mathbb D)\cap B(0,r)|$.
+The [prime sieve](MandelbrotArea/RadialSumCutSieve.lean)
+and [component decomposition](MandelbrotArea/RadialSumCutProfile.lean)
+give
+$$
+ S_q(r)=\sum_p(-2+2(q^2+1){\bf1}_{q\mid p}) A_p(a_q^p,r),
+ \qquad P(r)=\sum_p A_p(1,r).
+$$
+
+In particular $D_q(r)=S_q(r)+2P(r)$ is **nonnegative and nondecreasing**,
+since every difference $A_p(1,r)-A_p(a_q^p,r)$ is the area in the
+disk of the part removed from the components of period $p$.
+The [uniform theorem](MandelbrotArea/RadialSumCutUniform.lean)
+proves
+$$
+ 0\le D_q(r)\le Y_q(L)+2|H|\longrightarrow0
+$$
+uniformly over the entire half-line. This controls the errors of all
+annular differences by the same quantity.
+The [inner and outer limits](MandelbrotArea/RadialSumCutCore.lean) yield
+$$
+ \lim_{q\to\infty,\ q\ {\rm prime}} S_q(r)
+ =\begin{cases}
+    -2\pi r^2 & 0\le r\le 1/4,\\
+    \sum_{|w|=1}R(w) & r\ge2 .
+  \end{cases}
+$$
+The function $S_q(r)+2\pi r^2$ is nondecreasing at each prime.
+The inner evaluation fixes the contribution $-\pi/8$ at $r=1/4$.
+A finite evaluation of the increment across $1/4<r<2$ remains open.
+
+### Elementary prime response through the first contact
+
+For $0<y<x$ define
+$$
+ u=\arccos\frac{x^2+y^2-r^2}{2xy},\qquad
+ B_\ell(x,y,r)=\big(\ell(x^2+y^2)+y^2\big)u-(2\ell+1)xy\sin u
+   +r^2\left(\ell(\pi-u)+\arctan\frac{y\sin u}{x-y\cos u}\right).
+$$
+Here $\arccos t$ is $0$ above $1$ and $\pi$ below $-1$.
+For each prime $q$ and $a=a_q$, [TracePair.Cut.ArcArea.initial](MandelbrotArea/RadialSumCutArcContact.lean)
+proves the exact finite formula
+$$
+ S_q(r)=-2 B_1(a/2,a^2/4,r)\qquad(0\le r\le1/4).
+$$
+This includes the part $f<r\le1/4$ beyond the first singularity at
+$f^2$. For every $r\ge0$ the first two terms of the prime sieve are
+$$
+ -2 B_1(a/2,a^2/4,r)
+ +(-2+2(q^2+1){\bf1}_{q\mid2})B_0(1,a^2/4,r).
+$$
+[First and second](MandelbrotArea/RadialSumCutArcJets.lean) evaluate
+the chart contributions at arbitrary radius. On the unit circle
+write $g(w)=c(x-yw)$ and $wg'(w)=c(\ell(x-yw)-yw)$ with $|c|=1$.
+The [real flux](MandelbrotArea/RadialSumCutArcDensity.lean) at
+$w=e^{i\theta}$ is $\ell X+y^2-xy\cos\theta$, where
+$X=x^2+y^2-2xy\cos\theta$. When $X\ge r^2$ multiply the flux
+by $r^2/X$. The [phase derivative](MandelbrotArea/RadialSumCutArcPhase.lean)
+and [split integration](MandelbrotArea/RadialSumCutArcIntegral.lean)
+give $B_\ell$ by integrating up to $u$ and then from $u$ to $\pi$.
+For $r\le1/4$ every higher period contributes zero by disjointness
+from the main component. The theorem `remainder` keeps the exact
+sum starting at period three on the full half-line.
 
 ### A single critical orbit calculation with finite polynomial tests
 

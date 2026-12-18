@@ -33,9 +33,10 @@ import MandelbrotArea.PushObstruction
 import MandelbrotArea.PushRealCoverage
 import MandelbrotArea.PushRealPolynomial
 import MandelbrotArea.PushRingPowers
-import MandelbrotArea.QuadWindowSource
+import MandelbrotArea.QuadFlightSample
+import MandelbrotArea.QuadMomentSubpower
 import MandelbrotArea.QuarticEquation
-import MandelbrotArea.RadialSumCuspRadical
+import MandelbrotArea.RadialSumCutArcContact
 import MandelbrotArea.RadicalLength
 import MandelbrotArea.RealAnyGap
 import MandelbrotArea.RealFixedGap
@@ -49,8 +50,8 @@ import MandelbrotArea.RescaleAbsoluteVisits
 import MandelbrotArea.RescaleRootTime
 import MandelbrotArea.RescaleSuffixTubeWindow
 import MandelbrotArea.RescaleWeightedWindow
+import MandelbrotArea.RimReturnGapNearTest
 import MandelbrotArea.RimReturnGapPowerArcWide
-import MandelbrotArea.RimReturnGapPowerDiaCrowd
 import MandelbrotArea.RimReturnGapPowerDiaTest
 import MandelbrotArea.RimReturnStop
 import MandelbrotArea.SatelliteBudget
@@ -60,7 +61,7 @@ import MandelbrotArea.SmallReturn
 import MandelbrotArea.SparseRuns
 import MandelbrotArea.SquareRadial
 import MandelbrotArea.SummableLevels
-import MandelbrotArea.SurgeryLastDiskCoverage
+import MandelbrotArea.SurgeryVariableDiskCrowd
 import MandelbrotArea.TargetDensity
 import MandelbrotArea.TerminalCoverage
 import MandelbrotArea.ThirdBoundary
@@ -91,5 +92,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 4421 do throwError "Expected 4421 project modules, checked {found}"
+  unless found == 4536 do throwError "Expected 4536 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

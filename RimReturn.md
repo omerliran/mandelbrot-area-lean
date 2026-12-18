@@ -2238,6 +2238,22 @@ $\theta(m+1)^3<(a+1)^3 E_a$.
   and derivative ratios may grow with the requested count, so
   these estimates alone do not contradict `Sweep.count`.
 
+### Repetition of one inverse branch at a weak visit
+
+[`Diameter.common`](MandelbrotArea/RimReturnGapPowerDiaCommon.lean) gives
+constants $A,\theta,\delta$ depending only on $B$. For any $q,N,\epsilon$
+with $\epsilon>0$, take a sufficiently weak $E_n$ at a shielded return.
+There is one mark $m$ with $E_m>\theta$ and one inverse on a disk about
+zero of radius $2r\le R\le Ar$, carrying more than $N$ visits $P_i$ within
+$\epsilon r$ of $P_n$. Every selected visit and $P_m$ have margin $\delta R$.
+The selected times satisfy $q(i+1)\le j+1$ whenever $i<j$ are both
+selected. Also $q(m+1)<i+1$ and $E_i\le\epsilon$. Each reflected index
+$l=i-m-1$ satisfies $E_l\le\epsilon$, $E_i/A\le E_l\le AE_i$ and
+$|P_l|^2\le Ar^2$. [Repeated earlier visits](MandelbrotArea/RimReturnGapPowerDiaRepeat.lean)
+come from `Packet.shielded`. [A finite pigeonhole argument](MandelbrotArea/RimReturnGapPowerDiaColumn.lean)
+puts them on a single branch from `Diameter.family`. Whether this repetition
+can force coverage is still open.
+
 ### Transporting a failed gain up to the first sign change
 
 For any fixed $q\ge1$, $A,\epsilon,\delta>0$, $H\ge2$,
@@ -2370,6 +2386,176 @@ follows by `ClusterPath.far`.
 
 The remaining obstacle is to exclude these alternatives or prove
 coverage independently when the earlier values form these chains.
+
+## Repelling periodic points near every sufficiently weak return
+
+Write $r=|P_k|$ and $E_i=D_{i+1}$. Work in the namespace
+`Gap.RigidReturn.Sweep.NearlyNeutral`. The following theorems apply
+to complex `InfiniteReturns c`, including the [critical-orbit
+partition](HighPeriods.md).
+
+Fix $B,T\ge1$. At every shielded $k$ with $r^2\le B\rho_k$
+there is a list of **fewer than $N$ positive periods**,
+where $N$ depends only on $B,T$. For any integer $b\ge1$
+and $\epsilon>0$ there exists $\theta>0$ such that every $i\le k$
+with $|P_i|\le Tr$ and $E_i\le\theta$ has a period $q$ from this
+same list and a point $z$ such that
+$
+   q\le i,\qquad bq\le i+1,\qquad |z-P_{i+1}|<\epsilon r^2,\qquad
+   f^q(z)=z,\qquad 1<|(f^q)'(z)|<1+\epsilon .
+$
+Here $q$ is a return time for the periodic point. Its least period
+may be a proper divisor of $q$. The list is independent of $b,\epsilon$
+and the choice of $i$. Each $q$ is a shorter guided return.
+For fixed $\alpha,\kappa\in(0,1]$ depending only on $B,T$ it satisfies
+$
+   \frac{\kappa^3}{256}\le D_q\le4s^2,\qquad |P_{q-1}|\le s\alpha r,
+   \qquad s=((2-\kappa)/\kappa)^2.
+$
+See [`shielded` and `bounds`](MandelbrotArea/RimReturnGapNearLabels.lean).
+On a [guided sample](#controlled-returns-and-the-number-of-earlier-visits)
+of scale $L$ with fixed chart parameter $\eta$, [`short`](MandelbrotArea/RimReturnGapNearCycle.lean)
+also gives the complex bound $|(f^q)'(z)-1|<\epsilon$.
+In that form one uses $|P_i|^2\le TL^2$ and the distance to
+$P_{i+1}$ is measured in units of $L^2$.
+
+### Why a true periodic point exists
+
+1. Use [`Packet.fraction`](MandelbrotArea/RimReturnGapPacketFraction.lean)
+   to move to an earlier weak visit near $x=P_{i+1}$ by time $(i+1)/b$.
+   [Minimizing](MandelbrotArea/RimReturnGapNearRecord.lean)
+   $|P_j-x|+CD_jL^2$ over the preceding indices gives a short
+   return from $P_m$ to $P_j$ with $q=j-m>0$,
+   $D_j\le(1+\varepsilon)D_m$, and displacement
+   at most $8D_j |P_j-c|$. The coefficient $C$ depends on the
+   requested accuracy and the bound on $|x-c|/L^2$.
+2. If the inverse over $B(P_j,aL^2)$ through $P_m$ is blocked,
+   [`step`](MandelbrotArea/RimReturnGapNearSelect.lean) supplies
+   a weak witness at a time strictly below the guided period $q$.
+   [`balanced`](MandelbrotArea/RimReturnGapNearBalanced.lean) uses
+   the uniform bound on distinct guided periods to end this descent.
+   The required accuracy $\varepsilon$ may depend on the eventual
+   inverse radius $a$. The point $P_m$ stays close to $x$ throughout.
+3. On a disk at $P_m$ of radius $aL^2/8$ the displacement of
+   $f^q$ is $O(L^2)$ by the quarter theorem. If $f^q-\mathrm{id}$
+   has no zero in a smaller disk, the [logarithmic Harnack
+   estimate](MandelbrotArea/RimReturnGapNearHarnack.lean) makes the
+   displacement uniformly small on half that disk. This contradicts
+   [`Sweep.no_disk`](MandelbrotArea/RimReturnGapSweepDisk.lean).
+   The [derivative variation](MandelbrotArea/RimReturnGapNearSlope.lean)
+   on this disk is bounded by $544$ times distance in units of $aL^2$.
+   This transfers the multiplier estimate to the actual periodic
+   point. The strict lower bound uses [repulsion](MandelbrotArea/LevelExpansion.lean).
+   On a guided sample the complex bound follows from the [marked
+   orbit estimate](MandelbrotArea/RimReturnGapNearOrbit.lean).
+
+### Total gains from comparable visits
+
+Write $g_i=d_{i-1}/d_i-1$ for $i>0$ and $g_0=0$. Assume
+coverage fails at $c$. For every $\epsilon>0$,
+[`strong_mass`](MandelbrotArea/RimReturnGapNearMass.lean) gives
+$
+   \sum_{\substack{i\le k\\ |P_i|\le Tr\\ E_i\ge\epsilon}}g_i
+   \longrightarrow 0
+$
+along the shielded $k$. Indeed, such visits are uniformly bounded in
+number by `Sweep.count` and their individual gains go to zero by
+`PhaseTube.quiet` with the inherited shielding constant $T^2B$.
+
+For any $I\subseteq\{i\le k: |P_i|\le Tr\}$, let
+$G(I)=\sum_{i\in I}g_i$. For every fixed $\delta,\epsilon>0$
+and integers $b,M$, if $G(I)\ge\delta$ at a sufficiently late
+shielded $k$, then [`concentration`](MandelbrotArea/RimReturnGapNearConcentration.lean)
+gives one $q$ from the list and $V\subseteq I$ with
+$
+     |V|>M,\qquad G(V)>\delta/(2N).
+$
+Every $i\in V$ satisfies $E_i<\epsilon$ and the periodic point
+conclusion for this same $q$. The points $z$ may depend on $i$.
+The [sum over period choices](MandelbrotArea/RimReturnGapNearTotal.lean)
+uses the same $N$ for all $b,M,\delta,\epsilon$. The theorem
+`NearlyNeutral.coverage` gives the contrapositive test.
+It remains open whether the gain can be localized to comparable
+visits for every infinitely renormalizable parameter, and whether
+the resulting near-neutral cycles imply coverage.
+
+### A common periodic point for a positive fraction of any weights
+
+[`NearlyNeutral.weighted`](MandelbrotArea/RimReturnGapNearWeighted.lean)
+strengthens the short-period conclusion. Fix $B,T\ge1$.
+For **any** sequence of numbers $\varepsilon_m>0$ there exists
+an integer $M$. For each integer $b\ge1$ one can choose $\theta>0$.
+At any shielded $k$, assign nonnegative weights $g_i$ of positive
+total mass to any selection $I$ of times $i\le k$ with $|P_i|\le Tr$
+and $E_i\le\theta$. There exist $1\le m\le M$, one guided return
+time $q$, one periodic point $z$ and a subset $V\subseteq I$
+with
+$
+   \sum_{i\in I}g_i\le m\sum_{i\in V}g_i,\qquad
+   f^q(z)=z,\qquad 1<|(f^q)'(z)|<1+\varepsilon_m .
+$
+Every $i\in V$ satisfies $q\le i$, $bq\le i+1$ and
+$|P_{i+1}-z|<\varepsilon_m r^2$. All constants except $\theta$
+can be chosen before $b$. In particular the accuracy required
+when only $1/m$ of the mass is retained may decrease arbitrarily
+fast with $m$.
+
+* At a chosen inverse radius $aL^2$, the nearby periodic point
+  can be located within $aL^2/1024$ of $P_m$ by [`track`](MandelbrotArea/RimReturnGapNearTracked.lean).
+  There is a [uniform count](MandelbrotArea/RimReturnGapNearCount.lean)
+  of distinct pairs of period and marked point at that radius.
+  Indeed, too many zeros of $f^q-\mathrm{id}$ in a common smaller
+  disk make that function uniformly small by [analytic interpolation](MandelbrotArea/RimReturnGapNearSpacing.lean).
+  `Sweep.no_disk` then gives a contradiction.
+  The count is fixed before the required accuracy.
+* [`layer`](MandelbrotArea/RimReturnGapNearLayer.lean) selects
+  one such pair using the [weight estimate](MandelbrotArea/RimReturnGapNearFiber.lean)
+  unless at least half the weight has earlier witnesses below a
+  new guided period. In the latter case [`sift`](MandelbrotArea/RimReturnGapNearSift.lean)
+  repeats the argument with requested accuracy $\varepsilon_{2m}$
+  to absorb the loss of a factor two. The bounded number of
+  distinct guided periods forces termination.
+
+### Persistent concentration at one periodic point
+
+Suppose coverage fails at an infinitely renormalizable parameter.
+Fix $B,T\ge1$, $\delta>0$ and any additional restriction $P(k,I)$.
+Assume there are arbitrarily late shielded $k$ admitting some $I$
+as in the cumulative-gain test, with $G(I)\ge\delta$ and $P(k,I)$.
+Then [`atomic`](MandelbrotArea/RimReturnGapNearAtomic.lean)
+and [`cluster`](MandelbrotArea/RimReturnGapNearTest.lean)
+give a **single integer $m\ge1$** and constants $\alpha,\kappa>0$.
+For every $\epsilon>0$ and integers $b,N$, there are arbitrarily
+late such samples with one listed period $q$, one point $z$ fixed
+by $f^q$ and $V\subseteq I$ such that, writing $L=\alpha r$,
+$
+  |V|>N,\quad G(V)\ge\frac{\delta}{2(m+1)},\quad
+  1<|(f^q)'(z)|<1+\epsilon,\quad
+  \max_{|w-z|\le L^2/(2m)} |f^q(w)-w|\le4L^2 .
+$
+Every $i\in V$ has
+$
+  q\le i,\qquad bq\le i+1,\qquad E_i\le\epsilon,\qquad
+  |P_{i+1}-z|<\epsilon r^2 .
+$
+The period and point may vary with the sample. Both the fraction
+of gain and the radius in units of $L^2$ are fixed before
+$\epsilon,b,N$.
+
+[`marked_layer`](MandelbrotArea/RimReturnGapNearLayer.lean)
+enlarges the bound on weight loss to include the reciprocal disk
+radius. This bound passes through [`marked_sift`](MandelbrotArea/RimReturnGapNearSift.lean)
+and [`marked_weighted`](MandelbrotArea/RimReturnGapNearWeighted.lean).
+Remove visits above a sufficiently small derivative threshold by
+`strong_mass`. For any sequence $\epsilon_m>0$ the [adapted
+estimate](MandelbrotArea/RimReturnGapNearAdapted.lean) now supplies
+$m\le M$ with accuracy $\epsilon_m$, uniformly in $b,N$.
+If no single $m$ worked in the conclusion, one could choose
+$\epsilon_m,b_m,N_m$ defeating each $m$. Taking the maxima of
+$b_m,N_m$ through $M$ contradicts that estimate.
+`atomic_coverage` gives a test by the total gain near single
+periodic points. The occurrence of comparable samples and the
+required smallness of those local sums both remain open.
 
 ## Other inverse estimates
 

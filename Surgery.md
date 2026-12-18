@@ -3550,6 +3550,191 @@ made entirely of gains tending to zero. The existence of the
 required subsequence for every infinitely renormalizable parameter
 has not been established.
 
+## Derivative estimates in a disk free of earlier roots
+
+[`RootFloor.bound`](MandelbrotArea/SurgeryRootFloorBound.lean)
+gives an absolute $A\ge1$. With the same $W$ as in the last-iterate
+estimate, take $c$ outside the attracting locus, $r>0$ and
+$\overline B(c,Wr^2)$ free of roots of depths $i<n$. Then
+$$
+  \min_{0\le i\le n}|D_i| \le A |(f^n)'(x)|
+  \qquad (|x-c|\le r^2).
+$$
+The hypothesis allows any number of roots of depth $n$.
+The proof uses [a collision](MandelbrotArea/SurgeryRootFloorWindow.lean)
+on any small disk centered in $\overline B(c,r^2)$ to produce a
+[shorter comparison](MandelbrotArea/SurgeryRootFloorStep.lean).
+The new point is $f^{j+1}(x)$, the new radius parameter is
+$|f^j(x)|$ and the derivative at the shorter depth can only
+decrease. If there is no such collision, [a chain of disks](MandelbrotArea/SurgeryRootFloorWalk.lean)
+compares the derivatives at $c$ and $x$.
+
+For an inverse branch over the radius-$R$ disk, suppose its image
+contains $c$ and its central value is at distance at least $r^2$ from
+$c$. [`RootFloor.cross`](MandelbrotArea/SurgeryRootFloorCross.lean)
+then gives $r^2\min_{i\le n}|D_i| < 2AR$. It applies the derivative
+estimate along [the initial segment](MandelbrotArea/SurgeryRootFloorTravel.lean)
+of the inverse path up to its first exit. No univalence hypothesis
+on the whole central disk is needed.
+
+[`RootFloor.initial` and `RootFloor.close`](MandelbrotArea/SurgeryRootFloorRecord.lean)
+apply the estimate at $x=P_{j+1}$ with $r=|P_j|$. If $N=j+1+k$
+and `Low c B N` holds, then $E_j\le AB$ unless there is a root
+of depth $i<k$ within $W|P_j|^2$ of $c$. Combined with
+`LastDisk.divergence` this gives such a root at every sufficiently
+late fixed gain before every such low time. Here $W$ is independent
+of $B$ and the gain threshold.
+
+## Returns at fixed gains outside a null set
+
+[`GainLag.away_null`](MandelbrotArea/SurgeryGainLagReturn.lean)
+proves
+$$
+ \left|\{c:\operatorname{InfiniteReturns}(c),\
+   \exists\delta,\varepsilon>0,\quad
+   g_n\ge\delta,\ |P_n(c)|\ge\varepsilon
+   \text{ for infinitely many } n\}\right|=0 .
+$$
+This conclusion has no derivative assumption. Pointwise,
+`GainLag.towards_zero` proves $P_n(c)\to0$ along every fixed gain
+subsequence at every infinitely renormalizable $c$ satisfying
+`ThickAt M c`. This thickness property holds almost everywhere on
+$M$ by [`thick_ae`](MandelbrotArea/Density.lean).
+At each fixed level of renormalization of period $q$,
+[`GainLag.tagged`](MandelbrotArea/SurgeryGainLagReturn.lean)
+gives $q\mid n+1$ at every sufficiently late fixed gain.
+
+### Uniform variation in the parameter plane
+
+Fix $\delta,\varepsilon>0$. For every sufficiently small $d>0$
+and every $n\ge2$ such that $B(c,(1+\delta)d)$ has no centers of
+periods through $n$, [`GainLag.variation`](MandelbrotArea/SurgeryGainLagVariation.lean)
+proves
+$$
+ |P_j(x)-P_j(c)|<\varepsilon
+ \qquad (1\le j\le n,\quad |x-c|\le d).
+$$
+The threshold on $d$ is uniform in $n$. The argument is as follows.
+
+1. [`GainLag.room`](MandelbrotArea/SurgeryGainLagRoom.lean)
+   bounds all the $P_j$ on a fixed slightly larger disk, even
+   through $n+N$ for any prescribed finite $N$. The bound depends
+   on $N$. At a thick point, [`GainLag.retain`](MandelbrotArea/SurgeryGainLagRetain.lean)
+   improves the bound to $3$ on a smaller disk by Schwarz's lemma
+   using nearby points of $M$. For this step the threshold on $d$
+   may depend on $N$.
+2. If the stated variation fails, [`image_or_small`](MandelbrotArea/SurgeryOmitted.lean)
+   shows that the corresponding $P_j$ covers a disk of fixed
+   positive radius around $P_j(c)$. The radius depends only on the
+   initial bound through time $n$. Since each $P_j(c)$ is in the
+   Julia set, [`uniform_targets`](MandelbrotArea/SurgeryNearEscape.lean)
+   gives a target in this disk escaping past $3$ within $N$ steps
+   uniformly for all sufficiently close parameters. We use this $N$
+   in step 1 to obtain the contradiction.
+3. At a fixed gain, $d$ can be the distance to the attaining center
+   of period $n+1$. [`GainLag.shrink`](MandelbrotArea/SurgeryGainLagShrink.lean)
+   makes $d$ arbitrarily small, and the critical value at time $n$
+   at this center equals zero.
+
+There is also an unconditional pointwise consequence for all
+infinitely renormalizable $c$, including those without thickness.
+[`GainLag.fall`](MandelbrotArea/SurgeryGainLagFall.lean)
+shows that for every $\delta,\varepsilon,\tau>0$ there is a fixed
+integer $N$ such that all sufficiently late gains with
+$g_n\ge\delta$ and $|P_n(c)|\ge\varepsilon$ satisfy
+$$
+  \operatorname{proximity}(c,n+N)<\tau\operatorname{proximity}(c,n).
+$$
+Without thickness, [`GainLag.uniform`](MandelbrotArea/SurgeryGainLagUniform.lean)
+gives the variation estimate on an interior disk through time $n-N$.
+A hypothetical failure of the further drop supplies such an
+interior disk at time $n$. An [annulus estimate](MandelbrotArea/SurgeryGainLagAnnulus.lean)
+propagates its small variation to the attaining center, using a fixed
+upper bound on a larger disk.
+
+The remaining fixed gains outside a null set may occur with
+$E_n\to\infty$ and $P_n(c)\to0$ simultaneously. Accumulated
+progress consisting of gains tending to zero is also still possible.
+
+## Derivative counts with a common target disk
+
+Write $D_i=(f_c^i)'(c)$ and $E_i=|D_{i+1}|$. Suppose that
+$d>0$ and
+$$
+ 514d<|P_j|^2|D_i| \qquad (i+j<q).
+$$
+This is [`Cascade.Wide`](MandelbrotArea/SurgeryCascadeFamily.lean).
+For each $T\ge1$, [`VariableDisk.count`](MandelbrotArea/SurgeryVariableDiskCount.lean)
+provides a single constant $M(T)$ bounding
+$$
+ \#\{0\le i\le q: |P_i-c|\le Td,\quad A\le |D_i|\le 2A\}
+$$
+simultaneously for every $A>0$, $q$, $c$ and $d$ as above. This
+statement applies to all complex parameters.
+
+* At depth $i$ use the radius $d/(4|D_i|)$ around $c$ for univalence.
+  For any $x$, there is [at most one](MandelbrotArea/SurgeryVariableDiskUnique.lean)
+  $i<q$ with $|f_c^{q-i}(x)-c||D_i|\le d/128$. If two such indices
+  existed, [`VariableDisk.escape`](MandelbrotArea/SurgeryVariableDiskEscape.lean)
+  would contradict the hypothesis on the product of a radius squared
+  and a derivative.
+* In a connected pullback of a small disk about $x$, each
+  obstruction to continuation of an inverse branch [gives such an index](MandelbrotArea/SurgeryVariableDiskObstacle.lean).
+  This uses the [midpoint estimate](MandelbrotArea/SurgeryCascadeMiddle.lean)
+  and [propagation across the pullback](MandelbrotArea/SurgeryVariableDiskTransfer.lean).
+  Consequently there is at most one obstructing value.
+* [`VariableDisk.no_disk`](MandelbrotArea/SurgeryVariableDiskExclude.lean)
+  rules out an iterate uniformly close to the identity on a disk
+  of radius $\gamma d$ anywhere within $Td$ of $c$, for fixed
+  $\gamma>0$. Otherwise [`WideFlat.around`](MandelbrotArea/SurgeryWideFlatAround.lean)
+  would propagate the small displacement to $c$ itself.
+  Two iterates with derivatives in the same interval that agree to
+  sufficient accuracy on the disk of radius $d/(4096 A)$ would
+  [violate this exclusion](MandelbrotArea/SurgeryVariableDiskProfile.lean)
+  for their difference in times. The count follows by [compactness](MandelbrotArea/RimReturnGapSweepCompact.lean).
+
+When $c\notin\mathrm{attracting}$, the same univalence implies
+$|D_i|>1/(128T)$ for every visit above, by the trapping disk
+test. Summing the dyadic estimates gives
+[`VariableDisk.mass`](MandelbrotArea/SurgeryVariableDiskMass.lean),
+a bound on the total $\sum 1/|D_i|$ over all these visits.
+
+### The remaining mass must be far from the previous minimum
+
+Take $c\notin\mathrm{attracting}$, $A\ge1$, and suppose that
+`Low c A (n+1)` holds and $1000|P_n|\le r\le|P_i|$ for all
+$i<n$, with $r>0$. The [deep return estimate](MandelbrotArea/RescaleMotionFloor.lean)
+gives $E_n>1/512$, hence every $|D_i|$ through $n+1$ is at
+least $\mu=1/(512A)$. Taking $d=r^2\mu/1024$ above gives
+[`VariableDisk.low_mass`](MandelbrotArea/SurgeryVariableDiskWindow.lean)
+$$
+ \sum_{i<n,\ |P_i|\le Tr}\frac1{E_i}\le C(T,A).
+$$
+The upper bound is independent of the length of the orbit.
+
+If `Ample c` fails, fix $B,T>0$, $0<\alpha\le2$ and $0<\eta\le1$.
+There exists $L\ge6000$ such that all sufficiently late times
+with `Low c A (n+1)` and $L|P_n|\le\min_{i<n}|P_i|=r$
+satisfy the following.
+
+1. [`VariableDisk.far`](MandelbrotArea/SurgeryVariableDiskFar.lean)
+   gives a logarithmic annulus $e^x|P_n|\le |P_i|<e^{x+1}|P_n|$
+   with $x\ge0$ in which the earlier visits with $|P_i|>Tr$
+   have $\sum 1/E_i>B e^{(2-\alpha)x}$.
+2. [`VariableDisk.crowd`](MandelbrotArea/SurgeryVariableDiskCrowd.lean)
+   gives $x,y\ge0$ such that the number of earlier visits in such
+   an annulus with $|P_i|>Tr$ and $\mu e^y\le E_i<\mu e^{y+1}$
+   exceeds $B e^{(2-\alpha)x+(1-\eta)y}$. The two selections may
+   use different annuli.
+
+The argument uses the [coverage criterion for a positive moment](MandelbrotArea/QuadTrackCoverage.lean),
+removes the uniformly bounded contribution from $|P_i|\le Tr$,
+and extracts one [radial interval](MandelbrotArea/SurgeryVariableDiskAnnulus.lean)
+and one [derivative interval](MandelbrotArea/SurgeryVariableDiskBand.lean).
+Ruling out the large counts at unbounded ratios $|P_i|/r$ remains
+open. These implications also leave the case of no sufficiently
+deep derivative records.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

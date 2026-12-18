@@ -58,16 +58,17 @@ namespace Test
 variable {M L J P Y Z : ℂ} {f g h : ℂ → ℂ} {b' : ℕ → ℂ}
 open Punctures
 
-public theorem dominates (k : 1 ≤ K) (a : 0 < A) (t : 0 < T) (e : 0 < ε) :
-    ∃ R C : ℝ, K ≤ R ∧ 0 < C ∧
+public theorem dominates_at (k : 1 ≤ K) (a : 0 < A) (t : 0 < T) (e : 0 < ε)
+    (f : 16*K*(2*(Cutoff.allowance K + T/ε)) < (m:ℝ)*(7*π/1024)) :
+    ∃ R C : ℝ, K ≤ R ∧ 0 < C ∧ R = annulusRange K m ∧ C = annulusCost K m*353*K ∧
     ∀ {c M : ℂ} {n : ℕ} {D : ℝ} {b : ℕ → ℂ},
       ‖c‖ ≤ 2 → 0 < n → Chain c n b → Scale c n ‖critical n c‖ K →
       Contacts.Deep c n (6000*R) → C * Weight.energy c n ≤ 1 →
       2*K*A ≤ ε*D → Partner c n M R A (T*D) →
       ‖M‖ ≤ ε*D*‖mass b n‖ := by
   have k₀ := one_pos.trans_le k
-  obtain ⟨R,C,y,h,s⟩ := compare k (show 0 ≤ T/ε by positivity)
-  refine ⟨R,C,y,h,?_⟩
+  obtain ⟨R,C,y,h,i,j,s⟩ := compare_at k (show 0 ≤ T/ε by positivity) f
+  refine ⟨R,C,y,h,i,j,?_⟩
   intro c M n D b c₀ n₀ g p v u z q
   by_contra! j
   have d := pos_of_mul_pos_right ((show 0 < 2*K*A by positivity).trans_le z) e.le
@@ -80,6 +81,18 @@ public theorem dominates (k : 1 ≤ K) (a : 0 < A) (t : 0 < T) (e : 0 < ε) :
   · unfold w
     rw [norm_div,div_mul_eq_mul_div,div_le_div_iff₀ m e]
     linarith only [mul_lt_mul_of_pos_left j t]
+
+public theorem dominates (k : 1 ≤ K) (a : 0 < A) (t : 0 < T) (e : 0 < ε) :
+    ∃ R C : ℝ, K ≤ R ∧ 0 < C ∧
+    ∀ {c M : ℂ} {n : ℕ} {D : ℝ} {b : ℕ → ℂ},
+      ‖c‖ ≤ 2 → 0 < n → Chain c n b → Scale c n ‖critical n c‖ K →
+      Contacts.Deep c n (6000*R) → C * Weight.energy c n ≤ 1 →
+      2*K*A ≤ ε*D → Partner c n M R A (T*D) →
+      ‖M‖ ≤ ε*D*‖mass b n‖ := by
+  obtain ⟨m,f⟩ := exists_nat_gt (16*K*(2*(Cutoff.allowance K + T/ε)) / (7*π/1024))
+  rw [div_lt_iff₀ (by positivity)] at f
+  obtain ⟨R,D,j,y,_,_,b⟩ := dominates_at k a t e f
+  exact ⟨R,D,j,y,b⟩
 
 end Test
 

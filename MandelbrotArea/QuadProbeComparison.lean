@@ -72,17 +72,18 @@ public lemma tube (g : Chain c n b) (s : Scale c n r K) (v : K ≤ R)
   rw [← s.dyn] at t
   linarith only [mul_le_mul_of_nonneg_right t p.le]
 
-public theorem compare (k : 1 ≤ K) (p : 0 ≤ X) :
-    ∃ R C : ℝ, K ≤ R ∧ 0 < C ∧
+public theorem compare_at (k : 1 ≤ K) (p : 0 ≤ X)
+    (f₀ : 16*K*(2*(Cutoff.allowance K + X)) < (m:ℝ)*(7*π/1024)) :
+    ∃ R C : ℝ, K ≤ R ∧ 0 < C ∧ R = annulusRange K m ∧ C = annulusCost K m*353*K ∧
     ∀ {c x M : ℂ} {n : ℕ} {A D : ℝ} {b : ℕ → ℂ},
       ‖c‖ ≤ 2 → 0 < n → Chain c n b → Scale c n ‖critical n c‖ K →
       Contacts.Deep c n (6000*R) → C * Weight.energy c n ≤ 1 →
       Partner c n M R A D → 2*K*‖x‖*A ≤ 1 → ‖x‖*D ≤ X → mass b n ≠ x*M := by
   have v := one_pos.trans_le k
   have nn : 0 ≤ Cutoff.allowance K + X := by unfold Cutoff.allowance; positivity
-  obtain ⟨R,Y,j,l,d⟩ := detect k nn
+  obtain ⟨R,Y,j,l,i₀,i₁,d⟩ := detect_at k nn f₀
   have i := k.trans j
-  refine ⟨R,Y*353*K,j,by positivity,?_⟩
+  refine ⟨R,Y*353*K,j,by positivity,i₀,by rw [i₁],?_⟩
   intro c x M n A D b c₀ n₀ g s f u r e z m
   obtain ⟨G,H,a,t,w,q,a₀,t₀,h₀,h₁⟩ := r
   have o := regular_point g.regular le_rfl
@@ -111,6 +112,17 @@ public theorem compare (k : 1 ≤ K) (p : 0 ≤ X) :
   have b₁ := combination k ((norm_nonneg _).trans a₀) i g f s.upper h₁ e t₁
   linarith only [r₁,mul_le_mul_of_nonneg_left b₁ l.le,
     mul_le_mul_of_nonneg_right u (sq_nonneg R)]
+
+public theorem compare (k : 1 ≤ K) (p : 0 ≤ X) :
+    ∃ R C : ℝ, K ≤ R ∧ 0 < C ∧
+    ∀ {c x M : ℂ} {n : ℕ} {A D : ℝ} {b : ℕ → ℂ},
+      ‖c‖ ≤ 2 → 0 < n → Chain c n b → Scale c n ‖critical n c‖ K →
+      Contacts.Deep c n (6000*R) → C * Weight.energy c n ≤ 1 →
+      Partner c n M R A D → 2*K*‖x‖*A ≤ 1 → ‖x‖*D ≤ X → mass b n ≠ x*M := by
+  obtain ⟨m,f⟩ := exists_nat_gt (16*K*(2*(Cutoff.allowance K + X)) / (7*π/1024))
+  rw [div_lt_iff₀ (by positivity)] at f
+  obtain ⟨R,D,j,y,_,_,a⟩ := compare_at k p f
+  exact ⟨R,D,j,y,a⟩
 
 end Test
 

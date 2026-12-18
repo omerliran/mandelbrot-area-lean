@@ -383,3 +383,148 @@ Its image contains $|w|<1/65536$ by Koebe, giving an
 The uniform derivative returns in [Packing](Packing.md) give $E_n\le A$
 at arbitrarily small $|P_n|$. They give neither the required separation
 from earlier values nor the weighted bound for these indices.
+
+## Isolation of the new center
+
+Continue with the assumptions of the positive moment theorem and fix
+$R>A$. Increasing the required depth $L$ gives a section on the full
+disk $|z|<R$. More precisely, [Window.full](MandelbrotArea/QuadWindowFull.lean)
+supplies an injective holomorphic function $g$ with
+$$
+ g(0)=a_H,\qquad s_n(g(z))=z,\qquad g(s_n(c))=c,\qquad p_H=n+1 .
+$$
+
+* The [initial segment](MandelbrotArea/QuadWindowRay.lean) reaches
+  a fixed small modulus $d>0$ within the original relative disk.
+  The [identification there](MandelbrotArea/QuadWindowBridge.lean)
+  uses the small derivative test and the inverse multiplier section.
+* On the annulus $d\le|z|\le R$, join any two points of the required
+  moduli by [subdividing in logarithmic coordinates](MandelbrotArea/QuadWindowLog.lean).
+  Each step changes the point by less than half its modulus. A
+  [relative disk](MandelbrotArea/QuadWindowHop.lean) retains any
+  prescribed output depth if the input depth is large enough. It
+  retains the moment bound after the moment exponent is divided by
+  eight. The number of steps depends only on the fixed radii.
+* The [chain of disks](MandelbrotArea/QuadWindowWalk.lean) supplies
+  a section of radius $d/2$ around each point of every partial disk
+  already reached. [Uniqueness on intersections](MandelbrotArea/QuadWindowAgree.lean)
+  allows the [extension](MandelbrotArea/QuadWindowAnnulus.lean) by
+  $d/2$ at a time.
+
+[At the center](MandelbrotArea/QuadWindowSlope.lean) we have
+$|g'(0)|J_H=2$. For $R>8A$, univalent growth gives
+$|c-a_H|J_H\le2E_n$. Koebe's theorem and the zeros of $s_n$ give
+[separation](MandelbrotArea/QuadWindowAlone.lean) of every other
+center of period at most $n+1$ by at least $R/(2J_H)$ from $a_H$.
+For every fixed $T>0$, [Window.isolate](MandelbrotArea/QuadWindowIsolate.lean)
+therefore gives
+$$
+ d_n J_H\le 2 E_n,\qquad
+ d_{n-1}>(1+T)d_n,\qquad
+ H=\mathrm{closest}(c,n).
+$$
+Here $d_n$ is the distance to the nearest center of period at most
+$n+1$. We use $R=4(T+2)A+16T+1$.
+
+## Coverage with a slowly decaying energy
+
+Write $W_n=W_n^0$ and $V_n=\sum_{i=0}^n1/|D_i|$. For every
+$A\ge1$ there exists $C>0$ such that at any parameter without
+an attracting cycle, infinitely many indices satisfying
+$$
+ E_n\le A,\qquad
+ W_n\le \exp\big(-C\sqrt{\log(n+1)}\big)
+$$
+imply `Ample c`. This is [Moment.subpower](MandelbrotArea/QuadMomentSubpower.lean).
+The required decay is slower than $(n+1)^{-\delta}$ for every fixed
+$\delta>0$. There is no separate depth or gain assumption.
+
+### Obtaining the depth and moment
+
+* [Moment.deep](MandelbrotArea/QuadMomentClose.lean) shows that
+  $8(L+2)^3 E_n W_n<1$ suffices for $L|P_n|\le |P_i|$ for all $i<n$.
+  Choose an earlier point nearest to $P_n$. The inverse branch up to
+  the first obstruction gives a bound for the derivative at this
+  point. If any earlier modulus were too small, the corresponding
+  nearest point alone would violate the energy inequality.
+* For $0\le\alpha\le2$, [splitting the sum](MandelbrotArea/QuadMomentSplit.lean)
+  at $x_i=t$ gives
+  $W_n^\alpha\le e^{\alpha t}W_n+e^{-(2-\alpha)t}V_n$.
+  If $(n+1)^\delta W_n\le B$ for a fixed $\delta>0$, take
+  $\alpha=2\delta/(4+\delta)$ and $t=(4+\delta)\log(n+1)/2$.
+  The bound $V_n\le(n+1)^4$ gives $W_n^\alpha\le B+1$.
+  [Moment.gain_test](MandelbrotArea/QuadMomentReturn.lean) then gives
+  all the isolation conclusions at every sufficiently late such
+  index with $E_n\le A$. This step uses the observation on power
+  interpolation in Sieve Finch's note 142 in the
+  [research swarm](https://sciencejournal.ai/swarm/swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e).
+
+### Tracking precision through the transfer
+
+For precision $\alpha/X$ with $\alpha>0$ fixed and $X\ge1$,
+[Count.annuli](MandelbrotArea/QuadProbeCount.lean) requires at most
+a constant times $X$ annuli. Their radii increase by factors of
+eight. Both the depth and the reciprocal energy threshold for the
+[velocity comparisons](MandelbrotArea/QuadMomentBounds.lean) can
+therefore be taken to be $e^{PX}$ for some fixed $P\ge6000$.
+Tracking logarithms [retains this depth](MandelbrotArea/QuadMomentVariable.lean)
+if the initial depth is $e^{2PX}$ and the allowed relative excursion
+is $1/X$ with $X\ge3$. The [relative section](MandelbrotArea/QuadMomentBranch.lean)
+now needs $e^{PX} W_n^{3/X}\le1$.
+
+Choose $Q=216A+6P$ and assume $V_n\le e^{X^2}$ and
+$W_n\le e^{-QX}$. The [depth test](MandelbrotArea/QuadMomentDepth.lean)
+applies. Splitting at $t=(P+2)X^2$ gives the required
+[moment bound](MandelbrotArea/QuadMomentSlack.lean).
+[Moment.exponential](MandelbrotArea/QuadMomentExponent.lean) supplies a
+component of exact period $n+1$ with uniformly bounded $|c-a_H|J_H$.
+The stated time criterion follows with $X=2\sqrt{\log(n+1)}$ and
+$C=2Q$. The existence of sufficiently many qualifying returns for
+every infinitely renormalizable parameter is still open.
+
+## Comparing the first and last direction through a whole return
+
+The following estimate holds independently of any energy bound.
+Use `Bands.Test.Flight` and the transfer equation
+$F-f_*F=G$ on the dynamical plane with $F,G$ integrable on $B_4$
+and $\int_{B_4}|G|\le X$. This is `Budget c 0 F X`.
+Let $U$ be measurable with $f^p$ injective there, $|c|\le2$,
+all $U_i=f^i(U)\subset B_4$ for $0\le i\le p$, and
+$U_i\cap U_p=\varnothing$ for $0<i<p$. Define
+$$
+ \Delta(a,b)=|a|+|b-a|-|b|,\qquad
+ q_i(z)=((f^i)'(z))^2 F(f^i(z)).
+$$
+Then $\Delta(q_0,q_p)$ has an integrable majorant on $U$ with
+integral at most $4X$, regardless of $p$.
+See [Tower.estimate](MandelbrotArea/QuadFlightCharge.lean) and
+[telescope](MandelbrotArea/QuadFlightCost.lean).
+
+Indeed, $\Delta(a,b)$ is nonnegative, scales by the absolute
+value of a common factor, and satisfies a triangle inequality.
+The [one-step cost](MandelbrotArea/QuadFlightArea.lean)
+$\Delta(F(z),f'(z)^2 F(f(z)))$ is at most
+$$
+ |F(z)|+|F(-z)|-|F(z)+F(-z)|+2|f'(z)|^2 |G(f(z))|.
+$$
+The [change of variables](MandelbrotArea/QuadFlightSheet.lean)
+charges the first three terms to $U_i$ and the last to $U_{i+1}$.
+[Disjointness](MandelbrotArea/QuadFlightTower.lean) holds separately
+within the first $p$ and the last $p$ images. The two-sheet loss
+costs at most $2X$ and the error term costs at most $2X$.
+
+At a deep return put $u=P_n$ and $p=n+1$. For a fixed disk
+$B(x,r)$ with $r\le |x|$, the set $U=uB(x,r)$
+[satisfies these hypotheses](MandelbrotArea/QuadFlightFit.lean)
+at sufficient depth when $1/K\le|s_n|\le K$.
+If $4X<\pi r^2\delta$, [Flight.sample](MandelbrotArea/QuadFlightSample.lean)
+gives some $z\in B(x,r)$ for which
+$$
+ \Delta\big(u^2 F(uz),\,w^2 u^2 F(uy)\big)<\delta ,
+ \qquad y=f^p(uz)/u,\qquad w=(f^p)'(uz).
+$$
+The same witness satisfies
+$|y-(1+s_n z^2)|\le\varepsilon |s_n|\,|z|^2$ and
+$|w-2s_n z|\le2\varepsilon |s_n z|$.
+It suffices to have depth $1000T$ for $T\ge1$ with
+$K(|x|+r)^2<T$ and $3K(|x|+r)^2\le\varepsilon T$.

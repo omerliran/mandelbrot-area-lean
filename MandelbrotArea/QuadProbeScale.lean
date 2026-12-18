@@ -79,21 +79,25 @@ public lemma scales (k : 1 ≤ K) (u : 1 ≤ 2*K*‖y‖) (l : ‖y‖ ≤ 4*K)
       div_le_iff₀ (by positivity)]
     linarith only [l,mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) d 2) p.le]
 
-public theorem detect (k : 1 ≤ K) (v₀ : 0 ≤ X) :
-    ∃ R D : ℝ, K ≤ R ∧ 0 < D ∧ ∀ {u c J a v : ℂ} {F H : ℂ → ℂ},
+@[expose] public def annulusRange (K : ℝ) (m : ℕ) : ℝ := K+4*K*(8^m*(131072*K))
+@[expose] public def annulusCost (K : ℝ) (m : ℕ) : ℝ := 65536*(K*(8^m*(131072*K)))^3
+
+public theorem detect_at (k : 1 ≤ K) (v₀ : 0 ≤ X)
+    (f : 16*K*(2*X) < (m:ℝ)*(7*π/1024)) :
+    ∃ R D : ℝ, K ≤ R ∧ 0 < D ∧ R = annulusRange K m ∧ D = annulusCost K m ∧
+    ∀ {u c J a v : ℂ} {F H : ℂ → ℂ},
       ‖c‖ ≤ 2 → u ≠ 0 → R*‖u‖ ≤ 4 → View u J F H a v R → Budget c J F X → J = 0 →
       ‖a‖ ≤ 2 → ‖1-v‖ ≤ 1/2 → 1 ≤ 2*K*‖H 0‖ → ‖H 0‖ ≤ 4*K →
       ∃ z ∈ ball (0:ℂ) R, R^2 < D * ‖symmetric H z - H 0‖ := by
   have p := one_pos.trans_le k
-  obtain ⟨m,f⟩ := exists_nat_gt (16*K*(2*X) / (7*π/1024))
-  rw [div_lt_iff₀ (by positivity)] at f
   let t := 131072*K
   let T := 8^m*t
   let R := K+4*K*T
   have e : 1 ≤ t := by unfold t; linarith
   have b := one_pos.trans_le e
   have t₀ : 0 < T := by unfold T; positivity
-  refine ⟨R,65536*(K*T)^3,by unfold R; exact le_add_of_nonneg_right (by positivity),by positivity,?_⟩
+  refine ⟨R,65536*(K*T)^3,by unfold R; exact le_add_of_nonneg_right (by positivity),by positivity,
+    rfl,rfl,?_⟩
   intro u c J a v F H c₀ u₀ h q y l a₀ v₁ j z
   obtain ⟨o,w,g,i,r,d⟩ := scales k j z v₁
   have w₀ : 0 < ‖w‖ := pos_of_mul_pos_right (one_pos.trans_le i) (by positivity)
@@ -116,6 +120,16 @@ public theorem detect (k : 1 ≤ K) (v₀ : 0 ≤ X) :
     _ < (32*K^3) * (2048*T^3*‖symmetric H x - H 0‖) :=
       mul_lt_mul_of_pos_left vx (by positivity)
     _ = _ := by ring
+
+public theorem detect (k : 1 ≤ K) (v₀ : 0 ≤ X) :
+    ∃ R D : ℝ, K ≤ R ∧ 0 < D ∧ ∀ {u c J a v : ℂ} {F H : ℂ → ℂ},
+      ‖c‖ ≤ 2 → u ≠ 0 → R*‖u‖ ≤ 4 → View u J F H a v R → Budget c J F X → J = 0 →
+      ‖a‖ ≤ 2 → ‖1-v‖ ≤ 1/2 → 1 ≤ 2*K*‖H 0‖ → ‖H 0‖ ≤ 4*K →
+      ∃ z ∈ ball (0:ℂ) R, R^2 < D * ‖symmetric H z - H 0‖ := by
+  obtain ⟨m,f⟩ := exists_nat_gt (16*K*(2*X) / (7*π/1024))
+  rw [div_lt_iff₀ (by positivity)] at f
+  obtain ⟨R,D,j,y,_,_,a⟩ := detect_at k v₀ f
+  exact ⟨R,D,j,y,a⟩
 
 end Test
 
