@@ -420,6 +420,62 @@ $$
 Thus the conjugation step has a uniform rational construction of
 degree $N_p^2$. Evaluating the combined sum over $p,k$ remains open.
 
+### A single critical orbit calculation with finite polynomial tests
+
+The construction above requires a Taylor inversion for each period.
+It is possible to avoid these inversions and compute all contributions
+of a fixed return time from one trace at infinity. This gives a finite
+sum over *all* return times when tested on a fixed polynomial. The
+weighted diagonal needed for area still involves varying tests.
+
+Use the [critical trace](MandelbrotArea/CriticalTrace.lean)
+$$
+ T_m(c)=[t^m]t\frac{\partial}{\partial t}
+   \log\left(\sum_{i\ge0}\frac{t^i}{(f_c^i)'(c)}\right).
+$$
+For $m=n+1$ define
+$$
+ s_{n,j}=\frac1{n+1}[z^{j+1}]T_{n+1}(1/z),\qquad
+ q_{n,j}=\sum_{i=0}^j\binom ji \omega^i\bar\omega^{j-i}
+          s_{n,i}s_{n,j-i}, \qquad
+ Q_n(P)=\sum_j [X^j]P\,q_{n,j}.
+$$
+All operations here are finite for a polynomial $P$. In particular
+[early, first and finite](MandelbrotArea/RadialSumProjectFinite.lean)
+give
+$$
+ q_{n,j}=0\ (j<2n),\qquad q_{n,2n}=
+ \frac{\binom{2n}{n}}{4\cdot2^n(n+1)^2},\qquad
+ \sum_{n\ge0}Q_n(P)=\sum_{n=0}^{\lfloor\deg(P)/2\rfloor} Q_n(P).
+$$
+The vanishing follows from the [order at infinity](MandelbrotArea/TraceInfinity.lean)
+of $T_{n+1}$. Write $C_n$ for the zeros of $f_c^{n+1}(0)$, let
+$\ell_x$ be the Lagrange basis polynomial on $L(C_n,C_n)$ at $x$,
+and form the [Hermite test](MandelbrotArea/RadialSumProjectHermite.lean)
+$$
+ I_{n,x}=\left(1-(1-\ell_x)^{2n+1}\right)^{2n+1}.
+$$
+By [split_pairs](MandelbrotArea/RadialSumProjectTest.lean) the sequence
+$q_n$ is a sum over ordered pairs of centers. If $E$ acts by shift
+in $j$, then $(E-L(a,b))^{2n+1}$ annihilates the summand at $(a,b)$ by
+[evolution](MandelbrotArea/RadialSumProjectShift.lean) and
+[pair_order](MandelbrotArea/RadialSumProjectConvolution.lean).
+Consequently $I_{n,x}(E)$ isolates that summand for $x=L(a,b)$.
+For $a$ of exact period $p\mid n+1$ and $b=\bar a$,
+[selected_trace](MandelbrotArea/RadialSumProjectExact.lean) proves
+$Q_n(I_{n,x})=|b_{U,(n+1)/p}|^2$. Summing the selected entries,
+[TracePair.Project.unweighted](MandelbrotArea/RadialSumProjectRows.lean)
+proves
+$$
+ \boxed{\displaystyle
+ -\frac1{2\pi}\sum_{|w|=1} R(w)=
+ \sum_{n\ge0}\sum_{p\mid n+1}\frac{n+1}{p}
+      \sum_{\substack{x\in\mathbb R\\ R_p(x)=0}}
+            \Re Q_n(I_{n,x}).}
+$$
+To apply the finite evaluation above to this formula would require
+controlling the tests as their degrees grow with the return time.
+
 ### Removing the greatest-root selection
 
 A limit of **positive rational moments** now gives the full sum.
@@ -1041,6 +1097,109 @@ area still needs a pairing with complex conjugation within each
 component. In particular the squared norm of a sum of the
 displacements has cross terms between distinct components. It cannot
 be used as the sum of their squared norms.
+
+## Moving the reciprocals of every center
+
+The same deformation gives a second **rational sum** from the next
+coefficient of the critical trace. In `LogMean.Post.Inverted`,
+[all_reciprocals](MandelbrotArea/RadialSumLogInvertedParametric.lean)
+proves that for $|u|<1/40$ and $z=2u(1-u)^2$,
+$$
+ \boxed{\displaystyle
+ \sum_{p(U)>1}\left(\frac1{a_U}-\frac1{y_U(z)}\right)
+   =\frac1{(1-u)^2}-1-
+      \frac{z(1-2z+2z^2)}{(1-2z)(1-3z/2)} .}
+$$
+In particular the singular terms of the test $J$ used in the
+dilogarithm and variance formulas now both have explicit primitives
+summed over the moving centers. The logarithmic term comes from the
+product of ratios before translation.
+
+Here is how to get the next trace coefficient. For the scaled
+critical coefficients above,
+[jet_deriv](MandelbrotArea/RadialSumLogInvertedJet.lean) gives
+$J_n'(0)=nJ_n(0)+\frac12\mathbf1_{n=1}$. Thus with
+$A_n(c)=[t^n]t\partial_t\log\sum_j J_j(c)t^j$, the difference
+$B_n=A_n'(0)-nA_n(0)$ satisfies $B_1=1/2$, $B_2=-1/2$ and
+$$
+ B_{n+1}=\tfrac32B_n-\tfrac14(3/2)^{n-1}\quad(n\ge2),\qquad
+ B_n=-\tfrac n4(3/2)^{n-2}\quad(n\ge2).
+$$
+See [excess_rec, step and closed](MandelbrotArea/RadialSumLogInvertedExcess.lean).
+For the trace of the nonzero branches at the origin,
+[trace_deriv](MandelbrotArea/RadialSumLogInvertedTrace.lean) gives
+$[c^{n+1}]S_n(c)=n(2^n-(3/2)^n)+B_n$.
+Removing the repelling fixed point and using
+[full_channel and first_channel](MandelbrotArea/RadialSumLogInvertedChannel.lean)
+gives the reciprocal sum as
+$C(z)^2-1-\sum_{n\ge1}(2^n-(3/2)^n+B_n/n)z^n$.
+[Rational summation](MandelbrotArea/RadialSumLogInvertedRational.lean)
+and continuation to the motion disk give the formula displayed above.
+
+More generally for every $m\ge1$ the sums
+$\sum_{p(U)>1}(a_U^{-m}-y_U(z)^{-m})/m$ converge absolutely on
+$|z|<1/16$, and their $n$th coefficient for $n>0$ is
+$-[c^{n+m}]K_n(c)/n$, with $K_n$ as defined below. See
+[Motion](MandelbrotArea/RadialSumLogInvertedMotion.lean) and
+[Sum](MandelbrotArea/RadialSumLogInvertedSum.lean).
+
+### A finite formula for every negative power
+
+The preceding calculation extends to all $m\ge1$ simultaneously.
+Its Lean namespace is `LogMean.Post.Laurent`. Keep $z=2u(1-u)^2$,
+$|u|<1/40$, and let $P_m$ be the Taylor polynomial through degree
+$m$ of $-C(z)^{-m}/m$ at zero. Then
+[all_negative_powers](MandelbrotArea/RadialSumLogLaurentAll.lean)
+proves
+$$
+ \boxed{\displaystyle
+ \sum_{p(U)>1}\big(a_U^{-m}-y_U(z)^{-m}\big)=
+ \left(\frac2z\right)^m\!\left(-(1-u)^m-mP_m(z)\right)-B_m(z).}
+$$
+The value at $z=0$ is zero. Here $B_m$ is rational and uses a finite
+recursion given below. Both sides depend on $m$. The Lean argument
+to `all_negative_powers` is $m-1$.
+
+Use the scaled coefficients $J_n(c)$ above and $r=1+cr^2$, $r(0)=1$.
+With $r_j=[c^j]r$ define polynomials of degree at most $j+1$ by
+$$
+ N_j(z)=[c^j]\left(1+\sum_{n=0}^j
+  (J_{n+1}(c)-2r(c)J_n(c))z^{n+1}\right).
+$$
+The two finite recursions are
+$$
+ \begin{aligned}
+ U_j(z)&=\frac{N_j(z)+2z\sum_{i<j}r_{j-i}U_i(z)}{1-2z},\\
+ B_j(z)&=\frac{jU_j(z)-\sum_{i<j} B_i(z)U_{j-i}(z)}{U_0(z)},
+ & U_0(z)&=\frac{1-3z/2}{1-2z}.
+ \end{aligned}
+$$
+In particular only the first $m+1$ steps of the scaled critical
+orbit are needed, independent of the infinitely many periods in
+the sum. The powers of $(1-2z)$ and $(1-3z/2)$ in the denominators
+do not vanish on the indicated disk.
+
+To verify the truncation, $Y_n-r$ vanishes to order at least $n$
+at $c=0$. Thus $J_{n+1}-2rJ_n$ also vanishes to order at least $n$.
+See [stable](MandelbrotArea/RadialSumLogLaurentScale.lean) and
+[part_coeff](MandelbrotArea/RadialSumLogLaurentNumerator.lean).
+Write $\mathcal J(c,z)=\sum_{n\ge0}J_n(c)z^n$ as a bivariate formal
+series. Then $U_j=[c^j]\mathcal J$ and
+$B_j=[c^j](c\partial_c\mathcal J)/\mathcal J$ with coefficient
+extraction applied to the whole quotient.
+[Commuting Euler derivatives](MandelbrotArea/RadialSumLogLaurentEuler.lean),
+[response_eq](MandelbrotArea/RadialSumLogLaurentBivariate.lean) and
+[trace_coeff](MandelbrotArea/RadialSumLogLaurentDual.lean) give
+$m[c^m]A_n(c)=n[z^n]B_m(z)$.
+Finally [main_fixed](MandelbrotArea/RadialSumLogLaurentCubic.lean)
+removes the fixed-point branch by inversion of the cubic, and
+[formula and sum_identity](MandelbrotArea/RadialSumLogLaurentFormula.lean)
+prove the coefficient identity and sum it. The proof of
+[rational_expression and quotient](MandelbrotArea/RadialSumLogLaurentQuotient.lean)
+also gives $P,D\in\mathbb Q[X]$ for each $m$ such that the sum is
+$P(u)/D(u)$ with $D(u)\ne0$ on $0<|u|<1/40$. This closes a family of
+all-period holomorphic evaluations. The squared norms still need a
+diagonal selection within each period.
 
 ## A rational product at the endpoint $-2$
 

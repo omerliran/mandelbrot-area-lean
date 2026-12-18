@@ -764,3 +764,148 @@ The local derivative comparison gives $g_n<\gamma$.
 Apply the preceding result with $\gamma$ so that
 $(1+\gamma)^2\le1+\delta$. Excluding these slow changes over
 intervals of growing length remains open.
+
+## A derivative estimate at the scale of nearby preimages
+
+Let $f_a(z)=z^2+a$. Suppose $f_a^i$ has no zero in $B(a,R)$,
+$R>0$, and $|P_i(a)|\le K |P_j(a)|$ for every $0\le j\le i$, with
+$K>0$. Then [Span.free_slope](MandelbrotArea/RescaleFreeSlope.lean)
+proves
+$$
+ |P_i(a)|^2\le B R\quad\Longrightarrow\quad E_i(a)\le256 K B .
+$$
+Neither a count of earlier returns nor injectivity is required.
+
+Put $r=|P_i(a)|/(32K)$. If $|x-a|<R/2$ and $|f_a^i(x)|<r$,
+[accurate_zero](MandelbrotArea/RescaleAccurate.lean) gives a zero $z$
+with $r|z-x|\le|f_a^i(x)||x-a|$. This contradicts the absence of
+zeros. Hence $1/f_a^i$ has modulus at most $1/r$ on the half disk.
+Schwarz's lemma gives
+$$
+ rR|D_i(a)|\le4|P_i(a)|^2 .
+$$
+Substituting $r$ gives the claimed bound.
+
+Suppose $c$ has no attracting cycle, $i\le n$, $|P_i(c)|^2\le B\rho_n$
+and the parameter disk $B(c,R)$ contains no center of period at most
+$n+1$. [Nearest.free_dynamic](MandelbrotArea/RescaleFreeDynamic.lean)
+bounds $E_i(a)$ uniformly when $(1+\delta)|a-c|\le R$, for fixed
+$B\ge1,\delta>0$. Indeed, move a nearest preimage of depth at most $n$
+as $Y$. At $a$, every preimage of depth through $n$ has distance from
+$a$ at least a fixed fraction of $|Y(a)-a|$, by
+[comparison of roots](MandelbrotArea/RescaleRootComparison.lean).
+For $0\le j\le n$ we also have
+$$
+ |Y(a)-a|\le C_1 |P_j(a)|^2,\qquad
+ |P_i(a)|^2\le C_2 |Y(a)-a| .
+$$
+The second inequality uses [transport](MandelbrotArea/RescaleShieldTransport.lean).
+These are exactly the two comparisons needed above.
+
+There is a stronger geometric conclusion under an extra hypothesis.
+If some $x$ with $f_c^i(x)=0$ has $|f_c^\ell(x)|$ and $|P_\ell(c)|$
+comparable in both directions by $A$ for all $\ell<i$,
+[Nearest.tracked](MandelbrotArea/RescaleTrackedDisk.lean) gives injectivity
+of $f_a^i$ in a disk of radius $C(A,\delta)|Y(a)-a|$ about $a$.
+[Tracks.move](MandelbrotArea/RescaleTracks.lean) transfers the comparisons
+to the new parameter by omission of zero and one. The same argument in
+the dynamical plane controls earlier images on a slightly smaller disk,
+so they cannot contain opposite values near the center.
+
+## Centers formed from two short pieces
+
+Keep the preceding hypotheses on $c,i,n,a$ and let $j\le n$.
+Let $W(t)$ be a holomorphic preimage of zero of depth $j+1$ on
+$B(c,R)$. Suppose $W(a)=P_i(a)$. Then $a$ is a center of exact
+period $i+j+2$, necessarily greater than $n+1$.
+
+[Span.free_crossed](MandelbrotArea/RescaleFreeCrossing.lean) proves
+$$
+ |(f_c^{j+1})'(W(c))|\le K,\qquad
+ |W(c)|\le T |f_c^\ell(W(c))|\quad(\ell\le j)
+ \quad\Longrightarrow\quad R\,J(a)\le M(\delta,B,K,T),
+$$
+where $J(a)$ is the modulus of the multiplier derivative at the center.
+[initial_comparison](MandelbrotArea/RescaleCrossingReturn.lean)
+supplies the second inequality with $T=T(\delta,B)$ and gives
+$|W(c)|^2\le T\rho_n$.
+
+The ratio $P_i(t)/W(t)$ is bounded on a slightly larger concentric
+disk since $|W(t)|^2$ is the distance from $t$ to a preimage of depth
+$j$. At the contact this ratio equals one.
+[Schwarz's lemma](MandelbrotArea/RescaleTrackedRatio.lean) gives
+$R|P_i'(a)-W'(a)|\le C |P_i(a)|$.
+[Factoring the derivative](MandelbrotArea/RescaleSplitDerivative.lean)
+gives the exact identity
+$$
+ J(a)=2|D_i(a)|\, |(f_a^{j+1})'(W(a))|^2\, |P_i'(a)-W'(a)|.
+$$
+The first and last factors are controlled together by the new bound
+on $E_i(a)$. [Ramified.travel](MandelbrotArea/RamifiedTravel.lean)
+transports the derivative of the complementary preimage from $c$ to $a$.
+
+Consequently [Span.free_coverage](MandelbrotArea/RescaleFreeGrowth.lean)
+gives coverage if such contacts with bounded complementary derivative
+occur for arbitrarily large $n$. Other centers of the same new period
+can lie arbitrarily close. At a guided return the matched root gives
+a bounded derivative, so [matched_avoid](MandelbrotArea/RescaleMatchedAvoid.lean)
+excludes contacts with that branch on every fixed smaller disk if
+coverage fails. Other branches remain possible.
+
+## Running products and the total change in distance
+
+For $c\in E$ write
+$$
+ U_j(h)=\prod_{0\le\ell<j}\min(4,2(|P_\ell|+h)).
+$$
+[Span.free_drop](MandelbrotArea/RescaleFreeDrop.lean) strengthens
+[Span.drop](#windows-of-growing-length). Fix $B\ge1,\delta>0$.
+There is $C\ge1$ depending on these two numbers. If coverage fails,
+then for **any** $K>0$, at all sufficiently late $n$,
+$$
+ |P_n|^2\le B\rho_n,\quad m\le n,\quad
+ (1+\delta)d_{n+1+m}\le d_n
+$$
+force a $j\le m$ and $z$ with
+$$
+ f_c^{j+1}(z)=0,\qquad |z|\le C|P_n|,\qquad |(f_c^{j+1})'(z)|> K .
+$$
+Indeed the new nearest center has period $n+j+2$. Split its orbit
+at time $n$ and apply the crossing result. The derivative must grow
+without bound since a fixed bound infinitely often gives coverage.
+
+Put $b=|P_n|$ and $h=C^2 K b$. If $b U_\ell(h)\le K$ for all $\ell\le m$,
+then for $|z|\le C b$ with $f_c^{j+1}(z)=0$, $j\le m$, one has
+$$
+ |f_c^{\ell+1}(z)-P_\ell|\le |z|^2 U_\ell(h)\le h,\qquad
+ |(f_c^{\ell+1})'(z)|\le 2|z| U_\ell(h)\le 2 C K\quad(\ell\le j).
+$$
+[shadow_product](MandelbrotArea/RescaleUpperProduct.lean) proves both
+estimates together by induction. Use the fast preimage result at
+threshold $2 C K$.
+
+[Span.product_samples](MandelbrotArea/RescaleFreeSamples.lean) combines
+this argument with the local derivative comparison. There is an
+absolute $A\ge1$ such that for every $\delta>0$ there are $B,C'\ge1$
+with the following property. If an infinitely renormalizable $c$
+fails coverage, then for any fixed $K>0$ there are arbitrarily late
+$n$ with $b=|P_n|$ arbitrarily small, $E_n\le A$, $b^2\le B\rho_n$,
+and simultaneously
+$$
+ d_{n-1}<(1+\delta)d_{n+1+m}\quad\text{whenever}\quad
+ m\le n,\qquad b\max_{0\le j\le m} U_j(C' K b)\le K .
+$$
+The converse test `product_test` in that file still needs an actual
+drop in distance.
+
+In particular [logarithmic_samples](MandelbrotArea/RescaleRootTime.lean)
+gives the same conclusion for **every** $m$ with $4^m b\le K$.
+Here $K$ is arbitrary. To remove the restriction $m\le n$,
+`root_time` and `critical_time` prove $4^n\sqrt{\rho_n}\to\infty$
+and $4^n|P_n|\to\infty$. For small fixed $h>0$, one return
+$|P_k|<h$ implies $\max_{j\le n} U_j(h)\le h4^n$ eventually.
+The nearest preimage lifted by one quadratic step has an absolute
+[derivative lower bound](MandelbrotArea/RamifiedFloor.lean). If
+$4^n\sqrt{\rho_n}$ stayed bounded on a subsequence, taking $h$
+sufficiently small and applying the product estimates would violate
+that lower bound.

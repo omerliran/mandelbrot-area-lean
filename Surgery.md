@@ -1866,6 +1866,74 @@ at infinitely many nearest centers at records, with fixed $A\ge1$
 and $B_0\ge0$. The logarithmic allowance follows from the area
 of the newly proved directed disk.
 
+## A local lower bound at every sufficiently old nearest center
+
+This estimate applies to every $c$ outside the attracting locus.
+There is no derivative record hypothesis.
+Write $H$ for a nearest center through $n$, $a=a_H$, $d=d_H$,
+$k=\lfloor n/p_H\rfloor\ge10^{34}$, and put $m=4p_H$.
+For $L\ge1$ define
+$$
+ b=\log(10^{34}(m+1)^3),\qquad
+ I_L=\{G:p_G\le m,\ d_G\le400000002000 Ld\},\qquad
+ W_i=\sum_{G\in I_L}\left\lfloor\frac i{p_G}\right\rfloor
+              \log(1+d/d_G).
+$$
+[`RayProduct.local_estimate`](MandelbrotArea/SurgeryRayProductLocal.lean)
+proves, for **every** upper bound $A\ge W_m$,
+$$
+ L d J_H \le 4\cdot10^{29}\left[b+(L+\log(10^{18}A))A\right].
+$$
+In particular set $L=\max(1,\log k,b/k)$.
+By [`RayProduct.coverage`](MandelbrotArea/SurgeryRayProductCoverage.lean)
+it suffices to have $W_n\le B k^2$ at infinitely many such indices
+for fixed $B\ge1$.
+If coverage fails, then for every fixed $B\ge1$, at **all**
+sufficiently late such indices,
+$$
+ W_m>Bk,\qquad \sum_{G\in I_L}\left\lfloor n/p_G\right\rfloor
+ \ \ge\ W_n\ >\ Bk^2 .
+$$
+The [transfer](MandelbrotArea/SurgeryRayProductWeight.lean)
+uses $k W_m\le8 W_n$.
+All periods contributing to the last display are at most $4p_H$.
+
+### Evaluation of the derivative at two different parameters
+
+On the segment from $a$ toward $c$ set $t=10^{12}r_H$, $|x-a|=t$.
+The first crossing argument with target $2t$ gives $d\ge2t$.
+With target $t$ it yields the retained profile, hence
+$\tau(x)\ge10^{-16}$.
+[`RayProduct.segment_at`](MandelbrotArea/SurgeryRayProductSegment.lean)
+therefore gives $|D_m(x)|\le10^{34}$ whereas $(tJ_H)^4\ge10^{44}$.
+The latter is the normalized value of the derivative product at $a$
+after removing the four factors of its root there.
+
+Since $d_G\ge d$ for all $p_G\le m$, the [exact chord identity](MandelbrotArea/SurgeryRayProductChord.lean)
+$$
+ d |x-a_G|^2 = (d-t)|a-a_G|^2+t d_G^2 -td(d-t)
+$$
+gives $|a-a_G|\le(1+4t/d_G)|x-a_G|$ by splitting at $d_G=2d$.
+Thus the product from the centers $G\ne H$ within $8Ld$ of $c$
+loses at most $\exp(8t A/d)$ in this comparison.
+For the reciprocal product at $x$, the bound $|x-a_G|\ge d_G-d+t$
+and [concavity of the logarithm](MandelbrotArea/SurgeryRayProductFactor.lean)
+give a loss of at most $\exp(2\log(d/t)A)$.
+The analytic exterior factor [costs](MandelbrotArea/SurgeryRayProductShift.lean)
+at most
+$$
+ \exp\!\left(264\cdot10^{14}
+    \left[b+(L+2\log(d/t))A\right]\frac{t}{Ld}\right)
+$$
+by Harnack on the disk of radius $3Ld$ around $x$.
+[The product comparison](MandelbrotArea/SurgeryRayProductComparison.lean)
+forces the combined logarithmic loss to be at least $1/2$.
+One [absorbs](MandelbrotArea/SurgeryRayProductAbsorb.lean) the unknown
+logarithm by applying $\log y\le y-1$ to $y=d/(10^{18}At)$.
+
+This leaves open the required upper bound for the local weights
+and the case of nearest centers with bounded $k$.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

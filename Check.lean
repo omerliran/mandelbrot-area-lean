@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumProjectFinite
+import MandelbrotArea.RescaleRootTime
+import MandelbrotArea.RimReturnGapCoupledPeriod
+import MandelbrotArea.SurgeryRayProductCoverage
+import MandelbrotArea.RadialSumLogLaurentQuotient
+import MandelbrotArea.RadialSumLogInvertedParametric
+import MandelbrotArea.RadialSumProjectRows
+import MandelbrotArea.RadialSumSplitEnergy
 import MandelbrotArea.SurgeryParabolaCoverage
 import MandelbrotArea.RescaleLongWindow
 import MandelbrotArea.RescaleWeightedWindow
@@ -110,6 +118,41 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.TracePair.Project.finite
+#check Periods.Renorm.Visits.Rescaling.Span.Tracks.disk
+#check Periods.Renorm.Visits.Rescaling.Span.Nearest.tracked
+#check Periods.Renorm.Visits.Rescaling.Span.Nearest.dynamic
+#check Periods.Renorm.Visits.Rescaling.Span.split_jacobian
+#check Periods.Renorm.Visits.Rescaling.Span.initial_comparison
+#check Periods.Renorm.Visits.Rescaling.Span.matched_avoid
+#check Periods.Renorm.Visits.Rescaling.Span.avoided_samples
+#check Periods.Renorm.Visits.Rescaling.Span.terminal_floor
+#check Periods.Renorm.Visits.Rescaling.Span.reciprocal_slope
+#check Periods.Renorm.Visits.Rescaling.Span.free_slope
+#check Periods.Renorm.Visits.Rescaling.Span.Nearest.free_dynamic
+#check Periods.Renorm.Visits.Rescaling.Span.free_crossed
+#check Periods.Renorm.Visits.Rescaling.Span.free_unbounded
+#check Periods.Renorm.Visits.Rescaling.Span.free_coverage
+#check Periods.Renorm.Visits.Rescaling.Span.free_drop
+#check Periods.Renorm.Visits.Rescaling.Span.shadow_product
+#check Periods.Renorm.Visits.Rescaling.Span.free_window
+#check Periods.Renorm.Visits.Rescaling.Span.product_samples
+#check Periods.Renorm.Visits.Rescaling.Span.product_test
+#check Periods.Renorm.Visits.Rescaling.Span.root_time
+#check Periods.Renorm.Visits.Rescaling.Span.critical_time
+#check Periods.Renorm.Visits.Rescaling.Span.logarithmic_samples
+#check Periods.Ramified.Landing.FullPull.Gap.Rotor.parabolic
+#check Periods.Ramified.Landing.FullPull.Gap.Coupled.period
+#check Periods.Surgery.RayProduct.local_estimate
+#check Periods.Surgery.RayProduct.coverage
+#check Periods.Surgery.RayProduct.growing
+#check Periods.RadialSum.LogMean.Post.Inverted.all_reciprocals
+#check Periods.RadialSum.LogMean.Post.Laurent.all_negative_powers
+#check Periods.RadialSum.LogMean.Post.Laurent.quotient
+#check Periods.RadialSum.TracePair.Split.unweighted
+#check Periods.RadialSum.TracePair.Project.amount_eq
+#check Periods.RadialSum.TracePair.Project.total
+#check Periods.RadialSum.TracePair.Project.unweighted
 #check Periods.Surgery.Parabola.nearest_area
 #check Periods.Surgery.Parabola.coverage
 #check Periods.Renorm.Visits.Rescaling.VisitsAtScale.absolute
@@ -311,6 +354,41 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.TracePair.Project.finite
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Tracks.disk
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Nearest.tracked
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Nearest.dynamic
+#print axioms Periods.Renorm.Visits.Rescaling.Span.split_jacobian
+#print axioms Periods.Renorm.Visits.Rescaling.Span.initial_comparison
+#print axioms Periods.Renorm.Visits.Rescaling.Span.matched_avoid
+#print axioms Periods.Renorm.Visits.Rescaling.Span.avoided_samples
+#print axioms Periods.Renorm.Visits.Rescaling.Span.terminal_floor
+#print axioms Periods.Renorm.Visits.Rescaling.Span.reciprocal_slope
+#print axioms Periods.Renorm.Visits.Rescaling.Span.free_slope
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Nearest.free_dynamic
+#print axioms Periods.Renorm.Visits.Rescaling.Span.free_crossed
+#print axioms Periods.Renorm.Visits.Rescaling.Span.free_unbounded
+#print axioms Periods.Renorm.Visits.Rescaling.Span.free_coverage
+#print axioms Periods.Renorm.Visits.Rescaling.Span.free_drop
+#print axioms Periods.Renorm.Visits.Rescaling.Span.shadow_product
+#print axioms Periods.Renorm.Visits.Rescaling.Span.free_window
+#print axioms Periods.Renorm.Visits.Rescaling.Span.product_samples
+#print axioms Periods.Renorm.Visits.Rescaling.Span.product_test
+#print axioms Periods.Renorm.Visits.Rescaling.Span.root_time
+#print axioms Periods.Renorm.Visits.Rescaling.Span.critical_time
+#print axioms Periods.Renorm.Visits.Rescaling.Span.logarithmic_samples
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Rotor.parabolic
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Coupled.period
+#print axioms Periods.Surgery.RayProduct.local_estimate
+#print axioms Periods.Surgery.RayProduct.coverage
+#print axioms Periods.Surgery.RayProduct.growing
+#print axioms Periods.RadialSum.LogMean.Post.Inverted.all_reciprocals
+#print axioms Periods.RadialSum.LogMean.Post.Laurent.all_negative_powers
+#print axioms Periods.RadialSum.LogMean.Post.Laurent.quotient
+#print axioms Periods.RadialSum.TracePair.Split.unweighted
+#print axioms Periods.RadialSum.TracePair.Project.amount_eq
+#print axioms Periods.RadialSum.TracePair.Project.total
+#print axioms Periods.RadialSum.TracePair.Project.unweighted
 #print axioms Periods.Surgery.Parabola.nearest_area
 #print axioms Periods.Surgery.Parabola.coverage
 #print axioms Periods.Renorm.Visits.Rescaling.VisitsAtScale.absolute

@@ -336,6 +336,94 @@ The existence of fixed positive gains at these selected times remains open.
    [`contact` and `isolated`](MandelbrotArea/RimReturnGapLocalContact.lean)
    then contradict the marked pair forced by failure of coverage.
 
+## A regular period forced by small derivatives at bounded distance
+
+Consider any collection of guided samples $(n,k,L,\eta)$ for a single
+infinitely renormalizable $c$. Fix $T\ge1$. Suppose that for each
+$\theta>0$ arbitrarily late $k$ in this collection admit $j\le k+1$ with
+$$
+ D_j\le\theta,\qquad |P_j-c|\le(T+\theta)L^2 .
+$$
+[`Gap.Rotor.regular`](MandelbrotArea/RimReturnGapRotorLimit.lean)
+gives fixed $\alpha,\kappa>0$ such that for **each** $0<\epsilon\le1$
+arbitrarily late samples from this collection admit $0<m<i\le k+1$
+and $q=i-m$ with
+$$
+ D_i\le\epsilon,\qquad (1+\epsilon)^{-1}\le D_i/D_m\le1+\epsilon,
+ \qquad |P_i-c|\le(T+1)L^2,\quad
+ |P_i-P_m|\le8D_i|P_i-c|.
+$$
+An inverse of $f^q$ from $P_i$ to $P_m$ exists over
+$B(P_i,\alpha L^2)$. The period $q$ itself is a guided time
+$q-1$ of width at most $L$ with parameter $\kappa$.
+See [`Balanced`](MandelbrotArea/RimReturnGapRotorRegular.lean).
+
+* A [shorter obstruction](MandelbrotArea/RimReturnGapRotorDrift.lean)
+  either has $D_i\le (1+\epsilon)D_m$ or decreases
+  $(1+64D_i/\epsilon)|P_i-c|$ on descent from $i$ to $m$.
+  In the first case we obtain a period $q$ as above. If
+  the inverse exists, the absence of attraction implies
+  $D_m\le(1+\epsilon)D_i$ once the displacement is small enough.
+* Otherwise a [blocked inverse](MandelbrotArea/RimReturnGapRotorInverse.lean)
+  gives $j'<q$ with $|P_{j'}-P_i|<\alpha L^2$ and
+  $D_{j'}<64\alpha$. Use $j'$ as the next starting time.
+  This forces strictly decreasing guided periods at comparable scale.
+* Each period produces a different precritical root with bounded
+  derivative and modulus at most a constant times $L$. By the
+  [packing estimate](MandelbrotArea/RimReturnGapRotorLabels.lean)
+  the number of possible periods is bounded in terms of $\kappa$.
+  [`finite_disks`](MandelbrotArea/RimReturnGapRotorFinite.lean)
+  allows a prescribed accuracy $\epsilon(\alpha)>0$ on each disk and
+  returns a finite list of possible radii independent of the sample.
+  This proves the stated order of quantifiers in `regular`.
+
+### The complex derivative tends to one
+
+Fix $\eta$ across the guided samples. Under the preceding hypotheses,
+[`Gap.Rotor.parabolic`](MandelbrotArea/RimReturnGapRotorParabolic.lean)
+also gives
+$$
+ |(f^q)'(P_m)-1|<\epsilon,\qquad
+ D_m L^2\le 2B(\eta)|P_i-P_m|.
+$$
+Here $B(\eta)$ is [`barrier`](MandelbrotArea/RimReturnGapRotorMark.lean).
+The statement concerns an orbit segment. No parabolic periodic point
+at the original parameter is asserted.
+
+1. Follow the corresponding [marked precritical orbit](MandelbrotArea/RimReturnGapRotorReach.lean)
+   through time $m$. Put $d=D_m L^2$.
+   By [`mark`](MandelbrotArea/RimReturnGapRotorMark.lean) there is a
+   point $z$ with $f^{k-m}(z)=0$ and $|z-P_m|\le C(\eta)d$ such that
+   $d\le B(\eta)|f^t(z)-z|$ for $1\le t\le k-m$.
+   The estimate follows by applying `Guided.spacing` to this suffix.
+
+2. In the coordinates $P_m+dw$ consider $F(w)=(f^q(P_m+dw)-P_m)/d$.
+   Both $F(0)$ and $w_0=(z-P_m)/d$ stay bounded.
+   [Schwarz's lemma twice](MandelbrotArea/RimReturnGapRotorError.lean)
+   on the forward disk given by the quarter theorem gives
+   $\alpha|F(w)-F(0)-F'(0)w|\le 256\epsilon |w|^2$
+   for $16\epsilon |w|<\alpha$.
+   As long as $F^l(w_0)$ stays in this range for $0\le l<j$,
+   [`zoom_depth`](MandelbrotArea/RimReturnGapRotorTrack.lean)
+   gives $jq\le k-m$ because a shorter iterate cannot vanish
+   inside the forward disk.
+
+3. Take a subsequential limit of the initial data as the accuracy
+   tends to zero. Each fixed iterate converges to the corresponding
+   iterate of $w\mapsto x+aw$, $|a|=1$. All positive iterates of the
+   initial point remain at distance at least $1/B(\eta)$ from it.
+   [An isometry with a fixed point](MandelbrotArea/RimReturnGapRotorAffine.lean)
+   cannot have this property by compactness of its bounded orbit.
+   Thus $a=1$ and $B(\eta)|x|\ge1$.
+   [`flat`](MandelbrotArea/RimReturnGapRotorTranslation.lean)
+   and [`direction`](MandelbrotArea/RimReturnGapRotorModel.lean)
+   convert this argument into a uniform estimate.
+
+The unresolved point is to force the bounded-distance small derivatives
+from failure of coverage, or exclude fixed parameter gains in the
+remaining regime. In `Gap.Local.close` the allowed radius grows
+with the required derivative loss. It cannot simply be held fixed.
+
 ## Other inverse estimates
 
 The following sections retain the earlier estimates. Those assuming
