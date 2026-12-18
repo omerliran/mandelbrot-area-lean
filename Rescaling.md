@@ -1497,3 +1497,75 @@ following steps.
   whenever $r$ is sufficiently small. Along the shielded times
   $r$ tends to zero by [Retreat.shrinking](MandelbrotArea/RescaleRetreatCutoff.lean).
   Hence the hull cannot contain $y$, which forces the second chain.
+
+## Weak derivatives and variable cutoffs
+
+Assume $c$ has no attracting cycle and $r=|P_n|$ satisfies $r^2\le B\rho_n$.
+For every fixed $M$ there is $K>0$ depending only on $B,M$ such that
+[Retreat.escape](MandelbrotArea/RescaleRetreatEscape.lean) gives
+$$
+ E_n\le K \quad\Longrightarrow\quad
+ \max_{|x-c|\le8r^2}|f^n(x)|>Mr .
+$$
+This holds independently of gains and coverage. Indeed the [core estimate](MandelbrotArea/RescaleRetreatPinch.lean)
+bounds the displacement of $f^n$ on the disk of radius $r^2/(2B)$ by
+$Cr^2|D_n|=CrE_n/2$. An outer bound on the disk of radius $8r^2$
+would, by interpolation on the annulus, bound displacement on the
+disk of radius $4r^2$ by $r/2$. But then $f^{n+1}$ maps $B(0,2r)$
+into the closed disk of radius $3r/2$ and gives attraction.
+Consequently for each $N$, [Retreat.low_disks](MandelbrotArea/RescaleRetreatSmall.lean)
+forces the family of $N$ covering disks in the preceding section
+with $R=18r^2$ and $s=\sigma r^2$ as soon as $E_n$ is small enough.
+
+There is also a [variable cutoff](MandelbrotArea/RescaleSuffixTubeWindow.lean).
+Fix $0<\epsilon\le1$ and $\delta>0$. For sufficiently small $E_n$,
+one $y$ with $|y-c|=8r^2$ gives both chains at mesh $\epsilon r^2/B$.
+The earlier chain may use just the roots of depths below $k$ for
+**every** $k\le n$ such that
+$$
+      |P_i|\ge(1+\delta)r\qquad(k\le i<n).
+$$
+At a fixed cumulative gain on any infinite subsequence of shielded
+returns where coverage fails, `SuffixTube.gains` gives a corresponding
+conclusion along a further subsequence, with $8$ replaced by one fixed
+$A\ge1$ and $1+\delta$ by a factor depending on the mesh.
+
+### How the threshold is chosen
+
+Suppose $|P_i|\ge r+d$ throughout $k\le i<n$. A connected set $S$
+through $c$ in a fixed disk of radius $Tr^2$ has clearance $\eta r^2$
+from all roots of depths below $k$. The [full estimate](MandelbrotArea/RescaleSuffixTubeRange.lean)
+gives a constant $C=C(B,T,\eta)$ such that
+$$
+ d>16\,\mathrm{price}\,C r^2|D_n|
+ \quad\Longrightarrow\quad
+ |f^n(x)-P_n|\le Cr^2|D_n| \qquad (x\in\widehat S).
+$$
+Here `price` is the absolute constant of the [pullback estimate](MandelbrotArea/RimReturnGapChronologyPassage.lean).
+The length $n-k$ does not occur in the bound.
+
+1. Take the [least index](MandelbrotArea/RescaleSuffixTubeLeast.lean)
+   $j\le k$ starting such a final interval. Any strict suffix minimum
+   $|P_i|$ before $j$ satisfies $|P_i|\le|P_{j-1}|<r+d$ if $j>0$.
+   It therefore remains a strict suffix minimum before $n$.
+   This supplies the derivative bound at the original scale.
+2. [Propagation](MandelbrotArea/RescaleSuffixTubeSpeed.lean) requires
+   only $|D_i|^2 r^3\le A |P_i|$ at these suffix minima. On a path
+   avoiding roots of order below $j$ use the logarithmic estimate with
+   $f^i$ to the first power and the relative derivative
+   $r^2(f^i)'/f^i$. A comparable omitted precritical point handles
+   the other indices as in [PhaseTube](RimReturn.md#derivative-control-along-a-path).
+   This gives [local injectivity](MandelbrotArea/RescaleSuffixTubeInject.lean)
+   for $f^j$ and displacement at most $(C/2)r^2 |D_j|$ on $S$.
+3. The [last step](MandelbrotArea/RescaleSuffixTubeThrough.lean) uses
+   a univalent chart $g$ through $P_j$, with $f^{n-j}g$ univalent
+   and terminal derivative at least $d/\mathrm{price}$. The hypothesis
+   puts the whole displacement inside radius $|g'(0)|/32$.
+   Koebe gives distortion at most two in the forward distance estimate.
+   The maximum principle extends the bound from $S$ to its hull.
+
+The [common chain argument](MandelbrotArea/RescaleSuffixTubeCommon.lean)
+now applies the contrapositive at points of large growth. The separate
+[local cubic bound](Cubic.md#a-local-cubic-bound-in-units-of-the-first-return-time)
+controls the time of the first nearby return. The unconditional
+coverage inequality still requires additional parameter estimates.

@@ -2726,6 +2726,138 @@ on the branch. The block induction gives
 throughout a thickening of the corridor. Applying `Growth.connected`
 to $f_c^m-f_c^m(Q(c))$ [propagates the upper bound](MandelbrotArea/SurgeryShiftBridgeFlow.lean).
 
+[`ShiftBridge.ReturnAt`](MandelbrotArea/SurgeryShiftBridgeReturn.lean)
+specializes to an actual critical relation. Take $i,j\le n$. On
+$B(c,R)$ assume no center through period $\max(n+1,i+1+j)$. Let
+$W$ be a continued root of depth $j+1$ with $W(a)=P_i(a)$,
+$(1+\delta)|a-c|\le R$, and assume $|P_i(c)|^2\le B|y-c|$ for all
+roots $y$ through depth $n$. Take $Q=P_{i+1}$ and $g(x)=f_x(W(x))$.
+[`ShiftBridge.inside`](MandelbrotArea/SurgeryShiftBridgeInside.lean)
+proves the needed uniform upper bound in parameter space from the
+nearest-root estimates of `Span`.
+
+[`ShiftBridge.close`](MandelbrotArea/SurgeryShiftBridgeCoverage.lean)
+proves that under failure of coverage, at every sufficiently late
+such contact with
+$$|(f_c^j)'(Q(c))|\le A\min_{\ell\le j}|D_\ell|,$$
+the relative displacement $|g(c)-Q(c)|/|Q(c)-c|$ must be arbitrarily
+small. The contrapositive [`ShiftBridge.coverage`](MandelbrotArea/SurgeryShiftBridgeCoverage.lean)
+uses no count bound. The derivative condition follows from a low record
+at $i+1+j$ and a fixed positive lower bound for $|D_{i+1}|$ by
+[`ShiftBridge.low_flat`](MandelbrotArea/SurgeryShiftBridgeSlope.lean).
+
+## Arbitrarily small displacement
+
+The following argument removes the relative displacement hypothesis.
+Here $m=i+1+j$, $Q=P_{i+1}(c)$, $w=g(c)$, and $e=|w-Q|$. At first
+assume a bounded number of contacts $g(x)=P_{i+1}(x)$ on the
+parameter disk. The [bounded-count lift](MandelbrotArea/SurgeryInnerBridgeHits.lean)
+and the [corridor construction](MandelbrotArea/SurgeryInnerBridgePath.lean)
+now give a path from $Q$ to $w$ at scale $e$, even if $e/|Q-c|$
+is arbitrarily small. The previous slope estimate used $|Q-c|$
+in the denominator and would not suffice.
+
+The new [product estimate](MandelbrotArea/SurgeryInnerBridgeProduct.lean)
+is purely dynamic. Suppose that $x,z$ are within $Kd$ of one another,
+$K\ge1$, all earlier roots through depth $j-1$ have distance at least
+$d$ from $z$, and $|P_l(c)|^2\ge d$ for $l<j$. If $M>0$ is a lower
+bound both for $|(f_c^j)'(x)|$ and for $|D_i|$ through $i=j$, then
+for **every** split $j=l+1+k$,
+$$
+ d M\le 10^8 K^2 |f_c^l(z)|^2 |D_k|.
+$$
+Indeed, if the right side were smaller, the first $l$ iterates
+[would have an inverse](MandelbrotArea/SurgeryInnerBridgeSite.lean)
+over a disk about $f_c^l(z)$ of radius $\sqrt d/2$. The location of
+the inverse image of zero bounds $d|(f_c^l)'(z)|$ by $2|f_c^l(z)|$.
+Consequently the disk of injectivity around $z$ reaches $x$ with room
+for a derivative comparison. A [second inverse](MandelbrotArea/SurgeryInnerBridgeSuffix.lean)
+at $c$ for the last $k$ iterates controls their derivative at
+$f_c^{l+1}(x)$ by $2|D_k|$. This contradicts the assumed lower bound
+for the derivative at $x$.
+
+The product estimate gives an inverse through $z$ at radius
+$dM/(10^{11}K^2)$. The same derivative comparison, now for the whole
+segment from $z$ to $x$, gives
+[`InnerBridge.Site.rate`](MandelbrotArea/SurgeryInnerBridgeRate.lean),
+$$M\le10^{13}K^3 |(f_c^j)'(z)|.$$
+This bound is independent of $|z-c|$. One can take $x=Q$ and $d$
+a small fixed multiple of $e$. [`InnerBridge.coverage`](MandelbrotArea/SurgeryInnerBridgeSlope.lean)
+follows from derivative transport along the corridor and the existing
+criterion for a bounded multiplier at a contact.
+
+## A uniform count on each complementary branch
+
+[`PrefixPacking.count`](MandelbrotArea/SurgeryPrefixPackingLists.lean)
+supplies the count needed above. It bounds contacts $P_i(x)=W(x)$
+on each continued root $W$ of depth $s>0$ under clearance through
+period $i+s$ and `Gap.Shielded c i B`. The bound is uniform in both
+lengths, given a fixed parameter margin.
+
+For each such contact $a$ continue the full root $Y$ of depth $i+s$
+with $Y(a)=a$. Its value $Y(c)$ maps under $f_c^i$ to $W(c)$ by
+uniqueness of continuation. The [full contact path](MandelbrotArea/RescaleContactPath.lean)
+stays away from earlier roots, so its starting point shows that
+$|Y(c)-c|\le C|P_i(c)|^2$. If the distance is very small, use the
+straight segment. Otherwise the same path works at scale $|P_i(c)|^2$
+with uniform constants. Applying the existing `Gap.PhaseTube.injective`
+to this shorter prefix proves
+[uniform injectivity](MandelbrotArea/SurgeryPrefixPackingUniform.lean)
+near $Y(c)$. There are [boundedly many](MandelbrotArea/SurgeryPrefixPackingFibers.lean)
+possible values in any one fiber, and each full branch has boundedly
+many contacts. Combining $W$ and $-W$ bounds the count for $g=P_{i+1}$.
+
+The resulting [`PrefixPacking.obstruction`](MandelbrotArea/SurgeryPrefixPackingCoverage.lean)
+applies under failure of coverage at every sufficiently late $m$
+with a fixed positive gain in nearest-center distance. For each split
+$m=i+1+j$ satisfying
+$$ |P_i(c)|^2\le B|y-c|\qquad (f_c^k(y)=0,\ k\le\max(i,j)), $$
+and any fixed $A\ge1$, one must have
+$$ |D_m|>A |D_{i+1}| |D_l| \quad\text{for some } l\le j. $$
+[`PrefixPacking.coverage`](MandelbrotArea/SurgeryPrefixPackingCoverage.lean)
+is the contrapositive criterion. It needs neither bounded counts nor a
+lower displacement bound. Finding infinitely many gains with such a
+split and the reverse derivative inequality for all $l\le j$ remains
+open.
+
+## Products at the relevant earlier lengths
+
+The proof of `InnerBridge.Site.rate` in fact only uses
+$$d M\le |P_l|^2|D_k| \qquad(k+l<j),$$
+in place of the separate bounds on $M$ and $d$ involving the original
+critical orbit. The inverse in the proof of `Site.first` uses half
+the minimum of $|P_i|$ through the length of the first segment.
+This gives a [weighted transport theorem](MandelbrotArea/SurgeryInnerBridgeFlow.lean).
+
+Write $\rho_n$ for the distance of $c$ to the nearest root of depth
+at most $n$. Applying weighted transport at $x=c$ gives
+[`WholeProduct.obstruction`](MandelbrotArea/SurgeryWholeProductCoverage.lean).
+If coverage fails, at every sufficiently late $n$ with fixed positive
+gain and bounded $|D_{n+1}|$, for any fixed $A>0$ there must be some
+$k+l<n$ with
+$$A |P_l|^2|D_k|<\rho_n |D_n|.$$
+Indeed the existing `Rescaling.forced_marked` supplies arbitrarily
+close roots, one reached by a parameter contact. The reverse product
+inequalities would give uniform [injectivity](MandelbrotArea/SurgeryWholeProductIsolation.lean)
+near the marked root. No protected split is needed here.
+[`WholeProduct.critical_coverage`](MandelbrotArea/SurgeryWholeProductCritical.lean)
+uses the simpler sufficient test with $\min_{i\le n}|P_i|^2$ in
+place of $\rho_n$, by the first-root bound.
+
+For a split $m=i+1+j$ with `PrefixPacking.Protected c i j B`, assume
+instead $|D_m|\le A|D_i|$. Under failure of coverage at sufficiently
+late fixed positive gains, [`AdaptiveProduct.obstruction`](MandelbrotArea/SurgeryAdaptiveProductGain.lean)
+forces
+$$ A |P_l|^2 |D_k| < \rho_{m-1}|D_m| \qquad \text{for some }k+l<j.$$
+The [prefix estimate](MandelbrotArea/SurgeryAdaptiveProductMarked.lean)
+proved by propagating Koebe bounds along the marked path gives
+$|w-Q|\le C\rho_{m-1}|D_{i+1}|$. This cancels the corresponding
+factor in the complementary derivative.
+[`MovingProduct.obstruction`](MandelbrotArea/SurgeryMovingProductGain.lean)
+gives a second test using the scale $|P_i|^2$ directly.
+These conditions have not been established at infinitely many gains
+for all infinitely renormalizable parameters.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

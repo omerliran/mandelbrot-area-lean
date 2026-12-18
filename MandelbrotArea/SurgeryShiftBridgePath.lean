@@ -65,7 +65,7 @@ public lemma chart (h : All m₀ M) :
   obtain ⟨F,s⟩ := h Y b
   exact ⟨_,Or.inr ⟨_,_,s,rfl⟩,s.atPoint _ m₀.center⟩
 
-public lemma coherent (a : All m₀ M) (b : 0 < T) (k : Displaced m₀ T) :
+public lemma coherent_anchor (a : All m₀ M) (b : 0 < T) (k : Anchored m₀ T) :
     Coherent (values m₀ M) M (mesh M m₀.H T) := by
   have m : 0 ≤ M := by
     obtain ⟨_,t⟩ := a id (Or.inl rfl)
@@ -84,6 +84,10 @@ public lemma coherent (a : All m₀ M) (b : 0 < T) (k : Displaced m₀ T) :
   · rw [Complex.exp_zero] at v
     linarith only [s.at_zero a b k (v.le.trans u)]
   exact s.match_logs t a b k v
+
+public lemma coherent (a : All m₀ M) (b : 0 < T) (k : Displaced m₀ T) :
+    Coherent (values m₀ M) M (mesh M m₀.H T) :=
+  coherent_anchor a b k.anchored
 
 public lemma Displaced.ne (k : Displaced m₀ T) : m₀.g m₀.c ≠ m₀.Q m₀.c := by
   intro h

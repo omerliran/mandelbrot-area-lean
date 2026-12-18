@@ -65,27 +65,32 @@ public lemma mesh_pos (a : 0 ≤ M) (b : 0 < T) (H : ℝ) : 0 < mesh M H T := by
 @[expose] public def Displaced (m : MeetingAt) (T : ℝ) :=
   dist m.c (m.Q m.c) ≤ T * dist (m.g m.c) (m.Q m.c)
 
+@[expose] public def Anchored (m : MeetingAt) (T : ℝ) :=
+  ∃ Y, Track m Y ∧ dist (Y m.c) (m.Q m.c) ≤ T * dist (m.g m.c) (m.Q m.c)
+
+public lemma Displaced.anchored (u : Displaced m₀ T) : Anchored m₀ T :=
+  ⟨id,Or.inl rfl,u⟩
+
 namespace Branch
 variable (hY : Branch m₀ M Y F)
 include hY
 
-public lemma at_zero (a : All m₀ M) (b : 0 < T) (u : Displaced m₀ T)
+public lemma at_zero (a : All m₀ M) (b : 0 < T) (u : Anchored m₀ T)
     (v : dist (exp (F m₀.c)) 1 ≤ (fee M m₀.H + 1)*mesh M m₀.H T) :
     dist (F m₀.c) 0 < 1/2 := by
-  obtain ⟨G,t⟩ := a id (Or.inl rfl)
+  obtain ⟨Z,k,j⟩ := u
+  obtain ⟨G,t⟩ := a Z k
   have r := (norm_nonneg _).trans (hY.bound _ m₀.center)
   have o := one_pos.trans (fee_large (H:=m₀.H) r)
   have e : T*fee M m₀.H * dist (exp (F m₀.c)) 1 ≤ 1 :=
     (mul_le_mul_of_nonneg_left v (mul_pos b o).le).trans_eq
       (by unfold mesh;field_simp)
   apply hY.away t
-  change fee M m₀.H * dist m₀.c (m₀.Q m₀.c) ≤ _
-  unfold Displaced at u
-  rw [← hY.weight m₀.center] at u
-  linarith only [mul_le_mul_of_nonneg_left u o.le,
+  rw [← hY.weight m₀.center] at j
+  linarith only [mul_le_mul_of_nonneg_left j o.le,
     mul_le_mul_of_nonneg_right e (dist_nonneg (x:=Y m₀.c) (y:=m₀.Q m₀.c))]
 
-public lemma match_logs (hZ : Branch m₀ M Z G) (a : All m₀ M) (b : 0 < T) (u : Displaced m₀ T)
+public lemma match_logs (hZ : Branch m₀ M Z G) (a : All m₀ M) (b : 0 < T) (u : Anchored m₀ T)
     (v : dist (exp (F m₀.c)) (exp (G m₀.c)) < mesh M m₀.H T) :
     dist (F m₀.c) (G m₀.c) ≤ 1 := by
   have r := (norm_nonneg _).trans (hY.bound _ m₀.center)

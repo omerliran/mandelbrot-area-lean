@@ -1288,6 +1288,159 @@ Starting with a sufficiently large disk and using the new chart
 bound gives the lower estimate on the sum. There is still no
 uniform bound on the number of its terms.
 
+## A single large term or small derivatives throughout an annulus
+
+Fix $B,C\ge1$ and suppose $c$ has no attracting cycle, $r=|P_n|$,
+$r^2\le B\rho_n$ and $j<n$ with $|P_j|\le Cr$.
+A [contact](MandelbrotArea/RimReturnGapVisitHit.lean) of order
+$h<n$ and radius $R$ is an analytic map $g$ on the unit disk with
+$$
+   f^h g(z)=P_n+Rz,\qquad g(0)=P_{n-h},\qquad
+   g(v)=c\ \text{for some }|v|<1 .
+$$
+In particular $|P_h-P_n|=R|v|$.
+[`Gap.ContactsAtScale.weak`](MandelbrotArea/RimReturnGapVisitWeak.lean)
+gives $T=T(B,C)\ge1$ such that for every $d,\epsilon>0$ there is
+$K>0$ with at least one of the following conclusions.
+
+1. Some contact has $h\le j$, $R\le 2Tr$ and for $i=n-h-1$,
+   $$
+             |P_i|D_n\le KrD_i .
+   $$
+   Thus a single term $rD_i/(2|P_i|)$ is at least $D_n/(2K)$.
+2. For every $T+d\le L\le 2T$ some contact has $h\le j$ with
+   $$
+      (L-d)r<|P_h-P_n|<R\le Lr,\qquad rD_h<\epsilon .
+   $$
+   The same annulus works for every mesh and derivative threshold.
+   The constant $K$ in the first conclusion may depend on both.
+
+### How the contacts are selected
+
+The [disk radius bound](MandelbrotArea/RimReturnGapVisitPull.lean)
+from `ProjectionRate.chart` excludes an inverse of $f^{j+1}$ through
+$P_{n-j-1}$ on any disk $B(P_n,R)$ with $R>Tr$. The first failed
+square-root step on that disk gives a contact of order $h\le j$.
+For $i=n-h-1$ the [Koebe estimate](MandelbrotArea/RimReturnGapVisitRate.lean)
+gives
+$$
+       |P_i|(1-|v|)^2 D_n\le 2R D_i .
+$$
+If the first conclusion fails for large enough $K$, the contacts
+over radii $Tr<R\le2Tr$ must therefore have $|v|$ close to one.
+Sampling enough distinct radii in each specified interval gives
+many distinct contact orders there.
+
+### Separation and area packing
+
+If contacts occur at $h<l$ with radii $R,S$, then
+[`Hit.order`](MandelbrotArea/RimReturnGapVisitOrder.lean) gives
+$S\le|P_h-P_n|<R$. Indeed on the overlap the order-$h$ inverse
+equals the order-$l$ inverse followed by $f^{l-h}$. The latter
+composition omits $c$ since an intermediate univalent lift omits
+zero. Comparing once more on overlapping disks, this time with
+a local inverse of $f^l$ through $c$ at $P_l$, shows that
+$|P_h-P_l|$ is at least that local inverse radius.
+
+All iterates through time $n$ are [injective on a common disk](MandelbrotArea/RimReturnGapVisitCenter.lean)
+$B(c,\delta r^2)$ with $\delta=\delta(B)>0$. Thus the quarter
+theorem gives $|P_h-P_l|\ge\delta r^2 D_l/4$. In particular
+only a bounded number of the sampled contacts can have
+$rD_l\ge\epsilon$, proving the second conclusion.
+
+There is a [two-sided estimate](MandelbrotArea/RimReturnGapVisitSpace.lean)
+for contacts at any radii. A contraction on an inner disk would give
+an attracting cycle, so
+$$
+   \delta r^2 D_h\le32|P_h-P_l|+8\delta r^2 D_l
+                  \le64|P_h-P_l|.
+$$
+Consequently `ContactsAtScale.square` gives
+$\sum_h(rD_h)^2\le K(B,A)$ over any set of contact orders with
+$|P_h-P_n|\le Ar$.
+
+[`window` and `coverage`](MandelbrotArea/RimReturnGapVisitWindow.lean)
+apply the alternative under failure of coverage and a fixed gain
+$(1+\gamma)d_{k(n+1)-1}\le d_{n-1}$, at every sufficiently late
+shielded $n$. One may require $m(h+1)\le n+1$ in both conclusions
+for any fixed $m$. Ruling out both possibilities for the required
+returns remains open.
+
+## Signed derivative sums at the contact angles
+
+Continue to write $P_j=f^j(c)$, $D_j=|(f^j)'(c)|$, $r=|P_n|$.
+Write $d_j^*=(f^j)'(c)$ for the complex derivative. Use
+$$
+ W_j=\frac{d_j^*}{2P_j},\qquad
+ S_{q,n}=\sum_{k=q}^{n-1} W_k,\qquad
+ V_{q,n}=\sum_{k=q}^{n-1}|W_k|^2 .
+$$
+These [partial sums](MandelbrotArea/RimReturnGapMomentShift.lean)
+use the signed moments from [Rescaling](Rescaling.md#signed-sums-and-the-location-of-preimages).
+
+Fix a contact of order $h$ at radius $R$ as above and put $i+1=n-h$.
+For $0<\delta\le1$ suppose
+$$
+        16 V_{i,n}\le (\delta^2 D_n/R)^2 .
+$$
+[`Gap.ReverseMoment.fits`](MandelbrotArea/RimReturnGapMomentMatch.lean)
+then gives
+$$
+\begin{aligned}
+ (1-\delta-2\delta^2)R &\le |P_h-P_n|<R,\\
+ (1-\delta)R|S_{q,n}| &< D_n \quad (i+1\le q\le n),\\
+ (1-\delta)|d_n^*+(P_h-P_n) S_{q,n}|
+    &\le(\delta+4\delta^2) D_n \quad\text{for some } i+1\le q\le n.
+\end{aligned}
+$$
+The strict upper bound on $|P_h-P_n|$ follows from the contact condition.
+The final inequality locates a complex partial sum in the direction
+specified by the actual contact.
+
+Put $z_k=(f^{k-i-1}(z)-P_k)/d_k^*$, so $z_{k+1}=z_k(1+W_k z_k)$.
+For $\epsilon=\delta^2 D_n/R$, [reciprocal summation](MandelbrotArea/RimReturnGapMomentChain.lean)
+on $q\le k<n$ gives
+$$
+ \epsilon |z_n^{-1}+S_{q,n}-z_q^{-1}|\le 2 V_{q,n}
+$$
+whenever $z_q\ne0$ and $|z_k|\epsilon\le1$ on this interval.
+At $z=P_{i+1}$ every displacement vanishes and at $z=c$ we have
+$-4W_i z_{i+1}=1$. Take the path $z=g(tv)$ in the contact chart.
+The maximum of $|z_k|\epsilon$ for $i+1\le k\le n$ attains $1$
+somewhere on this path by [continuity](MandelbrotArea/RimReturnGapMomentCross.lean).
+Use an index $q$ attaining the maximum there. Then
+[`contact`](MandelbrotArea/RimReturnGapMomentContact.lean) gives
+$|d_n^*+t(P_h-P_n)S_{q,n}|\le 2\epsilon t|P_h-P_n|$ for this $0<t\le1$.
+
+For $z=g(x)$ with $0<|x|\le1-\delta$, all the displacements satisfy
+$0<|z_k|\epsilon\le1$ by [univalence and growth](MandelbrotArea/RimReturnGapMomentTube.lean).
+If $(1-\delta)R|S_{q,n}|\ge D_n$, put $x=-d_n^*/(R S_{q,n})$.
+Then $z_n^{-1}+S_{q,n}=0$, contradicting the reciprocal estimate.
+This [upper bound](MandelbrotArea/RimReturnGapMomentUpper.lean) allows
+replacing $t$ by $1$ at the stated cost.
+
+[`window`](MandelbrotArea/RimReturnGapMomentWindow.lean) gives
+$T=T(B,\gamma,k,m)\ge1$ under failure of coverage. At every sufficiently
+late shielded $n$ with $(1+\gamma)d_{k(n+1)-1}\le d_{n-1}$, take
+**any** $R>Tr$, $0<\delta\le1$ satisfying
+$$
+    16 V_{n-\lfloor(n+1)/m\rfloor,n}\le (\delta^2 D_n/R)^2 .
+$$
+The three conclusions then hold at some contact order $h$ with
+$m(h+1)\le n+1$. Here $m,k\ge1$ are fixed integers. The criterion
+`coverage` uses failure of this angular constraint at arbitrarily late
+gains. The required failures with small sums of squares remain open.
+
+There is also a [transfer estimate](MandelbrotArea/RimReturnGapVisitSlope.lean)
+without a sum assumption. If $a<b$ are contact orders at radii
+$R\ge 2R'$ respectively, `ContactsAtScale.Hit.transfer` gives
+$$
+ D_n D_{b-a}\le16D_{n-a}D_b,\qquad
+ D_n|P_{b-a}-P_{n-a}|\le2R D_{n-a}.
+$$
+The chart for $a$ contains both $P_{n-a}$ and $P_{b-a}$ in the
+image of its closed half disk.
+
 ## Other inverse estimates
 
 The following sections retain the earlier estimates. Those assuming

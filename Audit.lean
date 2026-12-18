@@ -2,7 +2,6 @@ import Lean
 import MandelbrotArea.AlternatingAreas
 import MandelbrotArea.BackwardExponent
 import MandelbrotArea.BackwardFailures
-import MandelbrotArea.BranchedModulus
 import MandelbrotArea.CenterRecurrence
 import MandelbrotArea.ClockCoverage
 import MandelbrotArea.CriticalRank
@@ -19,11 +18,11 @@ import MandelbrotArea.HankelEndpoint
 import MandelbrotArea.HeightAreas
 import MandelbrotArea.InfiniteSatellites
 import MandelbrotArea.LauricellaRadial
+import MandelbrotArea.LocalCubicAbundance
 import MandelbrotArea.MissedReturns
 import MandelbrotArea.ModulusShrinkage
 import MandelbrotArea.OptimalSublevel
 import MandelbrotArea.PairedCoverage
-import MandelbrotArea.Parapuzzle
 import MandelbrotArea.PerturbCriterion
 import MandelbrotArea.PerturbTest
 import MandelbrotArea.PushInverseFind
@@ -32,7 +31,7 @@ import MandelbrotArea.PushRealCoverage
 import MandelbrotArea.PushRealPolynomial
 import MandelbrotArea.PushRingPowers
 import MandelbrotArea.QuarticEquation
-import MandelbrotArea.RadialSumRotationGroup
+import MandelbrotArea.RadialSumDeformNull
 import MandelbrotArea.RadicalLength
 import MandelbrotArea.RealAnyGap
 import MandelbrotArea.RealFixedGap
@@ -43,10 +42,10 @@ import MandelbrotArea.RelativeGeneric
 import MandelbrotArea.Remainder
 import MandelbrotArea.RenormCover
 import MandelbrotArea.RescaleAbsoluteVisits
-import MandelbrotArea.RescaleRetreatFamilies
 import MandelbrotArea.RescaleRootTime
+import MandelbrotArea.RescaleSuffixTubeWindow
 import MandelbrotArea.RescaleWeightedWindow
-import MandelbrotArea.RimReturnGapDebitSum
+import MandelbrotArea.RimReturnGapMomentWindow
 import MandelbrotArea.RimReturnStop
 import MandelbrotArea.SatelliteBudget
 import MandelbrotArea.SingleDifferential
@@ -55,7 +54,7 @@ import MandelbrotArea.SmallReturn
 import MandelbrotArea.SparseRuns
 import MandelbrotArea.SquareRadial
 import MandelbrotArea.SummableLevels
-import MandelbrotArea.SurgeryShiftBridgeCore
+import MandelbrotArea.SurgeryWholeProductCritical
 import MandelbrotArea.TargetDensity
 import MandelbrotArea.TerminalCoverage
 import MandelbrotArea.ThirdBoundary
@@ -86,5 +85,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 3708 do throwError "Expected 3708 project modules, checked {found}"
+  unless found == 3819 do throwError "Expected 3819 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

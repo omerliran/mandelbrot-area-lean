@@ -671,10 +671,137 @@ The Möbius signs are opposite, so these terms
 [cancel](MandelbrotArea/RadialSumRotationToggle.lean). Otherwise
 $s\mid(j+1)!$, giving the [cutoff](MandelbrotArea/RadialSumRotationSupport.lean).
 
-The finite cutoff concerns $n$ in $G_n(F_j)$. At general $j$ the
-inner series in $t$ still needs evaluation. The main remaining issue
-for the area is to pass from moments to the mass on the ray. No
-uniform cutoff for $I$ follows from these polynomial identities.
+### Finite evaluation of all Laurent moments of one projection
+
+The remaining sum in $t$ has a finite evaluation at every fixed
+$j$. Let $C_{j,n}(t)$ denote the last displayed divisor sum,
+$P(k)=(k+1)4^{n(k+1)}C_{j,n}(k+1)$, and $z=4^{-n}$ for $n>0$.
+For a sequence $P$ use the forward difference
+$\Delta P(k)=P(k+1)-P(k)$ and the finite evaluation rule
+$$
+ D_0(P,z)=\frac{P(0)}{1-z},\qquad
+ D_{r+1}(P,z)=\frac{P(0)+z D_r(\Delta P,z)}{1-z}.
+$$
+Then [result_eq and inverse_evaluation](MandelbrotArea/RadialSumRotationEvaluation.lean)
+give
+$$
+ G_n(F_j)=L_{j,n}
+   -\frac{\pi c(n)}{j+1} z D_{2j+1}(P,z),
+$$
+where the contribution $L_{j,n}$ from negative $k$ in $K_{p,d}$
+uses only $p=1,\ d=n$ and
+$R_j(1,k)=2^{-k}\binom{k+2j+1}{j}$ for $-j-1\le k<0$.
+The finite rule reads only $P(0),\dots,P(2j+1)$.
+
+To see this, normalize an analytic function $f$ to $f(0)=1$.
+The difference in $k$ of $[x^j]f(x)^k$ is
+$[x^j]f(x)^k(f(x)-1)$, so the coefficient has degree at most $j$
+in $k$. Also
+$$
+ \frac{j+1}{k+1}[x^{j+1}]f(x)^{k+1}=[x^j]f'(x) f(x)^k
+$$
+has the same degree bound by
+[divided_powers](MandelbrotArea/RadialSumRotationTaylor.lean).
+At the parameter $0$, the inverse multiplier of every repelling
+cycle fixed by $f_0^r$ is $2^{-r}$ for the $r$th iterate.
+After normalizing these multipliers,
+[row_degree](MandelbrotArea/RadialSumRotationDependence.lean)
+gives degree at most $j$ for
+$2^{pd(k+1)}R_j(p,d(k+1))$. Thus $P$ has degree at most $2j+1$.
+[finite_sum and determined](MandelbrotArea/RadialSumRotationGeometric.lean)
+sum the resulting geometric series by forward differences.
+
+The [nonnegative orders](MandelbrotArea/RadialSumRotationPositive.lean)
+are simpler. For $j\ge0$,
+$$
+ K_{p,d}(X^j)=\frac{\pi}{j+1}
+ \sum_{1\le k\le 2(j+1)/(pd)}
+   dk\,|C_{p,j+1,dk}|^2 ,
+ \qquad G_n(X^j)=0\quad(n>2(j+1)).
+$$
+For a single formula that also handles $X^{-1}$,
+[center the rotation average](MandelbrotArea/RadialSumRotationCentering.lean)
+by subtracting from $K_{p,d}$ the same average with $\rho$
+uniform on the full circle. Write $\widetilde G_n$ for $G_n$ with
+this subtraction made before summing. It preserves every displayed
+moment and the mass on the positive ray. For $X^{-1}$ the integrand
+is independent of $\rho$ and the centered value is zero. Now
+[all_moments, rational_moment and selected_unweighted](MandelbrotArea/RadialSumRotationLaurent.lean)
+give
+$$
+ \sum_n\widetilde G_n(X^m)\in\pi\mathbb Q\quad(m\in\mathbb Z),
+ \qquad
+ -\frac{30}{\pi^2}\sum_n\widetilde G_n(I)=\sum_{|w|=1} R(w).
+$$
+Each Laurent moment has a finite expression. The positive-axis
+indicator $I$ is discontinuous on the support, and no limit rule
+here evaluates the last sum from those moments.
+
+### What the full Laurent data miss at prime orders
+
+`TracePair.Deform` extends the same centered tests by replacing
+$w$ with $a^p w$ and $\rho w$ with $\rho v^p a^p w$ in each period
+$p$, including the velocity factor in the first argument.
+Write $\widetilde G_n(F;a,v)$ for this version, with $0<|a|\le1$
+and $|v|=1$. The [Laurent evaluation](MandelbrotArea/RadialSumDeformLaurent.lean)
+now holds as an identity of functions
+$$
+ \sum_n \widetilde G_n(X^m;a,v)=\pi D_m(|a|^2\bar v),
+ \qquad D_m\in\mathbb Q(s),\quad m\in\mathbb Z .
+$$
+Each $D_m$ is analytic on $0<|s|<4$.
+For negative orders below $-1$, [inverse_evaluation](MandelbrotArea/RadialSumDeformEvaluation.lean)
+replaces $4^{-n}$ in the forward differences with $(s/4)^n$
+and multiplies each polar term of frequency $k<0$ by $s^k$.
+[Rationality](MandelbrotArea/RadialSumDeformRational.lean)
+follows term by term. The
+[nonnegative orders](MandelbrotArea/RadialSumDeformPositive.lean)
+give polynomials by inserting $s^{pdk}$ into the finite sum above.
+
+The positive ray responds differently. Put
+$$
+ A_p(s)=\pi\sum_{U:p(U)=p}\sum_{k\ge1}
+  k\,|[w^k]g_U(w)|^2 s^{pk},\qquad A(s)=\sum_p A_p(s).
+$$
+These functions are [continuous on the closed disk and analytic
+inside](MandelbrotArea/RadialSumDeformRadius.lean), with $A_p(1)=A_p$
+and $A(1)=|H|$. The [rotational selector](MandelbrotArea/RadialSumDeformMean.lean)
+gives $\widetilde G_n(I;a,v)=\mathbf1_{v^n=1}\widetilde G_n(I;a,1)$.
+If $r_p$ denotes the order of $v^p$ and the coefficient is zero
+for infinite order, [axis_evaluation](MandelbrotArea/RadialSumDeformArea.lean)
+gives
+$$
+ \sum_n\widetilde G_n(I;a,v)=\frac{\pi^2}{15}
+ \sum_p \mathbf1_{(p,r_p)=1}
+ \frac{\mu_{\rm ar}(r_p)}{r_p^2}\,A_p(|a|^2).
+$$
+Indeed the [Möbius factorization](MandelbrotArea/RadialSumDeformFilter.lean)
+reduces $\sum_{r_p\mid d} B(p,d)/d$ to the Euler product at $pr_p$.
+
+For $q$ prime, take $v$ of order $q$. The coefficient is $1$
+if $q\mid p$ and $-1/q^2$ otherwise. Since
+$|A_p(s)|\le A_p |s|^p$ on the closed disk,
+[prime_error](MandelbrotArea/RadialSumDeformPrime.lean) bounds
+the effect of the exceptional periods after multiplication by $q^2$
+by $(q^2+1)|s|^q |H|$. Take $a_q=q^{-2/q}$ and define
+$$
+ T_q(F)=\frac{30q^2}{\pi^2}\sum_{q\mid n}
+            \widetilde G_n(F;a_q,1).
+$$
+The [explicit path](MandelbrotArea/RadialSumDeformPath.lean) gives
+$|T_q(I)+2A(q^{-4/q})|\le 2(q^{-2}+q^{-4})|H|$.
+In particular [moment_gap, axis_limit and no_short_moments](MandelbrotArea/RadialSumDeformNull.lean)
+prove simultaneously
+$$
+ \boxed{\displaystyle
+ T_q(X^m)=0\quad(-q\le m,\ 2(m+1)<q),\qquad
+ \lim_{q\to\infty,\ q\ {\rm prime}}T_q(I)=\sum_{|w|=1}R(w)\ne0.}
+$$
+Even $q$-dependent linear combinations of these exact Laurent
+responses miss the entire limit. This rules out that range of
+orders for this filter. To evaluate the limit by moments one
+would need information beyond that range, or a different test.
+A finite evaluation of the axis limit remains open.
 
 ### A single critical orbit calculation with finite polynomial tests
 
