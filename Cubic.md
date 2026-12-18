@@ -198,3 +198,139 @@ given infinitely renormalizable parameter. The [coverage condition](Towers.md)
 also needs distances and a count of distinct components.
 The [comparison for groups of centers](Isolation.md) supplies both
 under a bound on the relative multiplicity of nearby zeros.
+
+## Close visits to the terminal point
+
+Write $E_n=|D_{n+1}|=2|P_n||D_n|$ and $r=|P_n|$. Assume there
+is no attracting cycle of period at most $n+1$. Choose any
+$0<R\le r$. Let $m$ be the first $i+1$ with $|P_i-P_n|<R$.
+This is a disk about the **complex point** $P_n$. Set
+$$
+ H=\#\{j\le n: |P_j-P_n|\le R,\quad 4096r^2|D_j|<R\}.
+$$
+[Target.localized](MandelbrotArea/LocalCubicTargetCounts.lean) proves
+$$
+ \boxed{\displaystyle
+    \left(\frac{m}{n+1}\right)^3\frac Rr
+       \ \le\ 2048 E_n (H+1)^2.}
+$$
+The namespace is `MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Target`.
+The estimate works at any radius, even if $R/r$ tends to zero.
+For example, if the first approach stays past a fixed fraction of the
+time and $R/r$ stays positive, $H+1$ is at least a fixed multiple of
+$1/\sqrt{E_n}$.
+
+### Why there is a square in the count
+
+Use a fixed target $y$, $x_i=m/(i+1)$ and a decreasing weight $w_i$
+equal to the reciprocal of one plus the count through time $i$.
+Use $|y|$ in place of $r$ and $y$ in place of $P_n$ in the count.
+[The induction](MandelbrotArea/LocalCubicTargetBound.lean) gives
+$$
+ 4|P_i-y|\le(1+x_i+w_i)R,\quad i+1\ge m
+ \quad\Longrightarrow\quad
+ x_i^3 w_i^2 R\le4096|y|^2 |D_i|.
+$$
+Here $0<R\le |y|$ and $|P_j-y|\ge R$ for $j+1<m$. More generally
+$0<w_i\le1$ may be any nonincreasing sequence satisfying
+$w_k\ge w_i+w_i^2$ for $k<i$ whenever $i$ contributes to the count.
+Apply the result with $i=n,y=P_n$.
+
+Suppose $i$ were the first failure. The [nearest earlier point](MandelbrotArea/LocalCubicTargetDistance.lean)
+$P_k$ has distance $d\le64|y|^2|D_i|<w_i^2R/64$ from $P_i$ by
+pulling a disk back to the critical value and excluding attraction.
+This shift fits the change in $w_i$, so the [earlier bound](MandelbrotArea/LocalCubicTargetNeighbor.lean)
+applies at $k$. Put $h=i-k$.
+
+* **Short gap.** If $h<m$, the first $h$ points are separated from
+  $P_i$ by at least $R/4$. The earlier bound gives
+  $|D_i|<(1-w_i/2)^2|D_k|$. Apply (1) with radius $R/4$ and
+  $b=w_i/4$. The estimate $(1+w_i/4)^2(1-w_i/2)^2\le1-w_i/4$
+  contradicts $64d<w_i^2 R$.
+  See [Loss.long](MandelbrotArea/LocalCubicTargetShort.lean).
+* **Long gap.** If $h\ge m$, use the time factor
+  $b=h/(i+1)$. The bound at $k$ gives $|D_i|<(1-b)^3|D_k|$ and
+  $b\le1/2$. Choose $j<h$ nearest to $P_i$ at distance $s$.
+  If $16s\le(m/h)^3 R$, the [earlier estimate](MandelbrotArea/LocalCubicTargetLong.lean)
+  gives $(m/h)^3 w_i^2 R\le4096|y|^2|D_j|$, because $x_i\le m/(2h)$.
+  Otherwise the bound on $d$ suffices directly.
+  [Loss.ratio](MandelbrotArea/LocalCubicTargetRadius.lean) gives
+  $d<4(s+d)b^3$. Apply (1) with radius $s$ at $k$ to obtain the
+  cubic contradiction from the first section.
+
+### A short iterate with complex derivative close to one
+
+Fix a positive integer $q$ and $B\ge1$. There is a $C=C(q,B)\ge1$
+such that if $n+1\le qm$ and $C r E_n\le R$,
+[Target.period](MandelbrotArea/LocalCubicTargetPeriod.lean) gives $k<j\le n$
+with $h=j-k<m$ satisfying
+$$
+ \begin{gathered}
+   |P_k-P_n|,\ |P_j-P_n|\le R/2,\qquad |D_k|\le C|D_n|,\\
+   |P_k-P_j|\le Cr^2\min(|D_k|,|D_n|),\qquad
+   \left|\frac{D_j}{D_k}-1\right|<1/B .
+ \end{gathered}
+$$
+There is a univalent inverse of $f_c^h$ on $B(P_j,R/2)$ taking
+$P_j$ to $P_k$. This is an orbit segment, with no periodicity assumed.
+
+Here are details of the count. Take a positive integer
+$L>128q^2(q(64B)^2+1)$ and $C=4L^4$. Starting at $n$, move
+to any earlier index within $L^4r^2|D_i|$ of the current $P_i$
+where the absolute derivative is less than half as large.
+[Selection](MandelbrotArea/LocalCubicTargetSelect.lean) and the geometric
+series leave an index $i$ and $a=L^4r^2|D_i|$ with
+$2|P_i-P_n|+4a\le R$.
+Apply the localized bound at $P_i$ with radius $a$.
+The [count](MandelbrotArea/LocalCubicTargetArithmetic.lean)
+is greater than $qL(64B)^2$. The counted derivatives all lie between
+$|D_i|/2$ and $L^4 |D_i|/2$ in absolute value.
+
+Divide time into $q$ intervals of length $m$ and the moduli into
+$L$ intervals with endpoints proportional to fourth powers of integers.
+The first interval starts at the lower bound.
+Inside each [annulus](MandelbrotArea/LocalCubicTargetPacket.lean) the
+ratio of outer to inner radius is at most 16. If every ordered pair
+satisfied $B|D_j-D_k|\ge |D_k|$, area packing would allow at most
+$(64B)^2$ points per cell. This proves the [pair assertion](MandelbrotArea/LocalCubicTargetMatch.lean).
+The inverse exists since all orbit values of indices below $h$
+are outside the open radius-$R$ target disk.
+
+## Early matches or later repetitions at a gain
+
+Use the distances $d_n$ to the nearest center through period $n+1$
+and gains $g_n=d_{n-1}/d_n-1$ for $n>0$. Fix $A,\delta,\epsilon>0$
+and positive integers $q,N$. Suppose $c\in M$ has no attracting cycle
+and fails [coverage](Towers.md). Then at **every sufficiently late**
+$n$ with $E_n\le A$ and $g_n\ge\delta$, at least one of these holds.
+
+1. There is an early match $|P_i-P_n|<\epsilon r$ with $q(i+1)\le n$.
+2. There is a positive integer $h$ with $qNh\le n$ such that
+   for every $1\le l\le N$,
+   $$
+   |P_{n+lh}-P_n|<\epsilon r,\qquad
+   |D_{n+lh}-D_n|<\epsilon |D_n|.
+   $$
+
+[Target.runs](MandelbrotArea/LocalCubicTargetRun.lean) proves the assertion
+without a shielding hypothesis. Thus infinitely many such gains at
+which **both** alternatives fail suffice for [coverage](MandelbrotArea/LocalCubicTargetCoverage.lean).
+
+The [shortened obstruction](Surgery.md#a-visit-before-the-shortened-obstruction)
+supplies an earlier arbitrarily weak visit as close to $P_n$ as requested
+in units of $r$. If the first alternative fails, use the preceding pair
+argument near this earlier visit. A disk near $P_n$ is free of early
+critical values, so the inverse in that argument can be taken on a
+larger disk. [Taylor control](MandelbrotArea/LocalCubicTargetTaylor.lean)
+and the derivative estimate for the displacement give
+[Target.gain_disk](MandelbrotArea/LocalCubicTargetGain.lean).
+For fixed $B\ge1$ and $0<\alpha\le1/2$ with $16384 B\alpha\le\epsilon$,
+some positive $h$ with $qh\le n$ satisfies
+$$
+ 2B|f_c^h(z)-z|\le\alpha r,\qquad
+ B|(f_c^h)'(z)-1|\le1\qquad (|z-P_n|\le\alpha r).
+$$
+Use $qN$ for $q$ and take $B$ large compared with $N$ and
+$N/\epsilon$. [Iteration](MandelbrotArea/LocalCubicTargetProgression.lean)
+gives the progression. The existence of sufficiently many gains and
+the exclusion of the two alternatives remain open.

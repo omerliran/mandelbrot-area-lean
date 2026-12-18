@@ -2858,6 +2858,96 @@ gives a second test using the scale $|P_i|^2$ directly.
 These conditions have not been established at infinitely many gains
 for all infinitely renormalizable parameters.
 
+## A simultaneous close visit and small product
+
+The witness in the whole product test can now satisfy a second condition.
+For every fixed gain threshold $\delta>0$ and $A>0$, there is $C\ge1$
+independent of the derivative bound. Under failure of coverage in the
+exceptional set, [`LocalProduct.obstruction`](MandelbrotArea/SurgeryLocalProductObstruction.lean)
+gives at every sufficiently late gain of at least $\delta$ with bounded
+$|D_{n+1}|$ a pair $i+j<n$ such that
+$$
+ A |P_j|^2 |D_i| < \rho_n |D_n|,\qquad
+ |P_i-P_n|\le C\rho_n|D_n|.
+$$
+Thus both inequalities hold at one index $i$ and the second compares
+the complex values themselves before the next squaring.
+
+The inverse construction uses only products whose targets $P_i$ are
+in a prescribed ball. When a lift over $B(P_k,R)$ meets $c$ at depth
+$i<k$, we have $|P_i-P_k|<R$. The induction proceeds at radius $R/2$
+about $P_i$, so all the disks of radius twice the current radius
+stay in the original doubled disk. [Recenter the first lift](MandelbrotArea/SurgeryLocalProductRecenter.lean)
+halfway to the meeting, then [compare the two lifts](MandelbrotArea/SurgeryLocalProductMidpoint.lean)
+to obtain $|P_{k-i-1}|^2|D_i|\le10000R$. This gives the
+[local inverse test](MandelbrotArea/SurgeryLocalProductFamily.lean).
+The same localization applies to both parts of the split derivative
+estimate above. [`LocalProduct.station`](MandelbrotArea/SurgeryLocalProductFlow.lean)
+uses `Gap.Local.transport` to check the derivative floor only where
+the current value is controlled, so the test radius can be fixed after
+the floor constant. This avoids any shrinking factor depending on the
+orbit length.
+
+## Shortening past every local derivative record
+
+[`ResidualProduct.obstruction`](MandelbrotArea/SurgeryResidualProductGain.lean)
+improves the preceding simultaneous witness. For any prescribed
+$A\ge\texttt{Span.scaleCost}$ and $H\ge2$ the constant $C$ can be
+chosen so that
+$$
+ 2i+j<n,\qquad i+j+m<n\quad\text{for every }m\le n
+ \text{ with } |D_m|\le H |D_k|\ (0\le k\le m).
+$$
+The same witness works for every such $m$. In fact,
+[`Short.after`](MandelbrotArea/SurgeryResidualProductShort.lean)
+only requires the comparison at $k$ with $|P_k-P_m|\le C\rho_n|D_m|$.
+
+To see why, take a marked root $x$ from a close pair supplied by the
+gain, and $d=|x-c|$, comparable to $\rho_n$. Take a prefix of length
+$m$ satisfying the local comparison. The first-root estimate for
+$|P_j|^2$ gives the product floor for that prefix. The stationary
+injectivity estimate above then gives disks of radius proportional to
+$d$ for $f_c^m$ at every point reachable along the original corridor.
+[Comparing derivatives both ways](MandelbrotArea/SurgeryResidualProductChain.lean)
+and using the quarter theorem on these disks shows that the image
+[has a corridor](MandelbrotArea/SurgeryResidualProductBridge.lean)
+at scale $d|D_m|$, clear of roots of depth less than $n-m$.
+The derivative of $f_c^{n-m}$ at the new base $P_m$ has modulus
+$|D_n|/|D_m|$. Thus the product of the two scales is again
+$d|D_n|$. If the product test held just through the shorter length
+$n-m$, [injectivity at the marked root](MandelbrotArea/SurgeryResidualProductPrefix.lean)
+would follow by composition, contradicting the pair.
+
+Take the last prefix with the tested property and a violating pair
+$p+j<n-m$ at this prefix. A [descent](MandelbrotArea/SurgeryResidualProductDescent.lean)
+from $p$ to an earlier local record $i\le p$ preserves the product
+inequality and changes the target by at most a fixed multiple of
+$d|D_p|$. The small product implies $|D_p|\le|D_n|$. Since $i\le m$,
+the [shortened pair](MandelbrotArea/SurgeryResidualProductDrop.lean)
+satisfies $2i+j<n$. Neither a split with protection against all earlier
+roots nor a count hypothesis is needed.
+
+## A visit before the shortened obstruction
+
+Write $E_m=|D_{m+1}|$. Under the same assumptions of failure of
+coverage, a fixed positive gain and bounded $E_n$, fix any
+$A>0$, $\varepsilon>0$ and positive integer $q$. At every sufficiently
+late such $n$, [`ResidualProduct.timing`](MandelbrotArea/SurgeryResidualProductTiming.lean)
+gives $i,j,k$ with the time bounds above, including $2i+j<n$, and
+$$
+ q(k+1)<i+1,\qquad |P_k|<32|P_n|,\qquad
+ |P_i-P_n|<\varepsilon |P_n|,\qquad
+ A E_i<E_n,\qquad A |P_j|^2 E_i<\rho_n E_n.
+$$
+Indeed [`Gap.PhaseTube.quiet`](MandelbrotArea/RimReturnGapTubeQuiet.lean)
+forces $\rho_n/|P_n|^2$ to be arbitrarily small at such late gains.
+The pinning estimate therefore gives any prescribed relative precision.
+Apply [`LocalCubic.fraction`](MandelbrotArea/LocalCubicReturn.lean)
+to the return at $i$, whose derivative can be made arbitrarily small
+by increasing the initial product coefficient. The gain hypotheses
+and the possibility of all these earlier visits remain open for the
+full infinitely renormalizable case.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

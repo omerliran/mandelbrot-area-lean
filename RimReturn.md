@@ -1441,6 +1441,122 @@ $$
 The chart for $a$ contains both $P_{n-a}$ and $P_{b-a}$ in the
 image of its closed half disk.
 
+## Early visits and derivatives on every precritical orbit
+
+Here $P_i=f^i(c)$, $D_i=|(f^i)'(c)|$, $r=|P_n|$, $c$ has no
+attracting cycle and $r^2\le B\rho_n$ as before. Select any sequence
+of such $n$ tending to infinity. This can include a prescribed gain
+or any other condition on $n$.
+
+[`Gap.TimeGap.Often.iff`](MandelbrotArea/RimReturnGapTimeEquivalent.lean)
+makes the following properties equivalent. The fixed factor $T\ge1$
+can differ from one property to another. Each must hold for every
+integer $m\ge1$ along arbitrarily late indices in the sequence.
+
+1. Some $i$ satisfies $m(i+1)<n+1$ and $|P_i|\le Tr$.
+2. Some $i<n$ satisfies $m(n-i)<n+1$ and $|P_i|\le Tr$.
+3. Some pair $i<j\le n$ satisfies $m(j-i)<n+1$ and
+   $\max(|P_i|,|P_j|)\le Tr$.
+
+The [fixed-factor count test](MandelbrotArea/RimReturnGapTimeUniform.lean)
+shows that unboundedly many visits $i\le n$ to $|P_i|\le Tr$ at
+**one** fixed factor also imply these properties. For every $m$
+one can require more than $m$ visits and property 1 at the same $n$.
+
+For 1 to 2 use `ProjectionRate.one`. For 3 to 1 use the following
+[contact implication](MandelbrotArea/RimReturnGapTimePair.lean)
+for every $i<j$ and $R>0$,
+$$
+  4|P_i|^2D_j < R D_{i+1}
+  \ \Longrightarrow\
+  \text{a contact at }j\text{ of order }h\text{ with }h+1\le j-i
+  \text{ over radius }R .
+$$
+Indeed, pull the disk centered at $P_j$ back toward $P_{i+1}$.
+If there is no earlier obstruction the displayed inequality and
+the quarter theorem put $c$ inside this last inverse image.
+
+If $D_{i+1}$ has a uniform positive lower bound at the first visit
+of each pair, the [slope bound](MandelbrotArea/RimReturnGapTimeScale.lean)
+$rD_j\le C(B,T)$ lets us use $R=Lr$ with $L$ fixed. The contact
+gives 1 by $|P_h|\le |P_j|+R$. If $D_{i+1}$ can tend to zero, apply
+[`LocalCubic.fraction`](MandelbrotArea/LocalCubicReturn.lean) to
+obtain property 1 already with $16T$. The finite version
+[`backward`](MandelbrotArea/RimReturnGapTimeNeighbors.lean) handles
+both cases simultaneously.
+
+If property 1 fails, [`branches`](MandelbrotArea/RimReturnGapTimeFree.lean)
+gives an equivalent description. For any $T\ge1$ there is a fixed
+$m\ge1$ so that at all sufficiently late selected $n$, the disk
+$B(P_n,Tr)$ pulls back univalently through $P_i$ whenever $i\le n$
+and $m(n-i)<n+1$.
+
+### Precritical segments of any length up to the period
+
+Under this same failure, [`landing`](MandelbrotArea/RimReturnGapTimeLanding.lean)
+gives a derivative bound on **arbitrary** precritical segments. For
+any fixed $T,K\ge1$ there is $D\ge1$ so that at all sufficiently late
+selected $n$, let
+$$
+      f^i(x)=y,\qquad f^k(y)=0,\qquad k+i\le n+1,
+      \qquad \max(|x|,|y|)\le Tr .
+$$
+Then
+$$
+ K^{\#\{j<i:|f^j(x)|\le Tr\}}\le D\, |(f^i)'(x)|.
+$$
+The base $K$ may be chosen arbitrarily large with a different constant
+$D$ and threshold each time. The precritical points need not be on the
+critical orbit.
+
+* Choose $m$ so that all $h$ with $m(h+1)<n+1$ have
+  $|P_h|>(16(T+1)+8KT)r$. Any return from $|x|\le Tr$ to
+  $|y|\le Tr$ in $a>0$ steps with $ma<n+1$ admits a univalent
+  inverse on $B(y,4KTr)$. This inverse omits zero, giving
+  [expansion by at least $K$](MandelbrotArea/RimReturnGapTimeAll.lean).
+* For longer intervals use [`avoid`](MandelbrotArea/RimReturnGapTimeAvoid.lean).
+  Whenever $h+k\le n$ and $f^k(y)=0$, we have
+  $|P_h-y|\ge\delta r^2 D_h$ with $\delta>0$ depending only on $B$.
+  This follows by the quarter theorem on the common disk of injectivity
+  through time $n$ and the exclusion of precritical points by shielding.
+  When $|y|\le Tr$ and $|P_h-y|<r$, the choice of $m$ and
+  `LocalCubic.fraction` give $4096m^3D_{h+1}\ge1$. Thus in every
+  case $|P_h-y|\ge\eta r$ for a fixed $\eta>0$.
+  This gives a [univalent inverse](MandelbrotArea/RimReturnGapTimeClear.lean)
+  on $B(y,\eta r)$, and so expansion by at least $\eta/(4T)$
+  on every such return, with no length bound beyond the total period.
+* There are at most $m$ long intervals. The
+  [product proof](MandelbrotArea/RimReturnGapTimeProduct.lean)
+  records the loss on a segment of length $i$ using the integer
+  $\lfloor mi/(n+1)\rfloor$.
+
+The alternative of very early visits remains possible. In its absence,
+the estimates still allow many precritical points with large derivatives.
+
+Moreover, if $y=0$ and $|(f^i)'(x)|\le A$ for fixed $A\ge1$,
+[`spacing`](MandelbrotArea/RimReturnGapTimeSpacing.lean) gives
+$m\ge1$ such that $m(b-a)\ge n+1$ for every pair of visits
+$0\le a<b\le i$ of this precritical orbit to $|z|\le Tr$.
+The parts before and after $[a,b]$ each have a uniform positive
+derivative lower bound. Hence the middle section has a
+[uniform upper bound](MandelbrotArea/RimReturnGapTimeCap.lean),
+excluding arbitrarily short intervals by expansion.
+
+### The particular factor twelve
+
+[`supply`](MandelbrotArea/RimReturnGapTimeSupply.lean) shows that
+at an infinitely renormalizable parameter the absence of property 1
+along even a single infinite sequence of shielded times implies
+`Landing.Supply c A` for some $A>0$, with the specific comparison
+constant $12$. In fact it suffices to exclude an early return to
+$|z|\le32\cdot10^{60}r$ at a single fixed fraction for arbitrarily
+late shielded $n$. This gives a positive lower bound on the derivative
+at the [predecessor](MandelbrotArea/RimReturnGapTimeComparable.lean)
+needed in [`Landing.bridge`](MandelbrotArea/LandingBridge.lean).
+If this supply fails, [`no_supply` and `all_last`](MandelbrotArea/RimReturnGapTimeSupply.lean)
+therefore force 1 and 2 at **every** sufficiently late shielded $n$
+for each fixed $m$, retaining a common radius factor.
+
 ## Other inverse estimates
 
 The following sections retain the earlier estimates. Those assuming

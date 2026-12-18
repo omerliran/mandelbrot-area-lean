@@ -790,18 +790,81 @@ $$
 $$
 The [explicit path](MandelbrotArea/RadialSumDeformPath.lean) gives
 $|T_q(I)+2A(q^{-4/q})|\le 2(q^{-2}+q^{-4})|H|$.
-In particular [moment_gap, axis_limit and no_short_moments](MandelbrotArea/RadialSumDeformNull.lean)
-prove simultaneously
+For $0<j<q$, the power trace gives
+$C(1,q,j)+C(q,1,j)=0$. Thus their squared magnitudes cancel
+in the $n=q$ projection, and every larger multiple of $q$
+already exceeds $2j$. Combining this with the prime cancellation
+for inverse orders, [full_gap](MandelbrotArea/RadialSumDeformGap.lean)
+and [axis_limit](MandelbrotArea/RadialSumDeformNull.lean) prove
 $$
  \boxed{\displaystyle
- T_q(X^m)=0\quad(-q\le m,\ 2(m+1)<q),\qquad
+ T_q(X^m)=0\quad(-q\le m\le q-2),\qquad
  \lim_{q\to\infty,\ q\ {\rm prime}}T_q(I)=\sum_{|w|=1}R(w)\ne0.}
 $$
-Even $q$-dependent linear combinations of these exact Laurent
+Even [$q$-dependent linear combinations](MandelbrotArea/RadialSumDeformGap.lean) of these exact Laurent
 responses miss the entire limit. This rules out that range of
 orders for this filter. To evaluate the limit by moments one
 would need information beyond that range, or a different test.
 A finite evaluation of the axis limit remains open.
+
+### The first nonzero positive moments of the prime filter
+
+For every odd prime $q$, the first positive mode beyond the gap
+is nonzero. The [first response](MandelbrotArea/RadialSumDeformEdge.lean)
+and [scaled_eq and scaled_error](MandelbrotArea/RadialSumDeformEdgeRate.lean)
+give
+$$
+ \boxed{\displaystyle
+ \frac{\pi}{30} q^3 4^q T_q(X^{q-1})
+   = -1+\frac{1+(1/2-2^{1-q})/q^2}{q^2+1}.}
+$$
+The correction to $-1$ lies strictly between $0$ and $q^{-2}$.
+
+The [fixed-point index formula](MandelbrotArea/PeriodicIndex.lean)
+gives a second cancellation. Define
+$H_{q,k,m}=\sum_{p\mid q} C(p,qk/p,m)$ using the chart power
+coefficients below. For every $m,q>0$,
+[index_moments](MandelbrotArea/RadialSumDeformIndex.lean) gives
+$$
+ \sum_{k\ge1} k H_{q,k,m}=0.
+$$
+Indeed at $|c|=6$ the series in inverse powers of each multiplier
+converges absolutely and uniformly. Sum over the fixed points of
+$f_c^q$ and take the coefficient at $c^{-m}$. The terms with
+$qk>2m$ vanish. Thus $H_{q,1,m}=-2H_{q,2,m}$ if $2m<3q$.
+
+For $q<m<3q/2$, let $H=H_{q,1,m}$,
+$A=C(1,2q,m)$, and $D=C(2,q,m)$. These admit the
+[finite evaluations](MandelbrotArea/RadialSumDeformTrace.lean)
+$$
+ H=\frac{m}{(-2)^{q-1}}U_{m-q,q-1},\qquad
+ A=(-1)^m 4^{-q}\binom m{2q-m},\qquad
+ D=(-1)^{m+q}4^{-q}\binom mq,
+$$
+where the polynomial $U$ is given in the Laurent diagonal
+section below. The only other contributing traces are
+$C(q,2,m)=-H/2-A$ and $C(2q,1,m)=H/2-D$.
+Combining them, [excess and finite_response](MandelbrotArea/RadialSumDeformExcess.lean)
+give
+$$
+ T_q(X^{m-1})=\frac{30q^2 c(q)}{\pi m}
+  \left[\frac{H^2}{q^4}
+   +\frac{H^2/2+H(6A/5-4D/5)}{q^8}\right].
+$$
+The [pole numerator](MandelbrotArea/RadialSumDeformNumerator.lean)
+satisfies $N_r(1)=(-1)^{r-1}$ for every $r\ge1$ in the notation of the
+Laurent diagonal section below. This follows by reducing the recurrence
+for the cleared numerator modulo $1-t$, since $A_1(t)=t^2$.
+Consequently the [leading term](MandelbrotArea/RadialSumDeformModel.lean)
+of $U_{r,q-1}$ is $(-1)^r q^{r-1}/(2r!)$ for each fixed $r>0$.
+For all $r\ge0$ the [fixed offset limit](MandelbrotArea/RadialSumDeformBand.lean) is
+$$
+ \lim_{q\to\infty,\ q\ {\rm prime}}
+ \frac{\pi q^3 4^q}{30q^{2r}}T_q(X^{q+r-1})
+   =\begin{cases}-1&r=0,\\1/(r!)^2&r>0.\end{cases}
+$$
+These are finite evaluations beyond the growing zero range.
+They do not yet determine the response to $I$.
 
 ### A single critical orbit calculation with finite polynomial tests
 
