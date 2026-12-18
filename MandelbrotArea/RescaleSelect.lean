@@ -90,11 +90,11 @@ public lemma rootCost_one (b : 144 ≤ B) : 1 ≤ rootCost B := by
   unfold rootCost
   linarith only [one_le_pow₀ t (n:=2)]
 
-public theorem NearPair.centered (b : 144 ≤ B)
-    (v : NearPair c n K (rootCost B)) :
-    ∃ w, (quad c)^[n] w = 0 ∧ (∀ z ∈ zeros c n, dist w c ≤ (K+1)*dist z c) ∧
+public theorem PairAt.centered (b : 144 ≤ B)
+    (v : PairAt c n K (rootCost B) d A x y) :
+    ∃ w ∈ ball x (d/A), (quad c)^[n] w = 0 ∧ (∀ z ∈ zeros c n, dist w c ≤ (K+1)*dist z c) ∧
       ∃ v L, Window c n w v L (width B) (1/192) := by
-  obtain ⟨d,A,x,y,p,e,u,z,l,f,g,j,k⟩ := v
+  obtain ⟨p,e,u,z,l,f,g,j,k⟩ := v
   have t := one_pos.trans_le e
   have w : ∀ i < n, ∀ z ∈ ball x (d/A), (quad c)^[i] z ≠ 0 := by
     intro i h z q r
@@ -108,11 +108,19 @@ public theorem NearPair.centered (b : 144 ≤ B)
     rw [lt_div_iff₀ t];linarith only [k]
   obtain ⟨w',m',Z,v',W⟩ := exact_window z g j w (by norm_num : (0:ℝ) < 1/192)
     (zero_lt_one.trans_le h) (by linarith : 1 ≤ 576*width B) (by linarith) (by linarith) Q
-  refine ⟨w',Z,?_,v',W⟩
+  refine ⟨w',m',Z,?_,v',W⟩
   intro a o
   have b' := (mem_ball.mp m').le.trans (div_le_self p.le e)
   have NN : 0 ≤ K := nonneg_of_mul_nonneg_left (dist_nonneg.trans l) p
   linarith only [dist_triangle w' x c,b',l,u _ o,mul_le_mul_of_nonneg_left (u _ o) NN]
+
+public theorem NearPair.centered (b : 144 ≤ B)
+    (v : NearPair c n K (rootCost B)) :
+    ∃ w, (quad c)^[n] w = 0 ∧ (∀ z ∈ zeros c n, dist w c ≤ (K+1)*dist z c) ∧
+      ∃ v L, Window c n w v L (width B) (1/192) := by
+  obtain ⟨d,A,x,y,t⟩ := v
+  obtain ⟨w,_,z,v⟩ := t.centered b
+  exact ⟨w,z,v⟩
 
 end
 end MandelbrotArea.Periods.Renorm.Visits.Rescaling

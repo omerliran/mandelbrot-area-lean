@@ -45,11 +45,11 @@ public lemma lengthScale_large (b : 100000 ≤ B) : 144 ≤ lengthScale B := by
   unfold lengthScale
   nlinarith only [b,Real.exp_pos (10^9*Real.log B)]
 
-public theorem NearPair.two (s : c ∈ exceptional) (b : 100000 ≤ B)
-    (u : 2*(K+1)+1 ≤ (2*B^2)^2) (t : NearPair c n K (rootCost (lengthScale B))) :
-    ∃ w i j l, (∀ y ∈ zeros c n, dist w c ≤ (K+1)*dist y c) ∧
-      Two c w n B i j l := by
-  obtain ⟨w,z,o,v,L,h⟩ := t.centered (lengthScale_large b)
+public theorem Window.long_two (s : c ∈ exceptional) (b : 100000 ≤ B)
+    (u : 2*K+1 ≤ (2*B^2)^2) (z : (quad c)^[n] w = 0)
+    (o : ∀ y ∈ zeros c n, dist w c ≤ K*dist y c)
+    (h : Window c n w v L (width (lengthScale B)) (1/192)) :
+    ∃ i j l, Two c w n B i j l := by
   have g : 2*B^2 ≤ lengthScale B := le_add_of_nonneg_right (Real.exp_pos _).le
   have d : 1 ≤ 2*B^2 := by nlinarith only [b]
   have m : 6*Real.log (2*B^2)+36*π < width (lengthScale B) := by
@@ -62,7 +62,14 @@ public theorem NearPair.two (s : c ∈ exceptional) (b : 100000 ≤ B)
     rw [Real.log_exp] at e
     unfold width
     linarith only [e,Real.log_nonneg (d.trans g),Real.pi_pos]
-  obtain ⟨i,j,l,f⟩ := h.two s z b (by norm_num) k m o u
+  exact h.two s z b (by norm_num) k m o u
+
+public theorem NearPair.two (s : c ∈ exceptional) (b : 100000 ≤ B)
+    (u : 2*(K+1)+1 ≤ (2*B^2)^2) (t : NearPair c n K (rootCost (lengthScale B))) :
+    ∃ w i j l, (∀ y ∈ zeros c n, dist w c ≤ (K+1)*dist y c) ∧
+      Two c w n B i j l := by
+  obtain ⟨w,z,o,v,L,h⟩ := t.centered (lengthScale_large b)
+  obtain ⟨i,j,l,f⟩ := h.long_two s b u z o
   exact ⟨w,i,j,l,o,f⟩
 
 /-- Every late gain with controlled derivative has two ordered short

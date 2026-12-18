@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RescaleCritical
+import MandelbrotArea.RescaleSplit
+import MandelbrotArea.RescaleSparse
+import MandelbrotArea.RimReturnGapReturn
+import MandelbrotArea.SurgeryHorizonCoverage
+import MandelbrotArea.RadialSumPairHypergeometric
+import MandelbrotArea.RadialSumPairComplete
+import MandelbrotArea.RadialSumPairCritical
 import MandelbrotArea.RescaleRatio
 import MandelbrotArea.RimReturnBarrier
 import MandelbrotArea.RimReturnBoundary
@@ -73,6 +81,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.Rescaling.critical_trace
+#check Periods.Renorm.Visits.Rescaling.divides
+#check Periods.Renorm.Visits.Rescaling.repeated_coverage
+#check Periods.Renorm.Visits.Rescaling.disk_clear
+#check Periods.Renorm.Visits.Rescaling.two_minima
+#check Periods.Renorm.Visits.Rescaling.TwoMinima.first
+#check Periods.Renorm.Visits.Rescaling.TwoMinima.split
+#check Periods.Renorm.Visits.Rescaling.early_collision
+#check Periods.Renorm.Visits.Rescaling.separated_coverage
+#check Periods.Ramified.Landing.FullPull.Gap.entry_inverse
+#check Periods.Ramified.Landing.FullPull.Gap.first_return
+#check Periods.Surgery.Horizon.center
+#check Periods.Surgery.Horizon.coverage
+#check Periods.RadialSum.TracePair.Means.critical_mean
+#check Periods.RadialSum.TracePair.Means.period_error
+#check Periods.RadialSum.TracePair.Means.full_not_hypergeometric
+#check Periods.RadialSum.TracePair.Means.diagonal_not_hypergeometric
 #check Periods.Renorm.Visits.Rescaling.NearPair.centered
 #check Periods.Renorm.Visits.Rescaling.Terminal.isolated
 #check Periods.Renorm.Visits.Rescaling.ordered
@@ -168,6 +193,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.Rescaling.critical_trace
+#print axioms Periods.Renorm.Visits.Rescaling.divides
+#print axioms Periods.Renorm.Visits.Rescaling.repeated_coverage
+#print axioms Periods.Renorm.Visits.Rescaling.disk_clear
+#print axioms Periods.Renorm.Visits.Rescaling.two_minima
+#print axioms Periods.Renorm.Visits.Rescaling.TwoMinima.first
+#print axioms Periods.Renorm.Visits.Rescaling.TwoMinima.split
+#print axioms Periods.Renorm.Visits.Rescaling.early_collision
+#print axioms Periods.Renorm.Visits.Rescaling.separated_coverage
+#print axioms Periods.Ramified.Landing.FullPull.Gap.entry_inverse
+#print axioms Periods.Ramified.Landing.FullPull.Gap.first_return
+#print axioms Periods.Surgery.Horizon.center
+#print axioms Periods.Surgery.Horizon.coverage
+#print axioms Periods.RadialSum.TracePair.Means.critical_mean
+#print axioms Periods.RadialSum.TracePair.Means.period_error
+#print axioms Periods.RadialSum.TracePair.Means.full_not_hypergeometric
+#print axioms Periods.RadialSum.TracePair.Means.diagonal_not_hypergeometric
 #print axioms Periods.Renorm.Visits.Rescaling.NearPair.centered
 #print axioms Periods.Renorm.Visits.Rescaling.Terminal.isolated
 #print axioms Periods.Renorm.Visits.Rescaling.ordered

@@ -22,6 +22,10 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Transfer to the critical orbit](Rescaling.md#transfer-to-the-critical-orbit) forces the index of any sufficiently late fixed gain at bounded derivative, increased by one, to be divisible by every fixed renormalization period if coverage fails. [Two minima](Rescaling.md#two-minima-and-a-derivative-test) then force either a deep return or a close approach to the first third of the critical orbit at derivative records.
+* [First entry](MandelbrotArea/RimReturnGapInverse.lean) gives an inverse disk and a derivative estimate in terms of the landing depth. [Horizon.center](MandelbrotArea/SurgeryHorizonPeriod.lean) bounds the first nearby center period using the multiplier of a nearby attracting parameter.
+* [Moment ratios](MandelbrotArea/RadialSumPairHypergeometric.lean) of the full and diagonal moment sequences cannot eventually be rational functions of the index. This rules out direct ordinary hypergeometric formulas for those sequences. The value of the radial sum is still open.
+
 * [Two ordered returns](Rescaling.md#two-ordered-returns-from-a-genuine-root) gives a genuine preimage of zero at the last step. At late bounded-derivative times with fixed gain, failure of coverage would force a long return followed by a strictly shorter one. The [ratio](MandelbrotArea/RescaleRatio.lean) becomes arbitrarily large if the derivative for the shorter return stays bounded.
 * [Separating paths](MandelbrotArea/RimReturnBarrier.lean) forces preimages near paths at a small derivative. [Approach.dichotomy](MandelbrotArea/SurgeryApproachDichotomy.lean) locates points in attracting components distinct from their centers under the stated hypotheses.
 * [Rational moments](RadialSum.md#removing-the-algebraic-centers) express the total attracting area divided by $\pi$ as a limit of ratios of rational numbers minus one. [Arithmetic.radial_ratio](MandelbrotArea/RadialSumPairMethod.lean) gives the unweighted sum. The limit remains unevaluated.

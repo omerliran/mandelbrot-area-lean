@@ -16,6 +16,73 @@ $$
 $$
 [FullPull](FullPull.md) explains why this case matters to the coverage problem.
 
+**An unconditional first-entry estimate.** The following statements
+require only `NoShort c n`, the absence of an attracting cycle through
+the indicated duration. Put $E=\exp(1024\cdot10^{23})$.
+For $y=f^n(x)$ with $n>0$, assume $|f^j(x)|\ge R>0$ for $0\le j<n$
+and $|y|<R$. Then there is an analytic inverse of $f^n$ through $x$
+over the disk $B(y,(R-|y|)/(4E))$, and
+$
+ R-|y| \le 16 E |x|\, |(f^n)'(x)|.
+$
+See [`Gap.entry_inverse` and `Gap.entry_derivative`](MandelbrotArea/RimReturnGapInverse.lean).
+This depends on the depth of entry and is uniform in the duration,
+including when the critical orbit has many visits near the target.
+
+For a **return** starting with $|x|\le R$, put $y=f^{n+1}(x)$, assume
+$|y|<R$ and $|f^j(x)|\ge R$ for $0<j<n+1$. Under `NoShort c (n+1)`,
+[`Gap.first_return`](MandelbrotArea/RimReturnGapReturn.lean) gives
+$
+ R-|y|\le36 E R^2 |(f^n)'(f(x))|,\qquad
+ |x|(R-|y|)\le18 E R^2 |(f^{n+1})'(x)|.
+$
+In the inverse and return statements one can replace $R-|y|$ by
+**any** $d>0$ with $|y|+d\le 2R$ and $|f^j(x)-y|\ge d$ at each
+of the indices tested for $|f^j(x)|\ge R$. This permits $|y|\ge R$.
+See `Gap.inverse` and `Gap.travel` in the same files.
+
+### Two cuts in the inverse construction
+
+1. Start with $g_0(v)=y+dv$. Keep univalent disks $g_i$ with
+   $g_i(0)=f^{n-i}(x)$ and $f^i g_i$ univalent into $B(y,d)$.
+   Before the next square root, cut off $y$ if present and $i>0$,
+   then cut off $c$ if present. This
+   [preserves](MandelbrotArea/RimReturnGapLift.lean)
+   the property that every strictly intermediate image of $g_i$
+   misses $y$.
+2. Keep separate records at $y$ and $c$. Within each record, every
+   disk omits the centers of all the other disks. In the direction
+   $i<j$, the center of $g_j$ lands outside $B(y,d)$ under $f^i$.
+   For $j<i$ its center would force $f^j g_i$ to contain $y$.
+   For $j=0$ this is excluded in the record at $c$ by making the cut
+   at $y$ first. See [`Route.misses`](MandelbrotArea/RimReturnGapRoute.lean).
+3. At either cut, write $g_i(v)$ for the encountered point. Then
+   $|v|\ge1/128$. For a cut at $y$, the center is at distance at
+   least $d$ and the chart omits some point within $2d$ of $y$.
+   Otherwise $f^i$ would trap the disk. For a cut at $c$, the center
+   is at distance at least $R^2$ since the next marked preimage
+   has modulus at least $R$. There is an omitted point within $8R^2$
+   of $c$ since $f^{i+1}$ maps the chart into $B(c,4R^2)$.
+   Apply [distortion](MandelbrotArea/RimReturnGapTrap.lean).
+4. Apply the [two-sided packing construction](CuspPacking.md)
+   to each record, using the full area of the lifting disk.
+   [`Gap.mass`](MandelbrotArea/RimReturnGapMass.lean) gives
+   $\sum(1-|v|)^2\le10^{23}$ for each record, including deep cuts.
+   Each cut retains a fraction at least $\exp(-512(1-|v|)^2)$
+   of the derivative. Use the round cut for $|v|\ge1/2$ and the
+   dilation $z\mapsto vz$ otherwise. The
+   [two estimates](MandelbrotArea/RimReturnGapCut.lean)
+   [multiply](MandelbrotArea/RimReturnGapCost.lean) to give
+   $|(f^n g_n)'(0)|\ge d/E$. Koebe's quarter theorem supplies the
+   inverse. When $n>0$ its image omits zero, so the quarter theorem
+   again gives the entry derivative bound.
+5. For the return estimate apply the construction starting at $f(x)$.
+   The final chart still omits a point within $8R^2$ of $c$ by the
+   same trapping argument. Its derivative at zero is at most $36R^2$
+   by the quarter theorem, which gives the two return inequalities.
+
+### Results assuming `Missing c`
+
 **An inverse on almost the entire disk.** Assume `Missing c`. For fixed
 $\kappa>0$ and $0<r<1$, all sufficiently small $L>0$ satisfy the
 following estimate simultaneously for all $i\ge0$ and $x\in\mathbb C$.
@@ -536,6 +603,56 @@ to $D$ inside the image of a fixed larger compact subdisk.
 By [`Barrier.trap`](MandelbrotArea/RimReturnBarrierChart.lean),
 $f^{n+1}$ would map this disk strictly inside itself, giving an
 attracting cycle.
+
+### Both small and large derivatives
+
+Keep $D=|P_n|^2$, write $A=D_{n+1}$ for the slope, and let
+$K=2\cdot 10^{121}$. The same return gives a logarithmic bound
+for preimages at large slope. By
+[`Barrier.fast`](MandelbrotArea/RimReturnBarrierLog.lean)
+some $f^j(z)=0$ with $j\le2n+1$ satisfies **both**
+$
+ |z-c|\le K D,\qquad
+ A|z-c|\le1056 D\big(\log K+\log(1+A)+12\big).
+$
+Indeed take the preimage $y$ with $|y-c|\le K D$ at depth $m\le n$.
+Let $r$ be the least $|z-c|$ through depth $m+n+1$. On $B(c,r)$,
+$(f^{n+1}-c)/(y-c)$ omits $0,1$. Its logarithmic derivative at
+$c$ in modulus is $A/D$, so Schottky gives
+$r A\le1056 D(|\log(D/|y-c|)|+12)$.
+If $D\le A|y-c|$ use $1/K\le D/|y-c|\le A$.
+Otherwise $r A<D$ already. In particular
+[`Barrier.band`](MandelbrotArea/RimReturnBarrierBand.lean)
+bounds $A$ above and away from zero when **one** of the
+corridors above is clear through depth $2n+1$ at fixed relative width.
+
+Here are two consequences for the positions of the preimages.
+
+* For any $\eta>0$, if $A$ lies outside a fixed compact subinterval of
+  $(0,\infty)$ depending on $\eta$, then there is a preimage by
+  depth $2n+1$ within $(1+\eta)D$ of **both** $c$ and $P_{n+1}$.
+  See [`Barrier.extreme`](MandelbrotArea/RimReturnBarrierMany.lean).
+  For small $A$ take the straight segment as the corridor.
+  For large $A$ there is a preimage in $B(c,\eta D)$.
+* Fix $\epsilon>0$ and any positive integer $N$. For sufficiently small
+  $A$, if no preimage through depth $2n+1$ lies within $\epsilon D$
+  of either endpoint, then
+  [`Barrier.many`](MandelbrotArea/RimReturnBarrierMany.lean)
+  supplies $N$ preimages by that depth, with pairwise distances greater
+  than $2\eta D$, each within $(1+\eta)D$ of both endpoints.
+  Here $\eta=\min\{\epsilon/2,\epsilon^2/(128(N+1))\}$.
+  Normalize the endpoints to 0 and 1. Use the
+  [arcs](MandelbrotArea/RimReturnBarrierArcs.lean)
+  $u+i t u(1-u)$ for $0\le u\le1$ and $t=j/(N+1)$, $0\le j<N$.
+  For the points of the arcs supplied by the corridor estimate,
+  $u,1-u\ge\epsilon/4$. Comparing real and imaginary parts gives
+  [separation](MandelbrotArea/RimReturnBarrierSpread.lean)
+  at least $4\eta$ between points on different arcs. Each preimage
+  lies within $\eta$ of its arc point.
+
+The many-point estimate leaves open what happens when a preimage
+approaches an endpoint. The clearance tests by themselves do not
+give a comparable landing.
 
 ## What is still needed for coverage
 

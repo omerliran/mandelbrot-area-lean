@@ -49,18 +49,24 @@ public lemma marks_zero (h : x ∈ marks c n R r) (p : 0 < R) :
 
 /-- Two distinct terminal zeros, one with a buffer from every
 earlier zero and with parameter distance on the minimum scale. -/
-@[expose] public def NearPair (c : ℂ) (n : ℕ) (K M : ℝ) :=
-  ∃ (d A : ℝ) (x y : ℂ), 0 < d ∧ 1 ≤ A ∧
+@[expose] public def PairAt (c : ℂ) (n : ℕ) (K M d A : ℝ) (x y : ℂ) :=
+  0 < d ∧ 1 ≤ A ∧
     (∀ z ∈ zeros c n, d ≤ dist z c) ∧
     (quad c)^[n] x = 0 ∧ dist x c ≤ K*d ∧
     (∀ z, Earlier c n z → dist c z ≤ A * dist x z) ∧
     (quad c)^[n] y = 0 ∧ y ≠ x ∧ M*A*dist y x < d
 
-public theorem count_or_pair (L : ℝ) :
+@[expose] public def NearPair (c : ℂ) (n : ℕ) (K M : ℝ) :=
+  ∃ d A x y, PairAt c n K M d A x y
+
+@[expose] public def MarkedPair (c : ℂ) (n : ℕ) (K M R r : ℝ) :=
+  ∃ d A x y, x ∈ marks c n R r ∧ PairAt c n K M d A x y
+
+public theorem count_or_marked (L : ℝ) :
     ∃ K : ℝ, 1 ≤ K ∧ ∀ M : ℝ, 0 < M → ∃ q : ℕ,
       ∀ {c : ℂ} {R D r : ℝ} {n : ℕ}, c ∈ exceptional →
         0 < D → 0 < r → r + 6*D ≤ R → r ≤ D*L →
-        clear c R n → clear c (2*D) (n+1) → ¬ NearPair c n K M → Few c r n q := by
+        clear c R n → clear c (2*D) (n+1) → ¬ MarkedPair c n K M R r → Few c r n q := by
   classical
   obtain ⟨K,a,loc⟩ := Contacts.locate L
   obtain ⟨A,b,buff⟩ := buffer L
@@ -86,7 +92,7 @@ public theorem count_or_pair (L : ℝ) :
     by_contra! bad
     rw [show η = (M*A)⁻¹ from rfl,lt_inv_mul_iff₀ (by positivity)] at bad
     apply z
-    refine ⟨_,_,y,x,r',b,low,marks_zero j o,near y j,?_,marks_zero i o,a',bad⟩
+    refine ⟨_,_,y,x,j,r',b,low,marks_zero j o,near y j,?_,marks_zero i o,a',bad⟩
     obtain ⟨Y,m,rfl,x,j,h⟩ := j
     exact fun _ q ↦ buff d p l g t m (ball_subset_closedBall j) h q
   let I := f.toFinset
@@ -99,6 +105,20 @@ public theorem count_or_pair (L : ℝ) :
     (fun m x i a ↦ f.mem_toFinset.mpr ⟨_,m,rfl,x,i,a⟩)
   obtain ⟨J,o,y⟩ := hh.level
   exact ⟨hh.free,J,o.trans (Nat.mul_le_mul_right j card),y⟩
+
+public theorem count_or_pair (L : ℝ) :
+    ∃ K : ℝ, 1 ≤ K ∧ ∀ M : ℝ, 0 < M → ∃ q : ℕ,
+      ∀ {c : ℂ} {R D r : ℝ} {n : ℕ}, c ∈ exceptional →
+        0 < D → 0 < r → r + 6*D ≤ R → r ≤ D*L →
+        clear c R n → clear c (2*D) (n+1) → ¬ NearPair c n K M → Few c r n q := by
+  obtain ⟨K,v,h⟩ := count_or_marked L
+  refine ⟨K,v,fun M p ↦ ?_⟩
+  obtain ⟨q,u⟩ := h M p
+  refine ⟨q,?_⟩
+  intro c R D r n s d a l m t g e
+  apply u s d a l m t g
+  rintro ⟨u,k,x,y,_,v⟩
+  exact e ⟨u,k,x,y,v⟩
 
 public theorem bounded_marks (L : ℝ) :
     ∃ K : ℝ, 1 ≤ K ∧ ∀ B : ℝ, 144 ≤ B → ∀ k : ℕ, ∃ q : ℕ,

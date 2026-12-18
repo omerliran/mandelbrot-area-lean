@@ -252,3 +252,99 @@ intervening iterates using short arcs on an outer circle followed by
 the maximum principle. The [final transition](MandelbrotArea/RescaleLast.lean)
 and [terminal disk](MandelbrotArea/RescaleEndpoint.lean) then give
 [Window.two](MandelbrotArea/RescaleTwo.lean).
+
+## Transfer to the critical orbit
+
+Fix a gain threshold $\delta>0$ and a derivative bound $A>0$. Throughout
+this section suppose $c\in M$ has no attracting cycle and fails
+`Ample`. The conclusions apply at **all sufficiently late** $n$ with
+$g_n\ge\delta$ and $E_n\le A$. Whether there are arbitrarily late
+such $n$ is still open in the infinitely renormalizable case.
+
+[Transport](MandelbrotArea/RescaleTransfer.lean) compares the critical
+orbit with the orbit of a nearby point $w$ supplied by rescaling.
+For $i+1+q<n$, let $f^q(y)=0$. Set $s_i=|f^i(w)|^2$. Each of
+$$
+ |P_i|^2\le K|y-c|,\qquad |y-c|\le K|P_i|^2
+$$
+implies the corresponding inequality with $s_i$ replacing $|P_i|^2$
+and a larger constant depending only on $K\ge1$ and $\delta$.
+To see this, continue the preimage $y$ as $Y(t)$ in the parameter disk
+free of earlier centers. For a continued terminal preimage $G(t)$
+consider
+$$
+ \frac{f_t^i(G(t))^2}{Y(t)-t}.
+$$
+This omits zero and one. The same holds with $G(t)=t$. At a contact
+the two expressions coincide. Use Schottky's theorem along the two
+paths to and from the contact and once more in the dynamical plane.
+The strict inequality $i+1+q<n$ is essential.
+
+[Critical traces](MandelbrotArea/RescaleCritical.lean) of any prescribed
+finite length now occur at the original critical value. At each
+[transition](MandelbrotArea/RescaleRealized.lean) $i<j<n$, with
+$q=j-i-1$, we have, for arbitrary fixed $K\ge144$,
+$$
+ K|P_i|^2<|P_j|^2,\quad K E_i\le E_j,\quad K|P_q|\le |P_j|.
+$$
+The map $f^q$ is univalent on $B(c,K|P_i|^2)$ with a zero inside
+$B(c,|P_i|^2/K)$. The statement quantifies over $K$ and the length
+before choosing the threshold on $n$.
+
+For an infinitely renormalizable $c$, every fixed renormalization
+period [divides](MandelbrotArea/RescaleDivides.lean) $n+1$ at these
+times. Indeed, $P_j$ and $P_\ell$ in the terminal pair are close to
+zero and hence have the central label. Their return times sum to
+$n+1$. Consequently [sparse](MandelbrotArea/RescaleSparse.lean)
+allows **at most one** gain of size $\delta$ or more in any fixed
+length block starting at a sufficiently late time with $E_n\le A$.
+The other derivatives in the block are bounded by repeated
+multiplication by four.
+
+## Two minima and a derivative test
+
+Under the same hypotheses, fix $K\ge1$. In
+[two_minima](MandelbrotArea/RescaleSuffix.lean), there are $i<j<n$
+and $0<\ell<q<i$, where $q=j-i-1$ and $n=j+1+\ell$, such that
+$$
+ K|P_i|\le |P_m|\quad(i<m<n),\qquad
+ K|P_j|\le |P_m|\quad(j<m<n).
+$$
+Both statements exclude the endpoint $n$. In addition
+$10^{126} K^2 E_i\le E_j$.
+
+For the intervening iterates, the key is [disk clearance](MandelbrotArea/RescaleFree.lean).
+If the preimages of zero of depths below $q$ have distance at least
+$10^{126}r^2$ from $c$, then $|f^h(x)|\ge r$ for $h<q$, $|x-c|\le r^2$.
+Indeed, all earlier critical values have modulus at least $32r$ by
+[the earlier preimage estimate](MandelbrotArea/CuspMultiplier.lean).
+If $|f^h(x)|<r$, pull back a disk of radius $16r$ about that value.
+Its image misses $c$. The quarter theorem bounds the slope of the
+inverse in unit disk coordinates by $4r^2$. The inverse at zero now
+produces a forbidden preimage within $2r^2$ of $c$.
+
+There is some $m\le\ell$ with $3(m+1)<n+1$ satisfying
+$$
+ 32K|P_i|\le |P_m|,\qquad
+ |P_m-P_n|\,|D_i|\le 6|P_i|\,|D_n|.
+$$
+For this [comparison](MandelbrotArea/RescaleShadow.lean), univalent
+growth across the first transition gives $|P_j|^2 E_i\le 3|P_i|^2 E_j$.
+An inverse centered at $P_n$ through $P_{j+1}$ can be continued up
+to distance $\min_{m\le\ell}|P_m-P_n|$. Its image misses $c$, so
+the quarter theorem and the chain rule give the desired bound.
+
+The [two derivative indices](MandelbrotArea/RescaleSplit.lean)
+give different conclusions.
+
+* If $|D_n|\le C|D_h|$ for all $h\le n$, then
+  $K|P_m-P_n|\le C|P_m|$. Uniform relative separation from the first
+  third at arbitrarily late such gains suffices for coverage.
+* If $E_n\le C|D_h|$ for all $h\le n+1$, then either
+  $K|P_n|\le C|P_i|$ or both $16K|P_i|\le |P_n|$ and
+  $K|P_m-P_n|\le C|P_i|$.
+
+The [frequent record theorem](MandelbrotArea/CubicRecord.lean)
+supplies records at arbitrarily late indices. Establishing the gain
+at the required indices and excluding the permitted close approaches
+remain separate problems.

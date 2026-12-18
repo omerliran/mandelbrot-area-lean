@@ -1097,6 +1097,151 @@ It remains to control the frequency of large local sums and
 how quickly the period ratios of these contacts can grow relative
 to the number of distinct components.
 
+## Satellite centers forced by multiplier access
+
+Write $\tau=1-|z|$ and $x=g_G(z)$. Suppose $c\notin H$ and
+$32\le \tau k_G$. For each unit angle $a$, there is a primitive dyadic
+root $w$ of order $q$ with $8<q\tau\le16$ and $|w-a|\le\tau$
+by [`Attach.angle`](MandelbrotArea/SurgeryAttachAngle.lean).
+The corresponding [satellite](MandelbrotArea/AllSatellites.lean)
+$V$ has period $q p_G\le n$ and $32 k_V>\tau k_G$.
+The following two tests give actual locations of its center.
+
+* [`Attach.child`](MandelbrotArea/SurgeryAttachChild.lean) gives
+  $d_V\le64|x-c|$ if some unit angle $a$ within $2\tau$ of $z$
+  has a regular inverse multiplier arc of radius at least $4\tau$.
+  Interior disk inclusion bounds $\tau |g'_G(a)|$ by $8|x-c|$.
+  A [speed estimate](MandelbrotArea/SurgeryAttachCenter.lean)
+  controls both the shift to the root and the distance from the
+  root to the satellite center.
+* [`Fringe.satellite`](MandelbrotArea/SurgeryFringeWidth.lean)
+  gives $d_V\le331776R$ if $|x-c|\le R$, $R>0$, $|c|\le2$
+  and there is a multiplier collar of width
+  $r\ge8\tau(1+|\log R|)$. This uses only the analytic extension
+  and boundedness in `Collar`. On $|u|=1-\tau/2$
+  [shifted Koebe distortion](MandelbrotArea/SurgeryFringeStretch.lean)
+  gives $|g_G(u)-c|\tau^4\le1024 R|u-z|^4$. Apply the maximum principle
+  on the annulus up to $1+r$ to
+  $(g_G(u)-c)(\tau/(u-z))^4u^{-N}$ with $N=\lfloor1/(2\tau)\rfloor$.
+  [`Fringe.extension`](MandelbrotArea/SurgeryFringeSpread.lean)
+  controls all $1\le |u|\le 1+\tau$, $|u-z|\le3\tau$ in this collar,
+  including the parent multiplier at the satellite center obtained by
+  [`Fringe.child`](MandelbrotArea/SurgeryFringeChild.lean).
+
+Enlarge the local logarithmic sum to all centers of period through $n$
+within $331776Ld$ of $c$. With budget $Ak_F$ as above,
+[`Fringe.contact_or_mark`](MandelbrotArea/SurgeryFringeContact.lean)
+forces $dJ_F\le C\exp(529\cdot10^7 A)$ or a mark with
+$$
+ d_G>331776Ld,\quad |x-c|\le Ld,\quad
+ \tau k_G>2\cdot10^7 LAk_F.
+$$
+Such a mark fails both tests for $R=Ld$. Otherwise the satellite
+alone breaks the budget. [`Fringe.obstruction`](MandelbrotArea/SurgeryFringeCoverage.lean)
+preserves the earlier arbitrarily large period ratio in the failure case.
+No uniform bound on the width of collars of the obstructing components
+has been assumed or obtained.
+
+## A center near every off-center mark, without a collar hypothesis
+
+Let $c\notin H$ and $x=g_G(z)$ with $|z|<1$ and $|x-c|\le R$, $R>0$.
+Put $\tau=1-|z|$. The following statement is unconditional.
+[`Horizon.center`](MandelbrotArea/SurgeryHorizonPeriod.lean) finds
+a center $a_F$ of least period in the closed disk of radius $200000001R$
+about $c$, and proves
+$$
+ p_F\tau\le6002(1+\log p_F)p_G.
+$$
+The same inequality holds for every earliest center. The construction
+uses no assumptions on regular access arcs, analytic extension widths,
+straightening, or orbit itineraries.
+
+### Where the period bound comes from
+
+Write $P_j(t)=f_t^j(t)$ and $D_j(t)=(f_t^j)'(t)$.
+If $1/32\le |z|$ and all parameters in $B(x,r)$ have
+$P_j(t)\ne0$ for $j<N$, with $|c-x|\le r/200000000$,
+[`Horizon.budget`](MandelbrotArea/SurgeryHorizonBudget.lean) gives
+$$
+ \lfloor N/p_G\rfloor \tau\le6001(1+\log(N+1)).
+$$
+Take $r=200000000R$ and $N=p_F-1$. Existence of a center follows
+by letting $N$ grow if this disk contains none. For smaller multiplier
+norm the center of $G$ itself is within $2R$ of $c$.
+
+Here are the main steps in the proof of the budget.
+
+1. [`Horizon.anchor`](MandelbrotArea/SurgeryHorizonAnchor.lean) produces
+   a point $y$ in the dynamical plane of $x$ with
+   $f_x^{p_G-1}(y)=0$. With $B=(32/\tau)^7$, any full return
+   $m=kp_G$ and any precritical point $u$ at any depth satisfy
+   $|y-x|\le B|u-x|$ and $|P_m(x)-x|\le B|y-x|$.
+   To obtain $y$, use the [basin pullback charts](MandelbrotArea/BasinLimit.lean)
+   with slack $\tau^2/256$. The coordinate transition $g$ maps the disk
+   to itself and sends $w^2$ to $w$, where
+   $1/64\le|w|\le1-\tau/2$. Its
+   [normalized derivative](MandelbrotArea/SurgeryHorizonGain.lean)
+   at $w^2$ is at least $(1+\tau^2/256)^{-1}$.
+   After recentering and shrinking the source by $1-\tau^2/256$,
+   omission of zero would allow a square root, contradicting Schwarz-Pick.
+   Thus there is a [zero of the transition](MandelbrotArea/SurgeryHorizonPreimage.lean)
+   at disk depth at least $\tau^3/4096$. Its image in the critical
+   value chart is $y$. Conversely every full return fixes $w^2$ in this
+   chart. Schwarz-Pick implies that the disk $|v|<\tau/512$
+   [avoids precritical points at every depth](MandelbrotArea/SurgeryHorizonAvoid.lean).
+   Koebe growth and the quarter theorem now give the ratios.
+2. For $m>0$ and $m+p_G\le N$, continue $y$ and all precritical points
+   of depth through $m+p_G-1$ over $B(x,r)$ by
+   [`Punctures.extend`](MandelbrotArea/MovingZeros.lean).
+   Distinct branches stay distinct and all avoid the diagonal.
+   Both $(y(t)-t)/(u(t)-t)$ for distinct branches and
+   $(P_m(t)-t)/(y(t)-t)$ omit zero and one. For the second ratio,
+   equality at one forces $P_{m+p_G-1}(t)=0$.
+   [`Horizon.transport`](MandelbrotArea/SurgeryHorizonTransport.lean)
+   bounds both by $3B^2$ on $B(x,r/10^8)$ via Schottky.
+3. In the dynamical plane at each such $t$, the disk centered at $t$
+   of radius $|y(t)-t|/(3B^2)$ avoids all those preimages. Thus
+   $f_t^m$ omits both $t$ and $y(t)$ there. A second Schottky estimate,
+   now for this iterate in its spatial variable, gives
+   [`Horizon.uniform`](MandelbrotArea/SurgeryHorizonIterate.lean),
+   $|D_m(t)|\le13728(3B^2)^3$ on the parameter disk.
+4. As $D_m$ is nonzero there,
+   [Harnack comparison](MandelbrotArea/SurgeryHorizonHarnack.lean)
+   with $|D_m(c)|\ge(m+1)^{-3}$ yields
+   $-\log|D_m(x)|\le9\log(m+1)+12(9+\log B)$.
+   At $x$ the [full-cycle estimate](MandelbrotArea/SurgeryHorizonDecay.lean)
+   gives $|D_m(x)|\le128(m+1)^2|z|^k$
+   if $2(m+1)\tau\ge1$. Otherwise $k\tau\le1$ immediately.
+   Take $k=\lfloor N/p_G\rfloor-1$ when that is positive.
+
+### A local criterion using just center periods and positions
+
+Let $D=d_F$ for a candidate center $F$ through period $n$,
+$L\ge4$, $A\ge1$, and $k_F=\lfloor n/p_F\rfloor$.
+Suppose the record condition holds with $C\ge1$,
+$\log((n+1)^3 C)\le LAk_F$, and
+$$
+ \sum_{p_J\le n,\ d_J\le2LD} k_J\log(1+D/d_J)\le A k_F.
+$$
+For an earliest center $E$ in $d_E\le200000001 LD$, suppose
+$(1+\log p_E)k_E\le LAk_F$. Then
+[`Horizon.contact` and `Horizon.chart`](MandelbrotArea/SurgeryHorizonGeometry.lean)
+give $DJ_F\le C\exp(529\cdot6002 A)$ and a parameter chart with
+radius $1/(4 C\exp(529\cdot6002 A))$ and cost $16\pi$.
+Indeed every interior mark of any component within $LD$ of $c$
+satisfies $k_G(1-|z|)\le12004(1+\log p_E)k_E$.
+This supplies the external estimate in `Crowd.Geometry`.
+
+For a convenient [nearest-center test](MandelbrotArea/SurgeryHorizonProfile.lean),
+take $F$ nearest and $L=\max(4,1+\log p_F,\log((n+1)^3 C)/k_F)$.
+Alongside the local sum require $p_F\le A p_J$ for all
+$d_J\le200000001 LD$. This suffices with $2A$ in the preceding test.
+[`Horizon.alternative`](MandelbrotArea/SurgeryHorizonCoverage.lean)
+shows that an infinitely renormalizable parameter has coverage or
+for every constant $A\ge1$ every sufficiently late derivative record
+fails one of these two center tests for every nearest center.
+The argument has yet to rule out either type of failure.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

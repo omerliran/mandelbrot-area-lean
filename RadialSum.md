@@ -461,6 +461,117 @@ prove the displayed quotient limit using only these inputs. The exact
 asymptotic quotient remains open. No uniform error bound in $n$ is
 proved here.
 
+### Exact means at the critical Taylor order
+
+A calculation at infinity gives a closed form for a family of complete
+sums over **every period separately**. Write
+$$
+ C(p,k,m)=\sum_{U:\,p(U)=p}[w^k]g_U(w)^m,\qquad p,k,m>0.
+$$
+Let $D_p$ in this paragraph denote the sum $N_{p/2}+N_{p/4}+\cdots$
+over the successive integer halvings of $p$. It is zero for odd $p$.
+The results [Means.above](MandelbrotArea/RadialSumPairAverages.lean)
+and [Means.critical_mean](MandelbrotArea/RadialSumPairCritical.lean)
+are
+$$
+ C(p,k,m)=
+ \begin{cases}
+ 0 & pk>2m,\\
+ (-4)^{-m} N_p & pk=2m,\ k\ {\rm even},\\
+ -(-4)^{-m} D_p & pk=2m,\ k\ {\rm odd}.
+ \end{cases}
+$$
+[PairInfinity](MandelbrotArea/RadialSumPairInfinity.lean) proves
+$\lambda^2/c^p\to(-4)^p$ uniformly over the fixed points of $f_c^p$
+at infinity, where $\lambda$ is the multiplier of that iterate.
+The [exact-point count](MandelbrotArea/RadialSumPairCycleCount.lean)
+for large $c$ is $2N_p$. In the range $pk\ge 2m$, the inverse multiplier
+power sum over these exact points, multiplied by $c^m$, tends to
+$(pk/m) C(p,k,m)$. The [residue recursion](MandelbrotArea/RadialSumPairMixed.lean)
+proves this one degree at a time, using the vanishing limit at all
+lower degrees. This evaluates the subcritical degrees and the even
+critical powers. For odd powers [PairOdd](MandelbrotArea/RadialSumPairOdd.lean)
+reduces the limit to the first inverse power. Then
+[PairWall](MandelbrotArea/RadialSumPairWall.lean) separates the
+divisors in the known sum across all periods and gives the recurrence
+$D_{2p}=N_p+D_p$.
+
+### Exponential period estimate for fixed moments
+
+The first instance $m=1$ centers the coefficient list
+$v_U=b_{U,k}$, meaning $\sum_U v_U=0$ whenever $pk>2$.
+For $p=p_i,\ k=k_i$ denote the normalized moments of the pairing by
+$W_{i,j}=D_{i,j}/D_{i,0}$. Then for $p\ge3,\ k>0$,
+[Means.local_one and local_two](MandelbrotArea/RadialSumPairStatistics.lean)
+give
+$$
+ W_{i,1}=0,\qquad W_{i,2}=
+ \frac{(k\sum_U v_U^2)^2}{N_p-1}.
+$$
+The sum $\sum_U v_U^2$ is a rational residue coefficient as above.
+The same [permutation covariance](MandelbrotArea/RadialSumPairCovariance.lean)
+gives the average of $|C_i|^2$ as $s_i^2/(N_p-1)$, with
+$s_i=k\sum_U|v_U|^2$. Since $|C_i|\le s_i$, for every $j>0$
+$$
+ 0\le W_{i,j}\le s_i^j/(N_p-1)\le 2^{2-p}s_i^j
+$$
+by [PairGap](MandelbrotArea/RadialSumPairGap.lean).
+
+The [normalized recursion](MandelbrotArea/RadialSumPairNormalized.lean)
+uses $W$ in place of the unnormalized local moments.
+Let $Q_j$ be the limit of $Q_{n,j}$ for fixed $j$ and let $Q_{P,j}^*$
+be the same limit with only periods $p<P$. For $L=1+|H|/\pi$ and
+$P\ge3$, [Means.period_error and growth_rate](MandelbrotArea/RadialSumPairComplete.lean)
+prove
+$$
+ 0\le Q_j-Q_{P,j}^*\le 2^{2-P}(L^j-1),
+ \qquad \lim_j Q_j^{1/j}=L.
+$$
+The [cutoff estimate](MandelbrotArea/RadialSumPairCutoff.lean)
+also holds at every finite stage. The exponential factor controls
+the omitted periods at fixed moment degree. Extracting the limiting
+growth rate still requires the large-$j$ asymptotic.
+[Means.slope_lower](MandelbrotArea/RadialSumPairSlope.lean) gives
+$s_{(p,1)}\ge 2^{-10p}$ for every $p\ge3$ by bounding the derivative
+of the critical relation and the multiplier denominator.
+
+### Testing a hypergeometric evaluation of the growth rate
+
+For either $a_j=Q_j$ or $a_j=Q_{j,j}$, the normalized sequence
+$b_j=a_j/L^j$ has two exact properties.
+For every $0<x<1$, eventually $x^j<b_j$. Nevertheless
+[Means.summable and diagonal_summable](MandelbrotArea/RadialSumPairSuppression.lean)
+give
+$$
+ \sum_{j=1}^\infty j^q b_j<\infty
+ \qquad\text{for every integer }q\ge0.
+$$
+For the proof, select $r$ distinct first-order rows of periods
+$P+2,\ldots,P+1+r$ with $r+2\le P$. Each row has energy at least
+$2^{-20P}$. Its positive moments have the extra factor $2^{-P}$.
+Expanding the binomial recursion, terms using all $r$ rows receive
+all $r$ factors. Terms omitting any one of the rows lose its energy.
+[Means.period_model](MandelbrotArea/RadialSumPairPeriods.lean)
+therefore gives
+$$
+ Q_j\le 2^{-Pr} L^j + r(L-2^{-20P})^j.
+$$
+Take $P=\lfloor\log_{2^{21}}j\rfloor$. For each fixed $r$ and all
+large $j$ this gives $b_j\le (r+1)2^{-Pr}$. Taking $r$ arbitrarily
+large proves the stated summability.
+
+A proposed evaluation from a hypergeometric term ratio now has a
+specific obstruction. [Means.full_not_hypergeometric and diagonal_not_hypergeometric](MandelbrotArea/RadialSumPairHypergeometric.lean)
+prove there are **no** real polynomials $P,Q$ with $Q\ne0$ such that
+$Q(j)a_{j+1}=P(j)a_j$ eventually. Indeed, the ratio for $b_j$ would
+also be rational. Comparing [leading terms](MandelbrotArea/RadialSumPairRatio.lean)
+would give either an eventual geometric upper bound or
+$b_{j+1}\ge j b_j/(j+d)$ for a fixed natural $d$.
+Then $j^d b_j$ would be eventually nondecreasing.
+[PairEnvelope](MandelbrotArea/RadialSumPairEnvelope.lean) excludes
+both options. This rules out that particular term-ratio calculation.
+It says nothing about which constants could occur as $L$.
+
 ## A finite mean across all Taylor orders
 
 The following is a different decomposition from the affine one.
