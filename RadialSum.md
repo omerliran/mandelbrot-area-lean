@@ -1,4 +1,4 @@
-# The unweighted radial sum from parabolic parameters at high periods
+# The unweighted radial sum from polynomial roots
 
 Let $A_p$ be the area of the attracting components of exact period $p$.
 Write $H$ for their union over all $p$ and $R(w)$ for the scaled radial
@@ -6,14 +6,142 @@ limit of [Towers](Towers.md). The target is
 $\sum_{|w|=1}R(w)=-2|H|$.
 
 **Status.** Lean verifies a cancellation law, an explicit formula at every
-prime period, and a limit recovering the full sum from arbitrarily high
-periods. A second form of the limit has algebraic terms and samples
-only multipliers of arbitrarily high order. The limit still requires
-infinitely many terms. I have no finite
+prime period, and a limit recovering the full sum from the distinct zeros
+of two integer polynomials at each step. The same statistics give an
+exact supremum. A separate formula samples only multipliers of
+arbitrarily high order. The primes in this limit
+can be chosen by a terminating search on finite algebraic tests.
+The limit still requires infinitely many terms. I have no finite
 evaluation of the full sum in classical constants. No coverage assumption
 or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
+
+## A formula using only two integer polynomials
+
+A particularly simple sequence uses neither the choice of primes
+nor the grid search. For $m\ge1$ and $d\in\{16,256\}$ form
+$$
+ P_{m,d}(c)=\operatorname{Res}_z\left(
+ f_c^m(z)-z,\ \big[d(f_c^m)'(z)\big]^m-1\right),\qquad f_c(z)=z^2+c .
+$$
+Starting from $Z=z,V=1$, repeat $(Z,V)\gets(Z^2+c,2ZV)$ simultaneously
+$m$ times to get the two inputs $Z-z$ and $(dV)^m-1$.
+In the next statistic count every **distinct** complex zero once,
+regardless of multiplicity.
+$$
+ D_m=\frac1m\left(
+ \sum_{P_{m,16}(c)=0}|c|^2-\sum_{P_{m,256}(c)=0}|c|^2\right).
+$$
+In the nested namespace `Spectrum`,
+[normalized and unweighted](MandelbrotArea/RadialSumProfile.lean) prove
+$$
+ \boxed{\displaystyle |H|=\frac{\pi}{2\log 16}\lim_{n\to\infty}D_{n!},
+ \qquad \sum_{|w|=1}R(w)=-\frac{\pi}{\log 16}\lim_{n\to\infty}D_{n!}.}
+$$
+Only the two polynomial recursions, resultants and roots enter $D_m$.
+Each $D_m$ is algebraic. No unknown parameters or analytic continuation
+widths enter the sequence. Its growth in polynomial degree makes direct
+evaluation expensive.
+
+For $T_m=\{c:\exists z,\ f_c^m(z)=z,\ |(f_c^m)'(z)|<1\}$, the
+[stronger approximation](MandelbrotArea/RadialSumUniform.lean) is
+$$
+ D_m-\frac{2\log 16}{\pi}|T_m|\longrightarrow0
+ \quad (m\to\infty).
+$$
+In particular, for fixed $a>0$ along $m=aq$ with $q$ tending to infinity
+through primes, the limit of $D_m$ is $(2\log16)|T_a|/\pi$.
+More generally, [profile](MandelbrotArea/RadialSumProfile.lean)
+only needs $m\to\infty$ and eventual agreement with the divisibility
+pattern of $a$ at each fixed positive integer. Factorials similarly
+select all positive periods.
+
+### Proof of the approximation
+
+For $p\mid m$ set $k=m/p$. Every component $U$ of period $p$ contributes
+exactly $km$ parameter roots
+$$
+ g_U(\rho_k(x)w),\qquad w^{km}=1,\qquad
+ x=\log d,\quad \rho_k(x)=e^{-x/k}.
+$$
+Indeed the multiplier of the $m$-fold iterate is the $k$-th power of the
+cycle multiplier. Since $d>1$ the cycle attracts. The component and
+multiplier are unique. These facts prove the distinct-root count in
+[Fibers](MandelbrotArea/RadialSumFibers.lean),
+[Resultant](MandelbrotArea/RadialSumResultant.lean) and
+[scatter_eq](MandelbrotArea/RadialSumNodes.lean).
+
+Write $g_U(z)=\sum_i b_i z^i$. Replacing the discrete mean of
+$|g_U(\rho_k(x)w)|^2$ by its angular mean gives
+$\sum_i|b_i|^2e^{-2ix/k}$, where $i$ is a nonnegative integer.
+For $x\ge\log16$ the total error after multiplying each mean by $k$
+and adding all components is at most $288m^3/2^m$. To see this, only
+terms with $i+j\ge km$ can contribute an error in the double series.
+Insert the weight $s=e^{(\log 4)/k}$ so that $s^{km}=4^m$.
+Each $|b_i|\le6$, and
+$\sum_i(s\rho_k(x))^i\le2k$. The error per component is thus
+at most $2\cdot6^2 k(2k)^2/4^m$. At most $2^{m-1}$ components occur,
+by counting the centers among the zeros of $f_c^m(0)$. See
+[alias_bound](MandelbrotArea/RadialSumParseval.lean) and
+[mesh_error](MandelbrotArea/RadialSumAliasing.lean).
+
+For $x=\log16$ the component's contribution to the difference of
+the angular means, including the factor $k$, is
+$$
+ \sum_{i\ge1}|b_i|^2 k\big(e^{-2ix/k}-e^{-4ix/k}\big).
+$$
+Each term is between $0$ and $2ix|b_i|^2$, and tends to the latter
+as $k\to\infty$. The sum of the upper bounds is $2x|U|/\pi$.
+[Dominated convergence](MandelbrotArea/RadialSumMellin.lean) first applies
+over $i$, then over all components. In the second application put the
+error equal to zero if $p\nmid m$. At every fixed $p$ the error tends
+to zero whether or not $p\mid m$ eventually. This proves the stronger
+approximation even for sequences of $m$ along which the areas oscillate.
+
+### Exact supremum with no correction term
+
+For every positive $m$, [below_test](MandelbrotArea/RadialSumDiscount.lean)
+proves the strict inequality
+$$
+ D_m < \frac{2\log16}{\pi}|T_m|
+       \le \frac{2\log16}{\pi}|H|.
+$$
+Combining this with the factorial subsequence gives
+[supremum and unweighted_sup](MandelbrotArea/RadialSumDiscount.lean),
+$$
+ \boxed{\displaystyle
+ \sum_{|w|=1}R(w)=-\frac{\pi}{\log16}\sup_{m\ge1}D_m .}
+$$
+Lean takes the supremum from $m=0$ with $D_0=0$, which has no effect.
+The supremum still ranges over unbounded degrees.
+
+For the sharper estimate, use $|b_i|\le2$. This follows from
+$g_U(\overline{\mathbb D})\subseteq M$ and Cauchy's estimate. Set
+$q=km$ and $\rho=d^{-1/k}$. The diagonal terms are exact and the
+remaining error is at most
+$$
+ 4\sum_{i,j\ge0}\rho^{i+j}
+   (\mathbf1_{i\ge q}+\mathbf1_{j\ge q})
+     =\frac{8\rho^q}{(1-\rho)^2}.
+$$
+For $d\ge16$ one has $(1-\rho)^{-1}\le9k/8$. Including the factor $k$
+and counting all components, the error in the difference is bounded by
+$$
+ 2^{m-1}\,11m^3(16^{-m}+256^{-m})<\frac6{m+4}.
+$$
+These estimates are [exact_alias](MandelbrotArea/RadialSumSharp.lean) and
+[sharp_mesh, paired_error](MandelbrotArea/RadialSumGap.lean).
+On the other hand the deficit of the angular means relative to
+$(2\log16)|T_m|/\pi$ is at least
+$$
+ (1-e^{-2(\log16)/m})\frac{2\log16}{\pi}|T_m|
+ \ \ge\ \frac4{m+4}\cdot\frac32 .
+$$
+The first inequality uses $k\le m$ and $i\ge1$ in the exponential
+weight. The second uses $\log16>2$ and the main cardioid
+$T_1\subseteq T_m$ of area $3\pi/8$. This deficit absorbs the entire
+quadrature error.
 
 ## One fixed multiplier in every prime-period component
 
@@ -191,11 +319,62 @@ $$
  \boxed{\displaystyle \sum_{|w|=1}R(w)=-2\pi\lim_{N\to\infty} C(N,q_N).}
 $$
 
+## Choosing the primes without continuation widths
+
+[unweighted_explicit](MandelbrotArea/RadialSumControl.lean) proves the
+same formula using $q_N=$ `resolution N`. No analytic data appear in this
+choice. The proof of termination uses convergence from the analytic
+argument above. Here are the exact tests for $N>0$.
+
+1. Subdivide $[-3,3)^2$ into half-open squares of side $2^{-k}$.
+   Set $r=2^{1-k}$. For each parameter corner $a$, dynamical corner $b$
+   and $p\le N$, iterate $z_0=b$, $v_0=1$, $e_0=r$ and
+   $$
+    z_{j+1}=z_j^2+a,\quad v_{j+1}=2z_jv_j,\quad
+    e_{j+1}=(2+|z_j|^2+|v_j|^2+2e_j)e_j+r .
+   $$
+   With $p>0$, certify the square at $a$ if **no** corner $b$ satisfies
+   both $|z_p-b|\le e_p+r$ and $\big||v_p|-1\big|\le e_p$.
+   A possible neutral periodic point would have norm at most $2$
+   and would force both tests at some corner. The
+   [orbit error bound](MandelbrotArea/Certificate.lean) and
+   [detection lemma](MandelbrotArea/RadialSumDetect.lean)
+   therefore exclude neutral parameters throughout a certified square.
+2. The [boundary inclusion](MandelbrotArea/RadialSumBarrier.lean)
+   $\partial H_p\subseteq\{c:\exists z,\ f_c^p(z)=z,\ |(f_c^p)'(z)|=1\}$
+   makes the label of $a$ valid throughout this square. To label $a$
+   as inside $H_p$, check that $f_a^p(z)-z$ has a root with multiplier
+   of modulus less than $1$ and that none of the shorter positive
+   periods passes that test. Write $L_p(k)$ for the sum of areas certified
+   inside, and $\Delta_p(k)$ for the total uncertified area.
+   [enclose and deficit_limit](MandelbrotArea/RadialSumLabels.lean)
+   give $0\le A_p-L_p(k)\le\Delta_p(k)\to0$. In fact any point outside
+   the neutral locus is eventually in certified squares, by compactness
+   in $b$ and continuity as $r\to0$. The neutral locus has
+   [area zero](MandelbrotArea/Neutral.lean).
+3. With $\alpha_p=p\lfloor N/p\rfloor/N$, set
+   $T=\sum_{p=1}^N\alpha_p L_p(k)$, $D=\sum_{p=1}^N\alpha_p\Delta_p(k)$.
+   Use the [rational enclosures](MandelbrotArea/IntegerPi.lean)
+   $l_k\le\pi\le u_k$ from `lowerPi` and `upperPi` divided by $4^k$.
+   Take the first $k$ admitting a prime $N<q\le k$ for which
+   $$
+     D+|T-l_k C(N,q)|+(u_k-l_k)|C(N,q)|<\frac1N+\frac1{N+1},
+   $$
+   then the smallest such $q$.
+   [sound, found and accuracy](MandelbrotArea/RadialSumControl.lean)
+   prove termination and the bound
+   $$
+     \left|\pi C(N,q_N)-\sum_{p=1}^N\alpha_p A_p\right|
+       <\frac1N+\frac1{N+1}.
+   $$
+
+The Lean definitions use noncomputable sets of algebraic solutions and
+`Nat.find`. The result specifies finite tests and proves that a successful
+depth exists. It supplies no optimized numerical implementation.
+
 ## Actionable gaps
 
-The sequence above still uses existence of analytic continuation widths
-to choose the primes $q_N$. A useful next step is to choose $q_N$
-using only finite polynomial tests. The principal unresolved task
-remains evaluation of the resulting single limit. Summing all incoming
-velocities first would require controlling the divergence exhibited by
-the prime-period terms.
+The principal unresolved task is evaluation of the resulting limit.
+The certified error controls quadrature through $N$ and leaves the
+area tail open. Summing all incoming velocities first would require
+controlling the divergence exhibited by the prime-period terms.

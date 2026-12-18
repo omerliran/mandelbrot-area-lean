@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DistortionGain
+import MandelbrotArea.SurgeryPolynomial
+import MandelbrotArea.RimReturnProduct
+import MandelbrotArea.RimReturnStripPhase
+import MandelbrotArea.RadialSumControl
+import MandelbrotArea.RadialSumDiscount
 meta import MandelbrotArea.Coefficients
 meta import MandelbrotArea.Arithmetic
 
@@ -37,6 +43,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Distortion.finite_zero
+#check Periods.Distortion.two_graphs
+#check Periods.Distortion.sign_count
+#check Periods.Distortion.window_count
+#check Periods.Distortion.forced_neighbors
+#check Periods.Distortion.orbit_product
+#check Periods.Distortion.gain_bound
+#check Periods.Distortion.gain_coverage
+#check Periods.Surgery.Detector.certified_charts
+#check Periods.Surgery.Detector.certified_coverage
+#check Periods.Ramified.Landing.FullPull.Missing.product
+#check Rigidity.Segment.Inverse.bound
+#check Periods.RadialSum.unweighted_explicit
+#check Periods.RadialSum.Spectrum.unweighted
+#check Periods.RadialSum.Spectrum.below_test
+#check Periods.RadialSum.Spectrum.unweighted_sup
 #print axioms Periods.Distortion.Regular.area
 #print axioms Periods.Distortion.Payment.threshold
 #print axioms Periods.Distortion.Payment.area_threshold
@@ -56,6 +78,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Distortion.finite_zero
+#print axioms Periods.Distortion.two_graphs
+#print axioms Periods.Distortion.sign_count
+#print axioms Periods.Distortion.window_count
+#print axioms Periods.Distortion.forced_neighbors
+#print axioms Periods.Distortion.orbit_product
+#print axioms Periods.Distortion.gain_bound
+#print axioms Periods.Distortion.gain_coverage
+#print axioms Periods.Surgery.Detector.certified_charts
+#print axioms Periods.Surgery.Detector.certified_coverage
+#print axioms Periods.Ramified.Landing.FullPull.Missing.product
+#print axioms Rigidity.Segment.Inverse.bound
+#print axioms Periods.RadialSum.unweighted_explicit
+#print axioms Periods.RadialSum.Spectrum.unweighted
+#print axioms Periods.RadialSum.Spectrum.below_test
+#print axioms Periods.RadialSum.Spectrum.unweighted_sup
 
 #check b_correct
 #check area_exact

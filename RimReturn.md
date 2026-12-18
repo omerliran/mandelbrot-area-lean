@@ -1,7 +1,7 @@
 # Inverse branches before first entrances
 
 This note tracks the recurrence approach to the [coverage inequality](Towers.md).
-All statements below use the namespace
+The complex results use the namespace
 `MandelbrotArea.Periods.Ramified.Landing.FullPull`. Let
 $f(z)=z^2+c$ with `InfiniteReturns c` as defined in [HighPeriods](HighPeriods.md).
 Write $X_j=f^j(0)$, $P_j=f^j(c)$ and $D_j=|(f^j)'(c)|$.
@@ -236,3 +236,144 @@ Here the comparability constant may be any fixed $B\ge1$.
   `coverage_of_trace_gap` and `coverage_of_ratio`.
 
 These criteria leave both exclusions open in general.
+
+## Real inverse orbits
+
+This part uses `MandelbrotArea.Rigidity.Segment.Inverse`.
+On a real [return interval](Records.md) write $q=n+1$ for the return
+period, $a$ for its marked center, and $t\in[c,a]$. The reversed orbit
+has $x_0=0$, $x_{i+1}^2=x_i-t$ and $x_n(a)=a$. Set $v_i=x_i'$,
+$B_i=1-v_i$, $D_i=\prod_{j=1}^i 2x_j$. All quantities below are
+computed without differentiating the nested radicals twice. Initialize
+$B_0=1$, $S_0=W_0=C_0=0$ and use
+$$
+ \begin{aligned}
+ B_{i+1}&=1+\frac{B_i}{2x_{i+1}}, &
+ S_{i+1}&=S_i+\frac{B_i}{4x_{i+1}^2}, \\
+ W_{i+1}&=S_{i+1}+\frac{W_i}{2x_{i+1}}, &
+ C_{i+1}&=C_i+\frac{W_i+3S_i B_i}{2x_{i+1}^2}.
+ \end{aligned}
+$$
+Write $g_i=x_i-t$, $H_i=B_i+4S_i g_i$ and
+$E_i=W_i+3S_i B_i+2g_i C_i$.
+[`weight`, `force`, `change`, `first` and `second`](MandelbrotArea/RimReturnWeights.lean)
+prove
+$$
+ W_i=S_i B_i+\frac{x_i''}2,\quad
+ (D_i B_i)'=-2D_i W_i,\quad
+ S_i'=4S_i^2-C_i,\quad
+ P_i'=-D_i^2 H_i,\quad P_i''=2 D_i^2 E_i
+ \qquad(P_i=D_i^2g_i).
+$$
+Here $S_i$ agrees with [the gap velocity notation](GapVelocity.md).
+The subscript on $P_i$ refers to an inverse depth in this section.
+
+For fixed $K\ge0$, a sufficient test for real coverage is that at
+arbitrarily large periods
+$$
+ -2(a-c) E_n\ \le\ K H_n
+ \qquad\text{whenever } c<t<a,\quad H_n>0.
+$$
+Indeed $P_n(c)\le128$, $P_n(a)=0$ and $-P_n'(a)>0$.
+The mean value theorem gives a point with
+$-(a-c)P_n'\le128$. On the positive part of $-P_n'$ the test
+bounds its logarithmic growth to the right by $K/(a-c)$.
+Consequently $-(a-c)P_n'(a)\le128e^K$ and the component score
+is at most $(256e^K)^2$.
+[`coverage` and `failure`](MandelbrotArea/RimReturnChange.lean)
+also give the obstruction for every sufficiently late period.
+This only tests the terminal depth. In particular nonnegative
+$E_n$ at the specified points would suffice. Its sign is open here.
+
+### Uniform control throughout the real interval
+
+An unconditional estimate is available at **every** $t\in[c,a]$.
+Write $p=|Q_q(t)|$, $x=x_n(t)$, $d=|D_n(t)|$. Then
+$$
+ \frac p2 \ \le\ d(x-t)\ \le\ 8p,\qquad
+ dp\le16,\qquad 0\le P_n(t)=d^2(x-t)\le128.
+$$
+See [`closeness`, `scale` and `bound`](MandelbrotArea/RimReturnStripPhase.lean)
+for the inequalities before the center. The final phase estimate also
+includes the center. At $a$ both $p$ and $x-t$ are zero.
+
+* When $x-t\le p^2$, the marked preimage belongs to the first real
+  return interval $[t,t+p^2]$. Thus zero belongs to its final image.
+  The [shortest interval estimate](MandelbrotArea/ShortestInterval.lean)
+  and the two endpoint comparisons apply. Both are needed since the
+  sum of the two distances from $x$ to the endpoints is at least $p^2$.
+* When $x-t\ge p^2$, use the intervals between $Q_i(t)$ and
+  $f_t^{i-1}(x)$, $1\le i\le q$, in place of the usual intervals
+  between $Q_i(t)$ and $Q_{i+q}(t)$. The modified final interval
+  ends at zero. At every earlier step both endpoints have the same
+  sign and modulus strictly larger than $p$ by the
+  [least mark property](MandelbrotArea/MarkOrder.lean).
+  Hence [the intervals are disjoint](MandelbrotArea/RimReturnStripDisjoint.lean).
+* Give the shortest modified interval room on either side equal to
+  its own length. The open enlargement contains no whole competing
+  interval. [Pull it back](MandelbrotArea/RimReturnStripPull.lean)
+  to phase one, preserving that exclusion and the [cross-ratio
+  bound](MandelbrotArea/RimReturnStripRoom.lean).
+  The resulting interval contains $[t,x]$ and extends at least
+  $(x-t)/3$ beyond $x$. No earlier modified interval can lie inside
+  $(-23p/20,23p/20)$, since its next image would lie in this enlargement.
+  This gives a [two-sided comparison at zero](MandelbrotArea/RimReturnStripFar.lean).
+  In particular $d(x-t)\le8p$, and now $dp\le8$ follows from $p^2\le x-t$.
+
+### A test on any fixed fraction of the return interval
+
+Fix $A\ge1$ and $K,L\ge0$. At each of arbitrarily late returns
+choose $b\in[c,a)$ with $a-c\le A(a-b)$. It suffices to show
+$$
+ -2E_n(t)\le K D_n(t)^2 H_n(t)^2
+ \qquad\text{if}\quad b<t<a,\qquad
+ L < (a-b)D_n(t)^2 H_n(t).
+$$
+Equivalently $-P_n''\le K(P_n')^2$ is needed only where
+$-(a-b)P_n'>L$. The [proof](MandelbrotArea/RimReturnRiccati.lean)
+starts at a mean value point in $(b,a)$ with
+$-(a-b)P_n'\le128$, using the uniform bound at $b$. Set
+$F=-(a-b)P_n'e^{K P_n}$ and $T=(128+L)e^{128K}$. Wherever $F>T$,
+the slope is steep enough for the test, so $F'\le0$.
+Consequently $-(a-b)P_n'(a)\le T$. The score is at most $(2AT)^2$.
+[`test_coverage` and `test_failure`](MandelbrotArea/RimReturnRiccatiCoverage.lean)
+give the precise quantifiers. Failure forces an arbitrarily large
+positive ratio $-P_n''/(P_n')^2$ and an arbitrarily large
+$-(a-b)P_n'$ at the **same point**, for every such $b$ at all
+sufficiently late returns.
+
+### Clearance from complex preimages throughout the real interval
+
+Let $q>1$ and use the same real variables $p,x,d$ as above.
+[`protected_chart`](MandelbrotArea/RimReturnProtected.lean)
+gives a univalent inverse $G$ of $f_t^n$ on $B(0,R)$ with
+$$
+ G(0)=x,\qquad G(Q_q(t))=t,\qquad
+ R\ge\frac{23}{20}\max\{p,\sqrt{x-t}\},\qquad 4Rd\ge1 .
+$$
+The estimate holds throughout $[c,a]$. Here $G$ and $R$ can depend on
+$t$. For $t<a$, [the enlarged branch](MandelbrotArea/RimReturnEnlarged.lean)
+gives the first lower bound on $R$ from the modified or usual
+intervals. To obtain the second, take the minimum $m$ of $|y|$ on
+all the usual earlier intervals, between $Q_i(t)$ and $Q_{i+q}(t)$
+for $0<i<q$. These intervals are
+[forward invariant under $f_t^q$](MandelbrotArea/RimReturnNearest.lean),
+so $|f_t^n(t+m^2)|\ge m>p$. If $x-t>m^2$, the interval from $t$
+to $x$ would map into $[-p,p]$ under $f_t^n$, a contradiction.
+Thus $t+m^2$ lies within distance $m^2$ of $x$. The inverse on
+$B(0,m)$ through $t$ omits $t+m^2$. Koebe's quarter theorem now gives
+$m/(4d)\le m^2$. See [`Nearest.product`](MandelbrotArea/RimReturnNearestRadius.lean).
+Take the larger available radius. At $t=a$ use the
+[center clearance theorem](MandelbrotArea/CenterClearance.lean).
+
+For any $y\in\mathbb C$ distinct from $x$ with $f_t^i(y)=0$
+at some $0\le i\le n$, we obtain
+$$
+ \frac{1}{206}\le \frac{|t-y|}{|x-y|}\le206,\qquad
+ 16d^2|x-y|\ge1,\qquad 3296d^2|t-y|\ge1 .
+$$
+The inverse omits $y$. The [first comparison](MandelbrotArea/RimReturnProtectedSpacing.lean)
+uses $|Q_q(t)|/R\le20/23$ and the omitted-value distortion factor
+$((1+20/23)/(1-20/23))^2$. The remaining inequalities follow by
+the quarter theorem. In particular [`Protected.mark_gap`](MandelbrotArea/RimReturnMarkGap.lean)
+gives $16d^2(x_i-x_n)\ge1$ for all $i<n$.

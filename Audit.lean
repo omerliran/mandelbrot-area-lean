@@ -7,13 +7,13 @@ import MandelbrotArea.ClockCoverage
 import MandelbrotArea.CriticalRank
 import MandelbrotArea.DirectBoundary
 import MandelbrotArea.DiskJetOscillation
+import MandelbrotArea.DistortionGain
 import MandelbrotArea.DistortionRim
 import MandelbrotArea.DistortionSurgery
 import MandelbrotArea.DoubleCoverage
 import MandelbrotArea.Dyadic
 import MandelbrotArea.EscapeWindow
 import MandelbrotArea.ExceptionalIntegral
-import MandelbrotArea.GapVelocityComparison
 import MandelbrotArea.GenericCoverage
 import MandelbrotArea.HankelEndpoint
 import MandelbrotArea.HeightAreas
@@ -32,7 +32,7 @@ import MandelbrotArea.PushRealCoverage
 import MandelbrotArea.PushRealPolynomial
 import MandelbrotArea.PushRingPowers
 import MandelbrotArea.QuarticEquation
-import MandelbrotArea.RadialSumDetect
+import MandelbrotArea.RadialSumIndependent
 import MandelbrotArea.RadicalLength
 import MandelbrotArea.RealAnyGap
 import MandelbrotArea.RealFixedGap
@@ -42,6 +42,7 @@ import MandelbrotArea.RecoverCutoff
 import MandelbrotArea.RelativeGeneric
 import MandelbrotArea.Remainder
 import MandelbrotArea.RenormCover
+import MandelbrotArea.RimReturnCoefficients
 import MandelbrotArea.RimReturnProduct
 import MandelbrotArea.SatelliteBudget
 import MandelbrotArea.SingleDifferential
@@ -50,8 +51,7 @@ import MandelbrotArea.SmallReturn
 import MandelbrotArea.SparseRuns
 import MandelbrotArea.SquareRadial
 import MandelbrotArea.SummableLevels
-import MandelbrotArea.SurgeryAffine
-import MandelbrotArea.SurgeryTailMean
+import MandelbrotArea.SurgeryBlocks
 import MandelbrotArea.TargetDensity
 import MandelbrotArea.TerminalCoverage
 import MandelbrotArea.ThirdBoundary
@@ -83,5 +83,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 2158 do throwError "Expected 2158 project modules, checked {found}"
+  unless found == 2235 do throwError "Expected 2235 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

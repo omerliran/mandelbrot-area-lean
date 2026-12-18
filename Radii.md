@@ -73,7 +73,7 @@ different assumptions.
    Infinitely many bounded scores suffice for coverage.
 2. **Later steps.** Fix $i>0$. Throughout the closed disk of radius
    $\operatorname{dist}(c,M^c)$ there is no zero of $f_t^i(0)$ by
-   [exterior comparison](MandelbrotArea/LocalSize.lean). Compactness
+   [exterior comparison](MandelbrotArea/RamifiedExact.lean#L87). Compactness
    gives a [uniform separation](MandelbrotArea/RamifiedFixedImages.lean)
    for small perturbations of the starting point and parameter, even
    as $c$ ranges over the exceptional set. We know

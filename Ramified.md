@@ -55,7 +55,7 @@ $$
 $$
 Indeed the disk up to the exterior distance contains no centers.
 Any fixed center is strictly farther away by
-[the exterior comparison](MandelbrotArea/LocalSize.lean).
+[the exterior comparison](MandelbrotArea/RamifiedExact.lean#L87).
 Conversely, an extension by a fixed positive amount reaches an exterior
 parameter with room to spare. All nontrivial
 [preimages there](MandelbrotArea/RamifiedExterior.lean) stay a positive

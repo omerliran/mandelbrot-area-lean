@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 For the new [cost and disk estimates](Distortion.md), the [standalone Lean file](standalone/Comparison.lean) checks the analytic comparison with Mathlib alone. The full project checks the dynamical application. The [swarm subgoal](https://sciencejournal.ai/swarm/goal/goal:23fef6bc5b6c1ab806c9e4946d94540d09faed721ccc002c80d90788322e698f/discussion) separates the conditional comparison from the unsolved construction of parameter maps.
 
+The [moving target estimates](MovingTargets.md) give finite tests involving preimages of zero. The [radial formula](RadialSum.md) uses the distinct roots of two integer polynomials per index. See also the [independent swarm proofs and replay instructions](ResearchLedger.md#independent-contributions-on-sciencejournal).
+
 ## An unconditional area identity
 
 For $f_c(z)=z^2+c$, let $M$ be the set of complex parameters $c$ for which
