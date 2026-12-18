@@ -942,7 +942,8 @@ public theorem curveModulus_le_deg_mul_of_holomorphic_lift {d : ℕ} (hd : 0 < d
 e.g. for `quad c` on concentric annuli around the critical point `0`):
 if `A` has two disjoint measurable injective branches `U 0, U 1` of `f` and every target
 curve `γ' ∈ Γ'` has a measurable lift `γ ∈ Γ` whose two halves `t ↦ γ (t / 2)` and
-`t ↦ γ (t / 2 + 1 / 2)` lie in `U 0` and `U 1` respectively and project onto `γ'`, then
+`t ↦ γ (t / 2 + 1 / 2)` lie in opposite branches `{U 0, U 1}` (in either order, for
+`t ∈ Ioo 0 1`) and project onto `γ'`, then
 `curveModulus (f '' A) Γ' ≤ 2 * curveModulus A Γ`. -/
 public theorem curveModulus_le_two_mul_of_double_lift
     {A : Set ℂ} {Γ Γ' : Set (ℝ → ℂ)} {f f' : ℂ → ℂ} {U : Fin 2 → Set ℂ}
@@ -958,9 +959,11 @@ public theorem curveModulus_le_two_mul_of_double_lift
         (fun w ↦ ρ (Function.invFunOn f (U i) w) / ENNReal.ofReal ‖f' (Function.invFunOn f (U i) w)‖)))
     (hlift : ∀ γ' ∈ Γ', ∃ γ ∈ Γ,
       Measurable γ ∧ Measurable (deriv γ) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1, γ (t / 2) ∈ U 0 ∧ γ (t / 2 + 1 / 2) ∈ U 1) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1, f (γ (t / 2)) = γ' t ∧ f (γ (t / 2 + 1 / 2)) = γ' t) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1,
+      (∀ t ∈ Ioo (0 : ℝ) 1,
+        (γ (t / 2) ∈ U 0 ∧ γ (t / 2 + 1 / 2) ∈ U 1) ∨
+        (γ (t / 2) ∈ U 1 ∧ γ (t / 2 + 1 / 2) ∈ U 0)) ∧
+      (∀ t ∈ Ioo (0 : ℝ) 1, f (γ (t / 2)) = γ' t ∧ f (γ (t / 2 + 1 / 2)) = γ' t) ∧
+      (∀ t ∈ Ioo (0 : ℝ) 1,
         ‖deriv γ' t‖ = ‖f' (γ (t / 2))‖ * ((1 / 2 : ℝ) * ‖deriv γ (t / 2)‖) ∧
         ‖deriv γ' t‖ = ‖f' (γ (t / 2 + 1 / 2))‖ * ((1 / 2 : ℝ) * ‖deriv γ (t / 2 + 1 / 2)‖))) :
     curveModulus (f '' A) Γ' ≤ 2 * curveModulus A Γ := by
@@ -974,28 +977,40 @@ public theorem curveModulus_le_two_mul_of_double_lift
   let g : ℝ → ℝ≥0∞ := fun u ↦ ρ (γ u) * ENNReal.ofReal ‖deriv γ u‖
   have hg_meas : Measurable g :=
     (hρ.1.comp hγ_meas).mul (ENNReal.measurable_ofReal.comp hγ'_meas.norm)
-  have hpt : ∀ t ∈ Icc (0 : ℝ) 1,
+  have hpt : ∀ t ∈ Ioo (0 : ℝ) 1,
       ENNReal.ofReal (1 / 2 : ℝ) * g (t / 2) + ENNReal.ofReal (1 / 2 : ℝ) * g (t / 2 + 1 / 2) ≤
         pushforwardSum f f' U ρ (γ' t) * ENNReal.ofReal ‖deriv γ' t‖ := by
     intro t ht
-    obtain ⟨h0U, h1U⟩ := hmemU t ht
     obtain ⟨h0c, h1c⟩ := hcomp t ht
     obtain ⟨h0n, h1n⟩ := hnorm' t ht
-    have hm0 : γ' t ∈ f '' U 0 := ⟨γ (t / 2), h0U, h0c⟩
-    have hm1 : γ' t ∈ f '' U 1 := ⟨γ (t / 2 + 1 / 2), h1U, h1c⟩
-    have hsum : pushforwardSum f f' U ρ (γ' t) =
-        ρ (γ (t / 2)) / ENNReal.ofReal ‖f' (γ (t / 2))‖ +
-        ρ (γ (t / 2 + 1 / 2)) / ENNReal.ofReal ‖f' (γ (t / 2 + 1 / 2))‖ := by
-      unfold pushforwardSum
-      rw [Fin.sum_univ_two, indicator_of_mem hm0, indicator_of_mem hm1]
-      congr 1
-      · rw [← h0c, (hf_inj 0).leftInvOn_invFunOn h0U]
-      · rw [← h1c, (hf_inj 1).leftInvOn_invFunOn h1U]
+    have hsum_and_ne :
+        pushforwardSum f f' U ρ (γ' t) =
+          ρ (γ (t / 2)) / ENNReal.ofReal ‖f' (γ (t / 2))‖ +
+          ρ (γ (t / 2 + 1 / 2)) / ENNReal.ofReal ‖f' (γ (t / 2 + 1 / 2))‖ ∧
+        f' (γ (t / 2)) ≠ 0 ∧ f' (γ (t / 2 + 1 / 2)) ≠ 0 := by
+      rcases hmemU t ht with ⟨h0U, h1U⟩ | ⟨h0U, h1U⟩
+      · have hm0 : γ' t ∈ f '' U 0 := ⟨γ (t / 2), h0U, h0c⟩
+        have hm1 : γ' t ∈ f '' U 1 := ⟨γ (t / 2 + 1 / 2), h1U, h1c⟩
+        refine ⟨?_, hf'_ne 0 _ h0U, hf'_ne 1 _ h1U⟩
+        unfold pushforwardSum
+        rw [Fin.sum_univ_two, indicator_of_mem hm0, indicator_of_mem hm1]
+        congr 1
+        · rw [← h0c, (hf_inj 0).leftInvOn_invFunOn h0U]
+        · rw [← h1c, (hf_inj 1).leftInvOn_invFunOn h1U]
+      · have hm0 : γ' t ∈ f '' U 0 := ⟨γ (t / 2 + 1 / 2), h1U, h1c⟩
+        have hm1 : γ' t ∈ f '' U 1 := ⟨γ (t / 2), h0U, h0c⟩
+        refine ⟨?_, hf'_ne 1 _ h0U, hf'_ne 0 _ h1U⟩
+        unfold pushforwardSum
+        rw [Fin.sum_univ_two, indicator_of_mem hm0, indicator_of_mem hm1, add_comm]
+        congr 1
+        · rw [← h0c, (hf_inj 1).leftInvOn_invFunOn h0U]
+        · rw [← h1c, (hf_inj 0).leftInvOn_invFunOn h1U]
+    obtain ⟨hsum, hne0_f, hne1_f⟩ := hsum_and_ne
     rw [hsum, add_mul]
     have hterm0 : ENNReal.ofReal (1 / 2 : ℝ) * g (t / 2) =
         (ρ (γ (t / 2)) / ENNReal.ofReal ‖f' (γ (t / 2))‖) * ENNReal.ofReal ‖deriv γ' t‖ := by
       have hne : ENNReal.ofReal ‖f' (γ (t / 2))‖ ≠ 0 :=
-        (ENNReal.ofReal_pos.mpr (norm_pos_iff.mpr (hf'_ne 0 _ h0U))).ne'
+        (ENNReal.ofReal_pos.mpr (norm_pos_iff.mpr hne0_f)).ne'
       have htop : ENNReal.ofReal ‖f' (γ (t / 2))‖ ≠ ⊤ := ENNReal.ofReal_ne_top
       dsimp only [g]
       rw [h0n, ENNReal.ofReal_mul (norm_nonneg _), ENNReal.ofReal_mul (by norm_num),
@@ -1010,7 +1025,7 @@ public theorem curveModulus_le_two_mul_of_double_lift
     have hterm1 : ENNReal.ofReal (1 / 2 : ℝ) * g (t / 2 + 1 / 2) =
         (ρ (γ (t / 2 + 1 / 2)) / ENNReal.ofReal ‖f' (γ (t / 2 + 1 / 2))‖) * ENNReal.ofReal ‖deriv γ' t‖ := by
       have hne : ENNReal.ofReal ‖f' (γ (t / 2 + 1 / 2))‖ ≠ 0 :=
-        (ENNReal.ofReal_pos.mpr (norm_pos_iff.mpr (hf'_ne 1 _ h1U))).ne'
+        (ENNReal.ofReal_pos.mpr (norm_pos_iff.mpr hne1_f)).ne'
       have htop : ENNReal.ofReal ‖f' (γ (t / 2 + 1 / 2))‖ ≠ ⊤ := ENNReal.ofReal_ne_top
       dsimp only [g]
       rw [h1n, ENNReal.ofReal_mul (norm_nonneg _), ENNReal.ofReal_mul (by norm_num),
@@ -1061,8 +1076,9 @@ public theorem curveModulus_le_two_mul_of_double_lift
       ∫⁻ t in Icc (0 : ℝ) 1, pushforwardSum f f' U ρ (γ' t) * ENNReal.ofReal ‖deriv γ' t‖ := by
     have hmeas_half : Measurable (fun t : ℝ ↦ ENNReal.ofReal (1 / 2 : ℝ) * g (t / 2)) :=
       measurable_const.mul (hg_meas.comp (measurable_id.div_const 2))
-    rw [← lintegral_add_left hmeas_half]
-    exact setLIntegral_mono' measurableSet_Icc hpt
+    rw [← lintegral_add_left hmeas_half,
+      ← Measure.restrict_congr_set Ioo_ae_eq_Icc]
+    exact setLIntegral_mono' measurableSet_Ioo hpt
   calc ∫⁻ u in Icc (0 : ℝ) 1, g u
       = (∫⁻ t in Icc (0 : ℝ) 1, ENNReal.ofReal (1 / 2 : ℝ) * g (t / 2)) +
         (∫⁻ t in Icc (0 : ℝ) 1, ENNReal.ofReal (1 / 2 : ℝ) * g (t / 2 + 1 / 2)) := by
