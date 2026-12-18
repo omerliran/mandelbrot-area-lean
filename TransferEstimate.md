@@ -117,8 +117,7 @@ give the two tests separately, so take the larger of their thresholds.
 Along a sequence of returns of increasing depth, bounded $E_n$ and
 $W_n\to0$, the derivative diverges in modulus and $c$ belongs to
 $\partial M$. The result does not establish such a sequence for all
-infinitely renormalizable parameters. To prove coverage one would also
-need information on component sizes relative to the center distances.
+infinitely renormalizable parameters. The stronger positive moment condition below gives a component-area estimate.
 
 ### A finite chain of double poles
 
@@ -301,5 +300,86 @@ at most $66\pi x_i$. The [simple poles](MandelbrotArea/QuadRatioEven.lean)
 also satisfy the even estimate with the same $A$.
 
 The two comparisons estimate the relative change of $|s_i|$ and of
-$|P_i/P_n|$ in the $s_n$ coordinate. The next step is to continue
-the local inverse while tracking the accumulated change of $W_n$.
+$|P_i/P_n|$ in the $s_n$ coordinate. They allow us to track the change of $W_n$ along a local inverse.
+
+## A component of the exact period from a weighted return
+
+Use `Periods.Renorm.Visits.QuadTransfer.Bands.Test.Lift`. Fix $A\ge1$,
+$B>0$ and $0<\eta\le1/2$. Use the positive moment
+$$
+ W_n^{4\eta}=\sum_{i<n}
+ \frac{\exp(4\eta x_i)}{E_i}\left|\frac{P_n}{P_i}\right|^2,\qquad
+ x_i=\log\frac{|P_i|}{|P_n|}.
+$$
+The superscript denotes a weight on the sum. Lean calls this
+[reserve](MandelbrotArea/QuadTrackReserve.lean).
+
+[Exact_period and coverage](MandelbrotArea/QuadTrackCoverage.lean)
+give constants $L\ge6000$ and $D>0$ depending only on $A,B,\eta$.
+Take any parameter $c$ without an attracting cycle and $n>0$ with
+$$
+ E_n\le A,\qquad L|P_n|\le |P_i|\quad(i<n),\qquad W_n^{4\eta}\le B .
+$$
+There exists an attracting component $H$ with
+$$
+ \boxed{p_H=n+1,\qquad |c-a_H|^2 J_H^2\le D .}
+$$
+Here $a_H$ is the center and $J_H$ the modulus of the multiplier
+derivative there. Since $\pi\le J_H^2 |H|$, this gives the area
+inequality directly. Infinitely many qualifying indices give distinct
+components and `Ample c`. The Lean coverage statement asks for
+arbitrarily large depth with the same $A,B,\eta$.
+No condition on the distances to shorter-period centers is needed.
+
+### How the inverse continues
+
+For fixed $0<\rho<1$ and sufficiently large $L$ the
+[holomorphic branch](MandelbrotArea/QuadTrackBranch.lean) $g$ on
+$|w|<\rho$ is injective, $g(0)=c$, and
+$$
+ s_n(g(w))=(1+w)s_n(c).
+$$
+Every earlier critical value stays at least $1000$ times as large
+in modulus as the last. None of these values vanishes.
+
+* Track both $x_i$ and $\log |s_i|$ for $i<n$. Allow each to change
+  by at most $\eta x_i(c)$. Inside this region the unweighted sum
+  at $g(w)$ is at most $W_n^{3\eta}(c)\le B L^{-\eta}$.
+  The [pointwise estimates](MandelbrotArea/QuadTrackPoint.lean)
+  therefore apply with $\varepsilon=\eta(1-\rho)/4$.
+* Along a partial inverse the chain rule gives
+  $|J_n(g(w))g'(w)|=1/|1+w|$. This $J_n$ is the logarithmic
+  derivative of $s_n$ used above. The [speed estimate](MandelbrotArea/QuadTrackSpeed.lean)
+  bounds both rates of change by $\eta x_i(c)/2$. Integration on a
+  radius [halves the allowed excursion](MandelbrotArea/QuadTrackLift.lean).
+* The improved region lies in a compact set with $s'_n\ne0$.
+  [Uniform local inverses](MandelbrotArea/QuadLiftSheet.lean) and
+  [analytic uniqueness](MandelbrotArea/QuadLiftAgree.lean) give
+  [continuation](MandelbrotArea/QuadLiftExtend.lean) up to $\rho$.
+
+### From the inverse to the area
+
+Put $a=-\rho$ and $f(z)=g(\rho(a-z)/(1-\bar a z))$. Then $f(a)=c$
+and $|1+\rho(a-z)/(1-\bar a z)|\le4(1-\rho)$ on $|z|<1/2$.
+Choose $\rho$ close enough to one that
+$4096\cdot512^{16}\cdot4(1-\rho)A<1$.
+The [small derivative test](MandelbrotArea/QuadTrackSmall.lean)
+puts each $f(z)$ on the half disk in an attracting component of
+the exact return period. Indeed, if the detected period is $p$, then $p\le n+1\le(n\bmod p)+1$.
+This forces $p=n+1$. Connectedness gives
+[one component](MandelbrotArea/QuadTrackPatch.lean) $H$ across the
+half disk, with $|f(z)-a_H|J_H\le2$.
+Schwarz and the univalent growth theorem now give
+[$|f'(0)|J_H\le8$ and $|c-a_H|J_H\le 2+8/(1-\rho)^2$](MandelbrotArea/QuadTrackRadius.lean).
+
+There is a uniform inverse through zero at any center, too.
+On the inverse multiplier chart $\phi_H$, the map
+$s_n\circ\phi_H$ has [derivative $1/2$ at zero](MandelbrotArea/QuadWindowCore.lean)
+and is bounded by $64$ on the half disk. It is
+[injective](MandelbrotArea/QuadWindowInject.lean) on $|z|<1/8192$.
+Its image contains $|w|<1/65536$ by Koebe, giving an
+[analytic section](MandelbrotArea/QuadWindowSource.lean) of $s_n$.
+
+The uniform derivative returns in [Packing](Packing.md) give $E_n\le A$
+at arbitrarily small $|P_n|$. They give neither the required separation
+from earlier values nor the weighted bound for these indices.

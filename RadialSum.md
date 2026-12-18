@@ -1434,6 +1434,110 @@ Taking logarithms and applying the relative comparison establishes
 the rate. It gives exponential behavior up to the inner end of the
 unknown jump. The area requires evaluating the jump itself.
 
+### The first singularity of the full transform
+
+The first sampled point gives the exact convergence threshold,
+even after all angular averages and Möbius cancellations. For every
+prime $q$ set $a=a_q$, $f=a(2-a)/4$ and $b_0=f^2$.
+[Series and summable_iff](MandelbrotArea/RadialSumCuspSeries.lean)
+and [blowup](MandelbrotArea/RadialSumCuspBlowup.lean) in `TracePair.Cusp`
+prove
+$$
+ \boxed{\begin{aligned}
+ -\Theta_q(b)&=\sum_{m\ge0} b^m T_q(X^{-m-1}) &&(|b|<b_0),\\
+ \sum_{m\ge0}|b^m T_q(X^{-m-1})|&<\infty \quad\Longleftrightarrow\quad |b|<b_0,\\
+ \lim_{b\uparrow b_0}\Re\Theta_q(b)&=+\infty .
+ \end{aligned}}
+$$
+
+Here is the sign and divergence argument. For $1\le j\le m$ put
+$$
+ p_{j,m}=\frac{j}{m}\frac{2^j f^m}{a^j}\binom{2m-j-1}{m-j},
+ \qquad
+ w_{q,j}=-\sum_{q\mid n\mid j}\frac{\mu_{\rm ar}(n)c(n)}{n}.
+$$
+Set $p_{j,m}=0$ outside that range. For fixed $j\ge1$,
+[prob_sum and mean_sum](MandelbrotArea/RadialSumCuspCoin.lean)
+prove $\sum_m p_{j,m}=1$ and
+$\sum_m m p_{j,m}=2fj/((1-a)a)$ using the same
+square-root branch as the balanced model. The [arithmetic factor](MandelbrotArea/RadialSumCuspLevy.lean)
+and [filtered divisor sum](MandelbrotArea/RadialSumCuspWeight.lean)
+give $w_{q,j}\ge0$ and $w_{q,qp}\ge c(q)/(2q)$ for all primes $p$.
+The exact [splitting](MandelbrotArea/RadialSumCuspSplit.lean) is
+$$
+ b_0^m T_q(X^{-m-1})=
+ \frac{30q^2}{\pi^2}\left(D_m-\pi\sum_{j=1}^m
+        w_{q,j}\frac{m}{j}p_{j,m}^2\right),
+ \qquad |D_m|\le900\pi m^{10}(16b_0)^m .
+$$
+The [regular error](MandelbrotArea/RadialSumCuspObstruction.lean)
+is summable because $b_0<1/16$. If $L$ is an integer exceeding
+$4f/((1-a)a)$, [Markov and Cauchy–Schwarz](MandelbrotArea/RadialSumCuspMarkov.lean)
+give $\sum_{m<Lj}(m/j)p_{j,m}^2\ge 1/(4Lj)$.
+Summing on $j=qp$ and using divergence of the sum of prime reciprocals
+proves [divergence](MandelbrotArea/RadialSumCuspDivergence.lean).
+The [uniform angular estimates](MandelbrotArea/RadialSumCuspChannel.lean)
+justify the full series up to the threshold. This detects the
+first singularity of the transform. It does not yet integrate the
+whole discontinuity.
+
+### Relative singular coefficient
+
+For each prime $q$ and $0<x<1$ consider
+$$
+ H_j(x)=\sum_{m\ge j}x^{2m}\frac{m}{j}p_{j,m}^2,\qquad
+ H(x)=\sum_{j\ge1}H_j(x).
+$$
+In `TracePair.Cusp` the [exact limits](MandelbrotArea/RadialSumCuspResidue.lean)
+`combined_limit` and `relative` are
+$$
+ \lim_{x\uparrow1}\frac{\sum_j w_{q,j}H_j(x)}{H(x)}
+     =\frac{\pi^2}{15q^2},\qquad
+ \boxed{\lim_{x\uparrow1}\frac{\Re\Theta_q(b_0x^2)}{H(x)}=2\pi}.
+$$
+The arithmetic filter therefore disappears in the leading singularity.
+[Parseval](MandelbrotArea/RadialSumCuspMode.lean) and the
+[positive logarithmic derivative](MandelbrotArea/RadialSumCuspOrder.lean)
+give $H_{j+1}\le H_j$.
+[Grouping into blocks](MandelbrotArea/RadialSumCuspStride.lean)
+of length $n$ proves
+$$
+ 0\le H/n-\sum_{k\ge1}H_{nk}\le H_1\le 2f/((1-a)a).
+$$
+The [absolute double sum](MandelbrotArea/RadialSumCuspPair.lean)
+and [finite remainder limit](MandelbrotArea/RadialSumCuspCoefficient.lean)
+show $H\to+\infty$. Dominated convergence now applies to the arithmetic
+sum because $|B(1,n)|/n\le 1/n^2$. These identities describe the
+inner endpoint of the cut. The full jump needed for the area remains open.
+
+### Elementary evaluation at the first singularity
+
+Let $K_q(b)$ denote the single principal-cardioid diagonal kernel
+at deformation radius $a$. The [summable difference](MandelbrotArea/RadialSumCuspDiagonal.lean)
+and [normalization](MandelbrotArea/RadialSumCuspNormal.lean) identify
+$\Re K_q(b_0x^2)=\pi H(x)+O_q(1)$. Consequently
+[cardioid_limit](MandelbrotArea/RadialSumCuspParametric.lean)
+gives $\Re\Theta_q(b)/\Re K_q(b)\to 2$ as $b\uparrow b_0$.
+For $0<s<1$ put $b(s)=b_0-a^3(1-s)^2/(8s)$. Then
+[Poisson summation on the circle](MandelbrotArea/RadialSumCuspPoisson.lean)
+and [evaluate](MandelbrotArea/RadialSumCuspEvaluate.lean)
+give the following elementary expression.
+$$
+ \Re K_q(b(s))=\frac{\pi s}{a}
+       \left(2+\frac{(s-a)(2s-a)}{1-s^2}\right).
+$$
+In particular $(1-s)\Re\Theta_q(b(s))\to\pi(1-a)(2-a)/a$ by
+[parametric](MandelbrotArea/RadialSumCuspParametric.lean).
+Inverting this substitution proves the exact coefficient in
+[TracePair.Cusp.radical](MandelbrotArea/RadialSumCuspRadical.lean).
+$$
+ \boxed{\lim_{b\uparrow b_0}\sqrt{b_0-b}\,\Re\Theta_q(b)
+    =\sqrt{\frac{a^3}{8}}\frac{\pi(1-a)(2-a)}{a}}.
+$$
+The coefficient is positive at each fixed prime. This local calculation
+does not identify the integrated discontinuity or the unweighted sum of
+the scaled radial limits.
+
 ### The discontinuity itself with one inverse factor
 
 Working with a test discontinuous on the positive real axis now

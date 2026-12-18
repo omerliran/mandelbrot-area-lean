@@ -2131,6 +2131,185 @@ $g$ reaches $c$ or the target disk contains zero at this margin.
   cost a factor of at most four. This completes the
   [cubic estimate](MandelbrotArea/RimReturnGapPowerContactCubic.lean).
 
+### Directional contacts in disks containing zero and the endpoint
+
+A [`Power.Diameter.Window`](MandelbrotArea/RimReturnGapPowerDiaWindow.lean)
+is an inverse of $f^m$ on $B(x,R)$ taking $P_n$ to $P_{n-m}$,
+where $|x|,|P_n-x|\le(1-\delta)R$. The disk is allowed to have
+an arbitrary center. For every $\delta>0$, [`Diameter.uniform`](MandelbrotArea/RimReturnGapPowerDiaCubic.lean)
+gives a constant $\theta(\delta)>0$ such that for each such inverse,
+$
+    \theta(\delta)(m+1)^3 < (n+1)^3 E_n .
+$
+Here $c$ may be any complex parameter with `InfiniteReturns c` and
+$m\le n$. If $E_n\le\theta(\delta)$, then
+[`Diameter.encounter`](MandelbrotArea/RimReturnGapPowerDiaEncounter.lean)
+produces a depth $m<n$ satisfying this inequality, together with a
+window containing $c$ in its image. Taking $x=P_n/2$ and
+$R=(1+\epsilon)|P_n|/2$ gives `Diameter.middle` with
+$
+  |2P_m-P_n| < (1+\epsilon)|P_n|,\qquad
+  |P_m| < (1+\epsilon/2)|P_n|.
+$
+This controls the direction as well as the size. The margin of
+$P_m$ in the disk is allowed to be arbitrarily small.
+
+The [counting argument](MandelbrotArea/RimReturnGapPowerDiaCount.lean)
+only samples each sheet at the point above zero. Those samples
+are separated because a positive-depth univalent inverse omits
+zero. [Interior distortion](MandelbrotArea/RimReturnGapPowerDiaScale.lean)
+relative to the marks near the endpoint bounds their diameter
+and gives an exclusion disk about each sample. Restricting the
+original inverse to $B(P_n,\delta|P_n|/2)$ allows the same cubic
+minimum argument as above. A [square root with the required sign](MandelbrotArea/RimReturnGapPowerDiaFirst.lean)
+lifts an inverse from an interior mark until a contact occurs.
+
+### A finite set of inverse branches at one shielded scale
+
+Suppose `InfiniteReturns c` and $r=|P_n|$, $r^2\le B\rho_n$.
+For each $T\ge1$ choose a radius $Tr\le R\le2Tr$ by
+[`Diameter.field`](MandelbrotArea/RimReturnGapPowerDiaField.lean).
+Every visit $P_i$ to $B(0,R)$ through time $n$ has a fixed
+relative margin $\delta>0$ there. This uses `Sweep.hole`.
+
+Call $m\le n$ a mark if $P_m$ is inside this disk
+and $f^m$ has a univalent inverse $G_m$ there with $G_m(P_m)=c$.
+[`Diameter.book`](MandelbrotArea/RimReturnGapPowerDiaBook.lean)
+gives at most $N$ marks and $E_m>\theta$ at each one, with
+$N,\theta$ independent of $c,n$. The lower bound follows by
+applying `Diameter.uniform` with both time indices equal to $m$.
+The number of marks is then bounded by `Sweep.count`.
+
+Every visit $P_i$ to this disk through time $n$ has
+[exactly one](MandelbrotArea/RimReturnGapPowerDiaArrow.lean)
+mark $m\le i$ with $G_m(P_i)=P_{i-m}$. Lift through successive
+squares, stopping at the first inverse whose image contains
+$c$, or at depth $i$. Two such depths are incompatible because the
+longer branch would extend the shorter inverse through $c$.
+On each branch $\theta(m+1)^3 < (i+1)^3 E_i$.
+If $m<i$, let $l=i-m-1$.
+[`Diameter.catalogue`](MandelbrotArea/RimReturnGapPowerDiaCatalogue.lean)
+gives $A\ge1$ depending only on $B,T$ such that
+$
+       |P_l|^2 \le A r^2,\qquad E_i/A\le E_l\le A E_i .
+$
+Indeed [distortion](MandelbrotArea/RimReturnGapPowerDiaRates.lean)
+at the two interior marks gives $D_i$ comparable to $D_mD_{i-m}$
+and $|P_l|^2D_m\le C R$. At a mark,
+[$rD_m$ is bounded above and below](MandelbrotArea/RimReturnGapPowerDiaAnchorRates.lean)
+by shielding and $E_m>\theta$. Both bounds on $E_l$ follow.
+
+Fix $C,K\ge1$ and any $j$ with $|P_j|\le Cr$.
+[`Diameter.family`](MandelbrotArea/RimReturnGapPowerDiaFamily.lean)
+chooses $T>K$ so all $i\le n$ with $|P_i|\le Kr$ are assigned
+to marks $m\le j$, in the **same disk** and with the same estimates.
+An inverse going further would restrict to a disk around $P_i$
+forbidden by [the bound for a single earlier visit](MandelbrotArea/RimReturnGapPowerDiaEarly.lean).
+
+### Many terminal visits with comparable derivatives
+
+Iterating this estimate gives [`Diameter.rows`](MandelbrotArea/RimReturnGapPowerDiaRows.lean).
+Given $b$ and any $j$ as above with $b(j+1)\le n$, there are
+$b$ distinct earlier indices $l$ with
+$
+     n-l\le b(j+1),\quad |P_l|^2\le A r^2,\qquad E_n/A\le E_l\le A E_n.
+$
+Here $A$ can depend on $B,C,b$. In the [row](MandelbrotArea/RimReturnGapPowerDiaRow.lean)
+each $l$ has a later selected index $a$ or the endpoint $a=n$
+such that $a-l=m+1$ for an assigned depth $m\le j$.
+For a fixed $\theta>0$ one has both $E_m>\theta$ and
+$\theta(m+1)^3<(a+1)^3 E_a$.
+
+* For $4096 b^3 E_n<1$, [`Diameter.weak_rows`](MandelbrotArea/RimReturnGapPowerDiaWindows.lean)
+  takes $j$ to be the **first** visit to $B(0,16r)$ and
+  $((j+1)/(n+1))^3\le4096 E_n$. No gain is needed.
+* Under failed coverage and a fixed cumulative improvement
+  $(1+\tau)d_{k(n+1)-1}\le d_{n-1}$, for each fixed $q\ge1$,
+  `Diameter.gain_rows` gives the row with $qb(j+1)\le n$
+  at every sufficiently late shielded sample. The constants may also
+  depend on $q,\tau,k$. [`Diameter.cumulative`](MandelbrotArea/RimReturnGapPowerDiaCumulative.lean)
+  gives the common finite family for all visits at any fixed factor
+  with cutoff $q(j+1)\le n$.
+* For any fixed renormalization period $p$,
+  [`Diameter.crowd`](MandelbrotArea/RimReturnGapPowerDiaCrowd.lean)
+  retains $p\mid l+1$ for every one of these $b$ indices in the
+  last $1/q$ of the interval. `Diameter.crowd_coverage` is the
+  corresponding count test. The constants controlling the radii
+  and derivative ratios may grow with the requested count, so
+  these estimates alone do not contradict `Sweep.count`.
+
+### Transporting a failed gain up to the first sign change
+
+For any fixed $q\ge1$, $A,\epsilon,\delta>0$, $H\ge2$,
+consider sufficiently late gains bounded away from zero, with
+$E_n$ bounded above, at a parameter with `InfiniteReturns c` and
+failed coverage. [`Diameter.gain`](MandelbrotArea/RimReturnGapPowerDiaGain.lean)
+gives a constant $V>0$ and indices $i,j$ with
+$
+  2i+j<n,\quad |P_i-P_n|\le\epsilon |P_n|,\quad A E_i<E_n.
+$
+Also $i+j+l<n$ for every $l\le n$ with `Visits.Low c H l`.
+The same $i,j$ work for **every** disk $B(x,R)$ satisfying
+$|x|,|P_n-x|\le(1-2\delta)R$.
+
+On each such disk there is an inverse $G$ of $f^m$ with
+$q(m+1)<i+1$, $G(P_i)=P_{i-m}$ and $G(P_m)=c$.
+Write $G_k=f^{m-k}G$ for each $k\le m$.
+[`Diameter.Across`](MandelbrotArea/RimReturnGapPowerDiaMarked.lean)
+gives two possibilities.
+
+* $G(P_n)=P_{n-m}$. Then $G_k(P_n)=P_{n-k}$ through $k=m$.
+* At some first $1\le k\le m$, one has $G_k(P_n)=-P_{n-k}$.
+  Both $G_k$ and $-G_k$ are univalent inverses on the entire disk.
+
+Up to and including this stopping time, for each positive $k$
+let $z=G_k(P_n)$. [`Diameter.Control`](MandelbrotArea/RimReturnGapPowerDiaEffect.lean)
+gives all four estimates
+$
+\begin{aligned}
+ |P_{i-k}-z| &\le\epsilon |P_{n-k}|, & A D_{i-k} &< D_{n-k},\\
+ |P_{i-k}-z| &\le V\rho_n D_{n-k}, &
+ A|P_j|^2D_{i-k} &<\rho_n D_{n-k}.
+\end{aligned}
+$
+The precritical distance here is still taken through the original
+time $n$. The proof combines [`ResidualProduct.obstruction`](MandelbrotArea/SurgeryResidualProductGain.lean)
+and `ResidualProduct.relative` with the directional contact estimate
+at the weak index $i$. The [first change of sign](MandelbrotArea/RimReturnGapPowerDiaFork.lean)
+comes from the equality of two squares. [Derivative comparison](MandelbrotArea/RimReturnGapPowerDiaShift.lean)
+and omission of zero transfer the distance and derivative constraints
+without a loss depending on $k$.
+
+`Diameter.coverage` gives the converse test.
+
+For a fixed renormalization period $p$, the
+[sign separation estimate](MandelbrotArea/RimReturnGapPowerDiaResidues.lean)
+`Diameter.residues` is independent of any gain. On the critical orbit,
+sufficiently close values have equal times modulo $p$.
+Sufficiently close opposite values have both times divisible by $p$,
+where $P_i$ has time $i+1$. This uses the unique postcritical
+partition and the injectivity of the remaining iterate on each
+noncentral tile.
+
+[`Diameter.schedule`](MandelbrotArea/RimReturnGapPowerDiaLocked.lean)
+makes the sign test simultaneous over the entire family of disks.
+Both $n+1$ and $i+1$ are divisible by $p$.
+Let $k$ be the first positive shift giving a relatively close
+opposite pair with the chosen small tolerance, or $i+1$ if there
+is none. Then $p$ divides $k$. A disk whose contact has $m<k$
+has a common inverse on both visits. Otherwise the same $k$ works
+for every disk, and its inverse through $P_n$ contains $-P_{m-k}$.
+[`Diameter.Schedule.test`](MandelbrotArea/RimReturnGapPowerDiaTest.lean)
+extracts a condition that only uses the inverse branches through $P_n$
+and the opposing pair at the shift.
+
+These conditional conclusions explain restrictions imposed by the
+inverse branches. [`Surgery.LastDisk.coverage`](MandelbrotArea/SurgeryLastDiskCoverage.lean)
+has since settled the case of infinitely many fixed positive gains at
+bounded derivative. The unconditional disk and partition estimates
+above also apply to weak derivatives and to cumulative gains.
+
+
 ### Chains of earlier values forced by a weak visit
 
 Fix $q\ge1$, $0<\delta\le 1$. Put $r=|P_n|$ and

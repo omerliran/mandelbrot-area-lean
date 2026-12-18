@@ -3401,6 +3401,155 @@ It remains possible that gains bounded away from zero with bounded
 $E_n$ eventually disappear, or that every such gain follows much
 deeper critical returns arbitrarily early.
 
+## The last interval at a very large logarithmic derivative
+
+[`PeakTube.forced_large`](MandelbrotArea/SurgeryPeakTubeDrop.lean)
+proves a different obstruction. Fix $A\ge4096$ and an integer $q$.
+At any sufficiently late fixed gain with bounded $E_n$, assuming
+$c\in E$ and failure of coverage, one obtains
+[`PeakTube.Drop`](MandelbrotArea/SurgeryPeakTubeData.lean) with
+$$
+ n+1=(j+1)+(k+1),\qquad 0<k\le\ell,\qquad q(\ell+1)\le j,
+ \qquad A|P_\ell|<|P_j|,\qquad A|P_j|<|P_n| .
+$$
+The derivative satisfies $E_j>A$ and $|D_j|^2\rho_n>A$.
+All $P_i$ with $i<k$ or $j<i<n$ have modulus greater than $A|P_j|$.
+Write $r=|P_j|$ and $x=P_{j+1}$, so $|x-c|=r^2$. Then
+$$
+  A\max(r,|P_n|)\, |(f^k)'(x)|<1,\qquad f^k(x)=P_n .
+$$
+There are no roots of earlier depth in the closed disk of radius $Ar^2$
+around $c$, and a root $y$ of $f^k$ with $A^2|y-c|<r^2$.
+The map $f^k$ is injective on $B(c,A|y-c|)$.
+For **every** $R\ge r/A$ some $m<k$ has a
+[contact](MandelbrotArea/SurgeryPeakTubeHit.lean)
+over $B(P_n,R)$ with the actual orbit.
+
+The [rescaling](MandelbrotArea/SurgeryPeakTubeCenter.lean) of a pair of
+very close roots retains an arbitrarily large **physical** logarithmic
+derivative in units of the path width $d$.
+The index $j$ is the peak for the
+[two ordered gaps](MandelbrotArea/SurgeryPeakTubeTwo.lean).
+[`PeakTube.stop`](MandelbrotArea/SurgeryPeakTubeStop.lean)
+keeps the parameter transport and the path for this same root.
+By the [logarithmic estimate](MandelbrotArea/SurgeryPeakTubeLarge.lean)
+this forces $d|D_j|^2$ to be arbitrarily large. The
+[chain rule](MandelbrotArea/SurgeryPeakTubeLoss.lean)
+then gives both small derivative products above.
+
+The [terminal branch](MandelbrotArea/RescaleEndpoint.lean) is univalent
+in a disk many times larger than $s=|y-c|$, with $32s|D_k|^2>1$.
+The small derivative products
+[exclude univalence](MandelbrotArea/SurgeryPeakTubeBlocked.lean)
+through a large multiple of $s+r^2$ around $x$.
+Consequently $s/r^2$ can be taken as small as needed.
+[Earlier root exclusion](MandelbrotArea/SurgeryPeakTubeClear.lean)
+at scale $r^2$ follows by transporting the exclusion at scale $s$.
+Finally [`PeakTube.before`](MandelbrotArea/SurgeryPeakTubeBefore.lean)
+uses `ShortLift.control` in the disk around the selected root,
+forcing an arbitrarily early critical value with modulus at most
+a fixed multiple of $\sqrt{s}$. This gives $\ell$.
+
+## Coverage at any sequence of fixed gains with bounded derivative
+
+[`LastDisk.coverage`](MandelbrotArea/SurgeryLastDiskCoverage.lean)
+proves the following implication for **every** $c\in E$.
+If $A,\delta>0$ and there are arbitrarily large $n$ with
+$$
+  E_n\le A,\qquad g_n\ge\delta,
+$$
+then `Ample c`. This uses no assumption about the earlier critical
+values, the precritical root distances, local records or the number
+of centers. Equivalently [`LastDisk.quiet`](MandelbrotArea/SurgeryLastDiskCoverage.lean)
+gives $g_n\to0$ on the bounded derivative subsequences if coverage
+fails. [`LastDisk.divergence`](MandelbrotArea/SurgeryLastDiskCoverage.lean)
+gives $E_n\to\infty$ along every fixed positive gain subsequence
+in that case.
+
+### A uniform last-iterate estimate
+
+[`LastDisk.bound`](MandelbrotArea/SurgeryLastDiskExclude.lean)
+is the new dynamical input. Write $W=10^6\,\mathrm{scaleCost}$.
+There is an absolute $C\ge4096$ such that for every $c$ without an
+attracting cycle, $r>0$, and $n\ge0$, the hypotheses
+
+* the closed disk $\overline B(c,Wr^2)$ contains no roots of any
+  depth strictly less than $n$,
+* there is a root of $f^n$ within $r^2$ of $c$, and
+* $32r^2|D_n|^2>1$
+
+imply
+$$
+  C\max(r,|f^n(x)|)\, |(f^n)'(x)|\ge1
+  \qquad (|x-c|\le r^2).
+$$
+No uniqueness of the root is required.
+
+To prove this, consider a [failure](MandelbrotArea/SurgeryLastDiskData.lean)
+with the same $C$ to be chosen below. We first show there is a
+uniform $\eta>0$, **independent of $C$**, such that two distinct
+roots of $f^n$ within distance $\eta r^2$, with the first in
+$\overline B(c,32r^2)$, give a failure at a strictly smaller depth.
+
+1. On $\overline B(c,300r^2)$ every earlier iterate has modulus at
+   least $2r$. Indeed the first-root bound at $c$ gives $|P_i|\ge64r$
+   for $i<n$, and the [orbit estimate](MandelbrotArea/RescaleOrbitFree.lean)
+   transfers this. The [logarithmic estimate](MandelbrotArea/SurgeryLastDiskLarge.lean)
+   then shows that a sufficiently large
+   $r^2|(f^j)'(w)/f^j(w)|$ at $|w-c|\le33r^2$, $j<n$,
+   forces $r^2|(f^j)'(x)|^2>1$.
+
+2. Take an [actual terminal root](MandelbrotArea/SurgeryPeakTubeCenter.lean)
+   $w$ near the pair and an index $j$ attaining the maximum logarithmic
+   derivative there. With $\eta$ small enough this meets the preceding
+   threshold, in a window wide enough for the remaining estimates.
+   Set $k=n-j-1$, $x'=f^{j+1}(x)$ and $r'=|f^j(x)|$. Then
+   $|x'-c|=(r')^2$. Since $|(f^{j+1})'(x)|=2r'|(f^j)'(x)|$,
+   $r'\ge 2r$ and $r|(f^j)'(x)|>1$, the [chain rule](MandelbrotArea/SurgeryLastDiskChain.lean)
+   gives both $Cr'|(f^k)'(x')|<1$ and
+   $C|f^k(x')|\,|(f^k)'(x')|<1$.
+
+3. The window gives no earlier roots in a disk about $c$ at scale
+   $|f^j(w)|^2$. [`LastDisk.next_clear`](MandelbrotArea/SurgeryLastDiskTransfer.lean)
+   transfers this to $W(r')^2$. It uses `carry_orbit` with **constant**
+   polynomial parameter and variable initial point from $x$ to $w$.
+   For a preimage $u$ of zero at depth $i<k$, the quotient
+   $(f^j(z))^2/(u-c)$ omits $0$ and $1$ on the original disk.
+
+4. The [last branch](MandelbrotArea/SurgeryLastDiskTail.lean)
+   supplies $y'=f^{j+1}(w)$ with $f^k(y')=0$. Put
+   $s=|y'-c|$. One has $32s|D_k|^2>1$ and $f^k$ is injective on
+   $B(c,2048s)$. [`LastDisk.inside`](MandelbrotArea/SurgeryLastDiskInside.lean)
+   proves $s\le(r')^2$. Otherwise Koebe distortion gives
+   $128s|(f^k)'(x')|^2>1$. The input product then forces
+   $2(r')^2<s$, so the quarter theorem on $B(x',s/2)$ gives
+   $s|(f^k)'(x')|/8\le |f^k(x')|$, contradicting the output product.
+   This completes [the descent](MandelbrotArea/SurgeryLastDiskShorten.lean).
+
+Fix this $\eta$ and take a failure of least depth. The roots in
+$B(c,32r^2)$ are separated and their number is bounded solely in
+terms of $\eta$. [`LastDisk.guarded`](MandelbrotArea/SurgeryLastDiskGuard.lean)
+applies [`Landing.transfer`](MandelbrotArea/ChainDerivative.lean)
+to obtain $|D_n|\le K |(f^n)'(x)|$, where $K$ depends only on
+$\eta$. Taking $C=\max(4096,8K)$ gives a contradiction to the
+lower bound at $c$.
+
+### Application to parameter gains
+
+Apply [`PeakTube.forced_large`](MandelbrotArea/SurgeryPeakTubeDrop.lean)
+with $A\ge\max(W,C)$. The root and its disk of univalence imply
+$32r^2|D_k|^2>1$ for $r=|P_j|$, by the
+[no-attractor estimate](MandelbrotArea/RescaleGain.lean).
+Thus [`LastDisk.impossible`](MandelbrotArea/SurgeryLastDiskObstruction.lean)
+excludes the entire forced configuration at the point $P_{j+1}$.
+This proves the stated coverage theorem.
+
+The remaining case allows every gain bounded away from zero to
+occur at a diverging derivative. It also allows cumulative progress
+made entirely of gains tending to zero. The existence of the
+required subsequence for every infinitely renormalizable parameter
+has not been established.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce
