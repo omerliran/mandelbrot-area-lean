@@ -22,6 +22,11 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Windows of growing length](Rescaling.md#windows-of-growing-length) hold at selected small returns under failure of coverage. [Span.slow_windows](MandelbrotArea/RescaleLongWindow.lean) controls the total change over a number of steps logarithmic in the reciprocal return size. [Weighted derivative comparisons](Rescaling.md#windows-under-a-weighted-derivative-comparison) also suffice for the fixed window test.
+* [Local derivative comparisons](RimReturn.md#comparing-derivatives-only-near-one-orbit-point) restrict earlier orbit points near a return with a gain. [VisitsAtScale.simultaneous](MandelbrotArea/RescaleAbsoluteVisits.lean) counts earlier visits over a range of radii.
+* [Parabola.coverage](MandelbrotArea/SurgeryParabolaCoverage.lean) allows distance times the multiplier derivative to grow linearly with the number of periods elapsed at a nearest center. [Edge.location](MandelbrotArea/SurgeryEdgeLocation.lean) finds other centers close to an inradius contact.
+* The [center displacements and products](RadialSum.md#two-rational-identities-for-moving-the-centers-of-every-period) sum over all periods greater than one. A [quadratic projection](RadialSum.md#a-fixed-quadratic-projection-for-conjugate-pairs) singles out conjugate pairs by reality. The area calculation still requires pairing the appropriate coefficients.
+
 * [Fixed windows about a record](Rescaling.md#a-fixed-window-on-either-side-of-a-record) can now extend in both directions. The [marked preimage](MandelbrotArea/RescaleRecordContact.lean) is uniformly isolated at a shifted derivative record. A sequence of records with only vanishing gains in each fixed window remains possible.
 * [Controlled returns](RimReturn.md#controlled-returns-and-the-number-of-earlier-visits) give area packing across all precritical depths in the indicated range. [Gap.controlled](MandelbrotArea/RimReturnGapControl.lean) gives a count in a disk of prescribed radius factor chosen before the returns.
 * [Double.location](MandelbrotArea/SurgeryDoubleLocation.lean) gives an absolute period estimate in terms of the multiplier deficit. [Signed center interactions](Surgery.md#negative-interaction-terms-and-concentration-on-small-balls) exclude some highly concentrated configurations.

@@ -203,6 +203,139 @@ applies the area estimate to these distinct precritical points.
 The count is in the dynamical plane. A transfer excluding
 simultaneous first obstructions in the parameter plane remains open.
 
+## Isolated earlier roots forced by a fixed parameter gain
+
+Write $d_n$ for the distance to the nearest center of period at most
+$n+1$, so `Contacts.gain c n` at $n>0$ is $d_{n-1}/d_n-1$.
+Assume $c$ is exceptional and `Ample c` fails. Fix $\epsilon,A>0$ and
+$B\in\mathbb R$. Consider indices $n$ satisfying
+$$
+ d_{n-1}\ge(1+\epsilon)d_n,\qquad D_{n+1}\le A,\qquad
+ |P_n|^2\le B|x-c|\quad(f^r x=0,\ 0\le r\le n).
+$$
+The last condition is [`Shielded`](MandelbrotArea/RimReturnGapFence.lean).
+The guided indices $k$ above satisfy it with $B=4s^2$ and have
+$D_{k+1}\le4s^2$.
+
+For every fixed integer $m\ge0$ and $T\ge1$, all sufficiently late
+such $n$ satisfy [`Gap.nested`](MandelbrotArea/RimReturnGapNested.lean).
+There are two depths $0<\ell<q$ with
+$$
+ \lfloor n/2\rfloor+m(q+1)<n,\qquad
+ D_{\ell+1}\le T\ \Longrightarrow\ (m+1)(\ell+1)\le q.
+$$
+Each depth has a root $y$ of $f^r y=0$ isolated in the sense that
+$T|y-c|<|x-c|$ for **every other** precritical $x$ through depth $r$,
+including depth $r$ itself. For $r=q$ this isolation extends through
+depth $q+\ell$. [`Gap.leaps`](MandelbrotArea/RimReturnGapLeap.lean)
+also gives a choice of $q$ with this upper bound on $q/n$, isolation
+through $q$, $T|P_q|\le1$ and $T<|P_h|D_q$ for all $h<q$.
+
+The upper bound on $q/n$ comes from a spacing argument.
+The [two transitions](MandelbrotArea/RescaleRatio.lean) provide a
+univalent branch of depth $q=j-i-1$ on a large disk at $c$ with a
+root $y$ so close that $R|y-c|<|P_i|^2$ for arbitrarily large fixed
+$R$. Use [`final_visits`](MandelbrotArea/RescaleHalfMany.lean) to
+force $m+1$ visits $|P_h|<C|P_n|$ for $n/2\le h<n$, where $C$
+depends on $m,\epsilon$. Taking $R\ge C^2B$ forces $C|P_n|<|P_i|$.
+The suffix minimum at $i$ then puts all these visits before $i$.
+Any two visit times differ by at least $q+1$ because the first $q$
+iterates on the disk $|z-c|\le |P_i|^2$ avoid $|z|<|P_i|$.
+See [`Gap.separated`](MandelbrotArea/RimReturnGapFence.lean) and
+[`Gap.time_ratio`](MandelbrotArea/RimReturnGapSpan.lean).
+
+Conversely, at an isolated root with separation factor
+$2aT^2$ where $a$ is `Rescaling.allowance` and $T\ge32$,
+[`Leap.disk` and `Leap.expands`](MandelbrotArea/RimReturnGapLeapWidth.lean)
+give univalence of $f^q$ on $B(c,2T^2|y-c|)$,
+$1<64D_{q+1}$ and $T<46|P_i|D_q$ for $i<q$.
+Thus [`Gap.isolated_gain`](MandelbrotArea/RimReturnGapLeapGain.lean)
+excludes a fixed positive parameter gain at all sufficiently late,
+sufficiently isolated roots with bounded $D_{q+1}$ under failure of
+coverage. Establishing such gains, or otherwise excluding persistent
+parameter obstructions, remains open.
+
+## Comparing derivatives only near one orbit point
+
+Fix $A\ge1$ and a proposed parameter gain $\epsilon>0$.
+Set $N=n+1$ and
+$$
+ r_N=\min\{|y-c|:f_c^i(y)=0,\ 0\le i<N\}.
+$$
+[`Gap.Local.quiet`](MandelbrotArea/RimReturnGapLocalQuiet.lean)
+gives a constant $C=C(A,\epsilon)$. For each exceptional $c$ failing
+coverage and each fixed $B>0$, all sufficiently late $n$ satisfy
+$$
+ D_N\le B,\qquad
+ \bigl( i\le N,\ |P_i-P_N|\le C r_N D_N
+        \ \Longrightarrow\ D_N\le A D_i\bigr)
+ \quad\Longrightarrow\quad d_{n-1}/d_n-1<\epsilon.
+$$
+The inner implication is [`Pinned`](MandelbrotArea/RimReturnGapLocalRecord.lean).
+In particular, if a fixed positive gain occurs and $D_N\le A$, then some
+$1\le i<N$ has $A D_i<D_N$ and $|P_i-P_N|\le C r_N D_N$.
+The comparison disk is centered at the **orbit point** $P_N$.
+Using [the estimate for earlier preimages](CuspPacking.md),
+$ r_N\le 2\cdot10^{121}|P_N-c| $.
+Thus the test also works using only the critical orbit, with radius
+$K D_N |P_N-c|$ for a new $K=K(A,\epsilon)$. This is
+[`Scaled` and `quiet_scaled`](MandelbrotArea/RimReturnGapLocalScale.lean).
+When $D_N\to0$, even an arbitrarily small fixed multiple of
+$|P_N-c|$ suffices eventually. See
+[`relative` and `relative_coverage`](MandelbrotArea/RimReturnGapLocalCoverage.lean).
+
+There is an absolute $A\ge2$ such that for any fixed $K\ge0$ each
+infinitely renormalizable $c$ has arbitrarily late times satisfying
+`Scaled`, $D_N\le A$ and $|P_N-c|$ as small as desired.
+[`Gap.Local.samples`](MandelbrotArea/RimReturnGapLocalDescent.lean)
+starts from the guided returns. If the local comparison fails, go
+back to a witness $i<N$ with $2D_i<D_N$. Then
+$$
+  e^{2KD_i}|P_i-c|
+   \le e^{2KD_i}(1+KD_N)|P_N-c|
+   \le e^{2KD_N}|P_N-c|.
+$$
+Thus the entire descent costs at most a fixed factor in distance.
+The existence of fixed positive gains at these selected times remains open.
+
+### Why this local test suffices
+
+1. In the chart construction above $\rho\le4r_N$. With
+   $d=D_N\rho$, the comparisons of derivatives are used only at
+   $P_m$ and $P_{m+j+1}$ in the central copy. The former is at
+   distance $d$ from $P_N$. The latter lies within $16d$ of $P_m$
+   by half-disk distortion. Therefore `Pinned` with $C=68$ suffices to
+   obtain a [central disk](MandelbrotArea/RimReturnGapLocalChart.lean)
+   of univalence of size comparable to $r_N$.
+
+2. The [growth argument](Rescaling.md#propagation-of-derivative-bounds)
+   works if the floor $b^2\le AR|F'|(b+|F|)$ is known only when
+   $|F|$ and $R|F'|$ are at most $A^3 b$.
+   In the normalized coordinates $G(z)=F(a+Rz)/(A^2 b)$ and
+   $L=\log A\ge10$, maximize the same function on
+   $|z|\le1,\ |G'|\le1,\ |G|\le L$. On the new boundary $|G|=L$
+   the floor gives $-\log|G'|-|G|^2\le 6L-L^2\le0$.
+   See [`Capped.boundary`](MandelbrotArea/RimReturnGapLocalCap.lean),
+   [`Capped.slope`](MandelbrotArea/RimReturnGapLocalSlope.lean) and
+   [`advance`](MandelbrotArea/RimReturnGapLocalStep.lean).
+   The same finite packing number bounds the steps, so the
+   [target cutoff](MandelbrotArea/RimReturnGapLocalChain.lean)
+   needed on an entire [thick path](MandelbrotArea/RimReturnGapLocalInject.lean)
+   is finite and independent of the map.
+
+3. Take $F=f^n-P_n$ on the path at a marked contact, at scale
+   $d'=|w-c|\le J r_N$ and $b=d'D_n$.
+   [`precise`](MandelbrotArea/RimReturnGapLocalDistance.lean) keeps
+   the complex distance in the derivative comparison. Where the
+   floor is needed, some $m\le n$ has $D_m\le C_1 |F'|$ and
+   $|P_m-P_n|\le C_1 b$. The central disk implies $b\le C_2|P_n|$,
+   so squaring gives $|P_{m+1}-P_N|\le C_3 r_N D_N$.
+   Hence [`Pinned.reach`](MandelbrotArea/RimReturnGapLocalFloor.lean)
+   supplies exactly the comparison needed in the
+   [floor proof](MandelbrotArea/RimReturnGapLocalTest.lean).
+   [`contact` and `isolated`](MandelbrotArea/RimReturnGapLocalContact.lean)
+   then contradict the marked pair forced by failure of coverage.
+
 ## Other inverse estimates
 
 The following sections retain the earlier estimates. Those assuming

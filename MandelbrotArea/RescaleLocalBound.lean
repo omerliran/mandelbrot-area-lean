@@ -76,7 +76,7 @@ public theorem normalize (u : AnalyticOnNhd ℂ f univ) (p : 0 < R) (q : 0 < b)
   rw [zoom_value d,zoom_slope u p d]
   exact adjust v q p (w _ (zoom_disk p m)) (norm_nonneg _)
 
-public lemma Normalized.bounded (h : Normalized f a A) (m : dist x a ≤ step) :
+public lemma Budget.bounded (h : Budget f a A) (m : dist x a ≤ step) :
     ‖f x‖ ≤ 3 := by
   have t : ‖f x - f a‖ ≤ 2 * ‖x - a‖ :=
     (convex_closedBall a step).norm_image_sub_le_of_norm_deriv_le
@@ -85,6 +85,9 @@ public lemma Normalized.bounded (h : Normalized f a A) (m : dist x a ≤ step) :
       (mem_closedBall_self step_pos.le) (mem_closedBall.mpr m)
   rw [← dist_eq_norm x a] at t
   linarith only [t,m,h.value,step_small,norm_sub_norm_le (f x) (f a)]
+
+public lemma Normalized.bounded (h : Normalized f a A) (m : dist x a ≤ step) :
+    ‖f x‖ ≤ 3 := h.budget.bounded m
 
 public theorem extend (u : AnalyticOnNhd ℂ f univ) (p : 0 < R) (q : 0 < b)
     (y : Real.exp 10 ≤ A) (t : Control f a R b A)

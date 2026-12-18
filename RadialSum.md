@@ -356,6 +356,70 @@ not by themselves evaluate the infinite limit in
 The permutation product can also be much larger than needed for
 practical computation.
 
+### A fixed quadratic projection for conjugate pairs
+
+A different approach separates the pairs without a search over
+permutations. Its Lean namespace is `TracePair.Split`. Set
+$\omega=(1+i\sqrt7)/2$. Then $\omega+\bar\omega=1$ and
+$\omega\bar\omega=2$. The map
+$$
+  (a,b)\longmapsto L(a,b)=\omega a+\bar\omega b
+$$
+is [injective on all ordered pairs of centers](MandelbrotArea/RadialSumSplitQuadratic.lean),
+even from different periods. Indeed for two distinct centers $a,c$
+the difference $u=a-c$ [has an inverse modulo two](MandelbrotArea/RadialSumSplitOdd.lean)
+among algebraic integers. Take a common return time and use the
+secant of the critical polynomial at the previous step to obtain
+$1=-2P(c)t-ut^2$. If $L(a,b)=L(c,d)$ with $a\ne c$, then $v=d-b$
+also has an inverse modulo two. But $\omega u=\bar\omega v$
+implies $2u^2+3uv+2v^2=0$, impossible modulo two.
+Since $\overline{L(a,b)}=L(\bar b,\bar a)$,
+[real_iff](MandelbrotArea/RadialSumSplitReal.lean) shows that $L(a,b)$
+is real exactly when $b=\bar a$.
+
+For the centers of period $p$ and a rational polynomial $A$, put
+$r_j=\sum_a A(a)a^j$, available by `Arithmetic.trace`. The
+weighted power sums have the [rational formula](MandelbrotArea/RadialSumSplitPowers.lean)
+$$
+ s_n(A)=\sum_{a,b} A(a)A(b)L(a,b)^n
+ =\frac12\sum_{j=0}^n\binom nj
+    2^{\min(j,n-j)} t_{|2j-n|}\,r_j r_{n-j},
+ \qquad t_0=2,\quad t_1=1,\quad t_{j+2}=t_{j+1}-2t_j .
+$$
+Set $D=N_p^2$, $c_0=1$, and
+$$
+ c_j=-\frac1j\sum_{i<j} c_i s_{j-i}(1)
+ \qquad (1\le j\le D),\qquad
+ R_p(X)=\sum_{j=0}^D c_jX^{D-j}.
+$$
+The [nodal product](MandelbrotArea/RadialSumSplitNodal.lean),
+[Newton recursion](MandelbrotArea/RadialSumSplitNewton.lean) and
+[selector_eq and select_card](MandelbrotArea/RadialSumSplitSelector.lean)
+prove that $R_p$ is monic of degree $D$ over $\mathbb Q$ with exactly
+$N_p$ real zeros. All its roots are simple. Compute this set of real
+roots once for the whole period, independently of the order $k$.
+
+For each real zero $x$ write $T_x=R_p/(X-x)$. Then
+$T_x(x)\ne0$. A [polynomial interpolation](MandelbrotArea/RadialSumSplitWeights.lean)
+on the ordered pairs gives
+$$
+ W_p(A,x)=\frac1{T_x(x)}
+    \sum_{j=0}^{D-1}[X^j]T_x(X)\cdot s_j(A)
+     =|A(a)|^2,\qquad x=L(a,\bar a).
+$$
+The left side uses only real arithmetic. Taking $B_{p,k}$ from
+the Taylor recursion modulo the exact center polynomial below,
+[score_norm, exact_period and unweighted](MandelbrotArea/RadialSumSplitEnergy.lean)
+prove the absolutely convergent formula
+$$
+ \boxed{\displaystyle
+ -\frac1{2\pi}\sum_{|w|=1} R(w)
+  =\sum_{p,k\ge1} k
+      \sum_{\substack{x\in\mathbb R\\ R_p(x)=0}} W_p(B_{p,k},x) .}
+$$
+Thus the conjugation step has a uniform rational construction of
+degree $N_p^2$. Evaluating the combined sum over $p,k$ remains open.
+
 ### Removing the greatest-root selection
 
 A limit of **positive rational moments** now gives the full sum.
@@ -868,6 +932,168 @@ increase $\pi D_3\approx0.00057832919269$ comes from the previous
 chart loss, independently of the variance contribution. The finite
 part from periods at least three is now about $0.0439453103023$.
 The three convergent residual sums remain open.
+
+## Two rational identities for moving the centers of every period
+
+A change of multiplier gives an **exact rational sum and product**
+of displacements and ratios of actual parameters, simultaneously over
+all periods $p>1$. This uses the coefficients at and immediately before
+the end of the Laurent moment gap. It does not require an exceptional-set
+hypothesis. The Lean namespace is `LogMean.Post`.
+
+For $|u|<1/40$ set $z=2u(1-u)^2$. Write $a_U=g_U(0)$ and continue
+each center along the analytic solution
+$$
+  y_U(0)=a_U,\qquad
+  y_U(z)=g_U\!\left((z/y_U(z))^{p(U)}\right).
+$$
+Equivalently the new multiplier times $y_U(z)^{p(U)}$ is $z^{p(U)}$.
+Then [all_displacements and all_ratios](MandelbrotArea/RadialSumLogPostParametric.lean)
+give
+$$
+ \boxed{\quad
+  \sum_{p(U)>1}(y_U(z)-a_U)=u^2(1-u),\qquad
+  \prod_{p(U)>1}\frac{y_U(z)}{a_U}=
+     \frac{1-2z}{(1-3z/2)(1-u)}.
+ \quad}
+$$
+The sum and the sum of the local logarithms converge absolutely.
+The main chart contributes zero displacement and a factor one by
+convention. [Post.charts and on_component](MandelbrotArea/RadialSumLogPostImages.lean)
+ensure $y_U(z)\in U$ on the whole common disk $|z|<1/16$.
+
+### Removing the fixed multiplier
+
+Let $x^2+c=x$, $x\ne0$. As in [Residues](Residues.md), put
+$P_i=f_c^i(0)$, $d_n=1/(f_c^n)'(c)$ and $H_c(t)=\sum_{n\ge0}d_nt^n$.
+For $P_i\ne0$ at every $i>0$, [Post.factorization](MandelbrotArea/RadialSumLogPostSeries.lean)
+proves the following formal series identity.
+$$
+ (1-t)(1-t/(2x))H_c(t)
+   =(1-t/2)\sum_{n\ge0}d_n(1-P_n/x)^2t^n .
+$$
+Indeed, $x-P_{n+1}=(x-P_n)(x+P_n)$ and $d_{n+1}=d_n/(2P_{n+1})$.
+Choose $x$ near zero and set $Y_i=P_i/c$, $r=x/c$.
+After dividing the $n$th coefficient of the series on the right by $c^n$,
+the [recurrence](MandelbrotArea/RadialSumLogPostScale.lean) becomes
+$$
+ J_0=1,\quad J_{n+1}=J_n\,\frac{(r+Y_n)^2}{2Y_{n+1}},
+ \quad Y_0=0,\quad Y_{n+1}=1+cY_n^2 .
+$$
+All coefficients [extend analytically](MandelbrotArea/RadialSumLogPostAnalytic.lean)
+to zero. At $c=0$ the [scaled series](MandelbrotArea/RadialSumLogPostOrigin.lean)
+is $(1-3t/2)/(1-2t)$.
+
+Denote by $S_n(c)$ the sum of $(f_c^n)'(v)^{-1}$ over periodic points
+continuing the nonzero fixed points of $f_0^n$. The
+[marked fixed point](MandelbrotArea/RadialSumLogPostMark.lean) and
+[Post.identity, leading and wall](MandelbrotArea/RadialSumLogPostBoundary.lean)
+give, for $n\ge1$,
+$$
+ \begin{aligned}
+ S_n(c)&=1-2^{-n}
+       + c^n[t^n]\,t\frac{d}{dt}\log\!\left(\sum_{j\ge0} J_j(c)t^j\right),\\
+ [c^n]S_n(c)&=2^n-(3/2)^n.
+ \end{aligned}
+$$
+Thus the first coefficient after the zero gap is explicit.
+
+### Summing across the periods
+
+[Local inversion](MandelbrotArea/RadialSumLogPostRevert.lean) at $w=0$
+of $w g_U(w)^p$ gives a function $G_U$ with $G_U(z^p)=y_U(z)$
+near zero. Put $B_{U,0}(t)=\log(G_U(t)/a_U)$ and
+$B_{U,m}(t)=G_U(t)^m/m$ for $m>0$.
+For $n>0$ take
+$$
+ T_{m,n}=\sum_{1<p\mid n}\sum_{p(U)=p}
+   [t^{n/p}] B_{U,m}(t).
+$$
+[Lagrange inversion](MandelbrotArea/RadialSumLogPostPrimitive.lean)
+expresses $T_{m,n}$ at $n>m$ by the Laurent test of order $n+1-m$.
+The [diagonal formulas](MandelbrotArea/RadialSumLogPostDiagonal.lean)
+are
+$$
+ \begin{aligned}
+ T_{m,n}&=\frac{2^{-n}}{n-m}\binom{3n-2m-1}{n-m-1}
+                     &&(n>m>0),\\
+ nT_{0,n}&=2^{-n}\binom{3n-1}{n-1}-2^n+(3/2)^n .
+ \end{aligned}
+$$
+The algebraic function with $C(0)=1$ and $C=1+(z/2)C^3$ sums
+these coefficients. [Post.model_tail](MandelbrotArea/RadialSumLogPostMotion.lean)
+identifies $T_{m,n}$ with $[z^n]((z/2)C)^m/m$ for all $n>m>0$.
+The full displacement and logarithm near zero are
+$z(C-1)/2$ and
+$\log C+\log(1-2z)-\log(1-3z/2)$ respectively.
+For $z=2u(1-u)^2$ the branch is $C=1/(1-u)$.
+
+The [coefficient bound](MandelbrotArea/RadialSumLogPostBound.lean)
+$|[t^k]B_{U,m}|\le4^{pk+1-m}$ for $m=0,1$, $k>0$, gives
+[absolute convergence](MandelbrotArea/RadialSumLogPostGrid.lean) for
+$|z|<1/8$. [Aggregate](MandelbrotArea/RadialSumLogPostAggregate.lean),
+[Disk](MandelbrotArea/RadialSumLogPostDisk.lean) and
+[Closed](MandelbrotArea/RadialSumLogPostClosed.lean) continue the
+identities to the common disk and justify both infinite operations.
+
+These identities determine holomorphic sums over all periods. The
+area still needs a pairing with complex conjugation within each
+component. In particular the squared norm of a sum of the
+displacements has cross terms between distinct components. It cannot
+be used as the sum of their squared norms.
+
+## A rational product at the endpoint $-2$
+
+The periods can also be combined after translating every parameter
+by $2$. In the namespace `LogMean.Post.Potential`,
+[all_tip_ratios](MandelbrotArea/RadialSumLogPotentialTipProduct.lean)
+proves that for $|u|<1/300$, $z=2u(1-u)^2$,
+$$
+ \boxed{\displaystyle
+ \prod_{p(U)>1}\frac{y_U(z)+2}{a_U+2}
+   =\frac{1+u(1-u)/2}{(1+z/2)(1-z/4)}.}
+$$
+The local logarithms are absolutely summable. The proof needs
+uniform control since $-2$ is an accumulation point of centers.
+
+For a pole $\xi$ distinct from every center, write $K_n(\xi)$ for
+the sum of the inverse multipliers of period dividing $n$, excluding
+the two fixed points, with meromorphic continuation at collisions.
+For $n\ge1$, put
+$$
+ Q_n(\xi)=\sum_{1<p\mid n}\sum_{p(U)=p}
+  [t^{n/p}]\log\!\left(\frac{\xi-G_U(t)}{\xi-a_U}\right).
+$$
+Taking a [divided difference](MandelbrotArea/RadialSumLogPotentialDifference.lean)
+and using [inversion](MandelbrotArea/RadialSumLogPotentialMovement.lean),
+[coefficient](MandelbrotArea/RadialSumLogPotentialResolvent.lean) yields
+$$
+ nQ_n(\xi)
+  =n[z^n]\log\!\left(1-\frac{zC(z)}{2\xi}\right)
+    +\xi^{-n}(1-2^{-n}-K_n(\xi)).
+$$
+With $x^2+\xi=x$ and $x\ne1-x$, the same module gives
+$K_n(\xi)=[t^n]tH_\xi'(t)/H_\xi(t)-(2x)^{-n}-(2(1-x))^{-n}$.
+At $\xi=-2$ the critical orbit is $0,-2,2,2,\dots$,
+so [tip_series and tip_coeff](MandelbrotArea/RadialSumLogPotentialTip.lean)
+give
+$$
+ H_{-2}(t)=\frac{1-t/2}{1-t/4},\qquad
+ K_n(-2)=-2^{-n}-(-2)^{-n},\qquad
+ Q_n(-2)=[z^n]\log\!\frac{1+zC(z)/4}{(1+z/2)(1-z/4)} .
+$$
+For every $|\xi|\ge2$ avoiding the centers,
+[Schwarz's lemma](MandelbrotArea/RadialSumLogPotentialSchwarz.lean)
+gives $2|y_U(z)-a_U|\le|\xi-a_U|$ for $|z|<1/16$.
+[Cauchy's estimate](MandelbrotArea/RadialSumLogPotentialDisk.lean)
+bounds the $n$th logarithmic coefficient in absolute value by $32^n$.
+[Only periods dividing $n$ contribute](MandelbrotArea/RadialSumLogPotentialLacunary.lean),
+at most $2^n$ centers. [Absolute convergence](MandelbrotArea/RadialSumLogPotentialSeries.lean)
+and [summation by degree](MandelbrotArea/RadialSumLogPotentialFull.lean)
+hold for $|z|<1/64$. Analytic continuation of the cross-multiplied
+identity to $|z|<1/128$ proves the displayed product. The dependence
+on $\xi$ still gives holomorphic traces. Recovering the area requires
+pairing the two factors belonging to the same component.
 
 ## A finite mean across all Taylor orders
 

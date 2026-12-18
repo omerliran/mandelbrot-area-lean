@@ -41,6 +41,32 @@ namespace Growth
 open scoped ComplexConjugate
 variable {H : ℝ} {Q : ℝ → ℂ} {Z : List ℝ} {F : ℂ → ℂ} {S : Set ℂ}
 
+public lemma max_edge (a₀ : AnalyticOnNhd ℂ f univ) (k₀ : c ∈ small f c)
+    (p₀ : ∀ {z}, z ∈ small f c → 0 < ‖deriv f z‖)
+    (d : Obstacle c (small f c) step g n) (H : ℝ) :
+    ∃ z ∈ small f c, score f g c H c ≤ score f g c H z ∧
+      (dist z c = 1 ∨ ‖deriv f z‖ = 1) := by
+  have a : ContinuousOn (score f g c H) (small f c) := by
+    have t := a₀.mono (subset_univ (small f c))
+    have u := t.deriv.continuousOn.norm.log (fun z i ↦ (p₀ i).ne')
+    have v := (d.ana.mono (subset_univ (small f c))).continuousOn.norm.log
+      (fun z i ↦ (norm_pos_iff.mpr (d.off z i)).ne')
+    exact ((u.neg.sub (continuousOn_const.mul v)).add
+      ((continuous_id.dist continuous_const).continuousOn.pow 2)).sub
+        (t.continuousOn.norm.pow 2)
+  obtain ⟨z,k,r⟩ := (compact a₀).exists_isMaxOn ⟨c,k₀⟩ a
+  refine ⟨z,k,r k₀,?_⟩
+  by_contra! e
+  have b := lt_of_le_of_ne (mem_closedBall.mp k.1) e.1
+  have w := lt_of_le_of_ne (show ‖deriv f z‖ ≤ 1 from k.2) e.2
+  have p : small f c ∈ 𝓝 z := by
+    filter_upwards [isOpen_ball.mem_nhds (mem_ball.mpr b),
+      (a₀ _ (mem_univ z)).deriv.continuousAt.norm.eventually
+        (gt_mem_nhds w)] with u v t
+    exact ⟨ball_subset_closedBall v,le_of_lt t⟩
+  exact interior (a₀ z (mem_univ _)) w (norm_pos_iff.mp (p₀ k))
+    (d.ana z (mem_univ _)) (d.off z k) (r.isLocalMax p)
+
 /-- A lower bound for the derivative can deteriorate linearly in
 the size of the holomorphic function. -/
 public structure Normalized (f : ℂ → ℂ) (c : ℂ) (A : ℝ) : Prop where
@@ -63,27 +89,8 @@ public lemma pos (v : z ∈ small f c) : 0 < ‖deriv f z‖ :=
 
 public lemma max (d : Obstacle c (small f c) step g n) (H : ℝ) :
     ∃ z ∈ small f c, score f g c H c ≤ score f g c H z ∧
-      (dist z c = 1 ∨ ‖deriv f z‖ = 1) := by
-  have a : ContinuousOn (score f g c H) (small f c) := by
-    have t := h.ana.mono (subset_univ (small f c))
-    have u := t.deriv.continuousOn.norm.log (fun z i ↦ (h.pos i).ne')
-    have v := (d.ana.mono (subset_univ (small f c))).continuousOn.norm.log
-      (fun z i ↦ (norm_pos_iff.mpr (d.off z i)).ne')
-    exact ((u.neg.sub (continuousOn_const.mul v)).add
-      ((continuous_id.dist continuous_const).continuousOn.pow 2)).sub
-        (t.continuousOn.norm.pow 2)
-  obtain ⟨z,k,r⟩ := (compact h.ana).exists_isMaxOn ⟨c,h.center⟩ a
-  refine ⟨z,k,r h.center,?_⟩
-  by_contra! e
-  have b := lt_of_le_of_ne (mem_closedBall.mp k.1) e.1
-  have w := lt_of_le_of_ne (show ‖deriv f z‖ ≤ 1 from k.2) e.2
-  have p : small f c ∈ 𝓝 z := by
-    filter_upwards [isOpen_ball.mem_nhds (mem_ball.mpr b),
-      (h.ana _ (mem_univ z)).deriv.continuousAt.norm.eventually
-        (gt_mem_nhds w)] with u v t
-    exact ⟨ball_subset_closedBall v,le_of_lt t⟩
-  exact interior (h.ana z (mem_univ _)) w (norm_pos_iff.mp (h.pos k))
-    (d.ana z (mem_univ _)) (d.off z k) (r.isLocalMax p)
+      (dist z c = 1 ∨ ‖deriv f z‖ = 1) :=
+  max_edge h.ana h.center (fun i ↦ h.pos i) d H
 
 end Normalized
 

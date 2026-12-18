@@ -627,3 +627,140 @@ Here is the step from $m$ to $m+1$.
 Records occur arbitrarily late for every infinitely renormalizable
 parameter. The result leaves open the case of vanishing gains in every
 fixed window. The widths are fixed before the record is selected.
+
+## Earlier visits at an absolute scale
+
+Fix any $R>0$. For every infinitely renormalizable parameter,
+[VisitsAtScale.absolute](MandelbrotArea/RescaleAbsoluteVisits.lean)
+gives a [guided return](RimReturn.md#controlled-returns-and-the-number-of-earlier-visits)
+of width $L$ at time $k$ with $3L\le R$. Its chart parameter is one of
+two absolute constants. Moreover
+$$
+ j<k,\quad |P_j|\le R\quad\Longrightarrow\quad 16E_j>1.
+$$
+The radius $R$ need not bound $|P_k|$. The theorem `simultaneous` in
+the same file allows arbitrarily late $k$ with both $R$ and $|P_k|$
+arbitrarily small, and gives an absolute $M$ such that
+$$
+ \#\{j<k:|P_j|\le TL\}\le M T^4
+ \qquad(0<T,\ TL\le R).
+$$
+
+Start with a guided return at a sufficiently small width. If the
+implication fails, choose the first failure $j$.
+[The earlier obstruction](MandelbrotArea/RescaleFirstLoss.lean)
+has indices $m<i\le j+1$ and a pullback with derivative of modulus
+$u\le24R^2$ at zero. For $\ell<i-m$ inside the prescribed radius,
+$E_\ell u\le4|P_\ell|^2$ gives $u\le64|P_\ell|^2$. The same bound
+holds outside by the estimate in terms of $R$. Taking
+$\kappa=1/32768$ gives a guided return with
+$L^2\le128\kappa u$ and $3L\le R$.
+
+## Windows under a weighted derivative comparison
+
+For $A\ge1$ the [weighted comparison](MandelbrotArea/RescaleWeightedRecord.lean)
+at $n+1$ is
+$$
+ E_n\le A,\qquad |P_n|^2 E_n\le
+ A\max(|P_n|^2,|P_j|^2)E_j \quad (0\le j\le n).
+$$
+For $c\in E$, [weighted_coverage](MandelbrotArea/RescaleWeightedGain.lean)
+gives coverage if this holds with $g_n\ge\delta>0$ arbitrarily late.
+For infinitely renormalizable $c$ one can again replace $g_n$ by
+any gain in $[n-m,n+k]$ for fixed $m,k$.
+See [weighted_window_coverage](MandelbrotArea/RescaleWeightedWindow.lean).
+
+Here is how the marked preimage argument changes.
+
+* A [local comparison](MandelbrotArea/RescaleLocalRecord.lean) at
+  $N=n+1$ needs $|D_N|\le100A|D_i|$ only for
+  $|P_i-c|\le100|P_N-c|$. This follows directly from the weighted one.
+  At an obstruction the pullback radius $r$ is at most $4|P_N-c|$,
+  $|P_m-P_N|=r$ and $|D_m|\le8|D_N|$. The copy used to estimate
+  the width $u$ has $|P_{m+j}-P_m|\le 2|D_m|u\le16r$.
+  Both orbit points are inside the comparison disk.
+  [clear_nearby](MandelbrotArea/RescaleNearbyGuided.lean) then gives the
+  initial disk on which the iterates are injective and omit zero.
+* With $b,F,X,m$ from the [isolation proof](#isolation-at-a-shifted-derivative-record),
+  use $\sigma |P_n|^3 b\le64 A\max(|P_n|,|P_m|)^3 X$.
+  Combining the bound on $|P_m|$ with $\iota b\le4|P_n|$ gives
+  [a cubic estimate](MandelbrotArea/RescaleWeightedCost.lean)
+  $b^4\le C X(b+|F|)^3$.
+* After [normalization](MandelbrotArea/RescaleCubicFloor.lean),
+  $|G'|(1+|G|)^3\ge e^{-9L}$ yields
+  $-\log|G'|-|G|^2\le12L$ for $L\ge10$.
+  This suffices for [local injectivity](MandelbrotArea/RescaleCubicInjective.lean)
+  and [isolation at the contact](MandelbrotArea/RescaleWeightedContact.lean).
+* Backwards use the lower bound after a gain. When $|P_n|$ stays
+  bounded below the weighted comparison implies an ordinary record
+  with a changed constant. For the forward steps with $|P_n|$ small,
+  use a fixed renormalization period greater than $k$. Then $n+1$
+  is a multiple of that period and none of the next $k$
+  steps can have a fixed positive gain arbitrarily late.
+
+## Comparing a longer period with earlier preimages
+
+Let $c$ have no attracting cycle. For $i,j\le n$, $|a-c|<d_n/2$
+and $P_{i+1+j}(a)=0$, [Span.split](MandelbrotArea/RescaleReciprocalMotion.lean)
+gives $z$ with $f^j(z)=0$ and
+$$
+ d_n\rho_n |P_{i+1}-z|\le
+ 4\,\mathit{scaleCost}\,|a-c|\,|P_i|^2 |z-c|.
+$$
+Move a closest preimage at $c$ as $Y(t)$, and the depth $j$ preimage
+through $P_{i+1}(a)$ as $Z(t)$. In the inner half disk,
+$|Y-t|$ is bounded by absolute multiples of both $|Z-t|$ and
+$|P_i(t)|^2$. Apply Schwarz's lemma at the zero $a$ of
+$$
+ \frac{Y(t)-t}{P_i(t)^2}-\frac{Y(t)-t}{Z(t)-t}.
+$$
+
+For a guided return with indices $k<N$, width $L$ and parameter
+$\eta$, [Span.block](MandelbrotArea/RescaleGuidedBlock.lean) gives
+$$
+ k\le m<N,\quad p<N,\quad p\le k+1+m
+ \quad\Longrightarrow\quad d_m\le C(\eta)d_p .
+$$
+For a new center split at $i=k$. The chart omits the resulting
+preimage $z$ and Koebe gives $\eta^3 L^2\le1024|z-P_{k+1}|$.
+
+## Windows of growing length
+
+Fix $B\ge1$ and $\delta>0$. Suppose $|P_n|^2\le B\rho_n$, the
+[shield condition](MandelbrotArea/RimReturnGapFence.lean).
+For $m\le n$, [Span.drop](MandelbrotArea/RescaleGrowingSpan.lean)
+proves
+$$
+ (1+\delta)d_{n+1+m}\le d_n\quad\Longrightarrow\quad
+ \rho_m\le C(B,\delta)\rho_n .
+$$
+[Span.split_close](MandelbrotArea/RescaleShieldTransport.lean) uses
+a fixed margin from the outer circle. The modulus of
+$P_n(t)^2/(Y(t)-t)$ is bounded below there, and at $c$ it is at most
+$B$. Harnack's inequality bounds it at the contact. Transporting the
+branch $Z$ back to $c$ gives the required preimage.
+
+For $c\in E$ one has $1<(16\cdot6^m)^2\rho_m$ and
+$\rho_n\le\mathit{scaleCost}\,|P_n|^2$.
+Consequently [Span.length](MandelbrotArea/RescaleShieldSamples.lean)
+gives $d_n<(1+\delta)d_{n+1+m}$ simultaneously for all $m$ with
+$6^m|P_n|\le\epsilon(B,\delta)$.
+[The lower bound on preimages](MandelbrotArea/RescaleLongGap.lean)
+also rules out $m>n$ under this last hypothesis.
+
+Finally [Span.slow_windows](MandelbrotArea/RescaleLongWindow.lean)
+includes the step at $n$. There is an absolute $A\ge1$ such that for
+every $\delta>0$ there are $B\ge1$ and $\epsilon>0$ with the following
+property. If an infinitely renormalizable parameter fails coverage,
+there are arbitrarily late $n$ with $|P_n|$ arbitrarily small,
+$E_n\le A$, $|P_n|^2\le B\rho_n$ and
+$$
+ d_{n-1}<(1+\delta)d_{n+1+m}
+ \qquad\text{for every }m\ge0\text{ with }6^m|P_n|\le\epsilon.
+$$
+[Local.select](MandelbrotArea/RimReturnGapLocalDescent.lean)
+preserves the needed preimage bound as the index moves back.
+The local derivative comparison gives $g_n<\gamma$.
+Apply the preceding result with $\gamma$ so that
+$(1+\gamma)^2\le1+\delta$. Excluding these slow changes over
+intervals of growing length remains open.

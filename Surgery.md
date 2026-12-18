@@ -1628,6 +1628,244 @@ $2r$ when $r$ is sufficiently small, by `Layer.nearby`.
 What remains is to control simultaneous spreading across different
 directions and larger annuli.
 
+## Angular moment and missing direction tests
+
+Here $J$ is **any** nonempty subset of the centers through period $n$
+in $|a_H-c|\le D$, where $D\le R$. Keep $I,U,B,\ell$ from the preceding
+section and set $x_H=(a_H-c)/D$, $m=\sum_{H\in J}k_H$. Define
+$$
+ E_H=528\cdot10^{14}B\,d_H/R+
+ \sum_{G\in I\setminus J} k_G\log(1+d_H/d_G),\qquad
+ W=\sum_{G\in J}k_G\log(D/d_G).
+$$
+Take $s_H=0$ if $n\bmod p_H<p_G$ for every $G\in J$, which
+[holds in particular](MandelbrotArea/SurgeryEnergyBand.lean)
+when all $k_G$ in $J$ agree. Otherwise use
+$s_H=3\log(1+n\bmod p_H)$. Put
+$$
+ Q=\sum_{H\in J} k_H(E_H+s_H+W),\qquad
+ M_i=\sum_{H\in J} k_H x_H^i .
+$$
+
+For $0<\epsilon\le1/2$ and any finite $S$ of positive integers,
+[`Energy.saving_contact`](MandelbrotArea/SurgeryEnergySaving.lean)
+gives $d_HJ_H\le C/\epsilon$ for some $H\in J$ whenever
+$$
+ \sum_{i\in S}\frac{(1-\epsilon)^i}{i}|M_i|^2
+ \ge Q+\epsilon m^2.
+$$
+In particular [one mode suffices](MandelbrotArea/SurgeryEnergyMode.lean)
+if $i\epsilon\le1/2$, $Q\le\epsilon m^2$ and $|M_i|^2\ge4i\epsilon m^2$.
+
+### Why the interaction is negative after averaging
+
+* [`Energy.band`](MandelbrotArea/SurgeryEnergyBand.lean) bounds
+  $k_H\log(d_HJ_H)$ by $\log C+E_H+s_H$ plus the sum of
+  $k_G\log(|a_H-a_G|/d_G)$ over the other points in $J$.
+  For a nonzero surcharge it uses the full center factors of $D_n$,
+  [retaining the residual derivative](MandelbrotArea/SurgeryEnergyFull.lean)
+  and then applying the cubic estimate at its center.
+* For $\alpha=1-\epsilon$, $K(x,y)=-\log|1-\alpha x\bar y|$,
+  [`Energy.expansion_sum`](MandelbrotArea/SurgeryEnergyMoments.lean)
+  proves $\sum_{H,G\in J}k_H k_G K(x_H,x_G)
+     =\sum_{i\ge1}\alpha^i |M_i|^2/i$.
+  The elementary [kernel identity](MandelbrotArea/SurgeryEnergyPair.lean)
+  $|1-\alpha x\bar y|^2-\alpha|x-y|^2
+      =(1-\alpha |x|^2)(1-\alpha |y|^2)$
+  gives the upper bound for the pair logarithms by
+  $-K(x_H,x_G)+\log(D/d_G)-\log(\alpha)/2$.
+  The [diagonal charge](MandelbrotArea/SurgeryEnergyCost.lean)
+  is at most $-k_H^2\log\epsilon$ after weighting the row by $k_H$.
+  This is exactly the allowance in the target $C/\epsilon$.
+  The remaining term $-\log(\alpha)/2$ is at most $\epsilon$.
+
+### Every direction carries mass, or there is a contact
+
+With $N\ge1$ and $64N^3Q\le m^2$, suppose some unit $\zeta$
+satisfies
+$$
+ 32N\!\sum_{\substack{H\in J\\ N|\zeta-x_H|^2<16}} k_H \le m .
+$$
+Then [`Angular.chart`](MandelbrotArea/SurgeryAngularObstruction.lean)
+supplies a chart at a member of $J$ with $d_HJ_H\le64N^3C$.
+In the Lean statement use $x=\bar\zeta$.
+In particular, without coverage, at every sufficiently small disk
+and any record with this cost bound, **all** these angular cells
+must have more than this share of the mass.
+
+For the proof use the polynomial $T_N(z)=\sum_{j=1}^N\sum_{i=1}^j z^i$.
+On the unit disk its real part is at most $N^2$ and
+[off the marked cell](MandelbrotArea/SurgeryAngularEstimate.lean)
+at most $-3N/8+N^2(1-|z|^2)/32$.
+Since $NW\le m$, the [weighted mean](MandelbrotArea/SurgeryAngularMean.lean)
+of $T_N(\bar\zeta x_H)$ has modulus at least $Nm/4$.
+[Some $1\le i\le N$](MandelbrotArea/SurgeryAngularMode.lean)
+has $|M_i|\ge m/(4N)$, as required for the single mode test.
+
+The unexcluded possibilities include large exterior or radial
+costs and nearly uniform angular distributions on thin annuli.
+
+## New centers within a fixed multiple of every conformal radius
+
+Let $H$ be **any** attracting component, $a_H$ its center,
+$r_H$ its inradius about that center and $b$ any nearest point of
+the Mandelbrot boundary. For every $0<\epsilon<1$,
+[`Edge.location`](MandelbrotArea/SurgeryEdgeLocation.lean)
+proves there is a different component $G$ satisfying
+$$
+ |a_G-b|\le \epsilon r_H,\qquad \epsilon p_G\le10^{14}p_H.
+$$
+This is not a claim of satellite combinatorics. No analytic extension
+at an angle and no hypothesis on height in a return tower are needed.
+
+Indeed take $\tau=\epsilon/100000000500$ and
+$x=b+\tau(a_H-b)$. The maximal centered disk in the Mandelbrot set
+lies in $H$. By `ReturnRatio.parameter_bound` the multiplier mark
+at $x$ has modulus at most $1-\tau$.
+[`Edge.access`](MandelbrotArea/SurgeryEdgeTangent.lean)
+and `Double.location` give the stated bounds. The new center cannot
+be $a_H$, since its distance to $b$ is smaller. We have
+$r_G\le\epsilon r_H$ and $J_H\le4\epsilon J_G$.
+
+Using $\epsilon=1/4$ repeatedly gives an
+[infinite injective sequence](MandelbrotArea/SurgeryEdgeChain.lean)
+$H_0=H,H_1,\ldots$ with
+$$
+ r_{H_{j+1}}\le r_{H_j}/4,\quad
+ p_{H_j}\le (4\cdot10^{14})^j p_H,\quad
+ |a_{H_j}-a_H|+2r_{H_j}\le2r_H .
+$$
+At period cutoff $n$ the set $J$ of centers within $2r_H$
+therefore contains [at least $m+1$ distinct centers](MandelbrotArea/SurgeryEdgeCount.lean)
+whenever $(4\cdot10^{14})^m p_H\le n$.
+When $d_HJ_H\ge4e^{2M}$ and $p_H\le n$, $d_H\le R$, they belong
+to a packet in the sense above. [`Edge.coverage`](MandelbrotArea/SurgeryEdgeContact.lean)
+needs the packet cost bound at infinitely many nearest centers at records.
+The new count supplies local mass without controlling the other terms
+in that bound.
+
+## Linear period cost for a genuinely closer center
+
+For **any** $c$ outside the attracting locus, any attracting component
+$H$, and any target $T>0$, [`Parabola.alternative`](MandelbrotArea/SurgeryParabolaAlternative.lean)
+gives at least one of the following outcomes. Put $r=r_H$ and
+$d=|a_H-c|$.
+
+* $H$ contains a disk of radius $127T/128$ centered at a point $x$
+  of the segment from $a_H$ to $c$ with $|x-a_H|=T$.
+  In particular $\pi T^2\le2|H|$.
+* There is a component $G$ with
+  $$
+    |a_G-c|+\frac{r^2}{1024T}\le d,\qquad
+    |a_G-a_H|\le2T,\qquad
+    p_G r\le10^{20}T p_H.
+  $$
+
+In particular a nearest center $H$ through period $n$ has
+$k_H=\lfloor n/p_H\rfloor$ and
+[an actual disk toward $c$](MandelbrotArea/SurgeryParabolaNearest.lean)
+at $T=k_H r/10^{20}$, with
+$$
+ \pi k_H^2 r^2\le2\cdot10^{40}|H|.
+$$
+[`Parabola.coverage`](MandelbrotArea/SurgeryParabolaCoverage.lean)
+therefore needs only $d_HJ_H\le B k_H$ at infinitely many nearest
+centers. The indices need not be derivative records.
+The resulting area ratio is at most $32\cdot10^{40} B^2$.
+Failure of coverage implies $d_HJ_H/k_H\to\infty$
+uniformly over the nearest centers through every late index.
+
+### Geometry of the disk movement
+
+For $x\in H$ let $\tau(x)=1-|\lambda_H(x)|$ denote the multiplier
+depth. If $B(x,R)\subseteq H$ and $b$ is a boundary point at distance
+$R$, [`Tangent.location`](MandelbrotArea/SurgeryTangentLocation.lean)
+supplies $G$ with $|a_G-b|\le\epsilon R$ and
+$p_G\epsilon\tau(x)\le10^{14}p_H$ for $0<\epsilon\le1$.
+Indeed the interior point $b+\theta(x-b)$ has multiplier depth
+at least $\theta\tau(x)/2$ by Schwarz-Pick. Use
+$\theta=\epsilon/100000000500$ in `Double.location`.
+
+Let $x(s)$ move at unit speed along the ray from $a_H$ to $c$,
+and put $\rho(s)=\operatorname{dist}(x(s),H^c)$.
+The first positive $t$ with $\rho(t)=7t/8$ already yields
+[`Cone.advance`](MandelbrotArea/SurgeryConeAdvance.lean)
+with $d_G+t/16\le d_H$, $p_G r^2\le10^{17}t^2 p_H$
+and $\pi t^2\le2|H|$. For the linear bound instead use the first
+positive $t\le\min(d,T)$ with
+$$
+ \rho(t)=t-t^2/(128T).
+$$
+If there is no such $t$, the first outcome above holds by continuity.
+Otherwise $r\le2t$, and the earlier radii satisfy
+$\rho(s)\ge s-s^2/(128T)\ge s-s^2/(128t)$.
+The key [depth estimate](MandelbrotArea/SurgeryParabolaDepth.lean)
+is $r\le1200t\tau(x(t))$. Taking $\epsilon=t/(256T)$ at a nearest
+boundary point gives [the second outcome](MandelbrotArea/SurgeryParabolaPrice.lean).
+
+### Linear depth from the quadratic radius profile
+
+For $0<u\le1$ take $s=t u^3$, $w=t u^2$.
+The disk centered at $x(w)$ with radius $w(1-u^2/128)$
+is in $H$. It contains both $x(s)$ and $x(s/8)$ on the same
+side of its center. The [two-point Schwarz-Pick estimate](MandelbrotArea/SurgeryParabolaDisk.lean)
+gives
+$$
+ (2-u-u^2/128)(1/8-u/128)\tau(x(s/8))
+ \le (2-u/8-u^2/128)(1-u/128)\tau(x(s)).
+$$
+The [ratio of coefficients](MandelbrotArea/SurgeryParabolaFraction.lean)
+is at least $(1-3u/5)/8$, itself at least
+$(1+2u)^2/[8(1+4u)^2]$. Thus
+$s(1+4u)^2\tau(x(s))$ cannot increase on replacing $u$ by $u/2$.
+Start at $u=1$ and stop at $r/16\le s\le r/2$.
+On this last disk $\tau(x(s))\ge1/3$ by Schwarz-Pick centered at
+$a_H$, yielding $25t\tau(x(t))\ge r/48$.
+
+The remaining issue is to control $d_HJ_H/k_H$ or obtain comparable
+coverage by another argument.
+
+## A companion with no period increase at every sufficiently old nearest center
+
+Suppose $c$ is outside the attracting locus.
+[`Companion.alternative`](MandelbrotArea/SurgeryCompanionAlternative.lean)
+gives an absolute $A>0$ such that for **every** component $H$,
+either some $G\ne H$ has $p_G\le p_H$ and $|a_G-a_H|J_H<A$,
+or some $G$ has
+$$
+ p_G\le 8\cdot10^{20}p_H,\quad
+ |a_G-a_H|J_H\le4,\quad
+ d_G+1/(32768 J_H)\le d_H.
+$$
+In the absence of the first possibility the normalized area
+$J_H^2|H|$ is less than $2\pi$ by
+[the single-center shape theorem](MandelbrotArea/ShapeArea.lean).
+Apply the preceding result at $T=2/J_H$.
+
+Let $H$ now be nearest through the cutoff $n$. Set
+$J=\{G:p_G\le p_H,\ |a_G-a_H|J_H\le A\}$
+and $Q_H=\sum_{G\in J\setminus\{H\}}\lfloor p_H/p_G\rfloor$.
+For $A\ge1$ sufficiently large, [`Companion.old`](MandelbrotArea/SurgeryCompanionCore.lean)
+gives $Q_H\ge1$ whenever $k_H\ge10^{22}$.
+The exponent of each of these centers in the signed comparison
+[is at least](MandelbrotArea/SurgeryCompanionPressure.lean)
+$k_H\lfloor p_H/p_G\rfloor$.
+Write $I,B$ as for `Layer.signed`, $R\ge d_H$, and
+$$
+ U_H=\log C +528\cdot10^{14}B d_H/R
+        +\sum_{G\in I\setminus J} k_G\log(1+d_H/d_G).
+$$
+At a derivative record with $d_HJ_H\ge A$,
+[`Companion.bound`](MandelbrotArea/SurgeryCompanionSum.lean) proves
+$$
+ k_H(1+Q_H)\log(d_HJ_H/A)\le U_H .
+$$
+Hence [`Companion.coverage`](MandelbrotArea/SurgeryCompanionCoverage.lean)
+only needs $U_H\le k_H(1+Q_H)(\log k_H+B_0)$
+at infinitely many nearest centers at records, with fixed $A\ge1$
+and $B_0\ge0$. The logarithmic allowance follows from the area
+of the newly proved directed disk.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce
