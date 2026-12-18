@@ -109,6 +109,100 @@ late such times for an absolute $A_0$.
    $f^{k+1}z=0$, $|(f^{k+1})'(z)|\le2(1+C)D$ and one may use
    $B=(1+C)T$. See [`Gap.at_record`, `Gap.landings` and `Gap.Nearby.slow`](MandelbrotArea/RimReturnGapSupply.lean).
 
+## Controlled returns and the number of earlier visits
+
+[`Gap.guided_samples`](MandelbrotArea/RimReturnGapSamples.lean) gives
+absolute $A_0,\eta>0$ and arbitrarily late $k$ with $|P_k|$ arbitrarily
+small. For some $n>k$ satisfying `Low c A₀ n` and some $L>0$ they
+satisfy [`Guided c n k L η`](MandelbrotArea/RimReturnGapGuided.lean).
+Writing $s=((2-\eta)/\eta)^2$, this implies
+$$
+ L\le |P_j|\quad(j\le k),\qquad |P_k|\le sL,\qquad
+ \frac{\eta^3}{256}\le D_{k+1}\le4s^2 .
+$$
+The inverse chart $H$ in the derivation above has
+$L^2\le |H'(0)|\le L^2/(8\eta)$. Every precritical $x$ of positive
+depth through $n$ satisfies $|x|\ge L/2$. Indeed the critical value
+disk of radius $L^2/4$ contains no zero of $f^j$ for $j<n$.
+
+For the derivative lower bound compare the two inverses of $f^m$
+at the common point $G(x)=f^{k+1}(H(u))$ in step 4. Distortion
+at $u$ and $x$ gives
+$\eta^3|(f^m)'(P_{k+1})|\le32D_m\le256D_n$.
+Cancel using $D_n=|(f^m)'(P_{k+1})|D_{k+1}$.
+See [`Gap.cross_slope`](MandelbrotArea/RimReturnGapDepth.lean).
+The upper bound uses the omission estimate in step 2.
+
+[`Guided.opening`](MandelbrotArea/RimReturnGapOpening.lean) yields a
+comparable precritical landing $z$ of depth $k+1$ with $|z|\le C L$
+and derivative at most $D$, for constants depending only on $\eta$.
+For $y=f(z)$ write $Y_j=f^j(y)$, $M_j=|(f^j)'(y)|$. We also get
+[`Matched`](MandelbrotArea/RimReturnGapMatched.lean), in particular
+$$
+ \frac1{9s}\le\frac{|Y_j|}{|P_j|}\le 9s\quad(0\le j<k),\qquad
+ \frac{\eta^4}{4096}\le\frac{M_j}{D_j}
+       \le\frac{4096}{\eta^4}\quad(0\le j\le k).
+$$
+[`Gap.meet_value` and `Gap.meet_slope`](MandelbrotArea/RimReturnGapAlong.lean)
+use the two overlapping families of univalent charts from steps 4 and 5.
+
+**One area estimate for all generations.** Take any distinct points
+$x_i$ with $|x_i|\le R$, $f^{d_i}(x_i)=0$, $1\le d_i\le k+1$.
+Set $\lambda_i=|(f^{d_i})'(x_i)|$.
+[`Guided.root_area` and `Guided.root_count`](MandelbrotArea/RimReturnGapRootArea.lean)
+give
+$$
+ \sum_i (L/\lambda_i)^2\le (32R)^2,\qquad
+ \#\{i:\lambda_i\le D\}\le (32RD/L)^2.
+$$
+The inverse above $B(0,L/2)$ through $x_i$ exists by the earlier
+critical value bound. Its image omits every other precritical point
+through depth $n$. For higher depths use $|f^{d_i}(x)|\ge L/2$.
+For equal depths use injectivity. For lower depths an intermediate
+zero would contradict invertibility. The [quarter theorem](MandelbrotArea/RimReturnGapSpacing.lean)
+then gives $L\le8\lambda_i |x_i-x|$, even for $x=0$.
+Pack disjoint disks of radii $L/(16\lambda_i)$ in $B(0,2R)$.
+
+**A prescribed radius factor.** Fix $T>0$ before selecting returns.
+[`Gap.controlled`](MandelbrotArea/RimReturnGapControl.lean) gives
+a finite constant $M(T)$ and a choice between two values of $\eta>0$
+depending only on $T$. There are arbitrarily late guided returns with
+$|P_k|$ arbitrarily small such that
+$$
+  \#\{j<k:|P_j|\le TL\}\le M(T),\qquad
+  j<k,\ |P_j|\le TL\quad\Longrightarrow\quad D_{j+1}>1/16 .
+$$
+This permits $|P_k|>TL$. The result does not give the same count for
+the disk of radius $T|P_k|$.
+
+To see why, take the first offending $j<k$ at an original guided
+scale $L$. Put $i=j+1$. Since $16D_i\le1$, the no-attractor estimate
+bounds the source radius of any inverse chart through $c$ by
+$8|P_i-c|$. An actual obstruction at $m<i$ therefore has
+$|P_m-P_i|\le8D_i|P_i-c|$, $D_m\le8D_i$ and $m>0$.
+If $2D_m<D_i$, replace $i$ by $m$. Then
+$(1+32D_i)|P_i-c|$ does not increase. [`Gap.descent`](MandelbrotArea/RimReturnGapDescent.lean)
+terminates with $D_i\le2D_m$, $m<i\le j+1$ and
+$|P_i-c|\le3T^2L^2$.
+
+Use steps 4 and 5 at this obstruction, choosing
+$32768\kappa\le1$ and $3072\kappa T^2\le1$.
+The new scale $K$ has
+$K^2\le128\kappa |H'(0)|\le3072\kappa T^2L^2$.
+Thus the original clearance suffices. [`StableDrop.guided`](MandelbrotArea/RimReturnGapShorter.lean)
+produces a guided return at $i-m-1<j$ with scale $K\le L$.
+This is before the first offending visit even at the original
+radius $TL$. See [`Guided.early`](MandelbrotArea/RimReturnGapEarly.lean).
+Finally, for any guided return with $D_{j+1}>1/16$ at all the
+specified visits, the comparisons for $Y_j,M_j$ imply that these
+$Y_j$ have modulus at most $9sTL$ and
+$|(f^{k-j})'(Y_j)|=M_k/M_j$ bounded by a constant depending only on
+$T,\eta$. [`Guided.count`](MandelbrotArea/RimReturnGapCounts.lean)
+applies the area estimate to these distinct precritical points.
+
+The count is in the dynamical plane. A transfer excluding
+simultaneous first obstructions in the parameter plane remains open.
+
 ## Other inverse estimates
 
 The following sections retain the earlier estimates. Those assuming

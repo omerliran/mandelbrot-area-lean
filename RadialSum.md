@@ -808,6 +808,67 @@ not have that property. The finite part from periods at least three
 now totals about $0.0433669811096$. Evaluating the two remaining
 convergent sums is open.
 
+### A trilogarithm inside the chart loss
+
+A nonlinear constraint on the Taylor coefficients recovers a new
+contribution from $E_U(J)$. Write $c=g_U(0)$, $v=g'_U(0)$ and
+$X=1/(4c)$. Schwarz's lemma applied after a disk automorphism gives
+[the two derivative bounds](MandelbrotArea/RadialSumLogCubicPick.lean)
+$$
+  |J'(c)v|\le1-|J(c)|^2,\qquad
+  4|X|^2|v|\le1-|X|^2.
+$$
+Since $J(c)=9X(2X-3)/11$ and $J'(c)=-36X^2(4X-3)/11$, these imply
+$$
+  |J(c)|^3 |v|\le2(1-|J(c)|^2).
+$$
+For $|4X-3|\ge1/3$, compare $|J(c)|^2$ with $2|J'(c)|$. For
+$|4X-3|\le1/3$, the reciprocal bound gives $|v|\le5/16$, and the
+quadratic identity $88J(c)/9=(4X-3)^2-9$ gives $|J(c)|\le41/44$.
+See [Cubic.first_derivative](MandelbrotArea/RadialSumLogCubicDefect.lean).
+
+Take $h_k=h_{U,k}(J)$. Apply Schur contraction to $g'_U$ with weight
+$\pi/3$ at the constant coefficient and $4\pi/(3k^2)$ at order
+$k-1>0$. The omitted weight at zero is $2\pi/3$. Its contribution to
+the difference of the two squared norms is at least $\pi |h_1|^3/3$
+by the derivative estimate. For $k>1$, use $|h_k|\le1$ and
+$4/(3k^2)\le1/k$. For all $N$ the result is
+$$
+  \pi\sum_{k=1}^N\left(|h_k|^2+\tfrac13|h_k|^3\right)\le |U|.
+$$
+[Cubic.bound](MandelbrotArea/RadialSumLogCubicEnergy.lean) proves the
+finite inequality. [Cubic.losses](MandelbrotArea/RadialSumLogCubicRows.lean)
+gives the convergent sum over all components of period at least three.
+
+Put $a=27/22$, $b=9/88$, $m_n=a/(n2^n)$ and
+$\delta_n=b2^{-n}\mathbf1_{2\nmid n}$ for $n\ge3$. The exact sum of
+the tangent terms $3m_n^2\Re h_k-2m_n^3$ on row $n$ is
+$P_n=r_nm_n^3+3m_n^2\delta_n$. Subtracting this from
+$\sum_{\mathrm{row}\,n}|h_k|^3$ gives a
+[nonnegative remainder](MandelbrotArea/RadialSumLogCubicTangent.lean).
+The new [trilogarithm](MandelbrotArea/RadialSumLogCubicTrilog.lean)
+and dilogarithm contribution is
+$$
+ D_3=\frac13\sum_{n\ge3}P_n
+ =\frac{a^3}{3}\left(\frac12\operatorname{Li}_3(1/4)
+   -\operatorname{Li}_3(1/8)-\frac18\operatorname{Li}_3(1/64)\right)
+ +a^2b\left(\operatorname{Li}_2(1/8)-\frac14\operatorname{Li}_2(1/64)-\frac18\right).
+$$
+[LogMean.Cubic.unweighted](MandelbrotArea/RadialSumLogCubicValue.lean)
+therefore yields
+$$
+ -\frac12\sum_{|w|=1}R(w)
+ =\frac{7\pi}{16}+\pi(D_J+C^2/Q+D_3)
+  +\sum_n W_n+\sum_n Z_n+\sum_U Y_U ,
+$$
+where $Z_n=\frac\pi3(\sum_{\mathrm{row}\,n}|h_k|^3-P_n)$ and
+$Y_U=E_U(J)-\frac\pi3\sum_k|h_k|^3$. Both are nonnegative, with
+terms outside the indicated periods and rows set to zero. The
+increase $\pi D_3\approx0.00057832919269$ comes from the previous
+chart loss, independently of the variance contribution. The finite
+part from periods at least three is now about $0.0439453103023$.
+The three convergent residual sums remain open.
+
 ## A finite mean across all Taylor orders
 
 The following is a different decomposition from the affine one.

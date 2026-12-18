@@ -12,6 +12,10 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RescaleRecordWindow
+import MandelbrotArea.RimReturnGapControl
+import MandelbrotArea.SurgeryLayerObstruction
+import MandelbrotArea.RadialSumLogCubicValue
 import MandelbrotArea.RescaleRestore
 import MandelbrotArea.RimReturnGapPairs
 import MandelbrotArea.SurgeryShieldPeriod
@@ -92,6 +96,28 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.Rescaling.Growth.coherent_lifts
+#check Periods.Renorm.Visits.Rescaling.Growth.contact_path
+#check Periods.Renorm.Visits.Rescaling.Growth.along
+#check Periods.Renorm.Visits.Rescaling.Growth.tube_floor
+#check Periods.Renorm.Visits.Rescaling.Growth.tube_inj
+#check Periods.Renorm.Visits.Rescaling.Growth.clear_at_record
+#check Periods.Renorm.Visits.Rescaling.Growth.record_contact
+#check Periods.Renorm.Visits.Rescaling.shifted_coverage
+#check Periods.Renorm.Visits.Rescaling.Margins.lower_after_gain
+#check Periods.Renorm.Visits.Rescaling.Margins.backward
+#check Periods.Renorm.Visits.Rescaling.record_window
+#check Periods.Renorm.Visits.Rescaling.window_coverage
+#check Periods.Ramified.Landing.FullPull.Gap.guided_samples
+#check Periods.Ramified.Landing.FullPull.Gap.Guided.opening
+#check Periods.Ramified.Landing.FullPull.Gap.Guided.root_area
+#check Periods.Ramified.Landing.FullPull.Gap.controlled
+#check Periods.Surgery.Double.location
+#check Periods.Surgery.Double.contact
+#check Periods.Surgery.Layer.signed
+#check Periods.Surgery.Layer.obstruction
+#check Periods.RadialSum.LogMean.Cubic.area
+#check Periods.RadialSum.LogMean.Cubic.unweighted
 #check Periods.Renorm.Visits.Rescaling.Growth.Normalized.slope
 #check Periods.Renorm.Visits.Rescaling.Growth.extend
 #check Periods.Renorm.Visits.Rescaling.Growth.Grid.rectangle
@@ -236,6 +262,28 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.Rescaling.Growth.coherent_lifts
+#print axioms Periods.Renorm.Visits.Rescaling.Growth.contact_path
+#print axioms Periods.Renorm.Visits.Rescaling.Growth.along
+#print axioms Periods.Renorm.Visits.Rescaling.Growth.tube_floor
+#print axioms Periods.Renorm.Visits.Rescaling.Growth.tube_inj
+#print axioms Periods.Renorm.Visits.Rescaling.Growth.clear_at_record
+#print axioms Periods.Renorm.Visits.Rescaling.Growth.record_contact
+#print axioms Periods.Renorm.Visits.Rescaling.shifted_coverage
+#print axioms Periods.Renorm.Visits.Rescaling.Margins.lower_after_gain
+#print axioms Periods.Renorm.Visits.Rescaling.Margins.backward
+#print axioms Periods.Renorm.Visits.Rescaling.record_window
+#print axioms Periods.Renorm.Visits.Rescaling.window_coverage
+#print axioms Periods.Ramified.Landing.FullPull.Gap.guided_samples
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Guided.opening
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Guided.root_area
+#print axioms Periods.Ramified.Landing.FullPull.Gap.controlled
+#print axioms Periods.Surgery.Double.location
+#print axioms Periods.Surgery.Double.contact
+#print axioms Periods.Surgery.Layer.signed
+#print axioms Periods.Surgery.Layer.obstruction
+#print axioms Periods.RadialSum.LogMean.Cubic.area
+#print axioms Periods.RadialSum.LogMean.Cubic.unweighted
 #print axioms Periods.Renorm.Visits.Rescaling.Growth.Normalized.slope
 #print axioms Periods.Renorm.Visits.Rescaling.Growth.extend
 #print axioms Periods.Renorm.Visits.Rescaling.Growth.Grid.rectangle

@@ -507,7 +507,123 @@ colors. This is impossible by the [row sums](MandelbrotArea/RescaleRows.lean)
 of an integer-valued function on oriented edges.
 [Mapping back](MandelbrotArea/RescaleCorridor.lean) proves the assertion.
 
-For applications to critical orbits we still need the logarithm
-hypotheses for moving preimages and a lower estimate for the derivative
-on the resulting disks. [Uniform comparable preimages](RimReturn.md#uniform-comparable-precritical-landings)
-are now available. Excluding simultaneous center obstructions remains open.
+## Paths at contacts
+
+[Growth.contact_path](MandelbrotArea/RescaleContactPath.lean) supplies
+the logarithm condition and the path for all the marks needed here.
+Let $g$ be a moving preimage of depth $n$ on $B(c,R)$, assume that no
+center of period at most $n$ lies in this disk, and let $g(a)=a$ with
+$|a-c|<r<R$. Suppose $2r\le H(R-r)$ and put $w=g(c)\ne c$.
+Take **all** preimages of zero of depth less than $n$ as obstacles $U$.
+Then the conclusion of the path theorem holds with constants $K,\eta$
+depending only on $H$.
+
+For each earlier branch $Y$ put $u_Y(t)=(g(t)-Y(t))/(t-Y(t))$.
+There are no zeros or poles and $u_Y=1$ at precisely the contacts.
+On the disk of radius $(R+r)/2$ the number of these contacts is
+bounded in terms of $H$. A [logarithm](MandelbrotArea/RescaleLogChart.lean)
+vanishing at $a$ therefore stays uniformly bounded on the closed
+$r$-disk. This follows by omitting a pair of translates of zero in
+the logarithm plane. If every earlier point lies farther than
+$2|w-c|$ from $c$, use a straight segment instead.
+
+Otherwise retain a branch $Z$ with $|Z(c)-c|\le2|w-c|$. For
+another branch $Y$ use
+$$
+ |u_Y-u_Z|\,|Y-t|=|u_Z-1|\,|Y-Z|,\qquad
+ |u_Y-1|\,|Y-t|=|g-t|.
+$$
+Smallness of $|Y-Z|/|Y-t|$ or $|Z-t|/|Y-t|$ at $c$ propagates
+to the full closed disk by [omission](MandelbrotArea/RescaleShrink.lean).
+A pair of close exponentials can thus be compared all the way back
+to $a$. When they are close to one, compare each with one using
+the retained branch. [Coherence](MandelbrotArea/RescaleCoherence.lean)
+bounds the difference of the logarithms at $c$ by one.
+[Growth.coherent_lifts](MandelbrotArea/RescaleLifts.lean) includes
+zero in this set of logarithms.
+
+## Isolation at a shifted derivative record
+
+Suppose $c$ has no attracting cycle through period $n+1$,
+$|D_{n+1}|\le A|D_j|$ for every $j\le n+1$, $A\ge1$, and
+$d=|w-c|\le B\rho_n$, $B\ge1$. Under the contact hypotheses,
+[Growth.record_contact](MandelbrotArea/RescaleRecordContact.lean)
+shows that $f^n$ is injective on $B(w,\alpha d)$ with
+$\alpha>0$ depending only on $A,B,H$.
+
+1. [Growth.clear_at_record](MandelbrotArea/RescaleRecordBase.lean)
+   uses [the inverse at a record](MandelbrotArea/RimReturnGapSupply.lean)
+   and its nearby precritical point. The quarter theorem gives a disk
+   $B(c,\iota d)$ on which every iterate through $n$ is injective and
+   misses zero, with $0<\iota\le1$ depending on $A,B$.
+2. For $|z-c|\le Kd$ at least $\eta d$ from the earlier preimages,
+   [Growth.tube_orbit](MandelbrotArea/RescaleOrbitFree.lean) gives
+   $|f^i(z)-c|\ge \kappa d$ for $1\le i\le n$.
+   Indeed, $\iota d\le128|P_j|^2$ for $j\le n$ by exclusion of
+   attracting disks. Choose $r_0^2=\iota d/(128\cdot32^2)$. If
+   $|f^j(z)|<r_0$ for $j<n$, [pull back to a zero](MandelbrotArea/RescaleAccurate.lean)
+   $u$ with $r_0|u-z|\le |f^j(z)|\,|z-c|$.
+3. Put $T=f^n$. [Growth.along](MandelbrotArea/RescaleAlong.lean)
+   finds $m\le n$ and a uniform $\sigma>0$ with
+   $$
+     \sigma |D_m|\le64|T'(z)|,\qquad
+     |P_m|\le|T(z)|+8Kd|T'(z)|.
+   $$
+   For $z\ne c$ pull back a disk of radius $8|z-c||T'(z)|$ about
+   $T(z)$ until the inverse image meets $c$. This must happen by
+   Koebe. The image includes a point outside the central disk of
+   radius $\sigma |z-c|$ by step 2 or by $m=n$. Use the
+   [crossing estimate](MandelbrotArea/RescaleBlocker.lean) for $f^m$
+   on this disk, choosing $2\sigma K\le\min(\kappa,\iota)$.
+4. The record gives $|P_nD_n|\le A|P_mD_m|$. Set $b=d|D_n|$,
+   $F=T-P_n$ and $X=d|T'(z)|$. The quarter theorem gives
+   $\iota b\le4|P_n|$. For $X\le b$, combine these inequalities with
+   step 3 to get $b^2\le C X(b+|F(z)|)$. For $X>b$ this holds
+   immediately. See [Growth.tube_floor](MandelbrotArea/RescaleTubeFloor.lean).
+5. Thicken the path using disks of radius $\eta d/2$ and apply the
+   preceding estimate with $K+1,\eta/2$ in place of $K,\eta$.
+   Starting at $c$, propagate the bounds for $F,F'$ to $w$.
+   The product estimate at $w$ then bounds the derivative on
+   a smaller disk relative to $|F'(w)|$. [Schwarz's lemma](MandelbrotArea/RescaleControlled.lean)
+   gives [local injectivity](MandelbrotArea/RescalePathInjective.lean).
+
+## A fixed window on either side of a record
+
+At $c\in E$ suppose coverage fails. For fixed $A\ge1$, $\delta>0$
+and integers $m,k\ge0$, [record_window](MandelbrotArea/RescaleRecordWindow.lean)
+proves that for all sufficiently large $N$,
+$$
+ |D_N|\le A|D_i|\ (0\le i\le N)
+ \quad\Longrightarrow\quad g_j<\delta\quad(N-m\le j\le N+k).
+$$
+Thus a fixed gain anywhere in such a window at arbitrarily late
+records suffices for coverage.
+
+For $j=N-1$, a fixed gain would force a
+[marked pair](MandelbrotArea/RescaleAligned.lean) violating the
+isolation just proved. This gives [quiet_before](MandelbrotArea/RescaleShifted.lean).
+For the remaining steps work backwards. The induction in
+[Margins.backward](MandelbrotArea/RescaleMarginBlock.lean) gives
+$d_{n-1}/d_{n+m}\to1$ at records $N=n+m+1$, for each fixed $m$.
+Here is the step from $m$ to $m+1$.
+
+* Suppose $g_n\ge\delta$. An earlier center is excluded on
+  $B(c,(1+\delta)d_n)$. The functions $P_j(t)/t$, $0<j<n$,
+  omit zero and one there. [Schottky and iteration](MandelbrotArea/RescaleMarginBound.lean)
+  bound $P_{n+m+1}$ on $B(c,(1+\delta/2)d_n)$ in terms of $c,\delta,m$.
+* At the nearest center $a$ of period $n+1$, $P_{n+m+1}(a)=P_m(a)$.
+  This has a [positive lower bound](MandelbrotArea/RescaleMarginInitial.lean)
+  since $|a-c|\le d_m/(1+\delta)$ once $n>m$.
+  Move a fixed small fraction of the way from $a$ to $c$ using
+  [Schwarz's lemma](MandelbrotArea/RescaleMarginEdge.lean).
+  The induction hypothesis at $n+1$ gives $d_n/d_{n+m+1}\to1$,
+  so the point reached has a uniform margin inside the zero-free disk
+  of $P_{n+m+1}$. [Transport the lower bound](MandelbrotArea/RescaleMarginOrbit.lean)
+  to $c$.
+* Since $D_{n+m+2}=2P_{n+m+1}D_{n+m+1}$, the preceding index is now
+  a record with another fixed constant. Apply the induction hypothesis
+  there to control $d_{n-1}/d_{n+m}$ and hence $g_n$.
+
+Records occur arbitrarily late for every infinitely renormalizable
+parameter. The result leaves open the case of vanishing gains in every
+fixed window. The widths are fixed before the record is selected.

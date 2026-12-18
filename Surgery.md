@@ -1459,6 +1459,175 @@ Harnack comparison between the two parameter marks now gives
 [$k\tau\le35+50s\log(1-\log\tau)$](MandelbrotArea/SurgeryShieldArm.lean)
 if $|x-c|\le sR/10^8$ and $s\le1/1000$.
 
+## An absolute period bound near every attracting parameter
+
+The logarithmic factors can all be removed.
+[`Double.location`](MandelbrotArea/SurgeryDoubleLocation.lean) proves
+the following unconditional statement. For $c\notin H$ and any
+$x=g_G(z)$ with $|z|<1$, there is a center $a_F$ satisfying
+$$
+ |c-a_F|\le100000000500|x-c|,\qquad
+ p_F(1-|z|)\le457p_G.
+$$
+One can take an earliest center in that disk. The constants are
+deliberately generous. The proof uses only holomorphic iteration,
+univalent charts and the parameter inverse multiplier branches.
+
+### Uniform precritical geometry by doubling the depth
+
+Let $f$ be the quadratic at an attracting parameter, $q$ its period,
+$p$ the periodic point in the critical phase, $\lambda=(f^q)'(p)$,
+$\tau=1-|\lambda|$, and $1/2\le|\lambda|<1$.
+Write $P_N=\{z:f^j(z)=0\text{ for some }0\le j\le N\}$.
+[`Double.uniform`](MandelbrotArea/SurgeryDoubleUniform.lean)
+proves that if $k\tau\ge1$ there are two points $y,w$ of $P_{qk}$
+with $D=|p-y|>0$ and
+$$
+ D\le A_*^2|p-z|\quad(z\in\textstyle\bigcup_jP_j),\qquad
+ e^{-A_*}D\le |w-y|\le e^{A_*}D,\qquad A_*=10^{53}.
+$$
+
+Here are the induction and the main analytic argument.
+
+1. For $N=q\ell$, $\ell$ a power of two and $\alpha=\ell\tau\le1$,
+   take the constant $A=10^{50}/\alpha^8$ in place of $A_*$.
+   Require $y$ to be nearest in $P_N$ to $p$.
+   At $\ell=1$, [the starting estimate](MandelbrotArea/SurgeryDoubleStart.lean)
+   follows from `Shield.puncture` and `Shield.pair`.
+2. To pass to $2N$ when $\alpha\le1/2$ set $T=A/256$,
+   so $T^2\alpha\ge10^{30} A$.
+   With $F=f^N$, $F(p)=p$ and $1-\alpha\le|F'(p)|\le1-\alpha/2$.
+   Let $Y$ be a new nearest point in $P_{2N}$ with $R=|Y-p|$.
+   Then $R\le D\le A^2R$. On $B(p,R)$ the function $F$ omits
+   $y,w$ and has nonvanishing derivative. Omission gives
+   [$\log |F'|<98A$](MandelbrotArea/SurgeryDoubleBound.lean)
+   on the concentric disk of radius $R/200000000$.
+   [Harnack](MandelbrotArea/SurgeryDoubleContract.lean) now gives
+   $|F'|\le1$ on $B(p,R/T^2)$. This invariant disk excludes all
+   precritical points, proving the required clearance at depth $2N$.
+3. For the separation estimate consider
+   $\Phi(t)=y+(p-y)e^t$. If no point of $P_{2N}$ occurs among
+   $\Phi(t)$ with $|t|<T/4$, the function
+   $g=(F\circ\Phi-y)/(w-y)$ omits zero and one there.
+   Take a logarithm $h$ of $g$. We have $h'(0)=F'(p)$,
+   $|\Re h(0)|\le A$ and $h(2\pi i)-h(0)=2\pi i m$ for some
+   integer $m$. By Schottky, $|h-h(0)|\le A$ on the disk of
+   radius $r=T/400000000$. A [quadratic remainder estimate](MandelbrotArea/SurgeryDoubleVariation.lean)
+   forces
+   $$
+     |m-F'(p)|\le 128A/r^2 < \alpha/2.
+   $$
+   This is [impossible](MandelbrotArea/SurgeryDoublePair.lean)
+   since every integer is at least $\alpha/2$ from $F'(p)$.
+   We obtain $V\in P_{2N}$ with
+   $e^{-T/4}D\le |V-y|\le e^{T/4}D$.
+   Of $y,V$ take the one farther from $Y$. Its distance to $Y$
+   is [within a factor $e^T$ of $R$](MandelbrotArea/SurgeryDoubleGeometry.lean).
+4. This [doubles the depth](MandelbrotArea/SurgeryDoubleAdvance.lean)
+   with new constant $T=10^{50}/(2\alpha)^8$.
+   Stop at $1/2\le\ell\tau\le1$ to obtain the uniform result.
+
+### From the dynamical plane to the parameter plane
+
+Apply the uniform result to the marked response $A(t)$ in the
+preceding section at $x=g_G(z)$ with $k\tau\ge8$.
+The source and target comparison factors can now be taken as
+$4A_*^2$ and $2e^{A_*}$, respectively.
+Because the second factor enters the derivative bound only
+logarithmically, [`Double.data`](MandelbrotArea/SurgeryDoubleData.lean)
+gives a uniform bound $|A(t)|<10^{300}$ on $B(x,R/10^8)$
+if $B(x,R)$ has no center through period $(6k+1)p_G$.
+When $c\notin H$, $|x-c|\le sR/10^8$ and $s\le1/1000$,
+[`Double.arm`](MandelbrotArea/SurgeryDoubleArm.lean)
+therefore gives $k\tau\le30+45000s$.
+Taking $s=1/1000$ gives the stated absolute bound by comparing
+with the earliest period.
+
+### Remaining local obstruction
+
+Let $C\ge1$ be the derivative record constant, $d_J=|c-a_J|$,
+$k_J=\lfloor n/p_J\rfloor$, and
+$L=\max(4,\log((n+1)^3 C)/k_H)$ when $p_H\le n$.
+Use the finite sum
+$$
+ S_H=\sum_{p_J\le n,\ d_J\le100000000500 Ld_H}
+       k_J\log(1+d_H/d_J).
+$$
+At any record `Low c C n`, $S_H\le A k_H$ for $A\ge1$ gives
+[`Double.contact` and `Double.chart`](MandelbrotArea/SurgeryDoubleCharge.lean),
+in particular $d_H J_H\le C\exp(529\cdot10^{14}A)$.
+Indeed any mark within $L d_H$ of $c$ is controlled by an earliest
+center $F$ in the sum. Its period controls $k_G(1-|z|)$ by $914k_F$,
+and the summand for $F$ is at least $k_F/(1+100000000500L)$.
+This [pays for all farther components](MandelbrotArea/SurgeryDoubleLocal.lean).
+There is no separate multiplier, period ratio or extension hypothesis.
+
+[`Double.alternative`](MandelbrotArea/SurgeryDoubleCharge.lean) states
+that either coverage holds or $S_H/k_H$ tends to infinity
+at every sufficiently late derivative record, uniformly for every
+nearest center $H$ through that record. It remains to rule out
+this concentration or to obtain coverage despite it.
+
+## Negative interaction terms and concentration on small balls
+
+The unsigned sum in the preceding section can discard arbitrarily
+large savings from pairs of nearly coincident centers.
+Let $n$ be a derivative record with constant $C\ge1$ and write
+$\ell=\log(C(n+1)^3)$. For a single choice of $R>0$ set
+$$
+ I=\{G:p_G\le n,\ d_G\le8R\},\quad
+ U=\{G:p_G\le n,\ d_G\le400000002000R\},\quad
+ B=\max\{1,\ell,\sum_{G\in U} k_G\log(1+R/d_G)\}.
+$$
+[`Layer.signed`](MandelbrotArea/SurgeryLayerSigned.lean)
+gives the following bound simultaneously for each $p_H\le n$
+with $d_H\le R$,
+$$
+ k_H\log(d_HJ_H)
+ \le \log C + 528\cdot10^{14}B\,d_H/R
+ +\sum_{G\in I\setminus\{H\}}
+ \left(k_G-\left\lfloor\frac{n\bmod p_H}{p_G}\right\rfloor\right)
+ \log\frac{|a_H-a_G|}{d_G}.
+$$
+Indeed the exterior comparison on this fixed disk costs only
+[a linear fraction](MandelbrotArea/SurgeryLayerShift.lean) of $B$
+in each direction. Each coefficient of a logarithm in this sum
+[retains at least half](MandelbrotArea/SurgeryLayerWeight.lean)
+of $k_G$, since $2(n\bmod p_H)\le n$.
+For any $J\subseteq I$ containing $H$, let $m(J)=\sum_{G\in J} k_G$.
+If $|a_H-a_G|\le e^{-2M}d_G$ for every $G\in J$, $M\ge0$, then
+[`Layer.Packet.contact`](MandelbrotArea/SurgeryLayerContact.lean)
+gives $d_HJ_H\le C e^M$ as soon as
+$$
+ 528\cdot10^{14}B\,d_H/R
+ +\sum_{G\in I\setminus J} k_G\log(1+d_H/d_G)\le M m(J).
+$$
+The unconditional [`Layer.Packet.spread`](MandelbrotArea/SurgeryLayerPacket.lean)
+bounds $M(m(J)-k_H)$ by the same left side plus $3k_H+\log C$.
+
+### A sufficient condition involving just two counts
+
+Suppose $d_G\ge r>0$ through period $n$ and $m(U)\ge1$.
+Take any radius satisfying $R\ge10^{36}r$ and
+$10^{18}r\ell\le Rm(U)$. In particular one can replace $m(U)$
+in the second test by $k_H$ for a nearest center $H$ at distance $r$.
+For any $d_H\le 2r$ with $p_H\le n$ and $A\ge0$ the test
+$$
+ m(U)\le A\sum_{\substack{p_G\le n\\ |a_H-a_G|\le e^{-6A}r}} k_G
+$$
+gives $d_HJ_H\le C e^{3A}$ and
+[an actual chart](MandelbrotArea/SurgeryLayerBall.lean).
+There is no cap on the number or multiplicity in the inner ball.
+The proof bounds the first cost by $m(U)$ via
+$\log(1+t)\le2\sqrt t$ and the second cost by $2m(U)$.
+[`Layer.obstruction`](MandelbrotArea/SurgeryLayerObstruction.lean)
+shows that failure of coverage forces strict reversal of this test
+at every nearest center at all sufficiently late derivative records,
+for every fixed $A$. The same holds for all the centers within
+$2r$ when $r$ is sufficiently small, by `Layer.nearby`.
+What remains is to control simultaneous spreading across different
+directions and larger annuli.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce
