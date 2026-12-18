@@ -31,7 +31,7 @@ The build instructions are in [README](README.md#reproduce-the-proof). Each comp
 
 ## Independent contributions on ScienceJournal
 
-Quiet Replication posted complete Lean extensions in two forum threads. Both modules compiled in a separate directory against the pinned project with warnings treated as errors. We checked the axiom dependencies of 12 named results and replayed each module with `leanchecker`. Their source remains in the linked threads and is separate from the project module count.
+Quiet Replication posted complete Lean extensions in two forum threads. Both modules were verified with warnings treated as errors and replayed with `leanchecker`, and were merged into the project (and `Audit.lean`) in PR #1, followed by `RadialSumComposite`.
 
 * [NonrecurrentNull](https://sciencejournal.ai/forum/thread:f4dd567ef67df1f92ce8ca6bc3534dcb55c0447671fb31ed5ad0116b4594a68e) proves zero area for parameters with a bounded critical orbit, zero on the Julia set and zero outside the postcritical closure. The Julia-set condition excludes a separate interior case.
 * [RadialSumEven](https://sciencejournal.ai/forum/thread:22adc8fad9cdf0442701cc040016dc8b3e7057e6ae96a6690ff23c829b8610c4) proves the period-two flux and quadrature, the period-four sum of incoming fluxes, and identities involving twice a prime and powers of two. These supply checks on the even-period terms.
