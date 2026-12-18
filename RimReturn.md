@@ -900,6 +900,139 @@ The projection theorem gives a necessary condition under failure
 of coverage. A proof must still rule out this condition or handle
 the case of no fixed cumulative improvement in these windows.
 
+## A short part of the orbit controls all fixed multiples
+
+Fix integers $k,m\ge1$, $B\ge1$ and $\delta>0$. Write $p=n+1$,
+$r=|P_n|$ and $E_i=D_{i+1}$. For any $c$ without an attracting cycle
+that fails coverage, suppose
+$$
+  r^2\le B\rho_n,\qquad
+  (1+\delta)d_{kp-1}\le d_{n-1}.
+$$
+[`Gap.Subperiod.short`](MandelbrotArea/RimReturnGapSubperiodShort.lean)
+gives fixed $C,\epsilon>0$ such that at all sufficiently large such $n$
+there is a $j<n$ satisfying
+$$
+      m(j+1)\le p,\qquad |P_j|\le C r,\qquad E_j\ge \epsilon .
+$$
+The constants depend on $k,m,B,\delta$. Thus the earlier time can
+lie in an arbitrarily short **fixed fraction** of the total period.
+The same statement holds with $C r D_j\ge 1$ in place of the
+derivative lower bound, after changing $C$.
+
+* [`window` and `coverage`](MandelbrotArea/RimReturnGapSubperiodProduct.lean)
+  allow the alternative $C r<|P_j|$ or $C r D_j<1$ at each earlier
+  time with $m(j+1)\le p$. Only that prefix is checked. A fixed
+  improvement up to $kp$ at arbitrarily late such returns for
+  every $C$ implies coverage.
+* [`radii` and `radii_coverage`](MandelbrotArea/RimReturnGapSubperiodRadii.lean)
+  give a parallel test using only preimages. A root at an order
+  $i<n$ with $m(i+1)\le p$ must have distance at most $C\rho_n$
+  from $c$. This extends the additive period window of
+  [`Span.before`](Rescaling.md#comparing-a-longer-period-with-earlier-preimages)
+  to all fixed multiples when the prefix is a fixed fraction.
+* [`exponential`](MandelbrotArea/RimReturnGapSubperiodExponential.lean)
+  gives $d_{n-1}/d_{kp-1}\to 1$ under failure of coverage for
+  exceptional $c$ along every shielded subsequence satisfying
+  $T^n|P_n|\le A$ for fixed $T>1$. Indeed choose $m$ with
+  $4<T^m$ and use $D_j\le 4^j$ on the first $1/(2m)$ fraction.
+
+### Proof by reducing the period
+
+1. Shielding bounds $E_n$ by a fixed $A$. A sufficiently deep
+   return would prevent the improvement by
+   [`Powers.multiples`](MandelbrotArea/RescalePowerWindow.lean).
+   Thus an earlier $|P_i|$ is at most $T r$ for a fixed $T$.
+   [`retained`](MandelbrotArea/RimReturnGapSubperiodBound.lean)
+   lets us require $E_i\ge\epsilon_0$ for an absolute
+   $\epsilon_0>0$ with an absolute increase of the radius factor.
+   At the first visit in that disk either $16 E_i>1$ or
+   [`protected_at`](MandelbrotArea/RescaleFirstLoss.lean)
+   gives a still earlier guided visit with the required estimates.
+2. [`reflection`](MandelbrotArea/RimReturnGapSubperiodReflect.lean)
+   gives a $j$ with $(i+1)+(j+1)\le p$ and
+   $|P_j|\le(2A T^2/\epsilon_0+2)r$. For the complementary map
+   $F=f^{n-i-1}$ one has
+   $|F'(P_{i+1})|=D_n/E_i$.
+   An inverse through $P_{i+1}$ on the disk about $P_n$ of radius
+   $(2A T^2/\epsilon_0+1)r$ would reach $c$ by the quarter theorem,
+   since $|P_{i+1}-c|=|P_i|^2$. Thus a critical orbit value through
+   index $n-i-1$ must lie inside.
+3. Take the shorter of $i+1,j+1$ and apply `retained` again to
+   [halve the period](MandelbrotArea/RimReturnGapSubperiodHalf.lean).
+   The new return inherits shielding with an adjusted constant.
+   If its period still exceeds $p/m$, the same improvement holds
+   starting there and ending at $km$ times its period, by monotonicity
+   of nearest center distances. Repeat a fixed number of times.
+
+The argument requires a change of constants at each reduction.
+It allows slower decreases at the same time as the scales of all
+fixed fractions of the orbit remain comparable.
+
+## A lower bound on the contribution of reflected times
+
+Let $B\ge1$, $\delta>0$. The following holds for a constant $L\ge1$
+depending on $B,\delta$. Suppose $c$ has no attracting cycle and fails
+coverage. For any **fixed** $T>0$ and all sufficiently large $n$, assume
+$$
+   r=|P_n|,\qquad r^2\le B\rho_n,\qquad
+   m\le n,\qquad (1+\delta)d_{n+1+m}\le d_n.
+$$
+[`Gap.FoldScale.cost`](MandelbrotArea/RimReturnGapFoldCost.lean)
+gives a set $I$ of indices $i<n$ with two properties.
+
+1. For $i\in I$, put $h=n-i-1$. The points $c$ and $P_{i+1}$ lie in
+   a [connected subset](MandelbrotArea/FoldVisits.lean) mapped by $f^h$
+   into $B(0,(1+T)r)$. In particular $|P_h|<(1+T)r$.
+2. Simultaneously for every finite set $J$,
+   $$
+       1 < L^{2^{|I\cap J|}}\left(\frac1T+
+       \sum_{i\in I\setminus J}\frac{r^2D_i}{4|P_i|}\right).
+   $$
+
+Taking $J=I$ gives
+[$T<L^{2^{|I|}}$](MandelbrotArea/RimReturnGapFoldGrowth.lean).
+Taking $T=2L^{2^k}$ for a fixed $k$ proves that after deleting **any**
+$k$ terms the sum of $r^2D_i/(2|P_i|)$ still exceeds $L^{-2^k}$.
+[`tail_coverage`](MandelbrotArea/RimReturnGapFoldTail.lean) uses the
+contrapositive as a sufficient test for coverage.
+
+### Proof by pulling a disk back to the critical value
+
+Start with the disk of radius $Tr$ centered at $P_n$. At step $i$ keep a
+univalent map $g_i$ from the unit disk with $g_i(0)=P_i$ such that
+$|f^{n-i}g_i|<(1+T)r$. Write
+$$
+  W_i=\frac{r^2D_i}{|g_i'(0)|},\qquad
+  a_i=\frac{r^2D_i}{2|P_i|}.
+$$
+[`uniform`](MandelbrotArea/RimReturnGapFoldBound.lean) bounds all
+$a_i$ for $i<n$ and $T W_n$ by a constant $A$ depending only on $B$.
+For any fixed $T$, [`forced`](MandelbrotArea/RimReturnGapFoldForced.lean)
+gives $K W_0>1$ for a common $K\ge1$ for all sufficiently large $n$.
+Otherwise Koebe's quarter theorem gives a disk of radius $(C^2+1)r^2$
+about $c$ on which $|f^n|<(1+T)r$. This contradicts the fast preimage
+in the proof of the phase circuit obstruction.
+
+When $g_{i+1}$ omits $c$, a square root gives $W_i=W_{i+1}$.
+Otherwise use [disk automorphisms and squaring](MandelbrotArea/RimReturnGapFoldStep.lean)
+to obtain $g_i$, and put $i$ in $I$. If $g_{i+1}(w^2)=c$,
+$$
+  2|w|W_i=(1+|w|^2)W_{i+1}.
+$$
+The [growth theorem](MandelbrotArea/RimReturnGapFoldCharge.lean) at
+$w^2$ yields $W_i^2\le W_{i+1}(W_{i+1}+a_i)$. This gives both
+$W_i\le W_{i+1}+a_i/2$ and
+$(W_i+\tau)^2\le(W_{i+1}+\tau)(W_{i+1}+\tau+a_i)$ for every $\tau\ge0$.
+For $s(x)=\min(1,x)/(1+A)$ the last inequality implies
+$s(W_i+\tau)^2\le s(W_{i+1}+\tau)$. At each index of $I\cap J$
+use this estimate. At the other indices of $I$ increase $\tau$
+by $a_i/2$. [`mixed`](MandelbrotArea/RimReturnGapFoldMixed.lean)
+gives the result after iteration, using $L=K(1+A)$.
+
+The unresolved cases include dense connected encounters at increasing
+radii and the absence of a fixed improvement over a doubling of period.
+
 ## Other inverse estimates
 
 The following sections retain the earlier estimates. Those assuming

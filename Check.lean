@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RescaleClusterTest
+import MandelbrotArea.RimReturnGapFoldTail
+import MandelbrotArea.SurgeryOneBranchInjection
+import MandelbrotArea.SurgerySingleDeepPairCoverage
+import MandelbrotArea.RadialSumProductMoments
 import MandelbrotArea.RescaleBarrierContact
 import MandelbrotArea.RimReturnGapHullTest
 import MandelbrotArea.SurgeryFiniteSheetCrowd
@@ -126,6 +131,81 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.Rescaling.Span.Factor.terminal
+#check Periods.Renorm.Visits.Rescaling.Span.Factor.choose
+#check Periods.Renorm.Visits.Rescaling.Span.Factor.remove
+#check Periods.Renorm.Visits.Rescaling.Span.Factor.across
+#check Periods.Renorm.Visits.Rescaling.Span.Factor.prefix_bound
+#check Periods.Renorm.Visits.Rescaling.Span.Factor.multiple
+#check Periods.Renorm.Visits.Rescaling.Span.Factor.contact
+#check Periods.Renorm.Visits.Rescaling.Span.Factor.excluded
+#check Periods.Renorm.Visits.Rescaling.Span.Factor.coverage
+#check Periods.Renorm.Visits.Rescaling.Span.Passage.price
+#check Periods.Renorm.Visits.Rescaling.Span.Passage.initial
+#check Periods.Renorm.Visits.Rescaling.Span.Passage.transport
+#check Periods.Renorm.Visits.Rescaling.Span.Passage.prepend
+#check Periods.Renorm.Visits.Rescaling.Span.Passage.chain
+#check Periods.Renorm.Visits.Rescaling.Span.Passage.enlarge
+#check Periods.Renorm.Visits.Rescaling.Span.Passage.shorter
+#check Periods.Renorm.Visits.Rescaling.Span.Passage.short_mesh
+#check Periods.Renorm.Visits.Rescaling.Span.Passage.projections
+#check Periods.Renorm.Visits.Rescaling.Span.ClusterPath.shell
+#check Periods.Renorm.Visits.Rescaling.Span.ClusterPath.crossing
+#check Periods.Renorm.Visits.Rescaling.Span.ClusterPath.far
+#check Periods.Renorm.Visits.Rescaling.Span.ClusterPath.earlier
+#check Periods.Renorm.Visits.Rescaling.Span.ClusterPath.roots
+#check Periods.Renorm.Visits.Rescaling.Span.ClusterPath.surrounds
+#check Periods.Renorm.Visits.Rescaling.Span.ClusterPath.exit_path
+#check Periods.Renorm.Visits.Rescaling.Span.ClusterPath.nearest
+#check Periods.Renorm.Visits.Rescaling.Span.ClusterPath.coverage
+#check Periods.Ramified.Landing.FullPull.Gap.Subperiod.reflection
+#check Periods.Ramified.Landing.FullPull.Gap.Subperiod.short
+#check Periods.Ramified.Landing.FullPull.Gap.Subperiod.witness
+#check Periods.Ramified.Landing.FullPull.Gap.Subperiod.window
+#check Periods.Ramified.Landing.FullPull.Gap.Subperiod.coverage
+#check Periods.Ramified.Landing.FullPull.Gap.Subperiod.exponential
+#check Periods.Ramified.Landing.FullPull.Gap.Subperiod.exponential_coverage
+#check Periods.Ramified.Landing.FullPull.Gap.Subperiod.radii
+#check Periods.Ramified.Landing.FullPull.Gap.Subperiod.radii_coverage
+#check Periods.Ramified.Landing.FullPull.Gap.FoldScale.Domain.fold
+#check Periods.Ramified.Landing.FullPull.Gap.FoldScale.reflected
+#check Periods.Ramified.Landing.FullPull.Gap.FoldScale.powered
+#check Periods.Ramified.Landing.FullPull.Gap.FoldScale.uniform
+#check Periods.Ramified.Landing.FullPull.Gap.FoldScale.forced
+#check Periods.Ramified.Landing.FullPull.Gap.FoldScale.mixed
+#check Periods.Ramified.Landing.FullPull.Gap.FoldScale.cost
+#check Periods.Ramified.Landing.FullPull.Gap.FoldScale.growth
+#check Periods.Ramified.Landing.FullPull.Gap.FoldScale.coverage
+#check Periods.Ramified.Landing.FullPull.Gap.FoldScale.burden
+#check Periods.Ramified.Landing.FullPull.Gap.FoldScale.tail_coverage
+#check Periods.Surgery.OneBranch.injection
+#check Periods.Surgery.OneBranch.prescribed
+#check Periods.Surgery.OneBranch.test
+#check Periods.Surgery.SingleDeep.pair
+#check Periods.Surgery.SingleDeep.pair_coverage
+#check Periods.RadialSum.TracePair.Moving.power_eq
+#check Periods.RadialSum.TracePair.Moving.eliminant_near
+#check Periods.RadialSum.TracePair.Moving.degree
+#check Periods.RadialSum.TracePair.Moving.finite_exceptions
+#check Periods.RadialSum.TracePair.Moving.mark_deriv
+#check Periods.RadialSum.TracePair.Moving.first_deriv
+#check Periods.RadialSum.TracePair.Moving.form_eq
+#check Periods.RadialSum.TracePair.Moving.flux_mean
+#check Periods.RadialSum.TracePair.Moving.period_integral
+#check Periods.RadialSum.TracePair.Moving.unweighted
+#check Periods.RadialSum.TracePair.Exterior.multiplier
+#check Periods.RadialSum.TracePair.Exterior.sharp
+#check Periods.RadialSum.TracePair.Exterior.term_bound
+#check Periods.RadialSum.TracePair.Exterior.at_two
+#check Periods.RadialSum.TracePair.Exterior.formula
+#check Periods.RadialSum.TracePair.Exterior.expansion
+#check Periods.RadialSum.TracePair.Exterior.square_mean
+#check Periods.RadialSum.TracePair.Product.homothety
+#check Periods.RadialSum.TracePair.Product.finite
+#check Periods.RadialSum.TracePair.Product.measure
+#check Periods.RadialSum.TracePair.Product.unweighted
+#check Periods.RadialSum.TracePair.Product.stabilizes
+#check Periods.RadialSum.TracePair.Product.moment_formula
 #check Periods.Renorm.Visits.Rescaling.Span.Branch.radius
 #check Periods.Renorm.Visits.Rescaling.Span.Circuit.exact_period
 #check Periods.Renorm.Visits.Rescaling.Span.Circuit.deep
@@ -448,6 +528,81 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Factor.terminal
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Factor.choose
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Factor.remove
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Factor.across
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Factor.prefix_bound
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Factor.multiple
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Factor.contact
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Factor.excluded
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Factor.coverage
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Passage.price
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Passage.initial
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Passage.transport
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Passage.prepend
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Passage.chain
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Passage.enlarge
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Passage.shorter
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Passage.short_mesh
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Passage.projections
+#print axioms Periods.Renorm.Visits.Rescaling.Span.ClusterPath.shell
+#print axioms Periods.Renorm.Visits.Rescaling.Span.ClusterPath.crossing
+#print axioms Periods.Renorm.Visits.Rescaling.Span.ClusterPath.far
+#print axioms Periods.Renorm.Visits.Rescaling.Span.ClusterPath.earlier
+#print axioms Periods.Renorm.Visits.Rescaling.Span.ClusterPath.roots
+#print axioms Periods.Renorm.Visits.Rescaling.Span.ClusterPath.surrounds
+#print axioms Periods.Renorm.Visits.Rescaling.Span.ClusterPath.exit_path
+#print axioms Periods.Renorm.Visits.Rescaling.Span.ClusterPath.nearest
+#print axioms Periods.Renorm.Visits.Rescaling.Span.ClusterPath.coverage
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Subperiod.reflection
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Subperiod.short
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Subperiod.witness
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Subperiod.window
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Subperiod.coverage
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Subperiod.exponential
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Subperiod.exponential_coverage
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Subperiod.radii
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Subperiod.radii_coverage
+#print axioms Periods.Ramified.Landing.FullPull.Gap.FoldScale.Domain.fold
+#print axioms Periods.Ramified.Landing.FullPull.Gap.FoldScale.reflected
+#print axioms Periods.Ramified.Landing.FullPull.Gap.FoldScale.powered
+#print axioms Periods.Ramified.Landing.FullPull.Gap.FoldScale.uniform
+#print axioms Periods.Ramified.Landing.FullPull.Gap.FoldScale.forced
+#print axioms Periods.Ramified.Landing.FullPull.Gap.FoldScale.mixed
+#print axioms Periods.Ramified.Landing.FullPull.Gap.FoldScale.cost
+#print axioms Periods.Ramified.Landing.FullPull.Gap.FoldScale.growth
+#print axioms Periods.Ramified.Landing.FullPull.Gap.FoldScale.coverage
+#print axioms Periods.Ramified.Landing.FullPull.Gap.FoldScale.burden
+#print axioms Periods.Ramified.Landing.FullPull.Gap.FoldScale.tail_coverage
+#print axioms Periods.Surgery.OneBranch.injection
+#print axioms Periods.Surgery.OneBranch.prescribed
+#print axioms Periods.Surgery.OneBranch.test
+#print axioms Periods.Surgery.SingleDeep.pair
+#print axioms Periods.Surgery.SingleDeep.pair_coverage
+#print axioms Periods.RadialSum.TracePair.Moving.power_eq
+#print axioms Periods.RadialSum.TracePair.Moving.eliminant_near
+#print axioms Periods.RadialSum.TracePair.Moving.degree
+#print axioms Periods.RadialSum.TracePair.Moving.finite_exceptions
+#print axioms Periods.RadialSum.TracePair.Moving.mark_deriv
+#print axioms Periods.RadialSum.TracePair.Moving.first_deriv
+#print axioms Periods.RadialSum.TracePair.Moving.form_eq
+#print axioms Periods.RadialSum.TracePair.Moving.flux_mean
+#print axioms Periods.RadialSum.TracePair.Moving.period_integral
+#print axioms Periods.RadialSum.TracePair.Moving.unweighted
+#print axioms Periods.RadialSum.TracePair.Exterior.multiplier
+#print axioms Periods.RadialSum.TracePair.Exterior.sharp
+#print axioms Periods.RadialSum.TracePair.Exterior.term_bound
+#print axioms Periods.RadialSum.TracePair.Exterior.at_two
+#print axioms Periods.RadialSum.TracePair.Exterior.formula
+#print axioms Periods.RadialSum.TracePair.Exterior.expansion
+#print axioms Periods.RadialSum.TracePair.Exterior.square_mean
+#print axioms Periods.RadialSum.TracePair.Product.homothety
+#print axioms Periods.RadialSum.TracePair.Product.finite
+#print axioms Periods.RadialSum.TracePair.Product.measure
+#print axioms Periods.RadialSum.TracePair.Product.unweighted
+#print axioms Periods.RadialSum.TracePair.Product.stabilizes
+#print axioms Periods.RadialSum.TracePair.Product.moment_formula
 #print axioms Periods.Renorm.Visits.Rescaling.Span.Branch.radius
 #print axioms Periods.Renorm.Visits.Rescaling.Span.Circuit.exact_period
 #print axioms Periods.Renorm.Visits.Rescaling.Span.Circuit.deep

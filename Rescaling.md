@@ -1186,3 +1186,175 @@ For $r=0$ use $D_0=1$ directly. The
 [estimate for a partially completed cycle](MandelbrotArea/OrbitBlaschke.lean)
 on the disk of radius $D$ around $a$ now gives the
 [claimed bound](MandelbrotArea/RescaleBarrierCost.lean).
+
+## Removing the derivative condition at the remainder
+
+Keep $X_j(t)=f_t^j(0)$, $p=n+1$ and suppose $|P_n(c)|^2\le B\rho_n(c)$
+with $B\ge1$. Let $c$ have no attracting cycle. Let $S$ be compact and
+connected with $c\in S\subset\overline B(c,LD)$, $D>0$ and $L\ge1$.
+Suppose every point of $S$ is at least $4D$ from all centers through
+period $p$. Write $V$ for the entire-function hull of the closed
+$D$-neighborhood of $S$.
+
+If $a\in V$ is a center of minimum period $Q$ in $V$ and $Q\le p$, then
+[Factor.contact](MandelbrotArea/RescaleFactorContact.lean) proves
+$$
+     |a-c| J(a) \le C(B,L).
+$$
+Here $J$ is the absolute multiplier derivative at the center.
+The earlier alternative involving $|D_{p \bmod Q}|$ has been eliminated.
+In particular [Factor.excluded](MandelbrotArea/RescaleFactorExclude.lean)
+excludes every such center at all sufficiently small $D$ if
+[coverage](Towers.md) fails.
+
+Write $p=m+r$ with $m=Q\lfloor p/Q\rfloor$. The main step is
+[Factor.multiple](MandelbrotArea/RescaleFactorMultiple.lean),
+$$
+       |X_m(c)|^2\le C'(B,L)\rho_n(c).
+$$
+When $r=0$ this is the hypothesis. Otherwise the absence of shorter
+centers makes $X_r$ nonzero on $V$, and $X_r(a)=X_p(a)$. The
+[comparison along connected sets](#the-remainder-at-the-shortest-enclosed-period)
+bounds $|X_r(c)|^2/\rho_n(c)$ and $|X_r(c)|/|X_j(c)|$ for $1\le j\le r$.
+
+1. [Factor.terminal](MandelbrotArea/RescaleFactorTerminal.lean)
+   finds a zero $z$ of $f_c^{r-1}$ at distance $O(|X_r(c)|^2)$
+   from $c$, with the constant depending only on the latter ratio
+   bound. If there were no such zero, the lower estimate for a
+   zero-free disk and Harnack's inequality would give a trapping
+   disk for $f_c^r$.
+2. [Factor.choose](MandelbrotArea/RescaleFactorLift.lean) moves that
+   precise root to $Y(t)$ over $V$. The lift is continuous and
+   holomorphic on the interior. At each square root step the
+   obstruction is a finite set of shorter centers, excluded by
+   minimality of $Q$. [Factor.across](MandelbrotArea/RescaleFactorAcross.lean)
+   propagates $|Y(t)-t|\le C\rho_n(t)$ over the closed neighborhood of $S$.
+3. [Analytic division](MandelbrotArea/RescaleFactorDivision.lean)
+   constructs a continuous $F$ on $V$, holomorphic on its interior,
+   satisfying
+   $$
+      X_p(t)(t-Y(t))=(t+X_m(t)^2-Y(t))F(t)X_r(t),\qquad F(a)=1.
+   $$
+   This follows by factoring the difference of two values of
+   $f_t^{r-1}$. It remains valid at zeros of the first factor on the
+   right. Somewhere on the closed neighborhood $|F|\ge1/2$.
+   There $|X_p/X_r|$ is bounded, so $|X_m|^2\le C\rho_n$.
+   [Transporting back to $c$](MandelbrotArea/RescaleFactorPrefix.lean)
+   gives the claim.
+4. Transporting again bounds $|D_m|$ throughout the closed neighborhood
+   and hence on $V$. A disk of radius $D$ about $a$ lies in $V$.
+   Now $Q$ divides $m$, so the derivative estimate at the center uses
+   the remainder zero.
+
+## Clearance up to the preceding period
+
+Take $c\in E$ with failure of coverage. For fixed $B,L\ge1$ and
+sufficiently late $n$ satisfying $|P_n(c)|^2\le B\rho_n(c)$,
+[Passage.enlarge](MandelbrotArea/RescalePassageEnlarge.lean) shows that
+on a connected set through $c$ of radius $LD$, clearance by a fixed
+multiple of $D$ through period $p-1$ gives clearance by $2D$ through
+period $p$. The width factor is absolute. How large $n$ must be
+can depend on $B,L,c$.
+
+The proof uses a preimage $w$ of zero of depth $n$, with
+$|w-c|\le K\rho_n$, and coherent logarithms of $(w-z)/(c-z)$ for
+all preimages $z$ of lower depth. The [path argument](#paths-avoiding-earlier-preimages)
+and [injectivity on the path](RimReturn.md#derivative-control-along-a-path)
+bound $|w-c|\,|(f_c^n)'(w)|^2$ in
+[Passage.price](MandelbrotArea/RescalePassagePrice.lean).
+A first encounter with a center of period $p$ supplies
+[initial logarithms](MandelbrotArea/RescalePassageInitial.lean).
+While moving back through disks free of centers through period $p$,
+[lift each logarithm](MandelbrotArea/RescalePassageLift.lean) with the
+specified value at the previous point. Two exponentials agree
+identically or remain disjoint. [Schottky's theorem and continuity](MandelbrotArea/RescalePassagePairs.lean)
+preserve the required control on pairs with close exponentials.
+A [bounded number of steps](MandelbrotArea/RescalePassageChain.lean)
+suffices. If the base disk already meets a period $p$ center, use
+[the small gain theorem](MandelbrotArea/RimReturnGapTubeQuiet.lean).
+Otherwise the recovered [walk](Paths.md) and derivative bound give coverage
+if the situation occurs infinitely often.
+
+If also $c\in\overline{\mathrm{centers}}$, in particular if $c\in\partial M$,
+combine with the previous section at a reduced width.
+[Passage.shorter](MandelbrotArea/RescalePassageShorter.lean) gives
+the following for all sufficiently late shielded $n$. Every compact
+connected $S$ through $c$ within radius $LD$ and at distance at least
+$D$ from all centers of period below $p$ has a hull free of centers
+through period $p$. This requires no depth separation.
+[Passage.short_mesh](MandelbrotArea/RescalePassageMesh.lean) gives
+the earlier-center mesh around any nearest center, and
+[Passage.projections](MandelbrotArea/RescalePassageProject.lean) gives
+the parameter analogue of the [dynamical projection test](RimReturn.md#cumulative-gains-force-dense-projections-of-one-generation-of-roots).
+For every fixed $0<\epsilon\le1$ and $A\ge1$, at all sufficiently late
+such times, take any center $a$ through period $p$ with
+$|a-c|\le A d_{n-1}$. For $|u|\le1$ and $\epsilon\le t\le\operatorname{Re}u$
+there is a center $z$ of period below $p$ with
+$$
+     |\operatorname{Re}(u(a-c)/(z-c))-t|<\epsilon.
+$$
+
+
+## Chains across the full diameter
+
+Here is a geometric restriction on **where** earlier centers must
+occur. Let $c\in E\cap\overline{\mathrm{centers}}$, fix $B\ge1$ and
+$0<\epsilon\le1$. If coverage fails, then at every sufficiently late
+$n$ with $|P_n(c)|^2\le B\rho_n(c)$, the following holds.
+Take **any** nearest center $a$ through period $n+1$.
+[ClusterPath.nearest](MandelbrotArea/RescaleClusterTest.lean) gives
+a finite chain starting at $a$ with these properties.
+
+* Every subsequent point is a center of period at most $n$.
+* The steps have length at most $\epsilon d_n$.
+* The chain stays within distance $2d_n$ of $a$ and ends at distance
+  **greater than** $(2-\epsilon)d_n$ from $a$.
+
+Thus failure of this chain test at arbitrarily late shielded returns
+for fixed constants implies coverage. No bound on the number of
+centers in the initial disk is assumed.
+
+There are two versions of the more general annulus statement.
+In each, put $d=|a-c|$. The chain starts in $\overline B(a,d-h)$,
+takes steps at most $\epsilon h$ to marked points in $\overline B(a,d+h)$
+and ends at distance greater than $d+h-\epsilon h$ from $a$.
+
+* [Parameter plane](MandelbrotArea/RescaleClusterEarlier.lean).
+  Use $h=d_n$ and any center $a$ through period $n+1$ with
+  $d\le Ld_n$ for fixed $L\ge1$. Mark all centers through period $n$.
+* [Dynamical plane](MandelbrotArea/RescaleClusterPhase.lean).
+  Let $c$ have no attracting cycle and fail coverage.
+  Keep the same shielding hypothesis and suppose that for fixed
+  $\delta>0$ and some $m\le n$,
+  $(1+\delta)d_{n+1+m}\le d_n$. Put $h=|P_n(c)|^2/B$.
+  At all sufficiently late such times there is an $a$ with
+  $f_c^j(a)=0$ for some $j\le m$ and $d\le C(B,\delta)|P_n(c)|^2$.
+  Mark just the zeros of $f_c^n$. This case uses
+  [PhaseHull.window](MandelbrotArea/RimReturnGapHullWindow.lean).
+
+### Why the chain has to extend this far
+
+The geometric [crossing theorem](MandelbrotArea/RescaleClusterFar.lean)
+works for arbitrary marks outside $B(c,h)$. Suppose no compact
+connected set through $c$ in $\overline B(c,3d)$ at distance at least
+$D=\epsilon h/4$ from the marks has a hull containing $a$.
+Start with $\overline B(a,d-h)$ and include the marks reachable
+by steps of length $2D$. Thicken by $D$ and close the result, obtaining
+a connected set $K$. If the desired crossing fails, $K$ lies in
+$\overline B(a,d+h-3D)$.
+
+* If $c$ lies outside the hull of $K$, take its
+  [connected outer boundary](MandelbrotArea/RescaleClusterRim.lean)
+  and [attach](MandelbrotArea/RescaleClusterShell.lean)
+  $\overline B(c,h-D)$. This union stays at least $D$ from all marks
+  by the [step rule](MandelbrotArea/RescaleClusterBand.lean), and its
+  hull contains $a$.
+* If $c$ lies inside the hull, the [whole open disk](MandelbrotArea/RescaleClusterEscape.lean)
+  $B(c,h-D)$ is in it. The point at distance $h-2D$ from $c$ on the
+  ray away from $a$ contradicts the radius bound for $K$.
+
+Stopping at the first crossing gives the stated chain. A
+[version at larger radii](MandelbrotArea/RescaleClusterSurround.lean)
+allows the alternative that the hull surrounds $c$.
+These theorems leave open how to exclude such connected chains
+for general infinitely renormalizable parameters.

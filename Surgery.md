@@ -2476,6 +2476,123 @@ bound on the smaller disk gives the same finite zero estimate as before.
 What remains here includes proving or avoiding the first hypothesis,
 and dealing with arbitrarily many contacts on a single branch.
 
+## Distinct centers forced by the nearest dynamic roots
+
+Let $N=p+m$ be a low derivative record as above and let $a_H$ be
+a center of period $p$. Write $h=|a_H-c|$, $d=|P_p(c)-c|$.
+[`OneBranch.Stage`](MandelbrotArea/SurgeryOneBranchData.lean)
+requires $m<p$, no center of period below $p$ in $B(c,(1+\delta)h)$,
+no center of period $p$ in $B(c,h)$, and no center of period at most
+$N$ in $B(c,h/2)$. In particular $H$ can be superseded by a closer
+center before the derivative record.
+
+Suppose the parameter is exceptional and `Ample c` fails. For fixed
+$L\ge1$, $0<\delta\le1$ and all sufficiently late such records,
+[`OneBranch.injection`](MandelbrotArea/SurgeryOneBranchInjection.lean)
+gives an injection into the centers in $B(c,(1+\delta)h)$ from
+all points $z$ with $f_c^i(z)=0$ for some $i<m$ and
+$|z-c|\le L|y-c|$ for every root $f_c^j(y)=0$, $j<m$.
+The center assigned to $z$ has exact period $p+i+1$.
+In fact [`OneBranch.prescribed`](MandelbrotArea/SurgeryOneBranchPrescribed.lean)
+forces a center on the indicated moving branch $g(c)=z$. If the same
+center were assigned twice, the two depths would agree by the period
+formula, and uniqueness of continuation would identify the roots.
+This removes the two hypotheses used in `FiniteSheet.coverage` from
+the necessary center count.
+
+Here is the strengthened sufficient condition behind the proof.
+Suppose at arbitrarily late stages $d\le B|P_i(c)|^2$ for all $i<m$.
+A single moving branch with $d/K\le|g(c)-c|\le Kd$ and at most
+$q$ collisions $P_p(x)=g(x)$ in $B(c,(1+\delta)h)$ suffices for
+[`OneBranch.test`](MandelbrotArea/SurgeryOneBranchEstimate.lean).
+Bounds on the number of collisions of all other branches are unnecessary.
+The chosen branch bounds $|P_p(x)-x|/|g(x)-x|$ on the disk of radius
+$(1+\delta/2)h$ and thus bounds the number of period $p$ peers there.
+For another branch $Y$ starting near $P_p(c)$, comparison of two
+moving roots bounds
+$W(x)=1-(P_p(x)-x)/(Y(x)-x)$ on that disk. This function omits zero
+and one on the central disk of radius $h/2$ and takes the value one
+at $a_H$. An [annulus estimate](MandelbrotArea/SurgeryOneBranchAnnulus.lean)
+and [Schottky's theorem](MandelbrotArea/SurgeryOneBranchCentral.lean)
+force a uniform positive lower bound for $|W(c)|$. This supplies the
+required separation at $P_p(c)$ simultaneously for all earlier roots.
+
+If a prescribed branch were omitted, [`Stage.omitted`](MandelbrotArea/SurgeryOneBranchOmitted.lean)
+would give $d\le C|g(c)-c|$. The comparison with every earlier root
+would give the first hypothesis of `FiniteSheet.coverage` and thus the
+orbit bound. The nearby root from `Cascade.root` would then bound
+$|g(c)-c|/d$ from above, contradicting `OneBranch.test` with $q=0$.
+
+Still open are stages with no uniformly bounded number of collisions
+on a suitable branch, exceptionally small earlier critical values,
+and how to supply enough stages when many periods accumulate together.
+
+## Two periods without a hypothesis on the critical orbit
+
+Keep $p,m,N,\delta,h,d$ and `OneBranch.Stage` as above.
+[`SingleDeep.pair_coverage`](MandelbrotArea/SurgerySingleDeepPairCoverage.lean)
+proves `Ample c` if at arbitrarily late such stages
+
+* the centers of period at most $N$ in $B(c,(1+\delta)h)$ have at most
+  two distinct periods, and
+* each continued branch $f_x^i(g(x))=0$, $i<m$, has at most $q$
+  collisions $P_p(x)=g(x)$ in the disk for a fixed $q$.
+
+Thus the test has no further hypotheses on the critical orbit.
+Conversely [`SingleDeep.pair`](MandelbrotArea/SurgerySingleDeepPair.lean)
+says that if coverage fails, at all late two-period stages there is a
+branch with $|g(c)-c|$ comparable to $d$ carrying arbitrarily many
+distinct centers of the second period. The comparison constant is
+independent of the number of contacts requested.
+
+Here are the main steps of the proof. Put $Q=P_p(c)$.
+
+1. For a sufficiently small fixed multiple of $d$, any precritical
+   point in this range of $c$, of depth $i<m$, forces a center of
+   exact period $p+i+1$ by the omitted-value estimate. Thus all such
+   points have a single depth $j$. If $j<m/2$ and such a point is
+   especially close to $c$, [`SingleDeep.duplicate`](MandelbrotArea/SurgerySingleDeepDuplicate.lean)
+   produces another one at depth $2j+1<m$. To see this, pull back a disk
+   about zero at the square root of the distance scale. Earlier
+   critical values do not obstruct the pullback. Too large an inverse
+   derivative would create an attracting cycle. Thus one can return
+   to the prescribed point at the cost of a bounded enlargement.
+   [`Thin.shield`](MandelbrotArea/SurgerySingleDeepThin.lean) gives
+   $|y-c|\ge d/B$ for all precritical points $y$ of depth $i<m/2$.
+2. This half-length condition suffices for a derivative bound if all
+   precritical points of depth $i<m$ stay at least $d/L$ from $Q$.
+   This is [`SingleDeep.derivative`](MandelbrotArea/SurgerySingleDeepDerivative.lean).
+   At a suitable scale $r^2$ comparable with $d$ there can be at most one
+   small value $|P_j(c)|\le r$, necessarily $j\ge m/2$. A small shifted
+   value $|f_c^i(Q)|$ would produce an actual root near $Q$ unless the
+   inverse branch meets $c$. At a meeting the only possible depth is
+   $j$. The orbit point $f_c^{i-j}(Q)$ still lies in the controlled
+   first segment. [Comparison with the inverse through $c$](MandelbrotArea/SurgerySingleDeepTerminal.lean)
+   rules out this meeting.
+3. For a pullback from the endpoint, a meeting with $c$ at depth
+   $i>j$ can be analyzed $j+1$ steps forward. Now the comparison
+   branch starts at $P_{j+1}(c)$ and has length $i-j-1\le j$.
+   [Its slope](MandelbrotArea/SurgerySingleDeepSibling.lean) has a lower
+   bound from the record, independent of $|P_j(c)|$.
+   A [midpoint comparison](MandelbrotArea/SurgerySingleDeepCrossing.lean)
+   therefore prevents the meeting when $P_{j+1}(c)$ is very close to
+   $c$. Otherwise the previous two-segment estimate applies.
+4. A bounded number of contacts on one branch at the comparable scale
+   now gives [`SingleDeep.coverage`](MandelbrotArea/SurgerySingleDeepCoverage.lean)
+   by the previous one-branch argument. There must be a branch at that
+   scale under failure of coverage. Indeed an empty, sufficiently large
+   band about that scale enlarges both clearances used above. For the
+   possible small $P_j(c)$, the actual nearby preimage must lie inside
+   the small end of the band. This improves the lower bound for $|D_j|$.
+   The resulting [large univalent disk](MandelbrotArea/SurgerySingleDeepLarge.lean)
+   at $Q$ yields `Gap.Local.Scaled` and precludes the fixed gain.
+   [`SingleDeep.crowd`](MandelbrotArea/SurgerySingleDeepCrowd.lean)
+   only needs half-length clearance in this argument.
+
+It remains to exclude the many contacts on one branch or obtain coverage
+from them, and to handle many distinct periods or the absence of a fixed
+gain at the required records.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

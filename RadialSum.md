@@ -420,6 +420,183 @@ $$
 Thus the conjugation step has a uniform rational construction of
 degree $N_p^2$. Evaluating the combined sum over $p,k$ remains open.
 
+### Integrating every Taylor order with the same projected polynomial
+
+The Lean namespace `TracePair.Moving` gives a second use of the
+projection. It eliminates the sum over Taylor orders in the previous
+formula. The polynomial degree stays $N_p^2$ as the multiplier moves
+around the entire unit circle.
+
+Write $g_U$ for the inverse multiplier on $U$ and let $p>0$. With the
+rational residue calculation from `Arithmetic.trace`,
+[power_eq and near_power](MandelbrotArea/RadialSumMovingPower.lean)
+give, on a neighborhood of the closed unit disk,
+$$
+  P_{p,j}(w)=\sum_{U:p(U)=p}g_U(w)^j=
+  \sum_{0\le k\le 2j/p} C_{p,j,k}w^k,\qquad
+  C_{p,j,k}\in\mathbb Q.
+$$
+To compute $C_{p,j,k}$, raise the rational polynomial jet in
+the center variable to the $j$th power by convolution modulo
+the exact center polynomial. Take the arithmetic residue of the
+coefficient of order $k$. Vanishing above $2j/p$ is essential to the
+finite calculation.
+
+For independent $\xi,w,v$ put
+$$
+ s_n=\sum_{i=0}^n\binom ni \xi^i(1-\xi)^{n-i}P_{p,i}(w)P_{p,n-i}(v).
+$$
+Use [Newton recursion](MandelbrotArea/RadialSumMovingNewton.lean)
+with these $s_n$ and $D=N_p^2$ to obtain
+$K=K_p(\xi,w,v;X)$. Then
+[eliminant_near and degree](MandelbrotArea/RadialSumMovingProject.lean)
+give the identity
+$$
+ K_p(\xi,w,v;X)=
+ \prod_{U,V:p(U)=p(V)=p}
+ (X-\xi g_U(w)-(1-\xi)g_V(v)).
+$$
+
+Set $\xi=\omega$, $|w|=1$, $v=\bar w$. The
+[finite_exceptions](MandelbrotArea/RadialSumMovingSeparate.lean) theorem
+shows that only finitely many $w$ have a repeated root. For distinct
+ordered pairs, equality of the projections on an infinite subset of
+the circle would imply
+$$
+ \omega(g_U(w)-g_{U'}(w))
+  =(1-\omega)(g_{V'}(1/w)-g_V(1/w))
+$$
+everywhere on the circle by analytic continuation. Taking circle means
+then gives a collision at the centers, contradicting `Split.injective`.
+Thus [select_eq](MandelbrotArea/RadialSumMovingProject.lean)
+identifies the real roots away from those finitely many exceptions
+with $V=\bar U$.
+
+At each real root $x$, use independent partial derivatives of the
+polynomial and put
+$$
+ d=-K_\xi/K_X,\qquad b=-K_w/K_X .
+$$
+By [mark_deriv, first_deriv and form_eq](MandelbrotArea/RadialSumMovingImplicit.lean),
+$x-\omega d=\overline{g_U(w)}$ and $b/\omega=g'_U(w)$. The
+[circle integral of the Green form](MandelbrotArea/RadialSumMovingAverage.lean)
+therefore yields
+$$
+ \boxed{\displaystyle
+ A_p=\pi\,\operatorname{avg}_{|w|=1}
+  \sum_{\substack{x\in\mathbb R\\ K_p(\omega,w,\bar w;x)=0}}
+       \frac{w b}{\omega}(x-\omega d) .}
+$$
+[period_integral and unweighted](MandelbrotArea/RadialSumMovingArea.lean)
+prove this formula including the integral across the singular angles and
+$\sum R(w)=-2\sum_{p\ge1}A_p$. All polynomial data here use finitely
+many rational operations per period. A finite closed evaluation of the
+sum of the integrals over $p$ is still needed.
+
+### All periods in the exterior Laurent expansion
+
+Write $\lambda_{c,z,p}=(f_c^p)'(z)$ and let $z$ range over points
+of exact period $p$. For $|c|=B(B+1)>2$, $B>1$, the
+[sharp multiplier bound](MandelbrotArea/RadialSumExteriorMetric.lean)
+in `TracePair.Exterior` is
+$$
+  |\lambda_{c,z,p}|\ge (2B)^p.
+$$
+Indeed $|z|\le B+1$ for periodic $z$. With
+$D(z)=2B^2(B+1)-|z|^2$, positive on the orbit,
+$$
+ B^2D(f_c(z))+(B^2-1)(|z|^2-B^2)^2\le |z|^2D(z).
+$$
+Iterate around the orbit and cancel $D(z)$. The negative real
+parameter $c=-B(B+1)$ has a fixed point $-B$ attaining equality
+for every iterate.
+
+[Exterior.coefficient](MandelbrotArea/RadialSumExteriorPolar.lean) and
+[term_bound and at_two](MandelbrotArea/RadialSumExteriorBound.lean) give
+for $p,j,k>0$
+$$
+ pk|C_{p,j,k}|\le j[B(B+1)]^j 2^p(2B)^{-pk},\qquad
+ pk|C_{p,j,k}|\le j2^{j-p(k-1)}.
+$$
+The second inequality is the endpoint $B\downarrow1$.
+
+[Exterior.formula](MandelbrotArea/RadialSumExteriorResolvent.lean)
+identifies, for $|c|>2$ and $|w|\le1$,
+$$
+ \sum_{U:p(U)=p}\frac{g'_U(w)}{c-g_U(w)}
+ =\frac1p\sum_{z:\operatorname{per}(z)=p}\frac1{\lambda_{c,z,p}-w}.
+$$
+The sum over all $p$ of either side is denoted by $T(c,w)$.
+Its [Laurent coefficients](MandelbrotArea/RadialSumExteriorMoments.lean)
+are finite polynomials with rational coefficients,
+$$
+  V_j(w)=\frac1{j+1}\sum_{p=1}^{2j+2}P'_{p,j+1}(w),
+  \qquad |V_j(w)|\le9(j+1)^2 2^{j+1}.
+$$
+[Expansion and absolute summability](MandelbrotArea/RadialSumExteriorAll.lean)
+together with [square_mean](MandelbrotArea/RadialSumExteriorParseval.lean)
+yield
+$$
+ T(c,w)=\sum_{j\ge0}\frac{V_j(w)}{c^{j+1}},
+ \qquad
+ \operatorname{avg}_{|c|=r}|T(c,w)|^2
+ =\sum_{j\ge0}\frac{|V_j(w)|^2}{r^{2j+2}}\qquad(r>2).
+$$
+Convergence of the chart expression is grouped by exact period.
+
+### Positive real projections select equal components across all periods
+
+The key rigidity statement in `TracePair.Product` applies even to
+components of different periods. If $g_U=a g_V$ throughout the open
+disk for $a\ne0$, [homothety](MandelbrotArea/RadialSumProductCollision.lean)
+gives $p(U)=p(V)=p$ and $a^{p^2}=1$. In particular $a>0$ forces
+$U=V$. To see the rigidity, put $p=p(U)$, $q=p(V)$, $d=\max(p,q)$.
+The power sums of $t^{2d}g_U(1/t)^{pq}$ over the period-$p$ components
+extend polynomially to $t=0$. By
+[at_zero](MandelbrotArea/RadialSumProductTop.lean) the limiting power
+sums are those of a constant list, equal to $(-4)^{-pq}$ if $d=q$
+and zero otherwise. Swap $p,q$ in the second list and multiply it
+by $a^{pq}$. Newton recursion makes the product of the cross
+differences a polynomial in $t$. If it vanishes on $|t|>1$ it
+vanishes at zero, proving the claim.
+
+Suppose $U\ne V$. Then
+[Product.finite](MandelbrotArea/RadialSumProductPositive.lean) proves
+$g_U(w)\overline{g_V(w)}\in\mathbb R_{>0}$ at only finitely many
+$w$ of modulus one. At least one of $U,V$ has period greater than one.
+Place that chart in the denominator of the ratio. If the ratio is
+real at infinitely many angles, it agrees on the entire circle with
+the reflected ratio at $1/w$. By the
+[Cauchy mean identity](MandelbrotArea/RadialSumProductGlue.lean)
+it is constant. Positivity at one point would contradict rigidity.
+The same finite-exception argument excludes positive
+$g_U(w)\overline{g_V(0)}$.
+
+Use $U,V$ of periods less than $N$. For fixed $w$ define a finite
+complex measure by
+$$
+ \mu_{N,w}(F)=\pi w\sum_{U,V}g'_U(w)
+ \left(\overline{g_V(w)}F(g_U(w)\overline{g_V(w)})
+   -\overline{g_V(0)}F(g_U(w)\overline{g_V(0)})\right).
+$$
+[Product.measure and unweighted](MandelbrotArea/RadialSumProductMeasure.lean)
+give
+$$
+ \operatorname{avg}_{|w|=1}\mu_{N,w}(\mathbf1_{\mathbb R_{>0}})
+   =\sum_{1\le p<N} A_p
+   \longrightarrow -\frac12\sum R(w).
+$$
+On the other hand [Product.stabilizes](MandelbrotArea/RadialSumProductMoments.lean)
+proves that at $N\ge2j+3$ the $j$th moment already has its final value
+$$
+ \mu_{N,w}(X^j)=\pi w V_j(w)\overline{D_j(w)},\qquad
+ D_j(w)=\sum_{p=1}^{2j+2}\left(P_{p,j+1}(w)-P_{p,j+1}(0)\right).
+$$
+This turns the pairing question into the precise gap between polynomial
+moments, which stabilize, and positive-axis mass, which has only a
+limit so far. The measures have complex weights. Stabilization on
+holomorphic polynomials alone does not justify passing to the indicator.
+
 ### A single critical orbit calculation with finite polynomial tests
 
 The construction above requires a Taylor inversion for each period.
