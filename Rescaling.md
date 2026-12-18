@@ -1059,3 +1059,130 @@ $$
 
 A lower bound on variation and the treatment of parameters or return
 sequences outside these hypotheses remain open.
+
+## A holomorphic branch measures the nearest center distance
+
+Take $p=n+1$. Suppose $c$ has no attracting cycle and $E_n\le A$, with
+$A\ge1$. For fixed $\delta>0$ and sufficiently deep return there is a
+nonzero $z$, $|z|\le100 |P_n|$, with $f_c^p(z)=0$, such that
+$$
+ d_n\le \operatorname{reach}(c,z,p)\le(1+\delta)d_n .
+$$
+Here reach is the supremum of the radii of open disks about $c$ on
+which $z$ continues as a holomorphic solution of $f_t^p(z(t))=0$.
+[Branch.radius](MandelbrotArea/RescaleBranchRadius.lean) holds without
+a coverage hypothesis.
+
+* [Branch.mark](MandelbrotArea/RescaleBranchMark.lean) finds $z$ with
+  $|D_n||z|\le200A$, $|P_n|\le200A|z|$ and $|P_i|\ge B|z|$ for all
+  $i<n$. Here $B$ can be prescribed by increasing the depth.
+* With the analogous inequalities at $C$ and $8000C$, the
+  [univalent chart](MandelbrotArea/RescaleBranchChart.lean) for $f^n$
+  contains $c$ and $c+z^2$. Thus $P_n\ne0$, and writing
+  $\lambda=|(f^p)'(z)|$, we have
+  [$|D_n||z|\le\lambda\le4C$ and $|P_n|\le 2\lambda |z|$](MandelbrotArea/RescaleBranchStrict.lean).
+* On a branch disk the ratios $z(t)/f_t^{i+1}(z(t))$ for $i<n$ omit
+  zero and one. [Schottky comparison](MandelbrotArea/RescaleBranchSpacing.lean)
+  and a [continuation argument](MandelbrotArea/RescaleBranchTravel.lean)
+  preserve the three inequalities with a new $C$ on each fixed
+  smaller disk. A branch on a disk of radius greater than
+  $(1+\delta)d_n$ would exclude even the nearest center.
+
+## Which centers can a connected set enclose
+
+Fix $A,L\ge1$ and a positive integer $k$. Take $c\in E$ failing
+coverage. [Circuit.multiples](MandelbrotArea/RescaleCircuitWindow.lean)
+gives $B=B(A,L,k)$ such that the following holds for all sufficiently
+late $B$-deep returns with $E_n\le A$.
+
+Let $D>0$ and $S$ be compact and connected, with
+$c\in S\subset\overline B(c,LD)$. Suppose every point of $S$ has
+distance at least $D$ from all centers of period **less than** $p$.
+Then the entire-function hull of $S$ contains no center of period
+**at most** $kp$. The test includes centers on $S$ itself. The depth
+threshold is allowed to depend on $k$.
+
+1. [Circuit.exact_period](MandelbrotArea/RescaleCircuitExact.lean)
+   is independent of the coverage problem. Suppose the frontier of
+   a compact set has no center of period below $p$ and satisfies
+   $2|X_p|\le |X_j|$ for $1\le j<p$, where $X_j(t)=f_t^j(0)$.
+   If $q<p$ is the shortest period of a center inside and $r=p\bmod q$
+   is positive, $X_p/X_r$ is holomorphic throughout the set. It equals
+   one at that center and has modulus at most $1/2$ on the frontier.
+   If $q$ divides $p$, use [the entire quotient](MandelbrotArea/RescaleCircuitQuotient.lean)
+   $X_p/X_q$ instead. It also takes the value one at that center.
+2. Under clearance through period $p$, [Circuit.deep](MandelbrotArea/RescaleCircuitDeep.lean)
+   transports depth and the dynamical derivative bound along $S$.
+   The independent argument rules out shorter centers in its hull.
+   At any enclosed center of period $p$, the whole disk of radius
+   comparable to $D$ is in the hull. The maximum principle and the
+   [multiplier derivative estimate](MandelbrotArea/RescaleCircuitEnclosed.lean)
+   would give a bounded score, impossible at late periods. This is
+   [Circuit.excluded](MandelbrotArea/RescaleCircuitCoverage.lean).
+3. [Circuit.enlarge](MandelbrotArea/RescaleCircuitClear.lean) upgrades
+   clearance through $p-1$ to clearance through $p$ after reducing
+   the width by a fixed factor. A failed square root continuation
+   would give a bounded length [walk](MandelbrotArea/RescaleCircuitWalk.lean)
+   to a center, which would imply coverage if repeated at late returns.
+4. [Circuit.inside](MandelbrotArea/RescaleCircuitFill.lean) transfers
+   depth into the hull by bounding $P_n/P_i$ there. Hence every
+   possible hit through $kp$ must be at a multiple of $p$. We have a
+   uniform bound on $D_{jp}$ for $j\le k$ in a neighborhood of $S$.
+   Apply the hull inequality to translates of these entire functions
+   to bound them on disks about **any** point of the hull.
+   [Circuit.cost](MandelbrotArea/RescaleCircuitCost.lean) now bounds the
+   score at each such hit.
+
+In particular, let $a$ be any nearest center of period at most $p$.
+Fix $0<\epsilon\le1$. At sufficiently late, sufficiently deep returns
+as above, every $r\in[\epsilon d_n,d_n]$ has a center $x$ of period
+strictly below $p$ with
+$$
+ \big||x-a|-r\big|<\epsilon d_n/2.
+$$
+[Circuit.short_mesh](MandelbrotArea/RescaleCircuitShortMesh.lean)
+uses the union of the radius-$r$ circle about $a$ and the tangent
+closed disk of radius $d_n-r$ about $c$. This leaves open whether
+the required deep returns and enclosing sets with clearance can
+always be found.
+
+## The remainder at the shortest enclosed period
+
+For a more general return let $|P_n(c)|^2\le B\rho_n(c)$ with $B\ge1$.
+Take the same connected compact set $S$, now with every point at
+distance at least $6D$ from centers of period at most $p=n+1$.
+Assume only that $c$ has no attracting cycle. Suppose $a$ is an
+enclosed center of shortest period $Q\le p$, where enclosed means
+that $a$ belongs to the entire-function hull of $S$.
+[Barrier.contact](MandelbrotArea/RescaleBarrierContact.lean) gives
+a constant $C=C(L,B)$ and, for any $K\ge1$, a constant $M=M(L,B,K)$.
+At least one of the following holds.
+
+* $|a-c|J(a)\le M$ for the multiplier derivative $J$.
+* The remainder $r=p\bmod Q$ is positive and
+  $$
+    |P_{r-1}(c)|^2\le C\rho_n(c),\qquad K|D_r(c)|<1.
+  $$
+
+Consequently under failure of coverage the second case is forced whenever
+the shortest enclosed periods tend to infinity. The same $C$ works for
+all $K$. This gives a precise derivative obstruction at the original
+parameter. We have no general exclusion of that obstruction.
+
+For the proof [Barrier.reach](MandelbrotArea/RescaleBarrierChain.lean)
+carries $|P_i|^2\le B\rho_n$ between arbitrary points of $S$, for $i\le n$,
+with a new constant depending only on $L,B$. The dynamical derivative
+$D_{i+1}$ is then [bounded above](MandelbrotArea/RescaleBarrierSize.lean).
+A lower bound at one point [propagates](MandelbrotArea/RescaleBarrierLower.lean)
+by Harnack applied to the reciprocal. In particular $|D_p|$ is bounded
+throughout the hull by the maximum principle.
+
+If $r>0$, $P_n(a)=P_{r-1}(a)$ and $P_{r-1}$ never vanishes in the hull.
+Hence [some point](MandelbrotArea/RescaleBarrierEqual.lean) of $S$
+has $|P_{r-1}|\le2|P_n|$. Transport the resulting comparison back to
+$c$. Unless the small derivative alternative holds there, $|D_r|$ is
+bounded below on $S$ and hence at $a$, again by minimality of $Q$.
+For $r=0$ use $D_0=1$ directly. The
+[estimate for a partially completed cycle](MandelbrotArea/OrbitBlaschke.lean)
+on the disk of radius $D$ around $a$ now gives the
+[claimed bound](MandelbrotArea/RescaleBarrierCost.lean).

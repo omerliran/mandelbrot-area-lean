@@ -1410,6 +1410,197 @@ $P(u)/D(u)$ with $D(u)\ne0$ on $0<|u|<1/40$. This closes a family of
 all-period holomorphic evaluations. The squared norms still need a
 diagonal selection within each period.
 
+## The original multiplier up to the boundary
+
+The displacement sums can also be evaluated at the original
+multiplier, including the actual attachment points. Write
+$$
+ D_{j,p}(w)=\sum_{U:p(U)=p}
+       \big(g_U(w)^{-j-1}-a_U^{-j-1}\big)
+ \quad (p>1,\ j\ge0).
+$$
+The two lowest [endpoint evaluations](MandelbrotArea/RadialSumLogCommonExamples.lean)
+are
+$$
+ \sum_{p>1}D_{0,p}(1)=-\frac12,\qquad
+ \sum_{p>1}D_{1,p}(1)=-\frac54.
+$$
+Every such endpoint is rational. The series converge absolutely after
+grouping each exact period. We do not claim absolute convergence over
+individual components at the boundary.
+
+Here is a finite formula for all orders in the Lean namespace
+`LogMean.Common`. Use $J_m(c)$ from the scaled critical orbit above.
+Calculate $T_m(c)$ through order $j+1-m$ by truncating the recursion
+$$
+ T_m=mJ_m-\sum_{i<m}T_iJ_{m-i}.
+$$
+Let $A_{j,0}=0$. For $m>0$ set
+$$
+ A_{j,m}=
+ \frac{j+1}{m}[c^{j+1-m}]T_m(c)-
+ 2^{-m}\binom{m+2j+1}j
+$$
+with the first term zero if $m>j+1$. With $x=z/2$,
+[response](MandelbrotArea/RadialSumLogCommonEndpoint.lean) and
+[arithmetic](MandelbrotArea/RadialSumLogCommonArithmetic.lean) give,
+for $0<|z|\le1$,
+$$
+ \boxed{\displaystyle
+ \sum_{p>1}D_{j,p}(z^p)=
+ \sum_{m=1}^{j+1} A_{j,m} z^m-
+ \frac{(1-x)^{-j-1}-\sum_{i=0}^{2j+2}\binom{i+j}j x^i}{x^{j+1}} .}
+$$
+At zero the sum vanishes. This reads the entire family directly from a
+finite Taylor calculation at the center of the main component.
+
+A stronger cancellation makes the endpoint argument possible. Define
+$R_j(p,k)=[w^k]D_{j,p}(w)$ and, for $n\mid m$,
+$A_j(n,m)=\sum_{p\mid n,\,p>1}R_j(p,m/p)$.
+Then $A_j(m,m)=A_{j,m}$ and the earlier return $n$ already gives the
+full answer as soon as $n>j+1$. Namely
+[powers](MandelbrotArea/RadialSumLogCommonInverse.lean) gives
+$$
+ A_j(n,m)=-2^{-m}\binom{m+2j+1}j,\qquad j+1<n,\quad n\mid m .
+$$
+The [binary gap](MandelbrotArea/RadialSumLogCommonPowers.lean) applies
+to the $(m/n)$th power of every inverse multiplier. Subtracting the
+repelling fixed point leaves the same Taylor coefficients as at
+return $m$. The [period filter](MandelbrotArea/RadialSumLogCommonFiltered.lean)
+implements that subtraction.
+
+For $n\le j+1$ only finitely many families of repelling points occur.
+At $c=0$ the inverse multiplier for return $n$ is $2^{-n}$.
+[Local Cauchy estimates](MandelbrotArea/RadialSumLogCommonShrink.lean)
+therefore bound $|A_j(n,m)|$ by $B_j(3/4)^m$ uniformly for all
+$n\mid m$. At larger $n$ the same estimate follows by the preceding
+cancellation and the single fixed-point branch. [Möbius inversion](MandelbrotArea/RadialSumLogCommonDivisor.lean)
+gives
+$$
+ R_j(p,k)=\sum_{n\mid p}\mu_{\rm ar}(p/n)A_j(n,pk),
+ \qquad |R_j(p,k)|\le p B_j(3/4)^{pk}.
+$$
+In particular every $R_j(p,k)$ vanishes when
+$\mu_{\rm ar}(p/n)=0$ for each divisor $n\le j+1$ of $p$.
+The estimate gives [absolute convergence](MandelbrotArea/RadialSumLogCommonAbsolute.lean)
+and hence [summation on the closed disk](MandelbrotArea/RadialSumLogCommonBoundary.lean).
+This controls the sums of chart coefficients, including those at the
+boundary. It still leaves their squared magnitudes to determine.
+
+### Rational contact sums at every attachment order
+
+There is a separate finite formula after averaging each period at
+**all** the $q$th roots, with $q$ fixed independently of $p$. Put
+$$
+ H_{j,q}(z)=\frac{1}{q}\sum_{p>1}\sum_{w^q=1}D_{j,p}(z^p w).
+$$
+For $q\ge1,\ |z|\le1$ define $x=z/2$ and
+$$
+ \begin{aligned}
+ B_0(r)&=1/(1-x^q),\\
+ B_{i+1}(r)&=\frac{\binom r{i+1}+x^q\sum_{a=0}^{q-1}B_i(r+a)}
+ {1-x^q}.
+ \end{aligned}
+$$
+By [rotations](MandelbrotArea/RadialSumLogCommonTurns.lean),
+$$
+ H_{j,q}(z)=\sum_{m=1}^{j+1} A_j(m,qm) z^{qm}
+       -x^{q(j+2)} B_j\big(q(j+2)+2j+1\big).
+$$
+The first term uses only periods through $j+1$.
+[Polynomial division](MandelbrotArea/RadialSumLogCommonRows.lean)
+computes every $R_j(p,k)$ rationally by applying the inverse-power
+operation in $\mathbb Q[X]/(P_p)$ to the multiplier chart jets.
+[Rotation averaging](MandelbrotArea/RadialSumLogCommonRotations.lean)
+keeps Taylor orders divisible by $q$. The
+[filtered series](MandelbrotArea/RadialSumLogCommonFilteredSeries.lean)
+and the earlier trace cancellation leave a tail of binomial terms on
+an arithmetic progression. The [recursion for $B_i$](MandelbrotArea/RadialSumLogCommonBinomial.lean)
+sums this tail.
+
+Take $q>1$, restrict $w$ to exact order $q$ and write $V=V(U,w)$ for
+the corresponding satellite child of $U$. For each $p>1$ use the sum
+over $U$ of period $p$ and all these $w$, denoted $\sum_{U,w}$.
+[contacts](MandelbrotArea/RadialSumLogCommonContacts.lean) and
+[incoming_sum](MandelbrotArea/RadialSumLogCommonIncoming.lean) give
+$$
+ \begin{aligned}
+ \sum_{p>1}\sum_{U,w} \big(g_V(1)^{-j-1}-a_U^{-j-1}\big)
+ &=\sum_{d\mid q}\mu_{\rm ar}(q/d)d H_{j,d}(1),\\
+ I_j(q):=\sum_{p>1}\sum_{U,w}
+      \frac{p(V)g'_V(1)}{g_V(1)^{j+2}}
+ &=\frac{\sum_{d\mid q}\mu_{\rm ar}(q/d)d H'_{j,d}(1)}{q(j+1)} .
+ \end{aligned}
+$$
+The formulas use $g_V(1)=g_U(w)$ and
+$q^2 g'_V(1)=-w g'_U(w)$. They are rational, including the
+[differentiated expression](MandelbrotArea/RadialSumLogCommonRates.lean).
+The derivative exchange uses
+[normal convergence](MandelbrotArea/RadialSumLogCommonDerivative.lean)
+of the compressed coefficient series past $1$ and the
+[absolute sum](MandelbrotArea/RadialSumLogCommonWeighted.lean)
+after grouping periods. The [angular derivatives](MandelbrotArea/RadialSumLogCommonVelocity.lean)
+are taken at the original multiplier.
+
+For example [at the first order](MandelbrotArea/RadialSumLogCommonReciprocalSpeed.lean)
+$$
+ H_{0,d}(1)=-\frac1{2^d(2^d-1)},\qquad
+ H'_{0,d}(1)=-\frac{d(2^{d+1}-1)}{2^d(2^d-1)^2}.
+$$
+The order variable has its own cancellation. Set
+$I_j(1)=H'_{j,1}(1)/(j+1)$. The
+[divisor identity and bound](MandelbrotArea/RadialSumLogCommonDecay.lean)
+give
+$$
+ \sum_{q\mid n}q(j+1)I_j(q)=n H'_{j,n}(1),\qquad
+ |H'_{j,n}(1)|\le C_j n(3/4)^n \quad(n>0).
+$$
+This yields a finite value after [Lambert summation](MandelbrotArea/RadialSumLogCommonLambert.lean)
+and [taking the limit](MandelbrotArea/RadialSumLogCommonDamped.lean).
+For each fixed $q>1$ the factor in front of $I_j(q)$ tends to one,
+and
+$$
+ \lim_{\substack{z\to1\\|z|<1}}
+ \sum_{q>1} \frac{q(1-z)z^q}{1-z^q}\,I_j(q)
+ =-\frac{H'_{j,1}(1)}{j+1}.
+$$
+For $j=0$ the limit is $3/2$. [The series of absolute values diverges](MandelbrotArea/RadialSumLogCommonDivergence.lean)
+whenever $H'_{j,1}(1)\ne0$, since on prime $q$ one has
+$(j+1)I_j(q)=H'_{j,q}(1)-H'_{j,1}(1)/q$.
+The limit thus specifically concerns these Lambert weights.
+
+While these formulas use the genuine contact locations and velocities,
+they give signed sums. Squaring a summed velocity would introduce all
+off-diagonal pairs absent from the area.
+
+### Pairings of the complete traces
+
+Some quadratic sums across all periods are rational as well. For
+$j,i\ge0$, $q,d>0$ and $P\in\mathbb Q[X]$ consider
+$$
+ \mathcal E=\sum_{m\ge0}P(m) A_j(m,qm)\overline{A_i(m,dm)} .
+$$
+Let $\rho=2^{-q-d}$ and
+$$
+ G(X)=P(X)\binom{qX+2j+1}j\binom{dX+2i+1}i .
+$$
+Above $m=\max(i,j)+1$ the summand equals $G(m)\rho^m$.
+The [power sums](MandelbrotArea/RadialSumLogCommonPairBasis.lean)
+are finite combinations of
+$\sum_{\ell=0}^k S(k,\ell)\ell!\rho^\ell/(1-\rho)^{\ell+1}$
+for the Stirling numbers of the second kind. The
+[energy_sum, energy_rational and dirichlet](MandelbrotArea/RadialSumLogCommonPairEnergy.lean)
+theorems give a rational value for $\mathcal E$, including each
+Dirichlet norm $\sum_m qm|A_j(m,qm)|^2$. For example
+$$
+ \sum_{m\ge0}qm\,|A_0(m,qm)|^2
+ =q\left(\frac{4^{-q}}{(1-4^{-q})^2}-4^{-q}\right),
+$$
+which is $7/36$ at $q=1$. These are the norms of $H_{j,q}$, the
+period sums of the displacements. They include products of entries from
+different components in the same row. The area computation requires
+isolating the diagonal terms.
+
 ## A rational product at the endpoint $-2$
 
 The periods can also be combined after translating every parameter

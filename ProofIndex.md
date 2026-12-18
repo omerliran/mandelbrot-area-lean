@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 20,323 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 3,282 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 20,789 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 3,429 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1497,6 +1497,34 @@ These 20,323 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumLags](MandelbrotArea/RadialSumLags.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Flow.`** `impulse_support` `interaction.eq_1` `interaction_zero` `lag.eq_1` `lag_approximation` `lag_area` `lag_bound` `lag_succ` `lag_unweighted` `lag_zero` `period_formula` `support`
 * [RadialSumLinearPart](MandelbrotArea/RadialSumLinearPart.lean) **`MandelbrotArea.Periods.RadialSum.Affine.`** `base.eq_1` `constantPart.eq_1` `constant_eq` `criterion` `denominator` `finite_part` `unweighted`
 * [RadialSumLogChart](MandelbrotArea/RadialSumLogChart.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.`** `analyticChart` `energy_entry` `entries` `entry.eq_1` `piece_bound` `test_schur` `weight.eq_1` `weight_anti`
+* [RadialSumLogCommonAbsolute](MandelbrotArea/RadialSumLogCommonAbsolute.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `absolute` `finite_norm` `majorant` `row_sample` `sample.eq_1`
+* [RadialSumLogCommonArithmetic](MandelbrotArea/RadialSumLogCommonArithmetic.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `arithmetic` `rational_aggregate` `rational_endpoint` `rational_formula` `rational_sum` `rational_trace`
+* [RadialSumLogCommonBinomial](MandelbrotArea/RadialSumLogCommonBinomial.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `bin.eq_1` `bin_summable` `choose_step` `sectionValue.eq_1` `sectionValue.eq_2` `sectionValue.eq_def` `section_rational` `section_sum`
+* [RadialSumLogCommonBoundary](MandelbrotArea/RadialSumLogCommonBoundary.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `block_series` `boundary_ne` `change.eq_1` `period_group` `power_series` `simultaneous`
+* [RadialSumLogCommonContacts](MandelbrotArea/RadialSumLogCommonContacts.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `all_orders` `attached.eq_1` `contacts` `order_identity` `reciprocal_contacts` `selected_order` `turn.eq_1` `turn_rational` `turns` `value.eq_1`
+* [RadialSumLogCommonDamped](MandelbrotArea/RadialSumLogCommonDamped.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `angleWeight.eq_1` `damped.eq_1` `damped_limit` `damped_sum` `not_one` `not_one_pow` `reciprocal_limit` `transfer_bound` `transfer_zero` `weight_limit`
+* [RadialSumLogCommonDecay](MandelbrotArea/RadialSumLogCommonDecay.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `balance` `regroup` `signed.eq_1` `signed_bound` `speed_bound` `speed_sum` `summable_speed`
+* [RadialSumLogCommonDerivative](MandelbrotArea/RadialSumLogCommonDerivative.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `deriv_bound` `unique_at_one` `weighted`
+* [RadialSumLogCommonDivergence](MandelbrotArea/RadialSumLogCommonDivergence.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `obstruction` `on_primes` `reciprocal_obstruction` `speed_summable`
+* [RadialSumLogCommonDivisor](MandelbrotArea/RadialSumLogCommonDivisor.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `aggregate.eq_1` `aggregate_bound` `aggregate_eq` `exact_rows` `mu_le` `no_small_divisors` `row_bound`
+* [RadialSumLogCommonEndpoint](MandelbrotArea/RadialSumLogCommonEndpoint.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `boundary` `formula.eq_1` `response` `tail.eq_1` `tail_sum`
+* [RadialSumLogCommonExamples](MandelbrotArea/RadialSumLogCommonExamples.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `empty` `first` `reciprocal` `second` `square`
+* [RadialSumLogCommonFiltered](MandelbrotArea/RadialSumLogCommonFiltered.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `cancel` `coefficient` `filtered.eq_1` `filtered_analytic` `filtered_channels` `lift_divisor` `together`
+* [RadialSumLogCommonFilteredSeries](MandelbrotArea/RadialSumLogCommonFilteredSeries.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `average.eq_1` `filteredSample.eq_1` `rotated_block` `rotation_response` `rotations_absolute`
+* [RadialSumLogCommonIncoming](MandelbrotArea/RadialSumLogCommonIncoming.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `contact_rate` `incoming_sum` `primitive_sum` `rate.eq_1` `rational_incoming`
+* [RadialSumLogCommonInverse](MandelbrotArea/RadialSumLogCommonInverse.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `deriv_eq` `entry_eq` `powers` `row.eq_1` `row_eq`
+* [RadialSumLogCommonLambert](MandelbrotArea/RadialSumLogCommonLambert.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `abs_contribution` `by_order` `by_return` `contribution.eq_1` `contributions` `finite_contribution` `lambert`
+* [RadialSumLogCommonPairBasis](MandelbrotArea/RadialSumLogCommonPairBasis.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `aggregate_conj` `binomial.eq_1` `eval_rational` `polynomial_binomial` `rational_conj` `summation`
+* [RadialSumLogCommonPairEnergy](MandelbrotArea/RadialSumLogCommonPairEnergy.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `dirichlet` `energy_rational` `energy_sum` `expression.eq_1` `geometric.eq_1` `pair.eq_1` `ratio.eq_1` `reciprocal_dirichlet` `reciprocal_norm` `stabilized`
+* [RadialSumLogCommonPowers](MandelbrotArea/RadialSumLogCommonPowers.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `analytic` `decomposition` `fixed_power` `gap` `graded` `nonfixed` `total.eq_1`
+* [RadialSumLogCommonRates](MandelbrotArea/RadialSumLogCommonRates.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `difference` `endpoint_diff` `endpoint_rate` `formula_jet` `half_input` `rational_speed` `section_jet`
+* [RadialSumLogCommonReciprocalSpeed](MandelbrotArea/RadialSumLogCommonReciprocalSpeed.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `incomingValue.eq_1` `initial_formula` `reciprocal_incoming` `reciprocal_speed` `speed.eq_1`
+* [RadialSumLogCommonRotations](MandelbrotArea/RadialSumLogCommonRotations.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `average_sum` `filtered_sum`
+* [RadialSumLogCommonRows](MandelbrotArea/RadialSumLogCommonRows.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `data.eq_1` `data.eq_2` `data.eq_def` `data_eval` `divide.eq_1` `divide.eq_def` `divide_eval` `filtered_rational` `jet_eq` `jet_ne` `row_rational`
+* [RadialSumLogCommonShrink](MandelbrotArea/RadialSumLogCommonShrink.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `bound` `cycle_bound` `family_bound` `local_disk`
+* [RadialSumLogCommonTurns](MandelbrotArea/RadialSumLogCommonTurns.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `attachment_rational` `endpoints` `reciprocal_average` `rotationFormula.eq_1` `rotation_rational` `rotation_tail` `rotations`
+* [RadialSumLogCommonVelocity](MandelbrotArea/RadialSumLogCommonVelocity.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `rate_formula` `rates` `value_rate` `velocity.eq_1` `velocity_formula`
+* [RadialSumLogCommonWeighted](MandelbrotArea/RadialSumLogCommonWeighted.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Common.`** `by_derivatives` `group_weighted` `term.eq_1` `term_bound` `term_norm` `term_sum` `total_weighted` `weightedTerm.eq_1` `weighted_absolute`
 * [RadialSumLogContraction](MandelbrotArea/RadialSumLogContraction.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Schur.`** `contract` `energy.eq_1` `energy_congr` `shift` `weighted_balance`
 * [RadialSumLogCubicDefect](MandelbrotArea/RadialSumLogCubicDefect.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Cubic.`** `defect` `far` `first_derivative` `near` `near_deriv`
 * [RadialSumLogCubicEnergy](MandelbrotArea/RadialSumLogCubicEnergy.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Cubic.`** `bound` `charge.eq_1` `charge_pos` `decreasing` `entry_le` `initial` `later` `level.eq_1`
@@ -1970,15 +1998,49 @@ These 20,323 theorem names come from the Lean environment used by [Audit.lean](A
 * [RescaleAllStrands](MandelbrotArea/RescaleAllStrands.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Growth.`** `complete_of_hits` `limited_ratio` `radiusLog_nonneg`
 * [RescaleAlong](MandelbrotArea/RescaleAlong.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Growth.`** `along` `slope_pos`
 * [RescaleAnnulus](MandelbrotArea/RescaleAnnulus.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.`** `Window.annulus` `Window.annulus_free` `annulus_log`
+* [RescaleBarrierChain](MandelbrotArea/RescaleBarrierChain.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Barrier.`** `carry` `reach`
+* [RescaleBarrierContact](MandelbrotArea/RescaleBarrierContact.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Barrier.`** `contact`
+* [RescaleBarrierCost](MandelbrotArea/RescaleBarrierCost.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Barrier.`** `cost`
+* [RescaleBarrierEqual](MandelbrotArea/RescaleBarrierEqual.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Barrier.`** `equal` `inverse`
+* [RescaleBarrierLower](MandelbrotArea/RescaleBarrierLower.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Barrier.`** `relax` `stable` `transfer`
+* [RescaleBarrierMove](MandelbrotArea/RescaleBarrierMove.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Barrier.`** `move` `root`
+* [RescaleBarrierRemainder](MandelbrotArea/RescaleBarrierRemainder.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Barrier.`** `remainder`
+* [RescaleBarrierSize](MandelbrotArea/RescaleBarrierSize.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Barrier.`** `compare` `earlier` `increase` `shield` `slope`
 * [RescaleBlock](MandelbrotArea/RescaleBlock.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Two.`** `block` `comparison` `control` `disk` `first` `radius_pos` `squared`
 * [RescaleBlocker](MandelbrotArea/RescaleBlocker.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.`** `crossing` `first_block`
 * [RescaleBound](MandelbrotArea/RescaleBound.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.`** `avoids_early` `bounded_all` `bounded_before`
 * [RescaleBoundaryMax](MandelbrotArea/RescaleBoundaryMax.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Growth.`** `Normalized.ana` `Normalized.center` `Normalized.initial` `Normalized.large` `Normalized.max` `Normalized.pos` `Normalized.product` `Normalized.value` `max_edge`
 * [RescaleBranch](MandelbrotArea/RescaleBranch.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.`** `Branch.distance` `Branch.large` `Branch.positive` `Branch.short` `Branch.univalent` `Branch.zero` `Window.branch` `Window.branch_of_univalent`
+* [RescaleBranchChart](MandelbrotArea/RescaleBranchChart.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Branch.`** `Good.chart` `Good.derivative` `Good.earlier` `Good.last` `Good.spread` `center_upper`
+* [RescaleBranchContinue](MandelbrotArea/RescaleBranchContinue.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Branch.`** `constant`
+* [RescaleBranchMark](MandelbrotArea/RescaleBranchMark.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Branch.`** `Mark.derivative` `Mark.earlier` `Mark.ends` `Mark.good` `Mark.last` `Mark.nonzero` `mark`
+* [RescaleBranchRadius](MandelbrotArea/RescaleBranchRadius.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Branch.`** `Good.free` `mark_radius` `radius`
+* [RescaleBranchSpacing](MandelbrotArea/RescaleBranchSpacing.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Branch.`** `reciprocal` `spacing`
+* [RescaleBranchStrict](MandelbrotArea/RescaleBranchStrict.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Branch.Good.`** `last_small` `strict` `weight`
+* [RescaleBranchTravel](MandelbrotArea/RescaleBranchTravel.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Branch.`** `Mark.comparable` `Mark.further` `travel`
 * [RescaleBridge](MandelbrotArea/RescaleBridge.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Window.`** `crossing` `through` `univalent`
 * [RescaleBuffer](MandelbrotArea/RescaleBuffer.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.`** `buffer` `invert_hits`
 * [RescaleCentered](MandelbrotArea/RescaleCentered.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.`** `Spacing.centered` `margin_le` `margin_one`
 * [RescaleCentral](MandelbrotArea/RescaleCentral.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.`** `Transported.branch` `allowance_large` `single_zero`
+* [RescaleCircuitBound](MandelbrotArea/RescaleCircuitBound.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `nearby`
+* [RescaleCircuitChains](MandelbrotArea/RescaleCircuitChains.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `chain` `reach`
+* [RescaleCircuitCircle](MandelbrotArea/RescaleCircuitCircle.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `attached` `circle` `circle_at` `fills`
+* [RescaleCircuitClear](MandelbrotArea/RescaleCircuitClear.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `enlarge` `quiet` `width_small`
+* [RescaleCircuitCost](MandelbrotArea/RescaleCircuitCost.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `block` `cost`
+* [RescaleCircuitCoverage](MandelbrotArea/RescaleCircuitCoverage.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `coverage` `excluded`
+* [RescaleCircuitDeep](MandelbrotArea/RescaleCircuitDeep.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `deep`
+* [RescaleCircuitEarlier](MandelbrotArea/RescaleCircuitEarlier.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `earlier` `phase`
+* [RescaleCircuitEnclosed](MandelbrotArea/RescaleCircuitEnclosed.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `centered` `contact` `room`
+* [RescaleCircuitExact](MandelbrotArea/RescaleCircuitExact.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `divide` `exact_period`
+* [RescaleCircuitExtend](MandelbrotArea/RescaleCircuitExtend.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `adjoin` `extend`
+* [RescaleCircuitFill](MandelbrotArea/RescaleCircuitFill.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `inside` `translated`
+* [RescaleCircuitMesh](MandelbrotArea/RescaleCircuitMesh.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `mesh`
+* [RescaleCircuitQuotient](MandelbrotArea/RescaleCircuitQuotient.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `quotient` `remainder` `square`
+* [RescaleCircuitShortMesh](MandelbrotArea/RescaleCircuitShortMesh.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `short_mesh`
+* [RescaleCircuitShorter](MandelbrotArea/RescaleCircuitShorter.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `shorter`
+* [RescaleCircuitStep](MandelbrotArea/RescaleCircuitStep.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `followed` `step`
+* [RescaleCircuitWalk](MandelbrotArea/RescaleCircuitWalk.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `lift`
+* [RescaleCircuitWindow](MandelbrotArea/RescaleCircuitWindow.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Span.Circuit.`** `multiples` `window`
 * [RescaleClearance](MandelbrotArea/RescaleClearance.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Branch.`** `deep` `separation` `slow`
 * [RescaleCleared](MandelbrotArea/RescaleCleared.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.`** `Active.cleared` `Cleared.after` `Cleared.before` `Two.cleared`
 * [RescaleCoherence](MandelbrotArea/RescaleCoherence.lean) **`MandelbrotArea.Periods.Renorm.Visits.Rescaling.Growth.`** `Strand.at_zero` `Strand.match_logs` `meshSize_pos`
@@ -2281,8 +2343,38 @@ These 20,323 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnGapDescent](MandelbrotArea/RimReturnGapDescent.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.`** `StableDrop.cap` `StableDrop.gain` `StableDrop.marks` `StableDrop.pos` `StableDrop.short` `descent` `drift` `short_radius`
 * [RimReturnGapEarly](MandelbrotArea/RimReturnGapEarly.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.`** `Guided.early` `Guided.shorten` `subscale`
 * [RimReturnGapFence](MandelbrotArea/RimReturnGapFence.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.`** `Guided.shielded` `fence` `separated`
+* [RimReturnGapFlatArithmetic](MandelbrotArea/RimReturnGapFlatArithmetic.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `ceiling` `logarithm`
+* [RimReturnGapFlatBound](MandelbrotArea/RimReturnGapFlatBound.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `bounded`
+* [RimReturnGapFlatContact](MandelbrotArea/RimReturnGapFlatContact.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `Close.near` `Scene.contact` `separationCost.eq_1` `separationCost_one`
+* [RimReturnGapFlatCriterion](MandelbrotArea/RimReturnGapFlatCriterion.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `confluence` `criterion`
+* [RimReturnGapFlatCurve](MandelbrotArea/RimReturnGapFlatCurve.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `curve` `speed_initial`
+* [RimReturnGapFlatDisk](MandelbrotArea/RimReturnGapFlatDisk.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `disk`
+* [RimReturnGapFlatExclude](MandelbrotArea/RimReturnGapFlatExclude.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `exclude` `radial`
+* [RimReturnGapFlatFloor](MandelbrotArea/RimReturnGapFlatFloor.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.Vacant.`** `ana` `away` `before` `cost` `floor` `ne` `omits` `pos` `slope`
+* [RimReturnGapFlatHarnack](MandelbrotArea/RimReturnGapFlatHarnack.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `small`
+* [RimReturnGapFlatMotion](MandelbrotArea/RimReturnGapFlatMotion.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.Scene.`** `motion`
+* [RimReturnGapFlatNormalized](MandelbrotArea/RimReturnGapFlatNormalized.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `Vacant.estimate` `analytic_weight` `size.eq_1` `size_eq` `speed.eq_1` `speed_eq`
+* [RimReturnGapFlatOpposite](MandelbrotArea/RimReturnGapFlatOpposite.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `disjoint` `opposite`
+* [RimReturnGapFlatQuiet](MandelbrotArea/RimReturnGapFlatQuiet.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `coverage` `interior` `quiet`
+* [RimReturnGapFlatScene](MandelbrotArea/RimReturnGapFlatScene.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.Scene.`** `apart` `free` `guided` `mark` `pos` `pull` `relative` `separate` `spacing`
+* [RimReturnGapFlatSeparated](MandelbrotArea/RimReturnGapFlatSeparated.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `separated`
+* [RimReturnGapFlatSlope](MandelbrotArea/RimReturnGapFlatSlope.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `derivative_log`
+* [RimReturnGapFlatVacant](MandelbrotArea/RimReturnGapFlatVacant.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseFlat.`** `Scene.vacant` `floorCost_pos` `width_le` `width_pos`
 * [RimReturnGapFold](MandelbrotArea/RimReturnGapFold.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.`** `fold` `fraction` `room` `small_scale`
 * [RimReturnGapGuided](MandelbrotArea/RimReturnGapGuided.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.`** `Guided.chart` `Guided.earlier` `Guided.lower` `Guided.one` `Guided.pos` `Guided.short` `Guided.small` `guided` `guided_record`
+* [RimReturnGapHullBound](MandelbrotArea/RimReturnGapHullBound.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseHull.`** `bounded` `lifted`
+* [RimReturnGapHullChain](MandelbrotArea/RimReturnGapHullChain.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseHull.`** `cross` `transfer`
+* [RimReturnGapHullCircle](MandelbrotArea/RimReturnGapHullCircle.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseHull.`** `projection` `ring_hit`
+* [RimReturnGapHullDirections](MandelbrotArea/RimReturnGapHullDirections.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseHull.`** `across` `dense` `line`
+* [RimReturnGapHullDrop](MandelbrotArea/RimReturnGapHullDrop.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseHull.`** `covered` `forced`
+* [RimReturnGapHullFrame](MandelbrotArea/RimReturnGapHullFrame.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseHull.`** `Frame.base` `Frame.clean` `Frame.conn` `carry` `standard`
+* [RimReturnGapHullHeight](MandelbrotArea/RimReturnGapHullHeight.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseHull.`** `derivative_bound` `height`
+* [RimReturnGapHullInside](MandelbrotArea/RimReturnGapHullInside.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseHull.`** `Last.enlarge` `inside`
+* [RimReturnGapHullLast](MandelbrotArea/RimReturnGapHullLast.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseHull.`** `Last.base` `Last.clear` `Last.conn` `Last.size` `last`
+* [RimReturnGapHullRatio](MandelbrotArea/RimReturnGapHullRatio.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseHull.`** `circle_at` `close`
+* [RimReturnGapHullTest](MandelbrotArea/RimReturnGapHullTest.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseHull.`** `coverage` `projections`
+* [RimReturnGapHullTrap](MandelbrotArea/RimReturnGapHullTrap.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseHull.`** `all_earlier` `no_disk` `signs`
+* [RimReturnGapHullWindow](MandelbrotArea/RimReturnGapHullWindow.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseHull.`** `last_lifted` `window`
 * [RimReturnGapInverse](MandelbrotArea/RimReturnGapInverse.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.`** `Route.encloses` `entry_derivative` `entry_inverse` `inverse` `radial`
 * [RimReturnGapLeap](MandelbrotArea/RimReturnGapLeap.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.`** `earlier_leap` `leap` `leaps`
 * [RimReturnGapLeapGain](MandelbrotArea/RimReturnGapLeapGain.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.`** `Leap.bound` `isolated_gain`
@@ -2387,6 +2479,18 @@ These 20,323 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnGapSweep](MandelbrotArea/RimReturnGapSweep.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.`** `crossing` `entered` `sweep`
 * [RimReturnGapTransfer](MandelbrotArea/RimReturnGapTransfer.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.`** `failed_mass` `leaving.eq_1` `row` `transfer`
 * [RimReturnGapTrap](MandelbrotArea/RimReturnGapTrap.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.`** `Route.base` `Route.omit_value` `Route.value` `Route.width` `not_deep` `omitted`
+* [RimReturnGapTubeCap](MandelbrotArea/RimReturnGapTubeCap.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseTube.`** `bounded` `cap`
+* [RimReturnGapTubeExterior](MandelbrotArea/RimReturnGapTubeExterior.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseTube.`** `exterior_suffix`
+* [RimReturnGapTubeFloor](MandelbrotArea/RimReturnGapTubeFloor.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseTube.`** `enlarge` `floor` `free`
+* [RimReturnGapTubeHarnack](MandelbrotArea/RimReturnGapTubeHarnack.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseTube.`** `chain`
+* [RimReturnGapTubeInject](MandelbrotArea/RimReturnGapTubeInject.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseTube.`** `injective` `inside`
+* [RimReturnGapTubeIsolate](MandelbrotArea/RimReturnGapTubeIsolate.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseTube.`** `isolated` `shielded_slope`
+* [RimReturnGapTubeMark](MandelbrotArea/RimReturnGapTubeMark.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseTube.`** `mark` `one`
+* [RimReturnGapTubeOrder](MandelbrotArea/RimReturnGapTubeOrder.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseTube.`** `ordering`
+* [RimReturnGapTubeQuiet](MandelbrotArea/RimReturnGapTubeQuiet.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseTube.`** `coverage` `quiet`
+* [RimReturnGapTubeRatio](MandelbrotArea/RimReturnGapTubeRatio.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseTube.`** `log_bound`
+* [RimReturnGapTubeScale](MandelbrotArea/RimReturnGapTubeScale.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseTube.Scale.`** `bound` `cost` `floor` `last` `pos` `safe` `slope` `suffix`
+* [RimReturnGapTubeSpeed](MandelbrotArea/RimReturnGapTubeSpeed.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.PhaseTube.`** `derivative`
 * [RimReturnGapWeighted](MandelbrotArea/RimReturnGapWeighted.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.`** `Route.misses_mark` `weighted_pull`
 * [RimReturnGapWeights](MandelbrotArea/RimReturnGapWeights.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.`** `arriving_nn` `local_eq` `local_mul` `local_nn` `packet` `radius.eq_1` `stage`
 * [RimReturnGrowth](MandelbrotArea/RimReturnGrowth.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Steep.`** `bound`
@@ -2804,6 +2908,20 @@ These 20,323 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryCaptureScale](MandelbrotArea/SurgeryCaptureScale.lean) **`MandelbrotArea.Periods.Surgery.Capture.Large.`** `hit` `scale`
 * [SurgeryCaptureSlopes](MandelbrotArea/SurgeryCaptureSlopes.lean) **`MandelbrotArea.Periods.Surgery.Capture.`** `analytic_variation` `univalent_variation` `variation`
 * [SurgeryCaptureTail](MandelbrotArea/SurgeryCaptureTail.lean) **`MandelbrotArea.Periods.Surgery.Capture.`** `contact` `derivative.eq_1` `phase` `tail`
+* [SurgeryCascadeContact](MandelbrotArea/SurgeryCascadeContact.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `contact`
+* [SurgeryCascadeCoverage](MandelbrotArea/SurgeryCascadeCoverage.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `coverage` `obstruction`
+* [SurgeryCascadeEvery](MandelbrotArea/SurgeryCascadeEvery.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `every`
+* [SurgeryCascadeFamily](MandelbrotArea/SurgeryCascadeFamily.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `family` `lift`
+* [SurgeryCascadeFloor](MandelbrotArea/SurgeryCascadeFloor.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `floor` `lower` `wide`
+* [SurgeryCascadeGain](MandelbrotArea/SurgeryCascadeGain.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `companion` `gain` `positive`
+* [SurgeryCascadeInverse](MandelbrotArea/SurgeryCascadeInverse.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `image_disk` `injective` `shifted`
+* [SurgeryCascadeMiddle](MandelbrotArea/SurgeryCascadeMiddle.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `half` `midpoint`
+* [SurgeryCascadeOverlap](MandelbrotArea/SurgeryCascadeOverlap.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `overlap`
+* [SurgeryCascadePeriod](MandelbrotArea/SurgeryCascadePeriod.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `period_bound`
+* [SurgeryCascadeRoot](MandelbrotArea/SurgeryCascadeRoot.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `clear` `root`
+* [SurgeryCascadeSeparation](MandelbrotArea/SurgeryCascadeSeparation.lean) **`MandelbrotArea.Periods.Surgery.Cascade.Separated.`** `derivative` `initial` `mono` `scaled` `shifted`
+* [SurgeryCascadeTube](MandelbrotArea/SurgeryCascadeTube.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `derivative` `tube`
+* [SurgeryCascadeTwo](MandelbrotArea/SurgeryCascadeTwo.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `single_period` `two`
 * [SurgeryCenterLevels](MandelbrotArea/SurgeryCenterLevels.lean) **`MandelbrotArea.Periods.Surgery.Perturb.`** `center_level` `follows` `retained` `tracks_parameter`
 * [SurgeryCertificate](MandelbrotArea/SurgeryCertificate.lean) **`MandelbrotArea.Periods.Surgery.Detector.`** `Tape.Correct.access` `Tape.Correct.complete` `Tape.Correct.sound` `entered` `finite_charts` `finite_coverage` `linear.eq_1` `linear_inj` `linear_zero` `passes.access` `passes.price` `row`
 * [SurgeryChartTrap](MandelbrotArea/SurgeryChartTrap.lean) **`MandelbrotArea.Periods.Surgery.Induced.`** `chart_trap` `interior_fixed`
@@ -2913,6 +3031,18 @@ These 20,323 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryEnergySigned](MandelbrotArea/SurgeryEnergySigned.lean) **`MandelbrotArea.Periods.Surgery.Energy.`** `exp_pair` `pairLog.eq_1` `pair_le` `signed`
 * [SurgeryEscapeLift](MandelbrotArea/SurgeryEscapeLift.lean) **`MandelbrotArea.Periods.Surgery.Slope.`** `dominated` `far_lift` `far_margin` `far_point` `far_value`
 * [SurgeryEstimate](MandelbrotArea/SurgeryEstimate.lean) **`MandelbrotArea.Periods.Surgery.`** `Cuts.cost.eq_1` `Estimate.add` `Estimate.constant` `Estimate.cost` `Estimate.disk` `Estimate.mono` `Estimate.mul` `Estimate.nonneg` `Estimate.patch` `Estimate.sum` `Estimate.upper` `History.integrate` `band_area` `band_finite` `band_small`
+* [SurgeryFiniteSheetBounds](MandelbrotArea/SurgeryFiniteSheetBounds.lean) **`MandelbrotArea.Periods.Surgery.FiniteSheet.`** `sign_bottom` `sign_top`
+* [SurgeryFiniteSheetBunch](MandelbrotArea/SurgeryFiniteSheetBunch.lean) **`MandelbrotArea.Periods.Surgery.FiniteSheet.Cloud.`** `bunch`
+* [SurgeryFiniteSheetCount](MandelbrotArea/SurgeryFiniteSheetCount.lean) **`MandelbrotArea.Periods.Surgery.FiniteSheet.`** `count`
+* [SurgeryFiniteSheetCoverage](MandelbrotArea/SurgeryFiniteSheetCoverage.lean) **`MandelbrotArea.Periods.Surgery.FiniteSheet.`** `coverage` `obstruction`
+* [SurgeryFiniteSheetCrowd](MandelbrotArea/SurgeryFiniteSheetCrowd.lean) **`MandelbrotArea.Periods.Surgery.FiniteSheet.`** `crowd` `exact_period`
+* [SurgeryFiniteSheetData](MandelbrotArea/SurgeryFiniteSheetData.lean) **`MandelbrotArea.Periods.Surgery.FiniteSheet.Cloud.`** `first` `gap` `initial` `inside` `nearest` `short` `sites`
+* [SurgeryFiniteSheetDisk](MandelbrotArea/SurgeryFiniteSheetDisk.lean) **`MandelbrotArea.Periods.Surgery.FiniteSheet.`** `disk_bound`
+* [SurgeryFiniteSheetFactor](MandelbrotArea/SurgeryFiniteSheetFactor.lean) **`MandelbrotArea.Periods.Surgery.FiniteSheet.Cloud.`** `factor`
+* [SurgeryFiniteSheetLower](MandelbrotArea/SurgeryFiniteSheetLower.lean) **`MandelbrotArea.Periods.Surgery.FiniteSheet.`** `lower`
+* [SurgeryFiniteSheetPeriod](MandelbrotArea/SurgeryFiniteSheetPeriod.lean) **`MandelbrotArea.Periods.Surgery.FiniteSheet.`** `period_bound`
+* [SurgeryFiniteSheetSigns](MandelbrotArea/SurgeryFiniteSheetSigns.lean) **`MandelbrotArea.Periods.Surgery.FiniteSheet.Signs.`** `affine` `ana` `free` `hits` `neg`
+* [SurgeryFiniteSheetUpper](MandelbrotArea/SurgeryFiniteSheetUpper.lean) **`MandelbrotArea.Periods.Surgery.FiniteSheet.`** `upper`
 * [SurgeryFlowBoundary](MandelbrotArea/SurgeryFlowBoundary.lean) **`MandelbrotArea.Periods.Surgery.Flow.`** `boundary` `move`
 * [SurgeryFlowBounds](MandelbrotArea/SurgeryFlowBounds.lean) **`MandelbrotArea.Periods.Surgery.Flow.Model.`** `f_bounds` `gain_log` `gain_pos` `near` `w_bounds`
 * [SurgeryFlowCentered](MandelbrotArea/SurgeryFlowCentered.lean) **`MandelbrotArea.Periods.Surgery.Flow.`** `centered` `conjugate`
@@ -3017,6 +3147,7 @@ These 20,323 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryNoExit](MandelbrotArea/SurgeryNoExit.lean) **`MandelbrotArea.Periods.Surgery.Perturb.`** `Fixed.inside` `Fixed.isOpen` `Fixed.no_exit` `Fixed.original` `Fixed.positive` `Fixed.pull` `Fixed.vary` `fixed` `proper_edge`
 * [SurgeryObserve](MandelbrotArea/SurgeryObserve.lean) **`MandelbrotArea.Periods.Surgery.Detector.`** `control` `coverage` `depth.eq_1` `detects` `finds` `price`
 * [SurgeryOmitted](MandelbrotArea/SurgeryOmitted.lean) **`MandelbrotArea.Periods.Surgery.`** `image_or_small` `puncture_log` `tiny_puncture`
+* [SurgeryOneBranchAnnulus](MandelbrotArea/SurgeryOneBranchAnnulus.lean) **`MandelbrotArea.Periods.Surgery.OneBranch.`** `annulus`
 * [SurgeryOneTail](MandelbrotArea/SurgeryOneTail.lean) **`MandelbrotArea.Periods.Surgery.Tower.`** `one_tail` `price_disk` `remainder`
 * [SurgeryOrbit](MandelbrotArea/SurgeryOrbit.lean) **`MandelbrotArea.Periods.Surgery.Run.`** `identify` `marked_point` `orbit.eq_1` `orbit_analytic` `orbit_center` `orbit_mark` `orbit_project` `orbit_solve`
 * [SurgeryParabolaAlternative](MandelbrotArea/SurgeryParabolaAlternative.lean) **`MandelbrotArea.Periods.Surgery.Parabola.`** `alternative` `area_or_step`
@@ -3164,6 +3295,22 @@ These 20,323 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryWidth](MandelbrotArea/SurgeryWidth.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `wide_contact` `wide_disk` `wide_inside` `wide_le` `wide_open` `wide_start`
 * [SurgeryWindow](MandelbrotArea/SurgeryWindow.lean) **`MandelbrotArea.Periods.Surgery.`** `Projection.analytic` `Projection.into` `Projection.schwarz` `Projection.weight` `Projection.weight_norm` `Projection.zero` `denominator` `denominator_ne` `denominator_upper` `detects` `weightAt.eq_1` `weight_norm` `weight_pos`
 * [SurgeryWindowArea](MandelbrotArea/SurgeryWindowArea.lean) **`MandelbrotArea.Periods.Surgery.Projection.`** `area` `area_by_mean` `estimate` `mean` `open_window` `small` `strip.eq_1` `strip_measurable`
+* [SurgeryYoungerAvoid](MandelbrotArea/SurgeryYoungerAvoid.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `Window.avoid` `Window.tube` `scale.eq_1` `scale_one`
+* [SurgeryYoungerContact](MandelbrotArea/SurgeryYoungerContact.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `contact`
+* [SurgeryYoungerCount](MandelbrotArea/SurgeryYoungerCount.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `count`
+* [SurgeryYoungerCoverage](MandelbrotArea/SurgeryYoungerCoverage.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `coverage` `obstruction`
+* [SurgeryYoungerFar](MandelbrotArea/SurgeryYoungerFar.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `far` `inverse_inj`
+* [SurgeryYoungerLast](MandelbrotArea/SurgeryYoungerLast.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `derivative_step` `last_value` `shorter`
+* [SurgeryYoungerNearby](MandelbrotArea/SurgeryYoungerNearby.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `Only.gain` `nearby`
+* [SurgeryYoungerNumber](MandelbrotArea/SurgeryYoungerNumber.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `number`
+* [SurgeryYoungerOnly](MandelbrotArea/SurgeryYoungerOnly.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `Only.divides` `Only.early` `Only.late` `Only.window` `period_bound`
+* [SurgeryYoungerShift](MandelbrotArea/SurgeryYoungerShift.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `scaled` `shift`
+* [SurgeryYoungerSigns](MandelbrotArea/SurgeryYoungerSigns.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `sign` `signs` `size.eq_1` `size_one`
+* [SurgeryYoungerTail](MandelbrotArea/SurgeryYoungerTail.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `along` `lower`
+* [SurgeryYoungerTight](MandelbrotArea/SurgeryYoungerTight.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `tight`
+* [SurgeryYoungerTransfer](MandelbrotArea/SurgeryYoungerTransfer.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `bounded` `comparison` `transfer`
+* [SurgeryYoungerWindow](MandelbrotArea/SurgeryYoungerWindow.lean) **`MandelbrotArea.Periods.Surgery.Younger.Window.`** `earlier` `factor` `later` `mark` `no_hit` `pos` `ratio` `short`
+* [SurgeryYoungerZeros](MandelbrotArea/SurgeryYoungerZeros.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `zeros_bound`
 * [Synthesis](MandelbrotArea/Synthesis.lean) **`MandelbrotArea.Periods.`** `almost_every_growth` `covered_null` `covered_of_depth` `covered_of_eventual` `covered_of_successive` `energy_gap_iff` `energy_sum` `gap_from_centers` `innerEnergy.eq_1` `raw_radial` `residual_gap`
 
 ## T

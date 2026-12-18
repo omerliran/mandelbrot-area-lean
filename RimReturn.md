@@ -648,10 +648,257 @@ Thus [`Suffix.uniform`](MandelbrotArea/RimReturnGapRingPassage.lean)
 gives $L D_i \le 2\cdot10^{60}\operatorname{stretch}(1-\eta)^2$
 for every such $i$.
 
-Arbitrarily many ordered suffix records have not been excluded.
-The terminal case includes $i=k-1$, where the exterior condition is
-vacuous. Excluding the required pattern at fixed gain and handling
-samples without a fixed lower bound on the gain remain open.
+## Fixed parameter gains at guided times imply coverage
+
+[`Gap.PhaseFlat.coverage`](MandelbrotArea/RimReturnGapFlatQuiet.lean)
+proves that if `InfiniteReturns c` and there are fixed
+$0<\eta<1$ and $\delta>0$ with
+$$
+  \exists^\infty k,\quad\exists n,L,\quad
+  \text{Guided}(c,n,k,L,\eta)\quad\text{and}\quad
+  \text{gain}(c,k)\ge\delta,
+$$
+then `Ample c`. Equivalently, [`quiet`](MandelbrotArea/RimReturnGapFlatQuiet.lean)
+forces the gains to tend to zero at **all** late guided times
+for each fixed $\eta$ if coverage fails. This excludes the
+unbounded family of ordered sign contacts required above.
+
+### Why large records cannot have nearby opposite values
+
+Let $Y$ be the marked preimage of order $k$ on a parameter disk
+free of all earlier centers, and write $W(t)=Y(t)-t$.
+Work in a smaller disk with a fixed margin, where $W$ never vanishes
+by [`SignCross.diagonal`](MandelbrotArea/RimReturnGapSignDiagonal.lean).
+For fixed $A,d>0$ suppose
+$$
+  |W(t)|\le A|P_h(t)|^2,\qquad
+  |x-t|\ge 8d|W(t)|\quad\text{if } f_t^h(x)=0,\qquad h<k.
+$$
+The [phase floor](MandelbrotArea/RimReturnGapFlatFloor.lean)
+then gives $|W(t)|<2048 A |f_t^i(x)|^2$ at every
+$|x-t|<4d |W(t)|$ and every $i<k$. It uses the
+[estimate for near zeros](MandelbrotArea/RescaleFreeSlope.lean).
+Consequently both functions
+$$
+ F(t,x)=\frac{f_t^i(x)^2}{W(t)},\qquad
+ G(t,x)=W(t)\frac{(f_t^i)'(x)}{f_t^i(x)}
+$$
+are nonzero. On $|x-t|\le 2d|W(t)|$ the
+[logarithmic derivative estimate](MandelbrotArea/RimReturnGapFlatSlope.lean)
+implies [`Vacant.estimate`](MandelbrotArea/RimReturnGapFlatNormalized.lean),
+$$
+  |G(t,x)|\le \frac4d\log(2048 A |F(t,x)|).
+$$
+At the original parameter, the suffix bound gives
+$|G(c,c)|^2|F(c,c)|=D_i^2 |W(c)|\le C$
+with $C$ fixed. Meanwhile $|F(c,c)|$ is large when $|P_i|/L$
+is large.
+
+[`curve`](MandelbrotArea/RimReturnGapFlatCurve.lean) applies
+[Harnack interpolation](MandelbrotArea/RimReturnGapFlatHarnack.lean)
+to these inequalities. Along an analytic curve through $(c,c)$
+the logarithm of $2048 A|F|$ is positive harmonic, hence bounded
+above in an inner disk by a constant times its initial value $h$.
+Thus $|G|$ is bounded above by $C' h$ there. Apply Harnack a second
+time to $\log(C'h)-\log |G|$ with a slightly larger constant.
+Any fixed positive lower bound on $|G|$ at the target would
+[bound $h$](MandelbrotArea/RimReturnGapFlatArithmetic.lean).
+
+[`disk`](MandelbrotArea/RimReturnGapFlatDisk.lean) takes the curve
+$t=c+\lambda(a-c)$, $x=t+\lambda z W(t)$ with $|z|\le d$.
+A fixed margin allows $|\lambda|$ slightly larger than one.
+We obtain uniform smallness of $G$ throughout the closed phase disk
+of radius $d |W(a)|$. The mean value estimate at a maximum of
+$|f_a^i|$ on that disk [excludes the opposite value](MandelbrotArea/RimReturnGapFlatOpposite.lean)
+$-P_i(a)$ there.
+
+### From phase estimates to parameter separation
+
+[`Scene.vacant`](MandelbrotArea/RimReturnGapFlatVacant.lean)
+gives a uniform $d>0$ and also allows $d=1$ when every earlier
+root is far from the moving critical value. In that case $Y(a)$
+itself is in the phase disk, so [`criterion`](MandelbrotArea/RimReturnGapFlatCriterion.lean)
+excludes a sign at every large suffix record.
+
+Otherwise there is an earlier moving root $Z$ within $8|W|$ of
+the moving critical value somewhere in the core.
+[Separation at the base](MandelbrotArea/RimReturnGapFlatScene.lean)
+and Schottky estimates on ratios give $|Z-Y|$ comparable to
+$|W|$ throughout the core. For a sign at order $j<i$ at parameter
+$b$, continue the root $X(b)=b$ of order $k$. Then $f_t^i(X(t))$
+agrees with $f_t^i(Y(t))$ throughout the disk. The ratio
+$(X-Y)/(Z-Y)$ omits zero and one. With the same two reference
+points we [bound](MandelbrotArea/RimReturnGapFlatContact.lean)
+$(X-Y)/(t-Y)$, which is one at $b$. The
+[resulting variation estimate](MandelbrotArea/RimReturnGapFlatMotion.lean)
+puts $X(a)$ inside the phase disk whenever $a$ and $b$ are
+sufficiently close compared to the parameter margin. This
+[separates the sign at $i$](MandelbrotArea/RimReturnGapFlatSeparated.lean)
+from all previous signs.
+
+In a sufficiently separated sequence of suffix records, at most
+the first one can fail the required lower bound on $|P_i|/L$.
+[Packing](MandelbrotArea/RimReturnGapFlatBound.lean) now contradicts
+the number of signs forced by a fixed gain. This
+[excludes interior centers](MandelbrotArea/RimReturnGapFlatExclude.lean)
+and proves the gain assertion.
+
+## A fixed gain at a shielded time suffices
+
+[`Gap.PhaseTube.coverage`](MandelbrotArea/RimReturnGapTubeQuiet.lean)
+applies to **every** complex $c$ in the exceptional set. Let
+$\rho_n$ be the least distance from $c$ to a zero of any $f_c^j$
+with $0\le j\le n$. For fixed $B\ge1,\ \delta>0$, if
+$$
+ |P_n|^2\le B\rho_n,\qquad \mathrm{gain}(c,n)\ge\delta
+$$
+at infinitely many $n$, then `Ample c` holds. Equivalently,
+`Gap.PhaseTube.quiet` forces the gains to tend to zero along all
+such shielded times if coverage fails. The earlier guided result
+follows by `Guided.shielded`. This proof needs no matched preimage
+and no assumptions on return periods.
+
+### Derivative control along a path
+
+The main new estimate is [`PhaseTube.derivative`](MandelbrotArea/RimReturnGapTubeSpeed.lean).
+Fix $K,T\ge 1$ and $0<\eta\le1$. Take $0<d\le K\rho_n$ with
+$|P_n|^2\le B d$. Join $c$ to $x$ by steps of size at most
+$\eta d/8$ in the disk of radius $T d$ about $c$, staying at least
+$\eta d$ from all roots of depth **strictly less** than $n$. Then
+for every $i<n$, writing $g=f_c^i$, we have
+$$
+ d\left|\frac{g'(x)}{g(x)}\right|\le C(B,K,T,\eta).
+$$
+
+1. If there is a precritical point of depth $<n-i$ in a fixed
+   annulus about the scale $|P_i|$, then $g$ omits it and zero on
+   the thickened path. [Schottky estimates](MandelbrotArea/RimReturnGapTubeMark.lean)
+   along the path give the result. Packing bounds the number of
+   steps needed in terms of $T,\eta$.
+2. Otherwise [`ordering`](MandelbrotArea/RimReturnGapTubeOrder.lean)
+   gives $|P_j|>|P_i|$ for all $i<j<n$. The annulus induction ends
+   using a [lower bound at $P_{i+1}$](MandelbrotArea/RimReturnGapTubeExterior.lean)
+   from the absence of earlier roots. For $|P_i|$ much larger than
+   $|P_n|$, first entrance compares $D_i$ to $D_n$. For the other
+   case the reciprocal derivative estimate applies at $i$ itself.
+   Thus [`Scale.suffix`](MandelbrotArea/RimReturnGapTubeScale.lean)
+   gives $d D_i^2\le C(B,K)$.
+3. On a thickening of the path the
+   [lower bound](MandelbrotArea/RimReturnGapTubeFloor.lean)
+   gives $h=\log(M|g|^2/d)>0$ with fixed $M=M(K,T,\eta)$.
+   Set $G=d g'/g$. Then $G$ has no zeros there, $|G|\le C h$ on a
+   smaller thickening, and $|G(c)|^2 e^{h(c)}=M d D_i^2$.
+   [Harnack propagation](MandelbrotArea/RimReturnGapTubeHarnack.lean)
+   first bounds $h$ by a multiple of $h(c)$. For $Q$ a large
+   constant times $h(c)$, applying the same argument backwards to
+   $\log Q-\log |G|$ gives
+   $$
+      |G(x)|\le Q^{1-1/L}|G(c)|^{1/L}
+   $$
+   for a fixed $L>1$. The [exponential bound](MandelbrotArea/RimReturnGapTubeCap.lean)
+   on $|G(c)|$ absorbs the power of $h(c)$, yielding the
+   [uniform estimate](MandelbrotArea/RimReturnGapTubeRatio.lean).
+
+### From a phase disk to coverage
+
+[`injective`](MandelbrotArea/RimReturnGapTubeInject.lean)
+applies the derivative estimate with a slightly wider path.
+The images of a sufficiently small disk of radius $d/M'$ about $x$
+contain no opposite pair up to time $n-1$. Therefore $f_c^n$ is
+injective there. The [path theorem for contacts](MandelbrotArea/RescaleContactPath.lean)
+supplies such a path to a marked terminal root. This
+[excludes a marked pair](MandelbrotArea/RimReturnGapTubeIsolate.lean)
+arbitrarily close on the scale $\rho_n$.
+At a shielded time we also have $D_{n+1}\le256\,\mathrm{scaleCost}\,B^2$
+by `shielded_slope`. Under failure of coverage a fixed gain would
+[force marked pairs](MandelbrotArea/RescaleAligned.lean)
+at all sufficiently late such times, a contradiction.
+
+### Remaining question
+
+The argument controls one change in the distance to centers. It
+leaves open the accumulated effect of many small gains and any
+large gains at times with $|P_n|^2/\rho_n$ unbounded.
+
+## Cumulative gains force dense projections of one generation of roots
+
+Let $d_n$ be the distance to the nearest center of period at most
+$n+1$. Fix $\delta>0,\ B\ge1$.
+[`Gap.PhaseHull.projections`](MandelbrotArea/RimReturnGapHullTest.lean)
+gives $A\ge1$ depending only on these constants. For $c$ with no
+attracting cycle suppose `Ample c` fails. Fix any $0<\epsilon\le1$.
+At all sufficiently late $n$, suppose
+$$
+  r=|P_n|,\qquad r^2\le B\rho_n,\qquad
+  m\le n,\qquad (1+\delta)d_{n+1+m}\le d_n .
+$$
+There is then a $y$ with $f^j(y)=0$ for some $j\le m$ and
+$|y-c|\le A r^2$ with the following property.
+For **every** complex $u$ with $|u|\le1$ and every
+$\epsilon\le\tau\le\operatorname{Re}u$ there is a $z$ satisfying
+$$
+   f^n(z)=0,\qquad
+   \left|\operatorname{Re}\left(u\frac{y-c}{z-c}\right)-\tau\right|<\epsilon.
+$$
+Thus a fixed improvement spread over many periods still requires
+many distinct roots, all at the **same** depth $n$.
+[`PhaseHull.coverage`](MandelbrotArea/RimReturnGapHullTest.lean)
+proves coverage if arbitrarily late improvements of this kind instead
+allow a missing interval for every candidate $y$.
+
+### The phase circuit obstruction
+
+Take fixed $T\ge 1$ and $0<\eta\le1$. Suppose a connected set $S$
+contains $c$, lies within distance $Tr^2$ of $c$, and stays at least
+$\eta r^2$ away from every root of $f^n$. Write
+$\widehat S$ for the hull cut out by all entire functions.
+[`PhaseHull.window`](MandelbrotArea/RimReturnGapHullWindow.lean)
+gives a $y$ as above such that **no such $S$** has $y\in\widehat S$.
+
+1. The [bound for near zeros](MandelbrotArea/RescaleAccurate.lean)
+   gives $|f^n|>r/M$ on a thickening of $S$. The earlier orbit floor
+   needed here follows from shielding. Starting at $c$ with $|f^n(c)|=r$,
+   [Harnack propagation](MandelbrotArea/RimReturnGapHullChain.lean)
+   bounds $|f^n|$ by $Cr$ on $S$. This
+   [requires clearance only at depth $n$](MandelbrotArea/RimReturnGapHullLast.lean).
+   Applying the same bound on slightly enlarged connected sets
+   and testing the entire functions $w\mapsto f^n(w+v)$ for
+   $|v|<\eta r^2/2$ gives [the bound on a thickening of $\widehat S$](MandelbrotArea/RimReturnGapHullInside.lean).
+2. Suppose $f^j(y)=0$ with $j\le n$ and $|f^n|\le R$ throughout
+   $B(y,d)$. Then [`all_earlier`](MandelbrotArea/RimReturnGapHullTrap.lean)
+   gives $d |(f^j)'(y)|\le101376\pi R$. Indeed, exclusion of an
+   attracting disk supplies $v$ with $|v|<2R$ and $|f^{n-j}(v)|>R$.
+   The same holds at $-v$. Thus $f^j$ omits both signs in $B(y,d)$
+   and the estimate follows from [two omissions](MandelbrotArea/DistortionShift.lean).
+   With $d=\eta r^2/2,\ R=Cr$, every such $y$ in $\widehat S$
+   therefore satisfies $r |(f^j)'(y)|\le C'$.
+3. A cumulative improvement as above
+   [forces a fast preimage](MandelbrotArea/RescaleFreeDrop.lean)
+   $x$ with $f^{j+1}(x)=0$, $j\le m$, $|x|\le\sqrt A\,r$
+   and derivative larger than any prescribed constant for
+   sufficiently large $n$. Set $y=f(x)$. The chain rule
+   $|(f^{j+1})'(x)|=2|x|| (f^j)'(y)|$ excludes $y\in\widehat S$.
+
+### From circuits to projections
+
+For $u,\tau$ in the specified range set $v=u(y-c)/(2\tau)$.
+The circle centered at $c+v$ of radius $|v|$ passes through $c$,
+lies in the disk of radius $(A/\epsilon)r^2$ about $c$ and
+[encloses $y$](MandelbrotArea/RimReturnGapHullDirections.lean).
+The circuit obstruction puts a terminal root $z$ within distance
+$\eta r^2$ of some $x$ on that circle. Since $|z-c|\ge r^2/B$,
+choosing $2B\eta\le1$ gives $x\ne c$. The
+[circle equation](MandelbrotArea/RimReturnGapHullCircle.lean)
+gives $\operatorname{Re}(u(y-c)/(x-c))=\tau$.
+The [change in the ratio](MandelbrotArea/RimReturnGapHullRatio.lean)
+when replacing $x$ by $z$ is less than $2AB^2\eta$. Take
+$2AB^2\eta\le\epsilon$.
+
+### Remaining question
+
+The projection theorem gives a necessary condition under failure
+of coverage. A proof must still rule out this condition or handle
+the case of no fixed cumulative improvement in these windows.
 
 ## Other inverse estimates
 

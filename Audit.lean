@@ -9,7 +9,6 @@ import MandelbrotArea.DirectBoundary
 import MandelbrotArea.DiskJetOscillation
 import MandelbrotArea.DistortionRim
 import MandelbrotArea.DistortionSurgery
-import MandelbrotArea.DoubleCoverage
 import MandelbrotArea.Dyadic
 import MandelbrotArea.EscapeWindow
 import MandelbrotArea.ExceptionalIntegral
@@ -31,7 +30,7 @@ import MandelbrotArea.PushRealCoverage
 import MandelbrotArea.PushRealPolynomial
 import MandelbrotArea.PushRingPowers
 import MandelbrotArea.QuarticEquation
-import MandelbrotArea.RadialSumRealPoleSummed
+import MandelbrotArea.RadialSumLogCommonPairEnergy
 import MandelbrotArea.RadicalLength
 import MandelbrotArea.RayMotion
 import MandelbrotArea.RealAnyGap
@@ -43,10 +42,10 @@ import MandelbrotArea.RelativeGeneric
 import MandelbrotArea.Remainder
 import MandelbrotArea.RenormCover
 import MandelbrotArea.RescaleAbsoluteVisits
-import MandelbrotArea.RescaleMotionRigidity
+import MandelbrotArea.RescaleBarrierContact
 import MandelbrotArea.RescaleRootTime
 import MandelbrotArea.RescaleWeightedWindow
-import MandelbrotArea.RimReturnGapRingPassage
+import MandelbrotArea.RimReturnGapHullTest
 import MandelbrotArea.RimReturnStop
 import MandelbrotArea.SatelliteBudget
 import MandelbrotArea.SingleDifferential
@@ -55,7 +54,7 @@ import MandelbrotArea.SmallReturn
 import MandelbrotArea.SparseRuns
 import MandelbrotArea.SquareRadial
 import MandelbrotArea.SummableLevels
-import MandelbrotArea.SurgeryPressureMultiples
+import MandelbrotArea.SurgeryOneBranchAnnulus
 import MandelbrotArea.TargetDensity
 import MandelbrotArea.TerminalCoverage
 import MandelbrotArea.ThirdBoundary
@@ -86,5 +85,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 3282 do throwError "Expected 3282 project modules, checked {found}"
+  unless found == 3429 do throwError "Expected 3429 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

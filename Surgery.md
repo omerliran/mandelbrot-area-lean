@@ -2291,6 +2291,191 @@ This refines the quadratic count obstruction. It remains to exclude
 a large weight away from the chosen center, or supply coverage in
 a regime where the center is not old.
 
+## Large gains at differences of derivative records
+
+Write $P_j(c)=f_c^j(c)$ and $D_j(c)=(f_c^j)'(c)$.
+Suppose $c\in E$ and fix $A\ge1,\ \delta>0$.
+Say that $j$ is a record if $|D_j|\le A|D_i|$ for all $i\le j$.
+Assume arbitrarily large $p$ have a closest center $a_H$ through
+period $p$ of exact period $p$, and some $0\le m<p$ satisfies
+
+* Both $m$ and $p+m$ are records.
+* Every center of period at most $p+m$ within
+  $(1+\delta)|a_H-c|$ of $c$ has period $p$.
+
+[`Younger.coverage`](MandelbrotArea/SurgeryYoungerCoverage.lean)
+proves `Ample c` in this case. Neither the lag $m$ nor the number of
+equal-period centers in the disk needs a fixed bound.
+Equivalently, if coverage fails and a new period $p$ reduces the
+previous nearest-center distance by a factor at least $1+\delta$,
+then for every such $m$ some center of period strictly between $p$
+and $p+m+1$ must lie in that disk, for all large $p$.
+See [`Younger.contact`](MandelbrotArea/SurgeryYoungerContact.lean).
+
+For the proof take $Q=P_p(c)$, $d=|Q-c|$.
+An earlier root $f_c^i(z)=0$ with $i<m$ moves holomorphically
+as $g(x)$ over the parameter disk. There $g(x)-x$ never vanishes.
+Consequently the function
+$$
+ F(x)=P_{p-1}(x)/\sqrt{g(x)-x}
+$$
+is holomorphic and vanishes at every center of period $p$.
+Both signs $\pm1$ are omitted, since $F(x)^2=1$ would give
+$P_{p+i}(x)=0$ and $p<p+i+1<2p$.
+[Schottky comparison](MandelbrotArea/SurgeryYoungerWindow.lean)
+with the marked zero at $a_H$ bounds $|F|$ on the concentric disk
+of radius $(1+\delta/2)|a_H-c|$. It bounds $|F^2-1|$ away from zero.
+Thus all earlier roots stay uniformly separated from $c$ and $Q$
+in units of $d$. At the record $m$ the existing dynamical
+inverse estimates and [`Younger.along`](MandelbrotArea/SurgeryYoungerTail.lean)
+now give $|D_j|\le C|(f_c^m)'(Q)|$ for some $j\le m$.
+Using the record at $p+m$ gives a [uniform bound on $|D_p|$](MandelbrotArea/SurgeryYoungerOnly.lean).
+
+If some such root lies within $K d$ of $c$, then $|F(c)^2|\ge 1/K$.
+A [finite Blaschke estimate](MandelbrotArea/SurgeryYoungerZeros.lean)
+bounds the number of centers inside the disk of radius
+$(1+\delta/4)|a_H-c|$ by a constant depending only on $K,\delta$.
+The [equal-period estimate](MandelbrotArea/EqualEstimate.lean) therefore applies.
+Otherwise, choosing $K$ sufficiently large, the record at $m$ gives
+[injectivity](MandelbrotArea/SurgeryYoungerFar.lean) of $f_c^m$
+on a disk at $c$ containing a large multiple of the scale $d$.
+[Local derivative comparison](MandelbrotArea/SurgeryYoungerShift.lean)
+on this disk and the record at $p+m$ imply the scaled record condition
+at $p$ from [`Gap.Local.quiet_scaled`](MandelbrotArea/RimReturnGapLocalScale.lean),
+incompatible with the fixed gain if coverage fails.
+
+The result leaves open the existence of such differences of records,
+including the alternatives of small gains and successive different
+periods in the enlarged disk.
+
+## Simultaneous inverse disks and removal of the lag hypothesis
+
+The record condition at $m$ can be dropped completely.
+[`Cascade.single_period`](MandelbrotArea/SurgeryCascadeTwo.lean)
+only needs arbitrarily late derivative records $N$ with a nearest
+center $a_H$ through $N$, of period $p$, and a fixed $\delta>0$ such
+that every center of period at most $\min(N,2p)$ in the disk
+$B(c,(1+\delta)|c-a_H|)$ has period $p$. In particular, if coverage
+fails, every sufficiently late record has **two distinct periods**
+in the thin annulus at the nearest distance, one equal to $p$ and
+the other at most $\min(N,2p)$. No count of equal-period peers or
+bound on $N/p$ enters. [`Cascade.every`](MandelbrotArea/SurgeryCascadeEvery.lean)
+also treats a closest center through $p$ at any fixed gain, whether
+or not that center remains closest through $N$.
+
+### The inverse estimate
+
+For $R>0$ suppose
+$$
+ 514R < |D_i|\,|P_j|^2 \qquad(i+j<n).
+$$
+Then [`Cascade.family`](MandelbrotArea/SurgeryCascadeFamily.lean)
+gives a univalent inverse of $f_c^m$ on $B(P_m,R)$ sending $P_m$ to $c$
+for **all** $m\le n$. This statement does not need a derivative record,
+a parameter gap, or any renormalization hypothesis.
+
+The [midpoint estimate](MandelbrotArea/SurgeryCascadeMiddle.lean)
+uses two inverse branches $g,f$ of the same iterate over disks of
+equal radius $R$, each parametrized by the unit disk. If $g(v)=f(0)$
+for $|v|<1$, then
+$$
+ |g(0)-f(0)|\,|(f_c^i)'(f(0))|\le514 R.
+$$
+Indeed the branches [agree](MandelbrotArea/SurgeryCascadeOverlap.lean)
+on the overlap, so $g(v/2)=f(-v/2)$.
+At each half step Koebe bounds the distance by twice the derivative
+at the center and bounds the ratio of forward derivatives both ways
+by $16$. This costs $2(1+16^2)$ regardless of proximity to the rim.
+
+Induct on $m$. In pulling $B(P_m,R)$ back through $i<m$ steps,
+a failure to continue would require a branch through $P_{m-i}$
+meeting $c$. Compare to the inverse based at $P_i$ through $c$
+from the induction hypothesis. The midpoint estimate would give
+$|P_{m-i-1}|^2 |D_i|\le514R$. This proves the induction. The same
+argument lifts the orbit of any $z$ for which
+$|f_c^{m-i}(z)-c|\,|D_i|>514R$ for $i<m$.
+If this also holds at $i=m$, Koebe gives
+$R\le4|z-c|| (f_c^m)'(z)|$, since any encounter with $c$ at the
+final step is excluded too.
+
+### Two intervals on the orbit
+
+Suppose $p+m$ is a record at constant $A$ and
+$$
+ d\le \min(|P_i|^2,|P_{p+i}|^2)\quad(0\le i<m),\qquad d>0 .
+$$
+Take $R=d|D_{p+m}|/(1024A)$. The preceding lift at $z=P_p$
+gives [injectivity of $f_c^m$](MandelbrotArea/SurgeryCascadeInverse.lean)
+on $B(P_p,d|D_p|/(4096A))$. If $d\le|P_p-c|$ it also gives
+[`Separated.derivative`](MandelbrotArea/SurgeryCascadeSeparation.lean),
+$$
+ d|D_p|\le4096 A |P_p-c|.
+$$
+If instead $d>32768 A L |P_p-c|$, local growth bounds give
+$|D_p|\le2A|D_i|$ whenever $i\le p$ and
+$|P_i-P_p|\le L|P_p-c||D_p|$.
+
+Consequently if coverage fails and there is a fixed gain at a late
+period $p$, every subsequent record $p+m$ forces
+[a comparable visit](MandelbrotArea/SurgeryCascadeGain.lean) on at
+least one of these intervals, and [a precritical point](MandelbrotArea/SurgeryCascadeRoot.lean)
+of depth less than $m$ within a fixed multiple of $|P_p-c|$ from $c$.
+These conclusions hold for arbitrary $m$.
+
+In the single-period disk when $m<p$, the omitted signs from the
+preceding section give [both interval bounds](MandelbrotArea/SurgeryCascadeTube.lean)
+with $d$ a fixed fraction of $|P_p-c|$, by `earlier_clear` and
+`Growth.earlier_lower`. The bound for $|D_p|$ and the nearby
+precritical point now give [coverage](MandelbrotArea/SurgeryCascadeCoverage.lean)
+by the same Blaschke and equal-period argument. For $m\ge p$ the
+[double-period estimate](MandelbrotArea/DoubleCoverage.lean) directly
+supplies a different period in the enlarged disk if coverage fails.
+
+The remaining case has genuinely different periods entering the
+enlarged disk at every late record. No result here excludes that case
+at all infinitely renormalizable parameters.
+
+## Allowing many different periods
+
+Keep the record $N=p+m$ above, $p$ the period of a nearest
+center $a_H$, and assume $m<p$. Take a fixed $0<\delta\le1$
+and $R=(1+\delta)|a_H-c|$. Suppose no period below $p$ occurs
+inside $B(c,R)$.
+
+[`FiniteSheet.coverage`](MandelbrotArea/SurgeryFiniteSheetCoverage.lean)
+allows periods from $p+1$ through $N$ in the disk with two hypotheses.
+The constants are independent of $p,m$.
+
+* For some $B\ge1$, $|P_p(c)-c|\le B|z-c|$ whenever $f_c^i(z)=0$
+  with $i<m$.
+* For every $i<m$ and every holomorphic choice $g(x)$ of a root
+  $f_x^i(g(x))=0$ on the disk, there are at most $q$ parameters
+  $x$ there with $P_p(x)=g(x)$.
+
+The test applies if these hypotheses hold at arbitrarily large $p$.
+The number of branches, distinct periods, and equal-period peers of
+$a_H$ are unrestricted. Conversely, under failure of coverage with
+the first hypothesis, [`FiniteSheet.crowd`](MandelbrotArea/SurgeryFiniteSheetCrowd.lean)
+forces arbitrarily many distinct centers of the same period $p+i+1$
+on one such branch. The period is exact because any proper divisor
+would be smaller than $p$.
+
+The proof uses the same square root $F$ as for one period. Now
+$(1\pm F)/2$ can take values zero and one at up to $q$ exceptional
+parameters, all outside the nearest open disk. A marked zero of $F$
+and [propagation of a lower bound](MandelbrotArea/SurgeryFiniteSheetLower.lean)
+give a uniform lower bound on $|F(c)^2-1|$. This and the first
+hypothesis recover the derivative bound using `Cascade.derivative`.
+To count the peers of $a_H$, start from the nearby preimage given
+by `Cascade.root`. The value $|F(c)|$ then lies between two fixed
+positive constants. [Upper propagation](MandelbrotArea/SurgeryFiniteSheetDisk.lean)
+uses a circle avoiding all exceptional points around each new sample,
+Schottky along that circle, and the maximum principle. The resulting
+bound on the smaller disk gives the same finite zero estimate as before.
+
+What remains here includes proving or avoiding the first hypothesis,
+and dealing with arbitrarily many contacts on a single branch.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce
