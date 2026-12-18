@@ -51,38 +51,41 @@ public theorem Missing.diameter_factor (a : Missing c) (s : InfiniteReturns c)
     (t : 1 < B) (C : ℝ) (k : 0 < K) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ {m x w}, 0 < ‖w‖ → ‖w‖ < δ →
       (quad c)^[m] x = w+w →
-      (∀ j < m, 2*‖w‖ ≤ ‖(quad c)^[j] x‖) →
+      (∀ j < m, ‖w‖ ≤ ‖(quad c)^[j] x‖) →
       (∀ j < m, B*‖w‖ ≤ dist ((quad c)^[j] x) w) →
       dist x c ≤ (C*‖w‖)^2 → K ≤ ‖w‖ * ‖mulAt c x m‖ := by
   obtain ⟨A,l,z⟩ := exists_between (lt_min t one_lt_two)
   obtain ⟨u,d⟩ := lt_min_iff.mp z
   obtain ⟨α,v,p,q,h,H⟩ := Shape.diameter l d.le
-  obtain ⟨δ,r,j⟩ := a.shape_factor s p q h (sub_pos.mpr u) C k
+  obtain ⟨δ,r,j⟩ := a.shape_factor s p q h (sub_pos.mpr u) (2*C) k
   refine ⟨δ,r,?_⟩
   intro m x w o e y b t₀ z₀
   obtain ⟨F,f,L,M,Y,Z,N⟩ := H (c:=c) (w:=w) o rfl
-  apply j o e L M Y le_rfl (y.trans Z.symm) b _ z₀
+  apply le_trans _ (mul_le_mul_of_nonneg_right (half_le_self o.le) (norm_nonneg _))
+  apply j (half_pos o) ((half_lt_self o).trans e) L M Y le_rfl (y.trans Z.symm)
+    (fun n t ↦ by linarith only [b n t]) _ (by rw [show 2*C*(‖w‖/2) = C*‖w‖ by ring];exact z₀)
   · rw [Z,← two_smul ℝ,norm_smul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 2)]
     linarith only [o]
   intro i t z k₀
   have G := mem_ball.mp (N k₀)
-  linarith only [G,t₀ _ t,dist_triangle ((quad c)^[i] x) (F z) w]
+  linarith only [G,mul_lt_mul_of_pos_right u o,t₀ _ t,dist_triangle ((quad c)^[i] x) (F z) w]
 
 /-- On a first entrance with bounded normalized derivative, an earlier
 point approaches the terminal point in complex distance, relative to
 its distance from zero. -/
-public theorem Missing.angular (a : Missing c) (s : InfiniteReturns c)
+public theorem Missing.near_record (a : Missing c) (s : InfiniteReturns c)
     (e : 0 < ε) (C : ℝ) (k : 0 < K) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ {m x y}, 0 < ‖y‖ → ‖y‖ < δ →
       (quad c)^[m] x = y →
-      (∀ j < m, ‖y‖ ≤ ‖(quad c)^[j] x‖) →
+      (∀ j < m, ‖y‖ ≤ 2*‖(quad c)^[j] x‖ ∧
+        ‖y‖^2 ≤ ‖(quad c)^[j] x‖^2 + (ε*‖y‖)^2/4) →
       dist x c ≤ (C*‖y‖)^2 → ‖y‖ * ‖mulAt c x m‖ ≤ K →
       ∃ j < m, dist ((quad c)^[j] x) y < ε*‖y‖ := by
-  let B := 1 + min (1/2) (ε^2/2)
+  let B := 1 + min (1/2) (ε^2/4)
   have V : 1 < B := lt_add_of_pos_right _ (by positivity)
-  have U : B^2 ≤ 1 + 2*ε^2 := by
+  have U : B^2 ≤ 1 + ε^2 := by
     have q : B ≤ 1+1/2 := add_le_add_right (min_le_left _ _) _
-    have r : B ≤ 1+ε^2/2 := add_le_add_right (min_le_right _ _) _
+    have r : B ≤ 1+ε^2/4 := add_le_add_right (min_le_right _ _) _
     nlinarith only [q,r,V,mul_nonneg (sub_nonneg.mpr q) (sub_nonneg.mpr V.le)]
   obtain ⟨δ,d,h⟩ := a.diameter_factor s V (2*C) k
   refine ⟨δ,d,?_⟩
@@ -94,7 +97,7 @@ public theorem Missing.angular (a : Missing c) (s : InfiniteReturns c)
   have F : 0 < ‖l‖ := by linarith only [W,p]
   by_contra! b
   have M := h F (by linarith only [W,p,t]) (w.trans L.symm)
-    (fun n i ↦ by rw [← W];exact z n i)
+    (fun n i ↦ by linarith only [W,(z n i).1])
   have J : K ≤ ‖l‖ * ‖mulAt c x m‖ := by
     apply M _ (by rw [show 2*C*‖l‖ = C*‖y‖ by rw [W];ring];exact q)
     intro j m₀
@@ -108,12 +111,26 @@ public theorem Missing.angular (a : Missing c) (s : InfiniteReturns c)
     rw [dist_eq_norm]
     apply le_of_sq_le_sq _ (norm_nonneg _)
     have S := pow_le_pow_left₀ (by positivity) X 2
-    have T := pow_le_pow_left₀ p.le (z j m₀) 2
+    have T := (z j m₀).2
     rw [W] at S T
     change (B*‖l‖)^2 ≤ ‖a₀-l‖^2
-    linarith only [P,S,T,mul_le_mul_of_nonneg_right U (sq_nonneg ‖l‖)]
+    linarith only [P,S,T,sq_nonneg (ε*‖l‖),mul_le_mul_of_nonneg_right U (sq_nonneg ‖l‖)]
   rw [W] at f
   linarith only [f,J,k]
+
+public theorem Missing.angular (a : Missing c) (s : InfiniteReturns c)
+    (e : 0 < ε) (C : ℝ) (k : 0 < K) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ {m x y}, 0 < ‖y‖ → ‖y‖ < δ →
+      (quad c)^[m] x = y →
+      (∀ j < m, ‖y‖ ≤ ‖(quad c)^[j] x‖) →
+      dist x c ≤ (C*‖y‖)^2 → ‖y‖ * ‖mulAt c x m‖ ≤ K →
+      ∃ j < m, dist ((quad c)^[j] x) y < ε*‖y‖ := by
+  obtain ⟨δ,d,h⟩ := a.near_record s e C k
+  refine ⟨δ,d,?_⟩
+  intro m x y p t w z
+  apply h p t w
+  exact fun j q ↦ ⟨by linarith only [z j q,p],(pow_le_pow_left₀ p.le (z j q) 2).trans
+    (le_add_of_nonneg_right (by positivity))⟩
 
 /-- A bounded derivative after a radial record forces a much stronger
 recurrence than comparable moduli alone. -/

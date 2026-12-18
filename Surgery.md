@@ -636,6 +636,263 @@ Ruling out these contacts for some fixed $B,L$ at arbitrarily
 high levels would yield coverage. Compactness alone permits both
 boundary contacts.
 
+## Restricting the obstruction to actual derivative contacts
+
+[`Terminal.annulus`](MandelbrotArea/SurgeryAwayCompact.lean)
+addresses the physical boundary. Let $c$ have no attracting cycle
+and fail coverage. Fix $B\ge1,L>0$. There is $\delta>0$ such
+that for every $d>0$, at sufficiently large $n$, if
+$$
+ d\le |t-c|\le\delta,\qquad |f_t^n(0)|<\sigma(d),\qquad
+ |D_n| \le B\quad\text{on }B(t,|t-c|/L),
+$$
+then $B(t,|t-c|/(2L))$ lies entirely in the interior of the
+exceptional set. Here $\sigma(d)>0$.
+
+The proof uses compactness of each fixed annulus. An escaping
+parameter in the larger ball forces $D_n$ to grow. If the ball
+lies in $M$ and meets the attracting locus, it belongs to one
+attracting component by [`ReturnRatio.alternative`](MandelbrotArea/PointwiseSplit.lean).
+At an attracting parameter the critical orbit is separated from
+zero except at exact hits. The [Schwarz estimate](MandelbrotArea/SurgeryAttractingGap.lean)
+transfers this observation uniformly to nearby parameters. An exact
+hit at the limiting parameter would give score at most $(4BL)^2$.
+Under failure of coverage only finitely many centers can have such
+a score, and $\delta$ can be chosen to exclude them.
+
+At almost every parameter outside the exceptional interior, balls
+as in the conclusion are impossible for small enough $\delta$ by
+[`thick_ae`](MandelbrotArea/Density.lean). Thus
+[`Terminal.local_shrinking`](MandelbrotArea/SurgeryInteriorDisk.lean)
+forces the sites of small terminal values with the stated relative
+derivative control to approach $c$. The physical boundary of a
+fixed parameter disk can no longer cause a passage to stop.
+[`Terminal.walls_frontier`](MandelbrotArea/SurgeryAllWalls.lean)
+gives genuine contacts $|D_{mq}(z)|=B$ arbitrarily close to $c$.
+The same return rows work for every threshold in a prescribed
+compact interval $[A,B]$ and every width factor in $[1,L]$.
+The connected sets and contact points may depend on the two choices.
+
+## Full parameter disks at an obstruction
+
+[`Terminal.tubes`](MandelbrotArea/SurgeryTubeWalls.lean) strengthens
+the conclusion for each fixed threshold and width factor.
+For $0\le s<1$ thicken the connected lift $E$ by the closed disks
+$$
+ \overline B\big(t,s|t-c|/L\big),\qquad t\in E .
+$$
+Every parameter $y$ in their union satisfies
+$0<|x_m(y)|<\varepsilon$ and $x_i(y)\in S$ for $i<m$.
+These inequalities hold at arbitrarily late times for any
+$\varepsilon>0$. In each disk, [`Terminal.relative_inclusion`](MandelbrotArea/SurgeryBallGap.lean)
+gives a derivative bound on the ball about $y$ of radius
+$|y-c|(1-s)/(L+1)$. A zero would now produce a bounded score,
+so the terminal function stays nonzero. The
+[half-plane Schwarz inequality](MandelbrotArea/SurgeryHalfPlane.lean)
+applied to its logarithm gives the small terminal values throughout
+each inner disk. [`Terminal.full_tube`](MandelbrotArea/SurgeryFullTube.lean)
+uses the connected-set pullback again.
+
+There is a further restriction on **every zero of $D_{mq}$**
+in these disks. Write $n=mq$. Such a parameter $a$ must be a center
+of exact period $p\le n$ with $q\mid p$, and has an actual level
+$f_a^q:S\to D_a$. In the fixed source no point can reach zero at
+a positive time smaller than $q$ by the
+[univalent intermediate charts](MandelbrotArea/SurgeryEarlyCenter.lean).
+Put $j=n\bmod p$. [`Terminal.deep_tube`](MandelbrotArea/SurgeryDeepTube.lean)
+gives
+$$
+ q\mid j,\qquad 0<2j<n,\qquad |f_a^j(0)|<\varepsilon,\qquad
+ C^{\lfloor n/p\rfloor}|D_j(a)|\le B .
+$$
+Here $C>0$ can be prescribed as large as desired before the return
+row is chosen. The [Blaschke bound](MandelbrotArea/OrbitBlaschke.lean)
+on the relative disk at $a$ controls the product of the last two
+derivative factors. Failure of coverage forces the normalized
+distance to $a$ to exceed every fixed bound close to $c$.
+
+Finally [`Terminal.frontier_core` and `Terminal.wall_split`](MandelbrotArea/SurgeryCore.lean)
+combine these results with [ExceptionalReduction](MandelbrotArea/ExceptionalReduction.lean).
+Up to planar null sets the infinitely renormalizable frontier is exactly
+its core subset satisfying these derivative contacts. Vanishing area of
+the exceptional set is equivalent to nullity of that subset, of the
+infinitely renormalizable exceptional interior, and of the remaining
+core with no infinite renormalizations. None of these three nullity
+statements is assumed in the reduction.
+
+## Counting returns in blocks
+
+The optimization of [`Visits.Optimal`](MandelbrotArea/OptimalOrbit.lean)
+can be carried out directly on each quadratic-like restriction. In
+particular the exponent $\alpha=\log_2(27/4)$ applies to the number
+of blocks. The constant is independent of the period and modulus.
+
+Let $f_c^q:S\to W$ be a quadratic-like restriction. Set
+$T=f_c(S)$, $Y_i=f_c^{iq}(c)$, assume $Y_i\in T$ for $0\le i\le m$
+and assume no attracting cycle has period at most $mq$. Write $r(x)$
+for the conformal radius of $T$ at $x$. The theorem
+[`Induced.Track.bound`](MandelbrotArea/SurgeryInducedBound.lean) gives
+$$
+ 1\le (m+1)^\alpha\, |D_{mq}(c)|\,\frac{r(c)}{r(Y_m)} .
+$$
+
+* [`Induced.lift_one`](MandelbrotArea/SurgeryBlockLift.lean)
+  uses $f_c^{q-1}:T\to W$ univalent and the symmetry of $S$ to
+  lift over a disk in $T$ missing $c$. In the
+  [iterated lift](MandelbrotArea/SurgerySeveralBlocks.lean)
+  only the points $Y_j$ need to be omitted, one index per block.
+* Normalize the inverse from $Y_m$ to $Y_i$ in centered
+  [disk coordinates](MandelbrotArea/SurgeryCoordinates.lean). Write
+  $\rho(x,y)$ for the modulus of the coordinate of $x$ centered at $y$.
+  If $\rho(Y_j,Y_m)\ge R$ for all $j<m-i$, the
+  [normalized branch](MandelbrotArea/SurgeryInducedPull.lean) exists
+  on radius $R$. Set $\theta_i=|D_{iq}(c)|r(c)/r(Y_i)$.
+  For $0<b\le1$ the
+  [induced segment comparison](MandelbrotArea/SurgeryInducedTrack.lean)
+  is
+  $$
+    bR\theta_i\le (1+b)^2(\rho(Y_i,Y_m)+bR)\theta_m.
+  $$
+  Otherwise Koebe and the triangle inequality for $\rho$ give a
+  [strictly trapped subdisk](MandelbrotArea/SurgeryChartTrap.lean)
+  and hence a prohibited attracting cycle. The
+  [scalar optimization](MandelbrotArea/SurgeryInducedCharge.lean)
+  and a pair of nearest visits give the stated bound by strong induction.
+* If $B(0,r)\subset S$ and $|f_c^{mq}(0)|\le r/4$, the
+  [radius comparison](MandelbrotArea/SurgeryInducedRadius.lean)
+  gives $r(Y_m)\ge r(c)/8$. For every genuine level with the
+  period exclusion, [`Induced.returns`](MandelbrotArea/SurgeryInducedReturn.lean)
+  therefore gives $1\le8(m+1)^\alpha|D_{mq}(c)|$ at such returns.
+
+For the earlier centers in the derivative disks choose $\varepsilon\le r/4$.
+With $k=\lfloor n/p\rfloor$ and $j=n\bmod p$,
+[`Terminal.Earlier.cost` and `blocks`](MandelbrotArea/SurgeryInducedEarlier.lean)
+force
+$$
+ C^k\le 8B(1+j/q)^\alpha .
+$$
+This excludes any prescribed bounded number of remaining blocks by
+choosing $C$ large before the return. Also, whenever
+$|D_n|\le B$ on $B(a,|c-a|/L)$, $p\le n$, $q\mid j$,
+the level at $a$ and the small terminal return hold, and
+$8B(1+j/q)^\alpha\le C^k$,
+[`Terminal.earlier_chart`](MandelbrotArea/SurgeryInducedPrice.lean)
+constructs an actual parameter chart with source radius $1/(8LC)$ and
+integral bound $16\pi$. Thus an earlier center works if the available
+number of repeats is at least logarithmic in the number of remaining
+blocks, with fixed constants. The proof does not ensure that any such
+earlier center exists.
+
+An additional restriction in ordinary time is
+[`Terminal.echo_nearest`](MandelbrotArea/SurgeryEcho.lean).
+Write $X_j=f_c^j(0)$. Before the first possible attracting period,
+if $|D_j|\le1/32$ for $j>0$, there is a $0<i<j$ with
+$|X_i-X_j|<8|D_j||X_j|$ and $|D_i|\le10|D_j|$.
+This applies to the remainder at the earlier center as well.
+
+## Reaching centers anywhere in a derivative sublevel
+
+Here there is an unconditional lower bound on how closely the
+component must approach its own zeros, with distance measured against
+the local radius of the component. It accounts for every zero including
+multiplicity and allows arbitrary shapes of the boundary.
+
+Fix $c\notin H$, $n>0$, $B>|D_n(c)|$ and let $\Omega$ be the component
+of $c$ in $\{|D_n|<B\}$. Let $I$ consist of the centers $a$ in $\Omega$
+of period $p_a\le n$. Set
+$$
+ k_a=\lfloor n/p_a\rfloor,\quad r_a=\operatorname{dist}(a,\Omega^c),
+ \quad d_a=|c-a|,\quad u_a=r_a/d_a,\quad
+ P(u)=(\sqrt{1+u}+\sqrt{u})^2.
+$$
+By [`Barrier.radial`](MandelbrotArea/SurgeryBarrierRoots.lean)
+and [`Barrier.logarithmic`](MandelbrotArea/SurgeryBarrierLog.lean),
+$$
+ B \le |D_n(c)|\prod_{a\in I}P(u_a)^{k_a},
+ \qquad \log(B/|D_n(c)|)\le 2\sum_{a\in I} k_a\sqrt{u_a}.
+$$
+The whole product formula [`Distortion.whole`](MandelbrotArea/DistortionWhole.lean)
+identifies the factors. The proof of the radial inequality applies
+to any [finite analytic factorization](MandelbrotArea/SurgeryBarrierFactorization.lean)
+with an entire function and a bounded open sublevel region.
+
+### Polynomial proof of radial projection
+
+1. For every $t>r_a$ the sphere centered at $a$ of radius $t$
+   [meets](MandelbrotArea/SurgeryBarrierDomain.lean) the set where
+   $|D_n|\ge B$, by maximum modulus from the nearest boundary point.
+   On the closure of the inner set $S=\Omega\cap\{|D_n|<b\}$,
+   $|D_n(c)|<b<B$, these exterior points stay at a
+   [uniform positive distance](MandelbrotArea/SurgeryBarrierInner.lean).
+2. With $N=2^j$ the polynomial
+   $Q(u)=T_N(1-2u)$ has
+   [factors](MandelbrotArea/SurgeryChebyshevNodes.lean)
+   $\prod_{i=1}^N(1-\beta_i u)$, where
+   $\beta_i>1$ and $\sum_i\beta_i=2N^2$.
+   The [dyadic recursion](MandelbrotArea/SurgeryChebyshev.lean)
+   gives $N^2(1-Q^2)=u(1-u)(Q')^2$, hence
+   $|Q|\ge1/2$ or $|Q'|\ge N$. Also $Q(-u)\le P(u)^N$ for $u\ge0$.
+3. Move the $N$ copies of $a$ to exterior points $z_i$
+   at distances $r_a\beta_i$. At $c$ the triangle inequality gives
+   $\prod_i |c-z_i|/d_a^N\le Q(-u_a)$.
+   At $x\in\partial S$, put $u=r_a/|x-a|$ and
+   $v_i=|x-z_i|/|x-a|$. Then $v_i\ge|1-\beta_i u|$ and
+   $v_i\ge\epsilon>0$ uniformly in $N$ and $i$, with $\epsilon\le1$.
+   The [product rule](MandelbrotArea/SurgeryChebyshevProduct.lean)
+   gives $\epsilon |Q'|\le2N^2\prod_i v_i$, so
+   $\prod_i v_i\ge\epsilon/(2N)$ in both cases.
+4. The polynomial after displacement has no zero on $\overline S$.
+   The [minimum modulus principle](MandelbrotArea/SurgeryBarrierMinimum.lean)
+   applied after combining all the factors bounds $b$
+   by the claimed product with an arbitrarily small multiplicative loss.
+   Indeed the $N$th root of $2N/\epsilon$ tends to one.
+   Zeros outside $\Omega$ [cost one](MandelbrotArea/SurgeryBarrierLinear.lean).
+   Letting $b$ increase to $B$ finishes the comparison.
+
+### Extracting the parameter chart
+
+Write
+$$
+ L_a=\max\left(1,
+    \left(\frac{B}{|D_{n\bmod p_a}(a)|}\right)^{1/k_a}\right),\qquad
+ W=\sum_{a\in I} k_a\sqrt{L_a}.
+$$
+The largest centered disk at $a$ gives $r_a J_a\le L_a$
+by the [local estimate](MandelbrotArea/SurgeryBarrierCost.lean).
+Consequently whenever $2W<t\log(B/|D_n(c)|)$ for $t>0$,
+[`Barrier.contact` and `chart`](MandelbrotArea/SurgeryBarrierChart.lean)
+give a center in $I$ with $d_a J_a<t^2$ and a chart of source
+radius $1/(4t^2)$ and cost $16\pi$.
+
+[`Barrier.old`](MandelbrotArea/SurgeryBarrierLate.lean)
+shows that a fixed list of centers cannot account for unbounded
+successful times with fixed $B,t$. Their multiplicities grow linearly
+but the logarithmic drop is $O(\log n)$ by the optimal derivative
+bound. [`Barrier.coverage` and `obstruction`](MandelbrotArea/SurgeryBarrierCoverage.lean)
+therefore give coverage at infinitely many successes. Failure of
+coverage forces $2W\ge t\log(B/|D_n(c)|)$ for every sufficiently late
+$n$ with $|D_n(c)|<B$, for each fixed choice of $B,t>0$.
+The remaining issue is whether sufficiently many favorable times exist
+or whether the large weighted multiplicities force coverage independently.
+
+## Complete circuits inside any attracting component
+
+If $g$ is the inverse multiplier chart of a period-$p$ component, then
+[`Circuit.inside`](MandelbrotArea/SurgeryCircuitPhase.lean) gives
+$$
+ (1-|w|)^2 |D_n(g(w))| \le 16 |D_{n\bmod p}(g(w))|,\qquad |w|<1.
+$$
+This holds independently of the number of circuits. The
+[basin charts](MandelbrotArea/BasinLimit.lean) supply a self-map of
+the critical value disk fixing $v^2$, with $2|v|\le s(1+|v|^2)$ for
+$s$ arbitrarily close to $|w|$ from above. Every iterate $G$ of this
+self-map satisfies $1-|G(0)|^2\ge 1-s$ by
+[Schwarz-Pick](MandelbrotArea/SurgeryCircuitFixed.lean).
+Apply Koebe to the remaining univalent phase and Schwarz-Pick to $G'$.
+The [chain rule](MandelbrotArea/SurgeryCircuitLift.lean) cancels the
+initial conformal radius. The estimate controls dynamical derivatives
+inside the actual attracting component.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

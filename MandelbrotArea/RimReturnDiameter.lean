@@ -62,7 +62,7 @@ The larger image is in B(w,B R) and the smaller one reaches 2w. -/
 public theorem diameter (b : 1 < B) (d : B ≤ 2) :
     ∃ (α : ℝ) (v : ℂ), 0 < α ∧ α < 1 ∧ ‖v‖ < 1 ∧
       ∀ {c : ℂ} {R : ℝ} {w : ℂ}, 0 < R → ‖w‖ = R →
-      ∃ F f, Chart c R 0 F F ∧ Chart c R 0 f f ∧ f '' disk ⊆ F '' ball 0 α ∧
+      ∃ F f, Chart c (R/2) 0 F F ∧ Chart c (R/2) 0 f f ∧ f '' disk ⊆ F '' ball 0 α ∧
         f v = w+w ∧ MapsTo F disk (ball w (B*R)) := by
   let t := (B:ℂ)⁻¹
   have b₀ := zero_lt_one.trans b
@@ -95,7 +95,7 @@ public theorem diameter (b : 1 < B) (d : B ≤ 2) :
     rw [mem_ball,dist_eq_norm,sub_right_comm,sub_self,zero_sub,norm_neg,norm_mul,norm_mul,
       j,Complex.norm_real,Real.norm_of_nonneg b₀.le,mul_comm R B]
     exact mul_lt_of_lt_one_right (by positivity) (norm_mobius_lt_one t₀ (mem_ball_zero_iff.mp m))
-  have A : Chart c R 0 F F := by
+  have A : Chart c (R/2) 0 F F := by
     refine ⟨s,?_,k.mono_right (ball_subset_ball' ?_),s,fun _ _ ↦ rfl⟩
     · unfold F t
       rw [mobius_zero,mul_inv_cancel_right₀ B₀,sub_self]

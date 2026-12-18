@@ -217,6 +217,140 @@ claimed.
    map. In particular the whole $T_j$ lies in the desired annulus.
    See [`Missing.final_visits`](MandelbrotArea/RimReturnLast.lean).
 
+## Complex directions at a first entrance
+
+Write $y=f^m(x)\ne0$ and $L=|y|$. For any fixed $C,K>0$ suppose
+$
+ |x-c|\le (CL)^2,\qquad |f^j(x)|\ge L\quad(j<m),\qquad
+ L |(f^m)'(x)|\le K.
+$
+Under `Missing c`, [`Missing.angular`](MandelbrotArea/RimReturnAngular.lean)
+gives an earlier $j<m$ with $|f^j(x)-y|=o(L)$ as $L\downarrow0$,
+uniformly in $m,x$. In particular at a record $|P_n|\le|P_j|$
+for all $j<n$, a bounded $D_{n+1}$ forces some $P_j$ with
+$|P_j-P_n|=o(|P_n|)$ by `Missing.record_near`. This controls
+both radius and argument.
+
+The proof uses an inverse on a general target. Let $F,f$ be univalent
+maps of the unit disk into $B(0,1024R)$, fixing zero, with
+$f(\mathbb D)\subseteq F(B(0,\alpha))$ for fixed $0<\alpha<1$.
+Assume $y=f(v)$ with $|v|\le r<1$, $|y|\ge R$, and each $f_c^j(x)$
+for $j<m$ has modulus at least $2R$ and is at distance at least $\eta R$
+from $F(\mathbb D)$ for fixed $\eta>0$. Here $f_c$ denotes iteration
+of the quadratic map and $f$ only the smaller chart. Then
+[`Missing.shape_entry`](MandelbrotArea/RimReturnShapeEntry.lean)
+gives a univalent $G$ with $f_c^m G=f$ and $G(v)=x$.
+If $|x-c|=O(R^2)$ then $R|(f_c^m)'(x)|\to\infty$ uniformly by
+[`Missing.shape_factor`](MandelbrotArea/RimReturnShapeFactor.lean).
+
+For the general target the [two-sided omission proof](MandelbrotArea/RimReturnShapeBudget.lean)
+uses avoidance of $F(\mathbb D)$ along the central orbit.
+[The cuts](MandelbrotArea/RimReturnShapeCuts.lean) track the derivative
+loss in the coordinate of $F$. This
+[recovers](MandelbrotArea/RimReturnShapeRestore.lean) the needed compact
+subdisk of that coordinate. [`Missing.shape_guard`](MandelbrotArea/RimReturnShapeGuard.lean)
+transfers avoidance to the central orbit while lifting.
+For the angular conclusion use $w=y/2$, $R=|w|$, and
+[the disk centered at $w$](MandelbrotArea/RimReturnDiameter.lean)
+of radius $BR$ for $B>1$ close to 1. A slightly smaller disk still
+contains $0,y$. By `Missing.diameter_factor` the earlier orbit must
+meet the first disk. The parallelogram identity and the lower bound
+$|f_c^j(x)|\ge 2R$ give the conclusion.
+
+The angular estimate permits an endpoint slightly larger than the
+earlier radii. [`Missing.neighbor`](MandelbrotArea/RimReturnNeighbors.lean)
+uses the last earlier central visit and the
+[nearest-point estimate](MandelbrotArea/CriticalNeighbor.lean)
+to obtain a previous $P_j$ close to $P_n$ with $D_{j+1}\le16D_{n+1}$
+under a bound on derivative quotients at earlier central visits.
+There is a version with **arbitrarily small** preceding derivatives.
+For each fixed $N$, $K\ge1$, and $\epsilon>0$,
+[`Missing.packets`](MandelbrotArea/RimReturnPackets.lean)
+gives arbitrarily small $P_n$ with $D_{n+1}$ arbitrarily small
+and $N$ earlier points $|P_i|>|P_n|$ with
+$|P_i-P_n|<\epsilon|P_n|$. Whenever $i<j$ are two of the selected
+indices, including $n$, one has $K D_{i+1}<D_{j+1}$.
+Use the [last visit](MandelbrotArea/RimReturnDirectedDrop.lean)
+to the union of a central disk and a neighborhood of the endpoint,
+then [iterate](MandelbrotArea/RimReturnCluster.lean) while keeping
+all selected points near $P_n$.
+
+## A connected band at every small scale
+
+Here is a stronger geometric consequence of `Missing c` for the complex
+parameter problem. Fix $0<\epsilon\le1$ and $K\ge1$. For **every**
+sufficiently small $R>0$ and every $B>0$,
+[`Missing.bands`](MandelbrotArea/RimReturnCrosses.lean) supplies
+$n$ with $R\le|P_n|\le4R$ and $D_{n+1}<B$, and a finite set
+$I\subset\{0,\ldots,n-1\}$ with all the following properties.
+
+* $4R<|P_i|\le257R$ for $i\in I$ and some $|P_i|>128R$.
+* For all $i<j$ in $I\cup\{n\}$, $K D_{i+1}<D_{j+1}$.
+* The following union is connected.
+  $
+    \overline B(0,4R)\ \cup\
+    \bigcup_{i\in I}\overline B(P_i,\epsilon R).
+  $
+
+Thus the disk centers are drawn from a single orbit, have a prescribed
+derivative ordering, and make an arbitrarily fine chain on the relative
+scale. The threshold on $R$ is independent of $B$.
+
+### Construction
+
+1. The inverse result for general targets applies to the neighborhood
+   of any connected set $U\subseteq\overline B(0,256R)$ containing $0$
+   and the terminal point $y$, where $|y|\ge R$. Suppose $f^m x=y$,
+   $|x-c|=O(R^2)$, and $f^j(x)$ stays at least $2R$ from zero and
+   at least $\epsilon R$ from $U$ for $0\le j<m$. Then
+   $R|(f^m)'(x)|\to\infty$ uniformly by
+   [`Missing.connected`](MandelbrotArea/RimReturnConnected.lean).
+2. If $B(0,2R)\subseteq U$ and $y=P_m$, take the last $k\le m$
+   with $X_k$ in the $\epsilon R$ neighborhood of $U$. The previous
+   step applied with $x=f(X_k)$ and duration $m-k$ gives
+   $K D_k<D_{m+1}$ uniformly, by `Missing.connected_drop`.
+3. Choose $n$ with $|P_n|\le4R$, $D_{n+1}<B$ and
+   $D_{n+1}\le D_k$ at every earlier $X_k$ in the central disk.
+   Existence follows from the annular result of [Landing](Landing.md).
+   The quotient estimate `Missing.ratio` forces $|P_n|\ge R$.
+   Start with the central disk and $m=n$. The preceding $X_k$ in
+   step 2 must be outside the central disk, so $k>0$. Write $i=k-1$.
+   Add the disk about $P_i$ to $U$. It meets $U$, and the derivative
+   ordering is preserved. If $|P_i|\le128R$, repeat with $m=i$.
+   [`Shape.prolong`](MandelbrotArea/RimReturnProlong.lean)
+   terminates by strict decrease of the time index.
+
+### Uniform access to a connected set
+
+To justify step 1, normalize $R$ to one. For fixed $\eta>0$,
+[`Shape.uniform`](MandelbrotArea/RimReturnUniform.lean)
+gives $r<1$ so that any $y\in U$ as above can be reached at $|v|<r$
+by a univalent map $F$ of the disk with $F(0)=0$ and image within
+$\eta$ of $U$ and in $B(0,1024)$. The map may depend on the endpoint.
+
+* Inside a bounded open neighborhood, take a shortest
+  [chain of open disks](MandelbrotArea/RimReturnWalk.lean) from zero
+  to the endpoint. Nonadjacent disks cannot meet. The union $P$ admits
+  analytic square roots of nonvanishing analytic functions by
+  [gluing on connected overlaps](MandelbrotArea/RimReturnPatch.lean).
+* The [finite projections](CuspPacking.md) can then be constructed
+  with an [analytic section](MandelbrotArea/RimReturnSection.lean)
+  $G$ on $P$ with $G(0)=0$. For any prescribed $t<1$ the projection
+  $H$ sends $B(0,t)$ into $P$ and satisfies $H G=\mathrm{id}$ on $P$.
+  The [identity theorem](MandelbrotArea/RimReturnApproximation.lean)
+  gives $G H=\mathrm{id}$ on $B(0,t)$. Every such $G$ obeys a common
+  bound $|G(y)|\le r_y<1$ by
+  [Schwarz's lemma along the chain](MandelbrotArea/RimReturnAccess.lean).
+  Take $t>r_y$ and use $H(tz)$.
+* [Compactness](MandelbrotArea/RimReturnCorridor.lean) allows one
+  coordinate bound for a compact connected subset of the neighborhood.
+  Cover the normalized disk by finitely many small disks. For each
+  possible selection meeting $U$, their closed union is connected
+  since each meets $U$. Use the doubled open disks as the neighborhood.
+  Only finitely many selections occur, giving a common bound.
+  [Rescaling](MandelbrotArea/RimReturnScale.lean) now gives the
+  two charts needed by `Missing.shape_factor`.
+
 ## Growth of stopping times
 
 Fix $0<\tau\le1/8$. At any [first wide pullback](FullPull.md)
@@ -298,7 +432,9 @@ Here the comparability constant may be any fixed $B\ge1$.
 * A sufficient parameter-side result would exclude `PersistentPairs c`
   on the same class. The exact combinations are `coverage_of_level_gap`,
   `coverage_of_trace_gap`, `coverage_of_ratio`, `coverage_of_stops`,
-  `coverage_of_outer_stop` and `coverage_of_early_gap`.
+  `coverage_of_outer_stop`, `coverage_of_early_gap`, `coverage_of_record_separation` and
+  `coverage_of_band_gap`. The last allows the derivative threshold
+  $B$ to depend arbitrarily on $R$.
 
 These criteria leave both exclusions open in general.
 

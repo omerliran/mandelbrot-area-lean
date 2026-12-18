@@ -137,6 +137,175 @@ $$
 The [numerical cross-check for $A_3$](AtOne.md) gives $C_3\approx1.50598403351$.
 No conclusion about the total sign of the corrections follows from $E_3<0$.
 
+### Every pair of Taylor orders
+
+The exact transmission factors also admit a closed form beyond first
+order. Put $a_{U,i}=(i+1)b_{U,i+1}$, the coefficient of $z^i$ in
+$g'_U$. For $n>0$ put $d(n)=\sum_{j\mid n}j^{-3}$ and $d(0)=\zeta(3)$.
+[characters](MandelbrotArea/RadialSumCharacters.lean) evaluates the
+Fourier transform of the area weights at **every** frequency,
+$$
+ h_n=\sum_w\frac{w^n}{q(w)^4}=\frac{d(n)}{\zeta(4)}-1.
+$$
+In particular $h_0=\kappa$. The sum ranges over nontrivial roots of unity.
+Counting again at all multiples, the angular sum at level $j$ is $j$
+if $j\mid n$ and zero otherwise, before deleting $w=1$.
+
+[polynomial_sum](MandelbrotArea/RadialSumGram.lean) and
+[all_children](MandelbrotArea/RadialSumAnalyticGram.lean) give the exact
+total over every direct child of any given parent,
+$$
+ \sum_w\pi |g'_{V(U,w)}(1)|^2=
+ \pi\sum_{i,j\ge 0}h_{|i-j|}
+   \operatorname{Re}(a_{U,i}\overline{a_{U,j}}).
+$$
+The right side converges absolutely for each fixed parent by analyticity
+on a larger disk. For a period-two parent it equals $\pi\kappa/16$
+by [bulb_tangents](MandelbrotArea/RadialSumEnergy.lean), which uses
+[Quiet Replication's period_two](MandelbrotArea/RadialSumEven.lean).
+
+For any fixed pair of orders define
+$$
+ M_{ij}=\pi\sum_{U\ne U_0}\operatorname{Re}(a_{U,i}\overline{a_{U,j}}),
+ \qquad
+ G_{ij}=(1-\kappa)\frac{\mathbf1_{i=j}}{i+1}+h_{|i-j|}-1 .
+$$
+The $M_{ij}$ converge absolutely by [products](MandelbrotArea/RadialSumEnergy.lean).
+The factor $G_{00}$ vanishes. Every other $G_{ij}$ is strictly negative.
+The sign of $M_{ij}$ for $i\ne j$ still matters.
+
+Expand $N_U(w)$ as a double series using the terms
+$$
+ D_{U,ij}(w)=\pi\operatorname{Re}
+ \left[a_{U,i}\overline{a_{U,j}}\left(
+ \frac{\mathbf1_{i=j}}{i+1}-w^i\bar w^j\right)\right].
+$$
+Define $E_{V,ij}$ by replacing $N$ by $D_{ij}$ in the definition of $E_V$.
+[paired_total and transmission](MandelbrotArea/RadialSumTransmission.lean)
+prove both $\sum_{ij}E_{V,ij}=E_V$ for each $V$ and
+$\sum_V E_{V,ij}=G_{ij}M_{ij}$ for each $(i,j)$.
+Thus [separated](MandelbrotArea/RadialSumHigher.lean) gives for any
+**finite** list $J$ of pairs without repetitions
+$$
+ \sum_V E_V = \sum_{(i,j)\in J} G_{ij}M_{ij}
+    + \sum_V\sum_{(i,j)\notin J}E_{V,ij}.
+$$
+In particular taking $J=\{0,1\}^2$ gives
+[through_quadratic](MandelbrotArea/RadialSumHigher.lean),
+$$
+ -\tfrac12\sum_w R(w)=C-\frac{M_{11}}2
+ -\frac{2(2\zeta(4)-1)}{2\zeta(4)-\zeta(3)}M_{01}
+ +\frac{\zeta(4)}{2\zeta(4)-\zeta(3)}\sum_V\sum_{(i,j)\notin J}E_{V,ij}.
+$$
+Every remaining term uses at least one order three or higher of an
+inverse multiplier chart. The proof preserves the displayed summation
+order in the remainder. An unrestricted exchange would require further
+estimates. The factors are explicit, while the sums of products over all
+centers and the higher-order remainder still require evaluation.
+
+### Exact test for exchanging the two sums
+
+[exchange_iff](MandelbrotArea/RadialSumExchange.lean) proves
+$$
+ \sum_{V,i,j}|E_{V,ij}|<\infty
+ \quad\Longleftrightarrow\quad
+ \sum_{U\ne U_0}\pi\left(\sum_i|a_{U,i}|\right)^2<\infty.
+$$
+The inner sum on the right is the Wiener norm of $g'_U$. Under this
+hypothesis [exchanged](MandelbrotArea/RadialSumExchange.lean) gives
+$\sum_V E_V=\sum_{i,j}G_{ij}M_{ij}$. Establishing the hypothesis and
+evaluating the resulting scalar remain separate problems.
+
+For the converse direction fix a finite set $I$ of frequencies. Write
+$P_{ij}=\pi\sum_{U\ne U_0}|a_{U,i}||a_{U,j}|$,
+$Q_{ij}=\pi\sum_{U\ne U_0}|\operatorname{Re}(a_{U,i}\bar a_{U,j})|$
+and $W_{ij}=\sum_V|E_{V,ij}|$.
+[plane_bound](MandelbrotArea/RadialSumPlane.lean) gives
+$\sum_{I^2}P_{ij}\le2\sum_{I^2}Q_{ij}$. Indeed for complex $z,w$
+and $s(z)=z^2/|z|$ with $s(0)=0$,
+$$
+ |z||w|+\operatorname{Re}(s(z)\overline{s(w)})
+ \le2|\operatorname{Re}(z\bar w)|.
+$$
+The added term sums to a squared norm over all pairs.
+At $(i,j)\ne(0,0)$, the direct term in $E_{V,ij}$ retains at least
+half of the absolute real product. The total inherited term is at most
+$\kappa P_{ij}$. Thus $Q_{ij}\le 2W_{ij}+2\kappa P_{ij}$ away from
+$(0,0)$ by [projected_le_variation](MandelbrotArea/RadialSumComparison.lean).
+Since $\kappa<1/4$, the resulting
+[square_bound](MandelbrotArea/RadialSumSquare.lean) is uniform in $I$,
+$$
+ (1-4\kappa)\sum_{I^2}P_{ij}
+   \le 4\sum_{i,j}W_{ij}+2Q_{00}.
+$$
+In the forward estimate $W_{ij}\le(1+\kappa)P_{ij}$ termwise.
+
+### A convergent expansion without boundary norm assumptions
+
+The namespace `Affine.Flow` uses a different transport to keep all
+Taylor orders in the area norm. This avoids the unproved Wiener norm
+condition. Take vectors indexed by components $U$ and $i\ge0$ with
+the ordinary square-summable norm and real inner product. Set
+$$
+ X_{U,i}=\sqrt{\frac{\pi}{i+1}}\,a_{U,i}\quad(U\ne U_0),\qquad
+ X_{U_0,i}=0 .
+$$
+Thus $\|X\|^2=|H|-3\pi/8$. For $V$ attached to $U$ at $w$ of order
+$q$ define
+$$
+ (TY)_{V,i}=-\frac{w^{i+1}}{q^2}Y_{U,i}
+$$
+and put zero on all other components. Uniqueness of the parent gives
+$\|TY\|^2=\kappa\|Y\|^2$ exactly. See
+[shift_norm](MandelbrotArea/RadialSumShiftOperator.lean) and
+[charts_norm](MandelbrotArea/RadialSumChartEnergy.lean).
+
+Put $D=X-TX$. At a child of a parent other than the main cardioid this
+represents the derivative
+$g'_V(z)+w g'_U(wz)/q^2$, which vanishes at $1$ by the contact law.
+At a direct child of the main cardioid subtract also the known constant
+derivative $g'_V(1)$ to obtain that vanishing. Those constants, as a
+vector $Y$ supported on these children in mode zero, have squared norm
+$\pi\tau$. Thus $D=Y+Z$, where [source_sum and errors_eq](MandelbrotArea/RadialSumSource.lean)
+prove the vanishing for every component of the residual $Z$. In
+particular, its order zero coefficient is determined by the coefficients
+of strictly higher order.
+
+For lag $k\ge0$, put $L_k=\langle D,T^kD\rangle$. Since
+$\sum_{k\ge1}T^kD=TX$, the exact identity
+[potential](MandelbrotArea/RadialSumCorrelations.lean) gives
+$$
+ (1-\kappa)\|X\|^2=\|D\|^2+2\sum_{k\ge1}L_k .
+$$
+Here $T$ has norm at most $\rho=\sqrt{\kappa}<1/2$. Consequently
+[lag_unweighted and lag_approximation](MandelbrotArea/RadialSumLags.lean)
+give
+$$
+ -\tfrac12\sum_w R(w)=\frac{3\pi}{8}+
+ \frac{L_0+2\sum_{k\ge1}L_k}{1-\kappa},
+ \qquad
+ \left|\,|H|-\left(\frac{3\pi}{8}+
+   \frac{L_0+2\sum_{k=1}^N L_k}{1-\kappa}\right)\right|
+ \le \frac{5\pi}{2}\rho^{N+1}.
+$$
+This is an error bound in the **number of generations**. It does not
+bound the tail in the periods indexing each $L_k$.
+
+The contribution to $L_k$ at any fixed component $V$ vanishes unless
+its period is at least $2^{k+1}$. It is the inner product of the rows of
+$D$ and $T^kD$ at $V$. Every such inner product has a finite
+[Lauricella expression](Lauricella.md), including all its Taylor orders.
+For two charts and any algebraic unit rotations $a,b$, apply the
+[contour method](MandelbrotArea/RadialSumMixed.lean) to the sum
+$g_U(az)+g_V(bz)$ and use polarization. The sum has algebraic branches
+and reflected branches on the unit circle by [rotated_both](MandelbrotArea/RadialSumRotated.lean).
+The row at each generation is a finite linear combination of such
+rotated charts in coefficient coordinates.
+[interaction_formula and absolute_interactions](MandelbrotArea/RadialSumPairEnergy.lean)
+give the finite evaluation for each pair $(k,V)$ and absolute
+convergence over the pairs. The missing infinite sum over $V$
+already occurs at $k=0$.
+
 ## A formula using only two integer polynomials
 
 A particularly simple sequence uses neither the choice of primes

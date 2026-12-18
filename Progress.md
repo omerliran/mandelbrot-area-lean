@@ -6,7 +6,7 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
-The [nonrecurrent exceptional locus](Fatou.md) has zero area. Even pointwise, all parameters in `residual` have recurrent critical points on their Julia sets. The [affine radial contribution](RadialSum.md) has a finite evaluation and the first nonzero correction occurs at period three.
+The [nonrecurrent exceptional locus](Fatou.md) has zero area. Even pointwise, all parameters in `residual` have recurrent critical points on their Julia sets. The [rescaling argument](Rescaling.md) gives a conditional test for coverage using only critical derivatives, orbit distances and gains in proximity to centers. The [affine radial contribution](RadialSum.md) has a finite evaluation and the first nonzero correction occurs at period three. A [geometric error estimate](MandelbrotArea/RadialSumLags.lean) controls truncation in the generation difference, with all periods retained.
 
 | Target | Main theorem in the namespace `MandelbrotArea.Periods` |
 | --- | --- |

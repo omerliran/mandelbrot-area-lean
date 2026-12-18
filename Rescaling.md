@@ -1,0 +1,169 @@
+# What a cluster of equal-period centers forces at the original parameter
+
+Let $f(z)=z^2+c$, $P_i=f^i(c)$, $D_i=(f^i)'(c)$ and $E_i=|D_{i+1}|$.
+Write $d_n$ for the distance from $c$ to the closest center of period at most $n+1$,
+$g_n=d_{n-1}/d_n-1$ for $n>0$ and $g_0=0$. Put
+
+$$
+\rho_n=\min\{|x-c|:f^j(x)=0,\ 0\le j\le n\}.
+$$
+
+The namespace is `MandelbrotArea.Periods.Renorm.Visits.Rescaling`.
+The [coverage inequality](Towers.md) is `Ample c`.
+The formulas below apply to complex parameters.
+
+## A test involving just the critical orbit and the gains
+
+[product_coverage](MandelbrotArea/RescaleProduct.lean) proves coverage
+for an [infinitely renormalizable](HighPeriods.md) $c$ under two hypotheses.
+
+* For fixed $\delta,A>0$ there are arbitrarily late $n$ with $E_n\le A$ and $g_n\ge\delta$.
+* For fixed $R,T>0$ and all sufficiently late $q$ with $|P_q|<R$,
+  $$
+  |D_q|\min_{i<q}|P_i|\le T .
+  $$
+
+The two tests are at different indices. [Uniform returns](Packing.md) supply
+the derivative bound at arbitrarily late times. The gain at those times
+and the product bound at all late small returns remain open.
+
+More precisely, with the first hypothesis and failure of coverage,
+for every $R,T,\epsilon>0$ there are arbitrarily late $q$ with
+$$
+ |P_q|<R,\qquad |D_q|\min_{i<q}|P_i|>T.
+$$
+At each selected index, either $E_q>T$ or both $g_q<\epsilon$ and
+small comparable preimages with bounded derivative are available in
+the sense of [FullPull](FullPull.md). See `products` and `fast`.
+
+## A chain of transitions in one dynamical plane
+
+[forced](MandelbrotArea/RescaleActual.lean) gives the following stronger
+statement. Fix $\delta>0$. There is $K\ge1$ such that, if $c\in M$ has
+no attracting cycle and fails coverage, then for each $A>0$, $B\ge144$
+and natural $k$, **every sufficiently late** $n$ with
+$E_n\le A$ and $g_n\ge\delta$ has a [trace](MandelbrotArea/RescaleTrace.lean).
+
+A trace is a point $w$ and times $n>T_0>T_1>\cdots>T_k\ge0$.
+One has $|w-c|\le K\rho_n$ and $|f^i(w)|\le 10^4$ for $i<n$.
+For adjacent times $i=T_{m+1}<j=T_m$ put $q=j-i-1$ and $d=|f^i(w)|^2$.
+Each [transition](MandelbrotArea/RescaleJump.lean) satisfies all of the following.
+
+* $Bd<144 |f^j(w)|^2$ and $B|P_q|\le6|f^j(w)|$.
+* $Y=f^q$ is univalent on $B(c,Bd)$ and has a zero $y$ with $B|y-c|<d$.
+* For $i+1+\ell<n$, the map $f^\ell$ has no zero in the closed annulus
+  $d/B\le |z-c|\le Bd$.
+
+For consecutive transitions $i<j<l$ the time gaps satisfy $l-j\le j-i$.
+If the inequality is strict, $B^3 |f^i(w)|^2\le4608|f^l(w)|^2$.
+For the weak inequality use the larger disk at the next transition.
+An iterate of order greater than $q$ has derivative zero at $y$
+and so cannot be univalent on that disk.
+
+### Derivatives at one transition
+
+[RescaleGain](MandelbrotArea/RescaleGain.lean) and
+[RescaleEarlier](MandelbrotArea/RescaleEarlier.lean) prove
+$$
+ B<16d|D_q|^2,\qquad Bd\le128 |P_h|^2\quad(h<q).
+$$
+The first estimate uses a trapping disk centered at zero if the bound
+fails. The second uses univalence and the absence of earlier zeros
+on the disk, together with another trapping test.
+Combining them gives [separation and deep](MandelbrotArea/RescaleClearance.lean),
+$$
+ B<46|P_h||D_q|,\qquad B|P_q|\le 23 E_q |P_h| \quad(h<q).
+$$
+
+There is a [central preimage](MandelbrotArea/RescaleRoot.lean)
+$z$ with $z^2=y-c$ and $f^{q+1}(z)=0$. Its intermediate orbit satisfies
+$$
+ B|z|^2<d,\qquad Bd\le |f^h(z)|^2\quad(1\le h\le q).
+$$
+Otherwise $f^{h+1}(z)$ would be an earlier zero in the disk of
+univalence. Writing $\Lambda=|(f^{q+1})'(z)|$, [comparison](MandelbrotArea/RescaleCompare.lean)
+gives $\Lambda^2\le32 E_q$ and $E_q\le2\Lambda^2$.
+Here the quarter theorem gives $|z|^2 |D_q|\le4|P_q|$,
+and distortion controls the derivatives of $Y$ at $c$ and $y$ in both directions.
+
+Now $B|P_q|\le60000$. Since $P_q\ne0$ at every fixed $q$,
+taking $B$ arbitrarily large forces late returns. If $E_q\le T$
+along such transitions, then $z$ gives the small comparable preimages.
+At the same time $q$ is a deep return. The [earlier deep return test](MandelbrotArea/ContactCoverageTest.lean)
+forces $g_q<\epsilon$ once $B$ is sufficiently large.
+[RescaleLimit](MandelbrotArea/RescaleLimit.lean) makes both assertions uniform.
+
+## Proof of the chain
+
+1. Suppose the iterates of orders less than $n$ do not vanish on $B(x,r)$,
+   yet $f^n$ fails to be injective on $B(x,r/C)$, where
+   $L=3^k(2\log B+16\pi)$ and $C=10^8\cdot16\cdot48L^2$.
+   [RescalePeak](MandelbrotArea/RescalePeak.lean) maximizes distance
+   to a disk boundary times the largest earlier logarithmic derivative.
+   Center at the maximizing $w$ and scale by the reciprocal $v$ of
+   the largest logarithmic derivative modulus. The [window](MandelbrotArea/RescaleWindow.lean)
+   on $|z|<L$ has simultaneous logarithms
+   $$
+   f^i(w+vz)=f^i(w)\exp L_i(z),\qquad L_i(0)=0,\qquad
+   |L_i'(z)-L_i'(0)|\le\eta=1/(16L).
+   $$
+   The slopes $\sigma_i=|L_i'(0)|$ have maximum one.
+
+2. At a large enough slope $\sigma_j$, lift $L_j(z)=2\pi i$.
+   The resulting collision comes from opposite values at an earlier
+   iterate. [RescaleTurn](MandelbrotArea/RescaleTurn.lean) gives an
+   $i<j$ with $\sigma_j\le 2\sigma_i+3\eta$.
+   At the last such $i$, lift $L_i(z)=\pi i$. All later logarithms
+   at this point are multiples of $2\pi i$. [RescaleStep](MandelbrotArea/RescaleStep.lean)
+   proves $|2\sigma_i-\sigma_j|\le3\eta$ and $\sigma_h\le\eta$
+   for $i<h<j$. [Descent](MandelbrotArea/RescalePattern.lean)
+   repeats the step $k$ times from a slope of one.
+
+3. Lifting half the logarithm of $(y-c)/f^i(w)^2$ reaches
+   [the entire annulus](MandelbrotArea/RescaleAnnulus.lean) at time
+   $i+1$. This proves omission of the indicated earlier zeros.
+   On the outer circle the intervening iterates stay within one quarter
+   of their respective base moduli of their base values. The
+   [maximum principle](MandelbrotArea/RescaleBridge.lean) extends
+   these inequalities through the disk. There are no opposite values
+   there before step $q$, so $Y$ is univalent.
+   The [chain rule](MandelbrotArea/RescaleRate.lean) gives
+   $$
+    2d|Y'(f^{i+1}(w))|\sigma_i=|f^j(w)|\sigma_j .
+   $$
+   The quarter theorem now puts a [zero of $Y$](MandelbrotArea/RescaleBranch.lean)
+   inside the disk. Omission of the closed annulus places it in the
+   central hole. [RescaleOrder](MandelbrotArea/RescaleOrder.lean)
+   gives the growth and return estimates by distortion.
+
+## From the dynamical disk to parameter space
+
+The [center version](MandelbrotArea/RescaleSpacing.lean) uses the
+[preimage separation estimate](Preimages.md) to produce a collision
+at a center from a second nearby center of the same period.
+[RescaleCoverage](MandelbrotArea/RescaleCoverage.lean) gives groups of
+centers each satisfying this conclusion.
+
+To work at $c$ itself, suppose $g_n\ge\delta$ and take the parameter
+disk $B(c,(1+\delta)d_n)$. Earlier centers are excluded. Every
+preimage of zero through depth $n$ moves holomorphically there.
+For a branch $X$ of depth $n$ meeting the diagonal in the inner disk
+of radius $(1+\delta/2)d_n$, [location](Contacts.md) gives
+$|X(c)-c|\le K_0\rho_n$. For any earlier branch $Y$ the function
+$(t-Y(t))/(X(t)-Y(t))$ omits zero. The number of preimages of one
+in a smaller disk is bounded uniformly for each branch. Applying
+the bounded-hit estimate to the reciprocal gives the
+[additional separation](MandelbrotArea/RescaleBuffer.lean)
+$$
+ |c-Y(c)|\le C_0 |X(c)-Y(c)|.
+$$
+Thus $B(X(c),\rho_n/C_0)$ is free of all earlier zeros.
+If two such points $X(c)$ are close enough to each other, apply the
+chain construction in this disk. Otherwise [finite packing](MandelbrotArea/RescaleCount.lean)
+bounds their number. A bound per branch on the number of contacts then
+allows the [equal-period estimate](EqualPeriods.md). This proves
+[trace_coverage](MandelbrotArea/RescaleActual.lean) and its contrapositive.
+
+The argument does not bound the number of transitions independently
+of $n$. In particular, having arbitrarily many finite chains does
+not produce an infinite descending chain of natural numbers.

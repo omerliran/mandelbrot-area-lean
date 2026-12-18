@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RescaleProduct
+import MandelbrotArea.RimReturnCrosses
+import MandelbrotArea.RimReturnOverlap
+import MandelbrotArea.SurgeryBarrierCoverage
+import MandelbrotArea.SurgeryCircuitAway
+import MandelbrotArea.SurgeryCircuitMultiplier
+import MandelbrotArea.RadialSumLags
+import MandelbrotArea.RadialSumTipTrace
+import MandelbrotArea.HolomorphicMotion
+import MandelbrotArea.Quasiconformal
+import MandelbrotArea.YoccozPuzzle
 import MandelbrotArea.FatouCore
 import MandelbrotArea.RadialSumMoments
 import MandelbrotArea.DistortionWhole
@@ -51,6 +62,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.Rescaling.forced
+#check Periods.Renorm.Visits.Rescaling.Branch.compare
+#check Periods.Renorm.Visits.Rescaling.products
+#check Periods.Renorm.Visits.Rescaling.product_coverage
+#check Periods.Ramified.Landing.FullPull.Missing.bands
+#check Periods.Ramified.Landing.FullPull.Missing.overlap
+#check Periods.Surgery.Barrier.coverage
+#check Periods.Surgery.Circuit.multiplier
+#check Periods.Surgery.Circuit.away
+#check Periods.RadialSum.Affine.Flow.lag_unweighted
+#check Periods.RadialSum.Affine.Flow.lag_approximation
+#check Periods.RadialSum.Tip.channel_zero
+#check Periods.Parapuzzle.lambda_lemma_boundedMotion
+#check Periods.Parapuzzle.mapsTo_quad_iter_yoccozPiece
+#check Periods.Parapuzzle.null_of_CPhPa1_parapuzzle_chain
+#check Periods.Quasiconformal.exceptional_null_iff_infiniteReturns_null_of_straightening
 #check Periods.Renorm.Recurrence.Fatou.residual_eq_recurrent
 #check Periods.Renorm.Recurrence.Fatou.interior_recurrent
 #check Periods.Renorm.Recurrence.Fatou.core_iff
@@ -115,6 +142,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.Rescaling.forced
+#print axioms Periods.Renorm.Visits.Rescaling.Branch.compare
+#print axioms Periods.Renorm.Visits.Rescaling.products
+#print axioms Periods.Renorm.Visits.Rescaling.product_coverage
+#print axioms Periods.Ramified.Landing.FullPull.Missing.bands
+#print axioms Periods.Ramified.Landing.FullPull.Missing.overlap
+#print axioms Periods.Surgery.Barrier.coverage
+#print axioms Periods.Surgery.Circuit.multiplier
+#print axioms Periods.Surgery.Circuit.away
+#print axioms Periods.RadialSum.Affine.Flow.lag_unweighted
+#print axioms Periods.RadialSum.Affine.Flow.lag_approximation
+#print axioms Periods.RadialSum.Tip.channel_zero
+#print axioms Periods.Parapuzzle.lambda_lemma_boundedMotion
+#print axioms Periods.Parapuzzle.mapsTo_quad_iter_yoccozPiece
+#print axioms Periods.Parapuzzle.null_of_CPhPa1_parapuzzle_chain
+#print axioms Periods.Quasiconformal.exceptional_null_iff_infiniteReturns_null_of_straightening
 #print axioms Periods.Renorm.Recurrence.Fatou.residual_eq_recurrent
 #print axioms Periods.Renorm.Recurrence.Fatou.interior_recurrent
 #print axioms Periods.Renorm.Recurrence.Fatou.core_iff

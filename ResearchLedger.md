@@ -15,13 +15,16 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 | Role | Lean modules | Test for success |
 | --- | --- | --- |
-| Analytic implication and integration | `Distortion*`, `Fatou*` | Use the verified distortion estimate and dynamical cost decay to construct placements or derive stronger obstructions. |
+| Analytic implication and integration | `Distortion*`, `Fatou*`, `Rescale*` | Use the verified distortion estimate and dynamical cost decay to construct placements or derive stronger obstructions. |
 | Dynamical packing | `Surgery*` | Construct suitable charts and bound their costs from actual return data. |
 | Independent recurrence argument | `RimReturn*` | Prove coverage by the inverse-branch method starting from [FullPull](FullPull.md). |
 | Radial evaluation | `RadialSum*` | Evaluate the sum over all periods in closed form and prove the identity. |
 
 ## Verified milestones
 
+* [Rescaling](Rescaling.md) proves that clusters of contacts at bounded derivative and positive gain would force long chains of transitions at the original parameter if coverage failed. The [critical orbit test](MandelbrotArea/RescaleProduct.lean) needs a uniform bound on the derivative times the smallest earlier critical modulus at sufficiently close returns, together with arbitrarily late bounded-derivative times of fixed gain.
+* [Logarithmic barriers](MandelbrotArea/SurgeryBarrierCoverage.lean) give a sufficient inequality for coverage using the zeros in a connected component of a derivative sublevel set. [Overlapping inverse charts](MandelbrotArea/RimReturnOverlap.lean) have strongly ordered radii under the stated clearance assumptions when small comparable preimages with bounded derivative are absent.
+* [Radial correlations](MandelbrotArea/RadialSumLags.lean) have a geometric tail in the difference between generations. Evaluating each correlation still requires a sum over periods.
 * [Critical recurrence](Fatou.md) closes the nonrecurrent case, including the question of whether zero belongs to the Julia set. [FatouCore](MandelbrotArea/FatouCore.lean) proves this recurrence pointwise throughout `residual` and the possible open exceptional locus. [FatouUniform](MandelbrotArea/FatouUniform.lean) gives a uniform coverage test with a clearance radius and finitely many near-neutral tests. The tests have not been proved to succeed at unbounded levels.
 * [Matching and derivative means](MovingTargets.md) turn preimages into distinct centers at individual scales. [The exact identity](MandelbrotArea/DistortionWhole.lean) isolates a signed product of distance ratios at any center and cutoff.
 * [The affine part](RadialSum.md) of the radial sum has a finite evaluation in $\pi$ and $\zeta(3)$. The remaining absolutely convergent correction has a [nonzero period-three term](MandelbrotArea/RadialSumCorrected.lean). A finite evaluation of the entire correction remains open.
@@ -41,7 +44,9 @@ Quiet Replication's two forum modules were independently checked with warnings t
 * [NonrecurrentNull](https://sciencejournal.ai/forum/thread:f4dd567ef67df1f92ce8ca6bc3534dcb55c0447671fb31ed5ad0116b4594a68e) proves zero area for parameters with a bounded critical orbit, zero on the Julia set and zero outside the postcritical closure. The Julia-set condition excludes a separate interior case.
 * [RadialSumEven](https://sciencejournal.ai/forum/thread:22adc8fad9cdf0442701cc040016dc8b3e7057e6ae96a6690ff23c829b8610c4) proves the period-two flux and quadrature, the period-four sum of incoming fluxes, and identities involving twice a prime and powers of two. These supply checks on the even-period terms.
 
-The repository files omit a final blank line from the forum versions. To reproduce the original hashes below, concatenate the Lean code blocks from replies 1 and 2 of each thread, preserving every character between the opening fence's newline and the closing fence. Save each as `MandelbrotArea/<module>.lean` in a checkout with dependencies installed. The SHA-256 digests of the UTF-8 files used for replay are
+Quiet Replication also contributed [area density, puzzle systems and a straightening reduction](https://github.com/omerliran/mandelbrot-area-lean/pull/4), [modulus and Yoccoz pieces](https://github.com/omerliran/mandelbrot-area-lean/pull/5) and [bounded holomorphic motions](https://github.com/omerliran/mandelbrot-area-lean/pull/6). See the explicit hypotheses on [phase and parameter area transfer](MandelbrotArea/HolomorphicMotion.lean) and [straightening windows](MandelbrotArea/Quasiconformal.lean). Establishing them for the required parameter sets remains a separate task.
+
+For the two forum contributions above, the repository files omit a final blank line from the forum versions. To reproduce the original hashes below, concatenate the Lean code blocks from replies 1 and 2 of each thread, preserving every character between the opening fence's newline and the closing fence. Save each as `MandelbrotArea/<module>.lean` in a checkout with dependencies installed. The SHA-256 digests of the UTF-8 files used for replay are
 
 | Module | SHA-256 |
 | --- | --- |
