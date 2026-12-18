@@ -1358,3 +1358,142 @@ Stopping at the first crossing gives the stated chain. A
 allows the alternative that the hull surrounds $c$.
 These theorems leave open how to exclude such connected chains
 for general infinitely renormalizable parameters.
+
+## Covering disks at the first return
+
+Let $p=n+1$, $r=|P_n(c)|$, and fix $B\ge1$, $\delta>0$ and a positive
+integer $k$. Consider the two tests
+$$
+      r^2\le B\rho_n,\qquad (1+\delta)d_{kp-1}\le d_{n-1}.
+$$
+The second allows a **cumulative** change up to period $kp$. Suppose
+$c\in E$ and [coverage](Towers.md) fails. For each prescribed $N$,
+[Crowd.multiples](MandelbrotArea/RescaleCrowdWindow.lean) gives
+$L\ge1$ such that every sufficiently late $n$ passing these tests
+has the following [family of disks](MandelbrotArea/RescaleCrowdDisks.lean).
+For some $s\ge r^2/L$, $R\le Lr^2$ and $N$ distinct roots $x_i$ of
+$f^n$, with $f(z)=z^2+c$, one has
+$$
+ \overline B(x_i,s)\subseteq\overline B(c,R)\subseteq f^p(B(x_i,s)),
+ \qquad |x_i-x_j|>4s\quad(i\ne j).
+$$
+In particular the covering time is always $p$.
+
+* [Disks.orbit](MandelbrotArea/RescaleCrowdWords.lean) realizes
+  every infinite sequence of these closed disks by an orbit under $f^p$.
+* [Disks.fixed](MandelbrotArea/RescaleCrowdFixed.lean) gives **two**
+  distinct points fixed by $f^p$ inside each open disk. Their least
+  periods can divide $p$ properly. The proof applies the two-target
+  estimate with the holomorphic functions $\pm\sqrt{z-c}$ on the disk.
+  The [covering argument](MandelbrotArea/RescaleCrowdCover.lean)
+  uses the constant targets $\pm\sqrt{w-c}$ for each $w$ in the large disk.
+* For a change by period $2p$ measured from $d_n$,
+  [Crowd.disks](MandelbrotArea/RescaleCrowdUniform.lean) takes $R/r^2$
+  independent of $N$, uniformly at all sufficiently late times for
+  each $N$. For all $k$, a common radius along a subsequence follows below.
+
+### Normal bounds and multiples of the period
+
+If two roots of $f^n$ are within $\epsilon r^2/B$, the inverse at one
+of them over the disk of radius $r/(B\cdot\mathrm{scaleCost})$ about
+zero must miss the other. [Koebe's quarter theorem](MandelbrotArea/RescaleCrowdSlope.lean)
+gives $1\le4\epsilon\cdot\mathrm{scaleCost}\cdot r|(f^n)'(x)|$.
+In a chain of such roots one can
+[discard isolated marks](MandelbrotArea/RescaleCrowdPrune.lean)
+and [select separated roots](MandelbrotArea/RescaleCrowdSelect.lean)
+by crossing radial levels. Taking the mesh sufficiently small
+gives $101376\pi\sqrt R<s|(f^n)'(x)|$ at each selected root.
+This proves both disk conclusions.
+
+For any chosen $A\ge1$, in the absence of such a family with a suitable
+$L$, [Crowd.one_step](MandelbrotArea/RescaleCrowdBound.lean) gives
+$$
+  \max_{|z-c|\le Ar^2}|f^n(z)|\le Cr
+$$
+for some fixed $C$. A larger value on the bounding circle would force
+a chain by the [phase hull estimate](MandelbrotArea/RimReturnGapHullLast.lean).
+The [induction](MandelbrotArea/RescaleCrowdIterate.lean) replaces
+$n$ in the exponent by $M=jp-1$ for each fixed $j\ge1$, with new
+constants. It uses $|f^{M+1}(z)-c|=|f^M(z)|^2$.
+
+[Protection of the whole interval](MandelbrotArea/RescaleCrowdScale.lean)
+is the key to using this estimate. Suppose $|f^M|\le Cr$ on
+$\overline B(c,4r^2)$. Then $r^2\le T(C)\rho_M$ and
+$|P_M|^2\le C^2T(C)\rho_M$. Indeed let $f^i(y)=0$, $i\le M$, with
+$|y-c|=\rho_M<r^2$. The absence of attraction gives a $v$ with
+$|v|<2Cr$ and $|f^{M-i}(v)|>Cr$. Now $f^i$ omits both signs of $v$
+on $B(y,2r^2)$. [Schottky and Schwarz](MandelbrotArea/RescaleCrowdSchwarz.lean)
+give $|P_i|\le K(C)\rho_M/r$. Combine this with
+$\rho_M\le\mathrm{scaleCost}\cdot |P_i|^2$.
+
+At a fixed gain between periods $M+1$ and $2(M+1)$,
+[free_drop](MandelbrotArea/RescaleFreeDrop.lean) now forces a root
+$f^{a+1}(z)=0$ with $a\le M$, $|z|\le Dr$ and derivative larger than
+any prescribed constant at late times. The bound on $f^M$ on the
+larger disk of radius $(D^2+1)r^2$
+[prevents this](MandelbrotArea/RescaleCrowdCap.lean).
+Applying this to successive multiples, and using
+[quiet](MandelbrotArea/RimReturnGapTubeQuiet.lean) for $d_{n-1}/d_n$,
+proves the result. [Criterion.multiples](MandelbrotArea/RescaleCrowdWindow.lean)
+works for any increasing family of conditions whose absence gives
+the required disk bounds.
+
+## Two generations of chains at a common scale
+
+At an [infinitely renormalizable](HighPeriods.md) $c$ failing coverage,
+take **any** infinite subsequence passing the two tests above.
+[Retreat.simultaneous](MandelbrotArea/RescaleRetreatBoth.lean) gives
+a **single** $A\ge1$. For every $0<\epsilon\le1$ and integer $m\ge0$,
+there are arbitrarily late $n$ in that subsequence and a point $y$
+with $|y-c|=Ar^2$ such that two chains cross the same annulus.
+With $h=r^2/B$, the radii around $y$ are $Ar^2-h$ and $Ar^2+h$,
+the step size is at most $\epsilon h$ and each chain ends within
+$\epsilon h$ of the outer radius from inside. After the initial point,
+one chain uses roots of $f^n$ and the other uses **only** roots of $f^i$
+with $i<n-m$.
+
+In particular [Retreat.families](MandelbrotArea/RescaleRetreatFamilies.lean)
+gives, for every $N$, a $\sigma>0$ independent of $m$ and arbitrarily
+late such $n$ for each $m$, with both of the following.
+
+1. There are $N$ covering disks as above with $R=(2A+2)r^2$ and
+   $s=\sigma r^2$.
+2. Inside $\overline B(c,(2A+1)r^2)$ there are $N$ precritical points
+   of orders below $n-m$, separated by more than $h/(2(N+1))$.
+
+[Retreat.count_coverage](MandelbrotArea/RescaleRetreatCount.lean)
+allows the requested count to be any function of the normalized radius.
+The parameter gain and an upper bound on the counts still need proof
+to use this test.
+
+For the common radius, [Crowd.large](MandelbrotArea/RescaleCrowdLarge.lean)
+shows that the normalized maxima of $f^n$ are unbounded on some
+fixed disk along the chosen subsequence. Otherwise there would be
+an eventual bound at each integer radius. Applying the criterion to
+violations of the first finitely many bounds gives a contradiction.
+Choose $y$ on the bounding circle with a large value. This forces the
+first chain by the phase hull estimate. For the second chain use the
+following steps.
+
+* On a connected set through $c$ of size $O(r^2)$ cleared of all
+  strictly earlier roots by $\eta r^2$, [local univalence](MandelbrotArea/RimReturnGapTubeInject.lean)
+  and [boundedly many steps](MandelbrotArea/RescaleRetreatMove.lean)
+  give $|f^n(x)-P_n|\le C r^2 |D_n|$ on the
+  [entire-function hull](MandelbrotArea/RescaleRetreatShield.lean).
+  The presence of terminal roots on the set is allowed.
+  [Retreat.small](MandelbrotArea/RescaleRetreatLow.lean) already
+  forces a chain of earlier roots for $A\ge4$ and sufficiently small
+  $E_n$, with no parameter gain or failure of coverage assumed.
+  Otherwise the maximum principle gives a trapping disk.
+* At a point $z$ with $|f^n(z)|\le1/(16\cdot6^m)$, avoiding all
+  roots of orders below $n-m$ implies [avoidance through $n-1$](MandelbrotArea/RescaleRetreatLate.lean)
+  with a fixed loss depending on $m$. A second small value in the
+  preceding $m$ steps gives attraction. Schwarz at each new root,
+  using the earlier omissions, converts this into distance clearance.
+* [Retreat.advance_set](MandelbrotArea/RescaleRetreatAdvance.lean)
+  propagates this clearance from $c$ across the connected set by
+  extending the part already reached by a small closed disk. The
+  motion estimate on that part supplies the required small value
+  whenever $r$ is sufficiently small. Along the shielded times
+  $r$ tends to zero by [Retreat.shrinking](MandelbrotArea/RescaleRetreatCutoff.lean).
+  Hence the hull cannot contain $y$, which forces the second chain.

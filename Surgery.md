@@ -2593,6 +2593,139 @@ It remains to exclude the many contacts on one branch or obtain coverage
 from them, and to handle many distinct periods or the absence of a fixed
 gain at the required records.
 
+## Any fixed number of periods
+
+[`Blocks.bounded`](MandelbrotArea/SurgeryBlocksBounded.lean)
+extends the two-period criterion to any fixed number of distinct
+periods up to $N$ in the enlarged disk. More specifically, if
+coverage fails, [`Blocks.forced`](MandelbrotArea/SurgeryBlocksBounded.lean)
+forces arbitrarily many collisions on a single branch with
+$|g(c)-c|$ comparable to $d$ at every late stage satisfying the period
+count. The depth and number of branches can both vary with the stage.
+
+Here is how the dynamic argument avoids assuming a bound on all
+earlier critical values. Suppose fewer than $q$ distinct periods
+strictly between $p$ and $N+1$ occur in the disk, and put
+$J=\lfloor m/q\rfloor$.
+
+* [`Blocks.spread`](MandelbrotArea/SurgeryBlocksFew.lean) starts with
+  any root of $f_c^j$ at distance at most $R$ from $c$, $j<J$.
+  It gives roots of at least $q$ distinct depths below $m$ within
+  $C_q R$. Either one finds successively shorter depths or the
+  [isolated root](MandelbrotArea/SurgeryBlocksMultiples.lean)
+  supplies the required multiples of its return time. Each sufficiently
+  close root forces a center of the corresponding period.
+  Thus precritical points through depth $J-1$ avoid $B(c,d/B)$
+  for a constant $B$ depending only on the period bound and the
+  parameter margin.
+* [`Blocks.derivative`](MandelbrotArea/SurgeryBlocksDerivative.lean)
+  only needs this fraction of the former clearance, along with the
+  separation of $Q=P_p(c)$ from the roots through depth $m-1$.
+  It uses induction over the number of intervals of $J+1$ iterates.
+  In the proof, $r$ denotes a fixed small multiple of $\sqrt d$.
+  On encountering $c$ in a pullback of depth $i$, mark the last
+  $\ell\le i$ for which $|P_\ell(c)-c|\le(r/2)^2$. Either $\ell=0$
+  or $\ell>J$. Composing with $f_c^\ell$ lets one compare inverses of
+  length $i-\ell$.
+* For a small terminal value, [`Blocks.Meet.first`](MandelbrotArea/SurgeryBlocksVisit.lean)
+  rules out every meeting except at the starting point, provided
+  the shifted orbit avoids zero up to $J$ steps before the terminal
+  value. In this comparison $i-\ell\ge J$. The slope of the segment
+  starting at $P_\ell(c)$ is bounded below by a fixed multiple of
+  $1/r$ by [the first-return estimate](MandelbrotArea/SurgeryBlocksPrice.lean).
+  The starting point case is controlled by the derivative of the
+  ordinary critical orbit. [`Blocks.terminal`](MandelbrotArea/SurgeryBlocksTerminal.lean)
+  then bounds every shifted value from below. Only one loss of scale
+  per block is needed.
+* A separate [induction for arbitrary endpoints](MandelbrotArea/SurgeryBlocksRuleStep.lean)
+  expresses the lower bound for the final slope using the minimum
+  derivative in the original record. A comparison segment starting
+  near $c$ is treated at the smaller scale of its own distance to $c$.
+  This makes the distance cancel out of the slope estimate.
+  [`Blocks.control`](MandelbrotArea/SurgeryBlocksControl.lean) combines
+  these inductions. Once again the [empty-band argument](MandelbrotArea/SurgeryBlocksBand.lean)
+  supplies an actual root at the required scale under failure of coverage.
+
+## A count test directly at the derivative records
+
+At a low derivative record $N$, let $h_N$ be the distance to the
+nearest center of period at most $N$. Take $0<\delta\le1$.
+[`Windows.coverage`](MandelbrotArea/SurgeryWindowsCoverage.lean)
+proves `Ample c` if at arbitrarily late records the centers of period
+at most $N$ inside $B(c,(1+\delta)h_N)$ have a uniformly bounded
+count and all have period strictly larger than $N/2$. No gain or
+separation hypothesis needs to be supplied.
+
+Indeed if only the number of distinct periods is bounded, a
+[finite descent](MandelbrotArea/SurgeryWindowsSelect.lean) selects
+one with a uniform relative margin from all earlier periods while
+remaining inside the enlarged disk. It satisfies the stage requirements.
+Hence [`Windows.contacts`](MandelbrotArea/SurgeryWindowsContacts.lean)
+forces arbitrarily many centers on one continued branch if coverage
+fails. [`Windows.old`](MandelbrotArea/SurgeryWindowsCoverage.lean)
+shows that failure with bounded total count forces a center of period
+at most $N/2$ inside every fixed relative enlargement for all late
+such records. Neither this older-center alternative nor the possibility
+of unbounded counts has been eliminated.
+
+## Equality and shorter periods at a derivative record
+
+[`Twice.old`](MandelbrotArea/SurgeryTwiceCoverage.lean) sharpens
+the count test. If coverage fails, a bounded total count in the
+enlarged nearest-center disk at a sufficiently late low record $N$
+forces a period $p<N/2$ in the disk such that **no** $i\in[p,2p]$
+is low with the same constant. [`Twice.coverage`](MandelbrotArea/SurgeryTwiceCoverage.lean)
+is the resulting sufficient condition for coverage.
+
+The equality case $N=2p$ requires continuation across period-$p$
+centers. Write $Q(x)=P_p(x)$ and suppose $g(x)$ is a continued root of
+depth $p-1$. The difference $f_x^{p-1}(g(x))-P_{p-1}(x)$ is
+$(g(x)-x)h(x)$ for a holomorphic divided difference $h$. Therefore
+$1-(Q(x)-x)/(g(x)-x)$
+[extends](MandelbrotArea/SurgeryTwiceRatio.lean) as $1+P_{p-1}(x)h(x)$,
+with value one at every period-$p$ center. This allows the same bound
+on the number of preimages of zero and one as for smaller depths.
+[`Twice.gap`](MandelbrotArea/SurgeryTwiceGap.lean) supplies the
+strictly older period with clearance from its predecessors. The test
+leaves open unbounded counts and very old periods followed by a long
+interval without a low derivative record.
+
+## Shifted parameter contacts
+
+[`ShiftBridge.bridge`](MandelbrotArea/SurgeryShiftBridgeRoom.lean)
+transports an upper derivative bound from a moving point $Q(c)$ to
+a second point $g(c)$ when their continuations meet at a parameter
+$a$. Here $Q$ and $g$ avoid the parameter $x$ and all roots of
+depth less than $m$ over a disk free of centers through period $m$.
+Write $d=|g(c)-Q(c)|$. The assumptions include a definite relative
+margin in parameter space, $|Q(c)-c|\le T d$, and
+$|g(x)-x|\le B|Q(x)-x|$ on an intermediate disk. In the dynamic plane
+it suffices that
+
+* $c$ is nonattracting and $m<q(J+1)$,
+* the roots at $c$ through depth $J-1$ have distance from $c$ at
+  least $d/L$,
+* $M>0$ is a lower bound for $|D_i|$ through $i=m$, and
+  $|(f_c^m)'(Q(c))|\le A M$.
+
+The conclusion is $|(f_c^m)'(g(c))|\le C M$ and injectivity of $f_c^m$
+on $B(g(c),\alpha d)$ for uniform $C,\alpha>0$.
+
+The proof uses the existing `Growth` corridor construction. The
+[logarithms](MandelbrotArea/SurgeryShiftBridgeLogs.lean) have exponential
+$(Y-g)/(Y-Q)$ for the mark $Y(x)=x$ and for each continued earlier root.
+At $a$ the logarithms are zero. Comparing $Q$ and $g$ separately to $Y$
+[at the contact](MandelbrotArea/SurgeryShiftBridgeCompare.lean)
+gives a uniform upper modulus on an intermediate disk. A
+[logarithmic bound](MandelbrotArea/SurgeryShiftBridgeLog.lean) and
+[coherence](MandelbrotArea/SurgeryShiftBridgeCoherence.lean) yield
+a dynamic corridor joining $Q(c)$ to $g(c)$. This avoids both $c$
+and all earlier roots, even when there are arbitrarily many contacts
+on the branch. The block induction gives
+[derivative lower bounds](MandelbrotArea/SurgeryShiftBridgeRate.lean)
+throughout a thickening of the corridor. Applying `Growth.connected`
+to $f_c^m-f_c^m(Q(c))$ [propagates the upper bound](MandelbrotArea/SurgeryShiftBridgeFlow.lean).
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

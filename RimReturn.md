@@ -1033,6 +1033,261 @@ gives the result after iteration, using $L=K(1+A)$.
 The unresolved cases include dense connected encounters at increasing
 radii and the absence of a fixed improvement over a doubling of period.
 
+## Only a final fraction of the orbit needs the derivative test
+
+[`Gap.Chronology.short`](MandelbrotArea/RimReturnGapChronologyShort.lean)
+restricts the sum above to an arbitrarily short fixed final fraction
+of the orbit, at times when $D_{n+1}$ is bounded below. Fix
+$B\ge1$, $\delta,\epsilon>0$ and a positive integer $k$.
+There is a constant $T\ge1$ such that the following holds for
+$c$ without an attracting cycle, under failure of coverage.
+For all sufficiently late $n$ with
+$$
+   r=|P_n|,\qquad r^2\le B\rho_n,\qquad D_{n+1}\ge\epsilon,\qquad
+   m\le n,\qquad (1+\delta)d_{n+1+m}\le d_n
+$$
+there is a set of indices $I$ as in [`FoldScale.cost`](MandelbrotArea/RimReturnGapFoldCost.lean)
+for the radius $(1+T)r$, now satisfying
+$$
+     k(n-i)\le n\quad (i\in I),\qquad
+     1 < T\sum_{i\in I}\frac{r^2D_i}{2|P_i|}.
+$$
+Thus every reflected time $h=n-i-1$ in this sum lies in the first
+$1/k$ fraction, with $|P_h|<(1+T)r$. In
+[`truncated`](MandelbrotArea/RimReturnGapChronologyCharge.lean)
+the condition becomes $n-i\le 2(j+1)$ for **any** $j$ satisfying
+$2(j+1)\le n$, $|P_j|\le Cr$, $1\le C r D_j$. Here $T$ depends on
+$C$ in place of $k$. The short return needed above follows from
+[`Subperiod.witness`](MandelbrotArea/RimReturnGapSubperiodProduct.lean).
+
+### Accounting for the remaining times in a punctured disk
+
+Use [charts](MandelbrotArea/RimReturnGapChronologyBranch.lean) $g_l$
+with $g_l(0)=P_l$ as before but require $H_l=f^{n-l}g_l$ to be
+univalent too. Start with the disk centered at $P_n$ of radius $Tr$.
+At the step from $l=i+1$ to $i$, a hit $g_l(v)=c$ is dealt with
+by [cutting out the coordinate $v$](MandelbrotArea/RimReturnGapChronologyCut.lean)
+before lifting through a square root. The self-map used for cutting
+retains a fraction $b\ge |v|/2$ of the derivative, with
+$1-b\le 4(1-|v|)^2$. As above let $W_l=r^2D_l/|g_l'(0)|$.
+
+1. Initially [`short_prefix`](MandelbrotArea/RimReturnGapChronologyPrefix.lean)
+   gives $W_i=W_l/b\le W_l+32a_i$ at hits with $h=n-l<2(j+1)$,
+   where $a_i=r^2D_i/(2|P_i|)$. At other steps with this range of
+   $h$ the weight is unchanged. Hence the weight at the cutoff
+   is arbitrarily small if $T$ is large and the proposed lower
+   bound on the sum fails.
+2. Put $\rho=r^2/B$. For $h\ge 2(j+1)$ project at $c$ onto a large
+   disk omitting all preimages of zero of order $<h$. The projection
+   $F_h$ has the lifting property for all analytic disks based at $c$
+   in that domain, with no injectivity requirement. At the cutoff,
+   [`initial_bound`](MandelbrotArea/RimReturnGapChronologyInitial.lean)
+   gives $Q_h=|F_h'(0)|\le A\rho$ in terms of $B,C$.
+   Indeed [finite avoidance](MandelbrotArea/FiniteAvoidance.lean)
+   ensures that the inner half disk maps into the indicated domain.
+   There $f^j F_h$ omits zero and a preimage of zero at order at most
+   $j+1$ of modulus comparable to $r$. The Schottky estimate at
+   $P_j$ and $1\le C rD_j$ give the bound.
+3. Each hit now satisfies
+   [$1\le 4\cdot\mathrm{scaleCost}\cdot A|v|$](MandelbrotArea/RimReturnGapChronologyLower.lean).
+   This follows by lifting the chart recentered at $v$ through $F_h$,
+   using Koebe growth from $c$ to $P_l$ and the bound on $Q_h$.
+   While $64W_l<rD_n$ the identity $|H_l'(0)| W_l=r^2D_n$
+   and the quarter theorem give $H_l(w)=0$ with $|w|\le 1/16$.
+   The new puncture $g_l(w)$ at order $h$ therefore has a lift with
+   modulus less than $1-(1-|v|)/4$. A
+   [single square-root step](MandelbrotArea/RimReturnGapChronologyDebit.lean)
+   gives the next projection with
+   $$
+         \rho(1-|v|)^2\le128(Q_h-Q_{h+1}).
+   $$
+   At all times $Q_h\ge\rho$ by shielding. Only omission of
+   **earlier** roots is used. No estimate on their number is needed.
+4. The quantity $W_l\exp(4096\cdot\mathrm{scaleCost}\cdot A Q_h/\rho)$
+   [does not increase](MandelbrotArea/RimReturnGapChronologyAccount.lean)
+   on these steps. Since $2rD_n\ge\epsilon$, taking a sufficiently
+   small weight at the cutoff keeps $64W_l<rD_n$ all the way
+   to $l=0$. This contradicts [`forced`](MandelbrotArea/RimReturnGapFoldForced.lean).
+
+The constant $T$ can grow with $k$. The estimate leaves open a
+concentration of the sum near the terminal index and slow changes
+in the nearest center distance.
+
+## A visit in the final part of the orbit from one in the first part
+
+The estimate on the final interval gives two stronger implications
+with no parameter gain or noncoverage hypothesis. Let $c$ have no
+attracting cycle. Suppose $r=|P_n|$ and $r^2\le B\rho_n$. For fixed
+$B,C\ge1$, [`Gap.Chronology.before`](MandelbrotArea/RimReturnGapChronologyReturn.lean)
+gives $T\ge1$ with
+$$
+ \left[ 2(j+1)\le n,\ |P_j|\le Cr \right]
+ \quad\Longrightarrow\quad
+ \exists i<n,\quad n-i\le 2(j+1),\quad |P_i|\le Tr .
+$$
+If also $1\le C r D_j$, [`local_sum`](MandelbrotArea/RimReturnGapChronologyLocal.lean)
+gives a second estimate with a possibly different constant $T$,
+$$
+    D_n<T\sum_{i\in I}\frac{r D_i}{2|P_i|},\qquad
+    n-i\le 2(j+1) \quad(i\in I).
+$$
+Here every index has the same connected encounter property as
+above for radius $(1+T)r$. In particular this second estimate
+is relative to the final derivative even when $D_{n+1}$ is small.
+
+For the first implication use [`retained`](MandelbrotArea/RimReturnGapSubperiodBound.lean)
+to ensure $1\le C r D_j$ at a possibly earlier visit with adjusted
+constants. If the last $2(j+1)$ iterates before $P_n$ all have modulus
+at least $(1+T)r$, they give a first entrance at $P_n$ with clearance
+$Tr$. The [two-sided packing estimate](MandelbrotArea/RimReturnGapCost.lean)
+then gives [a univalent terminal chart](MandelbrotArea/RimReturnGapChronologyPassage.lean)
+with derivative at least $Tr/\mathrm{price}$, where `Gap.price` is an
+absolute constant. At the cutoff this gives $W\le r D_n\cdot\mathrm{price}/T$.
+For the second implication use the earlier sum estimate for the
+first $2(j+1)$ steps directly.
+
+In either argument a small enough initial multiple of $r D_n$ ensures
+$64W<r D_n$ for the whole remaining pullback by the projection estimate.
+Since $rD_n$ is bounded above, $W_0$ would be arbitrarily small. But
+the [final chart](MandelbrotArea/RimReturnGapChronologyReverse.lean)
+through $c$ is univalent under $f^n$ and so omits all earlier
+precritical points. One of these has distance at most
+$\mathrm{scaleCost}\,C^2 r^2$ by the return at $j$. The quarter theorem
+gives the contradiction.
+
+Consequently for every fixed $m,k\ge1$ and $\delta>0$, if coverage fails,
+then at all sufficiently late shielded times with
+$(1+\delta)d_{k(n+1)-1}\le d_{n-1}$, both estimates hold on the
+final fraction $m(n-i)\le n$. This removes the derivative floor
+and extends the parameter range to all fixed multiples. See
+[`last` and `last_coverage`](MandelbrotArea/RimReturnGapChronologyReturn.lean)
+and [`relative` and `relative_coverage`](MandelbrotArea/RimReturnGapChronologyGains.lean).
+These conclusions still allow many returns near both ends of the
+orbit, with different constants for different choices of $m$.
+
+## A visit within one earlier period and coalescence of short preimages
+
+[`Gap.ProjectionRate.one`](MandelbrotArea/RimReturnGapDebitOne.lean)
+removes the factor two from the time bound. For each $B,C\ge1$
+there is $T\ge1$ such that if $c$ has no attracting cycle,
+$r=|P_n|$, $r^2\le B\rho_n$, then for **every** $j<n$
+$$
+    |P_j|\le Cr\quad\Longrightarrow\quad
+    \exists i<n,\qquad n-i\le j+1,\quad |P_i|\le Tr .
+$$
+
+### Quantitative estimate with an arbitrary earlier cutoff
+
+Let $0<\rho$ be a lower bound for the distance from $c$ to any
+preimage of zero of order $<n$. Let $k\ge16384$ be an integer,
+$S=\mathrm{scaleCost}$, and $A\ge\max(256Sr,\rho D_n)$.
+For a univalent chart $g$ at $P_{n-m}$ as in `Chronology.Strip`,
+$m\le n$, let $H=f^m g$. Take a projection $F$ at $c$ for the
+[punctured disk](MandelbrotArea/RimReturnGapChronologySpace.lean)
+omitting preimages of zero of orders $<m$, with the outer radius
+chosen as there using an upper bound on $|H|$. Then
+[`Spacing.radius`](MandelbrotArea/RimReturnGapDebitRadius.lean)
+gives
+$$
+             |H'(0)|\le A\left(\frac{|F'(0)|}{\rho}\right)^k.
+$$
+When $|P_i|\ge r+d$ for $n-m\le i<n$ with $d>0$,
+`Spacing.interval` gives the same right side times `Gap.price`
+as an upper bound on $d$.
+
+The power estimate follows by induction on $n-m$. If $g(v)=c$,
+the lift from $c$ gives
+$1\le 4S (|F'(0)|/\rho)|v|$ by
+[`Spacing.reaches`](MandelbrotArea/RimReturnGapDebitSpacing.lean).
+Thus failure of the claimed inequality would give
+$H(w)=0$ with $|w|<|v|/16$ by the quarter theorem.
+The lift of $g(w)$ after recentering at $v$ has modulus
+$t\le2|v|$ and $1-t\ge(1-|v|)/4$. Puncturing the projection
+there multiplies its derivative norm by $q=2\sqrt t/(1+t)$.
+The [ratio estimate](MandelbrotArea/RimReturnGapDebitRatio.lean)
+gives $q^k\le b$, where $b$ is the fraction retained by the
+univalent cut at $v$. For $|v|\le1/16$ use $q^2\le8|v|$.
+Otherwise use $b\ge1/32$ and $1-b\le512(1-q)$.
+A violation would therefore persist to $m=n$, where the
+lifting property at $c$ rules it out.
+
+For distinct preimages $x,y$ of orders $<m$, Schottky applied to
+$(F-x)/(y-x)$ on the half disk gives
+[`Spacing.pair`](MandelbrotArea/RimReturnGapDebitPair.lean)
+$$
+ d\le \mathrm{price}\,A
+ \left(2112\frac{|x-c|}{\rho}
+ \left(12+\left|\log\frac{|x-c|}{|x-y|}\right|\right)\right)^k.
+$$
+Here finite avoidance supplies a choice of $F$ mapping that
+half disk into the punctured disk. Taking $y=0$ gives a
+[direct logarithmic bound](MandelbrotArea/RimReturnGapDebitShort.lean)
+for the single-period estimate when $|c|\le2$ and $S(Cr)^2\le1/8$.
+
+### Removing the logarithmic factor
+
+At a shielded $n$, take $\rho=r^2/B$ and $A=256SBr$.
+[`Spacing.merge`](MandelbrotArea/RimReturnGapDebitMerge.lean) and
+[`collapse`](MandelbrotArea/RimReturnGapDebitCollapse.lean) show that
+for fixed $K\ge1,\epsilon>0$, if $|P_i|>Tr$ for $n-m\le i<n$ with
+$T=T(B,K,\epsilon)$ large enough, all the preimages of zero of
+orders $<m$ within $Kr^2$ of $c$ have pairwise distances $<\epsilon r^2$.
+
+Apply this at $m=j+1$ with $|P_j|\le Cr$. The estimates
+$r^2\le BS|P_j|^2$ and $|P_j|^2\le C^2 B\rho_j$ make the two
+scales comparable. Coalescence excludes [two separated
+disks](MandelbrotArea/RescaleCrowdDisks.lean) at any prescribed
+scale factor at $j$. Thus [`Crowd.one_step`](MandelbrotArea/RescaleCrowdBound.lean)
+gives a bound $|f^j(z)|\le K'r$ for $|z-c|\le M^2r^2$
+with any fixed $M$ after increasing $T$. This is
+[`ProjectionRate.slow`](MandelbrotArea/RimReturnGapDebitFast.lean).
+
+If $2(j+1)>n$, the visit at $j$ itself suffices. Otherwise take
+the earlier estimate `Chronology.before` with constant $M$. It
+gives $|P_i|\le Mr$ for $n-i\le2(j+1)$. If $n-i>j+1$, the bound
+on $f^j$ gives $|P_{j+i+1}|\le K'r$, within the last $j+1$
+steps. These estimates do not yet exclude clusters of comparable
+visits at both ends of a long orbit.
+
+## The terminal chart and derivative sum for one earlier period
+
+With the same hypotheses and a possibly larger constant $T$,
+[`Gap.ProjectionRate.chart`](MandelbrotArea/RimReturnGapDebitChart.lean)
+gives
+$$
+   |H'(0)|\le Tr
+$$
+for every `Chronology.Strip` of length at least $j+1$.
+In particular, [`one_sum`](MandelbrotArea/RimReturnGapDebitSum.lean)
+gives some finite $I$ with
+$$
+  \forall i\in I,\quad i<n,\quad n-i\le j+1,\qquad
+  D_n < T\sum_{i\in I}\frac{rD_i}{2|P_i|}.
+$$
+Every $i\in I$ gives a connected encounter in the pullback of
+$B(0,(1+T)r)$ at the reflected time $n-i-1$. No lower bound
+on $D_j$ or $D_n$ is assumed beyond absence of attracting cycles.
+
+For the chart bound, [two separated
+branches](MandelbrotArea/RimReturnGapDebitRapid.lean) at $j$
+already give the desired bound by finite avoidance and Schottky.
+Otherwise `Crowd.one_step` bounds $|f^j|$ by $Kr$ on
+$B(c,(3Ar)^2)$ with $A$ the constant from `ProjectionRate.one`.
+Choose the visit $|P_l|\le Ar$, $n-l\le j+1$ given there. Move
+the univalent chart forward to $P_l$. It [omits zero](MandelbrotArea/RimReturnGapDebitMove.lean)
+and maps the quarter disk into $B(0,3Ar)$ by Koebe. Thus on
+the quarter disk $f^{j-(n-l-1)}H$ is bounded by $Kr$.
+Since $c$ has no attracting cycle, $H$ cannot map this disk
+onto a set containing $B(0,2Kr)$. The
+[quarter theorem](MandelbrotArea/RimReturnGapDebitBarrier.lean)
+gives $|H'(0)|\le 16(2K+1)r$.
+
+Finally `Chronology.short_prefix` bounds the increase of the
+reciprocal chart derivative by the sum over the encounters.
+Starting with a sufficiently large disk and using the new chart
+bound gives the lower estimate on the sum. There is still no
+uniform bound on the number of its terms.
+
 ## Other inverse estimates
 
 The following sections retain the earlier estimates. Those assuming

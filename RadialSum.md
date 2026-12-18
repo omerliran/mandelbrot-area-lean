@@ -597,6 +597,85 @@ moments, which stabilize, and positive-axis mass, which has only a
 limit so far. The measures have complex weights. Stabilization on
 holomorphic polynomials alone does not justify passing to the indicator.
 
+### A common projection with finite support for every inverse moment
+
+In `TracePair.Rotation` there is a second projection retaining the
+entire unweighted sum. This time the charts in each pair have the
+same period and one of the arguments is rotated. For $p,d\ge1$ put
+$$
+ c(n)=\prod_{\ell\mid n,\ \ell\ \mathrm{prime}}(1+\ell^{-2})^{-1},
+ \qquad B(p,d)=\mathbf1_{(p,d)=1}\frac{\mu_{\rm ar}(d)c(pd)}d ,
+$$
+$$
+ K_{p,d}(F)=\frac1d\sum_{\rho^d=1}\operatorname{avg}_{|w|=1}
+  \pi w\!\!\sum_{U,V:p(U)=p(V)=p}
+  g'_U(w)\overline{g_V(\rho w)}
+  F\!\left(g_U(w)\overline{g_V(\rho w)}\right),
+ \qquad
+ G_n(F)=\sum_{pd=n}B(p,d)K_{p,d}(F).
+$$
+Here $G_0=0$, and $\mu_{\rm ar}$ is the Möbius function.
+For $I=\mathbf1_{\mathbb R_{>0}}$,
+[group_area and group_unweighted](MandelbrotArea/RadialSumRotationGroup.lean)
+prove
+$$
+ \boxed{\displaystyle
+ \sum_n G_n(I)=\frac{\pi^2}{15}|H|,
+ \qquad \sum_{|w|=1}R(w)=-\frac{30}{\pi^2}\sum_n G_n(I).}
+$$
+The individual $B(p,d)K_{p,d}(I)$ are absolutely summable.
+[The rotational rigidity lemma](MandelbrotArea/RadialSumRotationCollision.lean)
+uses the same leading power calculation as above. If
+$g_U(w)=b g_V(\rho w)$ on the disk, $b>0$,
+then $\rho^{2p} b^{p^2}=1$, so $b=1$, $U=V$ and $\rho=1$.
+The [positive ray test](MandelbrotArea/RadialSumRotationAxis.lean)
+therefore gives $K_{p,d}(I)=A_p/d$ by
+[kernel_axis](MandelbrotArea/RadialSumRotationProjection.lean).
+Finally [atom](MandelbrotArea/RadialSumRotationAtom.lean) computes
+$\sum_d B(p,d)/d=\zeta(4)/\zeta(2)=\pi^2/15$ for every $p$ by
+[an Euler product](MandelbrotArea/RadialSumRotationEuler.lean).
+
+The same weights cause exact cancellations in every inverse order
+starting with the square. For $j\ge0$ and $F_j(x)=x^{-j-2}$,
+[inverse_support, finitely_many and inverse_square](MandelbrotArea/RadialSumRotationGroup.lean)
+give
+$$
+ G_n(F_j)=0\quad(n>(j+1)(j+1)!),\qquad
+ \sum_n G_n(F_0)=\frac{32\pi}{9}.
+$$
+Here is why the cutoff exists. Write
+$R_j(p,k)=\sum_{U:p(U)=p}[w^k]g_U(w)^{-j-1}$, including the Laurent
+series of the main chart at zero. For $k>0$ the main row equals
+$2^{-k}\binom{k+2j+1}j$. The angular
+[Parseval identity](MandelbrotArea/RadialSumRotationParseval.lean)
+and [inverse_series](MandelbrotArea/RadialSumRotationInverse.lean)
+give
+$$
+ K_{p,d}(F_j)=\frac{-\pi}{j+1}
+ \sum_{k\in\mathbb Z,\ d\mid k} k\,|R_j(p,k)|^2 .
+$$
+Negative $k$ occur only at $p=1$, $-j-1\le k<0$. For the positive
+terms use $k=dt$ and combine all $pd=n$. At each $t>0$, apart from
+the factor $-\pi c(n)t/(j+1)$ the result is
+$$
+ \sum_{\substack{pd=n\\(p,d)=1}}\mu_{\rm ar}(d)|R_j(p,dt)|^2.
+$$
+By [split_row and short_zero](MandelbrotArea/RadialSumRotationCoefficients.lean)
+each nonzero row requires $p=r b$ with $1\le r\le j+1$ and $b$
+squarefree. Hence every active summand has $n=r s$ with $s=bd$
+squarefree. If a prime $\ell>j+1$ divides $n$, it occurs exactly
+once. Moving it between $p$ and $d$ preserves the squared norm since
+$R_j(\ell p,k)=-R_j(p,\ell k)$ for $\ell\nmid p$ by
+[row_toggle](MandelbrotArea/RadialSumRotationFactor.lean).
+The Möbius signs are opposite, so these terms
+[cancel](MandelbrotArea/RadialSumRotationToggle.lean). Otherwise
+$s\mid(j+1)!$, giving the [cutoff](MandelbrotArea/RadialSumRotationSupport.lean).
+
+The finite cutoff concerns $n$ in $G_n(F_j)$. At general $j$ the
+inner series in $t$ still needs evaluation. The main remaining issue
+for the area is to pass from moments to the mass on the ray. No
+uniform cutoff for $I$ follows from these polynomial identities.
+
 ### A single critical orbit calculation with finite polynomial tests
 
 The construction above requires a Taylor inversion for each period.
@@ -1830,6 +1909,67 @@ hold for $|z|<1/64$. Analytic continuation of the cross-multiplied
 identity to $|z|<1/128$ proves the displayed product. The dependence
 on $\xi$ still gives holomorphic traces. Recovering the area requires
 pairing the two factors belonging to the same component.
+
+### Original multipliers at every point of the closed disk
+
+The next evaluation in `TracePair.Chebyshev` uses the actual charts
+$g_U$, including their values at roots of unity. Let $q\ge1$,
+$|z|\le1$, and set
+$$
+ A=4^{-q},\quad C=2^{-q},\quad D=\mathbf1_{2\mid q}\,2^{1-q},
+ \qquad J(t)=\frac{t}{1-t}.
+$$
+For each period $p$ write $u=z^p w$ in the product and sum over
+$w^q=1$. [all and roots_product](MandelbrotArea/RadialSumChebyshevEndpoint.lean)
+and [rates](MandelbrotArea/RadialSumChebyshevRate.lean) give
+$$
+ \boxed{\displaystyle
+ \prod_{p\ge1}\prod_{w^q=1}\prod_{U:p(U)=p}
+   \frac{2+g_U(u)}{2+a_U}
+ =\frac{(1-Az^q)(1-Dz^q)}{1-Cz^q},}
+$$
+$$
+ \frac1q\sum_{p\ge1}\sum_{w^q=1}\sum_{U:p(U)=p}
+   \frac{p\,u\,g'_U(u)}{-2-g_U(u)}
+ =J(Az^q)-J(Cz^q)+J(Dz^q).
+$$
+The logs and rates converge absolutely after grouping by period and
+averaging over the roots. At $z=1$ the product equals $(1+C)(1-D)$.
+For $q=z=1$ the product is $3/2$ and the sum is $-2/3$.
+
+Here is the mechanism behind the finite answers. For $n>0$ put
+$S_{n,q}(c)=\sum_{f_c^n(x)=x}((f_c^n)'(x))^{-q}$.
+The [orbit calculation](MandelbrotArea/RadialSumChebyshevOrbit.lean)
+at $c=-2$ gives
+$$
+ ((f_c^n)'(x))^2(x^2-4)=4^n(x^2-4),\qquad
+ S_{n,q}(-2)=A^n-C^n+D^n.
+$$
+The exceptional fixed point $2$ has multiplier $4^n$. For the odd
+powers the inverse first moment fixes the signed count of the other
+multipliers. The [resolvent formula](MandelbrotArea/RadialSumChebyshevResolution.lean)
+above extends to every $|c|\ge2$, where all multipliers have modulus
+at least $2^n$, including on the boundary. Use
+[primitive_deriv and primitive_series](MandelbrotArea/RadialSumChebyshevLog.lean)
+with [product](MandelbrotArea/RadialSumChebyshevProduct.lean) to write
+the normalized logarithm of the period-$p$ product at $u$ as
+$$
+ \frac1p\sum_{x:\operatorname{per}(x)=p}
+    \log\left(1-\frac{u}{(f_c^p)'(x)}\right).
+$$
+After [projection](MandelbrotArea/RadialSumChebyshevAngular.lean)
+onto multiples of $q$, the coefficient of $z^{qn}$ over all periods
+is $-S_{n,q}(c)/n$. The velocity sum similarly has coefficient
+$S_{n,q}(c)$. To justify reordering even on $|z|=1$, write
+$S_{n,q}(c)=\sum_{p\mid n}S^{\rm exact}_{p,nq/p}(c)$ using only
+exact period $p$ in the smaller trace.
+[divisor_bound](MandelbrotArea/RadialSumChebyshevIndex.lean) bounds
+the sum of the moduli on the right by $2(n+1)(3/4)^n$.
+Now [sum_logs](MandelbrotArea/RadialSumChebyshevTotal.lean) gives the
+product and [rotation_series](MandelbrotArea/RadialSumChebyshevRotations.lean)
+gives the velocity sum. The kernel $(-2-g_U(u))^{-1}$ in this sum
+is holomorphic in $g_U(u)$. Evaluating the corresponding sum for
+$\overline{g_U(u)}$ weighted as in the area quadrature remains open.
 
 ## A finite mean across all Taylor orders
 

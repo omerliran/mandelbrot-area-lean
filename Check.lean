@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryShiftBridgeCore
+import MandelbrotArea.SurgeryShiftBridgeRoom
+import MandelbrotArea.RescaleRetreatFamilies
+import MandelbrotArea.RimReturnGapChronologyGains
+import MandelbrotArea.RimReturnGapDebitSum
+import MandelbrotArea.SurgeryBlocksBounded
+import MandelbrotArea.SurgeryWindowsCoverage
+import MandelbrotArea.SurgeryTwiceCoverage
+import MandelbrotArea.RadialSumChebyshevEndpoint
+import MandelbrotArea.RadialSumRotationGroup
 import MandelbrotArea.RescaleClusterTest
 import MandelbrotArea.RimReturnGapFoldTail
 import MandelbrotArea.SurgeryOneBranchInjection
@@ -131,6 +141,107 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.ShiftBridge.bridge
+#check Periods.Surgery.ShiftBridge.ReturnAt.core
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.pair
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.fast
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.transfer
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.forced
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.spread
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.covers
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.Disks.onto
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.select
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.disks
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.Disks.word
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.Disks.orbit
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.Disks.separated
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.fixed_pair
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.Disks.fixed
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.one_step
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.iterate
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.protect
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.shield_later
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.cap_window
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.Criterion.multiples
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.multiples
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.coverage
+#check Periods.Renorm.Visits.Rescaling.Span.Crowd.large
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.movement
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.reached
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.offset
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.control
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.small
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.multiples
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.coverage
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.advance
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.delay
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.advance_set
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.cutoff
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.shrinking
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.prior
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.prior_ir
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.prior_coverage
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.count
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.counts
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.count_coverage
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.terminal
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.both
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.simultaneous
+#check Periods.Renorm.Visits.Rescaling.Span.Retreat.families
+#check Periods.Ramified.Landing.FullPull.Gap.Chronology.debit
+#check Periods.Ramified.Landing.FullPull.Gap.Chronology.late
+#check Periods.Ramified.Landing.FullPull.Gap.Chronology.truncated
+#check Periods.Ramified.Landing.FullPull.Gap.Chronology.before
+#check Periods.Ramified.Landing.FullPull.Gap.Chronology.local_sum
+#check Periods.Ramified.Landing.FullPull.Gap.Chronology.last
+#check Periods.Ramified.Landing.FullPull.Gap.Chronology.last_coverage
+#check Periods.Ramified.Landing.FullPull.Gap.Chronology.relative
+#check Periods.Ramified.Landing.FullPull.Gap.Chronology.relative_coverage
+#check Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.Spacing.radius
+#check Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.Spacing.interval
+#check Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.Spacing.pair
+#check Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.Spacing.merge
+#check Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.collapse
+#check Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.one
+#check Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.chart
+#check Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.one_sum
+#check Periods.Surgery.Blocks.control
+#check Periods.Surgery.Blocks.derivative
+#check Periods.Surgery.Blocks.forced
+#check Periods.Surgery.Blocks.bounded
+#check Periods.Surgery.Windows.select
+#check Periods.Surgery.Windows.contacts
+#check Periods.Surgery.Windows.many
+#check Periods.Surgery.Windows.coverage
+#check Periods.Surgery.Windows.old
+#check Periods.Surgery.Twice.gap
+#check Periods.Surgery.Twice.old
+#check Periods.Surgery.Twice.coverage
+#check Periods.RadialSum.TracePair.Chebyshev.power
+#check Periods.RadialSum.TracePair.Chebyshev.fast
+#check Periods.RadialSum.TracePair.Chebyshev.formula
+#check Periods.RadialSum.TracePair.Chebyshev.divisor_bound
+#check Periods.RadialSum.TracePair.Chebyshev.rates
+#check Periods.RadialSum.TracePair.Chebyshev.first_endpoint
+#check Periods.RadialSum.TracePair.Chebyshev.product
+#check Periods.RadialSum.TracePair.Chebyshev.sum_logs
+#check Periods.RadialSum.TracePair.Chebyshev.all
+#check Periods.RadialSum.TracePair.Chebyshev.roots_product
+#check Periods.RadialSum.TracePair.Chebyshev.first_product
+#check Periods.RadialSum.TracePair.Rotation.atom
+#check Periods.RadialSum.TracePair.Rotation.rigid
+#check Periods.RadialSum.TracePair.Rotation.kernel_axis
+#check Periods.RadialSum.TracePair.Rotation.absolute
+#check Periods.RadialSum.TracePair.Rotation.group_area
+#check Periods.RadialSum.TracePair.Rotation.group_unweighted
+#check Periods.RadialSum.TracePair.Rotation.inverse_series
+#check Periods.RadialSum.TracePair.Rotation.row_toggle
+#check Periods.RadialSum.TracePair.Rotation.cancel
+#check Periods.RadialSum.TracePair.Rotation.finite
+#check Periods.RadialSum.TracePair.Rotation.group_sum
+#check Periods.RadialSum.TracePair.Rotation.inverse_support
+#check Periods.RadialSum.TracePair.Rotation.finitely_many
+#check Periods.RadialSum.TracePair.Rotation.inverse_square
 #check Periods.Renorm.Visits.Rescaling.Span.Factor.terminal
 #check Periods.Renorm.Visits.Rescaling.Span.Factor.choose
 #check Periods.Renorm.Visits.Rescaling.Span.Factor.remove
@@ -528,6 +639,107 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.ShiftBridge.bridge
+#print axioms Periods.Surgery.ShiftBridge.ReturnAt.core
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.pair
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.fast
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.transfer
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.forced
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.spread
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.covers
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.Disks.onto
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.select
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.disks
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.Disks.word
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.Disks.orbit
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.Disks.separated
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.fixed_pair
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.Disks.fixed
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.one_step
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.iterate
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.protect
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.shield_later
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.cap_window
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.Criterion.multiples
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.multiples
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.coverage
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.large
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.movement
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.reached
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.offset
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.control
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.small
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.multiples
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.coverage
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.advance
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.delay
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.advance_set
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.cutoff
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.shrinking
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.prior
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.prior_ir
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.prior_coverage
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.count
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.counts
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.count_coverage
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.terminal
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.both
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.simultaneous
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Retreat.families
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Chronology.debit
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Chronology.late
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Chronology.truncated
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Chronology.before
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Chronology.local_sum
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Chronology.last
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Chronology.last_coverage
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Chronology.relative
+#print axioms Periods.Ramified.Landing.FullPull.Gap.Chronology.relative_coverage
+#print axioms Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.Spacing.radius
+#print axioms Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.Spacing.interval
+#print axioms Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.Spacing.pair
+#print axioms Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.Spacing.merge
+#print axioms Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.collapse
+#print axioms Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.one
+#print axioms Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.chart
+#print axioms Periods.Ramified.Landing.FullPull.Gap.ProjectionRate.one_sum
+#print axioms Periods.Surgery.Blocks.control
+#print axioms Periods.Surgery.Blocks.derivative
+#print axioms Periods.Surgery.Blocks.forced
+#print axioms Periods.Surgery.Blocks.bounded
+#print axioms Periods.Surgery.Windows.select
+#print axioms Periods.Surgery.Windows.contacts
+#print axioms Periods.Surgery.Windows.many
+#print axioms Periods.Surgery.Windows.coverage
+#print axioms Periods.Surgery.Windows.old
+#print axioms Periods.Surgery.Twice.gap
+#print axioms Periods.Surgery.Twice.old
+#print axioms Periods.Surgery.Twice.coverage
+#print axioms Periods.RadialSum.TracePair.Chebyshev.power
+#print axioms Periods.RadialSum.TracePair.Chebyshev.fast
+#print axioms Periods.RadialSum.TracePair.Chebyshev.formula
+#print axioms Periods.RadialSum.TracePair.Chebyshev.divisor_bound
+#print axioms Periods.RadialSum.TracePair.Chebyshev.rates
+#print axioms Periods.RadialSum.TracePair.Chebyshev.first_endpoint
+#print axioms Periods.RadialSum.TracePair.Chebyshev.product
+#print axioms Periods.RadialSum.TracePair.Chebyshev.sum_logs
+#print axioms Periods.RadialSum.TracePair.Chebyshev.all
+#print axioms Periods.RadialSum.TracePair.Chebyshev.roots_product
+#print axioms Periods.RadialSum.TracePair.Chebyshev.first_product
+#print axioms Periods.RadialSum.TracePair.Rotation.atom
+#print axioms Periods.RadialSum.TracePair.Rotation.rigid
+#print axioms Periods.RadialSum.TracePair.Rotation.kernel_axis
+#print axioms Periods.RadialSum.TracePair.Rotation.absolute
+#print axioms Periods.RadialSum.TracePair.Rotation.group_area
+#print axioms Periods.RadialSum.TracePair.Rotation.group_unweighted
+#print axioms Periods.RadialSum.TracePair.Rotation.inverse_series
+#print axioms Periods.RadialSum.TracePair.Rotation.row_toggle
+#print axioms Periods.RadialSum.TracePair.Rotation.cancel
+#print axioms Periods.RadialSum.TracePair.Rotation.finite
+#print axioms Periods.RadialSum.TracePair.Rotation.group_sum
+#print axioms Periods.RadialSum.TracePair.Rotation.inverse_support
+#print axioms Periods.RadialSum.TracePair.Rotation.finitely_many
+#print axioms Periods.RadialSum.TracePair.Rotation.inverse_square
 #print axioms Periods.Renorm.Visits.Rescaling.Span.Factor.terminal
 #print axioms Periods.Renorm.Visits.Rescaling.Span.Factor.choose
 #print axioms Periods.Renorm.Visits.Rescaling.Span.Factor.remove
