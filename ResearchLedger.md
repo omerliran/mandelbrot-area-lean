@@ -137,6 +137,8 @@ lake env leanchecker -v MandelbrotArea.RadialSumEven
 
 [PR 9](https://github.com/omerliran/mandelbrot-area-lean/pull/9) adds [modulus and shrinkage](MandelbrotArea/ModulusShrinkage.lean). Divergence of the enclosing-curve modulus now suffices to prove a singleton fiber. The parameter argument still needs both modulus divergence and the density bound. For the principal pieces a uniform positive modulus increment at noncentral returns would suffice.
 
+[PR 15](https://github.com/omerliran/mandelbrot-area-lean/pull/15) adds [central cascade return times and univalent transport](MandelbrotArea/PrincipalNestCascade.lean). A uniform aspect ratio greater than one for the critical-value annuli at noncentral returns now suffices under the stated puzzle and recurrence hypotheses. The zero-area result here concerns the intersection of dynamical pieces. A proof of the aspect ratio and transfer to parameter area remain open.
+
 [PR 14](https://github.com/omerliran/mandelbrot-area-lean/pull/14) proves [the holomorphic pullback of winding numbers](MandelbrotArea/PrincipalNestHolomorphicWinding.lean) and removes the pullback winding hypothesis for the two-term recurrence on odd-winding curves. The zero-area conclusion for the intersection of the dynamical pieces still assumes a uniform positive lower bound on the next modulus at noncentral returns. Transferring such bounds to the parameter plane is separate.
 
 [PR 13](https://github.com/omerliran/mandelbrot-area-lean/pull/13) proves [surjectivity on puzzle pieces and the factor-two modulus inequality for odd winding](MandelbrotArea/PrincipalNestWinding.lean). It gives a counterexample for the convex-hull enclosure condition alone. PR 14 supplies the odd winding of the pulled-back curves for the specified family.

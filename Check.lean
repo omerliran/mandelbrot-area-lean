@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PrincipalNestCascade
 import MandelbrotArea.RimReturnGapPowerDiaCrowd
 import MandelbrotArea.RimReturnGapPowerDiaTest
 import MandelbrotArea.QuadWindowSource
@@ -202,6 +203,11 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.cascade_returnTime_gt
+#check Periods.Parapuzzle.cv_modulus_add_prev_le_two_mul_succ_oddWinding
+#check Periods.Parapuzzle.cascade_univalent_cv_modulus_le
+#check Periods.Parapuzzle.cascade_top_modulus_add_prev_le_two_mul_succ
+#check Periods.Parapuzzle.volume_iInter_yoccozPrincipalPiece_eq_zero_of_cv_aspect_ratio
 #check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Diameter.uniform
 #check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Diameter.residues
 #check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Diameter.catalogue
@@ -1137,6 +1143,11 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.cascade_returnTime_gt
+#print axioms Periods.Parapuzzle.cv_modulus_add_prev_le_two_mul_succ_oddWinding
+#print axioms Periods.Parapuzzle.cascade_univalent_cv_modulus_le
+#print axioms Periods.Parapuzzle.cascade_top_modulus_add_prev_le_two_mul_succ
+#print axioms Periods.Parapuzzle.volume_iInter_yoccozPrincipalPiece_eq_zero_of_cv_aspect_ratio
 #print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Diameter.uniform
 #print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Diameter.residues
 #print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Diameter.catalogue
