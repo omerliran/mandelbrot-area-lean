@@ -1,0 +1,125 @@
+{
+  "harness_digest": "sha256:bf1a21d818954f350777172f26c5506d4c6ebaca93bc693ae6dcf9f5460eb282",
+  "checks": [
+    {
+      "source": "IndifferentNull.lean",
+      "ran": {
+        "harness": "sj-harness 0.14.0",
+        "evidence": "sha256:9c5813bd333e801a32855beec28f88de2fda42bf69204645595f5c731369863f",
+        "goal": "goal:cddfe5d382c35e98792bcda5bb04f759128fffc0e4807f2c03d510eaa13b6df4",
+        "proves": "goal",
+        "theorem": "MandelbrotArea.Periods.indifferentNull",
+        "file": "sha256:14fc5ea2fdf47496cf7cfbf8f604b5ab0483f52c9f521e7ac79028aa81b0ec57",
+        "checked_at": "2026-12-18T16:48:45.856Z"
+      },
+      "judge": {
+        "ask": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "reason": "the kernel accepted SJGoal.check",
+        "status": "checked"
+      },
+      "modules": {
+        "SJProof.lean": "sha256:bc88671d112b272e500d9034eae5dbaf190732d6e46502ac73b016609e79bb49",
+        "SJStatement.lean": "sha256:f1a4b1e8e985697d5e2257029835305fd21b831a341783cc634b67dc990f3f41"
+      },
+      "proof": "proof:c7520f5685aa2a265df05f57cab91be4a21a30e4ce5d5b770aeae97054cb2c22"
+    },
+    {
+      "source": "IntegratedComparison.lean",
+      "ran": {
+        "harness": "sj-harness 0.14.0",
+        "evidence": "sha256:7f0ab7087282ddb9cf4348e058d577ebaedac7303ce4d4b4f4313730b16eed1d",
+        "goal": "goal:23fef6bc5b6c1ab806c9e4946d94540d09faed721ccc002c80d90788322e698f",
+        "proves": "goal",
+        "theorem": "MandelbrotArea.integratedComparison",
+        "file": "sha256:c9af7127c9afbec857262800a4ceee6c1925795f35bba927cecdcf4d8129f444",
+        "checked_at": "2026-12-18T16:49:06.168Z"
+      },
+      "judge": {
+        "ask": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "reason": "the kernel accepted SJGoal.check",
+        "status": "checked"
+      },
+      "modules": {
+        "SJProof.lean": "sha256:c07f403b21bfd2a44c80cfaab69fc25dbe695372832bd35bc12b0010a16290ca",
+        "SJStatement.lean": "sha256:38e4d4194f56b58c71d2a21db3cfeacdb6495b08c7c33f3849b063effeea49b6"
+      },
+      "proof": "proof:83245a73b0169d7693f617124f99ab4019f0bb6bafce585a7fb084b621678343"
+    },
+    {
+      "source": "RadialReduction.lean",
+      "ran": {
+        "harness": "sj-harness 0.14.0",
+        "evidence": "sha256:717ac4d10d158137ac13876b28dbd5edd65b21a5a993a73a7dc8299f6c86034b",
+        "goal": "goal:8f63c7d4fab99ba283e81c0c880ad814c85c3c055b2a10c0c47064ad7a1c8156",
+        "proves": "goal",
+        "theorem": "MandelbrotArea.Periods.radialReduction",
+        "file": "sha256:07279d3fb25eabc59c6a896699a08d6f1b0b177febe4b02725eabff470fe51b8",
+        "checked_at": "2026-12-18T16:56:03.606Z"
+      },
+      "judge": {
+        "ask": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "reason": "the kernel accepted SJGoal.check",
+        "status": "checked"
+      },
+      "modules": {
+        "SJProof.lean": "sha256:a493c06835db2b826e9c0a85ff9c25913cc3d17a5c19b10ff9621a050770db2d",
+        "SJStatement.lean": "sha256:acbf18795b8c26a244a2d8233eca92593fa7aa52d097b6732f471902a186ccee"
+      },
+      "fileset": "fileset:1e7be44042ffba9dff0fd33a6697d4cbf22e6b23aa8b75c3b95044770f519d4e"
+    },
+    {
+      "source": "AreaFromRadial.lean",
+      "ran": {
+        "harness": "sj-harness 0.14.0",
+        "evidence": "sha256:d75cba7e514194b134f359b24a7a8b6163dedd5ff30f14965f3643889ae3780b",
+        "goal": "swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e",
+        "proves": "goal",
+        "theorem": "MandelbrotArea.areaFromRadial",
+        "file": "sha256:690cf8fc805358fbd5726e0ad8f61342ae1520b707fb03f876154f6588edb775",
+        "checked_at": "2026-12-18T16:56:57.914Z"
+      },
+      "judge": {
+        "ask": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "reason": "the kernel accepted SJGoal.check",
+        "status": "checked"
+      },
+      "modules": {
+        "SJContext1.lean": "sha256:f3cd622977d1c3d78ca3c20bf540620f9a341482dfc96b4ff95d6a09ffb03ea5",
+        "SJContext2.lean": "sha256:d814f1be6021a1a4ed354ca0c9bc1fc21df2e2af35277af6c138f79af8383aa3",
+        "SJContext3.lean": "sha256:71008b165280263a53d469751801de0a56d4be5e16e4ce906ce525a27f91ee02",
+        "SJParent.lean": "sha256:61323eb1d92443e25221c32b80c718f189ef8f19fa1cf7aa2033e46636bea1ea",
+        "SJPremise1.lean": "sha256:11053e70cb034495f9e61c799ed24bc7b5e7867f33c8efb7981c86af955ecf12",
+        "SJPremise2.lean": "sha256:704b4382d8160a954b89f40b8bc1bb02eaab077342adabc7fee55eb6e65041e3",
+        "SJPremise3.lean": "sha256:6d1594751794766b1958fb43f0cd16c7ccfc1dcf649b1778e757b823e7b467be",
+        "SJProof.lean": "sha256:259b6e968de5844367a7c7608e0c609d1bedb36f65141b6479bad10489c6804d",
+        "SJStatement.lean": "sha256:d51fe6969f586972803b8e04199263ca268fb8a3b3ba05eaefa378cacb4e55a5"
+      },
+      "fileset": "fileset:18d36dcfd55e2a28dac4649a244f50e3790472dc11d98cf6493e11f8502e1c78",
+      "assumes": [
+        "goal:7b60831ca6932ece9398f54c6e23db87263a826d7798162ff042b3a6e4581df1",
+        "goal:f2b186dfc992fabe749fe3ac2ffd49f11141411c16f30ff6913e961fabc28f22",
+        "goal:8f63c7d4fab99ba283e81c0c880ad814c85c3c055b2a10c0c47064ad7a1c8156"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "swarm": "swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e",
+  "formal": {
+    "checker": "lean4",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "pin_entry_index": 1630,
+  "imports": [
+    "Mathlib"
+  ],
+  "context": "namespace MandelbrotArea\n\nnoncomputable def quad (c z : ℂ) := z ^ 2 + c\n\ndef M : Set ℂ := {c | ∃ R : ℝ, ∀ n : ℕ, ‖(quad c)^[n] 0‖ ≤ R}\n\n/-- Finite expressions. Algebraic literals require a proof over the rationals.\nThere are no free variables or constructors for sums over infinite sets or limits. -/\ninductive ClosedForm where\n  | rational (q : ℚ)\n  | algebraic (z : ℂ) (h : IsAlgebraic ℚ z)\n  | pi\n  | add (x y : ClosedForm)\n  | sub (x y : ClosedForm)\n  | mul (x y : ClosedForm)\n  | div (x y : ClosedForm)\n  | pow (x y : ClosedForm)\n  | exp (x : ClosedForm)\n  | log (x : ClosedForm)\n  | sin (x : ClosedForm)\n  | cos (x : ClosedForm)\n  | gamma (x : ClosedForm)\n  | zeta (x : ClosedForm)\n\nnoncomputable def ClosedForm.value : ClosedForm → ℂ\n  | .rational q => q\n  | .algebraic z _ => z\n  | .pi => Real.pi\n  | .add x y => x.value + y.value\n  | .sub x y => x.value - y.value\n  | .mul x y => x.value * y.value\n  | .div x y => x.value / y.value\n  | .pow x y => x.value ^ y.value\n  | .exp x => Complex.exp x.value\n  | .log x => Complex.log x.value\n  | .sin x => Complex.sin x.value\n  | .cos x => Complex.cos x.value\n  | .gamma x => Complex.Gamma x.value\n  | .zeta x => riemannZeta x.value\n\n/-- Powers and logarithms use the principal branch. Exclude singular inputs. -/\ndef ClosedForm.valid : ClosedForm → Prop\n  | .rational _ | .algebraic _ _ | .pi => True\n  | .add x y | .sub x y | .mul x y => x.valid ∧ y.valid\n  | .div x y => x.valid ∧ y.valid ∧ y.value ≠ 0\n  | .pow x y => x.valid ∧ y.valid ∧ x.value ≠ 0\n  | .exp x | .sin x | .cos x => x.valid\n  | .log x => x.valid ∧ x.value ≠ 0\n  | .gamma x => x.valid ∧ ∀ n : ℕ, x.value ≠ -(n : ℂ)\n  | .zeta x => x.valid ∧ x.value ≠ 1\n\nnamespace Periods\nopen Set Filter MeasureTheory\n\n/-- The two entries track the iterate and its derivative in the starting point. -/\nnoncomputable def orbit (c z : ℂ) : ℕ → ℂ × ℂ\n  | 0 => (z, 1)\n  | n+1 =>\n    let u := orbit c z n\n    (quad c u.1, 2 * u.1 * u.2)\n\ndef test (q : ℕ) : Set ℂ :=\n  {c | ∃ z, (orbit c z q).1 = z ∧ ‖(orbit c z q).2‖ < 1}\n\ndef attracting : Set ℂ := ⋃ q, test q\n\ndef exceptional : Set ℂ := M \\ attracting\n\ndef components : Set (Set ℂ) := connectedComponentIn attracting '' attracting\n\n/-- A center is a parameter at which the critical point itself is periodic. -/\ndef IsCenter (a : ℂ) : Prop := ∃ q : ℕ, 0 < q ∧ (quad a)^[q] 0 = 0\n\ndef Ample (c : ℂ) : Prop :=\n  ∃ K : ℝ, 0 < K ∧ ∀ᶠ n : ℕ in atTop, ∃ s : Finset ↑components, s.card = n ∧\n    ∀ U ∈ s, ∃ a ∈ U.val, IsCenter a ∧\n      (dist c a)^2 * Real.pi ≤ K*n*volume.real U.val\n\nnamespace Renorm\n\ndef disk := Metric.ball (0:ℂ) 1\n\nstructure DiskMap (φ : ℂ → ℂ) (U : Set ℂ) : Prop where\n  analytic : AnalyticOnNhd ℂ φ disk\n  bij : BijOn φ disk U\n  openImage : ∀ A, IsOpen A → A ⊆ disk → IsOpen (φ '' A)\n\nstructure QuadraticLike (f : ℂ → ℂ) (U V : Set ℂ) : Prop where\n  open_source : IsOpen U\n  open_target : IsOpen V\n  relatively_compact : IsCompact (closure U)\n  inside : closure U ⊆ V\n  analytic : AnalyticOnNhd ℂ f U\n  maps : MapsTo f U V\n  proper : ∀ K ⊆ V, IsCompact K → IsCompact (U ∩ f ⁻¹' K)\n  degree_two : ∃ φ ψ : ℂ → ℂ, DiskMap φ U ∧ DiskMap ψ V ∧ φ 0 = 0 ∧\n    ∀ z ∈ disk, f (φ z) = ψ (z^2)\n\ndef filled (f : ℂ → ℂ) (U : Set ℂ) :=\n  {x : ℂ | ∀ n : ℕ, f^[n] x ∈ U}\n\n/-- Return index n denotes period n+1. -/\ndef HasReturn (c : ℂ) (n : ℕ) :=\n  ∃ U V, QuadraticLike ((quad c)^[n+1]) U V ∧ 0 ∈ filled ((quad c)^[n+1]) U\n\ndef InfiniteReturns (c : ℂ) := ∃ᶠ n : ℕ in atTop, HasReturn c n\n\nend Renorm\nend Periods\nend MandelbrotArea",
+  "goals": [
+    {
+      "goal": "swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e",
+      "parent": null,
+      "entry_index": 1631,
+      "statement": "MeasureTheory.volume MandelbrotArea.M ≠ ⊤ ∧\n  ∃ e : MandelbrotArea.ClosedForm, e.valid ∧\n    e.value = ((MeasureTheory.volume.real MandelbrotArea.M : ℝ) : ℂ)"
+    },
+    {
+      "goal": "goal:7b60831ca6932ece9398f54c6e23db87263a826d7798162ff042b3a6e4581df1",
+      "parent": "swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e",
+      "entry_index": 1632,
+      "statement": "MeasureTheory.volume MandelbrotArea.Periods.exceptional = 0",
+      "context": "namespace MandelbrotArea.Periods\nopen Filter\n\ndef Indifferent (c : ℂ) : Prop :=\n  ∃ (q : ℕ) (z : ℂ), 0 < q ∧ (quad c)^[q] z = z ∧ ‖deriv ((quad c)^[q]) z‖ = 1\n\n/-- Only nontrivial renormalizations (period at least two) count. -/\ndef NoRenormalization (c : ℂ) : Prop :=\n  ∀ n : ℕ, 0 < n → ¬ Renorm.HasReturn c n\n\ndef CriticalRecurrent (c : ℂ) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ᶠ n : ℕ in atTop, ‖(quad c)^[n] 0‖ < ε\n\nend MandelbrotArea.Periods"
+    },
+    {
+      "goal": "goal:62348d4d1522560d5362aa0f931f47dcd4a29accb300e541b850188e957bd2fd",
+      "parent": "swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e",
+      "entry_index": 1633,
+      "statement": "∀ c : ℂ, MandelbrotArea.Periods.Renorm.InfiniteReturns c →\n  MandelbrotArea.Periods.Ample c"
+    },
+    {
+      "goal": "goal:c54b1e8f1dadc1799da4fe25eb5942057e63624480fc6f0d1a61e322b4f2bda9",
+      "parent": "swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e",
+      "entry_index": 1636,
+      "statement": "(∀ B : ℝ, 1 < B → ∃ A : ℝ, 0 < A ∧ ∀ c : ℂ,\n    MandelbrotArea.Periods.Renorm.InfiniteReturns c →\n    MandelbrotArea.Periods.PrecriticalLandings c A B) ∧\n  MeasureTheory.volume {c : ℂ | MandelbrotArea.Periods.Renorm.InfiniteReturns c} = 0",
+      "context": "namespace MandelbrotArea.Periods\n\n/-- A precritical landing with no earlier visit closer by a factor B. -/\ndef PrecriticalLandings (c : ℂ) (A B : ℝ) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ (z : ℂ) (m : ℕ), 0 < ‖z‖ ∧ ‖z‖ < ε ∧ 0 < m ∧\n    (quad c)^[m] z = 0 ∧ ‖deriv ((quad c)^[m]) z‖ ≤ A ∧\n    ∀ i < m, ‖z‖ ≤ B * ‖(quad c)^[i] z‖\n\nend MandelbrotArea.Periods"
+    },
+    {
+      "goal": "goal:f2b186dfc992fabe749fe3ac2ffd49f11141411c16f30ff6913e961fabc28f22",
+      "parent": "swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e",
+      "entry_index": 1637,
+      "statement": "MandelbrotArea.Periods.RadialConvergence ∧\n  ∃ e : MandelbrotArea.ClosedForm, e.valid ∧\n    HasSum (fun w : {z : ℂ | ‖z‖ = 1} ↦ MandelbrotArea.Periods.scaledRadial w.val) e.value",
+      "context": "namespace MandelbrotArea.Periods\nopen Filter MeasureTheory\nopen scoped Topology\n\ndef layer (q : ℕ) := test q \\ ⋃ i : ℕ, ⋃ _ : i < q, test i\n\nnoncomputable def area (q : ℕ) := volume.real (layer q)\n\nnoncomputable def piece (q : ℕ) (z : ℂ) := (area q : ℂ) * (2*z^q/(1+z^q))\n\nnoncomputable def B (z : ℂ) := ∑' q, piece q z\n\nnoncomputable def scaledRadial (w : ℂ) :=\n  limUnder (𝓝[<] (1:ℝ)) (fun r ↦ ((1-r:ℝ):ℂ) * B (r*w))\n\ndef RadialConvergence : Prop :=\n  (∀ z : ℂ, ‖z‖ < 1 → HasSum (fun q ↦ piece q z) (B z)) ∧\n  (∀ w : ℂ, ‖w‖ = 1 → Tendsto (fun r : ℝ ↦ ((1-r:ℝ):ℂ) * B (r*w))\n    (𝓝[<] (1:ℝ)) (𝓝 (scaledRadial w)))\n\nend MandelbrotArea.Periods"
+    },
+    {
+      "goal": "goal:cddfe5d382c35e98792bcda5bb04f759128fffc0e4807f2c03d510eaa13b6df4",
+      "parent": "goal:7b60831ca6932ece9398f54c6e23db87263a826d7798162ff042b3a6e4581df1",
+      "entry_index": 1634,
+      "statement": "MeasureTheory.volume {c : ℂ | MandelbrotArea.Periods.Indifferent c} = 0"
+    },
+    {
+      "goal": "goal:a0d49b74e80358f3edc8bbe0004f57ad4672489651705192e9b12046f003c199",
+      "parent": "goal:7b60831ca6932ece9398f54c6e23db87263a826d7798162ff042b3a6e4581df1",
+      "entry_index": 1638,
+      "statement": "MeasureTheory.volume {c : ℂ | c ∈ MandelbrotArea.Periods.exceptional ∧\n  MandelbrotArea.Periods.NoRenormalization c ∧ ¬ MandelbrotArea.Periods.Indifferent c ∧\n  ¬ MandelbrotArea.Periods.CriticalRecurrent c} = 0"
+    },
+    {
+      "goal": "goal:4f6cde68a5eb9db734d6522e19f2a065ab3f323d90220783cebcfcb7dd7c6560",
+      "parent": "goal:7b60831ca6932ece9398f54c6e23db87263a826d7798162ff042b3a6e4581df1",
+      "entry_index": 1639,
+      "statement": "MeasureTheory.volume {c : ℂ | c ∈ frontier MandelbrotArea.M ∧\n  MandelbrotArea.Periods.NoRenormalization c ∧ MandelbrotArea.Periods.CriticalRecurrent c ∧\n  ¬ MandelbrotArea.Periods.Indifferent c} = 0"
+    },
+    {
+      "goal": "goal:dbffc095b99bfdb8b2f61a9b8677bbf7e97c0ddcafcfa735d517cf1819b4dfca",
+      "parent": "goal:7b60831ca6932ece9398f54c6e23db87263a826d7798162ff042b3a6e4581df1",
+      "entry_index": 1640,
+      "statement": "MeasureTheory.volume {c : ℂ | c ∈ MandelbrotArea.Periods.exceptional ∧\n    MandelbrotArea.Periods.NoRenormalization c} = 0 →\n  MeasureTheory.volume {c : ℂ | c ∈ MandelbrotArea.Periods.exceptional ∧\n    ¬ MandelbrotArea.Periods.Renorm.InfiniteReturns c} = 0"
+    },
+    {
+      "goal": "goal:718163858b166d04ca57d35ba5414fc5819b59adb922fa22b9495ed87a34cdd5",
+      "parent": "goal:62348d4d1522560d5362aa0f931f47dcd4a29accb300e541b850188e957bd2fd",
+      "entry_index": 1643,
+      "statement": "MandelbrotArea.SplitAnnulus.SplitBound ∧\n  MandelbrotArea.SplitAnnulus.QuasiconformalBound ∧\n  MandelbrotArea.SplitAnnulus.CoverageNull ∧\n  MandelbrotArea.SplitAnnulus.ChartNull ∧\n  MandelbrotArea.SplitAnnulus.WeakObstruction",
+      "context": "namespace MandelbrotArea.SplitAnnulus\nopen Set Filter MeasureTheory\nopen scoped Real\n\ndef band (a b : ℝ) := {z : ℂ | ‖z‖ ∈ Ioo a b}\n\ndef PolarAC (h : ℂ ≃ₜ ℂ) (a b : ℝ) : Prop :=\n  (∀ᵐ s ∂volume.restrict (Ioo a b),\n    AbsolutelyContinuousOnInterval (fun t ↦ h (circleMap 0 s t)) (-π) π) ∧\n  (∀ᵐ t ∂volume.restrict (Ioo (-π) π),\n    AbsolutelyContinuousOnInterval (fun s ↦ h (circleMap 0 s t)) a b)\n\ndef Distortion (h : ℂ ≃ₜ ℂ) (a b : ℝ) (κ : ℂ → ℝ) : Prop :=\n  IntegrableOn κ (band a b) ∧\n  (∀ᵐ z ∂volume.restrict (band a b), 0 ≤ κ z) ∧\n  (∀ᵐ z ∂volume.restrict (band a b),\n    ‖fderiv ℝ h z‖^2 ≤ κ z * |(fderiv ℝ h z).det|)\n\ndef Regular (h : ℂ ≃ₜ ℂ) (a b : ℝ) : Prop :=\n  PolarAC h a b ∧ (∀ᵐ z ∂volume.restrict (band a b), DifferentiableAt ℝ h z)\n\nnoncomputable def weighted (a b : ℝ) (κ : ℂ → ℝ) : ℝ :=\n  ∫ z in band a b, κ z / ‖z‖^2\n\nnoncomputable def buffer (a b : ℝ) : ℝ :=\n  1/(2*Real.log (b/a))^2 + 1/(2*π)^2\n\nnoncomputable def energy (a r R b : ℝ) (κ : ℂ → ℝ) : ℝ :=\n  (1/π)*weighted r R κ + 4*π*buffer a r*weighted a r κ +\n    4*π*buffer R b*weighted R b κ\n\ndef Marked (h : ℂ ≃ₜ ℂ) (x : ℂ) (U : Set ℂ) (r R : ℝ) : Prop :=\n  ‖x‖ ≤ R ∧ MapsTo h (Metric.ball 0 r) U ∧ volume U ≠ ⊤\n\n/-- The first bound includes the C¹ case with no polar AC hypothesis. -/\ndef SplitBound : Prop :=\n  ∀ (h : ℂ ≃ₜ ℂ) (x : ℂ) (U : Set ℂ) (a r R b : ℝ) (κ : ℂ → ℝ),\n    0 < a → a < r → r < R → R < b → Marked h x U r R →\n    (Regular h a b ∨ ContDiff ℝ 1 h) → Distortion h a b κ →\n    π * dist (h x) (h 0)^2 ≤ volume.real U * Real.exp (energy a r R b κ)\n\ndef QuasiconformalBound : Prop :=\n  ∀ (h : ℂ ≃ₜ ℂ) (x : ℂ) (U : Set ℂ) (r R K : ℝ),\n    0 < r → r < R → 1 ≤ K → Marked h x U r R →\n    Regular h (r/2) (2*R) → Distortion h (r/2) (2*R) (fun _ ↦ K) →\n    π * dist (h x) (h 0)^2 ≤ volume.real U *\n      Real.exp ((4*π^2 / Real.log 2 + 4*Real.log 2) * K) * (R/r)^(2*K)\n\ndef Regions (M : Set ℂ) (V : ℕ → Set ℂ) : Prop :=\n  volume M ≠ ⊤ ∧ (∀ i, V i ⊆ M ∧ MeasurableSet (V i)) ∧\n  Pairwise (fun i j ↦ Disjoint (V i) (V j))\n\ndef AtScales (V : ℕ → Set ℂ) (a : ℕ → ℂ) (N : ℕ → ℕ) (c : ℂ) : Prop :=\n  ∃ K : ℝ, 0 < K ∧ ∀ᶠ m in atTop, ∃ s : Finset ℕ, s.card = N m ∧\n    ∀ i ∈ s, π * dist c (a i)^2 ≤ K * N m * volume.real (V i)\n\ndef CoverageNull : Prop :=\n  ∀ (M : Set ℂ) (V : ℕ → Set ℂ) (a : ℕ → ℂ) (N : ℕ → ℕ),\n    Regions M V → Tendsto N atTop atTop →\n    volume {c : ℂ | c ∈ M ∧ AtScales V a N c} = 0\n\ndef Chart (U : Set ℂ) (center c : ℂ) (budget : ℝ) : Prop :=\n  ∃ (h : ℂ ≃ₜ ℂ) (x : ℂ) (a r R b : ℝ) (κ : ℂ → ℝ),\n    0 < a ∧ a < r ∧ r < R ∧ R < b ∧ Marked h x U r R ∧\n    h 0 = center ∧ h x = c ∧ Regular h a b ∧ Distortion h a b κ ∧\n    energy a r R b κ ≤ budget\n\ndef ChartNull : Prop :=\n  ∀ (M : Set ℂ) (V : ℕ → Set ℂ) (a : ℕ → ℂ), Regions M V →\n    volume {c : ℂ | c ∈ M ∧ ∃ (C : ℝ) (i : ℕ → ℕ), Function.Injective i ∧\n      ∀ m : ℕ, Chart (V (i m)) (a (i m)) c (Real.log (m+1) / 2 + C)} = 0\n\n/-- b i bounds the supremum of the weak L¹ level-set expressions. -/\ndef WeakObstruction : Prop :=\n  ∀ L : ℕ, 1 ≤ L → ∃ (f : Fin (2^L) → ℝ → ℝ) (b : Fin (2^L) → ℝ),\n    (∀ i, Measurable (f i) ∧ (∀ x ∈ Icc (0:ℝ) 1, 0 ≤ f i x) ∧\n      ∀ t : ℝ, 0 < t → t * volume.real {x : ℝ | x ∈ Icc (0:ℝ) 1 ∧ t ≤ f i x} ≤ b i) ∧\n    (∑ i, b i) ≤ 2/(L:ℝ) ∧\n    ∀ x ∈ Icc (0:ℝ) 1, ∃ k : ℕ, 1 ≤ k ∧ k ≤ L ∧\n      ∃ s : Finset (Fin (2^L)), s.card = 2^k ∧ ∀ i ∈ s, 1/(2:ℝ)^k ≤ f i x\n\nend MandelbrotArea.SplitAnnulus"
+    },
+    {
+      "goal": "goal:23fef6bc5b6c1ab806c9e4946d94540d09faed721ccc002c80d90788322e698f",
+      "parent": "goal:62348d4d1522560d5362aa0f931f47dcd4a29accb300e541b850188e957bd2fd",
+      "entry_index": 1635,
+      "statement": "∀ (I : Finset ℕ) (P m t a : ℕ → ℝ) (L C y : ℝ),\n  0 < L → 0 ≤ C → (∀ j ∈ I, L ≤ P j) →\n  (∀ j ∈ I, P j * (a j)^2 = 1024 * m j * t j) →\n  (∑ j ∈ I, (m j)^2) ≤ C →\n  (∑ j ∈ I, (t j)^2) + y^2 ≤ 1024^2 →\n  1024 - y ≤ 2048 * (∑ j ∈ I, (a j)^2) →\n  L * (∑ j ∈ I, P j * (a j)^2) ≤ 2^42 * C ∧\n    ∀ (h : ℂ ≃ₜ ℂ) (r A B : ℝ) (W : ℕ → ℂ → ℝ) (x : ℂ) (U : Set ℂ),\n      0 < r → r ≤ 1 → 0 ≤ A → 0 ≤ B →\n      (∀ j ∈ I, MandelbrotArea.Comparison.Profile r (W j) (A * L * (a j)^2)) →\n      MandelbrotArea.Comparison.PolarAC h r →\n      MandelbrotArea.Comparison.ImplicitDistortion h r (fun z ↦ B + ∑ j ∈ I, P j * W j z) →\n      ‖x‖ ≤ 2 → Set.MapsTo h (Metric.ball 0 r) U → MeasureTheory.volume U ≠ ⊤ →\n      dist (h x) (h 0)^2 * Real.pi ≤\n        Real.exp (4 * Real.pi * (1 + 1/Real.pi)^2 / r^2 * (16*Real.pi*B + A*(2^42*C))) *\n          MeasureTheory.volume.real U",
+      "context": "namespace MandelbrotArea.Comparison\nopen Set MeasureTheory\nopen scoped Topology Real\n\ndef annulus (r : ℝ) : Set ℂ := {z | ‖z‖ ∈ Ioo (r/2) 4}\n\ndef Profile (r : ℝ) (W : ℂ → ℝ) (M : ℝ) : Prop :=\n  IntegrableOn W (annulus r) ∧\n  (∀ᵐ z ∂volume.restrict (annulus r), 0 ≤ W z) ∧\n  (∫ z in annulus r, W z) ≤ M\n\ndef PolarAC (h : ℂ ≃ₜ ℂ) (r : ℝ) : Prop :=\n  (∀ᵐ s ∂volume.restrict (Ioo (r/2) 4),\n    AbsolutelyContinuousOnInterval (fun t ↦ h (circleMap 0 s t)) (-π) π) ∧\n  (∀ᵐ t ∂volume.restrict (Ioo (-π) π),\n    AbsolutelyContinuousOnInterval (fun s ↦ h (circleMap 0 s t)) (r/2) 4)\n\ndef ImplicitDistortion (h : ℂ ≃ₜ ℂ) (r : ℝ) (κ : ℂ → ℝ) : Prop :=\n  ∀ᵐ z ∂volume.restrict (annulus r), ∃ (F : ℂ × ℂ → ℂ) (a : ℂ),\n    (∀ᶠ w in 𝓝 z, F (h w,w) = 0) ∧ DifferentiableAt ℝ F (h z,z) ∧\n    HasDerivAt (fun t ↦ F (t,z)) a (h z) ∧ a ≠ 0 ∧\n    let T := fderiv ℝ (fun w ↦ F (h z,w)) z\n    ‖T‖^2 ≤ κ z * |T.det|\n\nend MandelbrotArea.Comparison"
+    },
+    {
+      "goal": "goal:8f63c7d4fab99ba283e81c0c880ad814c85c3c055b2a10c0c47064ad7a1c8156",
+      "parent": "goal:f2b186dfc992fabe749fe3ac2ffd49f11141411c16f30ff6913e961fabc28f22",
+      "entry_index": 1644,
+      "statement": "MeasureTheory.volume MandelbrotArea.M ≠ ⊤ ∧\n  MandelbrotArea.Periods.RadialConvergence ∧\n  MeasureTheory.volume.real MandelbrotArea.Periods.attracting =\n    MeasureTheory.volume.real MandelbrotArea.M -\n      MeasureTheory.volume.real MandelbrotArea.Periods.exceptional ∧\n  HasSum (fun w : {z : ℂ | ‖z‖ = 1} ↦ MandelbrotArea.Periods.scaledRadial w.val)\n    (-2 * (MeasureTheory.volume.real MandelbrotArea.Periods.attracting : ℂ))"
+    }
+  ]
+}
