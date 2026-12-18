@@ -89,7 +89,7 @@ public lemma Attached.value (h : Attached c x z q L δ) :
   obtain ⟨_,_,_,v,b⟩ := h
   exact b _ v
 
-public lemma Attached.transfer (h : Attached c x z q L δ) (g : Guided c n k L η)
+public lemma Attached.transfer (h : Attached c x z q L δ) (g : Base c k L)
     (j : i ≤ k) (l : i < q) (a : δ < ‖dyn c i‖)
     (b : dist (critical i c) x ≤ δ*L^2/1024)
     (u : dist ((quad c)^[q-i] z) c < L^2/128) :
@@ -108,7 +108,7 @@ public lemma Attached.transfer (h : Attached c x z q L δ) (g : Guided c n k L �
       ((L^2/128)*‖deriv ((quad c)^[i]) c‖/4) := by
     rw [mem_ball,← critical_eq,(state c c i).2.deriv]
     exact H
-  have N := (Rotor.clear g).injective j
+  have N := g.clear.injective j
   have O : L^2/128 < L^2/4 := by linarith only [sq_pos_of_pos g.pos]
   obtain ⟨v,G,F⟩ := koebe_quarter' ((iterate_entire c i).mono (subset_univ _))
     (N.mono (ball_subset_ball O.le)) R

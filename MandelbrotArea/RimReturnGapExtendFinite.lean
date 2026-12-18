@@ -67,19 +67,19 @@ variable {r₀ d₀ : ℝ} {V U : Set ℂ}
 public theorem not_rich (s : 1 ≤ T) (p : 0 < κ)
     (q : 32768*κ ≤ 1) (v : 1024*κ*(T+1) ≤ 1) (r : 0 < R) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 ∧
-      ∀ {c : ℂ} {n k : ℕ} {L η ξ μ : ℝ}, Guided c n k L η →
+      ∀ {c : ℂ} {k : ℕ} {L ξ μ : ℝ}, Base c k L →
         InfiniteReturns c → R ≤ μ → μ ≤ T → ξ+2*μ ≤ T →
           ¬ Rich c k L κ 0 ξ μ θ := by
-  obtain ⟨M,B⟩ := label_ceiling p (by linarith only [q])
+  obtain ⟨M,B⟩ := Base.label_ceiling p (by linarith only [q])
   have G (m b : ℕ) (h : M ≤ m+b) (R : ℝ) (r : 0 < R) :
       ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 ∧
-        ∀ {c : ℂ} {n k : ℕ} {L η ξ μ : ℝ}, Guided c n k L η →
+        ∀ {c : ℂ} {k : ℕ} {L ξ μ : ℝ}, Base c k L →
           InfiniteReturns c → R ≤ μ → μ ≤ T → ξ+2*μ ≤ T →
             ¬ Rich c k L κ b ξ μ θ := by
     induction m generalizing b R with
     | zero =>
       refine ⟨1,one_pos,le_rfl,?_⟩
-      intro c n k L η ξ μ H S _ _ _ N
+      intro c k L ξ μ H S _ _ _ N
       obtain ⟨_,_,_,I,u,P⟩ := N 1 ⟨le_rfl,by norm_num⟩
       have := B H S (I:=I) (fun i a ↦ (P i a).2)
       omega
@@ -88,7 +88,7 @@ public theorem not_rich (s : 1 ≤ T) (p : 0 < κ)
       obtain ⟨δ,a,l,Q⟩ := ih (b+1) (by omega) (d/1024/256) (by positivity)
       obtain ⟨θ,x,y,K⟩ := descend_interval s p q v r t z a l
       refine ⟨θ,x,y,?_⟩
-      intro c n k L η ξ μ H S w o g N
+      intro c k L ξ μ H S w o g N
       rcases K H S w o g N with U|⟨j,V,U⟩
       · exact P H S w o g U
       exact Q H S le_rfl (by linarith only [z,s]) V U
@@ -117,7 +117,7 @@ public theorem not_net (s : 1 ≤ T) :
     apply le_of_mul_le_mul_right _ (sq_pos_of_pos P)
     unfold K
     linarith only [G,pow_le_pow_left₀ (by linarith only [P,u] : 0 ≤ r) e 2]
-  apply F H S D (by linarith only [D,O]) O
+  apply F (Base.of_guided H) S D (by linarith only [D,O]) O
   intro t w
   rw [zero_add,mul_assoc,G]
   obtain ⟨j,h,V⟩ := N t w

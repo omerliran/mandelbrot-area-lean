@@ -67,12 +67,12 @@ variable {r₀ d₀ : ℝ} {V U : Set ℂ}
 public theorem band (T : ℝ) (r : 0 < R) (p : 0 < κ) (q : κ < 1)
     (a : 0 < α) (b : 16*α ≤ 1) (g : 0 < ρ) (u : ρ ≤ 1) (e : 0 < ε) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 ∧
-      ∀ {c : ℂ} {n k l : ℕ} {L η τ μ ξ : ℝ}, Guided c n k L η →
+      ∀ {c : ℂ} {k l : ℕ} {L τ μ ξ : ℝ}, Base c k L →
         InfiniteReturns c → R ≤ μ → τ+2*μ ≤ T → ξ ∈ Icc (1:ℝ) 2 →
         (∀ t ∈ Icc (1:ℝ) 2, |t-ξ| ≤ ρ → Fixed c k L κ l α θ ((τ+t*μ)*L^2)) →
           Regular c k L κ l T α ε := by
   classical
-  obtain ⟨M,V⟩ := label_ceiling p q
+  obtain ⟨M,V⟩ := Base.label_ceiling p q
   obtain ⟨N,W⟩ := many_small e
   obtain ⟨J,H⟩ := group (T+1) (show 0 < α/32 by positivity) M N
   obtain ⟨d,t,G⟩ := grid g u J
@@ -84,7 +84,7 @@ public theorem band (T : ℝ) (r : 0 < R) (p : 0 < κ) (q : κ < 1)
   have v : θ ≤ δ := (min_le_right _ _).trans (min_le_left _ _)
   have v' : θ ≤ d*R/16 := (min_le_right _ _).trans (min_le_right _ _)
   refine ⟨θ,R',h,?_⟩
-  intro c n k l L η τ μ ξ A B o' C m U
+  intro c k l L τ μ ξ A B o' C m U
   have P := A.pos
   have r₀ := r
   obtain ⟨F,Z,D⟩ := G ξ m

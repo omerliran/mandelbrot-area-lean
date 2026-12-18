@@ -437,3 +437,111 @@ The [center estimate](MandelbrotArea/LocalCubicRateEnclosure.lean)
 bounds $|a-c|J(a)$ uniformly. Existence of the required surrounding
 sets with delayed returns is open for general infinitely renormalizable
 parameters.
+
+## One disk for all iterates in an attracting component
+
+Use $f(z)=z^2+x$, $X_j=f^j(0)$ and $D_i=(f^i)'(x)$. Suppose $x$
+has an attracting cycle of exact period $h$. Choose the point $p$
+on it approached by $X_{kh}$, and write $\lambda=|(f^h)'(p)|$.
+For any $i,k\ge0$, [Laps.distortion](MandelbrotArea/LocalCubicLapDistortion.lean)
+gives
+$$
+  \left(\frac{1-\lambda}{1+\lambda}\right)^2
+       \lambda^k |D_i|
+  \le |D_{i+kh}|
+  \le \left(\frac{1+\lambda}{1-\lambda}\right)^2
+       \lambda^k |D_i|.
+$$
+The error factor is independent of both indices. The analogous
+[orbit estimate](MandelbrotArea/LocalCubicLapOrbit.lean) for $i>0$
+is
+$$
+  (1-\lambda)^2 |X_{i+kh}|\le (1+\lambda)^2 |X_{i+\ell h}|
+       \qquad(k,\ell\ge 0).
+$$
+Also [Laps.separation](MandelbrotArea/LocalCubicLapShield.lean) gives
+$$
+  (1-\lambda)^2 |X_{kh}|^2 \le 144\lambda |x-y|
+    \quad\text{if } f^j(y)=0 \text{ for any }j\ge0 .
+$$
+In particular $\rho_n(x)$ may be taken at arbitrarily large depths
+on the right, independently of $k$.
+
+### Why the error does not accumulate
+
+Use the [basin charts](MandelbrotArea/BasinLimit.lean) with source
+coordinate $w$ for $p$. For each $s$ slightly larger than $\lambda$
+we can arrange $2|w|\le s(1+|w|^2)$. The critical value chart $T$
+satisfies $T(0)=x$ and $T(w^2)=f(p)$. The first return in this
+coordinate takes the form $F(z)=g(z)^2$, where $g$ is an injective
+self-map of the unit disk with $g(w^2)=w$. For nonzero multiplier use
+$$
+    W=\left\{z\in\mathbb D:
+       \left|\frac{w^2-z}{1-\overline{w^2}z}\right|<|w|\right\}.
+$$
+Schwarz-Pick sends $W$ under $g$ into the pseudohyperbolic disk
+centered at $w$ of radius $|w|$. The latter contains
+[no pair of opposite points](MandelbrotArea/LocalCubicLapDisk.lean).
+Thus $F$ is injective on $W$ and carries $W$ into itself. Each
+$f^i\circ T$ is injective on $W$ by [induction](MandelbrotArea/LocalCubicLapWindow.lean)
+through full laps, using the existing orbit charts for the last
+partial lap.
+
+Parametrize $W$ by $z\mapsto (w^2-wz)/(1-\overline{w^2}wz)$ and
+compose with $T$ to obtain [a chart](MandelbrotArea/LocalCubicLapChart.lean)
+$G$ with $G(0)=f(p)$ and $G(w)=x$. At zero the derivatives of
+$f^{i+kh}\circ G$ and $f^i\circ G$ differ by the exact multiplier
+power. Compare both derivatives [at $w$](MandelbrotArea/LocalCubicLapTransport.lean)
+by Koebe distortion. The total factor is
+$((1+|w|)/(1-|w|))^4\le((1+s)/(1-s))^2$. Let $s$ decrease to
+$\lambda$. For the orbit estimate use the same chart and the
+omitted value zero. At zero multiplier the critical point is periodic
+and the formulas follow directly.
+
+Finally $B(0,|w|/3)\subset W$, so the quarter theorem gives a
+[precritical-free disk](MandelbrotArea/LocalCubicLapRound.lean) of
+radius $|w||T'(0)|/12$ at $x$. Use
+$|F^k(0)|\le3|w|^2$, $1-|F^k(0)|^2\ge1-s$ and the growth bound for
+$|T(F^k(0))-T(0)|=|X_{kh}|^2$. This gives the separation estimate.
+
+### The center detected by a small derivative
+
+Suppose $p=n+1$, $q$ is a positive integer, $c$ has no attracting
+cycle and $x$ satisfies
+$$
+\begin{aligned}
+16|X_p|&\le |X_i| &&(0<i,\ qi<p),\\
+4096q^3 512^{16q}|D_p(x)|&<1.
+\end{aligned}
+$$
+For the distance $d_n(x)$ to the nearest center through period $p$,
+[Laps.distance](MandelbrotArea/LocalCubicLapDetect.lean) proves
+$$
+ d_n(x)^q\le4096 q^3 (32|x-c|)^q |D_p(x)|.
+$$
+When $X_p\ne 0$ we can say more. The parameter $x$ belongs to a
+component with center $a$, period $h\le p$ and multiplier modulus
+$\lambda<1/512$. Let $r=1+((p-1)\bmod h)$, the least positive
+representative of $p$ modulo $h$. Then
+$$
+ p\le qr,\qquad
+ \lambda^q \le 4096 q^3 |D_p(x)|,\qquad |x-a|\le32\lambda|x-c|.
+$$
+Indeed the earlier derivative floor [off deep cores](MandelbrotArea/LocalCubicRateDelayed.lean)
+forces such a small multiplier. The [first lap comparison](MandelbrotArea/LocalCubicLapReturn.lean)
+gives $|X_r|\le2|X_p|$, hence [the residue constraint](MandelbrotArea/LocalCubicLapPeriod.lean).
+The [normalized bound](MandelbrotArea/LocalCubicLapPower.lean) applies
+with $\theta=\lambda^{1/h}$ when $\lambda>0$, since any other
+attracting marking lies on the same cycle. Finally, apply growth to
+the inverse multiplier chart.
+
+For $q=2$, [Laps.twice](MandelbrotArea/LocalCubicLapTwice.lean)
+gives $p=kh$ with $k\in\{1,2\}$, and
+$$
+ \tfrac14\lambda^k\le |D_p(x)|\le4\lambda^k,\qquad
+ |x-a|^k\le4|D_p(x)|(32|x-c|)^k .
+$$
+An odd $p$ therefore forces the full period. The description of
+small derivatives concerns parameters in the attracting locus.
+Coverage still needs control as those components approach the
+infinitely renormalizable parameter.

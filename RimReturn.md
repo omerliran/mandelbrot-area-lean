@@ -1364,8 +1364,9 @@ $|P_h-P_n|\le Ar$.
 apply the alternative under failure of coverage and a fixed gain
 $(1+\gamma)d_{k(n+1)-1}\le d_{n-1}$, at every sufficiently late
 shielded $n$. One may require $m(h+1)\le n+1$ in both conclusions
-for any fixed $m$. Ruling out both possibilities for the required
-returns remains open.
+for any fixed $m$. For infinitely renormalizable parameters, the [projection
+gap](#application-to-reflected-derivatives) now rules out the second
+possibility with a suitable choice of $d,\epsilon$.
 
 ## Signed derivative sums at the contact angles
 
@@ -1732,6 +1733,81 @@ By [`entry`](MandelbrotArea/RimReturnGapFactorEntry.lean) the first
 entrance at that radius has $D_iL$ bounded below by a positive
 constant. Thus the [suffix starting at $Y_i$](MandelbrotArea/RimReturnGapFactorMarked.lean)
 has a bounded derivative and satisfies the chosen comparison factor.
+
+## Uniform holes in the finite critical orbit
+
+These estimates hold for every complex `InfiniteReturns c`.
+Write $r=|P_n|$ and suppose $r^2\le B\rho_n$ with $B\ge1$.
+This is the shielding hypothesis. Fix $T\ge1$.
+
+* For every $R>0$ there is $\epsilon>0$ depending only on $B,T,R$
+  such that for every $|x|\le Tr$, some $Rr\le d\le2Rr$ satisfies
+  $
+     \big||P_j-x|-d\big|>\epsilon r\quad (j\le n).
+  $
+  See [`Gap.RigidReturn.Sweep.hole`](MandelbrotArea/RimReturnGapSweepHole.lean).
+  [`Sweep.empty`](MandelbrotArea/RimReturnGapSweepEmpty.lean)
+  gives the underlying result for any real-valued $1$-Lipschitz test.
+* For every $\delta>0$ there is a finite $M=M(B,T,\delta)$ such
+  that [`Sweep.count`](MandelbrotArea/RimReturnGapSweepHole.lean) gives
+  $
+     \#\{j\le n: |P_j|\le Tr,\ D_{j+1}\ge\delta\}\le M.
+  $
+  Both statements concern all shielded samples. The count leaves
+  open the possibility of many visits with small $D_{j+1}$.
+
+### Why the holes exist
+
+[`Extension.Base`](MandelbrotArea/RimReturnGapExtendBase.lean) keeps
+three properties with $L=\alpha(B)r$. We have $L>0$, $|P_i|\ge L$
+through time $n$, and $f^n$ is injective on $B(c,L^2/4)$ where each
+$f^i$, $i\le n$, omits zero. The [shorter label bound](MandelbrotArea/RimReturnGapExtendSpacing.lean)
+uses the later of two precritical depths to separate the associated
+roots. These hypotheses suffice for `Extension.circle` and
+`Extension.not_rich`. Thus for any fixed $T\ge1$ and $0<\beta\le1$,
+[`Sweep.no_disk`](MandelbrotArea/RimReturnGapSweepDisk.lean)
+gives a uniform $\theta>0$ with
+$
+  \sup_{|z-x|\le\beta L^2/32}|f^q(z)-z|>\theta L^2,\qquad
+    1\le q\le n+1,\quad L^2\le|x-c|\le TL^2 .
+$
+Otherwise the argument around nearby circles would give an
+interval of forbidden weak critical radii.
+
+* To exclude a dense Lipschitz projection of weak visits, repeat
+  the label descent retaining the [planar position](MandelbrotArea/RimReturnGapSweepPoint.lean).
+  Track each $z$ with $L\le|z|\le TL$ through the target $f(z)$.
+  Within a small cluster, separated test values imply separation of
+  $z,w$ and hence of $f(z),f(w)$ since $|z+w|\ge L$.
+  [Interpolation](MandelbrotArea/RimReturnGapSweepBand.lean)
+  contradicts `no_disk` if a whole subinterval has regular patches.
+  [`Sweep.sparse`](MandelbrotArea/RimReturnGapSweepSparse.lean)
+  follows by exhausting all the shorter labels.
+* For the strong visits $j<n$ use the family of maps $f^{j+1}$
+  on $B(c,L^2/64)$. Their images for $|P_j|\le TL$ lie in the
+  disk $B(c,2T^2L^2)$ up to the boundary. If two such maps are
+  uniformly close on the smaller central disk, the
+  [quarter theorem](MandelbrotArea/RimReturnGapSweepSeparate.lean)
+  for the first, with derivative at least $\delta$, contradicts
+  `no_disk` for their time difference. The [finite sampling bound](MandelbrotArea/RimReturnGapSweepCompact.lean)
+  therefore proves [`Sweep.strong`](MandelbrotArea/RimReturnGapSweepStrong.lean).
+  Remove the finitely many strong test values from the gap for the
+  weak ones to obtain `Sweep.empty`.
+
+### Application to reflected derivatives
+
+The second alternative in
+[the contact estimate](#a-single-large-term-or-small-derivatives-throughout-an-annulus)
+is now excluded at suitable fixed $d,\epsilon$. Indeed
+[`Sweep.shielded`](MandelbrotArea/RimReturnGapSweepShielded.lean)
+applies the weak projection gap to $z\mapsto|z-P_n|$.
+Consequently [`Sweep.large`](MandelbrotArea/RimReturnGapSweepSingle.lean)
+gives a single large reflected term whenever $j<n$ and $|P_j|\le Cr$,
+with constants depending only on $B,C$. Under failure of coverage
+and the fixed cumulative gain described there, `Sweep.single` gives
+such a term even with $m(h+1)\le n+1$ for any prescribed $m$.
+The individual term has yet to be excluded or used to produce
+the required parameter estimates.
 
 ## Other inverse estimates
 

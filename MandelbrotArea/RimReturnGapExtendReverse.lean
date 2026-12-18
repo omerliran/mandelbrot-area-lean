@@ -70,7 +70,7 @@ variable {r₀ d₀ : ℝ} {V U : Set ℂ}
 
 public theorem reverse (T : ℝ) (d : 0 < δ) (u : δ ≤ 1) (a : 0 < α) (e : α ≤ 1) :
     ∃ ε : ℝ, 0 < ε ∧
-      ∀ {c : ℂ} {n k b : ℕ} {L κ η : ℝ}, Guided c n k L η →
+      ∀ {c : ℂ} {k b : ℕ} {L κ : ℝ}, Base c k L →
         Regular c k L κ b T α ε →
         ∃ ξ : ℝ, ξ+2*(α/256) ≤ T ∧ Rich c k L κ (b+1) ξ (α/256) δ := by
   obtain ⟨θ,t,C⟩ := circle T d u (show 0 < α/64 by positivity)
@@ -79,7 +79,7 @@ public theorem reverse (T : ℝ) (d : 0 < δ) (u : δ ≤ 1) (a : 0 < α) (e : �
   have v : ε ≤ α/256 := min_le_right _ _
   have w : ε ≤ θ := min_le_left _ _
   refine ⟨ε,p,?_⟩
-  rintro c n k b L κ η H ⟨q,x,P,X,D,A⟩
+  rintro c k b L κ H ⟨q,x,P,X,D,A⟩
   have P₀ := sq_pos_of_pos H.pos
   have V : L^2 ≤ dist x c := by
     obtain ⟨i,m,_,rfl,Y,G,_⟩ := P.point

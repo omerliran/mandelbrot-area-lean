@@ -3085,6 +3085,38 @@ This still requires a fixed gain at the late bounded-derivative time.
 Neither the early second index nor the later expanding return
 has yet been ruled out in general.
 
+## Isolation and expansion up to nearly twice the second time
+
+[`ProductLeap.alternative`](MandelbrotArea/SurgeryProductLeapAlternative.lean)
+retains the preceding conclusions and adds the following data
+in the later case. Fix $B\ge32$. Write $r=j+1$ and $N=n+1$.
+
+* $|P_j|$ is minimal through $j$. If $k+1\le r-N/(2q)$ then
+  $B|P_j|<|P_k|$.
+* Every $k\le n$ with $k+1\le2r-N/q$ and $|P_k|\le B|P_j|$
+  satisfies $E_k>B$.
+* There is an inverse of $f_c^j$ through $c$ over the disk about
+  $P_j$ of radius $16B^2|P_j|$. For $d=4B|P_j|/|D_j|$,
+  $f_c^j$ is injective on $B(c,Bd)$ and has a zero in $B(c,d/B)$.
+  This isolates the zero against **all** other roots up to depth $j$.
+
+The [selection](MandelbrotArea/SurgeryProductLeapScan.lean) applies
+to every candidate second time at a sufficiently late gain.
+First take the minimum through the candidate. An earlier comparable
+value directly shortens the length. A comparable return with
+bounded derivative up to almost twice the length can be halved.
+Each step shortens the length by at least $N/(2q)$.
+At the final minimum, increase both thresholds in advance.
+Then the large derivatives of all earlier comparable values imply
+the [inverse estimate](MandelbrotArea/SurgeryProductLeapInverse.lean)
+by the product test near zero. Feed this into the expanding copy
+lemma with a larger initial univalence disk.
+
+Large dynamical separation at $j$ does not by itself imply a
+parameter gain at $j$. The outstanding issue is to control the
+composition after this expanding return or eliminate it from the
+product test.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

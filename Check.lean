@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumInnerLimit
+import MandelbrotArea.LocalCubicLapTwice
+import MandelbrotArea.SurgeryProductLeapAlternative
+import MandelbrotArea.RimReturnGapSweepHole
+import MandelbrotArea.RimReturnGapSweepSingle
+import MandelbrotArea.RadialSumForwardLimit
+import MandelbrotArea.RadialSumJumpSignal
 import MandelbrotArea.RimReturnGapFactorUniform
 import MandelbrotArea.LocalCubicRateCoverage
 import MandelbrotArea.SurgeryProductPathGains
@@ -166,6 +173,64 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.TracePair.Inner.core_bound
+#check Periods.RadialSum.TracePair.Inner.core_limit
+#check Periods.RadialSum.TracePair.Inner.normalized_limit
+#check Periods.RadialSum.TracePair.Inner.sample_limit
+#check Periods.Renorm.Visits.LocalCubic.Laps.move
+#check Periods.Renorm.Visits.LocalCubic.Laps.laps
+#check Periods.Renorm.Visits.LocalCubic.Laps.close
+#check Periods.Renorm.Visits.LocalCubic.Laps.first
+#check Periods.Renorm.Visits.LocalCubic.Laps.residue
+#check Periods.Renorm.Visits.LocalCubic.Laps.count
+#check Periods.Renorm.Visits.LocalCubic.Laps.two
+#check Periods.Renorm.Visits.LocalCubic.Laps.no_pair
+#check Periods.Renorm.Visits.LocalCubic.Laps.advance
+#check Periods.Renorm.Visits.LocalCubic.Laps.injective
+#check Periods.Renorm.Visits.LocalCubic.Laps.chart
+#check Periods.Renorm.Visits.LocalCubic.Laps.transport
+#check Periods.Renorm.Visits.LocalCubic.Laps.period_weight
+#check Periods.Renorm.Visits.LocalCubic.Laps.pull_bound
+#check Periods.Renorm.Visits.LocalCubic.Laps.distortion
+#check Periods.Renorm.Visits.LocalCubic.Laps.round
+#check Periods.Renorm.Visits.LocalCubic.Laps.omit_root
+#check Periods.Renorm.Visits.LocalCubic.Laps.avoid
+#check Periods.Renorm.Visits.LocalCubic.Laps.all_laps
+#check Periods.Renorm.Visits.LocalCubic.Laps.separation
+#check Periods.Renorm.Visits.LocalCubic.Laps.shielded
+#check Periods.Renorm.Visits.LocalCubic.Laps.values
+#check Periods.Renorm.Visits.LocalCubic.Laps.orbit
+#check Periods.Renorm.Visits.LocalCubic.Laps.orbit_laps
+#check Periods.Renorm.Visits.LocalCubic.Laps.power
+#check Periods.Renorm.Visits.LocalCubic.Laps.depth
+#check Periods.Renorm.Visits.LocalCubic.Laps.core
+#check Periods.Renorm.Visits.LocalCubic.Laps.nearby
+#check Periods.Renorm.Visits.LocalCubic.Laps.detect
+#check Periods.Renorm.Visits.LocalCubic.Laps.distance
+#check Periods.Renorm.Visits.LocalCubic.Laps.full
+#check Periods.Renorm.Visits.LocalCubic.Laps.twice
+#check Periods.Surgery.ProductLeap.inverse
+#check Periods.Surgery.ProductLeap.branch
+#check Periods.Surgery.ProductLeap.step
+#check Periods.Surgery.ProductLeap.scan
+#check Periods.Surgery.ProductLeap.record
+#check Periods.Surgery.ProductLeap.transfer
+#check Periods.Surgery.ProductLeap.alternative
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Extension.Base
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.no_disk
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.empty
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.large
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.single
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.coverage
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.count
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.hole
+#check Periods.RadialSum.TracePair.Forward.inner_limit
+#check Periods.RadialSum.TracePair.Jump.marked_sum
+#check Periods.RadialSum.TracePair.Jump.exact_jump
+#check Periods.RadialSum.TracePair.Jump.log_over_total
+#check Periods.RadialSum.TracePair.Jump.ordinary_total
+#check Periods.RadialSum.TracePair.Jump.log_over_exact
+#check Periods.RadialSum.TracePair.Jump.ordinary_limit
 #check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.entry
 #check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.thin
 #check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.absent
@@ -924,6 +989,64 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.TracePair.Inner.core_bound
+#print axioms Periods.RadialSum.TracePair.Inner.core_limit
+#print axioms Periods.RadialSum.TracePair.Inner.normalized_limit
+#print axioms Periods.RadialSum.TracePair.Inner.sample_limit
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.move
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.laps
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.close
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.first
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.residue
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.count
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.two
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.no_pair
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.advance
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.injective
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.chart
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.transport
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.period_weight
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.pull_bound
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.distortion
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.round
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.omit_root
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.avoid
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.all_laps
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.separation
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.shielded
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.values
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.orbit
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.orbit_laps
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.power
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.depth
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.core
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.nearby
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.detect
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.distance
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.full
+#print axioms Periods.Renorm.Visits.LocalCubic.Laps.twice
+#print axioms Periods.Surgery.ProductLeap.inverse
+#print axioms Periods.Surgery.ProductLeap.branch
+#print axioms Periods.Surgery.ProductLeap.step
+#print axioms Periods.Surgery.ProductLeap.scan
+#print axioms Periods.Surgery.ProductLeap.record
+#print axioms Periods.Surgery.ProductLeap.transfer
+#print axioms Periods.Surgery.ProductLeap.alternative
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Extension.Base
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.no_disk
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.empty
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.large
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.single
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.coverage
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.count
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.hole
+#print axioms Periods.RadialSum.TracePair.Forward.inner_limit
+#print axioms Periods.RadialSum.TracePair.Jump.marked_sum
+#print axioms Periods.RadialSum.TracePair.Jump.exact_jump
+#print axioms Periods.RadialSum.TracePair.Jump.log_over_total
+#print axioms Periods.RadialSum.TracePair.Jump.ordinary_total
+#print axioms Periods.RadialSum.TracePair.Jump.log_over_exact
+#print axioms Periods.RadialSum.TracePair.Jump.ordinary_limit
 #print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.entry
 #print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.thin
 #print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Factor.absent

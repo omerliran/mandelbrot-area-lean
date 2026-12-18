@@ -1018,6 +1018,145 @@ $$
 The sum on the right is also covered by the finite forward difference
 rule given earlier.
 
+### The inner coefficient at the prime threshold
+
+For a prime $q$, all $k,d>0$ and $j+1<2q$, the
+[prime_link and doublet](MandelbrotArea/RadialSumForwardPrime.lean)
+identities restrict the active pairs $(r,s)$ in $C_{j,qd}(k)$ to
+$(q,q),(q,d),(d,q)$. Indeed $q\mid rs$, so at least one index
+is $q$. The other is a multiple of $d$ dividing $qd$.
+
+Put $B_q=\binom{3q-1}{q-1}$ and $Z_q=Z(q,1)=2^q-(3/2)^q$.
+The [first pair](MandelbrotArea/RadialSumForwardHead.lean)
+is
+$$
+ C_{q-1,q}(1)=Z_q^2-2\left(1-(3/4)^q\right)B_q.
+$$
+The remaining pairs with $dk>1$ satisfy
+[remainder_bound](MandelbrotArea/RadialSumForwardRemainder.lean)
+$$
+ |C_{q-1,qd}(k)|\le 2^d(20 q)6^q.
+$$
+This uses $0<Z(q,dk)\le(3/2)^q$ and the chart estimate
+$|S_{q-1}(d,qdk)|\le 2^d(5q)4^q$.
+At the prime radius the factor $q^{-4dk}$ makes the remainder
+summable. The [polar contribution](MandelbrotArea/RadialSumForwardPolar.lean)
+appears only at $d=1$.
+[Exact_response](MandelbrotArea/RadialSumForwardResponse.lean) gives
+$$
+ T_q(X^{-q-1})=-\frac{30q}\pi\left[
+ c(q)\left(4^q q^4+q^{-4} C_{q-1,q}(1)\right)+E_q\right],
+ \qquad |E_q|\le 40q^2 6^q.
+$$
+Since $B_{q+1}\ge(25/4)B_q$ for $q\ge10$ by
+[growth_step](MandelbrotArea/RadialSumForwardChoose.lean), the
+[inner_limit](MandelbrotArea/RadialSumForwardLimit.lean) is
+$$
+ \boxed{\displaystyle
+ \lim_{q\to\infty,\ q\ {\rm prime}}
+ \frac{\pi q^3}{60 B_q}\,T_q(X^{-q-1})=1.}
+$$
+Thus the first nonzero coefficients beyond both ends of the Laurent
+gap are evaluated asymptotically. The jump of the Cauchy transform
+between these expansions still needs to be determined.
+
+### What the Cauchy transform detects at the origin
+
+For all primes $q$ the transform above has an absolutely
+convergent expansion
+$$
+ -\Theta_q(b)=\sum_{m\ge q} b^m T_q(X^{-m-1})
+ \qquad (|b|<1/256).
+$$
+[Annulus](MandelbrotArea/RadialSumInnerRadius.lean) shows
+$|X|^{-1}\le256$ at all sampled points. The smallest uniform
+chart bound used here is $|g_U|\ge1/16$ for period one.
+[Circles, rotations and channel_series](MandelbrotArea/RadialSumInnerAverage.lean)
+justify both angular integrations. For the infinite sum across
+periods, the positive Fourier terms in
+[combined_bound](MandelbrotArea/RadialSumInnerEnergy.lean)
+use the short autocorrelations and $n\le m^2$. The negative ones
+use only the [main polar term](MandelbrotArea/RadialSumInnerPolar.lean).
+The resulting [absolute estimate](MandelbrotArea/RadialSumInnerBounds.lean)
+is
+$$
+ \sum_{q\mid n}|\widetilde G_n(X^{-m-1};a_q,1)|
+ \le104\pi m^8\,256^m.
+$$
+[Absolutely and series_offset](MandelbrotArea/RadialSumInnerSeries.lean)
+then give the expansion.
+[Vanish](MandelbrotArea/RadialSumInnerTail.lean) proves
+$q^d\Theta_q(b_q)\to0$ for every fixed nonnegative integer $d$,
+uniformly for $|b_q|\le r<1/256$.
+
+A more precise scale is accessible close to zero.
+[Normalized_limit](MandelbrotArea/RadialSumInnerLimit.lean)
+proves for every sequence with $0<|b_q|\le C(3/128)^q$ eventually
+$$
+ \boxed{\displaystyle
+  \lim_{q\to\infty,\ q\ {\rm prime}}
+   \frac{-\pi q^3 \Theta_q(b_q)}{60 B_q b_q^q}=1.}
+$$
+Indeed after the first surviving term the normalized remainder is
+bounded by $104\cdot65536\, Cq^{13}6^q/B_q$, which tends to zero.
+The origin and exterior expansions give no evaluation yet at the
+positive-ray discontinuity.
+
+### The discontinuity itself with one inverse factor
+
+Working with a test discontinuous on the positive real axis now
+gives one exact value. In `TracePair.Jump` let $J(X)=I(X)/X$,
+where $I$ is the positive-ray indicator. The
+[winding identity](MandelbrotArea/RadialSumJumpWinding.lean)
+and [marked_sum and exact_jump](MandelbrotArea/RadialSumJumpAxis.lean)
+prove for every $0<|a|\le1$ and every prime $q$
+$$
+ \boxed{\displaystyle
+ \sum_n\widetilde G_n(J;a,1)=\frac{\pi^3}{15},
+ \qquad T_q(J)=-2\pi.}
+$$
+For each chart on the surviving diagonal the new integrand is
+$\pi w g_U'(w)/g_U(w)$. Remove the simple zero at zero for the
+main chart. All remaining logarithmic derivatives are analytic
+on the closed disk. Their contributions vanish by the mean value
+formula. Only the main chart gives $\pi$, so the prime filter is
+elementary here.
+
+Equivalently the discontinuity is measured by the imaginary part of
+a complex logarithm. Let $L(X)=\operatorname{Log}(-X)$ on the
+principal branch with argument in $(-\pi,\pi]$. Reflection sends
+$f$ to $f^\#(X)=\overline{f(\bar X)}$ and $L-L^\#=2\pi i I$.
+[Reflected velocities](MandelbrotArea/RadialSumJumpReflection.lean)
+and the [centered reflection law](MandelbrotArea/RadialSumJumpMirror.lean)
+give
+$\overline{\widetilde G_n(f;a,1)}=\widetilde G_n(f^\#;\bar a,1)$.
+[Integrability](MandelbrotArea/RadialSumJumpBorel.lean) follows
+from a continuous majorant off the origin. The
+[difference lemma](MandelbrotArea/RadialSumJumpDifference.lean)
+and [imaginary](MandelbrotArea/RadialSumJumpLog.lean)
+then apply to both $L$ and $L/X$.
+
+For
+$$
+ Y_q(f)=\frac{30q^2}{\pi^3}
+     \sum_{q\mid n}\Im\widetilde G_n(f;a_q,1),
+$$
+[log_over_exact and ordinary_limit](MandelbrotArea/RadialSumJumpSignal.lean)
+give
+$$
+ Y_q(L/X)=-2\pi,\qquad
+ \lim_{q\to\infty,\ q\ {\rm prime}} Y_q(L)=\sum_{|w|=1}R(w).
+$$
+Without the prime filter, the same module gives
+$$
+ \sum_n\Im\widetilde G_n(L/X;1,1)=\frac{\pi^4}{15},\qquad
+ \sum_n\Im\widetilde G_n(L;1,1)=\frac{\pi^3}{15}|H|.
+$$
+These series of imaginary parts converge absolutely. The remaining
+gap is evaluation of the latter quantity. Omitting the factor
+$1/X$ changes each diagonal contour integral from a winding
+number to an area.
+
 ### A single critical orbit calculation with finite polynomial tests
 
 The construction above requires a Taylor inversion for each period.

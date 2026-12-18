@@ -67,20 +67,20 @@ variable {r₀ d₀ : ℝ} {V U : Set ℂ}
 public theorem around (d : 0 < δ) (u : δ ≤ 1) (a : 0 < α)
     (v : 32768*α ≤ δ) (m : ℕ) (e : 0 < ε) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ ε ∧
-      ∀ {c x z : ℂ} {n k q : ℕ} {L η : ℝ} {U : Set ℂ}, Guided c n k L η →
+      ∀ {c x z : ℂ} {k q : ℕ} {L : ℝ} {U : Set ℂ}, Base c k L →
         q ≤ k+1 → (∀ y ∈ U, Free c y q L δ) →
         Circuit.linked U (α*L^2) x m z → Disk c x q L α θ →
           Disk c z q L α ε := by
   induction m generalizing ε with
   | zero =>
     refine ⟨ε,e,le_rfl,?_⟩
-    intro c x z n k q L η U _ _ _ H D
+    intro c x z k q L U _ _ _ H D
     exact (show z=x from H).symm ▸ D
   | succ m ih =>
     obtain ⟨b,p,i,B⟩ := expand d u a e
     obtain ⟨θ,t,l,I⟩ := ih p
     refine ⟨θ,t,l.trans i,?_⟩
-    intro c x z n k q L η U h j F H D
+    intro c x z k q L U h j F H D
     rcases H with r|⟨y,Y,E,G⟩
     · exact (I h j F r D).mono i le_rfl
     have A := B h j (F y Y) (I h j F G D)
@@ -92,7 +92,7 @@ public theorem around (d : 0 < δ) (u : δ ≤ 1) (a : 0 < α)
 
 public theorem circle (T : ℝ) (d : 0 < δ) (u : δ ≤ 1) (t : 0 < β) :
     ∃ θ : ℝ, 0 < θ ∧
-      ∀ {c x : ℂ} {n k q : ℕ} {L η R : ℝ}, Guided c n k L η →
+      ∀ {c x : ℂ} {k q : ℕ} {L R : ℝ}, Base c k L →
         0 < q → q ≤ k+1 → 0 < R → R ≤ T*L^2 → x ∈ sphere c R →
         Disk c x q L β θ → ∃ j < q, AtRadius c j L R δ := by
   let α := min β (δ/32768)
@@ -102,7 +102,7 @@ public theorem circle (T : ℝ) (d : 0 < δ) (u : δ ≤ 1) (t : 0 < β) :
   obtain ⟨m,B⟩ := Circuit.reach (2*T/α)
   obtain ⟨θ,p,_,W⟩ := around d u a r m (by norm_num : (0:ℝ)<1/2)
   refine ⟨θ,p,?_⟩
-  intro c x n k q L η R H o j v l w D
+  intro c x k q L R H o j v l w D
   have P := H.pos
   by_contra! G
   have F (y) (t : y ∈ sphere c R) : Free c y q L δ := by

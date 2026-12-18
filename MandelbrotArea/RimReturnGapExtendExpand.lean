@@ -80,7 +80,7 @@ propagates to a fixed larger disk unless there is an earlier critical
 value with small derivative. -/
 public theorem expand (d : 0 < δ) (u : δ ≤ 1) (t : 0 < β) (e : 0 < ε) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ ε ∧
-      ∀ {c x : ℂ} {n k q : ℕ} {L η : ℝ}, Guided c n k L η →
+      ∀ {c x : ℂ} {k q : ℕ} {L : ℝ}, Base c k L →
         q ≤ k+1 → Free c x q L δ → Disk c x q L β θ →
           Disk c x q L (δ/16384) ε := by
   let α := min (β/4096) (δ/1073741824)
@@ -93,7 +93,7 @@ public theorem expand (d : 0 < δ) (u : δ ≤ 1) (t : 0 < β) (e : 0 < ε) :
   have w : θ ≤ ν := min_le_right _ _
   have f : θ ≤ α := min_le_left _ _
   refine ⟨θ,r,w.trans l,?_⟩
-  intro c x n k q L η g J O X
+  intro c x k q L g J O X
   have p := g.pos
   have P := mul_pos d (sq_pos_of_pos p)
   have i := mul_pos a (sq_pos_of_pos p)

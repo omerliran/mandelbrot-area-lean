@@ -68,7 +68,7 @@ public theorem descend_interval (s : 1 ≤ T) (p : 0 < κ)
     (q : 32768*κ ≤ 1) (v : 1024*κ*(T+1) ≤ 1)
     (r : 0 < R) (t : 0 < d) (z : d ≤ 1) (a : 0 < δ) (b : δ ≤ 1) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 ∧
-      ∀ {c : ℂ} {n k l : ℕ} {L η ξ μ : ℝ}, Guided c n k L η →
+      ∀ {c : ℂ} {k l : ℕ} {L ξ μ : ℝ}, Base c k L →
         InfiniteReturns c → R ≤ μ → μ ≤ T → ξ+2*μ ≤ T → Rich c k L κ l ξ μ θ →
         Rich c k L κ (l+1) ξ μ d ∨
         ∃ y : ℝ, y+2*(d/1024/256) ≤ T ∧ Rich c k L κ (l+1) y (d/1024/256) δ := by
@@ -90,7 +90,7 @@ public theorem descend_interval (s : 1 ≤ T) (p : 0 < κ)
   have O : σ ≤ d/4 := min_le_right _ _
   obtain ⟨θ,h,y,M⟩ := choose_return s p q v A o (by linarith only [z,O])
   refine ⟨θ,h,y,?_⟩
-  intro c n k l L η ξ μ H S B F W N
+  intro c k l L ξ μ H S B F W N
   apply or_iff_not_imp_right.mpr
   intro X i m
   have Y : ∃ x ∈ Icc (1:ℝ) 2, |x-i| ≤ ρ ∧

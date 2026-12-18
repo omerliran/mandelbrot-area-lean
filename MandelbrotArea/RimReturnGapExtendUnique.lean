@@ -1,6 +1,6 @@
 module
 
-public import MandelbrotArea.RimReturnGapRigidLimit
+public import MandelbrotArea.RimReturnGapExtendSpacing
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Ray.Schwarz.Mobius
 import Ray.Koebe.Koebe
@@ -64,24 +64,24 @@ variable {θ ν σ μ δ B₀ ρ τ₀ ξ : ℝ} {W X Y Z : ℂ → ℂ}
 namespace Extension
 variable {r₀ d₀ : ℝ} {V U : Set ℂ}
 
-public lemma omitted (h : Guided c n k L η) (p : 0 < i) (u : i ≤ k) :
+public lemma omitted (h : Base c k L) (p : 0 < i) (u : i ≤ k) :
     (L^2/4)*‖dyn c i‖/4 ≤ dist (critical i c) c := by
   by_contra! t
   have w : c ∈ ball ((quad c)^[i] c) ((L^2/4)*‖deriv ((quad c)^[i]) c‖/4) := by
     rw [mem_ball,dist_comm,(state c c i).2.deriv,← critical_eq]
     exact t
   obtain ⟨y,e,F⟩ := koebe_quarter' ((iterate_entire c i).mono (subset_univ _))
-    ((Rotor.clear h).injective u) w
+    (h.clear.injective u) w
   rw [← Nat.sub_add_cancel p,iterate_succ_apply',quad] at F
   have Z := add_right_cancel (F.trans (zero_add c).symm)
-  exact (Rotor.clear h).avoids (i-1) (by omega) y e (eq_zero_of_pow_eq_zero Z)
+  exact h.clear.avoids (i-1) (by omega) y e (eq_zero_of_pow_eq_zero Z)
 
-public lemma escape (h : Guided c n k L η) (p : 0 < i) (u : i ≤ k)
+public lemma escape (h : Base c k L) (p : 0 < i) (u : i ≤ k)
     (e : dist x c ≤ L^2/128) :
     L^2/2 ≤ dist ((quad c)^[i] x) c := by
   have P := h.pos
   have G := (physical_growth ((iterate_entire c i).mono (subset_univ _))
-    ((Rotor.clear h).injective u) (z:=x)
+    (h.clear.injective u) (z:=x)
     (by linarith only [e,sq_pos_of_pos P])).1
   rw [(state c c i).2.deriv,← critical_eq] at G
   change _ ≤ 2*dist x c*‖dyn c i‖ at G
@@ -91,7 +91,7 @@ public lemma escape (h : Guided c n k L η) (p : 0 < i) (u : i ≤ k)
   linarith only [G,V,dist_triangle_left (critical i c) c ((quad c)^[i] x),
     mul_le_mul_of_nonneg_right e (norm_nonneg (dyn c i)),omitted h p u,sq_nonneg L]
 
-public lemma unique (h : Guided c n k L η) (a : q ≤ k+1)
+public lemma unique (h : Base c k L) (a : q ≤ k+1)
     (p : i < q) (u : j < q)
     (e : dist ((quad c)^[q-i] x) c ≤ L^2/128)
     (f : dist ((quad c)^[q-j] x) c ≤ L^2/128) : i = j := by

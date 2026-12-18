@@ -121,7 +121,7 @@ public theorem absent (s : 1 ≤ T) (a : 0 < α) (u : α ≤ 1/2) :
   have Y : ξ+2*(α*ξ) ≤ K := by
     linarith only [O,mul_le_mul_of_nonneg_right u (by linarith only [D] : 0 ≤ ξ)]
   by_contra! B
-  apply F H S X (by linarith only [D,Y,X,a]) Y
+  apply F (Base.of_guided H) S X (by linarith only [D,Y,X,a]) Y
   intro z w
   rw [show (ξ+z*(α*ξ))*L^2 = (1+z*α)*r^2 by rw [← G];ring]
   obtain ⟨j,h,V⟩ := B z w

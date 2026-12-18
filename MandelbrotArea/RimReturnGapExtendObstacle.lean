@@ -64,7 +64,7 @@ variable {θ ν σ μ δ B₀ ρ τ₀ ξ : ℝ} {W X Y Z : ℂ → ℂ}
 namespace Extension
 variable {r₀ d₀ : ℝ} {V U : Set ℂ}
 
-public lemma obstacle (h : Guided c n k L η) (o : Free c x q L δ)
+public lemma obstacle (h : Base c k L) (o : Free c x q L δ)
     (p : 0 < R) (v : R ≤ δ*L^2/4096) (u : q ≤ k+1)
     (e : Attached c x z q L δ)
     (w : ¬Backward.Inverse c ((quad c)^[q] z) z q R) :
@@ -97,7 +97,7 @@ public lemma obstacle (h : Guided c n k L η) (o : Free c x q L δ)
       have m : j ≤ k := by omega
       have U : dist ((quad c)^[q-j] z) c < L^2/128 := by
         by_contra! Y
-        have T := (Rotor.clear h).injective m
+        have T := h.clear.injective m
         have H := (Rescaling.crossing F ⟨a,r,E⟩ (show 0 < L^2/128 by positivity)
           (T.mono (ball_subset_ball (by linarith only [sq_nonneg L])))
           (by rwa [t])).2
@@ -106,7 +106,7 @@ public lemma obstacle (h : Guided c n k L η) (o : Free c x q L δ)
   apply w
   simpa only [Nat.sub_self,iterate_zero_apply] using Z q le_rfl
 
-public theorem one (h : Guided c n k L η) (o : Free c x q L δ) (u : q ≤ k+1) :
+public theorem one (h : Base c k L) (o : Free c x q L δ) (u : q ≤ k+1) :
     ∃ y : ℂ, ∀ {z : ℂ} {R : ℝ}, Attached c x z q L δ →
       0 < R → R ≤ δ*L^2/4096 → R ≤ dist y ((quad c)^[q] z) →
         Backward.Inverse c ((quad c)^[q] z) z q R := by
