@@ -12,6 +12,8 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.BranchedModulus
+import MandelbrotArea.Parapuzzle
 import MandelbrotArea.SurgeryShiftBridgeCore
 import MandelbrotArea.SurgeryShiftBridgeRoom
 import MandelbrotArea.RescaleRetreatFamilies
@@ -141,6 +143,13 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.curveModulus_quad_le_two_mul
+#check Periods.Parapuzzle.curveModulus_quad_iter_le_pow_mul
+#check Periods.Parapuzzle.curveModulus_roundAnnulus_eq_stdModulus
+#check Periods.Parapuzzle.volume_iInter_yoccozPrincipalPiece_eq_zero_of_noncentral
+#check Periods.Parapuzzle.parapuzzlePiece_laminar
+#check Periods.Parapuzzle.shrinks_of_iInter_closure_eq_singleton
+#check Periods.Parapuzzle.volume_eq_zero_of_uniform_parapuzzle_density
 #check Periods.Surgery.ShiftBridge.bridge
 #check Periods.Surgery.ShiftBridge.ReturnAt.core
 #check Periods.Renorm.Visits.Rescaling.Span.Crowd.pair
@@ -639,6 +648,13 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.curveModulus_quad_le_two_mul
+#print axioms Periods.Parapuzzle.curveModulus_quad_iter_le_pow_mul
+#print axioms Periods.Parapuzzle.curveModulus_roundAnnulus_eq_stdModulus
+#print axioms Periods.Parapuzzle.volume_iInter_yoccozPrincipalPiece_eq_zero_of_noncentral
+#print axioms Periods.Parapuzzle.parapuzzlePiece_laminar
+#print axioms Periods.Parapuzzle.shrinks_of_iInter_closure_eq_singleton
+#print axioms Periods.Parapuzzle.volume_eq_zero_of_uniform_parapuzzle_density
 #print axioms Periods.Surgery.ShiftBridge.bridge
 #print axioms Periods.Surgery.ShiftBridge.ReturnAt.core
 #print axioms Periods.Renorm.Visits.Rescaling.Span.Crowd.pair
