@@ -1284,8 +1284,155 @@ use $D\le(49/48)^q(49^2/48)^r$, so their summed error is
 $O(q^{11}(49/8)^q/B_q)$. For $4r>q$ the
 [far orders](MandelbrotArea/RadialSumHyperFar.lean) use
 $\nu_q\le65/4$ eventually and the sharper disk estimate.
-This calculation stops short of the singular argument $b=1/16$.
-The approximation has only been justified in the stated range.
+The absolute error estimate concerns the stated range. A relative
+estimate below reaches every fixed positive argument below $1/16$.
+
+### Finite evaluation at the first singular argument of the model
+
+At $16b=1$ the defining hypergeometric series still converges. For
+every positive integer $q$ set
+$$
+ d_{q,j}=[u^j](1-u)^{q+1}(1+u)^{3q-1},\qquad
+ h_{q,j}=
+ \begin{cases}
+   1/2 &j=q,\\[2pt]
+   -\sin(\pi(j-q)/2)/(\pi(j-q)) &j\ne q.
+ \end{cases}
+$$
+[Endpoint.finite](MandelbrotArea/RadialSumEndFinite.lean)
+proves the following elementary evaluation with just $4q+1$ terms.
+$$
+ \boxed{\displaystyle H_q(1/16)=\frac{4^q}{B_q}
+     \sum_{j=0}^{4q}d_{q,j}\,h_{q,j}.}
+$$
+Thus the model endpoint is a rational linear combination of
+$1$ and $1/\pi$.
+
+The proof uses $W(t)=1-\sqrt{1-t}$ and $J(t)=1+\sqrt{1-t}$.
+[Branch coefficients](MandelbrotArea/RadialSumEndCoeff.lean)
+from Lagrange inversion give the two binomial factors. The
+[Parseval identity](MandelbrotArea/RadialSumEndParseval.lean)
+uses $W(t)J(t)=t$ and gives the $B_q b^q H_q(b)$ series at
+$b=x^2/16$, $0<x<1$, as the circular average at $|t|=x$ of
+$$
+ G_q(t)= -\frac{t}{2\sqrt{1-t}}W(t)^{q-1}
+      \overline{(W(t)^{-q}-1)}.
+$$
+Subtracting $1$ inside the conjugate has zero effect on the average.
+It [removes the unbounded factor](MandelbrotArea/RadialSumEndControl.lean)
+near the cusp. [Dominated convergence](MandelbrotArea/RadialSumEndAverage.lean)
+and [positivity of the coefficients](MandelbrotArea/RadialSumEndAbel.lean)
+yield the endpoint equality. On $t=e^{i\theta}$ for $0<\theta<2\pi$,
+the [arc](MandelbrotArea/RadialSumEndPath.lean)
+$u=-\sqrt{1-t}+i e^{i\theta/2}$ runs from $i$ to $-i$, with
+$W(t)=(1+u)^2/(2u)$ and $1/\overline{W(t)}=(1-u^2)/2$.
+Consequently [the differential](MandelbrotArea/RadialSumEndSpeed.lean) is
+$$
+  i G_q(t)\,d\theta=
+     \frac{(1-u)^{q+1}(1+u)^{3q-1}}{4^q u^{q+1}}\,du+
+     \frac{d(W(t)^q)}q .
+$$
+The [finite primitive](MandelbrotArea/RadialSumEndLaurent.lean)
+uses $\log(-u)$ for $j=q$. The endpoint terms from $W(t)^q$ cancel.
+This evaluates the hypergeometric model alone. The discrepancy
+between that model and the full Cauchy transform at the discontinuity
+is still unknown, as is the unweighted radial sum.
+
+### The actual transform up to a shrinking distance from the cusp
+
+Put $w_q=\lfloor q^{1/4}\rfloor$, $\nu_q=16/a_q^2$ and
+$\rho_q=\nu_q^{-1}e^{-56/w_q}$. In `TracePair.Compare`,
+[domain_limit](MandelbrotArea/RadialSumCompareRadius.lean)
+proves $\rho_q\to1/16$. For **every** sequence $0<b_q\le\rho_q$
+eventually, [transform_limit and approaching](MandelbrotArea/RadialSumCompareAverage.lean)
+prove
+$$
+ \boxed{\displaystyle
+ \frac{-\pi q^3\Theta_q(b_q)}
+      {60B_q b_q^q H_q(b_q)}\ \longrightarrow\ 1
+ \qquad(q\to\infty\text{ through primes}).}
+$$
+In particular `fixed_limit` covers all $0<b<1/16$.
+For complex $|b_q|\le\rho_q$ the error of the removable normalized
+transform against $c(q)H_q(b_q)$, divided by $H_q(|b_q|)$,
+tends to zero by `relative`.
+
+The key improvement comes from retaining the dependence of each
+transfer edge on its destination $j$. The factor in the second trace
+relative to twice the first, after telescoping along the walk, is
+$1-1/(2(j+1))$. For any $a>0$ this is at most
+$\exp((j+1)/(2a^2)-1/a)$. Taking $a=(m+q)/q$ gives
+[trace_bound](MandelbrotArea/RadialSumCompareWalk.lean)
+$$
+ F_2(q,m)\le 2^q e^{-q^2/(4m)} F_1(q,m),\qquad q\le m.
+$$
+For $P_i=2^i\binom{2m-i}{m}$ and $P'_i=2^{-i}\binom{2m+i}{m}$,
+the [lower](MandelbrotArea/RadialSumCompareStair.lean)
+and [upper](MandelbrotArea/RadialSumCompareRise.lean) staircases satisfy
+$$
+ P_q\le P_0 e^{-q(q-1)/(4m)},\qquad
+ P_0\le P'_q e^{q(q+1)/(4m)-q^3/(18m^2)}.
+$$
+The extra cubic term produces an
+[exponential gap](MandelbrotArea/RadialSumCompareDiscount.lean)
+in the [nonleading channels](MandelbrotArea/RadialSumCompareShort.lean)
+and the [polar terms](MandelbrotArea/RadialSumComparePolar.lean).
+
+More precisely, let $C_{q,r}$ be the coefficient of $b^r$ in $H_q$,
+$m=q+r$, $q\ge5$ prime, $3m<2^q$ and $m\le Lq$.
+[Relative_bound](MandelbrotArea/RadialSumCompareCoefficient.lean)
+gives
+$$
+ \left|\frac{\pi q^3 T_q(X^{-m-1})}{60B_q}-c(q)C_{q,r}\right|
+ \le 2500\, q^{4L+4}m^{12}e^{-q^3/(18m^2)} C_{q,r}.
+$$
+The loss $q^{4L}$ includes the negative frequencies from the main chart.
+[Widening](MandelbrotArea/RadialSumCompareWidth.lean) shows that the
+coefficient of $C_{q,r}$ on the right tends to zero uniformly with
+$L=2w_q$. For $r>w_q q$, the
+[far estimates](MandelbrotArea/RadialSumCompareFar.lean)
+bound the summands including $b_q^r$ by $(452\cdot2^{10}+1)/r^5$.
+Finally [mass_one](MandelbrotArea/RadialSumCompareMass.lean)
+gives $H_q(|b_q|)\ge1$, so the comparison survives summation.
+The estimate concerns the inner side of the cusp. A calculation
+of the positive-ray discontinuity remains necessary for the area.
+
+### A finite elementary rate for the full transform on the inner interval
+
+For $0<s<1$ put
+$$
+ b(s)=\frac{1-s^2}{(4-s^2)^2},\qquad
+ \lambda(s)=\frac{(2+s)(1-s)}{(2-s)(1+s)}.
+$$
+The [actual_rate and actual_log_rate](MandelbrotArea/RadialSumSaddleTransform.lean)
+theorems in `TracePair.Saddle` give
+$$
+ \boxed{\displaystyle
+ \lim_{q\to\infty,\ q\ {\rm prime}}
+     |\Theta_q(b(s))|^{1/q}=\lambda(s).}
+$$
+The argument uses binomial maxima and avoids a saddle point expansion.
+For $m=q+r$ set $A=\binom{2m+q-1}{m-1}$,
+$D=\binom{2m-q-1}{m-q}$ and
+$P(x,n,m)=\binom{n}{m}x^{n-m}/(1+x)^n$.
+The [exact factorization](MandelbrotArea/RadialSumSaddleScale.lean) is
+$$
+ \frac q m A D\, b(s)^m =
+ \frac{qm}{(2m+q)(2m-q)}
+ \lambda(s)^q P(1+s,2m+q,m) P(1-s,2m-q,m).
+$$
+The two probabilities are [simultaneously maximal](MandelbrotArea/RadialSumSaddleBounds.lean)
+in their respective distributions at $m=\lfloor q/s\rfloor$.
+Since each distribution has at most $4m$ entries, [lower and upper](MandelbrotArea/RadialSumSaddleMass.lean)
+prove for any $L$ with $(16b)^L\le\lambda$
+$$
+ \left(\frac{s}{4q}\right)^4\lambda^q
+ \le B_q b^q H_q(b)
+ \le q\left(L+\frac1{1-16b}\right)\lambda^q.
+$$
+Taking logarithms and applying the relative comparison establishes
+the rate. It gives exponential behavior up to the inner end of the
+unknown jump. The area requires evaluating the jump itself.
 
 ### The discontinuity itself with one inverse factor
 

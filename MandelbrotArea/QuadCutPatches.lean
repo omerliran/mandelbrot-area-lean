@@ -92,11 +92,15 @@ public lemma avoids (l : i < n) (m : z ∈ patch c i r) : 500*B ≤ ‖z‖ := b
   obtain ⟨y,v,rfl⟩ := m
   exact h.land.prior l (closedBall_subset_closedBall (by linarith only [h.room,sq_nonneg r]) v)
 
-public lemma suffix (l : i ≤ n) : InjOn ((quad c)^[n-i]) (patch c i r) := by
+omit h in
+public lemma suffix_to (h₀ : Tube c q r R B) (en : n ≤ q) (l : i ≤ n) : InjOn ((quad c)^[n-i]) (patch c i r) := by
   rintro _ ⟨x,v,rfl⟩ _ ⟨y,w,rfl⟩ e
-  have m := congrArg ((quad c)^[i]) (h.inj le_rfl v w (by
+  have m := congrArg ((quad c)^[i]) (h₀.inj en v w (by
     rwa [← iterate_add_apply,← iterate_add_apply,Nat.sub_add_cancel l] at e))
   exact m
+
+public lemma suffix (l : i ≤ n) : InjOn ((quad c)^[n-i]) (patch c i r) :=
+  h.suffix_to le_rfl l
 
 public lemma disjoint (l : i < n) (m : z ∈ patch c i r) : -z ∉ patch c i r := by
   intro v

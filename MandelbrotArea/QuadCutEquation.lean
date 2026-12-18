@@ -66,32 +66,44 @@ namespace Tube
 variable (h : Tube c n r R B)
 include h
 
-public theorem equation (g : Chain c n b) :
+omit h in
+public theorem equation_to (h₀ : Tube c q r R B) (en : n ≤ q) (g : Chain c n b) :
     Pushforward.Sends c (adjusted c n r b)
       (fun z ↦ adjusted c n r b z - residual c n r z -
         mass b n * (1/(z-c)-1/z)) := by
   have m : ∀ᵐ z : ℂ ∂volume, ∀ i, quad c z ≠ critical i c :=
     ae_all_iff.mpr fun _ ↦ avoids_value _ _
   filter_upwards [m,Pushforward.ae_different 0,avoids_value c 0] with z a p q
-  have e := h.match_sum z
+  have e := h₀.match_sum_to en z
   rw [Finset.sum_add_distrib] at e
   unfold adjusted residual
   linear_combination g.transport p q (a n) (fun i _ ↦ a (i+1)) - e
+
+public theorem equation (g : Chain c n b) :
+    Pushforward.Sends c (adjusted c n r b)
+      (fun z ↦ adjusted c n r b z - residual c n r z -
+        mass b n * (1/(z-c)-1/z)) :=
+  h.equation_to le_rfl g
 
 public theorem stationary (g : Chain c n b) (v : deriv (model n) c = 0) :
     Pushforward.Sends c (adjusted c n r b)
       (fun z ↦ adjusted c n r b z - residual c n r z) := by
   simpa only [g.stationary.mp v,zero_mul,sub_zero] using h.equation g
 
-public lemma outside (p : r < ‖z‖) (q : ‖z‖ < 500*B) (b : ℕ → ℂ) :
+omit h in
+public lemma outside_to (h₀ : Tube c q r R B) (en : n ≤ q) (p : r < ‖z‖) (q : ‖z‖ < 500*B) (b : ℕ → ℂ) :
     adjusted c n r b z = form c n b z := by
   have s : quad c z ∉ patch c 0 r := by
     rw [initial,mem_closedBall,dist_eq_norm,quad,add_sub_cancel_right,norm_pow]
-    exact not_le.mpr (pow_lt_pow_left₀ p h.pos.le (by decide))
+    exact not_le.mpr (pow_lt_pow_left₀ p h₀.pos.le (by decide))
   have v : (∑ i ∈ Finset.range n, principal c n i r z) = 0 :=
     Finset.sum_eq_zero (fun i l ↦ absent
-      (fun m ↦ q.not_ge (h.avoids (Finset.mem_range.mp l) m)) _)
+      (fun m ↦ q.not_ge (h₀.avoids ((Finset.mem_range.mp l).trans_le en) m)) _)
   rw [adjusted,start,absent s,mul_zero,sub_zero,v,sub_zero]
+
+public lemma outside (p : r < ‖z‖) (q : ‖z‖ < 500*B) (b : ℕ → ℂ) :
+    adjusted c n r b z = form c n b z :=
+  h.outside_to le_rfl p q b
 
 end Tube
 

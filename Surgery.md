@@ -3283,6 +3283,124 @@ If the early clearance fails, there is a root much closer than the
 scale $|P_n|^2$ already in the initial block. The argument leaves this
 possibility open, as well as the early visits themselves.
 
+## An inverse matched to a weak visit under initial clearance
+
+Let $m\le n$ and $r=|P_n|$. Suppose only $r^2\le B\rho_m$ for
+$B\ge1$. For every $\varepsilon>0$, [`EarlySplit.matched`](MandelbrotArea/SurgeryEarlySplitMatched.lean)
+gives $T\ge1,\eta,\theta>0$ depending only on $B,\varepsilon$.
+For an infinitely renormalizable parameter satisfying
+$$
+    (n+1)^3E_n\le\theta(m+1)^3
+$$
+there is a split $n+1=(j+1)+(i+1)$ with $j<m$ and
+$$
+ \theta(j+1)^3<(n+1)^3E_n,\qquad \eta\le E_j\le\varepsilon,
+ \qquad \eta E_i\le E_n,\quad \eta E_n\le E_i,
+ \qquad r/(16B\,\mathrm{scaleCost})\le |P_i|\le Tr .
+$$
+There is an inverse of $f^j$ over $B(P_n,R)$,
+$\eta r\le R\le\varepsilon r$, carrying $P_n$ to $P_{i+1}$
+and $P_j$ to $c$, with $|P_j-P_n|\le (1-\eta)R$.
+
+The [circle gap](MandelbrotArea/SurgeryEarlySplitGap.lean)
+only needs the central univalence up to the last early visit
+within $3r$ of zero, followed by one step. The
+[cubic inverse bound](MandelbrotArea/RimReturnGapPowerFlatEarly.lean)
+then gives an [actual hit](MandelbrotArea/SurgeryEarlySplitHit.lean).
+The [derivative comparison](MandelbrotArea/SurgeryEarlySplitReturn.lean)
+uses the resulting inverse at both marks.
+For the lower bound on $|P_i|$, apply
+[`LocalCubic.early`](MandelbrotArea/LocalCubicReturn.lean)
+to $i$ since $E_i$ is small, [decreasing the threshold](MandelbrotArea/SurgeryEarlySplitWeak.lean)
+only after fixing the radius and the margin. Clearance through $m$
+controls this earlier value. The
+[crossing estimate](MandelbrotArea/SurgeryEarlySplitCap.lean)
+now gives the desired small upper bound on $E_j$.
+
+[`EarlySplit.pair`](MandelbrotArea/SurgeryEarlySplitPair.lean)
+applies this to a weak visit $i$ supplied by `ResidualProduct.timing`.
+At a sufficiently late positive gain bounded away from zero,
+assuming bounded $E_n$, failed coverage and the same clearance
+through $m$ with $n+1\le q(m+1)$ for fixed $q$, one gets $2i<n$
+and a split of $i+1$ with $j<m$. Both $P_i,P_j$ are within
+$\varepsilon r$ of $P_n$. We have $E_i\le\varepsilon E_n$
+and $\eta\le E_j\le\varepsilon/4$. The inverse is centered at
+$P_i$ with $P_n$ in the inner sixteenth of its target disk.
+The point above $P_n$ need not be $P_{n-j}$.
+
+There is also a separate parameter argument.
+[`EarlySplit.complementary_gain`](MandelbrotArea/SurgeryEarlySplitGain.lean)
+compares a moving root of depth less than $j$ with the branch
+through $P_{n-j}$ at a center realizing the gain.
+If the earlier root has distance at most $B'\rho_j$ from $c$,
+its distance is at most $C'|P_{n-j-1}|^2$, with $C'$ depending
+only on $B'$ and the gain threshold.
+As a result [`EarlySplit.tail`](MandelbrotArea/SurgeryEarlySplitTail.lean)
+bounds $r/|P_{n-j-1}|$ whenever $j\le m$, $j<n$ and $|P_h|\le Ar$
+for some $h<j$. In the situation of `pair` with
+$\varepsilon\le1/4096$, [`EarlySplit.far`](MandelbrotArea/SurgeryEarlySplitFar.lean)
+gives $r\le C|P_{n-\ell-1}|$ for **all** $j\le\ell\le m$,
+$\ell<n$. Here $C$ depends only on $B$ and the gain threshold.
+
+## Coverage from an initial fraction of the critical values
+
+Fix $A,\delta>0$, $B\ge1$ and any positive integer $q$.
+[`InitialTube.coverage`](MandelbrotArea/SurgeryInitialTubeGain.lean)
+proves `Ample c` at every $c\in E$ with arbitrarily late times $n$
+satisfying
+$$
+ E_n\le A,\qquad g_n\ge\delta,\qquad
+ |P_n|\le B|P_j|\quad\text{for all }q(j+1)\le n.
+$$
+Here $g_n$ is the gain in the nearest **parameter** center distance.
+There is no clearance hypothesis on dynamical roots.
+Equivalently, if coverage fails and the first two bounds hold, then
+[`InitialTube.early`](MandelbrotArea/SurgeryInitialTubeGain.lean)
+gives $q(j+1)\le n$ with $B|P_j|<|P_n|$ at every sufficiently late $n$.
+This allows arbitrarily large fixed $q$ and $B$ simultaneously.
+In particular the initial clearance in `EarlySplit.pair` would itself
+suffice for coverage along infinitely many such gains.
+
+Here is how the early test controls the entire marked path. Set
+$m=\lfloor n/q\rfloor$ and $r=|P_n|$, so $n\le 2qm$ once $n\ge q$.
+Let $d$ be comparable to $\rho_n$, with constants fixed in advance.
+Take a path in $B(c,Td)$ at distance at least $\eta d$ from every
+root of depth strictly less than $n$. The following bounds are
+uniform in $n$ and $d$.
+
+* For every $i<n$ with $|P_i|\le10^{60}r$,
+  [`InitialTube.relative`](MandelbrotArea/SurgeryInitialTubeRelative.lean)
+  gives $|P_i|\le L|f^i(z)|$ on a thickening of this path.
+  Indeed if $C|f^i(z)|\le |P_j|$ for all $j<m$, apply
+  [`ShortLift.control`](MandelbrotArea/SurgeryShortLiftControl.lean)
+  to $z$ and $c$ with horizon $i\le2qm$.
+  Otherwise $r\le B|P_j|<BC|f^i(z)|$ for some $j<m$.
+  [Harnack propagation](MandelbrotArea/SurgeryInitialTubeLog.lean)
+  applied to $\log(2L^2|f^i|^2/|P_i|^2)$ bounds
+  $d|(f^i)'/f^i|$ along the path.
+
+* At all other $i<n$ reuse the [ordering theorem](MandelbrotArea/RimReturnGapTubeOrder.lean).
+  Either an omitted precritical value of size comparable to $|P_i|$
+  gives the bound, or the [suffix estimate](MandelbrotArea/RimReturnGapRingPassage.lean)
+  gives $2|D_i|\le10^{60}|D_n|$.
+  Then $d|D_i|^2$ is bounded since $E_n\le A$ and $d\le C'r^2$
+  by `Span.first_root`. The
+  [logarithmic estimate](MandelbrotArea/RimReturnGapTubeRatio.lean)
+  gives the required bound. [`InitialTube.derivative`](MandelbrotArea/SurgeryInitialTubeSpeed.lean)
+  combines the cases.
+
+* Thus $f^n$ is [injective](MandelbrotArea/SurgeryInitialTubeInject.lean)
+  on a disk of radius proportional to $d$ at the endpoint.
+  At a marked root supplied by
+  [`forced_marked`](MandelbrotArea/RescaleAligned.lean),
+  the [contact path](MandelbrotArea/RescaleContactPath.lean)
+  gives precisely this [isolation](MandelbrotArea/SurgeryInitialTubeIsolate.lean).
+  The forced second root contradicts it.
+
+It remains possible that gains bounded away from zero with bounded
+$E_n$ eventually disappear, or that every such gain follows much
+deeper critical returns arbitrarily early.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

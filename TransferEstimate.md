@@ -215,3 +215,91 @@ The [derivative floor](MandelbrotArea/RescaleMotionFloor.lean)
 handles the lower bound on $|s_n|$ at nonattracting parameters.
 Cauchy's inequality on the [inner parameter disk](MandelbrotArea/RescalePowerDisk.lean)
 then gives the distance conclusion.
+
+## Relative derivative estimates at a deep return
+
+The namespace here is `Periods.Renorm.Visits.QuadTransfer.Bands.Test`.
+Write $r=|P_n|$ and
+$$
+ J_i=\frac{s_i'}{s_i},\quad V_i=\frac{P_i'}{P_i},
+ \quad x_i=\log\frac{|P_i|}r \quad(i<n).
+$$
+For each $K\ge1$ and each $\varepsilon>0$ there exist $L\ge6000$
+and $C\ge1$ with the following property. Assume
+$$
+ |c|\le2,\quad K^{-1}\le |s_n|\le K,\quad
+ Lr\le|P_i|\ (i<n),\qquad CW_n\le1.
+$$
+Then for every $i<n$,
+$$
+ \boxed{|J_i|\le\varepsilon x_i|J_n|,\qquad
+ |V_i-V_n|\le\varepsilon x_i|J_n|.}
+$$
+Use the larger thresholds in [Prefix.earlier](MandelbrotArea/QuadPrefixDominance.lean)
+and [Ratio.ratios](MandelbrotArea/QuadRatioControl.lean).
+All derivatives here are parameter derivatives. The hypotheses on the
+return are essential to this argument. The estimates are pointwise
+and include parameters outside $M$.
+
+### Comparing two transfer equations
+
+Let $F$ have the finite transfer identity
+$F-f_*F=G+M(1/(z-c)-1/z)$, with $F,G$ integrable on $B_4$
+and $\int_{B_4}|G|\le T x_i$. On a sufficiently large fixed annulus
+in the $u=P_n$ coordinate require
+$$
+ u^2 F(uz)=\frac{2a}{z^2}+\frac{v-uM}{z}+H(z),
+$$
+with $H$ holomorphic on the corresponding disk. It suffices to bound
+$|a|,|v|,|H(0)+2u^2 M|$ by $A$ and
+$|EH(z)-H(0)|$ by $A|z|^2 W_n$. Here $E$ still denotes the even part.
+
+If $|M|>\varepsilon x_i|J_n|$, put $\lambda=J_n/M$. Subtract
+$\lambda F$ from the adjusted return transfer. Its
+[parameter term cancels](MandelbrotArea/QuadProbeBalance.lean)
+and the error is at most $\Lambda(K)+T/\varepsilon$.
+Increasing the depth makes $2KA|\lambda|\le1$ because
+$x_i\ge\log L$. The new simple pole coefficient $1-\lambda v$
+in the scaled coordinate stays within $1/2$ of one. The constant
+term of the analytic part has modulus between $1/(2K)$ and $4K$
+because its two corrections $2u^2 J_n$ and $2\lambda u^2 M$ cancel.
+The [annulus argument](MandelbrotArea/QuadProbeSignal.lean) now
+contradicts small $W_n$. This gives a
+[general comparison](MandelbrotArea/QuadProbeDominance.lean)
+for every such test with fixed $A,T$.
+
+### Stopping at an earlier rescaled return
+
+For $M=J_i$, stop the cutoff construction at $i$, using the original
+source disk $\overline B(c,r^2)$. The image contains the disk about
+$P_i$ of radius $r^2|D_i|/4$. Integrating around both endpoints gives
+[an error bound](MandelbrotArea/QuadPrefixAllowance.lean) of
+$$
+ 48\pi+4\pi\log\frac{4|P_i|}{r}
+       +2\pi\log\frac{20|P_i|}{r^2|D_i|}.
+$$
+Each term of $W_n$ is at most one, so
+$2|P_i|^3|D_i|\ge r^2$. This reduces the bound to
+[$66\pi x_i$](MandelbrotArea/QuadPrefixStretch.lean).
+The [residues](MandelbrotArea/QuadPrefixBend.lean) along the
+shorter chain give [the required even estimate](MandelbrotArea/QuadPrefixEven.lean)
+with $A=448K$.
+
+### Comparing two orbit values
+
+Use the difference of two [simple pole transfers](MandelbrotArea/QuadRatioOrbit.lean)
+at $i$ and $n$. The one at $i$ is
+$$
+ F_i(z)=\frac{D_i}{P_i}\sum_{j<i}\frac{1/D_j}{z-P_j}
+          +\frac{1/P_i-V_i}{z}.
+$$
+Its remaining defect after the $V_i$ term is removed is
+$P_i^{-1}(z^{-1}-(z-P_i)^{-1})$. In the difference $F_i-F_n$
+the common leading term $-1/z^2$ of the defects cancels.
+The [integral cost](MandelbrotArea/QuadRatioMass.lean) is again
+at most $66\pi x_i$. The [simple poles](MandelbrotArea/QuadRatioEven.lean)
+also satisfy the even estimate with the same $A$.
+
+The two comparisons estimate the relative change of $|s_i|$ and of
+$|P_i/P_n|$ in the $s_n$ coordinate. The next step is to continue
+the local inverse while tracking the accumulated change of $W_n$.

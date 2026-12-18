@@ -69,11 +69,12 @@ namespace Tube
 variable (h : Tube c n r R B)
 include h
 
-public theorem match_step (l : i < n) (z : ℂ) :
+omit h in
+public theorem match_step_to (h₀ : Tube c q r R B) (en : n ≤ q) (l : i < n) (z : ℂ) :
     principal c n i r z + principal c n i r (-z) =
     (2*z)^2 * principal c n (i+1) r (quad c z) := by
   by_cases m : z ∈ patch c i r
-  · rw [absent (h.disjoint l m),add_zero,branch_step l m]
+  · rw [absent (h₀.disjoint (l.trans_le en) m),add_zero,branch_step l m]
   by_cases v : -z ∈ patch c i r
   · rw [absent m,zero_add,branch_step l v,show quad c (-z) = quad c z by rw [quad,quad,neg_sq]]
     ring
@@ -86,13 +87,26 @@ public theorem match_step (l : i < n) (z : ℂ) :
     · exact v (d ▸ t)
   rw [absent m,absent v,absent e,zero_add,mul_zero]
 
-public theorem match_sum (z : ℂ) :
+public theorem match_step (l : i < n) (z : ℂ) :
+    principal c n i r z + principal c n i r (-z) =
+    (2*z)^2 * principal c n (i+1) r (quad c z) :=
+  h.match_step_to le_rfl l z
+
+omit h in
+public theorem match_sum_to (h₀ : Tube c q r R B) (en : n ≤ q) (z : ℂ) :
     start c n r z + start c n r (-z) +
       ∑ i ∈ Finset.range n, (principal c n i r z + principal c n i r (-z)) =
       (2*z)^2 * ((∑ i ∈ Finset.range n, principal c n i r (quad c z)) +
         principal c n n r (quad c z)) := by
-  rw [start_step,Finset.sum_congr rfl (fun i l ↦ h.match_step (Finset.mem_range.mp l) z),
+  rw [start_step,Finset.sum_congr rfl (fun i l ↦ h₀.match_step_to en (Finset.mem_range.mp l) z),
     ← Finset.mul_sum,← mul_add,← Finset.sum_range_succ,Finset.sum_range_succ',add_comm]
+
+public theorem match_sum (z : ℂ) :
+    start c n r z + start c n r (-z) +
+      ∑ i ∈ Finset.range n, (principal c n i r z + principal c n i r (-z)) =
+      (2*z)^2 * ((∑ i ∈ Finset.range n, principal c n i r (quad c z)) +
+        principal c n n r (quad c z)) :=
+  h.match_sum_to le_rfl z
 
 end Tube
 

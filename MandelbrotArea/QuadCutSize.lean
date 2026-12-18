@@ -74,13 +74,17 @@ public lemma mark (l : i ≤ n) : patch c i r ∈ 𝓝 (critical i c) :=
     have p := h.pos
     positivity)) (h.inner l)
 
-public lemma tail_regular (l : i ≤ n) : deriv ((quad c)^[n-i]) (critical i c) ≠ 0 := by
-  have a := h.inner l
-  exact ((h.suffix l).mono a).deriv_ne_zero isOpen_ball
+omit h in
+public lemma tail_regular_to (h₀ : Tube c q r R B) (en : n ≤ q) (l : i ≤ n) : deriv ((quad c)^[n-i]) (critical i c) ≠ 0 := by
+  have a := h₀.inner (l.trans en)
+  exact ((h₀.suffix_to en l).mono a).deriv_ne_zero isOpen_ball
     (mem_ball_self (by
-      have m := norm_pos_iff.mpr (h.regular l)
-      have p := h.pos
+      have m := norm_pos_iff.mpr (h₀.regular (l.trans en))
+      have p := h₀.pos
       positivity)) (iterate_entire _ _ _ (mem_univ _))
+
+public lemma tail_regular (l : i ≤ n) : deriv ((quad c)^[n-i]) (critical i c) ≠ 0 :=
+  h.tail_regular_to le_rfl l
 
 public lemma outer (l : i ≤ n) : patch c i r ⊆ closedBall (critical i c) (2*r^2*‖dyn c i‖) := by
   rintro _ ⟨y,k,rfl⟩

@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PrincipalNestHolomorphicWinding
+import MandelbrotArea.QuadRatioControl
+import MandelbrotArea.SurgeryInitialTubeGain
+import MandelbrotArea.SurgeryEarlySplitFar
+import MandelbrotArea.SurgeryEarlySplitMatched
+import MandelbrotArea.RimReturnGapPowerArcWide
+import MandelbrotArea.RimReturnGapPowerContactWide
+import MandelbrotArea.RadialSumSaddleTransform
+import MandelbrotArea.RadialSumCompareAverage
+import MandelbrotArea.RadialSumEndFinite
 import MandelbrotArea.QuadBandBoundary
 import MandelbrotArea.PrincipalNestWinding
 import MandelbrotArea.RimReturnGapSweepFinite
@@ -183,6 +193,48 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.integral_holomorphic_comp_curve_eq_zero
+#check Periods.Parapuzzle.loopWind_comp_of_holomorphic_injOn
+#check Periods.Parapuzzle.loopWind_invFunOn_iter_quad_eq
+#check Periods.Parapuzzle.two_mul_outer_add_prev_annulus_le_two_mul_succ_oddWinding_closed
+#check Periods.Parapuzzle.volume_iInter_yoccozPrincipalPiece_eq_zero_of_post_noncentral_oddWinding_modulus
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.Budget.subtract
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.signal
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.detect
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.compare
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.dominates
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.Prefix.allowance
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.Prefix.budget
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.Prefix.partner
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.Prefix.earlier
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.Ratio.cost
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.Ratio.partner
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.Ratio.ratios
+#check Periods.Surgery.EarlySplit.pair
+#check Periods.Surgery.EarlySplit.far
+#check Periods.Surgery.EarlySplit.matched
+#check Periods.Surgery.InitialTube.early
+#check Periods.Surgery.InitialTube.coverage
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Contact.cubic
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Contact.wide
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Contact.encounter
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Arc.alternative
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Arc.gain
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Arc.gain_paths
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Arc.gain_spans
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Arc.weak_spans
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Arc.spans_coverage
+#check Periods.RadialSum.TracePair.Endpoint.series_one
+#check Periods.RadialSum.TracePair.Endpoint.model_average
+#check Periods.RadialSum.TracePair.Endpoint.boundary
+#check Periods.RadialSum.TracePair.Endpoint.evaluation
+#check Periods.RadialSum.TracePair.Endpoint.finite
+#check Periods.RadialSum.TracePair.Compare.relative
+#check Periods.RadialSum.TracePair.Compare.transform_limit
+#check Periods.RadialSum.TracePair.Compare.fixed_limit
+#check Periods.RadialSum.TracePair.Compare.approaching
+#check Periods.RadialSum.TracePair.Saddle.actual_rate
+#check Periods.RadialSum.TracePair.Saddle.actual_log_rate
 #check Periods.Renorm.Visits.QuadTransfer.construct
 #check Periods.Renorm.Visits.QuadTransfer.Chain.variation
 #check Periods.Renorm.Visits.QuadTransfer.Chain.origin
@@ -1036,6 +1088,48 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.integral_holomorphic_comp_curve_eq_zero
+#print axioms Periods.Parapuzzle.loopWind_comp_of_holomorphic_injOn
+#print axioms Periods.Parapuzzle.loopWind_invFunOn_iter_quad_eq
+#print axioms Periods.Parapuzzle.two_mul_outer_add_prev_annulus_le_two_mul_succ_oddWinding_closed
+#print axioms Periods.Parapuzzle.volume_iInter_yoccozPrincipalPiece_eq_zero_of_post_noncentral_oddWinding_modulus
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.Budget.subtract
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.signal
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.detect
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.compare
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.dominates
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.Prefix.allowance
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.Prefix.budget
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.Prefix.partner
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.Prefix.earlier
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.Ratio.cost
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.Ratio.partner
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.Ratio.ratios
+#print axioms Periods.Surgery.EarlySplit.pair
+#print axioms Periods.Surgery.EarlySplit.far
+#print axioms Periods.Surgery.EarlySplit.matched
+#print axioms Periods.Surgery.InitialTube.early
+#print axioms Periods.Surgery.InitialTube.coverage
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Contact.cubic
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Contact.wide
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Contact.encounter
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Arc.alternative
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Arc.gain
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Arc.gain_paths
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Arc.gain_spans
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Arc.weak_spans
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.Branches.Power.Arc.spans_coverage
+#print axioms Periods.RadialSum.TracePair.Endpoint.series_one
+#print axioms Periods.RadialSum.TracePair.Endpoint.model_average
+#print axioms Periods.RadialSum.TracePair.Endpoint.boundary
+#print axioms Periods.RadialSum.TracePair.Endpoint.evaluation
+#print axioms Periods.RadialSum.TracePair.Endpoint.finite
+#print axioms Periods.RadialSum.TracePair.Compare.relative
+#print axioms Periods.RadialSum.TracePair.Compare.transform_limit
+#print axioms Periods.RadialSum.TracePair.Compare.fixed_limit
+#print axioms Periods.RadialSum.TracePair.Compare.approaching
+#print axioms Periods.RadialSum.TracePair.Saddle.actual_rate
+#print axioms Periods.RadialSum.TracePair.Saddle.actual_log_rate
 #print axioms Periods.Renorm.Visits.QuadTransfer.construct
 #print axioms Periods.Renorm.Visits.QuadTransfer.Chain.variation
 #print axioms Periods.Renorm.Visits.QuadTransfer.Chain.origin

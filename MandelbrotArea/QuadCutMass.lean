@@ -67,33 +67,48 @@ namespace Tube
 variable (h : Tube c n r R B)
 include h
 
-public lemma initial_integrable (t : ℝ) :
+omit h in
+public lemma initial_integrable_to (h₀ : Tube c q r R B) (en : n ≤ q) (t : ℝ) :
     IntegrableOn (fun z ↦ 2/z^2 - start c n r z) (ball 0 t) := by
   have e : Measurable (fun z ↦ 2/z^2 - start c n r z) :=
     Measurable.sub (by fun_prop) (start_measurable _ _ _)
   exact (integrableOn_const (C:=24/r^2) measure_ball_lt_top.ne).mono'
-    e.aestronglyMeasurable (Eventually.of_forall h.initial_bound)
+    e.aestronglyMeasurable (Eventually.of_forall (h₀.initial_bound_to en))
 
-public theorem adjusted_integrable (b : ℕ → ℂ) (t : ℝ) :
+public lemma initial_integrable (t : ℝ) :
+    IntegrableOn (fun z ↦ 2/z^2 - start c n r z) (ball 0 t) :=
+  h.initial_integrable_to le_rfl t
+
+omit h in
+public theorem adjusted_integrable_to (h₀ : Tube c q r R B) (en : n ≤ q) (b : ℕ → ℂ) (t : ℝ) :
     IntegrableOn (adjusted c n r b) (ball 0 t) := by
-  have m := (h.initial_integrable t).add (Pushforward.center (b n - mass b n) t)
+  have m := (h₀.initial_integrable_to en t).add (Pushforward.center (b n - mass b n) t)
   have y := integrable_finsetSum
     (f:=fun i z ↦ pole (critical i c) (b i) z - principal c n i r z)
-    (Finset.range n) (fun i l ↦ h.pole_integrable (Finset.mem_range.mp l).le _ t)
+    (Finset.range n) (fun i l ↦ h₀.pole_integrable_to en (Finset.mem_range.mp l).le _ t)
   apply (m.add y).congr_fun _ measurableSet_ball
   intro z _
   simp only [adjusted,form,background,differential,Pi.add_apply,Finset.sum_sub_distrib]
   ring
 
-public theorem residual_integrable (p : critical n c ≠ 0) (t : ℝ) :
+public theorem adjusted_integrable (b : ℕ → ℂ) (t : ℝ) :
+    IntegrableOn (adjusted c n r b) (ball 0 t) :=
+  h.adjusted_integrable_to le_rfl b t
+
+omit h in
+public theorem residual_integrable_to (h₀ : Tube c q r R B) (en : n ≤ q) (p : critical n c ≠ 0) (t : ℝ) :
     IntegrableOn (residual c n r) (ball 0 t) := by
-  have m := (h.initial_integrable t).add (Pushforward.center (1/critical n c) t)
-  have y := h.pole_integrable le_rfl (1/critical n c) t
+  have m := (h₀.initial_integrable_to en t).add (Pushforward.center (1/critical n c) t)
+  have y := h₀.pole_integrable_to en le_rfl (1/critical n c) t
   apply (m.sub y).congr_fun_ae
   filter_upwards [ae_restrict_of_ae (μ:=volume) (s:=ball (0:ℂ) t) (Pushforward.ae_different 0),
     ae_restrict_of_ae (Pushforward.ae_different (critical n c))] with z u v
   simp only [Pi.sub_apply,Pi.add_apply,residual,← localized p u v]
   ring
+
+public theorem residual_integrable (p : critical n c ≠ 0) (t : ℝ) :
+    IntegrableOn (residual c n r) (ball 0 t) :=
+  h.residual_integrable_to le_rfl p t
 
 end Tube
 

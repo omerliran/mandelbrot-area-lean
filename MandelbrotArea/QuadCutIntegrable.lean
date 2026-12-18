@@ -103,11 +103,15 @@ public theorem remove (k : IsCompact U) (m : U ∈ 𝓝 a) (j : InjOn F U)
   simp only [P,pole,Pi.add_apply]
   ring
 
-public theorem Tube.pole_integrable (h : Tube c n r R B) (l : i ≤ n) (v : ℂ) (t : ℝ) :
+public theorem Tube.pole_integrable_to (h : Tube c q r R B) (en : n ≤ q) (l : i ≤ n) (v : ℂ) (t : ℝ) :
     IntegrableOn (fun z ↦ pole (critical i c) v z - principal c n i r z) (ball 0 t) := by
-  have u := remove (compact c i r) (h.mark l) (h.suffix l)
-    ((iterate_entire c _).mono (subset_univ _)) (h.tail_regular l) v t
+  have u := remove (compact c i r) (h.mark (l.trans en)) (h.suffix_to en l)
+    ((iterate_entire c _).mono (subset_univ _)) (h.tail_regular_to en l) v t
   rwa [forward l] at u
+
+public theorem Tube.pole_integrable (h : Tube c n r R B) (l : i ≤ n) (v : ℂ) (t : ℝ) :
+    IntegrableOn (fun z ↦ pole (critical i c) v z - principal c n i r z) (ball 0 t) :=
+  h.pole_integrable_to le_rfl l v t
 
 end Cutoff
 

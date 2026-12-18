@@ -2075,6 +2075,123 @@ unrelated critical values in the disk.
   Applying this at $P_{n+1}$ proves the early test. In general an
   earlier root, possibly with a large derivative, can still intervene.
 
+### Actual contacts without any clearance
+
+The following bounds concern **all** complex `InfiniteReturns c`.
+There is no condition on earlier precritical points. Put $r=|P_n|$.
+
+1. [`Power.Contact.cubic`](MandelbrotArea/RimReturnGapPowerContactWide.lean)
+   concerns any contact of depth $m$ on $B(P_n,R)$.
+   This is a univalent inverse $G$ of $f^m$ taking $P_n$ to
+   $P_{n-m}$ and $P_m$ to $c$. Suppose
+   $|P_m-P_n|\le(1-\delta)R$ with $\delta>0$.
+   For some $\theta(\delta)>0$ one has
+   $
+       \theta(\delta)\min(1,R/r)
+         \left(\frac{m+1}{n+1}\right)^3 < E_n .
+   $
+2. `Contact.wide` gives the same estimate with a constant depending
+   only on $\epsilon>0$ for **any** inverse taking $P_n$ to $P_{n-m}$
+   over $B(P_n,R)$ when $R\ge(1+\epsilon)r$. It need not meet $c$.
+   In particular `Contact.encounter` supplies an actual contact of
+   cubically bounded depth on **each** such disk if $E_n$ is
+   sufficiently small. Its relative margin need not be positive
+   uniformly. Taking $R=(1+\epsilon)r$ gives $|P_m|<(2+\epsilon)r$.
+
+The key is an alternative to `Packet.count`. Work in unit coordinates
+$g(u)=G(P_n+Ru)$. Consider indices $i$ carried at coordinates
+$u_i$, $|u_i|\le1/2$, with $a\le i\le a+m$ and
+$1/64\le D_i/D_a\le64$. The [uniform count](MandelbrotArea/RimReturnGapPowerContactCount.lean)
+for such indices depends only on the margin $\delta$ when either
+$g$ reaches $c$ or the target disk contains zero at this margin.
+
+* [Mark](MandelbrotArea/RimReturnGapPowerContactSheets.lean)
+  $F_i=f^{m-(i-a)}g$. Then $F_i(u_i)=P_a$ and
+  $|F_i'(u_i)|=R D_a/D_i$. If the list is long,
+  [derivative estimates](MandelbrotArea/RimReturnGapPowerContactMark.lean)
+  and [finite sampling](MandelbrotArea/RimReturnGapPowerContactCompact.lean)
+  provide two maps $F_i,F_j$ with $i<j$ uniformly close on the
+  closed disk $|u|\le b$, where $\max(1/2,1-\delta)<b<1$.
+  The quarter theorem puts each inner image inside the full
+  image of the other map.
+* If $P_n+Ru=0$ for some $|u|<b$, write $F_i(u)=F_j(w)$.
+  Applying $f^{i-a}$ contradicts omission of zero by the inverse
+  of depth $j-i>0$.
+* Otherwise the first inclusion $F_j(B(0,b))\subset F_i(B(0,1))$
+  implies $f^{m-(j-i)}g$ maps $B(0,b)$ into the original target disk.
+  Thus [compose it with the original inverse](MandelbrotArea/RimReturnGapPowerContactCross.lean)
+  to obtain a branch of depth $m+j-i$ over $B(P_n,bR)$.
+  At the point $P_j$ it agrees through depth $m$ with $G$, since
+  $G(P_j)=P_{j-m}$ and $G(P_i)=P_{i-m}$.
+  Such an extension is impossible across $P_m$ since $G(P_m)=c$.
+* [Lifting the final square](MandelbrotArea/RimReturnGapPowerContactLift.lean)
+  on a fixed smaller disk transports the positions of the cubic
+  minimum proof back to these $u_i$. The
+  [slope comparisons](MandelbrotArea/RimReturnGapPowerContactBound.lean)
+  cost a factor of at most four. This completes the
+  [cubic estimate](MandelbrotArea/RimReturnGapPowerContactCubic.lean).
+
+### Chains of earlier values forced by a weak visit
+
+Fix $q\ge1$, $0<\delta\le 1$. Put $r=|P_n|$ and
+$U=\{P_j:q(j+1)\le n\}$. Consider either of these two situations.
+
+* $c\notin\text{attracting}$ and $E_n$ is sufficiently small.
+* $c$ is exceptional, `Ample c` fails, and $n$ is a sufficiently
+  late gain of fixed positive size with $E_n$ bounded above.
+
+In both cases the [path obstruction](MandelbrotArea/RimReturnGapPowerArcPaths.lean)
+`Power.Arc.weak_paths` or `Arc.gain_paths` holds. For any fixed $T$,
+every connected set through $P_n$ in the closed disk of radius $Tr$
+about $P_n$ whose entire-function hull contains zero must come within
+$\delta r$ of $U$. The required smallness or lateness can depend on
+$q,\delta,T$.
+
+In particular [`Arc.weak_spans` and `Arc.gain_spans`](MandelbrotArea/RimReturnGapPowerArcWide.lean)
+give a simultaneous test at all $\delta\le\alpha\le1$. If $U$ misses
+$B(P_n,\alpha r)$, it contains a chain across the annulus about
+zero with radii $(1-\alpha)r,(1+\alpha)r$, of step at most $\delta r$.
+As in `ClusterPath.Crosses`, the starting point may be anywhere
+in the closed inner disk. Each later point is in $U$ and in the
+closed outer disk, and the chain gets strictly within one step
+of the outer radius. Failure of this test at infinitely many
+such gains implies coverage by `Arc.spans_coverage`.
+
+There is also a [shifted version](MandelbrotArea/RimReturnGapPowerArcTerminal.lean)
+for `InfiniteReturns c`. For each fixed $\epsilon>0$ there is
+$0<\beta\le1$ so that, for any $0<4\delta\le\beta$ and some
+$\theta>0$, if $m\le n$ and
+$
+  (n+1)^3 E_n \le \theta (m+1)^3 ,
+$
+then on any $B(P_n,R)$ with $R\ge\epsilon r$ there is either
+a contact at depth $j<m$ or a chain about $c$ of step $\delta r^2$
+across radii $(1\pm\beta/4)r^2$.
+The marks of this chain all have the form $P_i$ with $i<m$
+and $|P_i-P_{n+1}|\ge(\beta/4)r^2$. This is `Arc.alternative`.
+[`Arc.gain`](MandelbrotArea/RimReturnGapPowerArcGain.lean) forces
+the shifted chain with $m=\lfloor n/q\rfloor$ and
+$\beta=\alpha/(32\cdot 10^8)$ at late gains in the second situation
+above if $U$ misses $B(P_n,\alpha r)$.
+
+The proof starts with an iterate close to the identity on one disk.
+`Flat.terminal`, `WideFlat.alternative` or `WideFlat.weak_return`
+supplies this when there is no indicated encounter.
+[`Arc.step`](MandelbrotArea/RimReturnGapPowerArcStep.lean) propagates
+the estimate through nearby disks that avoid earlier critical values.
+[`Arc.around`](MandelbrotArea/RimReturnGapPowerArcHull.lean)
+restarts the estimate directly near the original center, which is
+why the shifted chain can omit the marks near $P_{n+1}$.
+The chain bound `Circuit.reach` controls the loss of accuracy.
+Translation of the hull and Cauchy's estimate then exclude
+[all critical points of the iterate](MandelbrotArea/RimReturnGapPowerArcCritical.lean)
+from the hull. For the shifted version the square factorization
+excludes $c$ itself. The [chain conclusion](MandelbrotArea/RimReturnGapPowerArcChain.lean)
+follows by `ClusterPath.far`.
+
+The remaining obstacle is to exclude these alternatives or prove
+coverage independently when the earlier values form these chains.
+
 ## Other inverse estimates
 
 The following sections retain the earlier estimates. Those assuming

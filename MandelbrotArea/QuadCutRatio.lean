@@ -76,30 +76,70 @@ namespace Tube
 variable (h : Tube c n r R B)
 include h
 
-public lemma source_ratio (v : z ≠ 0) (q : ‖z‖ ≤ r) :
+/-- Linearization on the initial disk is uniform in the stopping time. -/
+public lemma linearize (l : i ≤ n) (v : dist x c < R) (s : 3*dist x c ≤ ε*R) :
+    ‖mulAt c x i - dyn c i‖ ≤ ε*‖dyn c i‖ ∧
+    ‖(quad c)^[i] x - critical i c - dyn c i*(x-c)‖ ≤ ε*‖dyn c i‖*‖x-c‖ := by
+  have a : AnalyticOnNhd ℂ ((quad c)^[i]) (ball c R) :=
+    (iterate_entire c i).mono (subset_univ _)
+  have m : MapsTo (deriv ((quad c)^[i])) (ball c R)
+      (closedBall (deriv ((quad c)^[i]) c) (3*‖dyn c i‖)) := by
+    intro y b
+    rw [mem_closedBall,dist_eq_norm,(state _ _ _).2.deriv,(state _ _ _).2.deriv]
+    change ‖mulAt c y i - dyn c i‖ ≤ _
+    exact (norm_sub_le _ _).trans (by linarith only [(h.land.move l (ball_subset_closedBall b)).2])
+  have t (y) (hy : y ∈ closedBall c (dist x c)) : ‖mulAt c y i - dyn c i‖ ≤ ε*‖dyn c i‖ := by
+    have e := Complex.dist_le_div_mul_dist_of_mapsTo_ball a.deriv.differentiableOn
+      m (mem_ball.mpr ((mem_closedBall.mp hy).trans_lt v))
+    rw [dist_eq_norm,(state _ _ _).2.deriv,(state _ _ _).2.deriv] at e
+    apply e.trans
+    rw [div_mul_eq_mul_div,div_le_iff₀ h.land.radius]
+    linarith only [mul_le_mul_of_nonneg_right
+      (show 3*dist y c ≤ ε*R by linarith only [mem_closedBall.mp hy,s]) (norm_nonneg (dyn c i))]
+  let G := fun y ↦ (quad c)^[i] y - dyn c i*y
+  have g (y : ℂ) : HasDerivAt G (mulAt c y i-dyn c i) y := by
+    simpa [mulAt] using ((state c y i).2.fun_sub ((hasDerivAt_id' y).const_mul (dyn c i)))
+  have k (y) (hy : y ∈ closedBall c (dist x c)) : ‖deriv G y‖ ≤ ε*‖dyn c i‖ := by
+    rw [(g y).deriv]
+    exact t y hy
+  have e := (convex_closedBall _ _).norm_image_sub_le_of_norm_deriv_le
+    (fun y _ ↦ (g y).differentiableAt) k (mem_closedBall_self dist_nonneg)
+    (mem_closedBall.mpr le_rfl)
+  rw [show G x - G c = (quad c)^[i] x - critical i c - dyn c i*(x-c) by
+    unfold G; rw [critical_eq]; ring] at e
+  exact ⟨t x (mem_closedBall.mpr le_rfl),e⟩
+
+omit h in
+public lemma source_ratio_to (h₀ : Tube c q r R B) (en : n ≤ q) (v : z ≠ 0) (q : ‖z‖ ≤ r) :
     ‖1 - (z^2*mulAt c (quad c z) n / ((quad c)^[n] (quad c z)-critical n c))^2‖ ≤
       24 * (‖z‖^2 / (2*r^2)) := by
-  have p := h.pos
+  have p := h₀.pos
   have l := pow_le_pow_left₀ (norm_nonneg _) q 2
   have a : dist (quad c z) c = ‖z‖^2 := by
     rw [dist_eq_norm,quad,add_sub_cancel_right,norm_pow]
-  have j : dist (quad c z) c < R := by linarith only [a,l,h.room,h.land.radius]
+  have j : dist (quad c z) c < R := by linarith only [a,l,h₀.room,h₀.land.radius]
   have s : 3*dist (quad c z) c ≤ (‖z‖^2 / (2*r^2))*R := by
     rw [a,div_mul_eq_mul_div,le_div_iff₀ (by positivity)]
-    linarith only [mul_le_mul_of_nonneg_left h.room (sq_nonneg ‖z‖)]
-  have y := Punctures.Shape.slow_image h.land j s
+    linarith only [mul_le_mul_of_nonneg_left h₀.room (sq_nonneg ‖z‖)]
+  obtain ⟨yy,y⟩ := h₀.linearize en j s
   rw [quad,add_sub_cancel_right,norm_pow] at y
   refine quotient (w:=dyn c n*z^2) (by positivity) ?_
-    (mul_ne_zero (h.regular le_rfl) (pow_ne_zero _ v)) ?_ ?_
+    (mul_ne_zero (h₀.regular en) (pow_ne_zero _ v)) ?_ ?_
   · rw [div_le_iff₀ (by positivity)]
     linarith only [l]
   · rw [mul_comm (z^2),← sub_mul,norm_mul,norm_mul,← mul_assoc]
-    exact mul_le_mul_of_nonneg_right (Punctures.Shape.slow_deriv h.land j s) (norm_nonneg _)
+    exact mul_le_mul_of_nonneg_right yy (norm_nonneg _)
   · rw [norm_mul,norm_pow,← mul_assoc]
     exact y
 
-public lemma initial_bound (z : ℂ) : ‖2/z^2 - start c n r z‖ ≤ 24/r^2 := by
-  have p := h.pos
+public lemma source_ratio (v : z ≠ 0) (q : ‖z‖ ≤ r) :
+    ‖1 - (z^2*mulAt c (quad c z) n / ((quad c)^[n] (quad c z)-critical n c))^2‖ ≤
+      24 * (‖z‖^2 / (2*r^2)) :=
+  h.source_ratio_to le_rfl v q
+
+omit h in
+public lemma initial_bound_to (h₀ : Tube c q r R B) (en : n ≤ q) (z : ℂ) : ‖2/z^2 - start c n r z‖ ≤ 24/r^2 := by
+  have p := h₀.pos
   by_cases v : z = 0
   · rw [v,start]
     simp
@@ -115,7 +155,7 @@ public lemma initial_bound (z : ℂ) : ‖2/z^2 - start c n r z‖ ≤ 24/r^2 :=
       rw [mul_div_assoc,mul_pow]
       field_simp
     rw [m,norm_mul,norm_div,norm_pow,Complex.norm_two]
-    apply (mul_le_mul_of_nonneg_left (h.source_ratio v q) (by positivity)).trans
+    apply (mul_le_mul_of_nonneg_left (h₀.source_ratio_to en v q) (by positivity)).trans
     exact le_of_eq (by field_simp)
   · have e : quad c z ∉ patch c 0 r := by
       rw [initial,mem_closedBall,dist_eq_norm,quad,add_sub_cancel_right,norm_pow]
@@ -125,6 +165,9 @@ public lemma initial_bound (z : ℂ) : ‖2/z^2 - start c n r z‖ ≤ 24/r^2 :=
     have l := le_of_not_ge q
     gcongr
     norm_num
+
+public lemma initial_bound (z : ℂ) : ‖2/z^2 - start c n r z‖ ≤ 24/r^2 :=
+  h.initial_bound_to le_rfl z
 
 end Tube
 
