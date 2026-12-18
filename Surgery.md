@@ -1364,6 +1364,101 @@ costs only a factor proportional to $s$ on the center-free disk.
 The remaining logarithmic factor comes from controlling the two full
 derivatives separately.
 
+## Finite depth controls the distance to all precritical points
+
+Write $q$ for the period, $p$ for the attracting periodic point in
+the critical phase, and $\tau=1-|(f^q)'(p)|\le1/2$.
+For $k\tau\ge8$, let $D$ denote the minimum of $|p-y|$
+over $f^i(y)=0$ with $0\le i\le(k+1)q$.
+[`Shield.clearance`](MandelbrotArea/SurgeryShieldClearance.lean)
+proves, at every depth $j$ and for every $f^j(z)=0$,
+$$
+ D \le 1600000000\left[1+\log(10^{10}B^4)\right]|p-z|,
+ \qquad B=(32/\tau)^7.
+$$
+
+Let $T$ be the conformal radius from `Capture.large`.
+Rebasing the almost extremal pullback at the periodic point gives
+[$\tau^2|p|\le16T$](MandelbrotArea/SurgeryShieldScale.lean).
+In this coordinate the full return has derivative of modulus
+at least $1/2$ at zero, hence no critical points in coordinate
+radius $1/32$ by the derivative variation estimate. That subdisk
+is forward invariant. The quarter theorem now gives
+[$T\le128|p-z|$ at every precritical point](MandelbrotArea/SurgeryShieldInner.lean).
+In particular $|p|\le BD$. When $|(f^q)'(p)|^i\le1/16384$,
+[the distances from $f^{qi}(0)$ to every such $z$](MandelbrotArea/SurgeryShieldTail.lean)
+lie between $|p-z|/2$ and $2|p-z|$.
+
+There is a [companion](MandelbrotArea/SurgeryShieldCompanion.lean)
+$w$ with $f^q(w)=0$ and $|p|/B\le|w|\le B|p|$. It comes from a
+square root in the first-step chart used by `Horizon.preimage`.
+On the disk of radius $D$ at $p$, $f^{kq}$ omits $0,w$ and has no
+critical points. Omission and Schwarz give
+[$|(f^{kq})'|<10^{10}B^4$](MandelbrotArea/SurgeryShieldOmit.lean)
+on the concentric disk of radius $D/200000000$.
+Since the modulus at the center is at most $1/32$,
+[Harnack gives an invariant disk](MandelbrotArea/SurgeryShieldStable.lean)
+after the further shrinkage by $8[1+\log(10^{10}B^4)]$.
+No precritical point of any depth can belong to this disk,
+by reducing its depth modulo $kq$.
+
+## A double logarithm in the off-center estimate
+
+Let $x=g_G(z)$ with $|z|<1$, $\tau=1-|z|$, $c\notin H$,
+$R>0$, and $F$ an earliest center in $|a_F-c|\le200000001R$.
+If $0\le s\le1/1000$ and $|x-c|\le2sR$, then
+[`Shield.period_bound`](MandelbrotArea/SurgeryShieldPeriod.lean) proves
+$$
+ p_F \tau \le \left[217+300s\log(1-\log\tau)\right]p_G.
+$$
+Taking $R=500(1+\log(1-\log\tau))r$ when $|x-c|\le r$
+yields $p_F\tau\le218p_G$ in `Shield.absolute`.
+This improves the first logarithm in the preceding estimate.
+The double logarithm remains unbounded.
+
+### Normalized spatial derivatives on a parameter disk
+
+With $q=p_G$, $1/2\le|z|$ and $k\tau\ge8$, set
+$m=qk$, $i=4m$, $\nu_j(t)=f_t^j(0)$, and $B=(32/\tau)^7$.
+At $x$ choose a nearest precritical point $y$ through depth $q+m$
+to the attracting point $p$ in the critical phase.
+[`Shield.witness`](MandelbrotArea/SurgeryShieldWitness.lean) finds
+another precritical point $w$ through that depth. If
+$L=1600000000[1+\log(10^{10}B^4)]$, the estimates are
+$$
+ |y-\nu_i(x)|\le4L|u-\nu_i(x)|
+ \quad\text{for every precritical }u,\qquad
+ (6B^2)^{-1}\le\frac{|\nu_{i+m}(x)-y|}{|w-y|}\le6B^2.
+$$
+
+Suppose $B(x,R)$ contains no center through period $6m+q$.
+Continue $y,w$ along this parameter disk.
+The [marked response](MandelbrotArea/SurgeryShieldResponse.lean)
+$$
+ A(t)=(f_t^m)'(\nu_i(t))
+ \frac{\nu_i(t)-y(t)}{\nu_{i+m}(t)-y(t)}
+$$
+is analytic and nonvanishing. On $B(x,R/10^8)$
+[`Shield.data`](MandelbrotArea/SurgeryShieldCompare.lean) gives
+$|A|<10^{36}(1-\log\tau)^3$.
+
+For the proof, [transport](MandelbrotArea/SurgeryShieldTransport.lean)
+the preceding ratios by omission of zero and one.
+The new factors are $3(4L)^2$ and $3(6B^2)^2$, respectively,
+with the source inequality now restricted to depth $2m+q$.
+Thus $f_t^m$ omits $y(t),w(t)$ on the spatial disk of radius
+$|\nu_i(t)-y(t)|/[3(4L)^2]$ about $\nu_i(t)$.
+Schottky on that disk, [keeping the logarithm](MandelbrotArea/SurgeryShieldSlope.lean),
+bounds $|A|$ by $1056\cdot3(4L)^2 [12+\log(3(6B^2)^2)]$.
+
+At either multiplier mark, of depth $\tau$ or $\tau/2$,
+[`Shield.read`](MandelbrotArea/SurgeryShieldRead.lean) recovers
+$k$ times the log multiplier modulus from $\log|A|$ to within $7$
+when $k\tau\ge16$. It works for every precritical reference point.
+Harnack comparison between the two parameter marks now gives
+[$k\tau\le35+50s\log(1-\log\tau)$](MandelbrotArea/SurgeryShieldArm.lean)
+if $|x-c|\le sR/10^8$ and $s\le1/1000$.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

@@ -429,3 +429,85 @@ the two minima.
 
 It remains to force sufficient gains and control the corresponding
 returns from infinite renormalizability alone.
+
+## Propagation of derivative bounds
+
+The following results in `Rescaling.Growth` concern entire maps on
+complex disks. They provide a way to compare the derivatives at a
+critical value and a nearby moving preimage.
+
+**Local estimate.** Let $A\ge e^{10}$, $b,R>0$. Assume
+$|f(a)|\le Ab$, $R|f'(a)|\le Ab$, and
+$$
+ b^2\le A R |f'(z)|(b+|f(z)|)\quad (|z-a|\le R).
+$$
+Then [extend](MandelbrotArea/RescaleLocalBound.lean) gives
+$$
+ |f(x)|\le 3A^2 b,\qquad R |f'(x)|\le 3A^2 b
+ \quad (|x-a|\le e^{-1024}R).
+$$
+The fraction of the radius is independent of $A$.
+[connected](MandelbrotArea/RescaleConnected.lean) iterates this on any
+bounded set whose points can be joined by steps of the indicated size.
+The lower bound must hold on each disk. The number of iterations can
+be bounded by a [packing number](MandelbrotArea/RescalePropagate.lean).
+
+Here is a proof of the local assertion. Rescale to
+$F(z)=f(a+Rz)/(A^2 b)$ and put $L=\log A$. Then $|F(0)|\le1$,
+$|F'(0)|\le e^{-L}$ and $|F'|(1+|F|)\ge e^{-5L}$.
+If $|F'|$ reaches $2$ within $r=e^{-1024}$, the maximum principle
+gives a [point of large derivative](MandelbrotArea/RescaleProjection.lean)
+at each larger radius. Moving Chebyshev nodes to those points gives
+a [polynomial](MandelbrotArea/RescaleObstacle.lean) $Q$ of degree $n>0$
+with $|Q(0)|\le(6r)^n$. On $S=\{|z|\le1,\ |F'(z)|\le1\}$ we have
+$|Q|\ge(r/4)^n$, improved to $2^{-n}$ on $|z|=1$.
+
+Consider the maximum on $S$ of
+$$
+ -\log |F'|-\frac{L}{64n}\log|Q|+|z|^2-|F(z)|^2.
+$$
+[Local analytic logarithms](MandelbrotArea/RescaleSubharmonic.lean)
+and a [quadratic expansion](MandelbrotArea/RescaleTangent.lean)
+exclude an interior maximum where $|F'|<1$. Indeed the nonlinear
+remainder is $|z-x|^2-|F(z)-F(x)|^2>0$ near that point.
+On $|z|=1$ use $-\log|F'|-|F|^2\le5L+1$ from the product bound.
+On $|F'|=1$ the first term vanishes. Both boundary values are
+[too small](MandelbrotArea/RescaleNormalized.lean) compared to the
+value at zero.
+
+## Paths avoiding earlier preimages
+
+The [path theorem](MandelbrotArea/RescaleRestore.lean) uses logarithms
+of the ratios $(y-w)/(y-c)$ for obstacles $y\in U$ and distinct marks
+$c,w$. Let $S$ contain a choice of these logarithms and $0$.
+Assume $|s|\le M$ for all $s\in S$, and
+$$
+ s,t\in S,\quad |e^s-e^t|<\epsilon\quad\Longrightarrow\quad|s-t|\le1.
+$$
+There are $K\ge2,\eta>0$ depending only on $M,\epsilon$ so that
+$c,w$ can be joined by chains of arbitrarily small step size inside
+$$
+ |z-c|\le K|w-c|,\qquad |z-y|\ge\eta|w-c|\quad(y\in U).
+$$
+The Lean formulation `Crossing` transports any predicate that is
+preserved under those steps.
+
+In coordinates taking the marks to $0,1$, use $z\mapsto 1/(1-e^z)$.
+A point in a large square of the logarithmic plane is blocked if its
+exponential is close to $e^s$ for some $s\in S$. This includes the poles
+of the map. The [height gap](MandelbrotArea/RescaleHeight.lean)
+splits the blocked points into two groups according to whether
+$\operatorname{Im}(z-s)<1$ or $\operatorname{Im}(z-s)>5$.
+The hypothesis on $S$ keeps the groups separated. One is absent at
+the bottom of the square and the other is absent at the top.
+Color the clear points according to reachability. If the two vertical
+edges have opposite colors, a fine mesh would give a four-color
+[rectangle](MandelbrotArea/RescaleMesh.lean) with no nearby opposite
+colors. This is impossible by the [row sums](MandelbrotArea/RescaleRows.lean)
+of an integer-valued function on oriented edges.
+[Mapping back](MandelbrotArea/RescaleCorridor.lean) proves the assertion.
+
+For applications to critical orbits we still need the logarithm
+hypotheses for moving preimages and a lower estimate for the derivative
+on the resulting disks. [Uniform comparable preimages](RimReturn.md#uniform-comparable-precritical-landings)
+are now available. Excluding simultaneous center obstructions remains open.

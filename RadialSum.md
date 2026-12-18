@@ -709,6 +709,105 @@ $0.0403638053369$. This replaces the earlier $\pi D$ contribution.
 Evaluating the within-row variance and the loss from the test still
 requires new identities.
 
+### All higher Laurent moments
+
+Put $B(c)=-1/c$. For every $j\ge0$ and $n>j+1$,
+[LogMean.Gap.laurent_sum](MandelbrotArea/RadialSumLogGapChannel.lean)
+gives a finite formula for the complete row sum
+$$
+ \sum_{\substack{p(U)\ge3,\,k\ge1\\p(U)k=n}}
+   \frac1k[w^{k-1}] B(g_U(w))^{j+2}g'_U(w)
+ =
+ \frac{2^{-n}}{j+1}
+ \left((-1)^j\binom{n+2j+1}{j}
+       -\mathbf1_{2\mid n}\binom{n/2+j}{j}\right).
+$$
+Thus for each fixed pole order, every sufficiently high row has a known
+mean. The power of $B$ and the lower bound on $n$ are both essential in
+the argument.
+
+Here is the cancellation behind this formula.
+
+1. At $c=0$ the nonzero solutions of $f_c^n(z)=z$ are indexed by
+   $\zeta^{2^n-1}=1$, with initial value $\zeta^{-1}$.
+   [Motion](MandelbrotArea/RadialSumLogGapMotion.lean) continues these
+   points analytically. After scaling the $i$th point by
+   $\zeta^{2^i}$ the recurrence becomes
+   $x_{i+1}=x_i^2+c\zeta^{2^{i+1}}$, with $x_i(0)=1$ and $x_n=x_0$.
+2. [Orbit](MandelbrotArea/RadialSumLogGapOrbit.lean) solves the cyclic
+   recurrence on Taylor coefficients. Coefficients of order $q$ lie
+   in the span of characters $\zeta^{2^{i_1}+\dots+2^{i_q}}$.
+   [Product](MandelbrotArea/RadialSumLogGapProduct.lean) gives the
+   same property for the inverse multiplier.
+3. For $0<q<n$ no such exponent is divisible by $2^n-1$. Indeed
+   cyclically rotate the $q$ binary positions modulo $n$ in all $n$
+   ways. If the original sum were divisible, each rotated sum would
+   be at least $2^n-1$, whereas the total equals $q(2^n-1)$.
+   [Binary](MandelbrotArea/RadialSumLogGapBinary.lean) and
+   [Fourier](MandelbrotArea/RadialSumLogGapFourier.lean) justify the
+   resulting [trace cancellation](MandelbrotArea/RadialSumLogGapTrace.lean).
+4. Subtract the [repelling fixed point](MandelbrotArea/RadialSumLogGapCatalan.lean)
+   by Lagrange inversion and the [period-two disk](MandelbrotArea/RadialSumLogGapBulb.lean)
+   by the binomial formula. The
+   [Cauchy coefficients](MandelbrotArea/RadialSumLogGapCoefficient.lean)
+   and [exact-period decomposition](MandelbrotArea/RadialSumLogGapCycles.lean)
+   give the displayed result.
+
+A row sum determines the projection onto its constant vector. It leaves
+the squared norm of the component orthogonal to that vector unknown.
+Recovering this second moment from the higher Laurent data is the next
+step toward the variance term.
+
+### An elementary contribution inside the quadratic variance
+
+The affine test $A(c)=(2c+1)/3$ has $|A(c)|\le1$ on the Mandelbrot
+set since $|(2c+1)^2|=|4(c^2+c)+1|\le9$. Its trace over exact period
+$p\ge3$ has a particularly simple form. The constant coefficient is
+$\mu_{\rm ar}(p)/3$ and the positive-order coefficients all vanish.
+[Variance.multiplier_sum](MandelbrotArea/RadialSumLogVarianceCenter.lean)
+uses Viète's formula on the centers and the holomorphic zero means.
+
+Take the actual fluctuation $x_{U,k}=h_{U,k}(J)-M_{p(U)k}$ from the
+quadratic projection. Define $T$ by multiplying the derivative of
+$\sum_{k\ge1}x_{U,k} w^k$ by $A(g_U(w))$ and integrating with zero
+constant term. [Variance.transform_le](MandelbrotArea/RadialSumLogVarianceTransform.lean)
+proves this operation contracts the sum of squares over each initial
+segment. This works on arbitrary coefficient sequences using finite
+truncations. Grouping by $p(U)k=n$ preserves the
+[initial-segment inequality](MandelbrotArea/RadialSumLogVarianceBound.lean).
+
+[Variance.image_sum](MandelbrotArea/RadialSumLogVarianceRow.lean)
+evaluates the sum $B_n$ of $(Tx)_{U,k}$ over row $n\ge3$,
+$$
+ B_n=\frac4{11}r_n\mu_n+\mathbf1_{2\nmid n}
+       \left(\frac3{88}2^{-n}+\frac{M_n}3\right).
+$$
+Use the direction $d_n=r_n4^{-n}$ at each entry of this row.
+Its [squared norm](MandelbrotArea/RadialSumLogVarianceCost.lean)
+is $Q=\sum_n r_n d_n^2=79/4760$.
+With $L(t)=-\log(1-t)$ and $O(t)=\frac12\log((1+t)/(1-t))$,
+the [coefficient in this direction](MandelbrotArea/RadialSumLogVarianceLinear.lean)
+is
+$$
+ C=\sum_{n\ge3}d_n B_n=\frac3{44}\left(
+ L(1/2)-8L(1/4)+16L(1/8)+7O(1/4)-18O(1/8)\right)+\frac1{3520}.
+$$
+Here $L$ is local to this calculation. The projected contribution is
+$\pi C^2/Q\approx0.00300317577274$ and is strictly positive.
+
+[LogMean.Variance.unweighted](MandelbrotArea/RadialSumLogVarianceLinear.lean)
+incorporates this contribution into the exact unweighted identity,
+$$
+ -\frac12\sum_{|w|=1}R(w)=
+ \frac{7\pi}{16}+\pi(D_J+C^2/Q)+\sum_n W_n+\sum_U E_U(J),
+$$
+where $W_n=\pi(V_n(J)-2(C/Q)d_nB_n+(C/Q)^2r_nd_n^2)$ for $n\ge3$,
+and zero at lower orders.
+Every initial sum of $W_n$ is nonnegative. The individual terms need
+not have that property. The finite part from periods at least three
+now totals about $0.0433669811096$. Evaluating the two remaining
+convergent sums is open.
+
 ## A finite mean across all Taylor orders
 
 The following is a different decomposition from the affine one.

@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RescaleRestore
+import MandelbrotArea.RimReturnGapPairs
+import MandelbrotArea.SurgeryShieldPeriod
+import MandelbrotArea.RadialSumLogGapChannel
+import MandelbrotArea.RadialSumLogVarianceLinear
 import MandelbrotArea.RescaleHalfMany
 import MandelbrotArea.RescaleQuiet
 import MandelbrotArea.RimReturnGapSelf
@@ -87,6 +92,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.Rescaling.Growth.Normalized.slope
+#check Periods.Renorm.Visits.Rescaling.Growth.extend
+#check Periods.Renorm.Visits.Rescaling.Growth.Grid.rectangle
+#check Periods.Renorm.Visits.Rescaling.Growth.corridor
+#check Periods.Renorm.Visits.Rescaling.Growth.path
+#check Periods.Renorm.Visits.Rescaling.Growth.connected
+#check Periods.Ramified.Landing.FullPull.Gap.at_record
+#check Periods.Ramified.Landing.FullPull.Gap.uniform
+#check Periods.Ramified.Landing.FullPull.Gap.not_missing
+#check Periods.Ramified.Landing.FullPull.Gap.uniform_pairs
+#check Periods.Ramified.Landing.FullPull.Gap.pairs
+#check Periods.Ramified.Landing.FullPull.Gap.coverage_of_no_pairs
+#check Periods.Surgery.Shield.period_bound
+#check Periods.Surgery.Shield.absolute
+#check Periods.RadialSum.LogMean.Gap.laurent_sum
+#check Periods.RadialSum.LogMean.Variance.unweighted
 #check Periods.Renorm.Visits.Rescaling.Two.accelerates
 #check Periods.Renorm.Visits.Rescaling.acceleration
 #check Periods.Renorm.Visits.Rescaling.quiet
@@ -215,6 +236,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.Rescaling.Growth.Normalized.slope
+#print axioms Periods.Renorm.Visits.Rescaling.Growth.extend
+#print axioms Periods.Renorm.Visits.Rescaling.Growth.Grid.rectangle
+#print axioms Periods.Renorm.Visits.Rescaling.Growth.corridor
+#print axioms Periods.Renorm.Visits.Rescaling.Growth.path
+#print axioms Periods.Renorm.Visits.Rescaling.Growth.connected
+#print axioms Periods.Ramified.Landing.FullPull.Gap.at_record
+#print axioms Periods.Ramified.Landing.FullPull.Gap.uniform
+#print axioms Periods.Ramified.Landing.FullPull.Gap.not_missing
+#print axioms Periods.Ramified.Landing.FullPull.Gap.uniform_pairs
+#print axioms Periods.Ramified.Landing.FullPull.Gap.pairs
+#print axioms Periods.Ramified.Landing.FullPull.Gap.coverage_of_no_pairs
+#print axioms Periods.Surgery.Shield.period_bound
+#print axioms Periods.Surgery.Shield.absolute
+#print axioms Periods.RadialSum.LogMean.Gap.laurent_sum
+#print axioms Periods.RadialSum.LogMean.Variance.unweighted
 #print axioms Periods.Renorm.Visits.Rescaling.Two.accelerates
 #print axioms Periods.Renorm.Visits.Rescaling.acceleration
 #print axioms Periods.Renorm.Visits.Rescaling.quiet

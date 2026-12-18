@@ -6,15 +6,114 @@ The complex results use the namespace
 $f(z)=z^2+c$ with `InfiniteReturns c` as defined in [HighPeriods](HighPeriods.md).
 Write $X_j=f^j(0)$, $P_j=f^j(c)$ and $D_j=|(f^j)'(c)|$.
 
-## What is proved
+## Uniform comparable precritical landings
 
-The premise `Missing c` means the following phenomenon does **not** occur.
-For some $A>0$ and $B\ge1$ there are arbitrarily small $z$ with
+[`Gap.uniform`](MandelbrotArea/RimReturnGapSupply.lean) proves that there
+are **absolute** $A>0$ and $B\ge1$ such that for every complex parameter
+satisfying `InfiniteReturns c`, there are arbitrarily small $z$ with
 $$
  f^m(z)=0,\quad m>0,\quad |(f^m)'(z)|\le A,\qquad
  |z|\le B|f^i(z)|\quad(0\le i<m).
 $$
-[FullPull](FullPull.md) explains why this case matters to the coverage problem.
+This proves `¬ Missing c`. The comparability constant $B$ here is
+unspecified. The predicate `Supply` in [Landing](Landing.md) uses
+the specific constant $12$.
+
+[`Gap.uniform_pairs` and `Gap.coverage_of_no_pairs`](MandelbrotArea/RimReturnGapPairs.lean)
+reduce coverage to excluding the simultaneous parameter-space
+obstructions `PersistentPairs c`. The uniform landings alone do
+not prove `Ample c`.
+
+### Derivation from a derivative record
+
+Write $D_i=|(f^i)'(c)|$. Take $n>0$ and $A_0\ge1$ with
+$D_n\le A_0 D_i$ for all $i\le n$, as in `Low c A₀ n`.
+[`frequent_low`](MandelbrotArea/CubicRecord.lean) supplies arbitrarily
+late such times for an absolute $A_0$.
+
+1. **An actual obstruction.** A disk at $P_n$ with radius exceeding
+   $4|c|D_n$ cannot support an inverse of $f^n$ through $c$. Otherwise
+   the quarter theorem would put zero in the image.
+   [`Gap.first_circle` and `Gap.obstruction`](MandelbrotArea/RimReturnGapCircle.lean)
+   give $m<n$ and $d=|P_m-P_n|>0$ with two inverse charts.
+   The chart $H$ of depth $n$ through $c$ is defined on $B(P_n,d)$.
+   The one of depth $m$ through $P_{n-m}$ extends to a strictly larger
+   disk and takes $P_m$ to $c$. Indeed, start with the excessive radius
+   and pull back one step at a time. Whenever a chart contains $c$,
+   diminish the radius until its preimage coordinate is on the boundary.
+   Keep the last such step. Other critical values may be much closer to
+   $P_n$ than $d$.
+
+2. **Prefix disks.** In unit disk coordinates let $H(0)=c$,
+   $f^n H(v)=P_n+dv$ and $\rho=|H'(0)|=d/D_n$. For every $i\le n$,
+   $F_i=f^i H$ is univalent, with $|F_i'(0)|=D_i\rho$.
+   For $j<n$, $F_{j+1}$ omits $c$ because $F_j$ omits $0$, so
+   $D_{j+1}\rho\le4|P_j|^2$. See
+   [`Gap.prefix_width`](MandelbrotArea/RimReturnGapChart.lean).
+   Apply the [no-attractor disk bound](MandelbrotArea/DiskSegment.lean)
+   to the inverse $F_m$ of $f^{n-m}$ over $B(P_n,d)$, with
+   $|P_m-P_n|=d$. This gives $D_m\le8D_n$ by
+   [`Gap.slope_compare`](MandelbrotArea/RimReturnGapNeutral.lean).
+   The reverse inequality $D_n\le A_0 D_m$ is part of the record condition.
+
+3. **Control of all earlier returns.** Put $k=n-m-1$. For $j<k$,
+   suppose $8|P_j|^2<\rho$. Then $P_{j+1}$ lies in $H(B(0,1/2))$
+   by the quarter theorem. Comparing $F_m'$ and $H'$ there gives
+   $|(f^m)'(P_{j+1})|\le256D_m$. Thus
+   $$
+   D_n\le A_0 D_{j+1+m}
+      \le256 A_0 D_m D_{j+1}\le2048 A_0 D_n D_{j+1}.
+   $$
+   Combine this with step 2. In either case
+   $\rho\le8192 A_0 |P_j|^2$ for **every** $j<k$.
+   These are [`Gap.copy`, `Gap.copy_lower` and `Gap.copy_clear`](MandelbrotArea/RimReturnGapCopy.lean).
+
+4. **Approaching the obstruction.** Take $\eta=1/(2^{20}A_0^2)$.
+   The quarter disk of $F_m$ contains $B(P_m,4096\eta d)$, so we
+   have an inverse $G$ of $f^m$ there through $c$. Put
+   $64 L^2=|G'(0)|=4096\eta d/D_m$ in unit disk coordinates.
+   Then $L^2\le64\eta A_0\rho\le\rho/(8192A_0)$, so $|P_j|\ge L$
+   for $j<k$. See [`Gap.room` and `Gap.small_scale`](MandelbrotArea/RimReturnGapFold.lean).
+   Follow the radius from $P_n$ toward $P_m$ to fraction $1-\eta$,
+   writing $X=H(u)$ above that point. By
+   [agreement on the overlap](MandelbrotArea/RimReturnGapLens.lean),
+   the two shorter inverse charts identify
+   $f^{k+1}X=G(x)$ with $|x|=1/4096$. See
+   [`Gap.slide`](MandelbrotArea/RimReturnGapSlide.lean).
+   For $w=f^k X$ we have $w^2=G(x)-G(0)$, hence
+   $L/16\le |w|\le L/4$ by [distortion](MandelbrotArea/RimReturnGapCore.lean).
+
+5. **Landing exactly at zero.** Distortion in $H,G$ and
+   the chain rule give
+   $|X-c|\le L^2/\eta^3$ and $L|(f^k)'(X)|\le1024 A_0/\eta$
+   by [`Gap.approach_size` and `Gap.approach_slope`](MandelbrotArea/RimReturnGapSlideSlope.lean).
+   The disk $B(w,L/2)$ omits $P_0,\ldots,P_{k-1}$, so pull it
+   back through $X$. Its preimage $z_0$ of $0$ satisfies
+   $$
+      |z_0-c|\le C L^2,\quad L |(f^k)'(z_0)|\le D,\quad
+      L\le T|f^j z_0|\quad(0\le j<k)
+   $$
+   for constants $C,D,T$ depending only on $A_0$. For the last
+   estimate compare first with $f^j X$ and then with $P_j$ on
+   inverse charts omitting zero. See
+   [`Gap.shift`](MandelbrotArea/RimReturnGapShift.lean),
+   [`Gap.nearby_clear`](MandelbrotArea/RimReturnGapNearby.lean) and
+   [`Gap.fold`](MandelbrotArea/RimReturnGapFold.lean).
+
+6. **Passing to arbitrarily small scales.** The source width $\rho$
+   tends to zero uniformly over all choices of $H$ as $n\to\infty$.
+   Each fixed precritical point is omitted by the image for sufficiently
+   large $n$. There are such points arbitrarily close to $c$, so use the
+   quarter theorem. This is [`Gap.diminishing`](MandelbrotArea/RimReturnGapBeyond.lean).
+   Hence $L\to0$. Choose $z^2=z_0-c$. Then $|z|\le(1+C)L$,
+   $f^{k+1}z=0$, $|(f^{k+1})'(z)|\le2(1+C)D$ and one may use
+   $B=(1+C)T$. See [`Gap.at_record`, `Gap.landings` and `Gap.Nearby.slow`](MandelbrotArea/RimReturnGapSupply.lean).
+
+## Other inverse estimates
+
+The following sections retain the earlier estimates. Those assuming
+both `Missing c` and `InfiniteReturns c` are superseded by the theorem
+above. The finite estimates under `NoShort` remain independent results.
 
 **An unconditional first-entry estimate.** The following statements
 require only `NoShort c n`, the absence of an attracting cycle through
@@ -812,30 +911,14 @@ give a comparable landing.
 
 ## What is still needed for coverage
 
-[`failure_cases`](MandelbrotArea/RimReturnCoverage.lean) proves that
-failure of coverage implies either `Missing c` or `PersistentPairs c`.
-In the latter case bounded comparable landings exist with arbitrarily
-small starting point, arbitrarily long prefixes of nearly equal
-continuation radii, and the [simultaneous rival-center conditions](Landing.md).
-Here the comparability constant may be any fixed $B\ge1$.
-
-* To exclude `Missing c` it would suffice to exhibit a fixed annulus
-  and fixed tolerance failing the whole-translate condition on a sequence
-  of levels with $R\to0$. If no such levels are available, the ordered
-  condition on general wide pullbacks or a bounded derivative quotient
-  can be used instead. Even an annulus missed by the critical orbit
-  during a fixed initial fraction of the period suffices now.
-* A sufficient parameter-side result would exclude `PersistentPairs c`
-  on the same class. The exact combinations are `coverage_of_level_gap`,
-  `coverage_of_trace_gap`, `coverage_of_ratio`, `coverage_of_stops`,
-  `coverage_of_outer_stop`, `coverage_of_early_gap`, `coverage_of_record_separation` and
-  `coverage_of_band_gap`. The last allows the derivative threshold
-  $B$ to depend arbitrarily on $R$. The additional test
-  `coverage_of_rim_gap` only asks for one neighborhood on arbitrarily
-  small levels where no point satisfies the simultaneous first entrance
-  restrictions.
-
-These criteria leave both exclusions open in general.
+[`Gap.pairs`](MandelbrotArea/RimReturnGapPairs.lean) proves that
+failure of coverage implies `PersistentPairs c`. The latter means
+bounded comparable landings exist with arbitrarily small starting
+point, arbitrarily long prefixes of nearly equal continuation radii,
+and the [simultaneous rival-center conditions](Landing.md).
+It suffices to exclude these parameter-space obstructions.
+The earlier tests combining such an exclusion with extra hypotheses
+on inverse orbits or filled sets no longer require those hypotheses.
 
 ## Real inverse orbits
 

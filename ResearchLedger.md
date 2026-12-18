@@ -17,10 +17,14 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 | --- | --- | --- |
 | Analytic implication and integration | `Distortion*`, `Fatou*`, `Rescale*` | Use the verified distortion estimate and dynamical cost decay to construct placements or derive stronger obstructions. |
 | Dynamical packing | `Surgery*` | Construct suitable charts and bound their costs from actual return data. |
-| Independent recurrence argument | `RimReturn*` | Prove coverage by the inverse-branch method starting from [FullPull](FullPull.md). |
+| Independent recurrence argument | `RimReturn*` | Use [uniform landings](RimReturn.md) to rule out persistent competing centers. |
 | Radial evaluation | `RadialSum*` | Evaluate the sum over all periods in closed form and prove the identity. |
 
 ## Verified milestones
+
+* [Uniform comparable landings](RimReturn.md#uniform-comparable-precritical-landings) now hold at every infinitely renormalizable parameter. [Gap.uniform](MandelbrotArea/RimReturnGapSupply.lean) rules out `Missing c`. [Gap.coverage_of_no_pairs](MandelbrotArea/RimReturnGapPairs.lean) reduces this approach to excluding `PersistentPairs c`. The constant $B$ for the ratio of orbit sizes need not equal $12$ in this argument.
+* [Propagation of derivative bounds](Rescaling.md#propagation-of-derivative-bounds) uses a lower bound for $|f'|(b+|f|)$ and a fixed fraction of each disk. The [path theorem](Rescaling.md#paths-avoiding-earlier-preimages) gives chains with uniform clearance under a logarithm condition. [Shield.period_bound](MandelbrotArea/SurgeryShieldPeriod.lean) reduces the loss in a nearby period estimate to a double logarithm.
+* [Higher Laurent moments](RadialSum.md#all-higher-laurent-moments) have a binomial formula. An [elementary term in the variance](RadialSum.md#an-elementary-contribution-inside-the-quadratic-variance) raises the evaluated contribution beyond periods one and two to about $0.043367$. Two convergent sums remain.
 
 * [Derivative records](Rescaling.md#what-happens-at-a-derivative-record) force all gains in any fixed block starting at a record to vanish asymptotically if coverage fails. At the shifted record a late fixed gain forces a deep return. [Counting visits](Rescaling.md#counting-visits-in-the-last-half) gives a test involving only the last half of the critical orbit. The radius factor depends on the required count.
 * [Gap.rapid](MandelbrotArea/RimReturnGapSelf.lean) gives returns faster than every fixed power of the small scale for a flat orbit. [Flow.period_bound](MandelbrotArea/SurgeryFlowPeriod.lean) bounds the earliest nearby period using the multiplier deficit and its logarithm.

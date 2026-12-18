@@ -32,7 +32,7 @@ import MandelbrotArea.PushRealCoverage
 import MandelbrotArea.PushRealPolynomial
 import MandelbrotArea.PushRingPowers
 import MandelbrotArea.QuarticEquation
-import MandelbrotArea.RadialSumLogGapBinary
+import MandelbrotArea.RadialSumLogVarianceLinear
 import MandelbrotArea.RadicalLength
 import MandelbrotArea.RayMotion
 import MandelbrotArea.RealAnyGap
@@ -44,7 +44,8 @@ import MandelbrotArea.RelativeGeneric
 import MandelbrotArea.Remainder
 import MandelbrotArea.RenormCover
 import MandelbrotArea.RescaleHalfMany
-import MandelbrotArea.RimReturnGapCritical
+import MandelbrotArea.RescaleRestore
+import MandelbrotArea.RimReturnGapPairs
 import MandelbrotArea.RimReturnStop
 import MandelbrotArea.SatelliteBudget
 import MandelbrotArea.SingleDifferential
@@ -53,7 +54,7 @@ import MandelbrotArea.SmallReturn
 import MandelbrotArea.SparseRuns
 import MandelbrotArea.SquareRadial
 import MandelbrotArea.SummableLevels
-import MandelbrotArea.SurgeryDepthPeriod
+import MandelbrotArea.SurgeryDoubleUniform
 import MandelbrotArea.TargetDensity
 import MandelbrotArea.TerminalCoverage
 import MandelbrotArea.ThirdBoundary
@@ -84,5 +85,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 2733 do throwError "Expected 2733 project modules, checked {found}"
+  unless found == 2820 do throwError "Expected 2820 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"
