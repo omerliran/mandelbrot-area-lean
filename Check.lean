@@ -12,6 +12,10 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RescaleMotionRigidity
+import MandelbrotArea.SurgeryPressureMultiples
+import MandelbrotArea.RimReturnGapRingPassage
+import MandelbrotArea.RadialSumRealPoleSummed
 import MandelbrotArea.RadialSumProjectFinite
 import MandelbrotArea.RescaleRootTime
 import MandelbrotArea.RimReturnGapCoupledPeriod
@@ -118,6 +122,36 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.Rescaling.Span.Signed.Isolated.predict
+#check Periods.Renorm.Visits.Rescaling.Span.Signed.Budget.derivative
+#check Periods.Renorm.Visits.Rescaling.Span.Signed.samples
+#check Periods.Renorm.Visits.Rescaling.Span.Powers.multiples
+#check Periods.Renorm.Visits.Rescaling.Span.Powers.approximate
+#check Periods.Renorm.Visits.Rescaling.Span.Powers.boundary
+#check Periods.Renorm.Visits.Rescaling.Span.Motion.encloses
+#check Periods.Renorm.Visits.Rescaling.Span.Motion.capture
+#check Periods.Renorm.Visits.Rescaling.Span.Motion.interior
+#check Periods.Renorm.Visits.Rescaling.Span.Motion.away
+#check Periods.Renorm.Visits.Rescaling.Span.Motion.rigidity
+#check Periods.RadialSum.TracePair.Project.unweighted_residues
+#check Periods.RadialSum.TracePair.Project.selected_residue
+#check Periods.RadialSum.TracePair.Offset.all_higher
+#check Periods.RadialSum.TracePair.Offset.endpoint
+#check Periods.RadialSum.TracePair.Offset.adjacent_endpoint
+#check Periods.RadialSum.TracePair.RealPole.summed
+#check Periods.RadialSum.TracePair.RealPole.weighted
+#check Periods.Ramified.Landing.FullPull.Gap.RootRing.injective
+#check Periods.Ramified.Landing.FullPull.Gap.RootRing.Rate.terminal
+#check Periods.Ramified.Landing.FullPull.Gap.RootRing.Exterior.cut
+#check Periods.Ramified.Landing.FullPull.Gap.RootRing.short_or_large
+#check Periods.Ramified.Landing.FullPull.Gap.RootRing.ordered
+#check Periods.Ramified.Landing.FullPull.Gap.RootRing.Suffix.uniform
+#check Periods.Surgery.TwoScale.coverage
+#check Periods.Surgery.TwoScale.obstruction
+#check Periods.Surgery.Pressure.Test.estimate
+#check Periods.Surgery.Pressure.dilution
+#check Periods.Surgery.Pressure.multiples
+#check Periods.Surgery.Pressure.multiple_coverage
 #check Periods.RadialSum.TracePair.Project.finite
 #check Periods.Renorm.Visits.Rescaling.Span.Tracks.disk
 #check Periods.Renorm.Visits.Rescaling.Span.Nearest.tracked
@@ -354,6 +388,36 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Signed.Isolated.predict
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Signed.Budget.derivative
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Signed.samples
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Powers.multiples
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Powers.approximate
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Powers.boundary
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Motion.encloses
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Motion.capture
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Motion.interior
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Motion.away
+#print axioms Periods.Renorm.Visits.Rescaling.Span.Motion.rigidity
+#print axioms Periods.RadialSum.TracePair.Project.unweighted_residues
+#print axioms Periods.RadialSum.TracePair.Project.selected_residue
+#print axioms Periods.RadialSum.TracePair.Offset.all_higher
+#print axioms Periods.RadialSum.TracePair.Offset.endpoint
+#print axioms Periods.RadialSum.TracePair.Offset.adjacent_endpoint
+#print axioms Periods.RadialSum.TracePair.RealPole.summed
+#print axioms Periods.RadialSum.TracePair.RealPole.weighted
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RootRing.injective
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RootRing.Rate.terminal
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RootRing.Exterior.cut
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RootRing.short_or_large
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RootRing.ordered
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RootRing.Suffix.uniform
+#print axioms Periods.Surgery.TwoScale.coverage
+#print axioms Periods.Surgery.TwoScale.obstruction
+#print axioms Periods.Surgery.Pressure.Test.estimate
+#print axioms Periods.Surgery.Pressure.dilution
+#print axioms Periods.Surgery.Pressure.multiples
+#print axioms Periods.Surgery.Pressure.multiple_coverage
 #print axioms Periods.RadialSum.TracePair.Project.finite
 #print axioms Periods.Renorm.Visits.Rescaling.Span.Tracks.disk
 #print axioms Periods.Renorm.Visits.Rescaling.Span.Nearest.tracked

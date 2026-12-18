@@ -909,3 +909,153 @@ The nearest preimage lifted by one quadratic step has an absolute
 $4^n\sqrt{\rho_n}$ stayed bounded on a subsequence, taking $h$
 sufficiently small and applying the product estimates would violate
 that lower bound.
+
+## Signed sums and the location of preimages
+
+For a nonattracting parameter put $w_i=D_i/(2P_i)$,
+$S_j=\sum_{i<j}w_i$ and $V_j=\sum_{i<j}|w_i|^2$. The $S_j$ retain complex
+cancellation. In [reciprocal coordinates](MandelbrotArea/RescaleSignedChain.lean)
+$\xi z^2=1$, $r_0=\xi$ and, as long as the denominators are nonzero,
+
+$$
+ r_{i+1}=\frac{r_i^2}{r_i+w_i}=r_i-w_i+\frac{w_i^2}{r_i+w_i}.
+$$
+
+The [exact product](MandelbrotArea/RescaleSignedFactor.lean) is
+
+$$
+ r_j(f_c^{j+1}(z)-P_j)=D_j,\qquad
+ (f_c^{j+1})'(z)r_j^2 =
+ 2z\xi^2 D_j\prod_{i<j}\left(1-\frac{w_i^2}{(r_i+w_i)^2}\right).
+$$
+
+Let $F_i=S_i-w_i$ and $Z_j=S_j-2w_j$. If $4V_j\le d^2$ and
+$|\xi-F_i|\ge d>0$ for all $i<j$, then $|r_i+w_i|\ge d/2$ and
+$d|r_j-(\xi-S_j)|\le2V_j$. At a zero of $f_c^{j+1}$ this gives
+$d|\xi-Z_j|\le2V_j$. Conversely,
+[Isolated.predict](MandelbrotArea/RescaleSignedPredict.lean) constructs
+such a zero with $|\xi-Z_j|\le d/4$ whenever $8V_j\le d^2$ and
+$|Z_j-F_i|\ge 2d$ for $i<j$. The proof finds a zero of
+$r_j(Z_j+x)+2w_j$ by the analytic small perturbation lemma.
+Under the separation of $\xi$ above, $16V_j\le d^2$ gives
+
+$$
+ |P_j|^2 \le |(f_c^{j+1})'(z)|\,|z|^3 |D_j|\le3|P_j|^2
+$$
+
+at any such [landing](MandelbrotArea/RescaleSignedLanding.lean).
+
+[Budget](MandelbrotArea/RescaleSignedBudget.lean) means $T>0$,
+$\max_{i\le m}|S_i|\le T$ and $4V_m\le T^2$. Any hit $f_c^{j+1}(z)=0$
+with $j\le m$ and $4T|z|^2\le1$ now has $j=m$. For
+$\lambda=|(f_c^{m+1})'(z)|$ one has
+[$E_m\le16\lambda^2$ and $\lambda^2\le36 E_m$](MandelbrotArea/RescaleSignedComparison.lean).
+
+[Signed.samples](MandelbrotArea/RescaleSignedSamples.lean) gives an
+absolute $A\ge1$ and, for each $\delta>0$, constants $B,C\ge1$.
+If an infinitely renormalizable $c$ fails coverage, for every
+$K,r>0$ there are arbitrarily late $n$ with $b=|P_n|<r$,
+$E_n\le A$, $b^2\le B\rho_n$, and simultaneously
+
+$$
+ d_{n-1}<(1+\delta)d_{n+1+m}
+$$
+
+for every $m,T$ satisfying the budget above, $CTb^2\le1$ and $E_m\le K$.
+This criterion allows a long interval with large individual orbit
+derivatives. A decrease in $d_i$ across the interval is still needed.
+
+## Fixed multiples of a deep return
+
+Put $p=n+1$. A return is $B$-deep if $B|P_n|\le |P_i|$ for all
+$i<n$. Fix $A\ge1$, $\delta>0$ and a positive integer $k$.
+[Powers.multiples](MandelbrotArea/RescalePowerWindow.lean) gives
+$B\ge1$ such that, if $c$ is nonattracting and fails coverage,
+every sufficiently late $B$-deep return with $E_n\le A$ satisfies
+
+$$
+ d_{n-1}<(1+\delta)d_{kp-1}.
+$$
+
+The threshold $B$ can depend on $k$. First exclude
+[earlier preimages of zero](MandelbrotArea/RescalePowerDepth.lean)
+on arbitrarily large fixed multiples of the scale $|P_n|^2$.
+[Transport](MandelbrotArea/RescalePowerTransport.lean) of the nearest
+preimages at orders $n-1,n$ preserves any prescribed depth throughout
+$(1+\delta)|a-c|\le d_n$ if the initial depth is sufficiently large.
+The derivative $E_n(a)$ stays bounded. [Repeated blocks](MandelbrotArea/RescalePowerBlock.lean)
+then have bounded derivatives at multiples $jp$ for $j\le k$,
+and any center hit by time $kp$ must be at such a multiple.
+A [circle estimate](MandelbrotArea/RescalePowerBarrier.lean) gives
+coverage if any of those hits occurs in the smaller disk.
+
+## Rigidity for deep returns with a clear invariant core
+
+The rescaled parameter and samples are
+
+$$
+ s_n=D_n P_n,\qquad Y_{n,j}=D_n P_{(j+1)p-1}.
+$$
+
+For every fixed $j$, $Y_{n,j}-P_j(s_n)$ tends uniformly to zero as
+the depth increases with $E_n\le A$ and $P_n\ne 0$.
+[Powers.approximate](MandelbrotArea/RescalePowerApprox.lean) uses a
+Taylor estimate after one return and a bound for each earlier sample.
+Under failure of coverage, the preceding argument prevents zeros of
+$Y_{n,j}(a)$ in any fixed smaller disk at sufficiently late deep returns.
+If $s_n(c)$ is close to $y\in\partial M$, then every $P_j(y)\ne0$.
+A [Harnack estimate](MandelbrotArea/RescalePowerExclude.lean) keeps
+$P_j(s_n(a))$ away from zero for each fixed $j$. Choosing a center near
+$y$ now forces [small variation](MandelbrotArea/RescalePowerFlat.lean)
+of $s_n$.
+
+The boundary condition follows at a boundary parameter $c$ with a
+[clear invariant core](MandelbrotArea/ClearCore.lean). This is a compact
+connected $K$ containing zero with $f_c^p(K)\subset K$, $|z|\le R$ on
+$K$ and $|P_i|\ge5R$ for $i<n$. It gives $E_n\le16$ and $|Y_{n,j}|\le8$
+for every $j$. Thus [exterior limits are impossible](MandelbrotArea/RescaleMotionExterior.lean).
+
+To exclude interior limits, write the rescaled first return as
+
+$$
+ D_n f_c^p(z/D_n)=H(z^2)+s_n,\qquad
+ H(b)=D_n f_c^n(c+b/D_n^2)-s_n .
+$$
+
+* [Motion.encloses](MandelbrotArea/RescaleMotionSolid.lean) proves a
+  plane topology lemma. A continuous motion of the frontier of a compact
+  set by at most $\epsilon$ has a filled image containing each point whose
+  closed $2\epsilon$ disk lies in the original set. Filling means the hull
+  defined by entire functions. Extend the displacement in two coordinates
+  by Tietze, then apply a cutoff. A missed point would give a continuous
+  map omitting that point and equal to the identity near infinity.
+  A continuous square root of the translated map contradicts
+  connectedness of a large circle.
+* [Motion.stable](MandelbrotArea/RescaleMotionDeform.lean) uses the
+  analytic deformation of attracting components from
+  [PerturbPost](MandelbrotArea/PerturbPost.lean). If $0<t<1$ and
+  $|H(b)-b|\le t/8$ for $|b|\le128$, move the family $z^2+x$ to
+  $H(z^2)+x$ by straight interpolation. The boundary trace moves by
+  at most $8t$ by Schwarz. The orbit of zero stays bounded by four on
+  that trace. Each iterate is entire in $x$, so the same bound holds
+  at every $x$ with $\overline B(x,16t)\subset M$.
+* [Motion.floor](MandelbrotArea/RescaleMotionFloor.lean) gives
+  $|s_n|>1/1024$ at a nonattracting 1000-deep return.
+  This converts increasing depth to arbitrarily good estimates on $H$.
+  If $\overline B(s_n(c),32t)\subset M$ at a sufficiently deep return,
+  the orbit bound applies at $x=s_n(a)$ for **all** nearby $a$,
+  using the corresponding $H$ for each $a$. It follows that
+  [$c$ is interior](MandelbrotArea/RescaleMotionInterior.lean).
+
+Finally, compactness gives [Motion.rigidity](MandelbrotArea/RescaleMotionRigidity.lean).
+For any $\delta,\epsilon>0$ there is a depth $B$ such that if
+$c\in\partial M$ fails coverage, all sufficiently late $B$-deep returns
+with a clear invariant core satisfy
+
+$$
+ (1+\delta)|a-c|\le d_n\quad\Longrightarrow\quad
+ |s_n(a)-s_n(c)|<\epsilon.
+$$
+
+A lower bound on variation and the treatment of parameters or return
+sequences outside these hypotheses remain open.

@@ -476,6 +476,215 @@ $$
 To apply the finite evaluation above to this formula would require
 controlling the tests as their degrees grow with the return time.
 
+### Eliminating every period and center from the selection
+
+There is a stronger recovery theorem. It uses only a rational Hankel
+matrix per return and the real poles of a rational function constructed
+from this matrix. In particular the Taylor order is recoverable from a
+pole multiplicity. All the following results belong to `TracePair.Project`.
+
+Here are finite rational instructions for $q_{n,j}$. For the calculation
+of a row, use formal power series in $z$ truncated to the highest index
+needed. Start $G_0=B_0=1$, $h_0=0$ and compute
+$$
+ h_{i+1}=2h_i+1,\qquad G_{i+1}=G_i^2+z^{h_{i+1}},\qquad
+ B_{i+1}=\frac{z^{h_i}}{2G_i}B_i,\qquad
+ V_m=mB_m-\sum_{i<m} V_i B_{m-i}.
+$$
+Then $s_{n,j}=[z^{j-n}]V_{n+1}/(n+1)$ with negative indices zero.
+In the expression for $q_{n,j}$ one can replace
+$\omega^i\bar\omega^{j-i}$ with
+$2^{\min(i,j-i)}t_{|2i-j|}/2$ from the quadratic projection.
+See [division](MandelbrotArea/RadialSumProjectDivision.lean),
+[traceJet_eq](MandelbrotArea/RadialSumProjectJets.lean) and
+[data_eq](MandelbrotArea/RadialSumProjectRational.lean).
+
+Set $B=(2n+1)4^n$, write $q_j=q_{n,j}$, and take $d$ maximal
+among $1\le r\le B$ with
+$\det H_r\ne0$, $H_r=(q_{i+j})_{0\le i,j<r}$. Solve
+$$
+ H_d v = -(q_{d+i})_{0\le i<d},\qquad
+ P(X)=X^d+\sum_{i=0}^{d-1} v_i X^i,\qquad
+ A(X)=\sum_{0\le j<i\le d}q_j [X^i]P(X)\cdot X^{i-j-1}.
+$$
+Call the quotient $W_n=A/P$. Then
+[unweighted_residues](MandelbrotArea/RadialSumProjectRealResidues.lean)
+proves
+$$
+ \boxed{\displaystyle
+ \sum_{|w|=1}R(w)=
+ -\pi\sum_{n\ge0}\ \sum_{\substack{x\in\mathbb R\\ P(x)=0}}
+       (r_x+1)\operatorname{Res}_{z=x} W_n(z),\qquad
+ r_x=\operatorname{mult}_x P .}
+$$
+Count each distinct real root once. The pole order $r_x$ is odd.
+The residue is nonnegative and can be evaluated by ordinary finite
+division as $[z^{r_x-1}]A(x+z)/(P(x+z)/z^{r_x})$. The numerator
+and denominator are over $\mathbb Q$. The outer series converges
+absolutely. As a check, $W_0(X)=1/(4X)$. At $n=1$ the real poles
+are $0,-1$ of orders $3,1$ with residues $1/16,1/16$.
+
+To verify the reconstruction, take a root $a\in C_n$ with period
+$p_a$ and let $k_a=(n+1)/p_a$. The component sequence $s^a$ at $a$
+satisfies $(E-a)^{k_a}s^a=0$, whereas
+$$
+ \big[(E-a)^{k_a-1}s^a\big]_0=\frac{g'_U(0)^{k_a}}{k_a}\ne0.
+$$
+This [exact order](MandelbrotArea/RadialSumProjectMultiplicity.lean)
+implies the [order of the pair](MandelbrotArea/RadialSumProjectDisplacement.lean)
+at $L(a,b)$ is $k_a+k_b-1$. Only one term survives in the top
+binomial convolution. The [annihilator](MandelbrotArea/RadialSumProjectAnnihilator.lean)
+and [minimal recurrence](MandelbrotArea/RadialSumProjectMinimal.lean)
+therefore give
+$$
+ P(X)=\prod_{a,b\in C_n}(X-L(a,b))^{k_a+k_b-1}.
+$$
+The [order at a real root](MandelbrotArea/RadialSumProjectCount.lean)
+is $2k_a-1$, and [zeros](MandelbrotArea/RadialSumProjectReality.lean)
+lists all the real roots. The recurrence has
+[$4^n\le d\le B$](MandelbrotArea/RadialSumProjectLength.lean).
+[Finite determination](MandelbrotArea/RadialSumProjectWindow.lean)
+gives the [last nonzero minor](MandelbrotArea/RadialSumProjectHankel.lean)
+and the [linear solve](MandelbrotArea/RadialSumProjectLinear.lean)
+over $\mathbb C$. The corresponding
+[rational solve](MandelbrotArea/RadialSumProjectSolve.lean) produces
+exactly the same polynomial. These steps also recover the Hermite
+test formula from the first $2B$ samples by
+[reduction modulo $P$](MandelbrotArea/RadialSumProjectShort.lean).
+
+For the residue evaluation, if $s$ is the pair summand at $x=L(a,b)$,
+the principal part equals
+$$
+ \sum_{j<r_x}\frac{[(E-x)^j s]_0}{(z-x)^{j+1}}.
+$$
+Indeed $A(z)$ is obtained by testing $q_n$ on
+$(P(X)-P(z))/(X-z)$. Factor $P=(X-x)^{r_x}D$. The summands from
+other pairs are annihilated by $D(E)$, so their contributions to
+$A(z)/D(z)$ vanish through order $r_x-1$. For the pair at $x$,
+$(E-x)^{r_x}$ vanishes and the geometric series formula gives the
+displayed principal part. See
+[difference_product](MandelbrotArea/RadialSumProjectQuotient.lean),
+[form_eval](MandelbrotArea/RadialSumProjectNumerator.lean),
+[complement_recurs](MandelbrotArea/RadialSumProjectPieces.lean),
+[principal](MandelbrotArea/RadialSumProjectPrincipal.lean) and
+[genuine_pole](MandelbrotArea/RadialSumProjectFraction.lean).
+Thus no pole cancels. At a real pole, the residue is
+$s_0=|b_{U,k_a}|^2$. The unresolved step is the sum of these
+real residues over $n$. The rational functions have exponentially
+growing degree even after full cancellation.
+
+### Closed sums on all Laurent diagonals of the rational functions
+
+Every fixed Laurent diagonal can be summed across **all** return
+times. The Lean namespace is `TracePair.Offset`. The
+[expansion at infinity](MandelbrotArea/RadialSumOffsetInfinity.lean) of
+$W_n$ is
+$$
+ W_n(w)=\sum_{j\ge 2n}q_{n,j}w^{-j-1},\qquad |w|>4\sqrt 2 .
+$$
+Write $x=2u(1-u)$, $0<|x|<1/2$, $\Re u<1/2$, and put
+$B_r(x)=\sum_{n\ge0}q_{n,2n+r}x^n$. The
+[first two sums](MandelbrotArea/RadialSumOffsetInitial.lean) and
+[all_higher](MandelbrotArea/RadialSumOffsetAll.lean) give
+$$
+ \boxed{\begin{aligned}
+ B_0(x)&=\frac{2u+\log(1-u)}{2x},\\
+ B_1(x)&=\frac14+\frac{\log(1-u)}{2x},\\
+ B_r(x)&\in\mathbb Q(u) \qquad(r\ge2).
+ \end{aligned}}
+$$
+In the last line, the theorem supplies a single numerator and
+denominator over $\mathbb Q$ for each $r$, with the denominator
+nonzero throughout the stated domain. The
+[boundary values](MandelbrotArea/RadialSumOffsetEndpoint.lean) are
+ordinary convergent sums
+$$
+ B_0(1/2)=1-\log 2,\qquad B_1(1/2)=\frac14-\log 2,\qquad
+ \sum_{n\ge0}(n+1)q_{n,2n}2^{-n}=\frac12 .
+$$
+The proof uses [monotone convergence](MandelbrotArea/RadialSumOffsetAbel.lean)
+on the real interval. For $128|x|<1$ and $|w|>4\sqrt 2$ the
+[uniform estimate](MandelbrotArea/RadialSumOffsetMajorant.lean)
+$|q_{n,2n+r}|\le4\cdot128^n(4\sqrt2)^r$ justifies the
+[joint expansion](MandelbrotArea/RadialSumOffsetJoint.lean)
+$$
+ \sum_{n\ge0}(xw^2)^n W_n(w)=\sum_{r\ge0} B_r(x) w^{-r-1}.
+$$
+The real pole operation is the missing step. The joint expansion
+holds outside the disk containing the poles. Extracting the weighted
+real residues of all rows inside that disk remains unresolved.
+
+Here is a finite procedure for the higher sums. Using the $B_i(z)$
+of the reversed critical orbit calculation above, set
+$$
+ A_j(t)=\sum_i(-2t)^i[z^j]B_i(z).
+$$
+These are [polynomials](MandelbrotArea/RadialSumOffsetOrbit.lean)
+of degree at most $j+1$, with $A_0(t)=1-t$.
+For $j\ge1$ let
+$$
+ D_j(t)=[z^j]z\partial_z\log\Big(\sum_{\ell\ge0}A_\ell(t)z^\ell\Big),
+ \qquad N_j(t)=(1-t)^jD_j(t).
+$$
+By [commuting the Euler derivatives](MandelbrotArea/RadialSumOffsetSwitch.lean)
+and [clearing the denominator](MandelbrotArea/RadialSumOffsetDenominator.lean),
+$\deg N_j\le 2j$ and
+$$
+ U_{j,n}:=(-2)^n s_{n,n+j}
+ =-\frac{1}{2j}[t^{n+1}]D_j(t),\qquad U_{0,n}=\frac{1}{2(n+1)}.
+$$
+The [rational expansion](MandelbrotArea/RadialSumOffsetExpansion.lean)
+and [eventual](MandelbrotArea/RadialSumOffsetPolynomial.lean) give the
+following exact polynomial in $n$ as soon as $n+1\ge2j$,
+$$
+ U_{j,n}=-\frac{1}{2j}\sum_{i=0}^{2j}[t^i]N_j(t)
+       \binom{j+n-i}{j-1}.
+$$
+Thus $U_{j,n}$ has degree at most $j-1$ there. The correlation is
+$$
+ 2^n q_{n,2n+r}=\frac12\sum_{i+j=r}
+      2^{\min(i,j)}t_{|i-j|}\binom{2n+r}{n+i}U_{i,n}U_{j,n}.
+$$
+For $r\ge2$, the generating functions at $y=u(1-u)$ needed after
+[finite corrections](MandelbrotArea/RadialSumOffsetCorrections.lean)
+reduce to
+$$
+ \sum_{n\ge0}\binom{2n+r}{n} y^n
+    =\frac{1}{(1-2u)(1-u)^r},\qquad
+ \sum_{n\ge0}\binom{2n+r}{n}\frac{y^n}{n+1}
+    =\frac{(1-u)^{1-r}-1}{(r-1)y}.
+$$
+These follow from [series reversion](MandelbrotArea/RadialSumOffsetCatalan.lean)
+and [integration](MandelbrotArea/RadialSumOffsetDivided.lean).
+[Shifting by $\min(i,j)$](MandelbrotArea/RadialSumOffsetClosed.lean)
+covers the binomial with both offsets positive. Powers of $n$ act
+by $y\partial_y=u(1-u)\partial_u/(1-2u)$, which
+[preserves rationality](MandelbrotArea/RadialSumOffsetRationalOn.lean).
+The [exceptional two cases](MandelbrotArea/RadialSumOffsetFirst.lean)
+use $U_{1,0}=0$, $U_{1,n}=-1/2$ for $n\ge1$, and the
+[logarithmic primitive](MandelbrotArea/RadialSumOffsetLog.lean).
+
+### Which coefficient is needed at a real pole
+
+Fix $U$ of period $p$ and let $x=L(a_U,\bar a_U)$,
+$e=|g'_U(0)|^2$. At return $p(k+1)$ write the principal part of
+$W_{p(k+1)-1}$ at $x$ as
+$\sum_{d=0}^{2k} c_{k,d}(w-x)^{d-2k-1}$. In `TracePair.RealPole`,
+[head and actual](MandelbrotArea/RadialSumRealPoleTop.lean) prove
+$$
+ c_{k,0}=\binom{2k}{k}\frac{2^k e^{k+1}}{(k+1)^2},\qquad
+ c_{k,2k}=|b_{U,k+1}|^2 .
+$$
+Thus the leading coefficients really are a rescaling of the
+initial Laurent diagonal at infinity. The
+[closed sums](MandelbrotArea/RadialSumRealPoleSummed.lean) are
+$$
+ \sum_{k\ge0}\frac{c_{k,0}}{(8e)^k}=4e(1-\log 2),\qquad
+ \sum_{k\ge0}(k+1)\frac{c_{k,0}}{(8e)^k}=2e .
+$$
+Area requires $\sum_k (k+1)c_{k,2k}$, which moves to the opposite
+end of the principal part as $k$ grows.
+
 ### Removing the greatest-root selection
 
 A limit of **positive rational moments** now gives the full sum.

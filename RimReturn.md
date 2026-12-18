@@ -424,6 +424,235 @@ from failure of coverage, or exclude fixed parameter gains in the
 remaining regime. In `Gap.Local.close` the allowed radius grows
 with the required derivative loss. It cannot simply be held fixed.
 
+## Comparing the parameter branch with the matched inverse
+
+Let `Guided c n k L η` be as above. Let $Y$ denote a moving inverse
+of depth $k$ whose value $y=Y(c)$ satisfies `Matched c y k L η`.
+Write $Y_i(t)=f_t^i(Y(t))$. Suppose $B(c,R)$ contains no zeros of
+$P_i$ for $i<k$. Call $X$ a contact branch if $f_t^k(X(t))=0$ and
+$X(a)=a$ for some $(1+\delta)|a-c|\le R$, where $\delta>0$.
+
+[`Coupled.loss`](MandelbrotArea/RimReturnGapCoupledLate.lean) proves
+that if `Ample c` fails, any such contact with
+$$
+ f_c^{j+1}(X(c))=Y_{j+1}(c),\qquad j<k,\quad |P_j(c)|\le TL
+$$
+forces $D_{j+1}$ to be arbitrarily small for sufficiently large $k$,
+at fixed $T,\eta,\delta$. Indeed, the derivative of the remaining
+$k-j$ steps starting at $f_c^j(X(c))$ has the same modulus as that
+for $Y_j(c)$. [`Coupled.together`](MandelbrotArea/RimReturnGapCoupledSlope.lean)
+bounds its product with $D_{j+1}$. The
+[free crossing estimate](MandelbrotArea/RescaleFreeGrowth.lean)
+forces this remaining derivative to grow without bound. Repeated such
+agreements imply coverage or the nearly translating short periods
+described above by [`Coupled.period`](MandelbrotArea/RimReturnGapCoupledPeriod.lean).
+
+In the complementary case,
+[`Coupled.late_univalence`](MandelbrotArea/RimReturnGapCoupledLateInject.lean)
+proves a disk estimate **at every contact branch**. If coverage fails
+and $\epsilon\le D_{j+1}$ at a visit $|P_j(c)|\le TL$, then for all
+sufficiently large $k$,
+$$
+ f_c^{j+1} \text{ is injective on } B(X(c),\alpha L^2).
+$$
+The radius factor $\alpha>0$ depends only on $\delta,\eta$.
+The threshold on $k$ may depend on $c,T,\epsilon$ as well. The proof
+uses [`Coupled.away`](MandelbrotArea/RimReturnGapCoupledAvoid.lean)
+to exclude all meetings $P_{j+1}(t)=Y_{j+1}(t)$ on a slightly smaller
+parameter disk. This gives [modulus comparisons](MandelbrotArea/RimReturnGapCoupledTransfer.lean)
+through the prefix and separates $X(c)$ from each earlier root and
+from every preimage of $Y_{j+1}(c)$ of order $j+1$.
+[`Coupled.noncontact`](MandelbrotArea/RimReturnGapCoupledBuffer.lean)
+handles equal-depth preimages using the bound on the number of contacts.
+[`Coupled.protect`](MandelbrotArea/RimReturnGapCoupledSafety.lean)
+and [`Shield.inj`](MandelbrotArea/RimReturnGapCoupledInject.lean)
+turn the two omissions into a disk of univalence. Neither the existence
+of such contacts at every scale nor the exclusion of nearly translating
+short periods has been proved.
+
+## A gap at any sign and an obstruction on many scales
+
+The restriction $|P_i|\le TL$ is unnecessary at a sign with no
+earlier agreement throughout the parameter disk.
+[`Gap.SignCross.covered`](MandelbrotArea/RimReturnGapSignCoverage.lean)
+proves coverage if this happens arbitrarily late, with fixed margin.
+More precisely, take a guided sample and the inverse branch $Y$
+of depth $k$ starting at a [mark](MandelbrotArea/RimReturnGapSignMark.lean).
+Use $W(t)=Y_i(t)=f_t^i(Y(t))$ and $\lambda(t)=|(f_t^{k-i})'(W(t))|$.
+The hypotheses include $i<k$, no earlier centers in $B(c,R)$ and
+$$
+ P_i(t)\ne W(t)\quad(t\in B(c,R)),\qquad
+ P_{i+1}(a)=Y_{i+1}(a),\quad (1+\delta)|a-c|\le R .
+$$
+Thus $P_i(a)=-W(a)$. The index $i$ may vary with $k$. A mark has
+$|Y(c)-c|\le AL^2$ and
+$\lambda(c)|P_i(c)-W(c)|\le AL$ for every $i\le k$.
+[`joint`](MandelbrotArea/RimReturnGapSignComparable.lean) supplies a mark
+with $|P_i(c)|$ and $|Y_i(c)|$ comparable in both directions for
+every $i<k$, with constants depending only on $\eta$.
+
+### Why the center derivative is bounded
+
+Write $\rho(t)=|Y(t)-t|$. All constants below depend only on
+$A,\delta$ and the estimates hold in a fixed smaller disk containing
+$a$ in its interior.
+
+1. [`compare` and `floor`](MandelbrotArea/RimReturnGapSignMove.lean)
+   give $\rho(t)\le C |P_j(t)|^2$ for all $j<k$, by moving the
+   comparison with the nearest earlier root and using
+   [`Nearest.uniform`](MandelbrotArea/RescaleRootComparison.lean).
+   The inverse of $f_t^{k-i}$ at zero through $W(t)$ therefore
+   extends over a disk of radius at least $\sqrt{\rho(t)/C}$.
+   It omits zero, so the quarter theorem gives
+   $\rho(t)\le16C(\lambda(t)|W(t)|)^2$.
+
+2. [`quotient_floor`](MandelbrotArea/RimReturnGapSignQuotient.lean)
+   thus bounds the modulus of the analytic function
+   $$
+    \frac{((f_t^{k-i})'(W(t))\,W(t))^2}{Y(t)-t}
+   $$
+   away from zero. At $c$ the modulus is bounded above since
+   $L^2\le4\rho(c)$ and $|W(c)|\le C|W(c)-P_i(c)|$. The latter
+   estimate follows by moving the ratio from $a$, using the
+   [omitted sign](MandelbrotArea/RimReturnGapSignOrigin.lean).
+   [`transported`](MandelbrotArea/RimReturnGapSignTravel.lean)
+   applies Harnack to obtain $(\lambda(a)|W(a)|)^2\le C\rho(a)$.
+
+3. Every preimage of $W(a)$ of order $i$ moves without meeting
+   the diagonal. A meeting would give the forbidden sign. Thus
+   on $B(a,\rho(a)/C)$ the dynamical function $f_a^i$ omits both
+   zero and $W(a)$. Apply the [two omissions](MandelbrotArea/RimReturnGapSignOmissions.lean)
+   separately in the dynamical plane and in parameter space, obtaining
+   [`dynamic` and `parameter`](MandelbrotArea/RimReturnGapSignSpeed.lean),
+   $$
+    D_{i+1}(a)\rho(a)\le C|W(a)|^2,\qquad
+    R|J_k(a)|\le C D_{i+1}(a)\lambda(a)^2 .
+   $$
+   Here $J_k(a)$ denotes the multiplier derivative at the center.
+   [`price`](MandelbrotArea/RimReturnGapSignPrice.lean) combines the
+   bounds to give $R|J_k(a)|\le C$. This proves the coverage test.
+
+### Forced sign positions
+
+Fix $\eta,\delta>0$ with $\eta<1$. Suppose `InfiniteReturns c`
+and `¬Ample c`. For any $T\ge1$ and integer $m$, every sufficiently
+late guided $k$ with `gain c k` at least $\delta$ has **more than
+$m$ different** $i<k$ satisfying both of the following.
+
+* For every $i<j<k$, either $T|P_i|<|P_j|$ or $T|P_j|<|P_i|$.
+* For every $j<k-i$ there are **no** solutions of $f_c^j(z)=0$
+  in the closed annulus $|P_i|/T\le |z|\le T|P_i|$.
+
+This is [`Gap.SignCross.spectrum`](MandelbrotArea/RimReturnGapSignGain.lean).
+To see the two conditions arise, [`diagonal`](MandelbrotArea/RimReturnGapSignDiagonal.lean)
+excludes a contact on $Y$ itself using the first obstruction to lifting
+$Y(t)-t$ through a square root. By [`descent`](MandelbrotArea/RimReturnGapSignCoverage.lean)
+each agreement at level $i+1$ then forces an agreement at level $i$
+in a slightly larger disk. The shrinkage factor can be prescribed in
+advance. Iterating for a fixed finite number of steps gives
+[arbitrarily many different signs](MandelbrotArea/RimReturnGapSignMany.lean)
+$P_i(a_i)=-Y_i(a_i)$ in an interior disk.
+
+If a holomorphic third value avoids $0,P_i,Y_i$ on the whole parameter
+disk and starts at a modulus comparable to $|Y_i(c)|$, then
+[`distance`](MandelbrotArea/RimReturnGapSignDistance.lean) separates
+$a_i$ from every $a_j$ with $j<i$ by a fixed fraction of $R$.
+[Packing](MandelbrotArea/RimReturnGapSignPack.lean) bounds the number
+of such positions. At [the others](MandelbrotArea/RimReturnGapSignSparse.lean)
+$P_i/Y_i$ even takes every value of the prescribed annulus except
+possibly $1$. Any smaller-depth precritical point of comparable
+modulus would supply a forbidden third value, by
+[`Exposed.annulus`](MandelbrotArea/RimReturnGapSignAnnulus.lean).
+
+## A wide annulus forces an ordered sequence of critical returns
+
+[`Gap.RootRing.ordered`](MandelbrotArea/RimReturnGapRingOrdered.lean)
+strengthens the preceding conclusion. The **first direction** of the
+size comparison holds throughout each suffix,
+$$
+       T |P_i|< |P_j|\quad\text{for all }i<j<k.
+$$
+The argument applies in the complex plane. The time $k$ itself
+is excluded.
+
+### From a hole in the set of preimages to a univalent disk
+
+Suppose $f^q$ has a root $x$ within distance $R>0$ of $c$, all its
+roots in the open disk of radius $2R$ about $c$ lie within radius
+$R/2$, and $f^\ell$ has no zero in that larger disk for $\ell<q$.
+Then $f^q$ is injective on the disk of radius $R/K$ for an
+**absolute** $K$. This is [`injective`](MandelbrotArea/RimReturnGapRingInject.lean).
+There is no bound assumed on the number of roots at time $q$.
+
+For each $\ell<q$, normalize $g(z)=f^\ell(z)/(-f^\ell(x))$.
+It omits zero throughout the disk of radius $2R$ and one on all
+open disks of radius $R/2$ centered on the circle of radius $R$,
+because $f^{\ell+1}$ identifies opposite values. Since $|g(x)|=1$,
+the minimum principle gives a point on that circle where $|g|\le 2$.
+Schottky estimates along the circle and the maximum principle bound
+$|g|$ inside by an absolute constant. [Applying the same argument](MandelbrotArea/RimReturnGapRingCircle.lean)
+to $1/g$ controls the relative size of every intermediate image.
+
+[`extraction`](MandelbrotArea/RimReturnGapRingExtract.lean)
+now uses just one empty annulus around $c$ for roots of all orders
+below a cutoff. If there is any root in the inner disk, choosing the
+least such order gives a large univalent disk and a very close root.
+
+### Propagation and iteration
+
+Write `Radial c k i B` when $f^p$ has no roots with
+$|P_i|/B\le |z|\le B|P_i|$ for any $p<k-i$. Taking one quadratic
+step gives an annulus about $c$ with radius parameter $d=|P_i|^2$
+and factor $B^2$. The [one-step theorem](MandelbrotArea/RimReturnGapRingStep.lean)
+gives an absolute $C\ge144$. When $i<k$, `NoShort c k` holds,
+$K\ge32$ and $CK\le B^2$, one of two alternatives follows.
+
+1. `Exterior c k i B` holds. Every root of order below $k-i-1$
+   lies farther than $B^2 d$ from $c$.
+2. There is a $j=i+1+q<k$ with `Radial c k j K` and a
+   [`Jump c c k K i j`](MandelbrotArea/RimReturnGapRingJump.lean).
+   In particular,
+   $$
+      K|P_i|^2<144|P_j|^2,\qquad K|P_q|\le6|P_j|,\qquad
+      K D_{i+1}\le D_{j+1}.
+   $$
+   Indeed, [Koebe's theorem](MandelbrotArea/RimReturnGapRingLift.lean)
+   lifts the entire annulus at $|P_j|$ to the earlier empty annulus.
+   Any precritical point there would [contradict the original cutoff](MandelbrotArea/RimReturnGapRingAdvance.lean).
+
+Setting $K=B\ge C$ allows [iteration to a terminal index](MandelbrotArea/RimReturnGapRingTerminal.lean)
+without a bound on the number of steps. For a guided sample, the
+terminal condition at $i$ implies that $|P_i|$ is small compared
+to **both** the critical images before $k-i-1$ and those strictly
+between $i$ and $k$. This uses [`Exterior.cut`](MandelbrotArea/RimReturnGapRingSides.lean)
+with a matched preimage. In particular $2i+1\ge k$. In the
+second alternative, every intermediate $i<h<j$ satisfies
+$B|P_i|^2\le512|P_h|^2$ by [distortion on the univalent disk](MandelbrotArea/RimReturnGapRingBetween.lean).
+This proves the [strict order on each suffix](MandelbrotArea/RimReturnGapRingSuffix.lean)
+for sufficiently large $B$ depending on $T$ and the matching constants.
+
+There are further restrictions on a jump. We have $j\le2i+1$ for
+$B>144$ and [`product`](MandelbrotArea/RimReturnGapRingProduct.lean)
+gives $B D_{q+1}D_{i+1}\le 12D_{j+1}$. Given any fixed positive
+integer $m$ and $A\ge1$, at a sufficiently late fixed gain,
+large enough $B$ forces $m(q+1)\le k$ or $D_{q+1}>A$.
+[`short_or_large`](MandelbrotArea/RimReturnGapRingWindow.lean)
+uses the [multiple-period estimate](MandelbrotArea/RescalePowerWindow.lean)
+at the earlier branch.
+
+There is also a derivative bound on each selected suffix record.
+For $10^{60}|P_k|<|P_i|$, applying the first entrance estimate to
+$P_i$ with target radius $|P_i|/10^{60}$ gives $2D_i\le10^{60}D_k$.
+The other case is controlled by the original guided chart.
+Thus [`Suffix.uniform`](MandelbrotArea/RimReturnGapRingPassage.lean)
+gives $L D_i \le 2\cdot10^{60}\operatorname{stretch}(1-\eta)^2$
+for every such $i$.
+
+Arbitrarily many ordered suffix records have not been excluded.
+The terminal case includes $i=k-1$, where the exterior condition is
+vacuous. Excluding the required pattern at fixed gain and handling
+samples without a fixed lower bound on the gain remain open.
+
 ## Other inverse estimates
 
 The following sections retain the earlier estimates. Those assuming

@@ -22,7 +22,6 @@ import MandelbrotArea.LauricellaRadial
 import MandelbrotArea.MissedReturns
 import MandelbrotArea.OptimalSublevel
 import MandelbrotArea.PairedCoverage
-import MandelbrotArea.PeerExtraction
 import MandelbrotArea.PerturbCriterion
 import MandelbrotArea.PerturbTest
 import MandelbrotArea.PrincipalNest
@@ -32,7 +31,7 @@ import MandelbrotArea.PushRealCoverage
 import MandelbrotArea.PushRealPolynomial
 import MandelbrotArea.PushRingPowers
 import MandelbrotArea.QuarticEquation
-import MandelbrotArea.RadialSumProjectFinite
+import MandelbrotArea.RadialSumRealPoleSummed
 import MandelbrotArea.RadicalLength
 import MandelbrotArea.RayMotion
 import MandelbrotArea.RealAnyGap
@@ -44,9 +43,10 @@ import MandelbrotArea.RelativeGeneric
 import MandelbrotArea.Remainder
 import MandelbrotArea.RenormCover
 import MandelbrotArea.RescaleAbsoluteVisits
+import MandelbrotArea.RescaleMotionRigidity
 import MandelbrotArea.RescaleRootTime
 import MandelbrotArea.RescaleWeightedWindow
-import MandelbrotArea.RimReturnGapCoupledSafety
+import MandelbrotArea.RimReturnGapRingPassage
 import MandelbrotArea.RimReturnStop
 import MandelbrotArea.SatelliteBudget
 import MandelbrotArea.SingleDifferential
@@ -55,7 +55,7 @@ import MandelbrotArea.SmallReturn
 import MandelbrotArea.SparseRuns
 import MandelbrotArea.SquareRadial
 import MandelbrotArea.SummableLevels
-import MandelbrotArea.SurgeryMarginFloor
+import MandelbrotArea.SurgeryPressureMultiples
 import MandelbrotArea.TargetDensity
 import MandelbrotArea.TerminalCoverage
 import MandelbrotArea.ThirdBoundary
@@ -86,5 +86,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 3113 do throwError "Expected 3113 project modules, checked {found}"
+  unless found == 3282 do throwError "Expected 3282 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

@@ -1934,6 +1934,363 @@ logarithm by applying $\log y\le y-1$ to $y=d/(10^{18}At)$.
 This leaves open the required upper bound for the local weights
 and the case of nearest centers with bounded $k$.
 
+## A sharp interior barrier from an arbitrary marked parameter
+
+Let $c$ be outside the attracting locus and suppose the open disk
+$B(c,d)$ contains no center of period at most $n$.
+For **every** point $x\in H\cap B(c,d)$, set $s=d-|x-c|$,
+$\tau(x)=1-|\lambda_H(x)|$. Then
+[`Margin.barrier`](MandelbrotArea/SurgeryMarginBarrier.lean) gives
+$$
+ n s\tau(x)\le 10^{21}d\,p_H.
+$$
+In particular the estimate at $s\ge\delta d$ costs only a factor
+$1/\delta$ and holds for any $0<\delta\le1$.
+If $p_H\le n$, [`Margin.logarithm`](MandelbrotArea/SurgeryMarginLog.lean)
+strengthens the conclusion to
+$n s \log(1/|\lambda_H(x)|)\le10^{24} d\,p_H$.
+Consequently for **all** $x\in B(c,d)$, all $i\le n$ and $n>0$,
+[`Margin.lower`](MandelbrotArea/SurgeryMarginFloor.lean) proves
+$$
+ \frac{1}{|D_i(x)|}\le
+ (i+1)^3\exp\!\left(10^{24}\frac i n\frac d{d-|x-c|}\right).
+$$
+None of these assertions assumes thickness, a derivative record or
+a minimum multiplier depth.
+
+### Truncating the parabolic profile at the given point
+
+Parameterize the segment from $x$ toward $c$ by distance to the
+rim $t=d-|y(t)-c|$, starting at $t=s$. At any point with
+$0<\rho(t)=\operatorname{dist}(y(t),H^c)\le t-t^2/(128d)$
+apply `Tangent.location` with $\epsilon=t/(256d)$.
+The center obtained is strictly inside $B(c,d)$ and hence has
+period greater than $n$, giving
+[$n t\tau(y(t))<10^{18}d\,p_H$](MandelbrotArea/SurgeryMarginContact.lean).
+If the radius condition does not hold at $x$, it holds at a
+[first crossing](MandelbrotArea/SurgeryMarginPath.lean) because $c\notin H$.
+Using only retained disks between $s$ and $t$,
+[`Margin.Track.transfer`](MandelbrotArea/SurgeryMarginTransfer.lean)
+gives $s\tau(x)\le500t\tau(y(t))$. The dyadic argument now
+stops at a margin in $[s,8s]$, where a single Schwarz-Pick comparison
+costs at most a factor of $20$ in depth.
+
+For $|\lambda_H(x)|\le1/64$, [use another point](MandelbrotArea/SurgeryMarginInner.lean)
+halfway across the center disk toward $c$.
+Its depth is at least $1/3$ and its margin is at least $r_H/4$,
+since $|x-a_H|\le16r_H|\lambda_H(x)|$.
+This controls the logarithm even for very small multipliers.
+The reciprocal derivative bound follows from `cubic_interior`
+on components and `lemniscate_sub` elsewhere.
+
+### Actual attracting disks
+
+Set $\Phi_i=e^{64\cdot457}(i+1)^3$.
+At any $x$ with $\Phi_i|D_i(x)|<1$, each nonattracting $y$ admits
+[a center of period at most $i$](MandelbrotArea/SurgeryThresholdLocation.lean)
+within $100000000500|x-y|$.
+With just $2(i+1)^3|D_i(x)|<1$ the period bound is $914i$.
+Thus inside a disk omitting the corresponding centers, the
+[entire open disk](MandelbrotArea/SurgeryThresholdDisk.lean)
+of radius $(d-|x-c|)/100000000501$ around $x$ lies in its
+attracting component. At [almost every exceptional parameter](MandelbrotArea/SurgeryThresholdThick.lean)
+neither kind of sublevel event can occur in **any fixed inner
+fraction** of sufficiently small disks omitting the indicated centers.
+This last consequence uses `ThickAt`. The linear interior barrier above
+instead applies to every parameter outside the attracting locus.
+
+## Counts confined to an arbitrarily thin annulus
+
+Fix a radius $R>0$, an exponent cap $A\ge1$, and
+$$
+ I=\{G:p_G\le n,\ d_G\le R\},\qquad
+ S=\sum_{G\in I} k_G\log(1+R/d_G),\qquad
+ k_G=\left\lfloor n/p_G\right\rfloor.
+$$
+Suppose $k_G\le A$ on $I$.
+For $L\ge1$ and $R\le L(R-r)$, [`Strip.Local.minimum`](MandelbrotArea/SurgeryStripMinimum.lean)
+gives the following bound at all $|x-c|<r$ and all $i\le n$,
+$$
+ 1\le (n+1)^3\,e^{S+10^{25}LA}
+ \left|\frac{D_i(x)}{\prod_{G\in I}
+ ((x-a_G)/(c-a_G))^{\lfloor i/p_G\rfloor}}\right|.
+$$
+The quotient is extended through its removable singularities.
+Only the centers in $I$ enter this estimate.
+Indeed take the earliest period in $I$ minus one as a cutoff $j$,
+or $j=n$ if $I$ is empty. Then $n\le2A(j+1)$.
+For points in components centered outside the disk, [use the
+linear barrier](MandelbrotArea/SurgeryStripRim.lean) at cutoff $j$
+for periods at most $j$, and Koebe distortion for later periods.
+Inside each component centered in $I$, the [corresponding factor](MandelbrotArea/SurgeryStripBlock.lean)
+compensates the small value of the multiplier.
+
+At a derivative record of constant $C\ge1$, put
+$\ell=\log(C(n+1)^3)$ and choose $T\ge1$ with $R\le T(R-d_H)$.
+The [signed comparison](MandelbrotArea/SurgeryStripSigned.lean)
+for every $H\in I$ satisfying this margin condition is
+$$
+ k_H\log(d_HJ_H)\ \le\
+ \log C+8T\left(1+\ell+S+2\cdot10^{25}T A\right)
+  +\sum_{G\in I\setminus\{H\}}
+ \left(k_G-\left\lfloor\frac{n\bmod p_H}{p_G}\right\rfloor\right)
+ \log\frac{|a_H-a_G|}{d_G}.
+$$
+Both directions of the Harnack comparison use the disk centered
+at $c$, with [the reverse direction](MandelbrotArea/SurgeryStripReverse.lean)
+obtained from the half-plane inequality.
+
+In particular take a nearest $H$ and $R=(1+\delta)d_H$
+with $0<\delta\le1$, $T=(1+\delta)/\delta$.
+By [`Strip.coverage`](MandelbrotArea/SurgeryStripCoverage.lean)
+the following condition at infinitely many records for fixed $B$
+suffices for coverage,
+$$
+ 10^{27}T^2\left(1+\ell+\sum_{G\in I} k_G\right)
+ \le k_H(B+\log k_H).
+$$
+It allows $\delta$ to vary. All contributing centers lie in the thin
+annulus $d_H\le d_G\le(1+\delta)d_H$.
+The gap remains to exclude a persistently high count, or bypass it
+when $k_H$ is small relative to $\log n$.
+
+## Quadratic count threshold on the nearest annulus
+
+Assume a derivative record at $n$ with constant $C\ge1$. Fix $H$
+nearest through $n$, set $d=d_H$, $k=k_H\ge10^{34}$ and take
+$R\le2d$, $T\ge1$ with $0<R\le T(R-d)$. Write
+$$
+ W=1+\log((n+1)^3 C)+\sum_{p_G\le n,\ d_G\le R} k_G.
+$$
+The new [`Prefix.estimate`](MandelbrotArea/SurgeryPrefixCoverage.lean)
+is
+$$
+ k d J_H \le 10^{40}T^3 W.
+$$
+It removes the logarithm of the count and allows an arbitrarily
+thin annulus. [`Prefix.coverage`](MandelbrotArea/SurgeryPrefixCoverage.lean)
+suffices when $T^3W=O(k^2)$ at infinitely many records.
+If coverage fails then $T^3W/k^2$ tends to infinity over these
+indices. For instance, for fixed $T$ one can use
+$R=d(1+\delta)$ with $T=(1+\delta)/\delta$ and $0<\delta\le1$.
+
+### Why the complete-cycle prefix works
+
+Use $m=k p_H$ for the derivative and **keep the same set**
+$I=\{G:p_G\le n,\ d_G\le R\}$ of local factors.
+Denote the exterior factors from `Strip.Local.minimum` by $F_i$.
+By [removing the center zero](MandelbrotArea/SurgeryPrefixFactor.lean),
+$$
+ (dJ_H)^k= |F_m(a_H)|
+     \prod_{G\in I\setminus\{H\}}
+     \left(\frac{|a_H-a_G|}{d_G}\right)^{\lfloor m/p_G\rfloor}.
+$$
+In the record comparison the exponent of each of these factors is
+$k_G-\lfloor(n-m)/p_G\rfloor\ge\lfloor m/p_G\rfloor$.
+Thus [the upper bound](MandelbrotArea/SurgeryPrefixCap.lean) for
+$F_m(a_H)$ inherits the one for $F_n(a_H)/F_{n-m}(a_H)$ with
+an additional factor at most $e^S$, independently of how close any
+other centers are to $a_H$.
+
+Now use $t=10^{12}r_H$ and the same retained point $x$
+as in the four-cycle comparison.
+The new bound on $F_m(a_H)$ gives an [inward comparison](MandelbrotArea/SurgeryPrefixShift.lean)
+over a distance $t$. Combining it with the [local products](MandelbrotArea/SurgeryPrefixProduct.lean)
+gives
+$$
+ (tJ_H)^k \le
+  10^{34} \exp\!\left(
+    \frac{64T^2t}{d}
+    (1+\ell+S+2\cdot10^{25}T A)
+  \right).
+$$
+Here one can use $A=\sum_{G\in I} k_G$ and $S\le2A$.
+Take logarithms and use $10^{11}\le tJ_H\le10^{12}$.
+The [same comparison](MandelbrotArea/SurgeryPrefixEstimate.lean)
+works at any center with a `Prefix.Test` point, under
+the hypotheses of `Prefix.Data`.
+
+## Trimming the count by annular packing
+
+Keep $c$ outside the attracting locus. At a derivative record $n$
+with constant $C\ge1$, let $d>0$ be any radius such that
+$d_G\ge d$ whenever $p_G\le n$. Use
+$W=1+\log((n+1)^3 C)+\sum_{p_G\le n,\ d_G\le2d}k_G$.
+Consider any finite set $I$ of [exposed centers](MandelbrotArea/SurgeryShellAccess.lean)
+satisfying
+$$
+ p_G\le n,\qquad k_G\ge\max(10^{34},B),\qquad
+ (d_G-d)k_G\le r_G,\qquad B>0 .
+$$
+The new [count](MandelbrotArea/SurgeryShellCount.lean) and
+[weight](MandelbrotArea/SurgeryShellWeight.lean) estimates are
+$$
+ B^2\,\#I\le10^{68}W,\qquad
+ B\sum_{G\in I} k_G\le4\cdot10^{68}W .
+$$
+Here $d$ need not equal the distance to a center.
+
+Indeed, at any such $G$ the inward step alternative of
+`Parabola.alternative` is impossible for every
+$0<T\le k_G r_G/10^{20}$. Such a step would reach a center of period
+at most $n$ strictly inside the omitted disk.
+[The chord argument](MandelbrotArea/SurgeryShellChord.lean) for
+$t=10^{12}r_G$ still works when other centers have distance
+at least $d_G-t/2$. This gives a [complete cycle test](MandelbrotArea/SurgeryShellTest.lean)
+and hence the [lower bound](MandelbrotArea/SurgeryShellEstimate.lean)
+$k_G d\le10^{43}W r_G$.
+
+Now let $s=B^2d/(10^{66}W)$.
+Choosing $T=d_G-d+s$ gives [a disk in every component](MandelbrotArea/SurgeryShellDisks.lean)
+of radius $s/2$ centered at distance exactly $d-s$ from $c$.
+All such disks are disjoint, and all lie in the same annulus
+$d-2s\le|x-c|<d$. Thus [their count](MandelbrotArea/SurgeryShellRing.lean)
+is at most $16d/s$. Sum over dyadic age intervals to get the weight estimate.
+
+In particular, take $d$ to be the closest distance. From the sum in
+$W$ one can now [delete every center](MandelbrotArea/SurgeryShellTrim.lean)
+with $k_G\ge10^{70}$ and $(d_G-d)k_G\le r_G$ while retaining at
+least half of $W$. [`Shell.coverage`](MandelbrotArea/SurgeryShellCoverage.lean)
+only requires the reduced count, including its logarithmic term, to be
+$O(k_H^2)$ at infinitely many records for $H$ nearest through $n$.
+The younger and radially deeper centers are still unaccounted for.
+
+## A gap test using only periods and center distances
+
+[`Previous.shape`](MandelbrotArea/SurgeryPreviousShape.lean)
+strengthens the companion alternative. There is an absolute $A\ge1$
+such that if $J_H^2|H|\ge2\pi$, there is a center $a_G$ with
+$$
+ p_G<p_H,\qquad |a_G-a_H|J_H<A .
+$$
+The period is now strictly smaller. Use
+[`Peers.select`](MandelbrotArea/PeerExtraction.lean) to produce
+a single-root window directly from the absence of earlier periods,
+then apply `Shape.area`.
+
+If coverage fails, at all nearest centers $H$ through $n$
+with $k_H\ge10^{22}$, [`Previous.gap_small`](MandelbrotArea/SurgeryPreviousGap.lean)
+gives a strictly earlier $G$ with
+$k_H|a_G-a_H|/d_H=o(1)$ uniformly as $n\to\infty$.
+In particular $k_H(d_{p_H-1}^{\min}-d_H)/d_H=o(1)$,
+where $d_j^{\min}$ is the nearest distance through $j$.
+A fixed positive lower bound on this last expression infinitely often
+at such nearest centers suffices for coverage. No derivative record,
+area or multiplier information is required by this gap test.
+
+## The nearest annulus at all cutoffs, without record times
+
+[`TwoScale.coverage`](MandelbrotArea/SurgeryTwoScaleCoverage.lean)
+now applies at **arbitrary** cutoffs $n$ and any $c$ outside
+the attracting locus. As before, take $H$ nearest through $n$,
+$d=d_H$, $k=k_H$, $R\le2d$, $T\ge1$, and $0<R\le T(R-d)$.
+Put
+$$
+ W=1+\log((n+1)^3)+\sum_{p_G\le n,\ d_G\le R} k_G.
+$$
+It suffices to have $T^3W\le Bk^2$ for a fixed $B\ge1$ at
+infinitely many cutoffs. Indeed $k\ge10^{34}$ eventually under
+this hypothesis. Then [`TwoScale.Path.estimate`](MandelbrotArea/SurgeryTwoScaleAbsorb.lean)
+proves
+$$
+ d J_H\le 2\cdot10^{42} B \log(4\cdot10^{62}B)\, k.
+$$
+Thus if coverage fails the ratio $T^3W/k^2$ tends to infinity
+uniformly over the indicated choices, including any thin annuli.
+
+### Two different points of the same segment
+
+Let $m=k p_H$, $s=k r_H/10^{20}$,
+$t=10^{12}r_H$. Evaluate at $x$ and $y$ on the segment from
+$a_H$ toward $c$, with respective displacements $t,s$. The
+[depth at $y$](MandelbrotArea/SurgeryTwoScalePath.lean)
+is at least $1/k$, so $|D_m(y)|\le64k^2$.
+Since $|a_G-y|\ge s$ for all $p_G\le n$, the
+[exterior factor](MandelbrotArea/SurgeryTwoScaleEndpoint.lean)
+of $D_m$ at $y$ has modulus at most $e^{4U}$ where
+$U=W(1+\log(R/s))$. Use the lower modulus estimate for the exterior
+factor throughout $B(c,(R+d)/2)$.
+[Harnack from $y$ to $a_H$](MandelbrotArea/SurgeryTwoScaleCap.lean)
+bounds its value at the center by $e^{10^{28}T^2U}$.
+Now compare it at $x$ and $a_H$, incurring a logarithmic cost
+at most $10^{29}T^3 U t/d$. Combining the local product estimate
+with $|D_m(x)|\le10^{34}$ gives the [new estimate](MandelbrotArea/SurgeryTwoScaleCompare.lean)
+$$
+ k d\le10^{42}T^3 W r_H(1+\log(R/s)).
+$$
+When $T^3W\le Bk^2$, take $X=2d/s$, $V=4\cdot10^{62}B$ and use
+$2X\le V(1+\log X)$, so $X\le V\log V$.
+
+The finite `Path.prefix_data` packages a single-cutoff derivative
+comparison with some finite constant, needed only for reusing the
+record-independent product identities in `Prefix.Data`. No uniform
+bound on that constant enters the argument. The open case requires
+either another method when $k$ is small, or a control of the growing
+weight at large $k$.
+
+## Linear local density and the pressure of earlier centers
+
+Under the same assumptions as in the preceding section suppose
+$k\ge10^{34}$ and let $10^{12}r_H\le t\le s$ with $2t\le d$.
+Set $I=\{G:p_G\le n,\ d_G\le R\}$, $m=k p_H$,
+$h_G=\lfloor m/p_G\rfloor$, and define
+$$
+ Q_G=\frac{t(t+d_G-d)}{|a_H-a_G|^2+t(t+d_G-d)},\qquad
+ S(t)=\frac12\sum_{G\in I\setminus\{H\}}h_G Q_G.
+$$
+Each $Q_G$ is nonnegative. The new
+[`Pressure.Test.estimate`](MandelbrotArea/SurgeryPressureEstimate.lean) is
+$$
+ (k+S(t))d\le 10^{30}T^3 W(1+\log(R/s))t .
+$$
+At derivative records with constant $C\ge1$, one can replace
+$10^{30}W(1+\log(R/s))$ by $10^{29}(W+\log C)$.
+For $t+d\le R$ the [local weight](MandelbrotArea/SurgeryPressureDisk.lean)
+$L_m(t)=\sum_{p_G\le m,\ |a_G-a_H|\le t}h_G$ satisfies
+$L_m(t)\le4(k+S(t))$, since the terms in this disk have $Q_G\ge1/2$.
+Thus the local count is at most a linear fraction in $t/d$
+of the indicated global budget.
+
+Indeed at $x$ on the inward segment, $|x-a_H|=t$, the
+[exact chord comparison](MandelbrotArea/SurgeryPressureChord.lean)
+now retains every positive radial gain,
+$$
+ e^{Q_G/2}|a_H-a_G|\le e^{t/d}|x-a_G| .
+$$
+This follows by squaring and using $e^{-Q_G}\ge1-Q_G$.
+The [profile](MandelbrotArea/SurgeryPressureCycles.lean)
+gives $|D_m(x)|\le(tJ_H)^4$ throughout the range of $t$.
+Consequently the [logarithmic comparison](MandelbrotArea/SurgeryPressureLog.lean)
+bounds $S(t)+(k-4)\log(tJ_H)$ by the logarithmic exterior cost
+plus $(t/d)\sum_{G\in I}k_G$.
+
+### An obstruction at every displacement
+
+[`Pressure.coverage`](MandelbrotArea/SurgeryPressureCoverage.lean)
+requires only $T^3Wt\le B s(k+S(t))$ at infinitely many cutoffs
+for some fixed $B\ge1$. Take $R=2d$, $T=2$.
+If coverage fails, [`Pressure.dilution`](MandelbrotArea/SurgeryPressureDilution.lean)
+forces
+$$
+ B s L_m(t)<W t
+$$
+for every fixed $B\ge1$ at every sufficiently late cutoff,
+uniformly for $10^{12}r_H\le t\le s/2$.
+In particular $L_m(s/2)/W$ tends to zero.
+[`Pressure.multiples`](MandelbrotArea/SurgeryPressureMultiples.lean)
+then gives a restriction involving only local periods through $p_H$,
+$$
+ B k^2\!
+ \sum_{\substack{p_G\le p_H\\|a_H-a_G|\le\alpha r_H}}
+      \left\lfloor\frac{p_H}{p_G}\right\rfloor
+ < \alpha W,\qquad
+ 10^{12}\le\alpha\le k/(2\cdot10^{20}) .
+$$
+The sum includes $H$ and can absorb arbitrarily many earlier centers.
+This refines the quadratic count obstruction. It remains to exclude
+a large weight away from the chosen center, or supply coverage in
+a regime where the center is not old.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce
