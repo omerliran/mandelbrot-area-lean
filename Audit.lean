@@ -14,6 +14,7 @@ import MandelbrotArea.DoubleCoverage
 import MandelbrotArea.Dyadic
 import MandelbrotArea.EscapeWindow
 import MandelbrotArea.ExceptionalIntegral
+import MandelbrotArea.ExceptionalReduction
 import MandelbrotArea.GenericCoverage
 import MandelbrotArea.HankelEndpoint
 import MandelbrotArea.HeightAreas
@@ -36,6 +37,7 @@ import MandelbrotArea.QuarticEquation
 import MandelbrotArea.RadialSumComposite
 import MandelbrotArea.RadialSumEven
 import MandelbrotArea.RadialSumIndependent
+import MandelbrotArea.RadialSumMoments
 import MandelbrotArea.RadicalLength
 import MandelbrotArea.RealAnyGap
 import MandelbrotArea.RealFixedGap
@@ -86,5 +88,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 2238 do throwError "Expected 2238 project modules, checked {found}"
+  unless found == 2240 do throwError "Expected 2240 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

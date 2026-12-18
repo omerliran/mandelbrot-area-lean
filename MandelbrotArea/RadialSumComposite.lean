@@ -291,7 +291,7 @@ public lemma nthRoots_pow_sum (hq : 0 < q) (hm0 : 0 < m) (hmq : m < q) :
     Finset.sum_congr rfl fun k _ ↦ by rw [← pow_mul, ← pow_mul, mul_comm]
   rw [hcongr, geom_sum_eq hne, hpow, sub_self, zero_div]
 
-private lemma nthRoots_const_sum (hq : 0 < q) (c : ℂ) :
+public lemma nthRoots_const_sum (hq : 0 < q) (c : ℂ) :
     (∑ _w ∈ nthRootsFinset q (1 : ℂ), c) = (q : ℂ) * c := by
   have havg := roots hq (fun _ : ℂ ↦ c)
   have hq0 : (q : ℂ) ≠ 0 := by exact_mod_cast hq.ne'
@@ -299,7 +299,7 @@ private lemma nthRoots_const_sum (hq : 0 < q) (c : ℂ) :
   rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_div_cancel_left₀ c hq0] at havg
   exact (div_eq_iff hq0).mp havg.symm |>.trans (mul_comm _ _)
 
-private lemma cardioid_block_eq (f : ℂ → ℂ) (hq : 0 < q) :
+public lemma cardioid_block_eq (f : ℂ → ℂ) (hq : 0 < q) :
     (∑ U ∈ Collar.block 1, ∑ w ∈ nthRootsFinset q (1 : ℂ),
         velocity U w * f (extended U w)) =
       ∑ w ∈ nthRootsFinset q (1 : ℂ),
