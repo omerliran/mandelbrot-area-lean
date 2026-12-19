@@ -2557,6 +2557,545 @@ $b_m,N_m$ through $M$ contradicts that estimate.
 periodic points. The occurrence of comparable samples and the
 required smallness of those local sums both remain open.
 
+### A single earlier iterate covers from almost all comparable visits
+
+Fix $B,T,A\ge1$, $\alpha>0$ and an integer $u\ge0$.
+At any shielded $k$, put $r=|P_k|$.
+[`NearlyNeutral.simultaneous`](MandelbrotArea/RimReturnGapNearSame.lean)
+gives $\theta>0$ independent of the sample. If there are any weak
+visits $i\le k$ with $|P_i|\le Tr$ and $E_i\le\theta$, there is
+one integer $j$ with
+$
+   0<j,\qquad (u+1)j\le k+1,\qquad
+   \overline B(c,Ar^2)\subseteq f^j(B(P_{i+1},\alpha r^2))
+$
+**for every such weak visit at once**. In particular each source
+disk contains a root of $f^{j-1}$ because the image contains $c$.
+
+* [`most`](MandelbrotArea/RimReturnGapNearMost.lean) allows arbitrary
+  $i\le k$ with $|P_i|\le Tr$, at a cost of excluding at most $N$
+  indices for fixed $N=N(B,T,A,\alpha,u)$. The assertion then
+  applies to any selection of more than $N$ visits. Neither theorem
+  requires any gain assumption.
+* Under failure of coverage, `gain_cover` gives the same conclusion
+  for any selection of total gain at least $\delta>0$, with the
+  excluded visits contributing less than $\delta$, for all sufficiently
+  late shielded $k$. One can take $\delta$ arbitrarily small.
+
+#### Proof of the covering property
+
+Work first at scale $L$ satisfying `Extension.Base`. For $L^2/4\le
+|x-c|\le TL^2$ and any prescribed positive $\beta,C$, the number
+of $n\le k+1$ such that
+$
+   f^n(x)=x,\qquad |(f^n)'(x)|\ge1,\qquad
+   \max_{|y-x|\le\beta L^2}|f^n(y)-x|\le CL^2
+$
+is uniformly bounded. This is [`fixed_count`](MandelbrotArea/RimReturnGapNearExpand.lean).
+The value and derivative bounds give [injectivity on a smaller
+disk](MandelbrotArea/RimReturnGapNearIterates.lean). Two close
+members of the family would give a near-identity iterate by the
+quarter theorem, contradicting `Sweep.no_disk` at scale $L/2$.
+
+Now take any expanding fixed point of $f^q$ in that annulus.
+Apply the count to successive multiples of $q$. By [Schottky](MandelbrotArea/RimReturnGapNearHits.lean)
+one such iterate sends a small disk at $x$ to at least one of
+any two targets a bounded distance away and separated in units
+of $L^2$. For $q$ on the list of guided periods use $c$ and a
+nearby root of $f^{q-1}$ from `Label.root`. Thus
+[`root`](MandelbrotArea/RimReturnGapNearRoot.lean) finds $z$
+arbitrarily close to $x$ in the same units with
+$f^{hq-1}(z)=0$, for a bounded $h$. In these statements $q$
+must be sufficiently short compared to $k+1$.
+
+The inverse over $B(0,L/2)$ through $z$ omits $x$, since
+$|f^{hq-1}(x)|^2=|x-c|$. The quarter theorem gives
+$
+  L\le8|z-x|\cdot|(f^{hq-1})'(z)|.
+$
+[`cover`](MandelbrotArea/RimReturnGapNearCover.lean) now uses
+[the two-target covering theorem](MandelbrotArea/RescaleCrowdCover.lean)
+to cover any fixed central disk at time $hq$. Taking the target
+disk large enough to include the source allows
+[repetition](MandelbrotArea/RimReturnGapNearMultiple.lean) up to
+a common multiple of all possible $h$.
+
+Finally, [`weak_cover`](MandelbrotArea/RimReturnGapNearWeakCover.lean)
+uses the nearby repelling point for each weak visit. There are
+boundedly many period choices. Add their covering times, using
+each active period just once. The [order of composition](MandelbrotArea/RimReturnGapNearTogether.lean)
+can place the covering iterate for any one visit first, and each
+remaining iterate sends the central disk over itself. This gives
+the same earlier time for all the visits. An implication of this
+dynamical covering property for the required parameter area bound
+is still needed.
+
+### One common shift for exact periods of nearby centers
+
+The [parameter consequence](MandelbrotArea/RimReturnGapNearProgression.lean)
+of simultaneous covering applies to all complex `InfiniteReturns`.
+Fix $B,T\ge1$, $\delta>0$ and $u\in\mathbb N$. At every shielded
+$k\ge u$ there is a single $0<j\le(k+1)/(u+1)$ with the following
+property outside at most $N=N(B,T,\delta,u)$ exceptional indices
+$i\le k$, $|P_i|\le T|P_k|$. For every parameter $a$ satisfying
+$P_i(a)=0$ and every $m>0$, if
+$
+  mj\le\ell+1,\qquad (1+\delta)|a-c|\le d_\ell ,
+$
+there is a center within distance $(1+\delta)|a-c|$ of $c$ with
+period greater than $\ell+1$ dividing $i+mj+1$. If in addition
+$i+mj\le 2(\ell+1)$, this [period is exactly $i+mj+1$](MandelbrotArea/RimReturnGapNearAdditional.lean).
+Only the time shift is common. Different steps can use different
+centers.
+
+The proof [repeats the covering](MandelbrotArea/RimReturnGapNearShift.lean)
+up to time $mj$. This yields $f^{mj-1}(z)=0$ near $P_{i+1}$ in units
+of $|P_k|^2$. Move this root as $g(t)$ on $B(c,(1+\delta)|a-c|)$.
+The disk is clear through period $mj$, so $g(t)-t$ admits a
+nonvanishing holomorphic square root. The [quotient](MandelbrotArea/RimReturnGapNearContact.lean)
+$F(t)=P_i(t)/\sqrt{g(t)-t}$ vanishes at $a$. If it avoids
+both signs of one, [`Younger.signs`](MandelbrotArea/SurgeryYoungerSigns.lean)
+bounds $|F(c)^2-1|$ away from zero in terms of $\delta$.
+But this is $|P_{i+1}-z|/|z-c|$, made strictly smaller than
+that bound by the choice of accuracy. Thus $P_{i+mj}(t)=0$
+somewhere in the disk. The lower period bound follows from
+clearance, and excludes every proper divisor under the last
+inequality.
+
+Suppose coverage fails. For every $\epsilon>0$,
+[`NearlyNeutral.regular`](MandelbrotArea/RimReturnGapNearRegular.lean)
+gives at each sufficiently late shielded $k$ a common $j$ as above
+which works simultaneously for **all** $\ell$ and all selections $I$
+of comparable visits in $(\ell,k]$. After discarding less than
+$2\epsilon$ total gain, each retained $i$ has $g_i>0$. For all $m\ge0$
+with $mj\le\ell+1$ and $i+mj\le2(\ell+1)$ there is a center of
+exact period $i+mj+1$ within distance $(1+\epsilon)d_i$.
+The initial indices where $d_\ell\le(1+\epsilon)d_i$ cost at
+most $\epsilon$ by [telescoping the distances](MandelbrotArea/RimReturnGapNearSum.lean).
+The remaining exceptions cost less than $\epsilon$ by
+`progression_gain`. Excluding such arithmetic progressions under
+failure of coverage remains open.
+
+## Coverage from local radial progress at strict records
+
+Let $r_i=|P_i|$, $E_i=D_{i+1}$. A strict record at $i$ means $r_i<r_j$
+for every $j<i$. Fix a starting strict record $\ell$ and constants
+$B\ge1$, $T>1$. At a target time $n$, check this local condition.
+
+* Whenever $i\ge\ell$ is a strict record and $B(i+1)<n$, some $j$
+  with $j+1\le B(i+1)$ satisfies $T r_j<r_i$.
+
+This is `Timing.Cadence`. The index $j$ must exceed $i$ by strictness.
+There is no constraint on the last $1-1/B$ fraction of the times or on
+visits between records. In particular the condition can be tested on
+records alone. A starting record always exists at $\ell=0$.
+
+[`Timing.uniform` and `Timing.coverage`](MandelbrotArea/RimReturnTimingCoverage.lean)
+apply outside the attracting locus. Given $A\ge1$, there are constants
+$L\ge6000$ and $D>0$, uniform in $c,n$ for fixed $A,B,T,\ell$, such that
+$$
+ n>\ell,\qquad E_n\le A,\qquad Lr_n\le\min_{i<n}r_i
+$$
+and the local condition imply the existence of a component of exact
+period $n+1$ with `score` at most $D$. Arbitrarily late such tests at
+arbitrarily large depth imply `Ample c`.
+
+### Proof
+
+1. [`Timing.count`](MandelbrotArea/RimReturnTimingCount.lean)
+   and [`Timing.mass`](MandelbrotArea/RimReturnTimingMass.lean)
+   work with `Pace c n B ξ`, meaning $n\le B(i+1)(r_i/r_n)^\xi$
+   for all $i<n$. Any fixed $\xi\ge0$ is allowed. At
+   $t\le\log(r_i/r_n)<t+1$ the number of visits in one fixed ratio
+   range of $E_i$ is $O(e^{\xi t})$. A bound
+   $E_i^{-1}\le A(r_i/r_n)^\omega$, $\omega\ge0$, then gives
+   $\sum E_i^{-1}=O(e^{(\xi+\omega)t})$ on the entire annulus by
+   summing a geometric series of derivative ranges.
+2. [`Timing.annular`, `Timing.energy` and `Timing.fast`](MandelbrotArea/RimReturnTimingEnergy.lean)
+   give a uniform bound for
+   $\sum_{i<n}(r_n/r_i)^m/E_i$ when $r_n\le r_i$ for $i<n$ and
+   $m>\xi+\omega$. Taking $\omega=3\xi$ by
+   [`Pace.cubic`](MandelbrotArea/SurgeryVariableDiskPaceCubic.lean)
+   removes the hypothesis on earlier derivatives. Thus
+   [`High.exact_period`](MandelbrotArea/QuadHighCoverage.lean)
+   applies at a sufficiently deep return.
+3. [`Timing.watch` and `Timing.pace_iff`](MandelbrotArea/RimReturnTimingMinimum.lean)
+   express the timing condition for an integer exponent $p$ by the
+   weights $w_i=(i+1)r_i^p$. Choose $p>0$ with $T^p\ge B$.
+   [`Timing.Tail.strict`, `price` and `promote`](MandelbrotArea/RimReturnTimingTail.lean)
+   show that a minimizer $i$ of $w_j$ over $\ell\le j<n$ is a strict
+   record and satisfies $w_i\le(\ell+1)w_j$ for every $j<n$.
+   If `Pace` fails with constant $B(\ell+1)$, then
+   $B w_i<n r_n^p$, hence $B(i+1)<n$. But any $j$ with
+   $j+1\le B(i+1)$ has $r_i\le T r_j$ by minimality or strictness.
+   [`Timing.Tail.plateau` and `Timing.Cadence.pace`](MandelbrotArea/RimReturnTimingPlateau.lean)
+   formalize this contradiction.
+
+This proves a sufficient condition. Infinite renormalizability alone
+has not been shown to supply the requisite local improvements or the
+deep targets with bounded $E_n$.
+
+## Uniform exterior branches at every sufficiently deep bounded return
+
+The new estimate is
+[`Exterior.uniform`](MandelbrotArea/RimReturnExteriorUniform.lean).
+Write $u=P_n$, $p=n+1$. Fix $K,\kappa\ge1$.
+There is $W\ge1$ such that **for each** $R\ge W$ there is $L\ge6000$
+with the following property. Assume $n>0$,
+$$
+ K^{-1}\le D_n|u|\le K,\qquad L|u|\le |P_j|\quad(0\le j<n).
+$$
+For **every** $k\ge0$ and every $z\in\mathbb C$ with
+$$
+ |f^j(z)|\ge R|u|/2\quad(j<k),\qquad |f^k(z)|\le 2R|u|,
+$$
+there is a univalent inverse of $f^k$ on the entire disk
+$B(0,\kappa R|u|)$ taking $f^k(z)$ to $z$ when the endpoint belongs
+to that disk. In the statement as formalized the same function has
+value $z$ at $f^k(z)$ even for $\kappa\le2$. The constructed inverse
+actually extends over the larger radius $384\kappa R|u|$. There are
+no conditions on the critical orbit beyond time $n$, and no
+nonattraction assumption. In particular the constants work for
+arbitrarily long excursions.
+
+### Why a one-sided packing estimate is enough
+
+The older [`Backward.uniform_trace`](MandelbrotArea/BackwardUniform.lean)
+needed much larger clearance along the orbit than the desired target
+radius. That allowed pairwise exclusion of chart centers in both
+directions. Here an inverse chart of depth $i$ omits the center of any
+chart of depth $j<i$, since the latter maps to zero under $f^j$, so
+the derivative of $f^i$ vanishes there. It may contain centers of
+later charts. The following argument uses this order explicitly.
+
+Consider finitely many holomorphic disks $g_i$ in a bounded region
+$U$, with $g_i(v_i)=c$. The disk $g_i$ omits each earlier $g_j(0)$.
+For a disk projection $F$ based at $c$, every holomorphic disk into
+the unpunctured remainder based at $c$ lifts through $F$ to a disk
+map fixing zero. [`Exterior.price`](MandelbrotArea/RimReturnExteriorPrice.lean)
+uses the Möbius reparametrization of $g_i$ taking zero to $c$. Thus
+some $w$ of norm at most $|v_i|$ maps to $g_i(0)$ under $F$. Deleting
+this point permits composition with a normalized square map at
+$\sqrt w$. By [`Projection.descend`](MandelbrotArea/FiniteProjection.lean)
+the projection property persists and the norm of the derivative at
+zero falls by a factor at most $1-(1-|v_i|)^2/32$.
+[`Exterior.Ordered.descend`](MandelbrotArea/RimReturnExteriorList.lean)
+therefore gives
+$$
+ |F_{\rm last}'(0)|\left(1+\tfrac1{32}\sum_i(1-|v_i|)^2\right)
+ \le |F_{\rm initial}'(0)|.
+$$
+
+Suppose $U=B(0,4)\setminus\{x,y\}$, where
+$|c-x|\le B|y-x|$ and $0<|y-x|\le B\sigma$.
+[`Exterior.packing`](MandelbrotArea/RimReturnExteriorPacking.lean)
+assumes all $g_i(0)$ have distance greater than
+$B(\mathrm{cost}(50000,B)+B)\sigma$ from $c$, with
+[`Punctures.cost`](MandelbrotArea/UniformOmissions.lean).
+The initial projection can be chosen to send the disk of radius
+$19999/20000$ into $U$ by
+[`finite_avoidance`](MandelbrotArea/FiniteAvoidance.lean).
+Schottky's estimate on $(F-x)/(y-x)$ then bounds the image of the
+disk of radius $9999/10000$ strictly inside the distances of all
+the deleted points. Its rescaling lifts through the final projection.
+Schwarz gives
+$|F_{\rm last}'(0)|\ge(9999/10000)|F_{\rm initial}'(0)|$.
+Hence $\sum_i(1-|v_i|)^2\le1/100$. This argument uses finite
+projections only.
+
+### Where the omitted points come from
+
+[`Exterior.Room.roots`](MandelbrotArea/RimReturnExteriorRoots.lean)
+uses the deep inverse at $P_n$ to obtain $f^n(x)=0$ with
+$|x-c|\le8K|u|^2$. Take $z_0^2=x-c$ and pull back $z_0$ on the
+same branch to $y$. Then $f^{2n+1}(y)=0$, $x\ne y$ and
+$$
+ |c-x|\le40K^2|y-x|,\qquad |y-x|\le40K^2|u|^2.
+$$
+Indeed $|z_0|$ is at most $4K|u|$ and also at most
+$2D_n|y-x|$ by the derivative estimate on the landing disk.
+Multiplication yields the first bound. Thus every inverse chart of
+depth $>2n+1$ omits both fixed points.
+
+[`Exterior.Room.central`](MandelbrotArea/RimReturnExteriorFirst.lean)
+and [`Exterior.Gate.after_twice`](MandelbrotArea/RimReturnExteriorGate.lean)
+exclude the earlier cuts. At depths $i<n$ and $n<i<2n+1$ the
+critical image is too far from zero. At depth $n$ a chart containing
+$c$ stays on the central branch, too small to contain the marked
+orbit point. At depth $2n+1$ the critical image is again in the
+inner disk and the chart already omits $x$. Distortion again makes
+the marked orbit point impossible. At all greater depths, the
+marked orbit point in the inner disk is at least $(R|u|/2)^2$ from
+$c$, so distortion relative to the same $x$ bounds the chart
+center away from $c$.
+
+[`Exterior.History.bound`](MandelbrotArea/RimReturnExteriorHistory.lean)
+and [`Exterior.inverse`](MandelbrotArea/RimReturnExteriorPass.lean)
+now allow the cuts at all depths, preserving the target derivative.
+[`Exterior.Wide.gate`](MandelbrotArea/RimReturnExteriorChoose.lean)
+checks the constants with $T=16384\kappa R$ and $L=1000T$.
+The [uniform inverse result](MandelbrotArea/RimReturnExteriorUniform.lean)
+can be used when estimating transfer through the exterior branches.
+It supplies no coverage conclusion by itself.
+
+### A nice neighborhood with a uniform buffer at all exterior returns
+
+[`Exterior.couple`](MandelbrotArea/RimReturnExteriorConstruct.lean)
+retains the same quantifier order as `Exterior.uniform` with the extra
+choice of $0<\varepsilon\le1/10$ before $W$. Put $r=R|u|$.
+There is a connected open $U$ satisfying
+$$
+ B(0,r)\subseteq U\subseteq B(0,(1+\varepsilon)r).
+$$
+It is [nice](MandelbrotArea/RimReturnExteriorNice.lean) in the following
+sense. If a connected set $S$ meets $U$ and $f^k(S)\subseteq U$, then
+$S\subseteq U$.
+
+At each first return $y\in U$ of time $k>0$ with $|y|\ge r/2$,
+[`Exterior.Couple.branches`](MandelbrotArea/RimReturnExteriorCouple.lean)
+gives a holomorphic inverse $\psi$ of $f^k$ on $B(0,1024r)$ with
+$\psi(f^k(y))=y$ and
+$$
+ \psi(B(0,256r))\subseteq U\setminus\overline B(0,r/4),\qquad
+ f^j(\psi(U))\cap U=\varnothing\quad(0<j<k).
+$$
+The two extension factors are independent of $\varepsilon$.
+
+#### Construction
+
+* Begin with all points reaching a disk of radius $a$ by time $m$.
+  Take the connected component containing zero and then the union
+  of these components over $m$. The resulting open connected
+  [`hull`](MandelbrotArea/RimReturnExteriorNice.lean) has the pullback
+  property by relative closedness within the set of points eventually
+  reaching the disk.
+* [`Extended.band`](MandelbrotArea/RimReturnExteriorBand.lean)
+  bounds each finite component by the disk of radius $2a$. Otherwise
+  a connected portion outside the initial disk has one point of norm
+  $\ge2a$ and another of norm $<3a/2$. At the first time $j$ any
+  point of that portion reaches the initial disk, its entire image
+  belongs to a component with time bound $m-j$. By induction this
+  image lies in the disk of radius $2a$. The [single inverse on the
+  connected set](MandelbrotArea/RimReturnExteriorTrace.lean)
+  extends over the disk of radius $100a$. It omits zero, so
+  [distortion](MandelbrotArea/RimReturnExteriorReach.lean)
+  bounds the ratio of the two norms by $121/100$, a contradiction.
+* Take this larger nice set $V$ at $a=256r$. Consider all images
+  $\psi(V)$ of positive-depth inverses defined on the disk of radius
+  $100000r/\varepsilon$. By [`Collar.nested`](MandelbrotArea/RimReturnExteriorTree.lean)
+  any two that meet are nested. In fact, if one depth is smaller,
+  iterate both by that amount. The shallower image maps onto $V$
+  and niceness puts the other image inside $V$. Single-branch
+  agreement gives the nesting.
+* Adjoin to $B(0,r)$ every such image meeting that disk.
+  [`Collar.absorbs`](MandelbrotArea/RimReturnExteriorSaturation.lean)
+  now puts every image meeting this union wholly inside it by
+  nesting. [`Collar.narrow`](MandelbrotArea/RimReturnExteriorThin.lean)
+  bounds the ratio of norms on each image by $1+\varepsilon$.
+* [`Collar.pull`](MandelbrotArea/RimReturnExteriorPull.lean)
+  proves niceness by induction on the return time of a connected
+  set. Any earlier intersection splits the argument into two
+  shorter times. Otherwise a point outside the union would have the
+  required clearance for the extended inverse. Its entire connected
+  set then lies in one enlarged inverse image meeting the union,
+  hence inside the union. Finally
+  [`Collar.finished`](MandelbrotArea/RimReturnExteriorBranches.lean)
+  applies this argument to the exterior first returns.
+
+### Mass arriving from the outer half
+
+Let $U$ satisfy `Couple` and put $W=U\setminus\overline{B(0,r/4)}$.
+Take $F$ integrable and holomorphic on $W$, and a measurable set
+$E\subseteq U$. Let $S$ consist of any points of $U$ of norm at least
+$r/2$ whose first positive return to $U$ lands in $E$. Then
+[`Couple.density`](MandelbrotArea/RimReturnExteriorDensity.lean)
+proves
+$$
+  r^2\int_S|F| \ \le\ 262144\,|E|\int_W |F|.
+$$
+The bound permits singularities anywhere in the deleted central disk.
+It is uniform in $\varepsilon$, the times of return and the number of
+branches.
+
+* The first return gives a countable family of pairwise disjoint
+  open sets $D_i=\psi_i(U)$, after identifying equal domains. See
+  [`Branch.agrees`](MandelbrotArea/RimReturnExteriorReturn.lean)
+  and [`Domains.represents`](MandelbrotArea/RimReturnExteriorIndex.lean).
+* Put $x_i=\psi_i(0)$, $a_i=r|\psi_i'(0)|$,
+  $d_i=\operatorname{dist}(x_i,W^c)$ and $B_i=B(x_i,d_i/4)$.
+  The quarter theorem gives $B(x_i,a_i/4)\subseteq D_i$ and
+  $64a_i\le d_i$. The latter uses the enlarged inverse image
+  inside $W$. Distortion and the
+  [mean value bound](MandelbrotArea/RimReturnExteriorDisks.lean)
+  give $d_i^2|F(\psi_i z)|\le1024\int_{B_i}|F|$ for $z\in U$.
+  After change of variables,
+  [`Branch.estimate`](MandelbrotArea/RimReturnExteriorEstimate.lean)
+  bounds $r^2\int_{\psi_i(E)}|F|$ by
+  $4096|E|(a_i/d_i)^2\int_{B_i}|F|$.
+* At each $y$ the disjoint disks $B(x_i,a_i/4)$ with $y\in B_i$
+  fit into $B(y,\operatorname{dist}(y,W^c))$, and the latter
+  radius is at most $2d_i$ for each such $i$. Thus the sum of
+  $(a_i/d_i)^2$ over these $i$ is
+  [at most 64](MandelbrotArea/RimReturnExteriorOverlap.lean).
+  [`Domains.density`](MandelbrotArea/RimReturnExteriorIntegrate.lean)
+  integrates this inequality and passes to the countable sum.
+
+## Coverage from deep returns with no energy bound
+
+In `MandelbrotArea.Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift`,
+[`exact_period`](MandelbrotArea/RimReturnExteriorCoverage.lean)
+proves that for each $A\ge1$ there exist $L\ge6000$, $D>0$ such
+that if $c$ has no attracting cycle, $n>0$,
+$$
+   |D_{n+1}|\le A,\qquad
+   L|P_n|\le|P_i|\quad(i<n),
+$$
+then there is an attracting component $H$ with
+$$
+   p_H=n+1,\qquad |c-a_H|^2 J_H^2\le D.
+$$
+Here $P_i=f_c^i(c)$, $D_i=(f_c^i)'(c)$, $a_H$ is the center and
+$J_H$ is the modulus of the multiplier derivative there. Theorem
+`threshold` applies this at infinitely many times to get `Ample c`.
+Equivalently, if coverage fails then for each fixed $A$ all sufficiently
+late visits with $|D_{n+1}|\le A$ have a predecessor satisfying
+$|P_i|<L|P_n|$. See `shallow`. The weighted energy, relative times,
+earlier derivatives and later behavior of the central orbit are
+unrestricted.
+
+### A single defect at the first return
+
+Work in `Exterior.Sweep` of the preceding section. Let
+$U\subset B(0,4)$ and $E\subseteq U$ be measurable. Suppose
+$|c|\le2$ and $F-f_*F=G$, with $F,G$ integrable on $B(0,4)$
+and $\int_{B(0,4)}|G|\le X$.
+Write $S$ for all points in $U$ whose first positive return lands
+in $E$. [`sweep`](MandelbrotArea/RimReturnExteriorMass.lean) gives
+$$
+   \int_E|F|\le \int_S|F|+X .
+$$
+Define $D$ by first entry in $E$ at a nonnegative time, avoiding $U$
+until then. Thus $D\cap U=E$,
+$f_c^{-1}(D)\cap U=S$ and $f_c^{-1}(D)\setminus U\subseteq D\setminus U$.
+The [one-step transfer estimate](MandelbrotArea/RimReturnExteriorFlow.lean)
+with the indicator of $D$ gives the result by cancelling
+$\int_{B(0,4)\cap(D\setminus U)}|F|$. This argument does not use
+niceness.
+
+### A mass estimate in the critical coordinate
+
+Suppose $u=P_n$, $1/K\le |uD_n|\le K$ and the depth is sufficiently
+large for a given large $R$. Choose the nice set above with
+$r=R|u|$ and $\varepsilon=2^{-24}$. Take
+$E=U\setminus B(0,(1-\varepsilon)r)$. The ratio $|E|/r^2$ is
+at most $4\pi\varepsilon$, so
+[`small`](MandelbrotArea/RimReturnExteriorRim.lean) bounds
+the outer source mass by $\frac14\int_W |F|$ for $F$ holomorphic
+on $W$. The [central disk](MandelbrotArea/RimReturnExteriorGap.lean)
+$|z|\le|u|$ misses $U$ up to time $n$ and lands in $B(0,r/2)$
+at time $n+1$. Consequently the remaining source lies entirely
+in $|u|<|z|<(1-\varepsilon)r$.
+
+For a [transfer view](MandelbrotArea/QuadProbeView.lean)
+$u^2F(uz)=2a/z^2+v/z+H(z)$ on $1<|z|<2R$, with $H$
+holomorphic on $B(0,2R)$, put $I(t)=\int_{1<|z|<t}|u^2 F(uz)|$.
+Combining the two source estimates and changing coordinates gives
+[`shell`](MandelbrotArea/RimReturnExteriorShell.lean),
+$$
+   3 I(R)\le 8 I((1-\varepsilon)R)+4X .
+$$
+Each step requires only a finite depth depending on the chosen radius.
+
+### Eliminating the polynomial approximation assumption
+
+[`chain`](MandelbrotArea/RimReturnExteriorChain.lean)
+iterates the estimate a fixed finite number of times to reach radius
+at most $R/8$. Suppose $|a|,|v|\le2$. Apply the
+[mean bound at radius $R/2$](MandelbrotArea/RimReturnExteriorLower.lean)
+and the maximum principle to get, for fixed $K,X$,
+$$
+  \sup_{|z|<R/2}|H(z)|\le C\left(1+\max_{|z|\le R/8}|H(z)|\right).
+$$
+Here [`propagate`](MandelbrotArea/RimReturnExteriorPropagate.lean)
+allows any sufficiently large fixed $R$ and requires a depth depending
+on $R$. Assume $1\le 2K|H(0)|$ and denote the smaller maximum by $M$.
+The right side is at most $C(1+2K)M$. Put $D=C(1+2K)$ and choose
+$N$ so that $D2^{-N-1}\le1/2$. The polynomial $P_b$ of degree at most
+$N$ from [`Jet.build`](MandelbrotArea/QuadTaylorData.lean)
+then approximates $H$ with error at most
+$DM(4/R)^{N+1}|z|^{N+1}$ on the half disk.
+At the smaller maximum [`visible`](MandelbrotArea/RimReturnExteriorJet.lean)
+gives $M\le2(N+1)\|b\|R^N$. Therefore for every prescribed radius
+$P\ge1$ one can first fix $R$ so large that the error is at most
+$\|b\||z|^{N+1}/P$ throughout that disk, and then fix the depth.
+The constant coefficient ensures $\|b\|\ge 1/(2K)$.
+[Normalizing by $\|b\|$](MandelbrotArea/RimReturnExteriorPacket.lean)
+would give transfer packets of unbounded radius with fixed order,
+contradicting [`Packet.bounded`](MandelbrotArea/QuadTaylorTraces.lean).
+Thus [`Sweep.exclude`](MandelbrotArea/RimReturnExteriorExclude.lean)
+holds for every analytic regular part as above.
+
+### Continuing a parameter inverse using only positions
+
+Return to `ExteriorLift`. For $s_n=D_nP_n$ and
+$x_i=\log |P_i/P_n|$, [`bounds`](MandelbrotArea/RimReturnExteriorVelocity.lean)
+gives $s_n'\ne0$ and, for every fixed $\delta>0$ at sufficient depth,
+$$
+ \left|\frac{P_i'}{P_i}-\frac{P_n'}{P_n}\right|
+   \le\delta x_i\left|\frac{s_n'}{s_n}\right| \quad (i<n).
+$$
+As in [the transfer comparison](TransferEstimate.md), subtract
+a multiple of the simple-pole test for the difference of velocities
+to cancel the parameter pole. [`compare`](MandelbrotArea/RimReturnExteriorCompare.lean)
+now invokes `Sweep.exclude`. No estimate for $s_i'$ at earlier
+times is needed.
+
+For fixed $0<\rho<1$, on a partial inverse
+$s_n(g(w))=(1+w)s_n(c)$, allow only
+$|x_i(g(w))-x_i(c)|\le x_i(c)/2$. With
+$\delta=(1-\rho)/8$ the [speed estimate](MandelbrotArea/RimReturnExteriorSpeed.lean)
+improves this factor to $1/4$. The smaller closed region is compact
+and the inverse has no critical point there.
+[Continuation](MandelbrotArea/RimReturnExteriorInverse.lean) gives
+the [full relative disk](MandelbrotArea/RimReturnExteriorBranch.lean).
+The existing [attracting patch](MandelbrotArea/QuadTrackPatch.lean)
+and [score bound](MandelbrotArea/QuadTrackRadius.lean) finish the proof.
+
+The unresolved case includes critical orbits whose bounded terminal
+derivative visits all eventually have an earlier point of comparable
+or smaller modulus. Infinite renormalizability alone has not been
+shown here to imply `Ample c`.
+
+
+### Counting visits with unbounded terminal derivatives
+
+In `ExteriorLift.Free` the [relative disk](MandelbrotArea/RimReturnExteriorHop.lean)
+preserves any prescribed finite depth after increasing the initial threshold.
+A [finite chain](MandelbrotArea/RimReturnExteriorWalk.lean)
+of these disks around the origin continues the center inverse to
+[any prescribed radius](MandelbrotArea/RimReturnExteriorFull.lean).
+In particular [`isolate`](MandelbrotArea/RimReturnExteriorIsolate.lean)
+proves that for each $A\ge1,T>0$ all sufficiently deep returns of
+terminal derivative $E_n=|D_{n+1}|\le A$ give a closest center
+with period exactly $n+1$, parameter gain greater than $T$ and
+score at most $4E_n^2$. The returned center also has a shape window
+of radius at least $T$ in conformal units.
+
+Taking the maximum of the finitely many required thresholds up to
+$\lceil E_n\rceil$ supplies [a universal nondecreasing function](MandelbrotArea/RimReturnExteriorGrowth.lean)
+$\Lambda$ of $E_n$. [`Depth.frequency` and `Depth.sequence`](MandelbrotArea/RimReturnExteriorFrequency.lean)
+now give `Ample c` for $c$ outside the attracting locus if, for some
+$K>0$ and every sufficiently large $N$, there are at least $N$
+distinct $n>0$ with
+$$
+ E_n^2\le KN,\qquad
+ \min_{i<n}|P_i|\ge\Lambda(E_n)|P_n|.
+$$
+In particular, it suffices to have a sequence of such deep returns with
+$E_{n_j}^2=O(j+1)$. Neither the existence of these returns for general
+infinitely renormalizable parameters nor an effective upper bound for
+$\Lambda$ is established here.
+
 ## Other inverse estimates
 
 The following sections retain the earlier estimates. Those assuming

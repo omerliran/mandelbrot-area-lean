@@ -60,6 +60,136 @@ two terms are about $1.50782265774$. This is the value of the displayed
 finite part alone. There is no estimate on the sign or size of the full
 correction here.
 
+### A finite candidate for the full sum and a falsifiable test
+
+The following is a **conjecture based on numerical screening**.
+Let $v=\pi^4/90$, $a=\zeta(3)$ and
+$C=3\pi/8+\pi(a-1)/(2(2v-a))$. The proposed expression is
+$$
+ \mathcal R_*=-2\left(C-\frac{2}{1625}\right).
+$$
+[Candidate.Swarm.valid and form_value](MandelbrotArea/RadialSumCandidateForm.lean)
+verify the finite expression in a local copy of the `ClosedForm` grammar
+of [the swarm](swarm/goals.json). The zeta argument is $3$ and every
+division is nonsingular. [Candidate.criterion](MandelbrotArea/RadialSumCandidate.lean)
+reduces equality to the following **unproved** identity
+$$
+ \sum_V E_V=-\frac{2(2v-a)}{1625v}.
+$$
+[The target value](MandelbrotArea/RadialSumCandidateBalance.lean)
+lies strictly between $-0.0010946134949832023174$ and
+$-0.0010946134949832023172$. The [area of the candidate](MandelbrotArea/RadialSumCandidate.lean)
+lies strictly between $1.50659188851285416872$ and
+$1.50659188851285416879$. These enclosures use
+[exact rational tail bounds on $\zeta(3)$](MandelbrotArea/RadialSumCandidateApery.lean).
+The reciprocals of $n$ inserted into
+$$
+ P(t)=t^2/2+t^3/2+t^4/4-t^6/12+t^8/12-3t^{10}/20,\quad
+ Q(t)=P(t)+5t^{12}/12
+$$
+give lower and upper telescoping sums for $1/n^3$ from $n=48$ onwards.
+
+The input window $[1.5065918848,1.5065918956]$ comes from
+[the statistical estimate used in the endpoint search](AtOne.md).
+It concerns $|M|$. Using it for $\lvert H\rvert$ is an additional heuristic, and
+even for $|M|$ the interval is not a rigorous enclosure. Subtracting the
+endpoints from $C$ and looking for the simplest rational in the resulting
+interval gives $2/1625$. [Candidate.unique_shift and sharp](MandelbrotArea/RadialSumCandidateTest.lean)
+prove that this is the only rational shift from $C$ with denominator
+at most $86937$ fitting the window. The next shift $107/86938$ fits too.
+For the uniqueness test, the interval lies strictly between
+$105/85313$ and $203/164937$, each a Farey neighbour of $2/1625$.
+
+Lean verifies the following lower bounds for the denominator of each
+rational quantity **conditional on $\lvert H\rvert$ lying in the test window**.
+They follow from [Farey spacing](MandelbrotArea/RadialSumCandidateFarey.lean),
+[the affine enclosure](MandelbrotArea/RadialSumCandidateTest.lean) and
+[the undiscounted correction test](MandelbrotArea/RadialSumCandidateBalance.lean).
+
+| Quantity hypothesized rational | Denominator at least |
+| --- | ---: |
+| $\lvert H\rvert$ | 10164 |
+| $\lvert H\rvert/\pi$ | 17395 |
+| $(C-\lvert H\rvert)/\pi$ | 22973 |
+| $-\sum_V E_V$ | 14617 |
+| $-\sum_V E_V/\pi$ | 45921 |
+
+This screens a few simple alternatives. The rational fit can be accidental.
+There is no proof of rationality of the affine shift or of the proposed
+value of the unweighted sum.
+
+### A competing candidate from the odd-order contacts
+
+The same window admits a **different** finite expression
+$$
+ \mathcal R_{\rm odd}=-2 A_{\rm odd},\qquad
+ A_{\rm odd}=C-\frac{\pi(14a-15v)}{1575(2v-a)}.
+$$
+Here $a=\zeta(3)$, $v=\zeta(4)$ as above.
+[Candidate.Parity.valid, form_value and form_criterion](MandelbrotArea/RadialSumCandidateOdd.lean)
+verify its syntax and nonsingularity. They also identify the **unproved**
+equation that would be necessary and sufficient
+$$
+ \sum_V E_V=-\frac{\pi}{105}
+ \sum_{\substack{w\text{ a nontrivial root of unity}\\ q(w)\text{ odd}}}
+ \frac{1}{q(w)^4}
+ = -\frac{\pi(14a-15v)}{1575v}.
+$$
+The last equality uses [odd_total](MandelbrotArea/RadialSumCandidateOddWeights.lean).
+The candidate area is between $1.50659188834064110425$ and
+$1.50659188834064110433$. The two proposed areas differ by more than
+$1.7221\cdot10^{-10}$, as [distinct and incompatible](MandelbrotArea/RadialSumCandidateOdd.lean)
+show. The statistical estimate cannot resolve this difference.
+
+A search across 2210 choices of weights, scales and order restrictions
+suggested testing the following infinite family. For $d,m$ integers,
+$d\ge2$, $m\ge1$, drop the orders divisible by $d$ and take
+$$
+ K_d=\sum_{d\nmid q(w)} q(w)^{-4},\qquad
+ A(d,m)=C-\frac{\pi v K_d}{m(2v-a)} .
+$$
+The sum again uses distinct nontrivial roots of unity.
+[Candidate.Parity.fits_iff](MandelbrotArea/RadialSumCandidateOddFamily.lean)
+proves unconditionally that $A(d,m)$ is in the test window **if and only if**
+$d=2,m=105$. To check all the composite moduli as well, put
+$P(1)=1$, $P(pd)=P(d)\,p^3$ if $p\mid d$, and
+$P(pd)=P(d)(p^3+p^2+p+1)$ otherwise for $p$ prime.
+[The power covering of the circle](MandelbrotArea/RadialSumCandidateOddCover.lean)
+and [finite_filter](MandelbrotArea/RadialSumCandidateOddCosts.lean)
+give $K_d=a/v-1-a/(vP(d))$. In particular $P(d)\ge d^3$.
+For $d\ge19$, matching the window would force $317<m<318$.
+The small moduli can be tested by exact integer arithmetic.
+
+The fit was selected after a numerical search. No geometric argument
+currently implies that any such pair $(d,m)$ works. The incompatible
+fits in two different families are evidence of the limits of numerical
+recognition at this precision.
+
+### Geometric and period-by-period tests for the odd candidate
+
+Write $U_2$ for the period-two disk. Keep only contacts of $U_2$ of
+even order that is not a power of two. For each attached child $V$ at
+such a contact $w$, take its tangent disk area
+$\pi|g'_V(1)|^2=\pi/(16q(w)^4)$, and apply the affine doubling factors
+$16^{-i}$ for every $i\ge0$. [mixed_total, core_total, repeated_total and
+repeated_iff](MandelbrotArea/RadialSumCandidateOddDyadic.lean)
+show that these products sum to $\pi K_2/210$. The odd candidate would
+hold if and only if twice this positive quantity cancels the entire
+signed nonlinear correction.
+
+There is an obstruction to deriving this value one period at a time.
+Define $P_{d,m}(q)=-\pi\varphi(q)/(m q^4)$ for $q>1$ with $d\nmid q$,
+and zero otherwise. Write $E_q$ for the sum of the corrections over
+period $q$. [profile_total and no_profile](MandelbrotArea/RadialSumCandidateOddProfile.lean)
+prove $\sum_q P_{d,m}(q)=-\pi K_d/m$ and $E_3\ne P_{d,m}(3)$ for every
+$d,m$ in the family. In particular $D_q=E_q-P_{2,105}(q)$ satisfies
+$$
+ -0.000896459900915072925 < D_3 < -0.000896459900915072917.
+$$
+By `criterion_profile` and `tail_iff` in the same file, the conjecture is
+equivalent to $\sum_{q\ge4}D_q=-D_3$. The mismatch at period three
+leaves open the possibility of cancellation by the later periods.
+
 ### Why the zeta values occur
 
 Over nontrivial roots of unity write $q(w)=\operatorname{ord}(w)$ and
@@ -136,6 +266,190 @@ $$
 $$
 The [numerical cross-check for $A_3$](AtOne.md) gives $C_3\approx1.50598403351$.
 No conclusion about the total sign of the corrections follows from $E_3<0$.
+
+### An independent arithmetic test from period four onward
+
+[Candidate.Cubic.bounds](MandelbrotArea/RadialSumCandidateCubicBounds.lean)
+uses integer recurrences and exact inequalities to certify
+$$
+ 0.0565424181276813819355<A_3<0.0565424181276813819425.
+$$
+This removes uncertainty in the first nonlinear term on the scale used
+to test $\mathcal R_*$. Write $T=\sum_{p\ge4} E_p$. Then
+[Candidate.Cubic.later_iff](MandelbrotArea/RadialSumCandidateCubicBounds.lean)
+gives the exact remaining requirement
+$$
+ T=-\frac{2(2v-a)}{1625v}-E_3.
+$$
+The right side is in $(0.0005406101104797349708,0.0005406101104797349783)$.
+[Candidate.Cubic.remaining and the tests](MandelbrotArea/RadialSumCandidateCubicTests.lean)
+also show that **if the conjecture holds**, the denominator of $T$
+if rational is at least $40953553348$. The lower bounds for $T/\pi$
+and for $T/(-E_3)$ if rational are $19549609717$ and $497479834$.
+The empirical window alone would only require
+$0.00054060680<T<0.00054061642$. Neither hypothesis has been established.
+
+Here is the recurrence. For each label put $u=3a_{\rm label}+2$,
+so $u^3+15u=11$. Write $U(0)=u$, $V=U^2+10$ and
+$U^3+15U=11-621z/184$ for the original multiplier $z$ near zero.
+The inverse chart is $(U-V)/9-2/3$.
+[The differential equations](MandelbrotArea/RadialSumCandidateCubic.lean)
+for these two functions $f=U,V$ are
+$$
+ (184^2-22\cdot184z+621z^2)f''
+    =(11\cdot184-621z)f'+k f,\qquad k=69,276
+$$
+respectively. For either function, set $d_n=3\cdot184^n n![z^n]f$.
+[The coefficient identity](MandelbrotArea/RadialSumCandidateJacobi.lean) gives
+$$
+ d_{n+2}=11(2n+1)d_{n+1}+(k-621n^2)d_n .
+$$
+For $U$ the initial pair is $3u,-11u-10(u^2+10)$, and for $V$ it is
+$3(u^2+10),100u-22(u^2+10)$. Write their difference at order $n$
+as $\beta u+\gamma(u^2+10)$ with integer $\beta,\gamma$.
+If $t$ is the real root of $t^3+15t=11$, then
+[the sum over all labels](MandelbrotArea/RadialSumCandidateCubicGram.lean)
+is
+$$
+ \sum_u\lvert \beta u+\gamma(u^2+10)\rvert^2
+   =(3\beta^2+15\gamma^2)(t^2+10)+(33\gamma^2-30\beta\gamma)t .
+$$
+Multiply by $n\pi/(27\cdot184^n n!)^2$ for the term of order $n\ge1$.
+[The integer certificate](MandelbrotArea/RadialSumCandidateCubicMass.lean)
+evaluates the first 18 orders together, leaving a tail at most
+$\pi(16/225)^{18}$ by [Label.certified](MandelbrotArea/CubicTail.lean).
+
+### Obstruction at the first nontrivial doubling of the period-two disk
+
+In the Lean namespace `Candidate.Four`,
+[balance](MandelbrotArea/RadialSumCandidateFourIncoming.lean)
+gives $E_4=A_4-\pi/128$. The two primitive fourth roots contribute
+$\pi/256$ together through the first chart. The contact of order
+two on the period-two disk transmits the same $\pi/256$.
+The [enclosure](MandelbrotArea/RadialSumCandidateFourArea.lean)
+and [signed tests](MandelbrotArea/RadialSumCandidateFourTest.lean)
+prove
+$$
+ A_4\le 0.0077039748\,\pi,\qquad
+ E_4\le -0.0001085252\,\pi < -0.00034094197104936.
+$$
+Hence every odd-order model misses this even period, where it
+predicts zero. The following are **necessary** consequences.
+
+| Hypothesis | Consequence |
+| --- | --- |
+| First proposed exact sum | $\sum_{p\ge5} E_p>0.00088155208152909$ |
+| Odd-order proposed exact sum | $\sum_{p\ge5} D_p>0.00123740187196443$ |
+| $\lvert H\rvert$ in the statistical window | $\sum_{p\ge5} E_p>0.00088154877$ |
+
+For the area bound the [cycle equation](MandelbrotArea/RadialSumCandidateFourEquation.lean)
+implies that any parameter $c$ of this period and multiplier $z$ satisfies
+$$
+ c^6+3c^5+3c^4+3c^3+2c^2+1+
+ \frac{z(c^4+c^3-c^2-3)}{16}+\frac{z^2(3-c^2)}{256}-\frac{z^3}{4096}=0 .
+$$
+Write the left side as $F(c,z)$. Take four rational quadratic
+approximations $h(z)=c_0+uz+vz^2$ from
+[Boxes](MandelbrotArea/RadialSumCandidateFourBoxes.lean)
+and two of their conjugations, counting four explicit charts and
+the two reflections. [Taylor expansion](MandelbrotArea/RadialSumCandidateFourJet.lean),
+[error control](MandelbrotArea/RadialSumCandidateFourControl.lean) and
+[rational inequalities](MandelbrotArea/RadialSumCandidateFourCertify.lean)
+prove for each a uniform bound
+$2|F(h(z)+t,z)-a_1 t|<|a_1|r$ on $|t|\le r$, $|z|\le1$ with
+$a_1=F_c(c_0,0)$. By [maximum modulus and the shift bound](MandelbrotArea/RadialSumCandidateFourDisk.lean)
+there is a root within $r$ of $h(z)$, hence in a fixed disk centered at
+$c_0+\bar v u/\bar u$ with radius at most $r+\sqrt{|u|^2+4|v|^2}$.
+The [disks are disjoint](MandelbrotArea/RadialSumCandidateFourSeparation.lean).
+The [degree count](MandelbrotArea/RadialSumCandidateFourPolynomial.lean)
+therefore covers every possible parameter. Their radii are bounded
+by $0.04503,0.00652,0.05969,0.00081,0.04503,0.00652$ in that order.
+
+### A sign change among the odd primes
+
+[Five.area, Five.positive and odd_primes](MandelbrotArea/RadialSumCandidateOrbitSign.lean)
+show that
+$$
+ A_5\ge0.00413094\,\pi,\qquad E_5>0.00041136 .
+$$
+Since $E_3<0$, no **real** multiple of any nonnegative weight can
+recover $E_p$ separately at every odd prime. In particular, this
+obstruction to the contact filter holds with arbitrary real scaling.
+The odd conjecture would need both signs of the discrepancies already
+visible in `odd_profile_flip`, with $D_3,D_4<0<D_5$.
+
+The [finite certificate](MandelbrotArea/RadialSumCandidateOrbitFive.lean)
+uses four period-five centers, two in the upper half-plane and their
+reflections. The [enclosure induction](MandelbrotArea/RadialSumCandidateOrbitStep.lean)
+propagates the critical orbit and its parameter and dynamical derivatives
+on disks of radius $10^{-7}$. It controls the error of the affine approximation
+to the return equation, hence proves existence of an exact root in each disk.
+If $x_0=c$, $x_{n+1}=x_n^2+c$, then at a center of period $n+1$ the
+multiplier derivative has magnitude
+$M=|2(\prod_{j<n}2x_j)\,\partial_c x_n|$.
+[Certified.component and lower](MandelbrotArea/RadialSumCandidateOrbitMass.lean)
+use the first nonconstant coefficient of the inverse map to give
+the corresponding component area at least $\pi/M^2$.
+For the two upper-half-plane centers the certified upper bounds on
+$M$ are $25.78008$ and $42.22626$. The sum over these four centers
+already exceeds $\pi/250$, the affine prediction for all of period five.
+
+### Obstruction after summing every odd period
+
+Even cancellation among all odd periods is insufficient to explain the
+proposed odd contact value. Put
+$$
+ U=\sum_{\substack{p>1\\p\ \mathrm{odd}}} A_p,\qquad
+ K=\frac{14a-15v}{15v},\qquad
+ B=\frac{(7/8)a-1}{2(15/16)v}.
+$$
+The [odd slope sum](MandelbrotArea/RadialSumCandidateOddSlopes.lean)
+and [odd_balances](MandelbrotArea/RadialSumCandidateOddSplit.lean)
+give the exact identity
+$$
+ S_{\rm odd}:=\sum_{p\ \mathrm{odd}} E_p=(1-K)U-\pi B .
+$$
+An incoming contact has odd period precisely when both its parent period
+and its order are odd. The main cardioid transmits $\pi B$, and the
+other odd parents transmit $KU$.
+
+[Candidate.Parity.odd_lower, odd_gap and discrepancy_odd](MandelbrotArea/RadialSumCandidateOddGlobal.lean)
+prove the following strict inequalities unconditionally.
+$$
+ U>0.08236713946622,\qquad
+ S_{\rm odd}>-0.00083613361127,\qquad
+ \sum_{p\ \mathrm{odd}}D_p=S_{\rm odd}+\pi K/105>0.00025848003687.
+$$
+Thus the proposed value $-\pi K/105$ cannot equal the correction at
+all odd periods combined. It could still equal the **whole** correction.
+By `even_if_odd` this would require
+$\sum_{p\ \mathrm{even}}E_p<-0.00025848003687$.
+By `even_if_fits`, merely assuming $\lvert H\rvert$ lies in the numerical
+test window already forces the even sum below $-0.00025847357872$.
+
+The bound on $U$ adds the cubic area to first-coefficient estimates
+for 150 conjugate pairs of centers of odd periods from 5 through 35.
+[The integer sample](MandelbrotArea/RadialSumCandidateGridSample.lean)
+provides approximations only. Lean checks all orbit and derivative
+inequalities and the total by kernel reduction. No floating-point
+estimates enter this check.
+
+* [Integer operations](MandelbrotArea/RadialSumCandidateGridCore.lean)
+  and [rounding](MandelbrotArea/RadialSumCandidateGridRound.lean)
+  use Gaussian coordinates in units of $1/L$ with
+  $J=2^{10h+48}$, $L=2^{64}J^2$, $h=40$. The error in one product
+  is at most $1/(2J^2)$.
+* [Growth](MandelbrotArea/RadialSumCandidateGridGrowth.lean) and
+  [the induction](MandelbrotArea/RadialSumCandidateGridState.lean)
+  control the critical value, parameter derivative and dynamical
+  derivative on each parameter disk of radius $1/J$. The error of
+  the affine approximation at stage $n$ is at most $64^n/J^2$.
+* [Witnesses](MandelbrotArea/RadialSumCandidateGridFinal.lean)
+  supply exact centers of the claimed periods and upper bounds on
+  their multiplier derivatives. [Sorted separation](MandelbrotArea/RadialSumCandidateGridSorted.lean)
+  keeps the components distinct using disjoint intervals of real parts
+  and the signs of the imaginary parts. The resulting contribution is
+  at least $2\pi\cdot4110132055/10^{12}$ in addition to $A_3$.
 
 ### Every pair of Taylor orders
 
@@ -1723,6 +2037,66 @@ give $B_\ell$ by integrating up to $u$ and then from $u$ to $\pi$.
 For $r\le1/4$ every higher period contributes zero by disjointness
 from the main component. The theorem `remainder` keeps the exact
 sum starting at period three on the full half-line.
+
+### Recovering the actual Cauchy jump on the whole segment
+
+There is a way to take the integrated jump without assuming that
+a neighborhood of the ray is free of complex support. Use $m\ge0$,
+$\delta=(m+1)^{-1}$ and $c_t=t/2+im$ for $t\ge0$. Define
+$$
+ B_{t,m}(F)=\frac{1}{\pi\delta}
+ \int_{|c_t|^2\le |z|^2<|c_t|^2+\delta} z F(c_t+z)\,dA(z),
+ \qquad
+ J_{t,m}(F)=B_{t,m}(F)-B_{0,m}(F).
+$$
+[TracePair.Cut.Tube.inversion](MandelbrotArea/RadialSumCutTubeLimit.lean)
+applies to every finite complex distribution of bounded support.
+Specifically for a measurable bounded $X$ and an integrable measurable
+density $D$ on a $\sigma$-finite space, put
+$F(b)=\int D(w)/(b-X(w))\,d\mu(w)$. Then
+$$
+ \lim_{m\to\infty} J_{t,m}(F)
+   =\int D(w)\mathbf1_{X(w)\in(0,t]}\,d\mu(w).
+$$
+The interval is on the **real** axis and includes its right endpoint.
+The integral defining $B$ is implemented as a difference of two
+disk integrals. Their values are unchanged by modifications of
+$F$ on any set of planar measure zero.
+
+For one pole at $X$, let $v_t=2m\Im X+t\Re X-|X|^2$.
+The [disk calculation](MandelbrotArea/RadialSumCutTubePotential.lean)
+gives $B_{t,m}((\,\cdot-X)^{-1})=((v_t+\delta)_+-(v_t)_+)/\delta$.
+This belongs to $[0,1]$. The two steps agree eventually for every
+nonreal $X$. For real $X$ their difference is eventually the desired
+[interval indicator](MandelbrotArea/RadialSumCutTubeWindow.lean).
+[Absolute integrability](MandelbrotArea/RadialSumCutTubeSwap.lean)
+on each product with a disk permits Fubini, followed by dominated
+convergence.
+
+For prime $q$ put
+$$
+ \Theta_{q,N}(b)=\frac{30q^2}{\pi^2}
+     \sum_{\substack{n<N\\ q\mid n}}
+       \widetilde G_n((b-X)^{-1};a_q,1).
+$$
+[The angular averages](MandelbrotArea/RadialSumCutTubeMeans.lean)
+include the continuous centering term. By
+[finite, sieve and unweighted](MandelbrotArea/RadialSumCutTubeSieve.lean)
+$$
+ \boxed{\displaystyle
+ \sum_{|w|=1}R(w)
+   =\lim_{q\to\infty,\ q\ \mathrm{prime}}\lim_{N\to\infty}
+     \lim_{m\to\infty}J_{4,m}(\Theta_{q,N}).}
+$$
+For each fixed $N$ the inner limit replaces $(b-X)^{-1}$ by $I(X)$
+in the same finite sum. The resulting sum over $n$ converges absolutely.
+The truncated resolvents themselves [converge](MandelbrotArea/RadialSumCutTubeRegions.lean)
+to $\Theta_q$ for $|b|<b_0$ and for $b=q^2/z$ with $z\ne0$
+in the region `Deform.Wide q z`.
+Interchanging the $m,N$ limits in the region of complex support
+would need additional estimates. This inversion identifies the full
+integrated jump in the indicated order of limits. Its finite evaluation
+remains open.
 
 ### A single critical orbit calculation with finite polynomial tests
 

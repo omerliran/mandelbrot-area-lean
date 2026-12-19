@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.QuadHighPower
+import MandelbrotArea.RadialSumCandidateGridAdaptivePropagation
+import MandelbrotArea.RadialSumCandidateOddGlobal
+import MandelbrotArea.RadialSumCandidateOrbitQuadratic
+import MandelbrotArea.RadialSumCandidateOrbitSign
+import MandelbrotArea.RadialSumCutWholeJacobian
+import MandelbrotArea.RimReturnChartWeight
+import MandelbrotArea.RimReturnExteriorFrequency
+import MandelbrotArea.RimReturnGapNearRegular
+import MandelbrotArea.RimReturnTimingCoverage
+import MandelbrotArea.SurgeryFlightResponseDual
 import MandelbrotArea.RadialSumCutArcContact
 import MandelbrotArea.QuadMomentSubpower
 import MandelbrotArea.QuadFlightSample
@@ -213,6 +224,70 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.Flight.Jet.exclude
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.control
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.bounds
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.exact_period
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.coverage
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.small
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.vanishing
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.floor
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.power
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.bounds
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.exact_period
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.threshold
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.coverage
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.shallow
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.Free.isolate
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.Free.depth
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.Free.Depth.frequency
+#check Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.Free.Depth.sequence
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.NearlyNeutral.gain_cover
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.NearlyNeutral.regular
+#check Periods.Ramified.Landing.FullPull.Timing.fast
+#check Periods.Ramified.Landing.FullPull.Timing.coverage
+#check Periods.Ramified.Landing.FullPull.Exterior.uniform
+#check Periods.Ramified.Landing.FullPull.Exterior.extended
+#check Periods.Ramified.Landing.FullPull.Exterior.Sweep.sweep
+#check Periods.Ramified.Landing.FullPull.Exterior.Sweep.shell
+#check Periods.Ramified.Landing.FullPull.Exterior.Sweep.exclude
+#check Periods.Surgery.VariableDisk.block
+#check Periods.Surgery.VariableDisk.descent
+#check Periods.Surgery.VariableDisk.low_gate
+#check Periods.Surgery.VariableDisk.fast_gate
+#check Periods.Surgery.TerminalPacking.distance
+#check Periods.Surgery.TerminalPacking.visits
+#check Periods.Surgery.TerminalPacking.energy
+#check Periods.Surgery.TerminalPacking.exact_period
+#check Periods.Surgery.TerminalPacking.coverage
+#check Periods.Surgery.TerminalPacking.low_coverage
+#check Periods.Surgery.TerminalPacking.shielded_energy
+#check Periods.Surgery.TerminalPacking.shielded_tail
+#check Periods.Surgery.MassClock.coverage
+#check Periods.Surgery.FlightPressure.saturate
+#check Periods.Surgery.FlightPressure.coefficients
+#check Periods.Surgery.FlightPressure.Chart.Return.vanish
+#check Periods.Surgery.FlightPressure.Chart.dispatch_disk
+#check Periods.Surgery.FlightResponse.dual
+#check Periods.RadialSum.Candidate.value
+#check Periods.RadialSum.Candidate.area_bounds
+#check Periods.RadialSum.Candidate.criterion
+#check Periods.RadialSum.Candidate.unique_shift
+#check Periods.RadialSum.Candidate.Swarm.valid
+#check Periods.RadialSum.Candidate.Swarm.form_value
+#check Periods.RadialSum.Candidate.Parity.valid
+#check Periods.RadialSum.Candidate.Parity.form_criterion
+#check Periods.RadialSum.Candidate.Parity.fits_iff
+#check Periods.RadialSum.Candidate.Parity.incompatible
+#check Periods.RadialSum.Candidate.Parity.no_profile
+#check Periods.RadialSum.Candidate.Parity.no_odd_sum
+#check Periods.RadialSum.Candidate.Parity.discrepancy_odd
+#check Periods.RadialSum.Candidate.Parity.even_if_shift
+#check Periods.RadialSum.Candidate.Orbit.Five.changes
+#check Periods.RadialSum.Candidate.Orbit.Quadratic.area
+#check Periods.RadialSum.Candidate.Grid.Adaptive.squared
+#check Periods.RadialSum.TracePair.Cut.Tube.unweighted
+#check Periods.RadialSum.TracePair.Cut.Whole.energy
 #check Periods.RadialSum.TracePair.Cut.ArcArea.initial
 #check Periods.RadialSum.TracePair.Cut.ArcArea.remainder
 #check Periods.RadialSum.TracePair.Cut.ArcArea.first
@@ -1214,6 +1289,70 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.Flight.Jet.exclude
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.control
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.bounds
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.exact_period
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.coverage
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.small
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.vanishing
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.floor
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.power
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.bounds
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.exact_period
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.threshold
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.coverage
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.shallow
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.Free.isolate
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.Free.depth
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.Free.Depth.frequency
+#print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.ExteriorLift.Free.Depth.sequence
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.NearlyNeutral.gain_cover
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.NearlyNeutral.regular
+#print axioms Periods.Ramified.Landing.FullPull.Timing.fast
+#print axioms Periods.Ramified.Landing.FullPull.Timing.coverage
+#print axioms Periods.Ramified.Landing.FullPull.Exterior.uniform
+#print axioms Periods.Ramified.Landing.FullPull.Exterior.extended
+#print axioms Periods.Ramified.Landing.FullPull.Exterior.Sweep.sweep
+#print axioms Periods.Ramified.Landing.FullPull.Exterior.Sweep.shell
+#print axioms Periods.Ramified.Landing.FullPull.Exterior.Sweep.exclude
+#print axioms Periods.Surgery.VariableDisk.block
+#print axioms Periods.Surgery.VariableDisk.descent
+#print axioms Periods.Surgery.VariableDisk.low_gate
+#print axioms Periods.Surgery.VariableDisk.fast_gate
+#print axioms Periods.Surgery.TerminalPacking.distance
+#print axioms Periods.Surgery.TerminalPacking.visits
+#print axioms Periods.Surgery.TerminalPacking.energy
+#print axioms Periods.Surgery.TerminalPacking.exact_period
+#print axioms Periods.Surgery.TerminalPacking.coverage
+#print axioms Periods.Surgery.TerminalPacking.low_coverage
+#print axioms Periods.Surgery.TerminalPacking.shielded_energy
+#print axioms Periods.Surgery.TerminalPacking.shielded_tail
+#print axioms Periods.Surgery.MassClock.coverage
+#print axioms Periods.Surgery.FlightPressure.saturate
+#print axioms Periods.Surgery.FlightPressure.coefficients
+#print axioms Periods.Surgery.FlightPressure.Chart.Return.vanish
+#print axioms Periods.Surgery.FlightPressure.Chart.dispatch_disk
+#print axioms Periods.Surgery.FlightResponse.dual
+#print axioms Periods.RadialSum.Candidate.value
+#print axioms Periods.RadialSum.Candidate.area_bounds
+#print axioms Periods.RadialSum.Candidate.criterion
+#print axioms Periods.RadialSum.Candidate.unique_shift
+#print axioms Periods.RadialSum.Candidate.Swarm.valid
+#print axioms Periods.RadialSum.Candidate.Swarm.form_value
+#print axioms Periods.RadialSum.Candidate.Parity.valid
+#print axioms Periods.RadialSum.Candidate.Parity.form_criterion
+#print axioms Periods.RadialSum.Candidate.Parity.fits_iff
+#print axioms Periods.RadialSum.Candidate.Parity.incompatible
+#print axioms Periods.RadialSum.Candidate.Parity.no_profile
+#print axioms Periods.RadialSum.Candidate.Parity.no_odd_sum
+#print axioms Periods.RadialSum.Candidate.Parity.discrepancy_odd
+#print axioms Periods.RadialSum.Candidate.Parity.even_if_shift
+#print axioms Periods.RadialSum.Candidate.Orbit.Five.changes
+#print axioms Periods.RadialSum.Candidate.Orbit.Quadratic.area
+#print axioms Periods.RadialSum.Candidate.Grid.Adaptive.squared
+#print axioms Periods.RadialSum.TracePair.Cut.Tube.unweighted
+#print axioms Periods.RadialSum.TracePair.Cut.Whole.energy
 #print axioms Periods.RadialSum.TracePair.Cut.ArcArea.initial
 #print axioms Periods.RadialSum.TracePair.Cut.ArcArea.remainder
 #print axioms Periods.RadialSum.TracePair.Cut.ArcArea.first

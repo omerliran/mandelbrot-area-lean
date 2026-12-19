@@ -33,10 +33,13 @@ import MandelbrotArea.PushObstruction
 import MandelbrotArea.PushRealCoverage
 import MandelbrotArea.PushRealPolynomial
 import MandelbrotArea.PushRingPowers
-import MandelbrotArea.QuadFlightSample
-import MandelbrotArea.QuadMomentSubpower
+import MandelbrotArea.QuadHighPower
 import MandelbrotArea.QuarticEquation
-import MandelbrotArea.RadialSumCutArcContact
+import MandelbrotArea.RadialSumCandidateGridAdaptivePropagation
+import MandelbrotArea.RadialSumCandidateOddGlobal
+import MandelbrotArea.RadialSumCandidateOrbitQuadratic
+import MandelbrotArea.RadialSumCandidateOrbitSign
+import MandelbrotArea.RadialSumCutWholeJacobian
 import MandelbrotArea.RadicalLength
 import MandelbrotArea.RealAnyGap
 import MandelbrotArea.RealFixedGap
@@ -50,10 +53,13 @@ import MandelbrotArea.RescaleAbsoluteVisits
 import MandelbrotArea.RescaleRootTime
 import MandelbrotArea.RescaleSuffixTubeWindow
 import MandelbrotArea.RescaleWeightedWindow
-import MandelbrotArea.RimReturnGapNearTest
+import MandelbrotArea.RimReturnChartWeight
+import MandelbrotArea.RimReturnExteriorFrequency
+import MandelbrotArea.RimReturnGapNearRegular
 import MandelbrotArea.RimReturnGapPowerArcWide
 import MandelbrotArea.RimReturnGapPowerDiaTest
 import MandelbrotArea.RimReturnStop
+import MandelbrotArea.RimReturnTimingCoverage
 import MandelbrotArea.SatelliteBudget
 import MandelbrotArea.SingleDifferential
 import MandelbrotArea.SingleScale
@@ -61,7 +67,7 @@ import MandelbrotArea.SmallReturn
 import MandelbrotArea.SparseRuns
 import MandelbrotArea.SquareRadial
 import MandelbrotArea.SummableLevels
-import MandelbrotArea.SurgeryVariableDiskCrowd
+import MandelbrotArea.SurgeryFlightResponseDual
 import MandelbrotArea.TargetDensity
 import MandelbrotArea.TerminalCoverage
 import MandelbrotArea.ThirdBoundary
@@ -92,5 +98,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 4536 do throwError "Expected 4536 project modules, checked {found}"
+  unless found == 4831 do throwError "Expected 4831 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

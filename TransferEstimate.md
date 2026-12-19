@@ -528,3 +528,64 @@ $|y-(1+s_n z^2)|\le\varepsilon |s_n|\,|z|^2$ and
 $|w-2s_n z|\le2\varepsilon |s_n z|$.
 It suffices to have depth $1000T$ for $T\ge1$ with
 $K(|x|+r)^2<T$ and $3K(|x|+r)^2\le\varepsilon T$.
+
+## Removing the earlier derivative condition
+
+For a parameter without an attracting cycle, write $u=P_n$ and
+$E_i=|D_{i+1}|$. The strongest current form in this direction is
+[ExteriorLift.exact_period](MandelbrotArea/RimReturnExteriorCoverage.lean).
+For every $A\ge1$, there are $L\ge6000$ and $D>0$ such that
+$$
+ n>0,\qquad E_n\le A,\qquad L|P_n|\le |P_i|\quad(i<n)
+$$
+imply the existence of a component of period $n+1$ and score at most
+$D$. Qualifying visits infinitely often imply coverage. The remaining
+gap is that an arbitrarily small $|P_n|$ may have earlier values of
+comparable size. See the [full proof and its scope](RimReturn.md#coverage-from-deep-returns-with-no-energy-bound).
+
+### Arbitrary integer moments
+
+Use the namespace `Bands.Test.High` and set
+$$
+ M_d(n)=\sum_{i<n}\frac{|P_n/P_i|^d}{E_i},\qquad d=0,1,2,\ldots.
+$$
+Thus $M_2(n)=W_n$. [High.vanishing](MandelbrotArea/QuadHighSmall.lean)
+proves coverage if $E_n\le A$ and $M_d(n)$ gets arbitrarily small
+at arbitrarily late times, for any one fixed $d$. There is no
+prescribed rate. The [depth test](MandelbrotArea/QuadHighDepth.lean)
+uses the earlier point nearest to $P_n$. If any earlier point has
+modulus below $L|P_n|$, then
+$8(L+2)^{d+1} E_n M_d(n)\ge1$.
+
+[High.coverage](MandelbrotArea/QuadHighCoverage.lean) also suffices
+when $M_d$ stays bounded and visits of arbitrarily large depth occur
+with bounded terminal derivative. In particular, if for some fixed
+integer $N$ one has $T^N\ge n+1$ at infinitely many such visits
+of depth $T$, then
+$$
+ T^{5N}M_{5N}(n)\le \sum_{i=0}^n |D_i|^{-1}\le (n+1)^4 .
+$$
+This proves the [power test](MandelbrotArea/QuadHighPower.lean).
+
+### Why truncation works, and how to dispense with it
+
+For each fixed order, [Flight.Jet.exclude](MandelbrotArea/QuadTaylorExclude.lean)
+rules out an analytic part $H$ within $|z|^{N+1}/R$ of a degree
+$\le N$ polynomial on a sufficiently large fixed disk of radius $R$.
+It assumes the bounded transfer error, scale and pole conditions in
+that theorem, including $2K|H(0)|\ge1$. After normalization of the
+coefficient vector, a [limit argument](MandelbrotArea/QuadTaylorTraces.lean)
+would produce a nonzero polynomial. At large radius the leading
+power of order $k$ can be tested in a direction $\theta$ with
+$(s\theta)^{k+2}=-1$. The two limiting directions in the
+[whole-return estimate](#comparing-the-first-and-last-direction-through-a-whole-return)
+would then be opposite.
+
+For the orbit differentials the [double](MandelbrotArea/QuadHighDouble.lean)
+and [simple](MandelbrotArea/QuadHighSimple.lean) poles give explicit
+Taylor remainders controlled by $M_{N+1}$. Two extra powers
+[stabilize the estimates](MandelbrotArea/QuadHighMargin.lean)
+while continuing the parameter inverse. The subsequent
+[first-return proof](MandelbrotArea/RimReturnExteriorShell.lean)
+controls growth on the annulus itself. It supplies a finite order
+for the truncation without using $M_d$ at all.

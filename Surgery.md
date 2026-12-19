@@ -3735,6 +3735,535 @@ Ruling out the large counts at unbounded ratios $|P_i|/r$ remains
 open. These implications also leave the case of no sufficiently
 deep derivative records.
 
+## Counting visits in time blocks and a subquadratic coverage test
+
+[`VariableDisk.block`](MandelbrotArea/SurgeryVariableDiskBlock.lean)
+is unconditional. Assume $r>0$ and $|P_i|\ge4r$ for every
+$i+1<m$. Then in any interval of $m$ consecutive times there are
+at most $N$ visits with
+$$
+ r\le|P_i|\le3r,\qquad D\le E_i\le16D .
+$$
+Here $N$ is absolute and the derivative scale $D>0$ is arbitrary.
+For the set $I$ of such visits with $i<n$ and $m\le n$,
+[`VariableDisk.blocks`](MandelbrotArea/SurgeryVariableDiskSpan.lean)
+gives $m\,\#I\le C n$.
+
+To prove this, consider the points $P_{i+1}$, lying between
+$r^2$ and $9r^2$ from $c$. For any iterate of positive length
+less than $m$, the only possible critical value within $16r^2$
+of $c$ is $c$ itself. The
+[extension argument](MandelbrotArea/SurgeryVariableDiskDelay.lean)
+excludes near identity on a disk of fixed relative size about
+each $P_{i+1}$. Starting at the first such point in a block,
+all maps to the other points admit inverse branches over disks
+of radius $r^2/2$ about their targets and their derivatives are
+between $1/16$ and $16$. A compactness argument bounds their
+number.
+
+### When the counts suffice for an attracting component
+
+Fix $A,B>0$, $K\ge1$, and $\xi,\omega\ge0$ with $\xi+\omega<2$.
+Write $s_i=\log(|P_i|/|P_n|)$. Assume for all $i<n$ that
+$$
+ n\le B(i+1)e^{\xi s_i},\qquad 1/E_i\le A e^{\omega s_i}.
+$$
+These are [`Pace` and `Slope`](MandelbrotArea/SurgeryVariableDiskPace.lean).
+There are constants $L\ge6000$ and $D>0$, depending only on the
+displayed bounds and $K$, with the following property.
+If $c\notin\mathrm{attracting}$, $n>0$, $E_n\le K$ and
+$L|P_n|\le |P_i|$ for all $i<n$, then
+[`VariableDisk.paced_period`](MandelbrotArea/SurgeryVariableDiskPacePeriod.lean)
+produces a component $H$ of period $n+1$ with
+$\operatorname{score}(c,H)\le D$.
+
+* Apply the block count with $r=e^x|P_n|$ and $m$ the first
+  $j+1$ with $|P_j|<4r$. The first hypothesis gives a bound
+  of order $e^{\xi x}$ on the number of visits per derivative
+  interval in $x\le s_i<x+1$. The second gives a bound of order
+  $e^{(\xi+\omega)x}$ on the total inverse derivative mass there.
+  Thus [`paced_reserve`](MandelbrotArea/SurgeryVariableDiskPaceMass.lean)
+  bounds the moment with exponent $(2-\xi-\omega)/2$ and the
+  [exact period theorem](MandelbrotArea/QuadTrackCoverage.lean)
+  applies.
+* For `Low c K (n+1)` one can take $\omega=0$, $A=512K$.
+  In the absence of any derivative record condition,
+  [`Pace.cubic`](MandelbrotArea/SurgeryVariableDiskPaceCubic.lean)
+  uses the [local cubic bound](MandelbrotArea/LocalCubicReturn.lean)
+  to take $\omega=3\xi$, $A=4096(Be^{4\xi})^3$.
+* Consequently [`low_coverage` and `fast_coverage`](MandelbrotArea/SurgeryVariableDiskPaceCoverage.lean)
+  prove coverage from arbitrarily deep repeated returns satisfying
+  just the first hypothesis and either a low derivative record
+  with $\xi<2$ or a bounded terminal derivative with $\xi<1/2$.
+  The [single-factor versions](MandelbrotArea/SurgeryVariableDiskGate.lean)
+  `low_gate` and `fast_gate` remove the depth assumption when
+  $B$ is sufficiently small in terms of $K,\xi$.
+
+There is a sharper location statement for failed coverage.
+[`VariableDisk.descent`](MandelbrotArea/SurgeryVariableDiskDescent.lean)
+works for any $B,T>0$, $0\le\xi<2$. At each sufficiently late,
+sufficiently deep low derivative record there is an earlier strict
+minimum $|P_i|$ with
+$$
+ B(i+1)e^{\xi s_i}<n,\qquad
+ T\min_{\ell<n}|P_\ell|<|P_j|\quad (j<i).
+$$
+In particular the earlier minimum is a first entry into a disk
+whose radius can be chosen arbitrarily large relative to the
+previous minimum at time $n$. This does not prove the existence
+of deep low records or control the derivative at this earlier
+minimum.
+
+## Inverse derivative mass on a shared univalent disk
+
+Put $W_m=\sum_{k=0}^m1/|D_k|$, where $D_k=(f_c^k)'(c)$ and
+$E_i=|D_{i+1}|$. Take $c$ outside the attracting set, $r>0$ and
+$|P_n|\le r$. There is a largest $m\le n$ for which $f_c^m$
+is injective on $B(c,256r^2)$. For every $I\subset\{0,\ldots,n-1\}$
+with $|P_i|\le r$ on $I$,
+[`MassClock.Initial.occupation`](MandelbrotArea/SurgeryMassClockOccupation.lean)
+proves
+$$
+ W_m\sum_{i\in I}\frac1{E_i}\le 2W_n .
+$$
+No derivative bounds, recurrence assumptions or separation of the
+terminal return are used. The
+[collision lemma](MandelbrotArea/SurgeryMassClockCollision.lean)
+excludes any injective positive iterate on this disk carrying a point
+of $\overline B(c,r^2)$ back to this smaller disk. Koebe's theorem
+and omission of $c$ would force a trapping disk. Consequently
+the intervals $[i+1,i+1+m]$ are disjoint and end by $n$. Distortion
+gives $|D_{i+1+k}|\le2E_i|D_k|$ for $0\le k\le m$.
+
+[`MassClock.Bound`](MandelbrotArea/SurgeryMassClockBound.lean)
+asks for $W_n\le Be^{\xi t}W_i$ whenever $i<n$, $t\ge0$ and
+$f_c^{i+1}$ fails to be injective on
+$B(c,256e^{2t}|P_n|^2)$. At $|P_n|$ minimal so far and
+$0\le\xi<d$, the occupation estimate gives
+$$
+ \sum_{i<n}\frac{(|P_n|/|P_i|)^d}{E_i}
+ \le \frac{2Be^\xi}{1-e^{-(d-\xi)}} .
+$$
+[`Bound.high`](MandelbrotArea/SurgeryMassClockPressure.lean)
+states this for the integer moments `High.energy`.
+For $L\ge1$, `Bound.deep` gives $L|P_n|\le |P_i|$ at all
+$i<n$ if $BL^\xi<1$. [`MassClock.coverage`](MandelbrotArea/SurgeryMassClockCoverage.lean)
+deduces coverage if the condition holds at infinitely many returns
+with $E_n\le K$, for a sufficiently small $B$ depending on $K,\xi$.
+The growth condition on $W$ is still
+a hypothesis.
+
+## Terminal packing and the removal of visit timing assumptions
+
+Write $r=|P_n|$, $E_i=|(f_c^{i+1})'(c)|$. Assume $c$ outside
+the attracting set and $|P_j|\ge (1+L)r$ for $j<n$ with $L>0$.
+For **every** $i<j<n$,
+[`TerminalPacking.distance`](MandelbrotArea/SurgeryTerminalPackingDistance.lean)
+proves
+$$
+  Lr^2 E_j \le 128 E_n |P_{i+1}-P_{j+1}| .
+$$
+The disk $B(P_n,Lr)$ avoids all critical values of $f_c^n$, so it
+admits an inverse through $c$. Its Koebe disk is carried univalently
+to the terminal image. If an earlier $P_{i+1}$ is too close to
+$P_{j+1}$, it lies in a smaller carried disk at time $j+1$. Its
+next $n-j-1$ steps land near $P_n$ before time $n$,
+contradicting terminal isolation. The
+[separation argument](MandelbrotArea/SurgeryTerminalPackingSeparation.lean)
+also applies to arbitrary terminal univalent disks.
+
+At $L=1$ let $I$ consist of marked $i<n$ with
+$|P_i|\le Tr$ and $E_n\le B E_i$, where $T,B\ge1$.
+Packing the $P_{i+1}$ in the disk about $c$ gives
+[`TerminalPacking.visits`](MandelbrotArea/SurgeryTerminalPackingCount.lean)
+$$
+ \# I\le (512 B T^2)^2 .
+$$
+This bound is independent of all intervening times. Suppose now
+$E_n\le K$ and
+$1/E_i\le A(|P_i|/r)^\omega$ for $i<n$, with $A,K\ge1$,
+$\omega\ge0$. The mass up to $Tr$ is at most
+$(512KA)^2 A\, T^{4+3\omega}$ for $T\ge1$.
+[`TerminalPacking.energy`](MandelbrotArea/SurgeryTerminalPackingEnergy.lean)
+bounds `High.energy c n d` uniformly for every integer
+$d>4+3\omega$. Conversely, `TerminalPacking.slope` recovers the
+individual envelope from a moment of any integer order, with that
+order as the exponent.
+
+At a `Low c K (n+1)` record and $|P_i|\ge1000r$ for $i<n$,
+`TerminalPacking.low` gives a uniform fifth moment.
+[`TerminalPacking.exact_period` and `low_period`](MandelbrotArea/SurgeryTerminalPackingCoverage.lean)
+combine these moment bounds with
+[`High.exact_period`](MandelbrotArea/QuadHighCoverage.lean)
+to produce a component of period $n+1$ with uniformly bounded
+score at every sufficiently deep such return.
+Thus `TerminalPacking.coverage` and `low_coverage` remove
+the earlier timing requirements. Arbitrarily deep low records
+would suffice, but their existence does not follow from the
+currently available recurrence results.
+
+## Polynomial packing without a gap before the terminal return
+
+Let $c$ have infinitely many renormalizations and let $k$ be
+shielded with constant $B$, meaning every preimage of zero
+through depth $k$ has distance at least $|P_k|^2/B$ from $c$.
+Put $r=|P_k|$ and suppose $E_k\ge\delta>0$.
+These hypotheses hold for the existing
+[guided samples](MandelbrotArea/RimReturnGapSamples.lean)
+with uniform constants. No assumption that $P_k$ is a record
+minimum is needed.
+
+[`TerminalPacking.lags`](MandelbrotArea/SurgeryTerminalPackingCluster.lean)
+gives $\sigma>0$ and $M$ depending only on $B,\delta$. There is
+one set $S\subset\{0,\ldots,k\}$ with $\#S\le M$ such that
+$$
+ i\le j\le k,\quad E_j\le4E_i,\quad
+ |P_{i+1}-P_{j+1}|<\sigma r^2 E_j
+ \quad\Longrightarrow\quad k-j+i\in S.
+$$
+Indeed, the univalent disk about $c$ carries a preimage of
+$P_{i+1}$ at time $j+1$.
+[Transporting this point to time $k+1$](MandelbrotArea/SurgeryTerminalPackingShift.lean)
+gives $|P_{k-j+i}|\le2r$ and $E_{k-j+i}\ge\delta/16$. Now apply
+[`Sweep.count`](MandelbrotArea/RimReturnGapSweepHole.lean).
+
+For $A,T\ge1$, [`TerminalPacking.shielded_mass`](MandelbrotArea/SurgeryTerminalPackingShieldedMass.lean)
+gives
+$$
+ \sum_{i\le k,\ |P_i|\le Tr,\ E_i\ge1/A}\frac{1}{E_i}
+ \le C(B,\delta)A^3T^4 .
+$$
+This uses [greedy deletion](MandelbrotArea/SurgeryTerminalPackingSparse.lean)
+and [planar packing](MandelbrotArea/SurgeryTerminalPackingRetained.lean)
+at each derivative scale.
+For every $d>4+3\omega$, $\omega\ge0$, and $t\ge0$,
+[`TerminalPacking.shielded_tail`](MandelbrotArea/SurgeryTerminalPackingRemainder.lean)
+bounds the sum of $(r/|P_i|)^d/E_i$ on $|P_i|\ge e^t r$ with
+$1/E_i\le A(|P_i|/r)^\omega$ by
+$C(B,\delta,A,d,\omega)e^{-(d-4-3\omega)t}$.
+If the inverse derivative envelope holds at all $i<k$, then
+`shielded_energy` bounds the full moment. The issue is the
+contribution of smaller derivatives and how to obtain a component
+when the terminal return is shallow.
+
+## A disjoint tower at every strong shielded return
+
+The following transfer test now holds on recurring scales of
+**every** infinitely returning parameter. No isolation of the
+terminal critical value is assumed.
+
+Fix $B\ge1$ and $\delta>0$. Suppose $k$ is shielded with
+constant $B$ and $E_k\ge\delta$. Write $r=|P_k|$.
+[`FlightWindow.tower`](MandelbrotArea/SurgeryFlightWindowTower.lean)
+gives $\rho>0$ and, for each $0<\eta\le1$, a uniform
+$0<\theta\le\eta/2$. Given $\eta\le |x|$ and
+$|x|+\eta\le \rho$ there is a $z\in B(x,\eta/2)$ such that
+$U=B(P_k z,r\theta)$ is a
+[`Flight.Tower`](MandelbrotArea/QuadFlightTower.lean)
+of height $k+1$. In particular the iterate is injective there
+and the first $k+1$ images, counting $U$ as the first, are
+pairwise disjoint.
+
+The proof first works on a disk about the critical value $c$ of
+radius $R=r^2/A$ with $A$ depending only on $B$. The shielding
+gives [univalence](MandelbrotArea/SurgeryFlightWindowSource.lean)
+through time $k$. On every smaller disk of a prescribed relative
+radius lying in $B(c,R/128)$ do the following.
+
+1. [`FlightWindow.hole`](MandelbrotArea/SurgeryFlightWindowHole.lean)
+   uses the terminal derivative lower bound and `Sweep.hole` to
+   find a terminal image separated from all $P_i$, $i\le k$,
+   by $\varepsilon r$. At a weak time $i$, all images of the
+   source disk remain within $E_i r$ of $P_i$. This
+   [excludes all weak times together](MandelbrotArea/SurgeryFlightWindowWeak.lean).
+2. The remaining possible overlaps have $|P_i|\le4r$ and
+   $E_i\ge\varepsilon/4$. [`FlightWindow.finite`](MandelbrotArea/SurgeryFlightWindowFinite.lean)
+   bounds their number by `Sweep.count`. For each such time, if
+   the two iterates agreed approximately throughout a subdisk,
+   $f^{k-i}$ would be close to the identity on a disk of fixed
+   relative size. [`FlightWindow.one`](MandelbrotArea/SurgeryFlightWindowStrong.lean)
+   rules this out via `WideFlat.no_return`. Finite
+   [successive restrictions](MandelbrotArea/SurgeryFlightWindowThin.lean)
+   leave a uniform disk whose terminal image misses every earlier image.
+3. Pull back once across $z\mapsto z^2+c$ inside the prescribed
+   test disk. This gives exactly the tower needed by
+   [`Flight.witness`](MandelbrotArea/QuadFlightWitness.lean).
+
+[`FlightWindow.sample`](MandelbrotArea/SurgeryFlightWindowSample.lean)
+also gives the quadratic value and derivative approximation with
+any fixed positive relative error, by decreasing $\rho$.
+[`FlightWindow.frequent`](MandelbrotArea/SurgeryFlightWindowFrequent.lean)
+applies this on recurring scales tending to zero at every
+`InfiniteReturns` parameter. It gives a test for every differential
+satisfying the stated transfer budget. Applying it to the actual
+parameter derivative still requires a contradiction from the
+deficit estimate on a small disk. The large-radius polynomial
+argument used at deep returns does not apply directly.
+
+## Prefix transfer on a clear disk, without a depth hypothesis
+
+[`FlightCut.Window.budget`](MandelbrotArea/SurgeryFlightCutAllowance.lean)
+uses a disk $B(c,128t^2)$ on which $f_c^q$ is univalent and every
+$f_c^j$ for $j\le q$ misses zero. For **each** $i\le q$ with $t\le |P_i|$
+it gives the exact `Budget` for `Cutoff.adjusted` and any `QuadTransfer.Chain`
+of length $i$. Its transfer error is at most
+
+$$48\pi+4\pi\log(4|P_i|/t)+2\pi\log(20|P_i|/(t^2|D_i|)).$$
+
+The proof adapts `QuadCutPatches` through `QuadCutEquation` and
+`QuadPrefixAllowance`. Injectivity and avoidance give the
+[disjointness of each patch from its negative](MandelbrotArea/SurgeryFlightCutSource.lean).
+The [cancellation at zero](MandelbrotArea/SurgeryFlightCutRatio.lean)
+uses the derivative bound on a disk of radius $6t^2$. This gives
+[integrability](MandelbrotArea/SurgeryFlightCutMass.lean) and
+[the exact pushforward identity](MandelbrotArea/SurgeryFlightCutEquation.lean).
+The [annular estimates](MandelbrotArea/SurgeryFlightCutRing.lean)
+allow neighboring visits on the terminal scale.
+
+For `FlightWindow.Source` with $r=|P_k|$, $E_k\ge\delta>0$
+and $128\mu A\le1$, $\mu>0$, take $t=\mu r$.
+[`FlightCut.budget`](MandelbrotArea/SurgeryFlightCutCap.lean)
+bounds the terminal error by
+$48\pi+4\pi\log(4/\mu)+2\pi\log(40/(\mu^2\delta))$,
+independent of $k$ and $r$. The coefficient of the parameter
+term remains `mass b k`. A zero coefficient or a suitable linear
+combination is needed for the deficit test.
+
+## Testing the unadjusted forms at a strong return
+
+Fix a source as above and a test radius $\eta>0$ in normalized
+coordinates. [`FlightCut.physical`](MandelbrotArea/SurgeryFlightCutPhysical.lean)
+gives a smaller tower and a **common** cutoff $\mu r$ for
+which both ends of the tower avoid all patches at times $0,\ldots,k$.
+To achieve this we [refine the terminal disk](MandelbrotArea/SurgeryFlightCutSeparate.lean)
+using `FlightWindow.hole` and the motion estimate, then apply
+[`source_bare` and `target_bare`](MandelbrotArea/SurgeryFlightCutBare.lean).
+Hence the deficit test at this radius sees the actual meromorphic
+forms, simultaneously for all prefixes.
+
+Let $Q_i$ be `QuadTransfer.form` and let
+$M_i=(D_iP_i)'/(D_iP_i)$ be the logarithmic derivative in parameter
+space. For any $i\le k$ and $a\in\mathbb C$ with $M_k=aM_i$,
+[`FlightCut.comparison`](MandelbrotArea/SurgeryFlightCutComparison.lean)
+gives the test for $Q_k-aQ_i$. The cost is four times the sum of the
+terminal cap and $|a|$ times the earlier logarithmic cost, divided
+by $\pi\theta^2$ for a uniform positive tower radius $\theta$.
+[`FlightCut.partner`](MandelbrotArea/SurgeryFlightCutPartner.lean)
+allows a different comparison differential. If $M_k=0$ then
+`FlightCut.stationary` gives the test for $Q_k$ alone. The test
+controls one point per disk. This does not yet give a lower bound
+on $|M_k|$ or coverage at shallow returns.
+
+## A vanishing transfer cost for nearby critical values
+
+Let $a=P_i\ne0$, $u=P_j\ne0$, $d=|a-u|/|a|\le1/2$.
+[`FlightDelta.budget`](MandelbrotArea/SurgeryFlightDeltaCost.lean)
+gives the budget for `Ratio.field c i - Ratio.field c j` with
+parameter coefficient $P_i'/P_i-P_j'/P_j$ and error at most
+
+$$d(30\pi+4\pi\log(3/d))\le40\pi\sqrt d,$$
+
+with cost zero for coincident values. This has no timing, depth,
+or shielding hypothesis. The
+[exact factorization](MandelbrotArea/SurgeryFlightDeltaFactor.lean)
+writes the defect as $(a-u)/a$ times a translated difference of
+two elementary kernels. Integrating separately
+[inside](MandelbrotArea/SurgeryFlightDeltaNear.lean)
+and outside $|z|=4|a|$ removes any dependence on $|a|$.
+[`FlightDelta.velocity_test`](MandelbrotArea/SurgeryFlightDeltaVelocity.lean)
+uses this defect on a strong shielded tower. If the logarithmic
+derivative difference equals $x M_k$, the unadjusted test for
+the field difference minus $xQ_k$ has additional cost at most
+$|x|$ times the fixed terminal cap. Thus the defect threshold can
+be made arbitrarily small when both $d$ and $|x|$ are small.
+Extracting a derivative bound from this test remains open.
+
+## Isolation at early strong visits
+
+Suppose `FlightWindow.Source c k r R A B δ`, $r=|P_k|$ and
+$A R=r^2$. For every $T\ge1$, $\varepsilon>0$, there are uniform
+$\gamma>0$ and $M\ge2$ such that, if $M(j+1)\le k+1$, $E_j\ge\varepsilon$
+and $|P_j|\le Tr$, then
+
+$$|P_{i+1}-P_{j+1}|\ \ge\ \gamma r^2$$
+
+for **all** $i\ne j$ with $M(i+1)\le k+1$. In particular both
+signs of $P_j$ are separated from every earlier critical value.
+This is [`FlightInterior.band`](MandelbrotArea/SurgeryFlightInteriorEarly.lean).
+
+1. [`FlightInterior.excluded`](MandelbrotArea/SurgeryFlightInteriorShield.lean)
+   combines `NearlyNeutral.simultaneous` with the Koebe quarter theorem.
+   A sufficiently weak visit has a disk about $P_{i+1}$ that maps
+   onto a neighborhood of $c$ after an arbitrarily short fraction
+   of $k+1$. Were it contained in a strong interior image, the
+   [initial disk would contain a preimage of zero](MandelbrotArea/SurgeryFlightInteriorExclusion.lean)
+   before the shielding time. This excludes weak visits even near
+   the whole strong image of $B(c,R/128)$.
+2. Thus every visit to a fixed disk around $P_{j+1}$ is strong.
+   [`FlightInterior.finite`](MandelbrotArea/SurgeryFlightInteriorFinite.lean)
+   bounds their number by `Sweep.count`.
+3. If one predecessor came too close, the
+   [uniform continuity estimate](MandelbrotArea/SurgeryFlightInteriorContinuity.lean)
+   would [repeat the encounter](MandelbrotArea/SurgeryFlightInteriorProgression.lean)
+   for any prescribed finite number of multiples of the lag.
+   This is impossible if those times fit within the horizon.
+   [`FlightInterior.spacing`](MandelbrotArea/SurgeryFlightInteriorSpacing.lean)
+   gives an explicit time restriction on the possible close pairs.
+
+[`FlightInterior.marker`](MandelbrotArea/SurgeryFlightInteriorWeak.lean)
+shows when the restriction on time can be met. If $|P_i|\le Tr$ and
+$E_i$ is sufficiently small, `NearlyNeutral.shielded` supplies an
+earlier strong time $j$ with $j+1$ at most any prescribed fraction
+of $i+1$. The same $M,\gamma$ and a lower bound for $E_j$ work
+for all requested fractions. Only the threshold on $E_i$ changes.
+
+## A common waiting time for all levels of an early tower
+
+[`FlightInterior.uniform`](MandelbrotArea/SurgeryFlightInteriorUniform.lean)
+requires only `InfiniteReturns c`, a shielded time $k$ with constant
+$B\ge1$, and a weak visit $i\le k$ on scale $|P_i|\le T|P_k|$,
+$T\ge1$. There is no assumption on $E_k$. More precisely the constants
+$\alpha,\varepsilon>0$, $S,L\ge1$ depend only on $B,T$.
+For every $u\ge0$ choose a threshold $\theta>0$. If $E_i\le\theta$
+there is a $j<i$ with
+
+$$E_j\ge\varepsilon,\quad |P_j|\le S|P_k|,\quad
+  (u+1)(j+1)\le N=\lfloor(k+1)/L\rfloor.$$
+
+The disk $U=B(c,\alpha|P_k|^2)$ is clear through time $k$ and satisfies
+
+$$ f_c^\ell(U)\cap f_c^{\ell+p}(U)=\varnothing
+\qquad (0\le\ell\le j+1,\ 1\le p\le N). $$
+
+The same $N$ works along every level. Its ratio to the height can
+be prescribed before choosing the threshold for a weak visit.
+To prove this, [control the displacement](MandelbrotArea/SurgeryFlightInteriorMotion.lean)
+of comparable visits on the source disk. An overlap at level $\ell$
+would [propagate to level $j+1$](MandelbrotArea/SurgeryFlightInteriorProtected.lean),
+contradicting the isolation of the marker through the required
+fraction of the original horizon. The [length calculation](MandelbrotArea/SurgeryFlightInteriorLong.lean)
+allows all constants except the weakness threshold to be fixed first.
+These are phase-plane disks. Producing a parameter component on this
+scale is still required for coverage.
+
+## An obstruction using more than one inverse chart
+
+[`FlightPressure.count`](MandelbrotArea/SurgeryFlightPressureCount.lean)
+is an analytic obstruction to a nonzero polynomial $H$ of degree at
+most $n$ being a zero-deficit limit on many normalized inverse charts.
+Suppose each univalent chart $G$ is defined on a connected open
+set containing zero and a point mapped to zero. Suppose there is
+a complex scale $v$ and a nonempty open subset on which
+
+$$ \operatorname{deficit}\bigl(G'(y)^2 H(z),4G(y)v^2 H(vy)\bigr)=0
+       \qquad \text{whenever } z^2=G(y). $$
+
+The number of distinct marks $G(0)$ is at most $\lfloor n/2\rfloor$.
+
+Indeed let $E(z^2)=H(z)+H(-z)$. Summing over the two signs, the
+[open mapping theorem](MandelbrotArea/SurgeryFlightPressureAngle.lean)
+and analytic continuation show that $G'^2 E(G)$ is proportional
+to $8G v^2 H(vy)$ on the entire chart. The proportionality factor
+is nonzero, and the two simultaneous signs prevent $E$ from
+vanishing identically. At a zero of $G$ this forces $H(0)=0$.
+Evaluating at zero then gives [`E(G(0))=0`](MandelbrotArea/SurgeryFlightPressureRoot.lean).
+The [degree of `E`](MandelbrotArea/SurgeryFlightPressureEven.lean)
+gives the claimed count. Applying this obstruction to a normalized
+sequence still requires the chart and deficit limit hypotheses.
+
+## Arbitrarily many separated inverse marks under failure of coverage
+
+Assume `InfiniteReturns c` and $c$ fails `Ample`. For every $B\ge1$
+and prescribed positive integer $N$, [`FlightPressure.supply`](MandelbrotArea/SurgeryFlightPressureSupply.lean)
+produces $K\ge1$ and $r>0$ uniform in every shielded $k$ with
+$|P_k|<r$. With $u=P_k$ there are $N$ charts $G$ univalent on
+the unit disk, each with an entry time $n\le k$ and factors $p,v$ satisfying
+
+$$ f_c^n(c+u^2 G(y))=u v y,\qquad G(p)=0,\qquad
+   |p|\le1-1/K,\qquad 1\le |v|\le K,\qquad E_n\ge1/K. $$
+
+Each $n$ is the first entry of the critical values into the disk of
+radius $|uv|$. Also $|G(0)|\le K$ and $1/K\le|G'(0)|\le K$.
+Distinct $G(0)$ have distance at least $1/(4K)$.
+
+The input is [`ExteriorLift.shallow`](MandelbrotArea/RimReturnExteriorCoverage.lean).
+By the uniform derivative bound at every earlier visit to $|P_i|\le T|P_k|$,
+there is a strictly earlier critical value in a disk of uniformly larger radius.
+[`FlightPressure.cofinal`](MandelbrotArea/SurgeryFlightPressureCofinal.lean)
+takes a single strong entry strictly preceding *all* visits to the original disk
+using [`Diameter.book`](MandelbrotArea/RimReturnGapPowerDiaBook.lean).
+[`FlightPressure.entry`](MandelbrotArea/SurgeryFlightPressureEntry.lean)
+uses the derivative bounds at this entry to normalize the chart.
+[`Marker.apart`](MandelbrotArea/SurgeryFlightPressureMarker.lean)
+follows by applying the later branch to an earlier precritical point,
+which puts its image outside the first-entry disk. This argument uses
+no lower slope assumption or growth bound on the intermediate derivatives.
+
+For any ultrafilter on a family of such $k$,
+[`FlightPressure.joint`](MandelbrotArea/SurgeryFlightPressurePassage.lean)
+gives $N$ limit charts with distinct marks and interior zeros.
+[`Family.compact`](MandelbrotArea/SurgeryFlightPressureNormal.lean) gives
+joint convergence in the index and disk variable of both the maps and their
+derivatives. These charts still require a transport identity on open subsets
+to invoke the polynomial obstruction.
+
+## Transfer identities on the limit charts
+
+Let $u_i=P_{k_i}$. Suppose $k_i$ are shielded, $Z_i$ have
+`Budget c 0` with costs tending to zero along a nontrivial filter,
+and $G,p,v$ form a limit chart from `Passage`.
+[`FlightPressure.saturate`](MandelbrotArea/SurgeryFlightPressureSaturate.lean)
+proves the required zero deficit whenever $z^2=G(y)$, $|y|<1$,
+$0<|z|<\rho$, and the scaled differentials
+$u_i^2 Z_i(u_i\,\cdot)$ converge jointly at $z$ and $vy$.
+The radius $\rho$ depends on the shield and chart constants.
+
+[`Marker.motion`](MandelbrotArea/SurgeryFlightPressureForward.lean)
+uses the exact derivative identity
+$G'(y)(f_c^{n+1})'(uz)=2zv$ before passing to the limit.
+[`recover`](MandelbrotArea/SurgeryFlightPressureRecover.lean)
+uses Koebe's quarter theorem on arbitrary neighborhoods of $y$
+to recover forward values in moving charts.
+[`loss_limit`](MandelbrotArea/SurgeryFlightPressureLimit.lean) now
+transports the deficit to its joint limit. A positive limit would give
+a uniform positive deficit on a disk, contradicting the
+[`FlightWindow` test after rescaling](MandelbrotArea/SurgeryFlightPressureWitness.lean).
+
+[`FlightPressure.exclude`](MandelbrotArea/SurgeryFlightPressureExclude.lean)
+combines the preceding results. Under failure of coverage and for every
+prescribed degree $N$, once all shielded $|u_i|$ are small enough,
+any polynomial of degree $\le N$ that is a joint limit of these scaled
+differentials along an ultrafilter, on an open dense set and near the
+punctured origin, must be zero. This result uses no hypothesis on
+individual intermediate derivatives or the depth of a return.
+
+## A uniform bound on the polynomial part of a tested form
+
+Assume `InfiniteReturns c` and failure of `Ample c`. For every
+$B\ge1$ and degree $N$ there are $R\ge1$ and $r>0$ such that, for
+*every* shielded $k$ with $|u|=|P_k|<r$, every `Budget c 0 F X`
+with $X\ge0$, and every polynomial $H(z)=\sum_{j=0}^N b_j z^j$,
+[`FlightPressure.coefficients`](MandelbrotArea/SurgeryFlightPressureCoefficients.lean)
+gives
+
+$$ \sum_{j=0}^N |b_j| \le R(X+M) $$
+
+whenever $M\ge0$ bounds $|u^2 F(uz)-H(z)|$ on the set
+
+$$ 1/R \le |z|\le R,\quad \min_{i\le k}|z-P_i/u| \ge 1/R. $$
+
+In particular, the approximation need not hold at a pole or even
+near one. [`clear_dense`](MandelbrotArea/SurgeryFlightPressureDry.lean)
+uses `Sweep.hole` to obtain an open dense domain in the ultrafilter
+limit avoiding the normalized posts. This contains zero by the
+shield. [`approximate`](MandelbrotArea/SurgeryFlightPressureApprox.lean)
+gives joint convergence at each nonzero point of this set if $R$
+tends to infinity, $M$ tends to zero and the coefficients converge.
+[`finite`](MandelbrotArea/SurgeryFlightPressureFinite.lean)
+then proves a uniform positive obstruction by compactness with
+normalized coefficients. The bound applies without a derivative
+floor or a depth restriction.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce
