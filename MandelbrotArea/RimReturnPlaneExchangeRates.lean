@@ -104,7 +104,7 @@ variable {S₀ : ℝ → ℕ → Prop}
 
 public theorem speed_via (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
     (t : 1 ≤ T) (p : 0 < σ) (m : 1 ≤ M)
-    (q : Via c M S₀) :
+    (q : Access c M S₀) :
     ∃ r θ : ℝ, 0 < r ∧ 0 < θ ∧
     ∀ {k i j : ℕ}, ‖critical k c‖ < r → Shielded c k B → S₀ r k →
       i < j → j ≤ k → Single c k i j σ →
@@ -143,7 +143,7 @@ public theorem speed (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
       ‖Moment.point c k i‖ ≤ T → ‖Moment.point c k j‖ ≤ T →
       dist (Moment.point c k i) (Moment.point c k j) ≤ θ →
       θ*scaleRate c i j ≤ ‖velocity c i - velocity c j‖ ∧ velocity c i ≠ velocity c j := by
-  exact speed_via s v b t p m (via_rings q)
+  exact speed_via s v b t p m (via_rings (M:=M) q).access
 
 end Exchange
 

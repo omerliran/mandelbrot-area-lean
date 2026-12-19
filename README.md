@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Coverage using connected boundaries](Surgery.md#coverage-using-connected-boundaries) removes the dimension and projection tests. A [totally disconnected limit](MandelbrotArea/RimReturnPlaneFlightDisconnected.lean) suffices. Alternatively, [one clear region](MandelbrotArea/RimReturnPlaneFlightPassage.lean) can supply boundaries around just the initial punctures and infinity. Both tests still require the slow close visits.
+
 The [weighted comparison](RadialSum.md#a-unique-weighted-comparison-below-an-area-ceiling) holds at exactly one interior weight if $|H|\le1.50682$. Each proposed unweighted value [requires a negative aggregate correction](MandelbrotArea/RadialSumWeightedModels.lean) at periods $4\bmod 8$. The area ceiling and the evaluation at $t=1$ remain open.
 
 [Coverage from a single limiting critical orbit](Surgery.md#coverage-from-a-single-limiting-critical-orbit) gives an [interior-visit criterion](MandelbrotArea/RimReturnPlaneFlightDimension.lean) with no count or inverse-branch assumption. It needs slow close visits and a condition on the limiting orbit. If coverage fails at arbitrarily accurate slow clusters of bounded size, [deep late visits must account for a whole interval of limiting distances](MandelbrotArea/RimReturnPlaneFlightLength.lean).

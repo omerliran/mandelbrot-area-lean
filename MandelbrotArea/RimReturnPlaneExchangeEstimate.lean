@@ -125,15 +125,47 @@ public theorem estimate (s : InfiniteReturns c) (h : ¬Ample c) (b : 1 ≤ B) (p
       w ∈ patch c k M → ‖zoom (critical k c) F w‖ ≤ R*X := by
   exact estimate_via s h b p (via_rings q)
 
+public theorem Via.mono (h : Via c M S₀) (m : 1 ≤ M) (p : M ≤ R) :
+    Via c R S₀ := by
+  have v (k) : reference c k M ⊆ reference c k R :=
+    image_mono (larger (one_pos.trans_le m) p)
+  refine ⟨h.relax,?_⟩
+  intro δ i a
+  obtain ⟨r,d,l,j,F⟩ := h.circles δ i a
+  refine ⟨r,d,l,j,?_⟩
+  intro n x z u
+  obtain ⟨t,g,Q⟩ := F n x z u
+  exact ⟨t,g,fun y o z H b₁ N E W ↦ Q y o z H b₁ N E (fun k l u ↦ W k l (v n u))⟩
+
+/-- Estimates on every larger window, uniformly at sufficiently small test scales.
+This lets the collision argument accept barriers other than circles. -/
+public structure Access (c : ℂ) (M : ℝ) (S₀ : ℝ → ℕ → Prop) : Prop where
+  relax : ∀ {v w : ℝ} {k : ℕ}, v ≤ w → S₀ v k → S₀ w k
+  bound : ∀ {B P : ℝ}, InfiniteReturns c → ¬Ample c → 1 ≤ B → 1 ≤ M → M ≤ P →
+    ∃ r R : ℝ, 0 < r ∧ 2*P ≤ R ∧
+    ∀ {k : ℕ} {F : ℂ → ℂ} {X : ℝ} {w : ℂ}, ‖critical k c‖ < r →
+      Shielded c k B → S₀ r k → Budget c 0 F X → 0 ≤ X →
+      AnalyticOnNhd ℂ (zoom (critical k c) F) (patch c k R) →
+      w ∈ patch c k P → ‖zoom (critical k c) F w‖ ≤ R*X
+
+public theorem Access.mono (h : Access c M S₀) (m : 1 ≤ M) (p : M ≤ R) :
+    Access c R S₀ :=
+  ⟨h.relax,fun s v b _ e ↦ h.bound s v b m (p.trans e)⟩
+
+public theorem Via.access (h : Via c M S₀) : Access c M S₀ :=
+  ⟨h.relax,fun s v b m p ↦ estimate_via s v b (m.trans p) (h.mono m p)⟩
+
+public instance : Coe (Via c M S₀) (Access c M S₀) := ⟨Via.access⟩
+
 public theorem estimate_eq_via (s : InfiniteReturns c) (h : ¬Ample c) (b : 1 ≤ B) (p : 1 ≤ M)
-    (q : Via c M S₀) :
+    (q : Access c M S₀) :
     ∃ r R : ℝ, 0 < r ∧ M ≤ R ∧
     ∀ {k : ℕ} {F H : ℂ → ℂ} {X : ℝ} {w : ℂ}, ‖critical k c‖ < r →
       Shielded c k B → S₀ r k → Budget c 0 F X → 0 ≤ X →
       AnalyticOnNhd ℂ H (patch c k R) →
       (∀ z, TestedOn c k R z → zoom (critical k c) F z = H z) →
       TestedOn c k M w → ‖H w‖ ≤ R*X := by
-  obtain ⟨r,R,i,l,V⟩ := estimate_via s h b p q
+  obtain ⟨r,R,i,l,V⟩ := q.bound s h b p le_rfl
   have L : 1 ≤ R := by linarith only [p,l]
   have m : M ≤ 2*R := by linarith only [p,l]
   refine ⟨r,2*R,i,m,?_⟩
@@ -151,7 +183,7 @@ public theorem estimate_eq (s : InfiniteReturns c) (h : ¬Ample c) (b : 1 ≤ B)
       AnalyticOnNhd ℂ H (patch c k R) →
       (∀ z, TestedOn c k R z → zoom (critical k c) F z = H z) →
       TestedOn c k M w → ‖H w‖ ≤ R*X := by
-  exact estimate_eq_via s h b p (via_rings q)
+  exact estimate_eq_via s h b p (via_rings (M:=M) q).access
 
 end Exchange
 

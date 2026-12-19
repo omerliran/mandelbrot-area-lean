@@ -126,7 +126,7 @@ public theorem omits_coverage (L : Ultrafilter ι) (s : InfiniteReturns c) (b : 
     (t : 1 ≤ T) (p : 0 < R) (h : Omits (L:Filter ι) c κ₀)
     (w : ∀ ε : ℝ, 0 < ε → ∃ᶠ i in (L:Filter ι), Trial c B T R N ε (κ₀ i)) : Ample c := by
   obtain ⟨Q,g,H⟩ := select L s h
-  apply trial_coverage s b t p g (N:=N)
+  apply trial_coverage s b t p g.access (N:=N)
   intro ε v
   obtain ⟨i,a,j⟩ := ((w _ v).and_eventually (H _ v)).exists
   exact ⟨κ₀ i,j,a⟩

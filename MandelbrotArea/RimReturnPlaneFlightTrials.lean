@@ -114,7 +114,7 @@ public theorem eventually_via (s : InfiniteReturns c) (b : 1 ≤ B)
   exact H t u v
 
 public theorem trial_coverage (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T) (p : 0 < R)
-    (g : Via c 1 S₀)
+    (g : Access c 1 S₀)
     (w : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ, S₀ ε k ∧ Trial c B T R N ε k) : Ample c := by
   by_contra v
   obtain ⟨r,ε,θ,y,z,_,i,V⟩ := cluster_via s v b t le_rfl g N (lt_min p one_pos) (min_le_right _ _)
@@ -140,7 +140,7 @@ public theorem sparse_coverage (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ 
       Q k ∧ Trial c B T R N w k := ⟨h.1,h.2.relax l⟩
   have y := eventually_via (S₀:=fun ε k ↦ Q k ∧ Trial c B T R N ε k)
     s b m (fun h ↦ h.2.2.1) g 1
-  apply trial_coverage s b t p y (N:=N)
+  apply trial_coverage s b t p y.access (N:=N)
   intro ε u
   obtain ⟨k,i,j⟩ := w ε u
   exact ⟨k,⟨i,j⟩,j⟩

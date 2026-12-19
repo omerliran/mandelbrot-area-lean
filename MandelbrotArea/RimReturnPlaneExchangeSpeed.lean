@@ -94,21 +94,9 @@ public theorem Rings.mono (h : Rings c k M Γ) (m : 1 ≤ M) (p : M ≤ R) :
 
 variable {S₀ : ℝ → ℕ → Prop}
 
-public theorem Via.mono (h : Via c M S₀) (m : 1 ≤ M) (p : M ≤ R) :
-    Via c R S₀ := by
-  have v (k) : reference c k M ⊆ reference c k R :=
-    image_mono (larger (one_pos.trans_le m) p)
-  refine ⟨h.relax,?_⟩
-  intro δ i a
-  obtain ⟨r,d,l,j,F⟩ := h.circles δ i a
-  refine ⟨r,d,l,j,?_⟩
-  intro n x z u
-  obtain ⟨t,g,Q⟩ := F n x z u
-  exact ⟨t,g,fun y o z H b₁ N E W ↦ Q y o z H b₁ N E (fun k l u ↦ W k l (v n u))⟩
-
 public theorem collision_via (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
     (t : 1 ≤ T) (p : 0 < σ) (w : 0 < η) (m : 1 ≤ M)
-    (q : Via c M S₀) :
+    (q : Access c M S₀) :
     ∃ r θ : ℝ, 0 < r ∧ 0 < θ ∧
     ∀ {k i j n : ℕ}, ‖critical k c‖ < r → Shielded c k B → S₀ r k →
       i < j → j ≤ k → n ≤ j → η ≤ ‖dyn c (j+1)‖ → η ≤ ‖dyn c (n+1)‖ →
@@ -160,7 +148,7 @@ public theorem collision (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
       Single c k i j σ → ‖Moment.point c k i‖ ≤ T → ‖Moment.point c k j‖ ≤ T →
       ‖Moment.point c k n‖ ≤ T → Moment.fraction c i j ≤ θ →
       ∀ a : ℂ, velocity c i - velocity c j = a*rate c n → θ < ‖a‖ := by
-  exact collision_via s v b t p w m (via_rings q)
+  exact collision_via s v b t p w m (via_rings (M:=M) q).access
 
 end Exchange
 

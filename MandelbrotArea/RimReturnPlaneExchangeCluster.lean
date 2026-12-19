@@ -99,7 +99,7 @@ public lemma moves.widen (q : moves c k j x d θ) (h : d ≤ R) (p : ε ≤ θ) 
 variable {S₀ : ℝ → ℕ → Prop}
 
 public theorem cluster_via (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
-    (t : 1 ≤ T) (m : 1 ≤ M) (q : Via c M S₀)
+    (t : 1 ≤ T) (m : 1 ≤ M) (q : Access c M S₀)
     (J : ℕ) (p : 0 < R) (o : R ≤ 1) :
     ∃ r ε θ : ℝ, 0 < r ∧ 0 < ε ∧ ε ≤ R ∧ 0 < θ ∧
       ∀ {k i j : ℕ} {x : ℂ}, ‖critical k c‖ < r → Shielded c k B →
@@ -153,7 +153,7 @@ public theorem cluster (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
       Rings c k M Γ → i < j → j ≤ k → ‖x‖ ≤ T → (Moment.visits c k j x R).card ≤ J →
       dist (Moment.point c k i) x ≤ ε → dist (Moment.point c k j) x ≤ ε →
       Exchange.moves c k j x R θ := by
-  exact cluster_via s v b t m (via_rings q) J p o
+  exact cluster_via s v b t m (via_rings (M:=M) q).access J p o
 
 end Exchange
 

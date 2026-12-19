@@ -88,7 +88,7 @@ variable {S₀ : ℝ → ℕ → Prop}
 
 public theorem prefix_estimate_via (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
     (A : ℝ) (t : 1 ≤ T) (w : 0 < η) (m : 1 ≤ M)
-    (q : Via c M S₀) :
+    (q : Access c M S₀) :
     ∃ r C : ℝ, 0 < r ∧ 0 < C ∧
     ∀ {k i j n : ℕ} {a : ℂ} {β₀ : ℕ → ℂ} {x y δ : ℝ}, ‖critical k c‖ < r →
       Source c k x y A B δ → S₀ r k → i ≤ k → j ≤ k → n ≤ k → Chain c n β₀ →
@@ -126,7 +126,7 @@ public theorem prefix_estimate (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 �
       Moment.fraction c i j ≤ 1/2 → velocity c i - velocity c j = a*rate c n →
       ∀ z, TestedOn c k M z →
       ‖before c k i j n a β₀ z‖ ≤ C*(Real.sqrt (Moment.fraction c i j)+‖a‖) := by
-  exact prefix_estimate_via s v b A t w m (via_rings q)
+  exact prefix_estimate_via s v b A t w m (via_rings (M:=M) q).access
 
 end Exchange
 

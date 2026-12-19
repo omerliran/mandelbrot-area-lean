@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneFlightPassage
 import MandelbrotArea.RadialSumWeightedUnique
 import MandelbrotArea.RimReturnPlaneFlightDimension
 import MandelbrotArea.RimReturnPlaneExchangeCoverage
@@ -232,6 +233,43 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Access.mono
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Via.access
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.cut_open
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.surround
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.detours
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.bypass
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.exterior_connected
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.add_countable
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.encircle
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.post_closed
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.clear_compact
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.flat_exclusion
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.separate_outside
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.blocked_contact
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.blocked_countable
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.regular_extension
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.thin_frontier
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.near_eventually
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.near_subset
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.disconnected_exclusion
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.near_access
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.disconnected_coverage
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.interior_disconnected
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Region.contacts
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Region.blocked_finite
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Region.propagate
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Encloses.extend
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Shells.region
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Shells.remove
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Shells.encloses
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.initial_eventually
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.initial_subset
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Shells.regular
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Shells.access
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.initial_countable
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.shells_coverage
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.interior_shells
 #check Periods.RadialSum.Weighted.contacts
 #check Periods.RadialSum.Weighted.slopes
 #check Periods.RadialSum.Weighted.balances
@@ -1476,6 +1514,43 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Access.mono
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Via.access
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.cut_open
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.surround
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.detours
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.bypass
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.exterior_connected
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.add_countable
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.encircle
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.post_closed
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.clear_compact
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.flat_exclusion
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.separate_outside
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.blocked_contact
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.blocked_countable
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.regular_extension
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.thin_frontier
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.near_eventually
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.near_subset
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.disconnected_exclusion
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.near_access
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.disconnected_coverage
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.interior_disconnected
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Region.contacts
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Region.blocked_finite
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Region.propagate
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Encloses.extend
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Shells.region
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Shells.remove
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Shells.encloses
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.initial_eventually
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.initial_subset
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Shells.regular
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Shells.access
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.initial_countable
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.shells_coverage
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.interior_shells
 #print axioms Periods.RadialSum.Weighted.contacts
 #print axioms Periods.RadialSum.Weighted.slopes
 #print axioms Periods.RadialSum.Weighted.balances

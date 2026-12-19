@@ -4888,6 +4888,88 @@ to any limit.
    to [`cluster_via`](MandelbrotArea/RimReturnPlaneExchangeCluster.lean)
    allow a separate starting threshold at each resolution.
 
+## Coverage using connected boundaries
+
+Use `FlightPressure.Chart.Plane.Exchange.Duration` and the same
+[interior trials](#what-has-to-be-checked) or bounded-count trials as
+above. The slow relative motion and the arbitrarily accurate collisions
+are still hypotheses. There are two new choices of geometric test,
+each for just one ultrafilter along which the trials occur at every
+positive tolerance. Neither test requires an estimate of Hausdorff
+dimension or a gap in any given distance projection.
+
+Write $Z$ for the limit of all rescaled posts. Put $P=\mathbb C\setminus D$,
+where $x\in D$ if for some $r>0$, eventually
+$$
+ |x|\ge r,\qquad |x-P_j/P_k|\ge r \quad(0\le j\le k).
+$$
+Thus $P$ uses only the initial part of the orbit and includes zero.
+[`initial_countable`](MandelbrotArea/RimReturnPlaneFlightPassage.lean)
+proves that $P$ is countable under the trial hypotheses.
+
+### Two sufficient tests
+
+* **Total disconnectedness.** If every connected subset of $Z$ is
+  empty or a singleton,
+  [`interior_disconnected` and `disconnected_coverage`](MandelbrotArea/RimReturnPlaneFlightDisconnected.lean)
+  prove `Ample c`. In particular, failure of coverage at such trials
+  forces a nontrivial connected subset of **every** corresponding $Z$.
+  One cannot deduce this criterion just from disconnectedness before
+  taking limits.
+* **Boundaries around the punctures and infinity.** Choose a nonempty
+  connected open $O\subset D\setminus Z$. For each $z\in P$ and each
+  $r>0$, find a compact neighborhood of $z$ in $\overline B(z,r)$
+  with boundary in $O$. For each $R>0$, find a compact neighborhood of
+  $\overline B(0,R)$ with connected boundary in $O$.
+  [`interior_shells` and `shells_coverage`](MandelbrotArea/RimReturnPlaneFlightPassage.lean)
+  then prove `Ample c`. The [test](MandelbrotArea/RimReturnPlaneFlightShells.lean)
+  allows continua away from $P$. Even the small neighborhoods need
+  only have their boundaries in the chosen region. No avoidance
+  condition is imposed on their interiors.
+
+### How the transfer works
+
+1. Off $Z$, [every compact set](MandelbrotArea/RimReturnPlaneFlightClearance.lean)
+   has eventual uniform clearance from all normalized posts, with no
+   time cutoff. A compact connected set with zero in its entire hull
+   can replace the circle in the exclusion of nearly identical
+   iterates. [`flat_exclusion`](MandelbrotArea/RimReturnPlaneFlightEnclosure.lean)
+   allows its diameter and clearance to depend on the observation point.
+2. In the first test, [`surround`](MandelbrotArea/RimReturnPlaneFlightIslands.lean)
+   takes a relatively clopen neighborhood in the closed obstacle.
+   A small open neighborhood of this piece has boundary disjoint from
+   the obstacle. Filling the outer boundary of the component gives a
+   compact neighborhood with connected frontier. A finite number of
+   [detours](MandelbrotArea/RimReturnPlaneFlightDetour.lean) connects
+   any two outside points while keeping the entire continuum clear.
+   The resulting [countability of blocked points off $Z$](MandelbrotArea/RimReturnPlaneFlightCount.lean)
+   makes the frontier of the regular set totally disconnected as well.
+   [The maximum principle](MandelbrotArea/RimReturnPlaneFlightRemovable.lean)
+   extends local boundedness across this frontier in the analytic domain.
+3. In the second test, every point in $O$ can be joined inside $O$ to
+   the large boundary around zero. [`Region.blocked_finite`](MandelbrotArea/RimReturnPlaneFlightLocal.lean)
+   gives local finiteness of the blocked points there. If local
+   boundedness held at one point but failed to extend through $O$,
+   a whole interval of radii would meet the frontier at blocked points.
+   [`Region.propagate`](MandelbrotArea/RimReturnPlaneFlightRegion.lean)
+   rules this out. For $x\in D$, start with a large surrounding
+   neighborhood. Remove finitely many small neighborhoods covering
+   the punctures inside it, chosen to avoid $x$. All remaining
+   boundaries are in $O$, so the maximum principle covers $x$.
+4. A further rescaling used to test the analytic estimate must
+   preserve these hypotheses. [`Near`](MandelbrotArea/RimReturnPlaneFlightTrace.lean)
+   keeps the new full limiting set inside $Z$.
+   [`InitialNear`](MandelbrotArea/RimReturnPlaneFlightInitialLimit.lean)
+   keeps the new analytic domain at least as large as $D$. A single
+   point of $O$ is kept in a fixed window before normalization.
+   [`Shells.access`](MandelbrotArea/RimReturnPlaneFlightWindows.lean)
+   then supplies the estimates for the collision argument.
+
+The remaining dynamical task is to produce the trials with a suitable
+limiting orbit, or prove coverage also in their absence. The geometry
+is a condition on the **full** limiting orbit, including arbitrarily
+late visits. The countability of $P$ alone does not establish either test.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce
