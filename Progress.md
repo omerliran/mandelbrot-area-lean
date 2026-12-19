@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Arbitrary return times and matching gaps](Surgery.md#recurrent-paths-and-matching-return-times). A bounded count of visits before reaching a compact target now suffices to eliminate a point, regardless of elapsed time. In the interior case, the remaining paths avoid a fixed central disk. Returns without a uniform inverse require arbitrarily many matching critical visit gaps. These are necessary conditions for the obstruction, with the slow collisions and residual geometry still open.
+
 [Long orbit segments can be removed from the geometry test](Surgery.md#beyond-every-fixed-multiple-of-the-original-time). Under interior slow collisions, failure of coverage forces control past every fixed multiple of the marked time, including new limiting positions outside the original prefix. The remaining test concerns points outside those segments and their finite chains of landings. General existence of the collisions and the residual geometry remain open.
 
 [The multiplier condition has been removed](Surgery.md#removing-the-multiplier-condition). For slow collisions with a bounded local visit count, only the geometric tests near nonisolated excluded positions and at infinity remain. The proof uses the actual order-two poles of the parameter calculation. General existence of these trials and geometric bounds remains open.

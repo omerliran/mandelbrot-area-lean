@@ -88,15 +88,20 @@ open Reach
 namespace Delivery
 variable {A₀ : Finset ℂ} {β₀ : ℕ → ℂ}
 
+
 public structure Flow (l : Filter ι) (c : ℂ) (κ₀ : ι → ℕ) (S W : Set ℂ) : Prop
     extends Polar.Protected l c κ₀ S W where
   back : reaches l c κ₀ W ∩ Reach.clear l c κ₀ ⊆ W
 
-public theorem necessary (L : Ultrafilter ι) (s : InfiniteReturns c)
+public theorem necessary_data (L : Ultrafilter ι) (s : InfiniteReturns c)
     (h : ¬Ample c) (b : 1 ≤ B) (t : 1 ≤ T) (p : 0 < R)
     (w : ∀ ε : ℝ, 0 < ε → ∃ᶠ i in (L:Filter ι), Trial c B T R N ε (κ₀ i))
     (k : IsCompact S) (u : S ⊆ Reach.clear (L:Filter ι) c κ₀) :
-    ∃ W, Flow (L:Filter ι) c κ₀ S W := by
+    ∃ (k : ι → ℕ) (Z : ι → ℂ → ℂ), k =ᶠ[(L:Filter ι)] κ₀ ∧
+      Tested c k (L:Filter ι) Z B ∧
+      Tendsto (fun i ↦ ‖critical (k i) c‖) (L:Filter ι) (𝓝 0) ∧
+      Holomorphic (L:Filter ι) (forms c k Z) (Reach.clear (L:Filter ι) c k) ∧
+      Flow (L:Filter ι) c κ₀ S (regularSet (L:Filter ι) (forms c k Z)) := by
   have v := (Ultrafilter.frequently_iff_eventually.mp (w 1 one_pos)).mono fun _ i ↦ i.2.1
   have q : Tendsto (fun i ↦ ‖critical (κ₀ i) c‖) (L:Filter ι) (𝓝 0) := by
     rw [Metric.tendsto_nhds]
@@ -117,13 +122,21 @@ public theorem necessary (L : Ultrafilter ι) (s : InfiniteReturns c)
       q.congr' (y.symm.mono fun _ e ↦ by rw [e])
     obtain ⟨a,_,d⟩ := partial_limit (c:=c)
       (W:=regularSet (L:Filter ι) (forms c k Z)) y.symm
-    exact n ⟨_,F,(inter_subset_inter d a).trans (pull L s X q' D)⟩
+    exact n ⟨k,Z,y,X,q',D,F,(inter_subset_inter d a).trans (pull L s X q' D)⟩
   obtain ⟨r₀,d,j⟩ := W
   have a : M ≤ A := le_max_right _ _
   refine ⟨r₀,by linarith only [a,d],?_⟩
   filter_upwards [j] with i e
   intro F X z t y H f l
   exact e t y H f (larger (one_pos.trans_le m) a l)
+
+public theorem necessary (L : Ultrafilter ι) (s : InfiniteReturns c)
+    (h : ¬Ample c) (b : 1 ≤ B) (t : 1 ≤ T) (p : 0 < R)
+    (w : ∀ ε : ℝ, 0 < ε → ∃ᶠ i in (L:Filter ι), Trial c B T R N ε (κ₀ i))
+    (k : IsCompact S) (u : S ⊆ Reach.clear (L:Filter ι) c κ₀) :
+    ∃ W, Flow (L:Filter ι) c κ₀ S W := by
+  obtain ⟨_,_,_,_,_,_,f⟩ := necessary_data L s h b t p w k u
+  exact ⟨_,f⟩
 
 end Delivery
 

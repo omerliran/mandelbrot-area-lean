@@ -5364,6 +5364,91 @@ This leaves the existence of slow trials and the geometry of the residual
 set open for general infinitely renormalizable parameters. Control up to
 the first departure does not imply control of the whole forward orbit.
 
+## Recurrent paths and matching return times
+
+Let $u=P_k=f_c^k(c)$ and use $D$ and $E$ from the preceding test.
+The following results concern possible failure of coverage. The slow
+trials and the residual geometric conditions remain hypotheses.
+
+### Eliminating paths with bounded visit counts
+
+Fix a compact target $K$ inside the open set of regularity, and a closed
+observation disk $B$ in physical coordinates. If no orbit visits $B$
+at $N+1$ strictly increasing times before encountering $uK$ (allowing
+the last visit to coincide with entry), then
+$$
+  \int_B |F| \le N\left(\int_{uK}|F|+X\right)
+$$
+for a tested field with transfer error $X$, with both sets inside
+$B(0,4)$. The [estimate](MandelbrotArea/RimReturnPlaneSurvivorMass.lean)
+applies the first-return inequality repeatedly, removing the target at
+each step. There is no restriction on elapsed time. The submean
+inequality gives [local boundedness](MandelbrotArea/RimReturnPlaneSurvivorLive.lean)
+after rescaling.
+
+Consequently [`Survivor.coverage`](MandelbrotArea/RimReturnPlaneSurvivorCoverage.lean)
+permits the following deletions before testing $E$ near nonisolated
+points of $D^c$ and at infinity.
+
+1. Start with any compact subset of $D$ and add all finite chains of
+   uniform landings as above. Call the resulting set $O$.
+2. Add points of $D$ at which arbitrarily many visits in every
+   neighborhood while avoiding each compact target in $O$ are impossible.
+   The precise quantifiers use the same ultrafilter as the trials.
+3. Add all finite landing chains to the enlarged set.
+
+For interior trials the [stronger test](MandelbrotArea/RimReturnPlaneSurvivorCoverage.lean)
+also includes the limiting tube in $O$ where it meets $D$, and restricts
+the paths under consideration. Under failure,
+[`interior_obstruction`](MandelbrotArea/RimReturnPlaneSurvivorInterior.lean)
+selects one tube size $\alpha>0$ and one endpoint sequence for **all**
+compact seeds. The paths must stay outside the finite tube and satisfy
+$|f_c^a(z)|\ge\sqrt\alpha |u|$ at every intervening time, including both
+endpoints. Indeed the only exit from the tube passes through a
+[fixed compact annulus](MandelbrotArea/RimReturnPlaneSurvivorGate.lean)
+around the limiting collision. A point closer than $\sqrt\alpha |u|$
+to zero enters the tube on its very next iterate. One additional return
+gives the bound through the [last observed visit](MandelbrotArea/RimReturnPlaneSurvivorAvoid.lean).
+
+### An inverse radius independent of duration
+
+Assume only arbitrarily close shielded revisits with fixed size and
+first derivative bounds, as in `Duo.Fine`. At any $o\in D$ there is
+$r>0$ with the following property. Fix any $a>0$ and integer $N\ge0$.
+At sufficiently fine resolutions, consider any positive $n$ and any $z$
+such that $y=f_c^n(z)$ lies within $R=|u|r$ of $uo$, with
+$|f_c^i(z)|\ge a|u|$ for $i<n$.
+
+* Form a graph on the times $i<n$ with $P_i\in B(y,1024R)$.
+  Join two vertices when, for their positive difference $d$, either
+  $f_c^{n-d}(z)$ or $f_c^d(y)$ lies in that same ball.
+* If every nonempty induced subgraph has a vertex of degree at most $N$,
+  [`sparse_inverse`](MandelbrotArea/RimReturnPlaneSurvivorSparse.lean)
+  provides an inverse branch of $f_c^n$ throughout $B(y,250R)$
+  taking $y$ to $z$. The number of vertices can be arbitrarily large.
+
+The proof follows inverse charts centered at the actual endpoint.
+A critical visit near $o$ comes after a preimage of zero arbitrarily
+close to $c$ at scale $|u|^2$. This preimage is
+[omitted](MandelbrotArea/RimReturnPlaneSurvivorRim.lean) by the
+corresponding chart. Distortion pushes each cut arbitrarily close to
+the rim. [Coloring](MandelbrotArea/RimReturnPlaneSurvivorMatches.lean)
+with $N+1$ colors gives [separate packing estimates](MandelbrotArea/RimReturnPlaneSurvivorColor.lean)
+within the color classes. The total cost leaves derivative at least
+$1000R$ at the origin, so the quarter theorem gives the asserted radius.
+
+### What failure would require
+
+At each point of the regularity frontier in $D$, the
+[return dichotomy](MandelbrotArea/RimReturnPlaneSurvivorDichotomy.lean)
+supplies arbitrarily close returns avoiding the prescribed compact
+target, the tube and the central disk before the endpoint. Either a
+branch of the stated size exists with forward derivative below $10^{20}$,
+or no such branch exists and some nonempty induced subgraph has minimum
+degree greater than $N$. Its earliest vertex alone gives more than $N$
+distinct matching lags. This holds for each fixed $N$ eventually, with
+the same radius $r$. It does not exclude either alternative.
+
 ## A common lag excludes the successive pattern
 
 **Correction to the two-collision test.** The order assumed in that

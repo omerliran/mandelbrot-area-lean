@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneSurvivorDichotomy
 import MandelbrotArea.RimReturnPlaneDeliveryCoverage
 import MandelbrotArea.RimReturnPlanePolarCoverage
 import MandelbrotArea.RimReturnPlaneReachCoverage
@@ -243,6 +244,73 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.necessary_data
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.PathBarrier.backtrack
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.priced
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.setup
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.fixed
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.interior_obstruction
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.shield
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.price
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.cut
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.through
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.crowded_of
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.crowded.many_lags
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.PathBarrier.dichotomy
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.level.subset
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.level.measurable
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.level.rounds_of
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.sparse_inverse
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.total.zero
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.total.skip
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.total.add
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.total.bound
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.thin
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.thin
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.nonsingular
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.omitted
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.hole
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.rim
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Encounter.mem
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Encounter.apart
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.total.painted
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.sparse.paint
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.of_total
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.inverse
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.coverage
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.interior_coverage
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.start
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.center
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.inside
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.cut
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.misses
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.up
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.by_gaps
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Encounter
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Encounter.post
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Encounter.both
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.survives
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.lives.reindex
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.lives.mono
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.boundary_blocked
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Barrier
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Barrier.weaken
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.necessary
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.gate.stays
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.gate.missed
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.gate.lower
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.gate.recurrent
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.gate_exists
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.limiting
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.outside
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.remains.mono
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.paths
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.PathBarrier
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.PathBarrier.weaken
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.account
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.count
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Polar.Law.incompatible
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Polar.obstruction_data
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.landed
@@ -1785,6 +1853,73 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.necessary_data
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.PathBarrier.backtrack
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.priced
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.setup
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.fixed
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.interior_obstruction
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.shield
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.price
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.cut
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.through
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.crowded_of
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.crowded.many_lags
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.PathBarrier.dichotomy
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.level.subset
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.level.measurable
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.level.rounds_of
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.sparse_inverse
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.total.zero
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.total.skip
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.total.add
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.total.bound
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.thin
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.thin
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.nonsingular
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.omitted
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.hole
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.rim
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Encounter.mem
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Encounter.apart
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.total.painted
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.sparse.paint
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.of_total
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.inverse
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.coverage
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.interior_coverage
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.start
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.center
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.inside
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.cut
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.misses
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.up
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.by_gaps
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Encounter
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Encounter.post
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Encounter.both
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.survives
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.lives.reindex
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.lives.mono
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.boundary_blocked
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Barrier
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Barrier.weaken
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.necessary
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.gate.stays
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.gate.missed
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.gate.lower
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.gate.recurrent
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.gate_exists
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.limiting
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.outside
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.remains.mono
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.paths
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.PathBarrier
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.PathBarrier.weaken
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.account
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.count
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Polar.Law.incompatible
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Polar.obstruction_data
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.landed

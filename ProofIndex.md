@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 28,882 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,458 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 28,970 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,481 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -3851,7 +3851,7 @@ These 28,882 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPlaneDeliveryAvoid](MandelbrotArea/RimReturnPlaneDeliveryAvoid.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.`** `no_loop`
 * [RimReturnPlaneDeliveryCoverage](MandelbrotArea/RimReturnPlaneDeliveryCoverage.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.`** `interior_coverage`
 * [RimReturnPlaneDeliveryDepart](MandelbrotArea/RimReturnPlaneDeliveryDepart.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.`** `depart` `firstOut.eq` `firstOut.eq_1`
-* [RimReturnPlaneDeliveryFlow](MandelbrotArea/RimReturnPlaneDeliveryFlow.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.`** `Flow.back` `Flow.toProtected` `necessary`
+* [RimReturnPlaneDeliveryFlow](MandelbrotArea/RimReturnPlaneDeliveryFlow.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.`** `Flow.back` `Flow.toProtected` `necessary` `necessary_data`
 * [RimReturnPlaneDeliveryHit](MandelbrotArea/RimReturnPlaneDeliveryHit.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.`** `hit`
 * [RimReturnPlaneDeliveryInterior](MandelbrotArea/RimReturnPlaneDeliveryInterior.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.`** `obstruction`
 * [RimReturnPlaneDeliveryLanded](MandelbrotArea/RimReturnPlaneDeliveryLanded.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.`** `landed`
@@ -4091,6 +4091,29 @@ These 28,882 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPlaneReturnDisk](MandelbrotArea/RimReturnPlaneReturnDisk.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `return_disk` `returns_deriv` `returns_entire` `scale_dist`
 * [RimReturnPlaneSparse](MandelbrotArea/RimReturnPlaneSparse.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Sparse.`** `avoid` `backward` `circle` `first` `isolated` `mark` `omitted` `regular` `second`
 * [RimReturnPlaneSuppress](MandelbrotArea/RimReturnPlaneSuppress.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Flow.`** `isolated` `suppress`
+* [RimReturnPlaneSurvivorAvoid](MandelbrotArea/RimReturnPlaneSurvivorAvoid.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.gate.`** `lower` `missed` `recurrent` `stays`
+* [RimReturnPlaneSurvivorBarrier](MandelbrotArea/RimReturnPlaneSurvivorBarrier.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `Barrier.blocked_returns` `Barrier.returns` `Barrier.toFlow` `Barrier.weaken` `boundary_blocked` `lives.mono` `lives.reindex` `necessary`
+* [RimReturnPlaneSurvivorBranch](MandelbrotArea/RimReturnPlaneSurvivorBranch.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.`** `base` `bound` `center` `cut` `inside` `misses` `solves` `source` `start` `target` `up`
+* [RimReturnPlaneSurvivorColor](MandelbrotArea/RimReturnPlaneSurvivorColor.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `Encounter.apart` `Encounter.mem` `total.painted`
+* [RimReturnPlaneSurvivorCoverage](MandelbrotArea/RimReturnPlaneSurvivorCoverage.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `coverage` `interior_coverage`
+* [RimReturnPlaneSurvivorCut](MandelbrotArea/RimReturnPlaneSurvivorCut.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.`** `away` `cut` `depth` `positive` `price` `size` `target` `through`
+* [RimReturnPlaneSurvivorDelay](MandelbrotArea/RimReturnPlaneSurvivorDelay.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.PathBarrier.`** `backtrack`
+* [RimReturnPlaneSurvivorDichotomy](MandelbrotArea/RimReturnPlaneSurvivorDichotomy.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `PathBarrier.dichotomy` `crowded.many_lags` `crowded_of`
+* [RimReturnPlaneSurvivorFixed](MandelbrotArea/RimReturnPlaneSurvivorFixed.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `fixed` `priced` `setup`
+* [RimReturnPlaneSurvivorGate](MandelbrotArea/RimReturnPlaneSurvivorGate.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `shield`
+* [RimReturnPlaneSurvivorInterior](MandelbrotArea/RimReturnPlaneSurvivorInterior.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `interior_obstruction`
+* [RimReturnPlaneSurvivorInverse](MandelbrotArea/RimReturnPlaneSurvivorInverse.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.Segment.`** `inverse` `of_total`
+* [RimReturnPlaneSurvivorLive](MandelbrotArea/RimReturnPlaneSurvivorLive.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `survives`
+* [RimReturnPlaneSurvivorMass](MandelbrotArea/RimReturnPlaneSurvivorMass.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `account` `count` `level.eq_1` `level.eq_2` `level.eq_def`
+* [RimReturnPlaneSurvivorMatches](MandelbrotArea/RimReturnPlaneSurvivorMatches.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.sparse.`** `paint`
+* [RimReturnPlaneSurvivorOpen](MandelbrotArea/RimReturnPlaneSurvivorOpen.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `gate_exists` `limiting` `outside`
+* [RimReturnPlaneSurvivorPaths](MandelbrotArea/RimReturnPlaneSurvivorPaths.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `PathBarrier.paths` `PathBarrier.regular` `PathBarrier.target` `PathBarrier.toBarrier` `PathBarrier.weaken` `paths` `remains.mono`
+* [RimReturnPlaneSurvivorRim](MandelbrotArea/RimReturnPlaneSurvivorRim.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.BranchAt.`** `hole` `nonsingular` `omitted` `rim`
+* [RimReturnPlaneSurvivorRounds](MandelbrotArea/RimReturnPlaneSurvivorRounds.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.level.`** `measurable` `rounds_of` `subset`
+* [RimReturnPlaneSurvivorSeparate](MandelbrotArea/RimReturnPlaneSurvivorSeparate.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `Encounter.both` `Encounter.branch` `Encounter.hits` `Encounter.inside` `Encounter.orbit` `Encounter.post` `Encounter.rim` `Encounter.time` `by_gaps`
+* [RimReturnPlaneSurvivorSparse](MandelbrotArea/RimReturnPlaneSurvivorSparse.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `sparse_inverse`
+* [RimReturnPlaneSurvivorThin](MandelbrotArea/RimReturnPlaneSurvivorThin.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.`** `BranchAt.thin` `Segment.thin`
+* [RimReturnPlaneSurvivorTotal](MandelbrotArea/RimReturnPlaneSurvivorTotal.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.total.`** `add` `bound` `skip` `zero`
 * [RimReturnPlaneTaylorCircle](MandelbrotArea/RimReturnPlaneTaylorCircle.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.`** `circle` `circle_charge`
 * [RimReturnPlaneTaylorCluster](MandelbrotArea/RimReturnPlaneTaylorCluster.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.`** `cluster`
 * [RimReturnPlaneTaylorCollision](MandelbrotArea/RimReturnPlaneTaylorCollision.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.`** `collision` `speed`
