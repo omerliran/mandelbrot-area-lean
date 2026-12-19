@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 27,172 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 4,894 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 27,265 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 4,922 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -3444,6 +3444,13 @@ These 27,172 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnGapSweepFinite](MandelbrotArea/RimReturnGapSweepFinite.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.`** `finite` `inherited`
 * [RimReturnGapSweepHole](MandelbrotArea/RimReturnGapSweepHole.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.`** `count` `hole`
 * [RimReturnGapSweepInterval](MandelbrotArea/RimReturnGapSweepInterval.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.`** `shorter`
+* [RimReturnGapSweepLimitBound](MandelbrotArea/RimReturnGapSweepLimitBound.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.LimitPosts.`** `regular_bound`
+* [RimReturnGapSweepLimitFinite](MandelbrotArea/RimReturnGapSweepLimitFinite.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.LimitPosts.`** `finite` `size.eq_1`
+* [RimReturnGapSweepLimitRank](MandelbrotArea/RimReturnGapSweepLimitRank.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.LimitPosts.`** `weak_rank` `weak_step`
+* [RimReturnGapSweepLimitStep](MandelbrotArea/RimReturnGapSweepLimitStep.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.LimitPosts.`** `away` `promote`
+* [RimReturnGapSweepLimitStrata](MandelbrotArea/RimReturnGapSweepLimitStrata.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.LimitPosts.`** `regular_finite` `steep_finite`
+* [RimReturnGapSweepLimitTopology](MandelbrotArea/RimReturnGapSweepLimitTopology.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.LimitPosts.`** `away_of_finite` `countable_of_empty` `countable_step` `discrete_countable` `next_derivative` `no_cluster`
+* [RimReturnGapSweepLimitVisits](MandelbrotArea/RimReturnGapSweepLimitVisits.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.LimitPosts.`** `first_step` `rank` `rank_subset`
 * [RimReturnGapSweepPoint](MandelbrotArea/RimReturnGapSweepPoint.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.`** `retain`
 * [RimReturnGapSweepRefine](MandelbrotArea/RimReturnGapSweepRefine.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.`** `refine_point`
 * [RimReturnGapSweepSeparate](MandelbrotArea/RimReturnGapSweepSeparate.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.`** `profile` `separate`
@@ -3538,6 +3545,27 @@ These 27,172 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPlanePairs](MandelbrotArea/RimReturnPlanePairs.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `Flow.balance` `Flow.change` `Flow.entire` `Flow.hol` `Flow.nonzero` `Flow.op` `Flow.scale` `Pair.avoid` `Pair.hit` `Pair.of_eq` `lift_image`
 * [RimReturnPlanePatch](MandelbrotArea/RimReturnPlanePatch.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Flow.`** `patch`
 * [RimReturnPlanePostCircle](MandelbrotArea/RimReturnPlanePostCircle.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `post_circle` `shifted`
+* [RimReturnPlanePostRank](MandelbrotArea/RimReturnPlanePostRank.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `post_countable` `post_rank`
+* [RimReturnPlanePunctureBoundary](MandelbrotArea/RimReturnPlanePunctureBoundary.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `continuation` `plane`
+* [RimReturnPlanePunctureBounded](MandelbrotArea/RimReturnPlanePunctureBounded.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `compact_bound` `prefix_bound` `propagate`
+* [RimReturnPlanePunctureDense](MandelbrotArea/RimReturnPlanePunctureDense.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `dense_zero`
+* [RimReturnPlanePunctureDirect](MandelbrotArea/RimReturnPlanePunctureDirect.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `direct_zero`
+* [RimReturnPlanePunctureDomain](MandelbrotArea/RimReturnPlanePunctureDomain.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `disk` `remove`
+* [RimReturnPlanePunctureExhaustion](MandelbrotArea/RimReturnPlanePunctureExhaustion.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `exhaustion` `zero`
+* [RimReturnPlanePunctureExplosion](MandelbrotArea/RimReturnPlanePunctureExplosion.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `calm_omits` `expansion` `explosion`
+* [RimReturnPlanePunctureFibers](MandelbrotArea/RimReturnPlanePunctureFibers.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `Form.hol` `Form.live` `Form.op` `Form.open_good` `Form.small` `Form.small_bad` `SheetMap.connected` `SheetMap.constant` `SheetMap.fiber` `SheetMap.hol` `SheetMap.moves` `SheetMap.op` `SheetMap.preimage` `zero_count`
+* [RimReturnPlanePunctureFinite](MandelbrotArea/RimReturnPlanePunctureFinite.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `estimate` `finite`
+* [RimReturnPlanePunctureFixed](MandelbrotArea/RimReturnPlanePunctureFixed.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `finite_isolated` `fixed_calm` `outside_fixed`
+* [RimReturnPlanePunctureLaw](MandelbrotArea/RimReturnPlanePunctureLaw.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `Law.balance` `Law.form` `Law.scale` `Law.sheetMap` `chart_law` `coefficient` `cut.eq_1` `cut_count` `cut_open` `off_cut`
+* [RimReturnPlanePunctureNoPair](MandelbrotArea/RimReturnPlanePunctureNoPair.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `no_pair`
+* [RimReturnPlanePunctureOmission](MandelbrotArea/RimReturnPlanePunctureOmission.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `forced` `omission_forward` `omission_iterate` `omission_open` `omission_subset`
+* [RimReturnPlanePuncturePairs](MandelbrotArea/RimReturnPlanePuncturePairs.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `Law.controlled` `countable_pairs`
+* [RimReturnPlanePuncturePrefix](MandelbrotArea/RimReturnPlanePuncturePrefix.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `domain_count` `domain_mem` `domain_open` `marked` `separated.shrink`
+* [RimReturnPlanePunctureRepetition](MandelbrotArea/RimReturnPlanePunctureRepetition.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `exceptional_finite` `finite_orbit`
+* [RimReturnPlanePunctureScattered](MandelbrotArea/RimReturnPlanePunctureScattered.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `full` `scattered` `thick` `whole`
+* [RimReturnPlanePunctureSuppress](MandelbrotArea/RimReturnPlanePunctureSuppress.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.SheetMap.`** `suppress`
+* [RimReturnPlanePunctureWindow](MandelbrotArea/RimReturnPlanePunctureWindow.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `eventually_inside` `larger` `regular_on` `window_limit`
+* [RimReturnPlanePunctureZero](MandelbrotArea/RimReturnPlanePunctureZero.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `Law.avoid` `Law.critical_zero` `Law.impossible` `Law.pull` `Law.through` `vanishes.bad`
 * [RimReturnPlaneReturnDisk](MandelbrotArea/RimReturnPlaneReturnDisk.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `return_disk` `returns_deriv` `returns_entire` `scale_dist`
 * [RimReturnPlaneSparse](MandelbrotArea/RimReturnPlaneSparse.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Sparse.`** `avoid` `backward` `circle` `first` `isolated` `mark` `omitted` `regular` `second`
 * [RimReturnPlaneSuppress](MandelbrotArea/RimReturnPlaneSuppress.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Flow.`** `isolated` `suppress`

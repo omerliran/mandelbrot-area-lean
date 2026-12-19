@@ -4360,6 +4360,87 @@ to the orbit differentials still requires controlling the poles and
 growth after normalization. No implication from infinite renormalizability
 to unconditional coverage is claimed.
 
+## Countably many singularities at shallow returns
+
+The rescaled critical values have more structure than empty interior.
+Let $c$ satisfy `InfiniteReturns` and take any ultrafilter of shielded
+times $k_i$ with a fixed shielding constant $B\ge 1$. Put $u_i=P_{k_i}$.
+Let $P$ consist of points $z$ for which every neighborhood eventually
+contains some $P_j/u_i$ with $j\le k_i$, allowing the index $j$ to vary.
+For each $T\ge 1$,
+[`post_rank`](MandelbrotArea/RimReturnPlanePostRank.lean) gives a
+finite $J(B,T)$ such that taking accumulation points $J$ times
+starting from $P\cap\overline B(0,T)$ leaves the empty set. In
+particular $P$ is countable. This is uniform in the parameter and
+does not assume failure of coverage.
+
+The proof uses the [bound on separated regular returns](MandelbrotArea/RimReturnGapSweepLimitBound.lean).
+For a fixed lower bound on the inverse radius, the bound on their number
+is independent of the requested separation. The allowed error can depend
+on that separation. In the limit this gives a finite set for each such
+lower bound. Strong returns likewise have finitely many limits at each
+fixed positive strength. After removing isolated points, limits have to
+come from weak returns. At each further step, failure to belong to the
+next weak stratum gives a neighborhood where limits in the current
+stratum are regular with a common positive radius. The
+[derived set inclusion](MandelbrotArea/RimReturnGapSweepLimitStep.lean)
+and the finite number of strata give the
+[rank bound](MandelbrotArea/RimReturnGapSweepLimitRank.lean).
+
+### Allowing singularities in the limiting differential
+
+In `FlightPressure.Chart.Plane.Punctured`,
+[`dense_zero`](MandelbrotArea/RimReturnPlanePunctureDense.lean)
+assumes shielding and vanishing transfer error (`Tested`), a single
+limiting inverse chart (`Passage`) and joint convergence to $H$ on
+a dense open set. Suppose $H$ is analytic on an open set $O$ with
+countable complement and $vp\in O$, where $vp=f(0)$ is the marked
+value of the limiting forward map. Then $H$ vanishes on $O$.
+The singularities outside $O$ may be essential.
+
+To see why a countable set suffices, suppose $H$ is nonzero.
+The [pullback law](MandelbrotArea/RimReturnPlanePunctureLaw.lean)
+extends across the connected part of the sheet left after deleting a
+countable set. Every finite boundary value at a regular source point must
+be a singularity, a zero of $H$ or a limiting post. Their union is
+closed and countable. Any nonempty subset has an isolated point. A
+[localized barrier](MandelbrotArea/RimReturnPlanePunctureSuppress.lean)
+rules this out by forcing constancy. Applying the boundary argument
+also to the reciprocal excludes escape to infinity. The forward map
+therefore extends to an entire map.
+
+The [dynamical obstruction](MandelbrotArea/RimReturnPlanePunctureExplosion.lean)
+applies to even entire $f$ with $f'(0)=0$, $f(0)\ne0$ and a preimage
+of zero. There are uncountably many points where no tail of iterates
+omits two distinct values on a neighborhood. But regularity at $f(0)$
+forces a vanishing limit at zero via the pullback law. Propagating this
+through inverse images gives
+[local omission outside a countable set](MandelbrotArea/RimReturnPlanePunctureZero.lean),
+a contradiction.
+
+### Finite estimate away from the earlier posts
+
+For a `Marker` with first entry time $n\le k$, put $u=P_k$ and
+$$
+ W_t=\{z:1/t\le |z|\le t,\quad |z-P_j/u|\ge 1/t\ \text{for every }j<n\}.
+$$
+The [first entry property](MandelbrotArea/RimReturnPlanePuncturePrefix.lean)
+keeps the limiting marked value away from zero and the earlier posts.
+For fixed $c,B,K$, observation radius $M\ge1$ and any envelope $\Lambda$,
+[`estimate`](MandelbrotArea/RimReturnPlanePunctureFinite.lean)
+gives $R\ge M$ independent of $k,n$. Suppose the time is shielded,
+the marker bound is $K$, `Budget c 0 F X` holds and $X,Y\ge0$.
+If $H$ is analytic around $W_R$ and satisfies
+$$
+  A\le |H(w)|\quad(w\in W_M),\qquad
+  |H(z)|\le A\Lambda(t)\quad(1\le t\le R,\ z\in W_t),
+$$
+and $|u^2F(uz)-H(z)|\le Y$ on `TestedOn c k R`, then
+$A\le R(X+Y)$. The proof uses no bounds on pole orders or residues
+at the earlier posts. Two issues remain for actual orbit differentials.
+The marked value itself can carry a pole if one includes later terms,
+and the relative growth bound on the windows still needs justification.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

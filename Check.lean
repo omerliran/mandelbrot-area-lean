@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlanePunctureFinite
 import MandelbrotArea.RadialSumCandidateTableRemainder
 import MandelbrotArea.RimReturnPlaneFinite
 import MandelbrotArea.QuadHighPower
@@ -226,6 +227,20 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.LimitPosts.regular_bound
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.LimitPosts.rank
+#check Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.LimitPosts.weak_step
+#check Periods.Surgery.FlightPressure.Chart.Plane.post_rank
+#check Periods.Surgery.FlightPressure.Chart.Plane.post_countable
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.explosion
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Law.impossible
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.continuation
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.direct_zero
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.dense_zero
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.domain_count
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.marked
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.zero
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.estimate
 #check Periods.RadialSum.Candidate.Grid.Blocks.high_packet
 #check Periods.RadialSum.Candidate.Grid.Blocks.low_packet
 #check Periods.RadialSum.Candidate.Grid.Blocks.low_sound
@@ -1314,6 +1329,20 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.LimitPosts.regular_bound
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.LimitPosts.rank
+#print axioms Periods.Ramified.Landing.FullPull.Gap.RigidReturn.Sweep.LimitPosts.weak_step
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.post_rank
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.post_countable
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.explosion
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Law.impossible
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.continuation
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.direct_zero
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.dense_zero
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.domain_count
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.marked
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.zero
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.estimate
 #print axioms Periods.RadialSum.Candidate.Grid.Blocks.high_packet
 #print axioms Periods.RadialSum.Candidate.Grid.Blocks.low_packet
 #print axioms Periods.RadialSum.Candidate.Grid.Blocks.low_sound
