@@ -451,6 +451,76 @@ estimates enter this check.
   and the signs of the imaginary parts. The resulting contribution is
   at least $2\pi\cdot4110132055/10^{12}$ in addition to $A_3$.
 
+### A positive correction after summing all odd periods
+
+[`odd_certified` and `odd_total_positive`](MandelbrotArea/RadialSumCandidateOddPositive.lean)
+strengthen the odd-period bound to
+$$
+ U>0.08324550154712699,\qquad
+ S_{\rm odd}>0.00001009379818.
+$$
+The sum includes the negative contribution of period three. No statistical
+window or nullity hypothesis enters the sign proof.
+
+* [`low_packet`](MandelbrotArea/RadialSumCandidateGridLowTotal.lean) covers
+  148 conjugate pairs of periods 5 through 17 with total area at least
+  $2\pi\cdot3920126072/10^{12}$. The first two coefficients give the
+  lower bound $\pi(|b_1|^2+2|b_2|^2)$ for each component. For
+  $n+1$ the period, put $j=D_n$, $d=P_n'$, $e=P_n''/2$ and $m=D_n'$,
+  where primes denote parameter derivatives at the center. The
+  [second inverse coefficient identity](MandelbrotArea/RadialSumCandidateOrbitQuadratic.lean)
+  is $(2jd)^3 b_2=-2(md+je+j^2d^2)$. The
+  [five-variable estimate](MandelbrotArea/RadialSumCandidateGridTwoTrajectory.lean)
+  tracks $P_n,d,j,e,m$ on the full parameter disk. It gives
+  [a lower bound](MandelbrotArea/RadialSumCandidateGridTwoNumerator.lean)
+  for the squared numerator with a rounding allowance of $1/1000$.
+  [`low_sound`](MandelbrotArea/RadialSumCandidateGridTwoWeight.lean)
+  transfers the integer tests to areas.
+* [`high_packet`](MandelbrotArea/RadialSumCandidateGridHighTotal.lean) covers
+  2132 pairs of periods 19 through 125 with total area at least
+  $2\pi\cdot329801650/10^{12}$ from the first coefficient.
+  [Adaptive error propagation](MandelbrotArea/RadialSumCandidateGridAdaptivePropagation.lean)
+  uses the sizes of the individual orbit values in the computation.
+* Every sample is checked by kernel reduction, including the
+  [disjointness conditions](MandelbrotArea/RadialSumCandidateGridBlocks.lean).
+  The two period ranges are disjoint. Adding the cubic lower bound
+  and using the exact odd transmission law gives the claimed sign.
+
+### Period four alone exceeds the proposed deficits
+
+[`Four.Table.upper` and `fourth_deficit`](MandelbrotArea/RadialSumCandidateTableArea.lean)
+give the stronger unconditional estimates
+$$
+ A_4\le 0.0074506053600738\,\pi,\qquad E_4<-0.00113692554216567.
+$$
+In particular $E_4$ lies strictly below both proposed values of the total
+correction. For each of the [six charts](MandelbrotArea/RadialSumCandidateTableSix.lean),
+take a degree-six Gaussian integer polynomial $P(z)$, an integer $r$ and
+$D=10^{11}$. In the period-four equation substitute $c=(P(z)+rt)/D$,
+and multiply by $4096D^6$. Write the resulting polynomial in $z,t$ as
+$a t+Q(z,t)$. The [integer checks](MandelbrotArea/RadialSumCandidateTableBounds.lean)
+verify that twice the sum of the absolute real and imaginary parts of
+all coefficients of $Q$ is less than $|a|$. This provides
+[a root](MandelbrotArea/RadialSumCandidateTableRoot.lean) for each
+$|z|\le1$ with $|t|\le1$. To enclose the whole chart about $C/D$,
+multiply $P-C$ by its reversed conjugate polynomial. On the circle the
+modulus of the product equals $|P-C|^2$. The
+[coefficient bound](MandelbrotArea/RadialSumCandidateTableCircle.lean)
+therefore preserves cancellation in the squared modulus.
+The six disjoint disks exhaust the roots by degree.
+
+Combining the signs gives [necessary tests](MandelbrotArea/RadialSumCandidateTableRemainder.lean).
+Each row assumes only the hypothesis in its first column.
+
+| Hypothesis | Upper bound on all even corrections | Lower bound on all corrections except period four |
+| --- | ---: | ---: |
+| Rational shift from $C$ | $-0.00110470729316$ | $0.00004231204718$ |
+| Odd contact candidate | $-0.00110470744632$ | $0.00004231189402$ |
+| $\lvert H\rvert$ in the statistical window | $-0.00110470098818$ | $0.00004230874216$ |
+
+The last row also implies $\sum_{p\ge5}E_p>0.00167753234216$.
+There is no proof here that any row's hypothesis holds or fails.
+
 ### Every pair of Taylor orders
 
 The exact transmission factors also admit a closed form beyond first

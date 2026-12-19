@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumCandidateTableRemainder
 import MandelbrotArea.RimReturnPlaneFinite
 import MandelbrotArea.QuadHighPower
 import MandelbrotArea.RadialSumCandidateGridAdaptivePropagation
@@ -225,6 +226,19 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.Candidate.Grid.Blocks.high_packet
+#check Periods.RadialSum.Candidate.Grid.Blocks.low_packet
+#check Periods.RadialSum.Candidate.Grid.Blocks.low_sound
+#check Periods.RadialSum.Candidate.Parity.odd_certified
+#check Periods.RadialSum.Candidate.Parity.odd_total_positive
+#check Periods.RadialSum.Candidate.Parity.even_window
+#check Periods.RadialSum.Candidate.Parity.even_odd_target
+#check Periods.RadialSum.Candidate.Parity.even_rational_target
+#check Periods.RadialSum.Candidate.Four.Table.upper
+#check Periods.RadialSum.Candidate.Four.Table.fourth_deficit
+#check Periods.RadialSum.Candidate.Four.Table.other_if_window
+#check Periods.RadialSum.Candidate.Four.Table.tail_if_shift
+#check Periods.RadialSum.Candidate.Four.Table.profile_tail_if_odd
 #check Periods.Surgery.FlightPressure.Chart.visit_bound
 #check Periods.Surgery.FlightPressure.Chart.all_visits
 #check Periods.Surgery.FlightPressure.Chart.Plane.Barrier.zeros
@@ -1300,6 +1314,19 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.Candidate.Grid.Blocks.high_packet
+#print axioms Periods.RadialSum.Candidate.Grid.Blocks.low_packet
+#print axioms Periods.RadialSum.Candidate.Grid.Blocks.low_sound
+#print axioms Periods.RadialSum.Candidate.Parity.odd_certified
+#print axioms Periods.RadialSum.Candidate.Parity.odd_total_positive
+#print axioms Periods.RadialSum.Candidate.Parity.even_window
+#print axioms Periods.RadialSum.Candidate.Parity.even_odd_target
+#print axioms Periods.RadialSum.Candidate.Parity.even_rational_target
+#print axioms Periods.RadialSum.Candidate.Four.Table.upper
+#print axioms Periods.RadialSum.Candidate.Four.Table.fourth_deficit
+#print axioms Periods.RadialSum.Candidate.Four.Table.other_if_window
+#print axioms Periods.RadialSum.Candidate.Four.Table.tail_if_shift
+#print axioms Periods.RadialSum.Candidate.Four.Table.profile_tail_if_odd
 #print axioms Periods.Surgery.FlightPressure.Chart.visit_bound
 #print axioms Periods.Surgery.FlightPressure.Chart.all_visits
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Barrier.zeros
