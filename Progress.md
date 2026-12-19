@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Two simple real zeros](RadialSum.md#exactly-two-zeros-of-the-signed-correction) are the only zeros of the correction in the closed unit disk if the attracting area is at most 1.50714139. Both candidate values would imply [narrower intervals](MandelbrotArea/RadialSumWeightedZeroCandidates.lean) and rule out an affine numerator over an analytic denominator. The area ceiling and both candidate equalities remain unproved.
+
 [Instability at a single strong revisit](Surgery.md#instability-at-a-single-strong-revisit) follows without a velocity or orbit geometry test. The [analytic return limit](MandelbrotArea/RimReturnPlaneDuoAnalytic.lean) cannot be conjugate to a rotation. For an interior collision, [new positions](MandelbrotArea/RimReturnPlaneDuoInterior.lean) must accumulate near an isolated limiting prefix point. Existence of the required collisions and general coverage remain open.
 
 [Signs of the corrections](RadialSum.md#signs-on-both-sides-of-the-class-four-modulo-eight) are now determined for all three period classes if either proposed formula holds. The sum for periods indivisible by four is positive unconditionally. Both candidates require a negative sum for $4\bmod 8$ and a positive sum for multiples of eight. [Lean checks the selected components](MandelbrotArea/RadialSumWeightedBandVerified.lean) from their orbit data. The exact evaluation at weight one is still open.

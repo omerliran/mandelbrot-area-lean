@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumWeightedZeroCandidates
 import MandelbrotArea.RimReturnPlaneDuoInterior
 import MandelbrotArea.RadialSumWeightedBandVerified
 import MandelbrotArea.RimReturnPlaneDuoDomain
@@ -239,6 +240,30 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.Weighted.Zeros.measured
+#check Periods.RadialSum.Weighted.Zeros.layer3
+#check Periods.RadialSum.Weighted.Zeros.layer4
+#check Periods.RadialSum.Weighted.Zeros.layer5
+#check Periods.RadialSum.Weighted.Zeros.layer6
+#check Periods.RadialSum.Weighted.Zeros.layer7
+#check Periods.RadialSum.Weighted.Zeros.layer8
+#check Periods.RadialSum.Weighted.Zeros.corrections
+#check Periods.RadialSum.Weighted.Zeros.negative_sum
+#check Periods.RadialSum.Weighted.Zeros.common_mass
+#check Periods.RadialSum.Weighted.Zeros.dominant
+#check Periods.RadialSum.Weighted.Zeros.Solution.unique
+#check Periods.RadialSum.Weighted.Zeros.at_most_two
+#check Periods.RadialSum.Weighted.Zeros.simple
+#check Periods.RadialSum.Weighted.Zeros.agrees
+#check Periods.RadialSum.Weighted.Zeros.two_simple
+#check Periods.RadialSum.Weighted.Zeros.no_local_fraction
+#check Periods.RadialSum.Weighted.Zeros.no_polynomial
+#check Periods.RadialSum.Weighted.Zeros.formula
+#check Periods.RadialSum.Weighted.Zeros.high
+#check Periods.RadialSum.Weighted.Zeros.low
+#check Periods.RadialSum.Weighted.Zeros.concentrated
+#check Periods.RadialSum.Weighted.Zeros.proposed
+#check Periods.RadialSum.Weighted.Zeros.exclude
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.lift_point
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.small_disk
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.univalent_return
@@ -1637,6 +1662,30 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.Weighted.Zeros.measured
+#print axioms Periods.RadialSum.Weighted.Zeros.layer3
+#print axioms Periods.RadialSum.Weighted.Zeros.layer4
+#print axioms Periods.RadialSum.Weighted.Zeros.layer5
+#print axioms Periods.RadialSum.Weighted.Zeros.layer6
+#print axioms Periods.RadialSum.Weighted.Zeros.layer7
+#print axioms Periods.RadialSum.Weighted.Zeros.layer8
+#print axioms Periods.RadialSum.Weighted.Zeros.corrections
+#print axioms Periods.RadialSum.Weighted.Zeros.negative_sum
+#print axioms Periods.RadialSum.Weighted.Zeros.common_mass
+#print axioms Periods.RadialSum.Weighted.Zeros.dominant
+#print axioms Periods.RadialSum.Weighted.Zeros.Solution.unique
+#print axioms Periods.RadialSum.Weighted.Zeros.at_most_two
+#print axioms Periods.RadialSum.Weighted.Zeros.simple
+#print axioms Periods.RadialSum.Weighted.Zeros.agrees
+#print axioms Periods.RadialSum.Weighted.Zeros.two_simple
+#print axioms Periods.RadialSum.Weighted.Zeros.no_local_fraction
+#print axioms Periods.RadialSum.Weighted.Zeros.no_polynomial
+#print axioms Periods.RadialSum.Weighted.Zeros.formula
+#print axioms Periods.RadialSum.Weighted.Zeros.high
+#print axioms Periods.RadialSum.Weighted.Zeros.low
+#print axioms Periods.RadialSum.Weighted.Zeros.concentrated
+#print axioms Periods.RadialSum.Weighted.Zeros.proposed
+#print axioms Periods.RadialSum.Weighted.Zeros.exclude
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.lift_point
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.small_disk
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.univalent_return

@@ -38,8 +38,8 @@ import MandelbrotArea.QuarticEquation
 import MandelbrotArea.RadialSumCandidateOrbitSign
 import MandelbrotArea.RadialSumCandidateTableRemainder
 import MandelbrotArea.RadialSumCutWholeJacobian
-import MandelbrotArea.RadialSumWeightedBandVerified
 import MandelbrotArea.RadialSumWeightedUnique
+import MandelbrotArea.RadialSumWeightedZeroCandidates
 import MandelbrotArea.RadicalLength
 import MandelbrotArea.RealAnyGap
 import MandelbrotArea.RealFixedGap
@@ -100,5 +100,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 5319 do throwError "Expected 5319 project modules, checked {found}"
+  unless found == 5399 do throwError "Expected 5399 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

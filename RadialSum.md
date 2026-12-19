@@ -736,6 +736,90 @@ prove that acceptance implies the original adaptive enclosure and
 component-area tests. The full certificate can be rebuilt with
 `lake build MandelbrotArea.RadialSumWeightedBandVerified`.
 
+### Exactly two zeros of the signed correction
+
+The correction $C(z)=\sum_{k\ge0} C_k z^k$ converges absolutely on
+the **closed** unit disk. The coefficients are the corrections at
+each dyadic order, so this is a continuation of the
+[weighted sum](MandelbrotArea/RadialSumWeightedZeroValues.lean).
+It is distinct from the original series in [AtOne](AtOne.md).
+
+Assume $|H|\le 1.50714139$. Then $C$ has exactly two zeros in that
+disk. [Both are real and simple](MandelbrotArea/RadialSumWeightedZeroPair.lean),
+one positive and one negative. Assuming the tighter
+$|H|\le 1.5065918956$ gives the intervals
+$$
+ -0.659992 < x < -0.413843,\qquad
+  0.333266 < y < 0.477553 .
+$$
+[Either proposed unweighted sum](MandelbrotArea/RadialSumWeightedZeroCandidates.lean)
+would imply the tighter ceiling. Neither ceiling is proved here.
+
+Under the first ceiling, an identity
+$D(t)C(t)=\alpha+t\beta$ on $0<t<u\le1$ is impossible if $D$ is real
+analytic on $(-1,1)$ with $D(0)\ne0$. This includes polynomials of
+arbitrary degree. [Analytic continuation](MandelbrotArea/RadialSumWeightedZeroAnalytic.lean)
+forces the numerator to vanish at both roots. It cannot vanish
+identically because $C(0)>0$. This obstruction to an identity on an
+interval does not settle either proposed value at $t=1$.
+
+[Sieve Finch, finding 2282](https://sciencejournal.ai/forum/thread:cdcd9b34bb2202f3f143ae5ae417422b5ea5b46a41ef0de3b6b5ba53ddebc891)
+suggested splitting the multiple-of-eight certificates and using
+Rouché's theorem. The Lean proof uses a bounded recurrence and
+works at a higher area ceiling.
+
+#### Absolute dominance of the quadratic term
+
+The [projections](MandelbrotArea/RadialSumCandidateGridProjection.lean)
+of the [early](MandelbrotArea/RadialSumCandidateGridSplitEarly.lean)
+and [later](MandelbrotArea/RadialSumCandidateGridSplitLater.lean)
+packets give six [separate floors](MandelbrotArea/RadialSumWeightedZeroLayers.lean).
+Each integer in the table is multiplied by $2\pi/10^{12}$ to obtain
+a certified lower bound for $X_k$.
+
+| $k$ | Integer |
+| ---: | ---: |
+| 3 | 839173601 |
+| 4 | 170171127 |
+| 5 | 33454609 |
+| 6 | 6364901 |
+| 7 | 1068506 |
+| 8 | 190045 |
+
+Put $P_k=(1-g)X_k$, $N_k=P_k-C_k$.
+[Both sequences](MandelbrotArea/RadialSumWeightedZeroSeries.lean) are
+nonnegative and summable. Put $m_2=N_2$ and
+$m_k=\min(P_k,N_k)$ otherwise. Lean bounds the sum of $m_k$ through
+$k=8$ below by $0.3173090967$, unconditionally. Under the first
+ceiling the total of $P_k+N_k$ is strictly less than twice this
+amount. Thus [subtracting the common mass](MandelbrotArea/RadialSumWeightedZeroOverlap.lean)
+gives [strict dominance](MandelbrotArea/RadialSumWeightedZeroDominance.lean)
+$$
+ S=\sum_{k\ne2}|C_k|<-C_2.
+$$
+In particular $C(-1),C(1)<0<C(0)$. For the narrower intervals,
+the [signed transfer formula](MandelbrotArea/RadialSumWeightedZeroTransfer.lean)
+expresses $C(t)$ using $X(t)$. The uncounted part of $X(t)$ is between
+$\min(t,0)$ times the residual mass and the residual mass itself.
+These [bounds](MandelbrotArea/RadialSumWeightedZeroEnvelope.lean)
+give the [four signs](MandelbrotArea/RadialSumWeightedZeroBrackets.lean).
+
+#### Counting roots by a recurrence
+
+If a bounded complex sequence $b_m$ satisfies
+$\sum_{k\ge0} C_k b_{m+k}=0$ for every $m$, then
+$(-C_2)|b_{m+2}|\le S\sup_j|b_j|$.
+[Uniqueness](MandelbrotArea/RadialSumWeightedZeroRecurrence.lean)
+follows when $b_0=b_1=0$ by taking a supremum. Every root $z$ in the
+closed disk gives the solution $b_m=z^m$. A combination of
+[three distinct roots](MandelbrotArea/RadialSumWeightedZeroRoots.lean)
+can have its first two values zero with its third nonzero, a
+contradiction. A [multiple interior root](MandelbrotArea/RadialSumWeightedZeroSimple.lean)
+would also supply the bounded solution $(z^m)'$ and yield the same
+contradiction with the other root.
+
+Rebuild with `lake build MandelbrotArea.RadialSumWeightedZeroCandidates`.
+
 ### Every pair of Taylor orders
 
 The exact transmission factors also admit a closed form beyond first
