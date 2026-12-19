@@ -4264,6 +4264,102 @@ then proves a uniform positive obstruction by compactness with
 normalized coefficients. The bound applies without a derivative
 floor or a depth restriction.
 
+## A single inverse chart excludes every nonzero entire limit
+
+Work in `Periods.Surgery.FlightPressure.Chart.Plane`.
+Fix an `InfiniteReturns` parameter $c$ and $B\ge1$. If coverage fails,
+[`exclude`](MandelbrotArea/RimReturnPlaneDense.lean) gives a threshold
+$r>0$ for each ultrafilter. Suppose $k_i$ are shielded with constant
+$B$, $|u_i|=|P_{k_i}|<r$, and `Budget c 0` holds for $Z_i$ with error
+tending to zero. Suppose also that $H$ is entire and
+$$u_i^2Z_i(u_i z)\longrightarrow H(z)$$
+jointly in the index and the variable at every point of some dense open
+set. Then $H=0$. The entire function can have arbitrary growth. No
+convergence near zero or at the normalized critical values is required.
+
+The [single-chart version](MandelbrotArea/RimReturnPlaneVanish.lean)
+`direct_zero` only needs shielding, a `Passage`, an entire $H$ and a
+`Direct` identity on one nonempty open subchart. The dense open set
+version first intersects the source convergence set with its reflection.
+The squaring map takes the intersection to an open set. This gives
+a subchart where saturation applies to both signs and to the target.
+No invariant disk for $G$ is needed.
+
+### Why the forward map extends
+
+Write $n_i$ for the first entry times of the passage and set
+$$ f_i(z)=f_c^{n_i+1}(u_i z)/u_i. $$
+Use a refining ultrafilter if necessary. On the open component $W$ of
+eventual local boundedness containing zero, the maps and their derivatives
+[converge jointly](MandelbrotArea/RimReturnPlaneFamily.lean). The limit $f$
+satisfies $f(z)=vy$ whenever $z^2=G(y)$ on the chart. If $H\ne0$,
+[analytic continuation](MandelbrotArea/RimReturnPlaneTransport.lean)
+gives a constant $a\ne0$ with
+$$ f'(z)^2 H(f(z))=aH(z)\qquad(z\in W). $$
+
+* [`sheet_fills`](MandelbrotArea/RimReturnPlaneFilled.lean) applies
+  the maximum principle to each $f_i$ on a holomorphically embedded
+  disk. If the boundary lies in $W$, the center lies there too.
+* [`post_circle`](MandelbrotArea/RimReturnPlanePostCircle.lean)
+  uses `Sweep.hole` and compactness of a real interval to find
+  arbitrarily small circles around any target point at a uniform
+  positive distance from $P_j/u_i$, $j\le k_i$, eventually. Shrink
+  the allowed radius so that $H$ has no zeros on the circle.
+  A finite boundary pair over this circle would give nearby interior
+  points with bounded $|f'|$ by the displayed identity. For $f_i$ the
+  target has an inverse disk since $n_i\le k_i$. With target clearance
+  $\varepsilon$ and derivative bound $K$, the
+  [source radius](MandelbrotArea/RimReturnPlaneReturnDisk.lean)
+  is $\varepsilon/(4K)$ by Koebe's theorem. This gives eventual
+  boundedness across the boundary, proving
+  [`sheet_clear`](MandelbrotArea/RimReturnPlaneGuard.lean).
+* For a finite pair $(x,y)$ over $\partial W$ with $H(x)H(y)\ne0$,
+  [primitives of local square roots](MandelbrotArea/RimReturnPlaneNatural.lean)
+  turn the differential equation into an affine change with slope
+  $\pm1$. A [univalent continuation](MandelbrotArea/RimReturnPlanePatch.lean)
+  agrees on a component inside $W$. Take a relative boundary point
+  of that component in the continuation disk. A sufficiently small
+  clear circle around its image lifts to a connected curve meeting
+  the component and missing its boundary. Its entire lift lies in the
+  component. The filled disk property gives a
+  [contradiction](MandelbrotArea/RimReturnPlaneCircles.lean).
+* At a boundary point with $H(x)\ne0$, every remaining finite target
+  is an isolated zero $y$ of $H$. Restrict $f-y$ to a small target
+  disk around $y$ and extend it by zero. The preceding exclusion on
+  compact target annuli gives continuity near $x$. The extension is
+  analytic wherever nonzero and has a zero on every sufficiently
+  small circle about $x$. The [boundary uniqueness lemma](MandelbrotArea/RimReturnBarrierPlaneZeros.lean)
+  forces it to vanish near $x$. This contradicts the transport identity
+  at points tending to the pair. Apply the same argument to $1/f$
+  after excluding finite targets. Thus the boundary consists of
+  isolated zeros of $H$, which again contradicts filled disks.
+  [`Flow.plane`](MandelbrotArea/RimReturnPlaneNoPair.lean) gives $W=\mathbb C$.
+
+Now $f$ is even, $f(0)\ne0$, $f'(0)=0$, and some $b\ne0$ maps to zero.
+The zero set of $H$ contains $0,b$ and is backward invariant. If discrete,
+the iterates omit these two points off the zero set. The
+[local boundedness argument](MandelbrotArea/RimReturnPlaneCalm.lean)
+propagates from a fixed point and across the isolated points. This
+contradicts [growth of the iterates](MandelbrotArea/RimReturnPlaneExpand.lean)
+on a fixed compact disk. Hence [`backward`](MandelbrotArea/RimReturnPlaneBackward.lean)
+forces $H=0$.
+
+### A finite bound for analytic approximations
+
+For any function $\Lambda:\mathbb R\to\mathbb R$ and radius $M$,
+[`estimate`](MandelbrotArea/RimReturnPlaneFinite.lean) gives $R\ge1$
+and $r>0$ at the same $c,B$ under failure of coverage. Let $k$ be
+shielded, $|u|=|P_k|<r$, and `Budget c 0 F X` hold with $X\ge0$.
+Suppose $H$ is analytic on the radius-$R$ disk,
+$A\le |H(w)|$ at some $|w|\le M$, and
+$$|H(z)|\le A\Lambda(t)\qquad (1\le t\le R,\ |z|<t).$$
+If $Y\ge0$ bounds $|u^2F(uz)-H(z)|$ on `TestedOn c k R`,
+then $A\le R(X+Y)$. The [compactness proof](MandelbrotArea/RimReturnPlaneExhaustion.lean)
+uses only growth on fixed disks in an exhaustion. Applying the bound
+to the orbit differentials still requires controlling the poles and
+growth after normalization. No implication from infinite renormalizability
+to unconditional coverage is claimed.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

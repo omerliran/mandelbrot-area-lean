@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneFinite
 import MandelbrotArea.QuadHighPower
 import MandelbrotArea.RadialSumCandidateGridAdaptivePropagation
 import MandelbrotArea.RadialSumCandidateOddGlobal
@@ -224,6 +225,16 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.visit_bound
+#check Periods.Surgery.FlightPressure.Chart.all_visits
+#check Periods.Surgery.FlightPressure.Chart.Plane.Barrier.zeros
+#check Periods.Surgery.FlightPressure.Chart.Plane.Flow.plane
+#check Periods.Surgery.FlightPressure.Chart.Plane.sheet_fills
+#check Periods.Surgery.FlightPressure.Chart.Plane.sheet_clear
+#check Periods.Surgery.FlightPressure.Chart.Plane.direct_zero
+#check Periods.Surgery.FlightPressure.Chart.Plane.dense_zero
+#check Periods.Surgery.FlightPressure.Chart.Plane.exclude
+#check Periods.Surgery.FlightPressure.Chart.Plane.estimate
 #check Periods.Renorm.Visits.QuadTransfer.Bands.Test.Flight.Jet.exclude
 #check Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.control
 #check Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.bounds
@@ -1289,6 +1300,16 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.visit_bound
+#print axioms Periods.Surgery.FlightPressure.Chart.all_visits
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Barrier.zeros
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Flow.plane
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.sheet_fills
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.sheet_clear
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.direct_zero
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.dense_zero
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.exclude
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.estimate
 #print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.Flight.Jet.exclude
 #print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.control
 #print axioms Periods.Renorm.Visits.QuadTransfer.Bands.Test.High.bounds

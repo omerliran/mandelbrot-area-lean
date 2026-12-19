@@ -103,18 +103,22 @@ public lemma section_open (D : Set ℂ) (oD : IsOpen D) (pD : p ∈ D) (sD : D �
   rw [b,zero_pow (by decide),← z] at e
   exact f.1.2 (a.injective (sD l) p₀ e.symm)
 
-public lemma root_size [l.NeBot] (s : InfiniteReturns c)
-    (T : Tested c κ₀ l Z₀ B) (a : Passage c κ₀ ν₀ P₀ V₁ Y G p v l K) :
+public lemma shield_size [l.NeBot] (s : InfiniteReturns c)
+    (T : ∀ i, Shielded c (κ₀ i) B) (a : Passage c κ₀ ν₀ P₀ V₁ Y G p v l K) :
     1 ≤ B*‖G 0‖ := by
   have u : Tendsto (fun i ↦ Y i 0) l (𝓝 (G 0)) :=
     (a.chart 0 (by simp)).comp tendsto_id tendsto_const_nhds
   refine ge_of_tendsto (u.norm.const_mul B) (Eventually.of_forall ?_)
   intro i
-  have q := T.shield i _ (a.marker i).time _ (a.marker i).root
+  have q := T i _ (a.marker i).time _ (a.marker i).root
   rw [dist_eq_norm,add_sub_cancel_left,norm_mul,norm_pow,mul_left_comm] at q
   have x := norm_pos_iff.mpr (s.no_center (κ₀ i))
   apply le_of_mul_le_mul_left _ (sq_pos_of_pos x)
   rwa [mul_one]
+
+public lemma root_size [l.NeBot] (s : InfiniteReturns c)
+    (T : Tested c κ₀ l Z₀ B) (a : Passage c κ₀ ν₀ P₀ V₁ Y G p v l K) :
+    1 ≤ B*‖G 0‖ := shield_size s T.shield a
 
 public theorem detected [l.NeBot] (s : InfiniteReturns c)
     (b : 1 ≤ B) (k : 1 ≤ K) (T : Tested c κ₀ l Z₀ B)
