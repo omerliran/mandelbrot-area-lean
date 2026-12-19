@@ -88,6 +88,23 @@ open Reach
 namespace Polar
 variable {A₀ : Finset ℂ} {β₀ : ℕ → ℂ}
 
+public theorem Law.incompatible (L : Ultrafilter ι) (a : Law (L:Filter ι) c κ₀ B)
+    (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T) (p : 0 < R)
+    (w : ∀ ε : ℝ, 0 < ε → ∃ᶠ i in (L:Filter ι), Trial c B T R N ε (κ₀ i)) : False := by
+  obtain ⟨ε,θ,z,_,y,F⟩ := a.cluster s b t N (lt_min p one_pos) (min_le_right _ _)
+  let d := min ε (θ/2)
+  have u := lt_min z (half_pos y)
+  have D : d < θ := lt_of_le_of_lt (min_le_right _ _) (half_lt_self y)
+  obtain ⟨m,⟨_,_,i,j,x,l,r,f,C,I,J,P⟩,V⟩ := ((w _ u).and_eventually F).exists
+  let k := κ₀ m
+  have E : visits c k j x (min R 1) ⊆ visits c k j x R :=
+    fun _ e ↦ mem_visits.mpr ⟨(mem_visits.mp e).1,(mem_visits.mp e).2.trans (min_le_left _ _)⟩
+  obtain ⟨i',A,j',B',l',U,Z⟩ := V l r f ((Finset.card_le_card E).trans C)
+    (I.trans (min_le_left _ _)) (J.trans (min_le_left _ _))
+  have G := P i' (E A) j' (E B') l'
+  have e := pos_of_mul_pos_right ((norm_pos_iff.mpr (sub_ne_zero.mpr Z)).trans_le G) u.le
+  exact (mul_lt_mul_of_pos_right D e).not_ge (U.trans G)
+
 /-- Local geometry is required only at the nonisolated excluded positions
 and at infinity. There is no multiplier or dynamical-derivative condition. -/
 public theorem coverage (L : Ultrafilter ι) (s : InfiniteReturns c)
@@ -103,19 +120,7 @@ public theorem coverage (L : Ultrafilter ι) (s : InfiniteReturns c)
     filter_upwards [Ultrafilter.frequently_iff_eventually.mp (w ε e)] with i H
     simpa only [dist_zero_right,norm_norm] using H.1
   have a : Law (L:Filter ι) c κ₀ B := ⟨v,fun _ m ↦ estimate L s h b v q g m⟩
-  obtain ⟨ε,θ,z,_,y,F⟩ := a.cluster s b t N (lt_min p one_pos) (min_le_right _ _)
-  let d := min ε (θ/2)
-  have u := lt_min z (half_pos y)
-  have D : d < θ := lt_of_le_of_lt (min_le_right _ _) (half_lt_self y)
-  obtain ⟨m,⟨_,_,i,j,x,l,r,f,C,I,J,P⟩,V⟩ := ((w _ u).and_eventually F).exists
-  let k := κ₀ m
-  have E : visits c k j x (min R 1) ⊆ visits c k j x R :=
-    fun _ e ↦ mem_visits.mpr ⟨(mem_visits.mp e).1,(mem_visits.mp e).2.trans (min_le_left _ _)⟩
-  obtain ⟨i',A,j',B',l',U,Z⟩ := V l r f ((Finset.card_le_card E).trans C)
-    (I.trans (min_le_left _ _)) (J.trans (min_le_left _ _))
-  have G := P i' (E A) j' (E B') l'
-  have e := pos_of_mul_pos_right ((norm_pos_iff.mpr (sub_ne_zero.mpr Z)).trans_le G) u.le
-  exact (mul_lt_mul_of_pos_right D e).not_ge (U.trans G)
+  exact a.incompatible L s b t p w
 
 public theorem interior_coverage {u : ℕ} (L : Ultrafilter ι) (s : InfiniteReturns c)
     (b : 1 ≤ B) (t : 1 ≤ T) (e : 0 < η) (p : 0 < R)

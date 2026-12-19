@@ -5296,6 +5296,74 @@ on each fixed window gives a positive [velocity gap](MandelbrotArea/RimReturnPla
 for a separated first pair. [Induction on the visit count](MandelbrotArea/RimReturnPlanePolarCluster.lean)
 gives the contradiction to a slow trial.
 
+## Beyond every fixed multiple of the original time
+
+Write $P_n=f_c^n(c)$, $x_n=P_n/P_k$, and $D$ for the open set excluding
+zero and the limiting positions through $k$. Write $Z$ for the full
+postcritical limit and $E$ for the uncovered set from the geometric
+test above. Limits use a fixed ultrafilter as $|P_k|\to 0$.
+
+### What can be removed from the geometric test
+
+Start with any compact $S\subset D$. In one round add all points of $D$
+with a neighborhood whose points all land in a fixed compact subset of
+the current set by time $k$ in rescaled coordinates. The compact target
+may depend on the neighborhood, and the time may depend on the point.
+[Take the union](MandelbrotArea/RimReturnPlaneDeliverySpread.lean) over
+all finite rounds. Under the slow collision hypothesis `Trial`,
+`Delivery.coverage` proves coverage if what is left of $E$ is locally
+totally disconnected near the nonisolated positions of $D^c$ and
+outside some disk.
+
+For [interior trials](MandelbrotArea/RimReturnPlaneFlightPass.lean),
+one can remove a longer segment **before the first round**. Given a cutoff
+$\tau$, put
+$$Z_\tau=\{y:\text{ for every }\epsilon>0,\text{ eventually some }
+       n\le\tau\text{ has }|x_n-y|\le\epsilon\}.$$
+[`Delivery.interior_coverage`](MandelbrotArea/RimReturnPlaneDeliveryCoverage.lean)
+has the following sufficient condition. Around each nonzero isolated
+$x\in D^c$, choose a positive radius. Consider cutoffs satisfying
+$\tau/(k+1)\to\infty$ for which $x_\tau$ converges to a point of $D$
+inside that radius. For each such cutoff, require the preceding test
+with initial set $S\cup(Z_\tau\cap D)$ for some compact $S\subset D$.
+Both the compact set and the tested neighborhoods may vary with the cutoff.
+
+### Why there is a new point to remove
+
+If coverage fails, the [obstruction](MandelbrotArea/RimReturnPlaneDeliveryInterior.lean)
+selects a common isolated $x$, indices $i<j\le k$ with $x_i,x_j\to x$,
+and a fixed $\alpha>0$. For every radius there is a cutoff as above.
+All the segments $Z_\tau$ lie in the limiting [images of one disk](MandelbrotArea/RimReturnPlaneDeliveryTube.lean)
+$$\bigcup_{n=0}^{j} f_c^n(B(c,\alpha |P_k|^2))/P_k.$$
+The limit of the departing positions belongs to $Z_\tau\cap D$, so
+these segments differ from the limiting original prefix.
+
+* [First departure](MandelbrotArea/RimReturnPlaneDeliveryDepart.lean)
+  samples the orbit at $i+m(j-i)$. The first $m$ leaving a small fixed
+  disk tends to infinity. Every phase up to and including departure
+  [lifts](MandelbrotArea/RimReturnPlaneDeliveryTrack.lean) from the
+  original critical-value disk. The time margin and lag spacing give
+  [divergence relative to the whole prefix](MandelbrotArea/RimReturnPlaneDeliveryLong.lean).
+  The exit overshoot is controlled. [Compactness and isolation](MandelbrotArea/RimReturnPlaneDeliveryHit.lean)
+  give a limiting endpoint outside the prefix, arbitrarily close to $x$.
+* A single circle around $x$ in the initial compact set controls the
+  clear part of the limiting images. The [landing argument](MandelbrotArea/RimReturnPlaneDeliveryRoute.lean)
+  needs a derivative lower bound only at its destination $j$.
+  [One circle](MandelbrotArea/RimReturnPlaneDeliveryOne.lean) also gives
+  simultaneous punctured neighborhoods at every isolated excluded point.
+* Regularity [pulls back](MandelbrotArea/RimReturnPlaneDeliveryPull.lean)
+  under a full round of landings. On disks with inverse branches, an
+  [avoiding return](MandelbrotArea/RimReturnPlaneDeliveryAvoid.lean)
+  would allow repeated inverse pulls contradicting the uniform landing
+  time. The [mass estimate](MandelbrotArea/RimReturnPlaneDeliveryMass.lean)
+  uses the enlarged target and one transfer error. Exceptional contacts
+  have only finitely many distances locally, so the maximum principle
+  completes the pullback.
+
+This leaves the existence of slow trials and the geometry of the residual
+set open for general infinitely renormalizable parameters. Control up to
+the first departure does not imply control of the whole forward orbit.
+
 ## A common lag excludes the successive pattern
 
 **Correction to the two-collision test.** The order assumed in that

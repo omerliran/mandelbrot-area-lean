@@ -89,13 +89,16 @@ namespace Polar
 variable {A₀ : Finset ℂ} {β₀ : ℕ → ℂ}
 
 /-- A failed estimate for rational fields also preserves the disk bounds at the frontier. -/
-public theorem obstruct (L : Ultrafilter ι) (s : InfiniteReturns c)
+public theorem obstruction_data (L : Ultrafilter ι) (s : InfiniteReturns c)
     (h : ¬Ample c) (b : 1 ≤ B)
     (v : ∀ᶠ i in (L:Filter ι), Shielded c (κ₀ i) B)
     (q : Tendsto (fun i ↦ ‖critical (κ₀ i) c‖) (L:Filter ι) (𝓝 0))
     (m : 1 ≤ M) (w : ∀ᶠ i in (L:Filter ι), S ⊆ patch c (κ₀ i) M)
     (n : ¬∃ R : ℝ, 2*M ≤ R ∧ ∀ᶠ i in (L:Filter ι), Bound c (κ₀ i) M R) :
-    ∃ W, Protected (L:Filter ι) c κ₀ S W := by
+    ∃ (k : ι → ℕ) (Z : ι → ℂ → ℂ), k =ᶠ[(L:Filter ι)] κ₀ ∧
+      Tested c k (L:Filter ι) Z B ∧
+      Holomorphic (L:Filter ι) (forms c k Z) (Reach.clear (L:Filter ι) c k) ∧
+      Protected (L:Filter ι) c κ₀ S (regularSet (L:Filter ι) (forms c k Z)) := by
   obtain ⟨δ,p,K⟩ := visible L s h b
   obtain ⟨D,d,u⟩ := peaks L s q m n
   obtain ⟨j,e,g⟩ := retract (u.and (v.and (w.and (q.eventually (gt_mem_nhds p)))))
@@ -129,9 +132,19 @@ public theorem obstruct (L : Ultrafilter ι) (s : InfiniteReturns c)
     apply Eventually.of_forall
     intro i y h₀
     exact U i _ (larger y₀ (by linarith only [m] : M ≤ 2*M) ((g i).2.2.1 h₀))
-  refine ⟨_,protect tr m ((wall_of_visible L s T l a m r t ?_).reindex z) w f₀⟩
+  refine ⟨k,Z,z,T,a,protect tr m ((wall_of_visible L s T l a m r t ?_).reindex z) w f₀⟩
   exact ⟨x₀,E (closedBall_subset_closedBall (half_lt_self R₀).le
     (sphere_subset_closedBall x₁)),by rw [regularSet_open.frontier_eq]; exact ⟨x₂,x₃⟩⟩
+
+public theorem obstruct (L : Ultrafilter ι) (s : InfiniteReturns c)
+    (h : ¬Ample c) (b : 1 ≤ B)
+    (v : ∀ᶠ i in (L:Filter ι), Shielded c (κ₀ i) B)
+    (q : Tendsto (fun i ↦ ‖critical (κ₀ i) c‖) (L:Filter ι) (𝓝 0))
+    (m : 1 ≤ M) (w : ∀ᶠ i in (L:Filter ι), S ⊆ patch c (κ₀ i) M)
+    (n : ¬∃ R : ℝ, 2*M ≤ R ∧ ∀ᶠ i in (L:Filter ι), Bound c (κ₀ i) M R) :
+    ∃ W, Protected (L:Filter ι) c κ₀ S W := by
+  obtain ⟨k,Z,_,_,_,W⟩ := obstruction_data L s h b v q m w n
+  exact ⟨_,W⟩
 
 end Polar
 

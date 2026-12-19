@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Long orbit segments can be removed from the geometry test](Surgery.md#beyond-every-fixed-multiple-of-the-original-time). Under interior slow collisions, failure of coverage forces control past every fixed multiple of the marked time, including new limiting positions outside the original prefix. The remaining test concerns points outside those segments and their finite chains of landings. General existence of the collisions and the residual geometry remain open.
+
 [The multiplier condition has been removed](Surgery.md#removing-the-multiplier-condition). For slow collisions with a bounded local visit count, only the geometric tests near nonisolated excluded positions and at infinity remain. The proof uses the actual order-two poles of the parameter calculation. General existence of these trials and geometric bounds remains open.
 
 [A single expanding collision](Surgery.md#a-single-expanding-collision-controls-all-isolated-positions) removes the local geometric test at every isolated prefix position. This still requires slow collisions and tests at nonisolated positions and infinity. Failure under those tests and an interior slow collision would force an unstable neutral return.
