@@ -4654,6 +4654,119 @@ the six-value estimate. Thus
 bounds the observed size by $\max\{C(X+Y),\varepsilon D\}$.
 No separate relative growth hypothesis remains for these orbit forms.
 
+## Coverage from local visit counts and inverse returns
+
+The namespace `FlightPressure.Chart.Plane.Exchange` gives an alternative
+to the earlier power bound on all inverse derivatives. It has a new
+hypothesis on returns of nearby points. The two criteria have different
+assumptions. Neither one is known to hold for all `InfiniteReturns`.
+
+Write $u=P_k$, $x_i=P_i/u$. Let $W_M$ be the closed disk of radius $M$
+about zero after removing open disks of radius $1/M$ about zero and all
+$x_i$, $0\le i\le k$. The reference set in the physical plane is
+$U=uW_M$. Let $\Gamma(t)>0$ for $0<t\le1$. No continuity is required.
+
+* [`Fast`](MandelbrotArea/RimReturnPlaneExchangeFast.lean) at a disk
+  $\overline B(o,r)$ with extension radius $d$ tests every $z$ in the
+  disk with $f^n(z)$ in the disk, $n>0$, and $f^i(z)\notin U$ for
+  $0\le i<n$. It requires $|(f^n)'(z)|\ge10^{20}$ and an analytic
+  inverse of $f^n$ on $B(f^n(z),d)$ taking $f^n(z)$ to $z$.
+* [`Rings`](MandelbrotArea/RimReturnPlaneExchangeCircle.lean) asks,
+  for every $\overline B(x,t)\subset W_{1/t}$ with $0<t\le1$, for one
+  radius $t/2\le s\le t$ such that at **every** $z$ on the circle
+  $\partial B(x,s)$, `Fast` holds with center $uz$ and
+  $r=d=|u|\Gamma(t)$. Increasing $M$ makes this condition weaker.
+
+### The coverage test
+
+Fix $B,T,M\ge1$, $R>0$, an integer $J$ and a function $\Gamma$ as above.
+Assume `InfiniteReturns c`. For every $\varepsilon>0$ suppose there is
+a $B$-shielded $k$ with $|u|<\varepsilon$ satisfying `Rings`, and a disk
+$\overline B(x,R)$, $|x|\le T$, with the following properties.
+
+1. Two visits $i<j\le k$ satisfy $|x_i-x|,|x_j-x|\le\varepsilon$.
+2. At most $J$ indices through $j$ have $x_l$ in the disk.
+3. For each such pair of indices $l<n$ in the disk,
+   $|V_l-V_n|\le\varepsilon\max(|L_l|,|L_n|)$, where
+   $V_l=P_l'/P_l$ and $L_l=(D_lP_l)'/(D_lP_l)$.
+
+Then [`coverage`](MandelbrotArea/RimReturnPlaneExchangeCoverage.lean)
+proves `Ample c`. The count concerns only visits through $j$ in this
+one disk. There is no global energy, terminal derivative, gain or
+return depth hypothesis. In particular the rates in the comparison
+belong to the pair itself.
+
+### The mechanism at a collision
+
+Assume coverage fails. Fix a separation $\sigma>0$. If $|u|$ and
+$|x_i-x_j|$ are small, $|x_i|,|x_j|\le T$ and $x_i$ is at distance
+at least $\sigma$ from zero and all $x_l$ with $l<j$, $l\ne i$,
+[`speed`](MandelbrotArea/RimReturnPlaneExchangeRates.lean) gives
+$V_i\ne V_j$ and $|V_i-V_j|\ge\theta\max(|L_i|,|L_j|)$ for a
+uniform $\theta>0$. This uses `Rings` and shielding.
+[`cluster`](MandelbrotArea/RimReturnPlaneExchangeCluster.lean)
+passes from an isolated pair to some pair in the disk by induction
+on $J$.
+
+* [`floors`](MandelbrotArea/RimReturnPlaneExchangeFloor.lean)
+  gives uniform lower bounds on $E_i,E_j$, where $E_i=|D_{i+1}|$.
+  A weak first visit would force an even earlier visit near it.
+  A weak second visit would force an earlier weak visit near the
+  second, which by isolation would have to be the first.
+* For $n\le j$ comparable in scale and $E_n$ bounded below, write
+  $V_i-V_j=aL_n$. With $H_i$ and $J_n$ as in the preceding section
+  (both scaled at $u$), [`prefix_estimate`](MandelbrotArea/RimReturnPlaneExchangeCost.lean)
+  gives
+  $$
+    \sup_{W_M}|H_i-H_j-aJ_n|
+      \le C\left(\sqrt{|P_i-P_j|/|P_i|}+|a|\right).
+  $$
+  Increase $M$ to include a clear circle about $x_i$.
+* If $i<n$, remove just the principal part of $J_n$ at $x_i$.
+  The remainder is [analytic on the disk](MandelbrotArea/RimReturnPlaneExchangeOmit.lean).
+  The charge $b=uD_j/(P_jD_i)$ satisfies
+  $|b|\,|x_j|^2=|x_i|E_j/E_i$. Thus the [size of the removed part](MandelbrotArea/RimReturnPlaneExchangeRelative.lean)
+  on the circle is at most $C'|b|$ with no dependence on $1/E_i$.
+  The [residue bound](MandelbrotArea/RimReturnPlaneExchangeDetect.lean)
+  and the uniform lower bound on $|b|$ exclude small $|a|$.
+  Apply this with both $n=i$ and $n=j$.
+
+### Why the estimate needs no growth bound
+
+For a differential $F$ with `Budget c 0 F X`, the error $X$ bounds
+the integral of the transfer defect on $B(0,4)$. Suppose $F$ is analytic
+on $\overline B(o,R)\subset B(0,4)$ disjoint from a measurable
+$U\subset B(0,4)$ and `Fast` holds with
+$2R\le r$, $10^{10}R\le d$, $64R(|o|+R)\le dr$, $R>0$.
+[`local_bound`](MandelbrotArea/RimReturnPlaneExchangeLocal.lean)
+and [`LocalScale.quiet`](MandelbrotArea/RimReturnPlaneExchangeBuffer.lean)
+give for $|z-o|\le R/2$
+$$
+  R^2|F(z)| \le 4\cdot10^{19}\left(X+\int_U |F|\right)
+                 +8R^2|F(o)|.
+$$
+The integral may even be restricted to a measurable set containing
+the points in $U$ that reach this disk before returning to $U$.
+The proof maximizes $(R-|z-o|)^2|F(z)|$. Near a maximizing point
+it compares the mass on two small disks, one slightly nearer the
+center. For first returns that avoid $U$, disjoint inverse images and
+control of the derivative on both disks allow the comparison with a
+single transfer error.
+
+Suppose the [uniform estimate](MandelbrotArea/RimReturnPlaneExchangeEstimate.lean)
+fails. Normalize to have maximum one on $W_{2M}$ with $W_M$ nonempty,
+errors tending to zero and analyticity on growing windows. Along an
+ultrafilter, consider the open region of local boundedness away from
+zero and the limiting posts. If this covers the whole punctured plane,
+the six-value result forces the limit to vanish, including at the
+maximizing points. Otherwise [`band`](MandelbrotArea/RimReturnPlaneExchangeReference.lean)
+gives a disk in that plane with a point on **each concentric circle**
+where `Fast` fails eventually at every fixed positive pair of normalized
+radii. Indeed a local bound would extend boundedness across the frontier.
+[`crosses`](MandelbrotArea/RimReturnPlaneExchangeCrossing.lean)
+extracts one circle avoiding such points from `Rings`, even when the
+selected radii vary with the orbit.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

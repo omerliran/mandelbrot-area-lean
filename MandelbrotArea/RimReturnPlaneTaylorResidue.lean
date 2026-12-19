@@ -158,15 +158,15 @@ private lemma rest_analytic (u : Single c k i j σ) (e : r < σ) (l : n ≤ j) :
   exact analyticAt_const.div (analyticAt_id.sub analyticAt_const)
     (sub_ne_zero.mpr fun h ↦ v.not_ge (h.symm ▸ P))
 
-public theorem detect (s : InfiniteReturns c) (w : i < j) (u : Single c k i j σ)
-    (p : 0 < r) (e : r < σ) (g : AnalyticOnNhd ℂ G univ)
+public theorem detect_local (s : InfiniteReturns c) (w : i < j) (u : Single c k i j σ)
+    (p : 0 < r) (e : r < σ) (g : AnalyticOnNhd ℂ G (closedBall (point c k i) r))
     (V : ∀ z ∈ sphere (point c k i) r, ‖part c k i z-part c k j z-G z‖ ≤ A) :
     ‖charge c k j i‖ ≤ r*A := by
   let x := point c k i
   let H := fun z ↦ rest c k i i z - rest c k i j z - G z
   let F := fun z ↦ (z-x)*H z - charge c k j i
   have H₀ : AnalyticOnNhd ℂ H (closedBall x r) := fun z m ↦
-    ((rest_analytic u e w.le z m).sub (rest_analytic u e le_rfl z m)).sub (g _ (mem_univ _))
+    ((rest_analytic u e w.le z m).sub (rest_analytic u e le_rfl z m)).sub (g _ m)
   have F₀ : AnalyticOnNhd ℂ F (closedBall x r) := fun z m ↦
     ((analyticAt_id.sub analyticAt_const).mul (H₀ z m)).sub analyticAt_const
   have W : ‖F x‖ ≤ r*A := by
@@ -190,6 +190,12 @@ public theorem detect (s : InfiniteReturns c) (w : i < j) (u : Single c k i j σ
     rw [U,norm_mul,f]
     exact mul_le_mul_of_nonneg_left (V z m) p.le
   simpa [F] using W
+
+public theorem detect (s : InfiniteReturns c) (w : i < j) (u : Single c k i j σ)
+    (p : 0 < r) (e : r < σ) (g : AnalyticOnNhd ℂ G univ)
+    (V : ∀ z ∈ sphere (point c k i) r, ‖part c k i z-part c k j z-G z‖ ≤ A) :
+    ‖charge c k j i‖ ≤ r*A :=
+  detect_local s w u p e (g.mono (subset_univ _)) V
 
 end Moment
 

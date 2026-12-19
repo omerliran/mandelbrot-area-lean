@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneExchangeCoverage
 import MandelbrotArea.RimReturnPlaneTaylorCoverage
 import MandelbrotArea.RimReturnPlaneBranchFinite
 import MandelbrotArea.RimReturnPlanePunctureFinite
@@ -229,6 +230,29 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.LocalScale.quiet
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.local_bound
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.interval
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.visible
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.boundary
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.compact_avoid
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.blocked
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.band
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.crosses
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.unobstructed
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.estimate
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.estimate_eq
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.velocity_estimate
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.prefix_estimate
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.weighted_charge
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.kernel_bound
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.omit_analytic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.detect
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.collision
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.floors
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.speed
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.cluster
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.coverage
 #check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.envelope
 #check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.estimate
 #check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.remainder
@@ -1370,6 +1394,29 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.LocalScale.quiet
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.local_bound
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.interval
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.visible
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.boundary
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.compact_avoid
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.blocked
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.band
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.crosses
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.unobstructed
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.estimate
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.estimate_eq
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.velocity_estimate
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.prefix_estimate
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.weighted_charge
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.kernel_bound
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.omit_analytic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.detect
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.collision
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.floors
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.speed
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.cluster
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.coverage
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.envelope
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.estimate
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.remainder

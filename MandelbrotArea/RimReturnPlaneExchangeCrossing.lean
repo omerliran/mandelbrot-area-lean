@@ -1,0 +1,138 @@
+module
+
+public import MandelbrotArea.RimReturnPlaneExchangeCircle
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.Complex.Schwarz
+import Ray.Analytic.Log
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Real.Pi.Bounds
+import Ray.Koebe.Koebe
+import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.MeasureTheory.Measure.Real
+import Mathlib.MeasureTheory.Constructions.HaarToSphere
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Complex.MeanValue
+import Mathlib.Analysis.SpecialFunctions.PolarCoord
+
+/-!
+# Excluding an interval of bad radii using a moving circle
+-/
+
+open Set Filter Function Metric MeasureTheory
+open scoped Topology Real ENNReal
+
+namespace MandelbrotArea.Periods.Surgery
+noncomputable section
+
+open Renorm Renorm.Contraction Renorm.Contraction.Carve Univalent.Cut
+
+variable {c x y z w v : ℂ} {n i j k m : ℕ}
+  {r R t s τ L C P M B A ε δ σ : ℝ} {S U E : Set ℂ}
+  {f g φ ψ : ℂ → ℂ} {κ β : ℂ → ℝ} {V : ↑components}
+
+namespace FlightPressure
+
+open Visits Expansion Julia Envelope Recurrence
+open QuadTransfer QuadTransfer.Bands.Test
+open Flight Flight.Jet
+open scoped Classical
+
+variable {D V₀ : Set ℂ} {F G H E₀ : ℂ → ℂ} {u : ℂ}
+variable {N : ℕ} {b₀ : Fin (N+1) → ℂ}
+open MandelbrotArea.Univalent
+variable {K d η β₁ μ ν ρ θ : ℝ}
+variable {ι : Type} {l : Filter ι} {Y : ι → ℂ → ℂ}
+variable {T α : ℝ} {p : ℂ}
+open Ramified.Landing.FullPull
+open Gap Gap.RigidReturn
+open Gap.RigidReturn.Sweep.Branches.Power.Diameter
+open Sweep.Branches.Power
+variable {κ₀ ν₀ : ι → ℕ} {P₀ V₁ : ι → ℂ}
+variable {X : ℝ} {Z₀ : ι → ℂ → ℂ} {X₀ : ι → ℝ}
+open Punctures
+variable {ξ : Type} {q₀ : Filter ξ} {I : ξ → ι} {W : ξ → ℂ}
+namespace Chart
+namespace Plane
+variable {O W J : Set ℂ} {e q h : ℂ → ℂ}
+variable {a b : ℂ}
+namespace Exchange
+open Exterior.Sweep
+variable {V A₁ A₂ W₀ : Set ℂ} {h₀ ξ₀ L₀ d₀ M₀ : ℝ} {o : ℂ}
+open Punctured
+variable {r₁ : ι → ℝ} {U₁ : ι → Set ℂ}
+variable {Γ : ℝ → ℝ}
+public theorem crosses (L : Ultrafilter ι)
+    (p : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t)
+    (v : ∀ i, Rings c (κ₀ i) M Γ)
+    (u : x ∈ domain (L:Filter ι) c κ₀ (fun i ↦ κ₀ i+1)) (h : 0 < r) :
+    ∃ t : ℝ, 0 ≤ t ∧ t < r ∧ ∀ z ∈ sphere x t,
+      ¬ Blocked (L:Filter ι) c κ₀ (fun i ↦ reference c (κ₀ i) M) z := by
+  obtain ⟨δ,i,a,s,E⟩ := under u h
+  have y := p δ i a
+  have R (j : ι) : ∃ t ∈ Icc (δ/2) δ,
+      closedBall x δ ⊆ patch c (κ₀ j) (1/δ) → FreeCircle c (κ₀ j) M x t (Γ δ) := by
+    by_cases n : closedBall x δ ⊆ patch c (κ₀ j) (1/δ)
+    · obtain ⟨t,m,q⟩ := v j δ i a _ n
+      exact ⟨t,m,fun _ ↦ q⟩
+    exact ⟨δ,⟨by linarith only [i],le_rfl⟩,fun q ↦ (n q).elim⟩
+  choose ρ b c₁ using R
+  have J : Icc (δ/2) δ ∈ L.map ρ := Ultrafilter.mem_map.mpr (Eventually.of_forall b)
+  obtain ⟨t,g,w⟩ := isCompact_Icc.ultrafilter_le_nhds' _ J
+  rw [Ultrafilter.coe_map] at w
+  have f : Tendsto ρ (L:Filter ι) (𝓝 t) := w
+  have k := (half_pos i).trans_le g.1
+  refine ⟨t,k.le,g.2.trans_lt s,?_⟩
+  intro z m H
+  obtain ⟨j,u',d,b'⟩ := (E.and ((Metric.tendsto_nhds.mp f _ (half_pos y)).and
+    (H _ _ (half_pos y) y))).exists
+  exact b' ((c₁ j u').nearby k m ((half_pos i).le.trans (b j).1) d)
+
+public theorem unobstructed (L : Ultrafilter ι) (s : InfiniteReturns c)
+    (h : ¬Ample c) (b : 1 ≤ B) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ {κ₀ : ι → ℕ} {Z₀ : ι → ℂ → ℂ} {V₁ P₀ : ι → ℂ}
+      {M : ℝ} {Γ : ℝ → ℝ},
+      (∀ i, ‖critical (κ₀ i) c‖ < δ) → Tested c κ₀ (L:Filter ι) Z₀ B →
+      Tendsto (fun i ↦ ‖critical (κ₀ i) c‖) (L:Filter ι) (𝓝 0) →
+      Holomorphic (L:Filter ι) (forms c κ₀ Z₀) (domain (L:Filter ι) c κ₀ (fun i ↦ κ₀ i+1)) →
+      1 ≤ M → (∀ i, V₁ i ∈ patch c (κ₀ i) M) →
+      (∀ i, P₀ i ∈ patch c (κ₀ i) (2*M)) →
+      (∀ i, 1 ≤ ‖forms c κ₀ Z₀ i (P₀ i)‖) →
+      (∀ i, ∀ z ∈ patch c (κ₀ i) (2*M), ‖forms c κ₀ Z₀ i z‖ ≤ 1) →
+      (∀ t, 0 < t → t ≤ 1 → 0 < Γ t) → (∀ i, Rings c (κ₀ i) M Γ) → False := by
+  obtain ⟨δ,p,q⟩ := band L s h b
+  refine ⟨δ,p,?_⟩
+  intro κ₀ Z₀ V₁ P₀ M Γ d T i a y j m l w v f
+  obtain ⟨x,u,r,o,_,E⟩ := q d T i a y j m l w
+  obtain ⟨t,t₀,t₁,K⟩ := crosses L v f u o
+  obtain ⟨z,e,H⟩ := E t t₀ t₁
+  exact K z e H
+
+end Exchange
+
+
+end Plane
+end Chart
+
+end FlightPressure
+
+end
+end MandelbrotArea.Periods.Surgery

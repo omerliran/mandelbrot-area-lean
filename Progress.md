@@ -6,7 +6,9 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
-[Coverage from slow relative motion in a cluster](Surgery.md#coverage-from-slow-relative-motion-in-a-cluster) is a new sufficient condition at shallow returns. It needs a power bound on earlier inverse derivatives and two close visits with slow relative parameter motion throughout their cluster. The [orbit estimate](MandelbrotArea/RimReturnPlaneTaylorVelocity.lean) controls the differential on every test window. Whether all infinitely renormalizable parameters satisfy a coverage test remains open.
+[Coverage from local visit counts and inverse returns](Surgery.md#coverage-from-local-visit-counts-and-inverse-returns) replaces the global power bound on earlier inverse derivatives with a local visit count and a test on inverse branches of nearby returns. Slow motion is measured against the two visits’ own rates. The [transfer estimate](MandelbrotArea/RimReturnPlaneExchangeEstimate.lean) needs no growth bound. The new coverage criterion is conditional.
+
+[Coverage from slow relative motion in a cluster](Surgery.md#coverage-from-slow-relative-motion-in-a-cluster) is another sufficient condition at shallow returns. It needs a power bound on earlier inverse derivatives and two close visits with slow relative parameter motion throughout their cluster. The [orbit estimate](MandelbrotArea/RimReturnPlaneTaylorVelocity.lean) controls the differential on every test window. Whether all infinitely renormalizable parameters satisfy a coverage test remains open.
 
 [Six distinct first entries](Surgery.md#singularities-at-every-post-including-the-marked-value) eliminate the last restriction on the location of poles under failure of coverage. The [finite estimate](MandelbrotArea/RimReturnPlaneBranchFinite.lean) allows singularities at all normalized posts through the terminal time. It uses relative growth control on the remaining region.
 
