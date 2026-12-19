@@ -4970,6 +4970,110 @@ limiting orbit, or prove coverage also in their absence. The geometry
 is a condition on the **full** limiting orbit, including arbitrarily
 late visits. The countability of $P$ alone does not establish either test.
 
+## Coverage from two successive collisions
+
+The theorems in `FlightPressure.Chart.Plane.Exchange.Duration.Duo`
+remove **all parameter derivative conditions** when a second, suitably
+ordered collision is available. The proof uses a linear combination
+of two differences to cancel the unknown parameter velocity. Whether
+the required visits occur at every infinitely renormalizable parameter
+remains open.
+
+### An order test at two isolated punctures
+
+Let `InfiniteReturns c` hold. Use a sequence or family of indices $k$
+and one ultrafilter along which $u=P_k$ tends to zero. Use the [sets
+$P,D,Z$](#coverage-using-connected-boundaries) from the previous section,
+and write $x_j=P_j/u$. Choose $B\ge1$, $R>0$ and two points $x,y$ with
+$$
+  P\cap\overline B(x,R)=\{x\},\qquad P\cap\overline B(y,R)=\{y\}.
+$$
+Assume that on a set in the ultrafilter the times are $B$-shielded
+and that among $x_0,\ldots,x_k$ the following happens.
+
+1. There are at least two visits to $\overline B(x,R)$ before the
+   first visit to $\overline B(y,R)$.
+2. There are at least two visits to $\overline B(y,R)$.
+
+Then [`pattern_disconnected` and `pattern_shells`](MandelbrotArea/RimReturnPlaneDuoPattern.lean)
+give `Ample c` under either of the [two geometric tests](#two-sufficient-tests).
+There is no upper count, derivative floor, time margin, prescribed
+speed of collision or parameter velocity assumption. Visits to the
+first disk may continue after visits to the second disk have started.
+
+To see how this works, every compact subset of $D$ eventually misses
+all posts through $k$. The indicated visits must therefore converge
+to their respective centers, uniformly over all the visiting times.
+[`isolated_count`](MandelbrotArea/RimReturnPlaneDuoIsolated.lean)
+proves that a smaller fixed disk about each isolated point has a
+uniform count and a positive lower bound on $E_j$ at every visit.
+For the [first visit](MandelbrotArea/RimReturnPlaneDuoFloor.lean),
+separation from just its predecessors is enough. Weakness would
+force an earlier close visit. In the first half of the time window
+one can now apply the interior count. In the last half, any later
+weak visit nearby would again force a nearby visit in the first
+half, contradicting the original separation.
+
+### A test for moving clusters
+
+The [more general version](MandelbrotArea/RimReturnPlaneDuoCoverage.lean)
+allows the centers $x,y$ to move inside a fixed bounded disk. For
+each $\varepsilon>0$ take, on a set in the same ultrafilter, a
+shielded $k$ with $|u|<\varepsilon$, and $i<j\le k$, $n<m\le k$
+satisfying
+$$
+ x_i,x_j\in\overline B(x,\varepsilon),\qquad
+ x_n,x_m\in\overline B(y,\varepsilon).
+$$
+For fixed $R>0$, all visits to $\overline B(y,R)$ through $m$
+must occur at times $\ge j$. Bound the combined visit count in
+$\overline B(x,R)$ through $j$ and $\overline B(y,R)$ through $m$.
+Alternatively use the two strong interior representatives in
+`Marked`. The same coverage conclusions follow. The earlier test
+using gaps in distance projections also works with this count.
+
+### Why two pairs suffice
+
+[`exclude`](MandelbrotArea/RimReturnPlaneDuoClusters.lean) shrinks
+both neighborhoods together. If a visit is lost, induct on their
+total count. Otherwise take the first two visits in each disk. At
+a sufficiently small scale this yields isolated pairs $i<j\le n<m$,
+with $x_i$ separated from zero and every other $x_l$ for $l<j$ and
+$x_n$ similarly separated through $m-1$. Denote the corresponding
+velocity differences by $v=V_i-V_j$ and $w=V_n-V_m$, and put
+$$
+ d_1=|P_i-P_j|/|P_i|,\qquad d_2=|P_n-P_m|/|P_n|.
+$$
+Failure of coverage implies that there are uniform $\mu,C>0$ and
+$K\ge0$ such that [both estimates](MandelbrotArea/RimReturnPlaneDuoCharge.lean)
+hold for all $a\in\mathbb C$.
+$$
+\begin{aligned}
+ v=aw &\ \Longrightarrow\
+ \mu\le C(\sqrt{d_1}+|a|\sqrt{d_2})+K|a|,\\
+ w=av &\ \Longrightarrow\
+ \mu\le C(\sqrt{d_2}+|a|\sqrt{d_1}).
+\end{aligned}
+$$
+
+* The [combined transfer budget](MandelbrotArea/RimReturnPlaneDuoContrast.lean)
+  has parameter coefficient zero. The window estimate bounds the
+  combined field by the corresponding square-root term.
+* In the disk about $x_n$ the entire earlier field is analytic,
+  since every index occurring in it is less than $j\le n$. In the
+  disk about $x_i$ the later field can have poles. After subtracting
+  a holomorphic function, its size on the clear circle is [uniformly
+  bounded](MandelbrotArea/RimReturnPlaneDuoPoles.lean) by the local
+  count and derivative floor above. This gives the extra $K|a|$.
+* The [two estimates are incompatible](MandelbrotArea/RimReturnPlaneDuoSeparate.lean)
+  for sufficiently small $d_1,d_2$. The first forces $|v|$ to be at
+  least a fixed positive fraction of $|w|$, and the second forces
+  $|w|$ to exceed any prescribed multiple of $|v|$. Taking $a=0$
+  rules out each zero velocity difference.
+
+The ordering matters here. If the two intervals interleave, the
+earlier field may already have a pole in the other disk.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce
