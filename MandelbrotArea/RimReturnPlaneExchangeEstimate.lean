@@ -80,15 +80,17 @@ variable {V A₁ A₂ W₀ : Set ℂ} {h₀ ξ₀ L₀ d₀ M₀ : ℝ} {o : ℂ
 open Punctured
 variable {r₁ : ι → ℝ} {U₁ : ι → Set ℂ}
 variable {Γ : ℝ → ℝ}
-public theorem estimate (s : InfiniteReturns c) (h : ¬Ample c) (b : 1 ≤ B) (p : 1 ≤ M)
-    (q : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t) :
+variable {S₀ : ℝ → ℕ → Prop}
+
+public theorem estimate_via (s : InfiniteReturns c) (h : ¬Ample c) (b : 1 ≤ B) (p : 1 ≤ M)
+    (q : Via c M S₀) :
     ∃ r R : ℝ, 0 < r ∧ 2*M ≤ R ∧
     ∀ {k : ℕ} {F : ℂ → ℂ} {X : ℝ} {w : ℂ}, ‖critical k c‖ < r →
-      Shielded c k B → Rings c k M Γ → Budget c 0 F X → 0 ≤ X →
+      Shielded c k B → S₀ r k → Budget c 0 F X → 0 ≤ X →
       AnalyticOnNhd ℂ (zoom (critical k c) F) (patch c k R) →
       w ∈ patch c k M → ‖zoom (critical k c) F w‖ ≤ R*X := by
   let L := Ultrafilter.of (atTop:Filter ℝ)
-  obtain ⟨δ,u,K⟩ := unobstructed L s h b
+  obtain ⟨δ,u,K⟩ := unobstructed_via L s h b
   by_contra! V
   let D := fun x : ℝ ↦ max x (2*M)
   have d : Tendsto D (L:Filter ℝ) atTop :=
@@ -105,7 +107,41 @@ public theorem estimate (s : InfiniteReturns c) (h : ¬Ample c) (b : 1 ≤ B) (p
     ⟨e,fun x ↦ 1/D x,tendsto_const_nhds.div_atTop d,P⟩
   have b₀ : Holomorphic (L:Filter ℝ) (forms c k Z) (domain (L:Filter ℝ) c k (fun x ↦ k x+1)) :=
     on_windows (ν₀:=fun x ↦ k x+1) (Eventually.of_forall J) d
-  exact K (fun x ↦ (a x).trans_le (min_le_left _ _)) T small b₀ p g N S R q j
+  have A₀ : Across (L:Filter ℝ) c k M := by
+    intro t m o
+    obtain ⟨r,w₀,h₀,i₀,H⟩ := q.circles t m o
+    have W : Tendsto (fun x ↦ 1/D x) (L:Filter ℝ) (𝓝 0) := tendsto_const_nhds.div_atTop d
+    refine ⟨_,i₀,?_⟩
+    filter_upwards [W.eventually (ge_mem_nhds h₀)] with x y₀
+    exact H _ (q.relax ((min_le_right _ _).trans y₀) (j x))
+  exact K (fun x ↦ (a x).trans_le (min_le_left _ _)) T small b₀ p g N S R A₀
+
+public theorem estimate (s : InfiniteReturns c) (h : ¬Ample c) (b : 1 ≤ B) (p : 1 ≤ M)
+    (q : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t) :
+    ∃ r R : ℝ, 0 < r ∧ 2*M ≤ R ∧
+    ∀ {k : ℕ} {F : ℂ → ℂ} {X : ℝ} {w : ℂ}, ‖critical k c‖ < r →
+      Shielded c k B → Rings c k M Γ → Budget c 0 F X → 0 ≤ X →
+      AnalyticOnNhd ℂ (zoom (critical k c) F) (patch c k R) →
+      w ∈ patch c k M → ‖zoom (critical k c) F w‖ ≤ R*X := by
+  exact estimate_via s h b p (via_rings q)
+
+public theorem estimate_eq_via (s : InfiniteReturns c) (h : ¬Ample c) (b : 1 ≤ B) (p : 1 ≤ M)
+    (q : Via c M S₀) :
+    ∃ r R : ℝ, 0 < r ∧ M ≤ R ∧
+    ∀ {k : ℕ} {F H : ℂ → ℂ} {X : ℝ} {w : ℂ}, ‖critical k c‖ < r →
+      Shielded c k B → S₀ r k → Budget c 0 F X → 0 ≤ X →
+      AnalyticOnNhd ℂ H (patch c k R) →
+      (∀ z, TestedOn c k R z → zoom (critical k c) F z = H z) →
+      TestedOn c k M w → ‖H w‖ ≤ R*X := by
+  obtain ⟨r,R,i,l,V⟩ := estimate_via s h b p q
+  have L : 1 ≤ R := by linarith only [p,l]
+  have m : M ≤ 2*R := by linarith only [p,l]
+  refine ⟨r,2*R,i,m,?_⟩
+  intro k F H X w u v j t y A g e
+  have E := Moment.window_iff.mpr e
+  rw [← g w (Moment.window_iff.mp (larger (one_pos.trans_le p) m E))]
+  exact (V u v j t y (analytic_zoom L A g) E).trans (mul_le_mul_of_nonneg_right
+    (by linarith only [L]) y)
 
 public theorem estimate_eq (s : InfiniteReturns c) (h : ¬Ample c) (b : 1 ≤ B) (p : 1 ≤ M)
     (q : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t) :
@@ -115,15 +151,7 @@ public theorem estimate_eq (s : InfiniteReturns c) (h : ¬Ample c) (b : 1 ≤ B)
       AnalyticOnNhd ℂ H (patch c k R) →
       (∀ z, TestedOn c k R z → zoom (critical k c) F z = H z) →
       TestedOn c k M w → ‖H w‖ ≤ R*X := by
-  obtain ⟨r,R,i,l,V⟩ := estimate s h b p q
-  have L : 1 ≤ R := by linarith only [p,l]
-  have m : M ≤ 2*R := by linarith only [p,l]
-  refine ⟨r,2*R,i,m,?_⟩
-  intro k F H X w u v j t y A g e
-  have E := Moment.window_iff.mpr e
-  rw [← g w (Moment.window_iff.mp (larger (one_pos.trans_le p) m E))]
-  exact (V u v j t y (analytic_zoom L A g) E).trans (mul_le_mul_of_nonneg_right
-    (by linarith only [L]) y)
+  exact estimate_eq_via s h b p (via_rings q)
 
 end Exchange
 

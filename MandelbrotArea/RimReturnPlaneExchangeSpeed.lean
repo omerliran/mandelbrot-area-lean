@@ -92,11 +92,25 @@ public theorem Rings.mono (h : Rings c k M Γ) (m : 1 ≤ M) (p : M ≤ R) :
   obtain ⟨t,a,q⟩ := h d i j x b
   exact ⟨t,a,fun y o z H n N E W ↦ q y o z H n N E (fun k l u ↦ W k l (v u))⟩
 
-public theorem collision (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
+variable {S₀ : ℝ → ℕ → Prop}
+
+public theorem Via.mono (h : Via c M S₀) (m : 1 ≤ M) (p : M ≤ R) :
+    Via c R S₀ := by
+  have v (k) : reference c k M ⊆ reference c k R :=
+    image_mono (larger (one_pos.trans_le m) p)
+  refine ⟨h.relax,?_⟩
+  intro δ i a
+  obtain ⟨r,d,l,j,F⟩ := h.circles δ i a
+  refine ⟨r,d,l,j,?_⟩
+  intro n x z u
+  obtain ⟨t,g,Q⟩ := F n x z u
+  exact ⟨t,g,fun y o z H b₁ N E W ↦ Q y o z H b₁ N E (fun k l u ↦ W k l (v n u))⟩
+
+public theorem collision_via (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
     (t : 1 ≤ T) (p : 0 < σ) (w : 0 < η) (m : 1 ≤ M)
-    (q : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t) :
+    (q : Via c M S₀) :
     ∃ r θ : ℝ, 0 < r ∧ 0 < θ ∧
-    ∀ {k i j n : ℕ}, ‖critical k c‖ < r → Shielded c k B → Rings c k M Γ →
+    ∀ {k i j n : ℕ}, ‖critical k c‖ < r → Shielded c k B → S₀ r k →
       i < j → j ≤ k → n ≤ j → η ≤ ‖dyn c (j+1)‖ → η ≤ ‖dyn c (n+1)‖ →
       Single c k i j σ → ‖Moment.point c k i‖ ≤ T → ‖Moment.point c k j‖ ≤ T →
       ‖Moment.point c k n‖ ≤ T → Moment.fraction c i j ≤ θ →
@@ -110,7 +124,7 @@ public theorem collision (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
   have G := one_pos.trans_le g
   have U := one_pos.trans_le t
   have D := price_pos g t e w
-  obtain ⟨r,C,o,h,V⟩ := prefix_estimate s v b A t w e q
+  obtain ⟨r,C,o,h,V⟩ := prefix_estimate_via s v b A t w e (q.mono m z)
   let Z := σ*(C/(η/(8*A*T^3))+price A T M₁ η)
   let X := 1/(4*Z)
   have a₀ : 0 < Z := by unfold Z; positivity
@@ -124,7 +138,7 @@ public theorem collision (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
   have Ω := F s W (norm_nonneg _)
   obtain ⟨β,g₀⟩ := QuadTransfer.construct (s.nonzero (n+1))
   obtain ⟨d₀,b₀,b₁,c₀⟩ := H s W I.1 x
-  have Q := V a Ω (P.mono m z) (L.le.trans Y) Y (N.trans Y) g₀ x₂ R (J.trans f) E
+  have Q := V a Ω P (L.le.trans Y) Y (N.trans Y) g₀ x₂ R (J.trans f) E
   have K := detect Ω g₀ L Y N x₁ x w S I b₀ b₁ t e
     (fun z₀ i₀ ↦ Moment.extend (c₀ z₀ i₀) m₀ y) Q
   have B₀ := charge_lower Ω (L.le.trans Y) S t x x₁
@@ -136,6 +150,17 @@ public theorem collision (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
     (mul_le_mul_of_nonneg_left (add_le_add R₀ (O.trans j₀)) a₀.le)
   have T₀ : Z*(X+X) = 1/2 := by unfold X;field_simp;ring
   linarith only [Q₀,T₀]
+
+public theorem collision (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
+    (t : 1 ≤ T) (p : 0 < σ) (w : 0 < η) (m : 1 ≤ M)
+    (q : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t) :
+    ∃ r θ : ℝ, 0 < r ∧ 0 < θ ∧
+    ∀ {k i j n : ℕ}, ‖critical k c‖ < r → Shielded c k B → Rings c k M Γ →
+      i < j → j ≤ k → n ≤ j → η ≤ ‖dyn c (j+1)‖ → η ≤ ‖dyn c (n+1)‖ →
+      Single c k i j σ → ‖Moment.point c k i‖ ≤ T → ‖Moment.point c k j‖ ≤ T →
+      ‖Moment.point c k n‖ ≤ T → Moment.fraction c i j ≤ θ →
+      ∀ a : ℂ, velocity c i - velocity c j = a*rate c n → θ < ‖a‖ := by
+  exact collision_via s v b t p w m (via_rings q)
 
 end Exchange
 

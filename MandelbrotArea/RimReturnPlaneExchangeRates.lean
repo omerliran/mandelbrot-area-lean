@@ -100,11 +100,13 @@ public lemma norm_gap (p : 0 < θ) (h : ∀ a : ℂ, x = a*y → θ < ‖a‖) :
 
 @[expose] public def scaleRate (c : ℂ) (i j : ℕ) := max ‖rate c i‖ ‖rate c j‖
 
-public theorem speed (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
+variable {S₀ : ℝ → ℕ → Prop}
+
+public theorem speed_via (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
     (t : 1 ≤ T) (p : 0 < σ) (m : 1 ≤ M)
-    (q : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t) :
+    (q : Via c M S₀) :
     ∃ r θ : ℝ, 0 < r ∧ 0 < θ ∧
-    ∀ {k i j : ℕ}, ‖critical k c‖ < r → Shielded c k B → Rings c k M Γ →
+    ∀ {k i j : ℕ}, ‖critical k c‖ < r → Shielded c k B → S₀ r k →
       i < j → j ≤ k → Single c k i j σ →
       ‖Moment.point c k i‖ ≤ T → ‖Moment.point c k j‖ ≤ T →
       dist (Moment.point c k i) (Moment.point c k j) ≤ θ →
@@ -112,7 +114,7 @@ public theorem speed (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
   obtain ⟨A,g,F⟩ := FlightWindow.source b
   have G := one_pos.trans_le g
   obtain ⟨η,w,L⟩ := floors b t p
-  obtain ⟨r,u,h,o,V⟩ := Exchange.collision s v b t p w m q
+  obtain ⟨r,u,h,o,V⟩ := Exchange.collision_via s v b t p w m q
   let θ := min (σ/2) (min u (u/(2*A)))
   have f : θ ≤ σ/2 := min_le_left _ _
   have a : θ ≤ u := (min_le_right _ _).trans (min_le_left _ _)
@@ -131,6 +133,17 @@ public theorem speed (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
     sub_ne_zero.mp E⟩
   rw [mul_max_of_nonneg _ _ o.le]
   exact max_le I Z
+
+public theorem speed (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
+    (t : 1 ≤ T) (p : 0 < σ) (m : 1 ≤ M)
+    (q : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t) :
+    ∃ r θ : ℝ, 0 < r ∧ 0 < θ ∧
+    ∀ {k i j : ℕ}, ‖critical k c‖ < r → Shielded c k B → Rings c k M Γ →
+      i < j → j ≤ k → Single c k i j σ →
+      ‖Moment.point c k i‖ ≤ T → ‖Moment.point c k j‖ ≤ T →
+      dist (Moment.point c k i) (Moment.point c k j) ≤ θ →
+      θ*scaleRate c i j ≤ ‖velocity c i - velocity c j‖ ∧ velocity c i ≠ velocity c j := by
+  exact speed_via s v b t p m (via_rings q)
 
 end Exchange
 

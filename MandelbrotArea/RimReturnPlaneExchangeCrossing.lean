@@ -80,18 +80,40 @@ variable {V A₁ A₂ W₀ : Set ℂ} {h₀ ξ₀ L₀ d₀ M₀ : ℝ} {o : ℂ
 open Punctured
 variable {r₁ : ι → ℝ} {U₁ : ι → Set ℂ}
 variable {Γ : ℝ → ℝ}
-public theorem crosses (L : Ultrafilter ι)
-    (p : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t)
-    (v : ∀ i, Rings c (κ₀ i) M Γ)
+variable {S₀ : ℝ → ℕ → Prop}
+
+/-- At each fixed resolution the circle condition need only hold
+eventually. The required size of a return may depend on the resolution. -/
+@[expose] public def Across (l : Filter ι) (c : ℂ) (κ₀ : ι → ℕ) (M : ℝ) :=
+  ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∃ a : ℝ, 0 < a ∧ ∀ᶠ i in l, ∀ x : ℂ,
+    closedBall x δ ⊆ patch c (κ₀ i) (1/δ) →
+    ∃ t ∈ Icc (δ/2) δ, FreeCircle c (κ₀ i) M x t a
+
+public structure Via (c : ℂ) (M : ℝ) (S₀ : ℝ → ℕ → Prop) : Prop where
+  relax : ∀ {v w : ℝ} {k : ℕ}, v ≤ w → S₀ v k → S₀ w k
+  circles : ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∃ r a : ℝ, 0 < r ∧ 0 < a ∧ ∀ k : ℕ, S₀ r k →
+    ∀ x : ℂ, closedBall x δ ⊆ patch c k (1/δ) →
+    ∃ t ∈ Icc (δ/2) δ, FreeCircle c k M x t a
+
+public theorem via_rings (p : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t) :
+    Via c M (fun _ k ↦ Rings c k M Γ) :=
+  ⟨fun _ g ↦ g,fun δ i a ↦ ⟨1,Γ δ,one_pos,p δ i a,fun _ h ↦ h δ i a⟩⟩
+
+public theorem across_rings (p : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t)
+    (v : ∀ i, Rings c (κ₀ i) M Γ) : Across l c κ₀ M :=
+  fun δ i a ↦ ⟨Γ δ,p δ i a,Eventually.of_forall fun n ↦ v n δ i a⟩
+
+public theorem crosses_via (L : Ultrafilter ι)
+    (v : Across (L:Filter ι) c κ₀ M)
     (u : x ∈ domain (L:Filter ι) c κ₀ (fun i ↦ κ₀ i+1)) (h : 0 < r) :
     ∃ t : ℝ, 0 ≤ t ∧ t < r ∧ ∀ z ∈ sphere x t,
       ¬ Blocked (L:Filter ι) c κ₀ (fun i ↦ reference c (κ₀ i) M) z := by
   obtain ⟨δ,i,a,s,E⟩ := under u h
-  have y := p δ i a
+  obtain ⟨a₀,y,V⟩ := v δ i a
   have R (j : ι) : ∃ t ∈ Icc (δ/2) δ,
-      closedBall x δ ⊆ patch c (κ₀ j) (1/δ) → FreeCircle c (κ₀ j) M x t (Γ δ) := by
-    by_cases n : closedBall x δ ⊆ patch c (κ₀ j) (1/δ)
-    · obtain ⟨t,m,q⟩ := v j δ i a _ n
+      (∃ s ∈ Icc (δ/2) δ, FreeCircle c (κ₀ j) M x s a₀) → FreeCircle c (κ₀ j) M x t a₀ := by
+    by_cases n : ∃ s ∈ Icc (δ/2) δ, FreeCircle c (κ₀ j) M x s a₀
+    · obtain ⟨t,m,q⟩ := n
       exact ⟨t,m,fun _ ↦ q⟩
     exact ⟨δ,⟨by linarith only [i],le_rfl⟩,fun q ↦ (n q).elim⟩
   choose ρ b c₁ using R
@@ -102,9 +124,37 @@ public theorem crosses (L : Ultrafilter ι)
   have k := (half_pos i).trans_le g.1
   refine ⟨t,k.le,g.2.trans_lt s,?_⟩
   intro z m H
-  obtain ⟨j,u',d,b'⟩ := (E.and ((Metric.tendsto_nhds.mp f _ (half_pos y)).and
+  obtain ⟨j,u',d,b'⟩ := ((E.mp (V.mono fun _ f h₀ ↦ f x h₀)).and ((Metric.tendsto_nhds.mp f _ (half_pos y)).and
     (H _ _ (half_pos y) y))).exists
   exact b' ((c₁ j u').nearby k m ((half_pos i).le.trans (b j).1) d)
+
+public theorem crosses (L : Ultrafilter ι)
+    (p : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t)
+    (v : ∀ i, Rings c (κ₀ i) M Γ)
+    (u : x ∈ domain (L:Filter ι) c κ₀ (fun i ↦ κ₀ i+1)) (h : 0 < r) :
+    ∃ t : ℝ, 0 ≤ t ∧ t < r ∧ ∀ z ∈ sphere x t,
+      ¬ Blocked (L:Filter ι) c κ₀ (fun i ↦ reference c (κ₀ i) M) z := by
+  exact crosses_via L (across_rings p v) u h
+
+public theorem unobstructed_via (L : Ultrafilter ι) (s : InfiniteReturns c)
+    (h : ¬Ample c) (b : 1 ≤ B) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ {κ₀ : ι → ℕ} {Z₀ : ι → ℂ → ℂ} {V₁ P₀ : ι → ℂ}
+      {M : ℝ},
+      (∀ i, ‖critical (κ₀ i) c‖ < δ) → Tested c κ₀ (L:Filter ι) Z₀ B →
+      Tendsto (fun i ↦ ‖critical (κ₀ i) c‖) (L:Filter ι) (𝓝 0) →
+      Holomorphic (L:Filter ι) (forms c κ₀ Z₀) (domain (L:Filter ι) c κ₀ (fun i ↦ κ₀ i+1)) →
+      1 ≤ M → (∀ i, V₁ i ∈ patch c (κ₀ i) M) →
+      (∀ i, P₀ i ∈ patch c (κ₀ i) (2*M)) →
+      (∀ i, 1 ≤ ‖forms c κ₀ Z₀ i (P₀ i)‖) →
+      (∀ i, ∀ z ∈ patch c (κ₀ i) (2*M), ‖forms c κ₀ Z₀ i z‖ ≤ 1) →
+      Across (L:Filter ι) c κ₀ M → False := by
+  obtain ⟨δ,p,q⟩ := band L s h b
+  refine ⟨δ,p,?_⟩
+  intro κ₀ Z₀ V₁ P₀ M d T i a y j m l w f
+  obtain ⟨x,u,r,o,_,E⟩ := q d T i a y j m l w
+  obtain ⟨t,t₀,t₁,K⟩ := crosses_via L f u o
+  obtain ⟨z,e,H⟩ := E t t₀ t₁
+  exact K z e H
 
 public theorem unobstructed (L : Ultrafilter ι) (s : InfiniteReturns c)
     (h : ¬Ample c) (b : 1 ≤ B) :
@@ -118,13 +168,10 @@ public theorem unobstructed (L : Ultrafilter ι) (s : InfiniteReturns c)
       (∀ i, 1 ≤ ‖forms c κ₀ Z₀ i (P₀ i)‖) →
       (∀ i, ∀ z ∈ patch c (κ₀ i) (2*M), ‖forms c κ₀ Z₀ i z‖ ≤ 1) →
       (∀ t, 0 < t → t ≤ 1 → 0 < Γ t) → (∀ i, Rings c (κ₀ i) M Γ) → False := by
-  obtain ⟨δ,p,q⟩ := band L s h b
-  refine ⟨δ,p,?_⟩
+  obtain ⟨δ,e,F⟩ := unobstructed_via L s h b
+  refine ⟨δ,e,?_⟩
   intro κ₀ Z₀ V₁ P₀ M Γ d T i a y j m l w v f
-  obtain ⟨x,u,r,o,_,E⟩ := q d T i a y j m l w
-  obtain ⟨t,t₀,t₁,K⟩ := crosses L v f u o
-  obtain ⟨z,e,H⟩ := E t t₀ t₁
-  exact K z e H
+  exact F d T i a y j m l w (across_rings v f)
 
 end Exchange
 

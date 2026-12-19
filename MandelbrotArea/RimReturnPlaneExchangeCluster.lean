@@ -96,12 +96,14 @@ public lemma moves.widen (q : moves c k j x d θ) (h : d ≤ R) (p : ε ≤ θ) 
   have u : 0 ≤ scaleRate c l n := (norm_nonneg _).trans (le_max_left _ _)
   exact ⟨l,v a,n,v b,t,(mul_le_mul_of_nonneg_right p u).trans g,e⟩
 
-public theorem cluster (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
-    (t : 1 ≤ T) (m : 1 ≤ M) (q : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t)
+variable {S₀ : ℝ → ℕ → Prop}
+
+public theorem cluster_via (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
+    (t : 1 ≤ T) (m : 1 ≤ M) (q : Via c M S₀)
     (J : ℕ) (p : 0 < R) (o : R ≤ 1) :
     ∃ r ε θ : ℝ, 0 < r ∧ 0 < ε ∧ ε ≤ R ∧ 0 < θ ∧
       ∀ {k i j : ℕ} {x : ℂ}, ‖critical k c‖ < r → Shielded c k B →
-      Rings c k M Γ → i < j → j ≤ k → ‖x‖ ≤ T → (Moment.visits c k j x R).card ≤ J →
+      S₀ r k → i < j → j ≤ k → ‖x‖ ≤ T → (Moment.visits c k j x R).card ≤ J →
       dist (Moment.point c k i) x ≤ ε → dist (Moment.point c k j) x ≤ ε →
       Exchange.moves c k j x R θ := by
   induction J generalizing R with
@@ -114,7 +116,7 @@ public theorem cluster (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
     have w := one_pos.trans_le g
     have t₀ : 1 ≤ T+1 := by linarith
     have S := lt_min (one_div_pos.mpr w) (half_pos p)
-    obtain ⟨r,θ,e,y,D⟩ := Exchange.speed s v b t₀ S m q
+    obtain ⟨r,θ,e,y,D⟩ := Exchange.speed_via s v b t₀ S m q
     let d := min (R/2) (θ/2)
     have a := lt_min (half_pos p) (half_pos y)
     have f : d ≤ R/2 := min_le_left _ _
@@ -123,7 +125,7 @@ public theorem cluster (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
     refine ⟨min r r₁,ε,min θ θ₁,lt_min e g₁,p₁,f₁.trans h,lt_min y y₁,?_⟩
     intro k i j x H W P l g₀ X C I Y
     by_cases L : (Moment.visits c k j x d).card ≤ J
-    · exact (V (H.trans_le (min_le_right _ _)) W P l g₀ X L I Y).widen h (min_le_right _ _)
+    · exact (V (H.trans_le (min_le_right _ _)) W (q.relax (min_le_right _ _) P) l g₀ X L I Y).widen h (min_le_right _ _)
     have Z : Moment.visits c k j x d = Moment.visits c k j x R := by
       apply Finset.eq_of_subset_of_card_le _ (C.trans (not_le.mp L))
       intro n z
@@ -138,10 +140,20 @@ public theorem cluster (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
       have N₁ := (mem_visits.mp (show n ∈ Moment.visits c k j x d from Z.symm ▸ M₁)).2
       linarith only [U₁,N₁,show d ≤ θ/2 from min_le_right _ _,
         dist_triangle_right (Moment.point c k l₁) (Moment.point c k n) x]
-    obtain ⟨K,B₀⟩ := D (H.trans_le (min_le_left _ _)) W P Q L₀ z
+    obtain ⟨K,B₀⟩ := D (H.trans_le (min_le_left _ _)) W (q.relax (min_le_left _ _) P) Q L₀ z
       (post_size U X o) (post_size M₁ X o) P₁
     have u : 0 ≤ scaleRate c l₁ n := (norm_nonneg _).trans (le_max_left _ _)
     exact ⟨_,U,_,M₁,Q,(mul_le_mul_of_nonneg_right (min_le_left _ _) u).trans K,B₀⟩
+
+public theorem cluster (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
+    (t : 1 ≤ T) (m : 1 ≤ M) (q : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t)
+    (J : ℕ) (p : 0 < R) (o : R ≤ 1) :
+    ∃ r ε θ : ℝ, 0 < r ∧ 0 < ε ∧ ε ≤ R ∧ 0 < θ ∧
+      ∀ {k i j : ℕ} {x : ℂ}, ‖critical k c‖ < r → Shielded c k B →
+      Rings c k M Γ → i < j → j ≤ k → ‖x‖ ≤ T → (Moment.visits c k j x R).card ≤ J →
+      dist (Moment.point c k i) x ≤ ε → dist (Moment.point c k j) x ≤ ε →
+      Exchange.moves c k j x R θ := by
+  exact cluster_via s v b t m (via_rings q) J p o
 
 end Exchange
 

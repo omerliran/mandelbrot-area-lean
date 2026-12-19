@@ -84,17 +84,19 @@ open Moment FlightWindow
 open QuadTransfer.Bands.Test.Prefix (rate velocity)
 variable {β₀ : ℕ → ℂ}
 
-public theorem prefix_estimate (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
+variable {S₀ : ℝ → ℕ → Prop}
+
+public theorem prefix_estimate_via (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
     (A : ℝ) (t : 1 ≤ T) (w : 0 < η) (m : 1 ≤ M)
-    (q : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t) :
+    (q : Via c M S₀) :
     ∃ r C : ℝ, 0 < r ∧ 0 < C ∧
     ∀ {k i j n : ℕ} {a : ℂ} {β₀ : ℕ → ℂ} {x y δ : ℝ}, ‖critical k c‖ < r →
-      Source c k x y A B δ → Rings c k M Γ → i ≤ k → j ≤ k → n ≤ k → Chain c n β₀ →
+      Source c k x y A B δ → S₀ r k → i ≤ k → j ≤ k → n ≤ k → Chain c n β₀ →
       ‖Moment.point c k n‖ ≤ T → η ≤ ‖dyn c (n+1)‖ →
       Moment.fraction c i j ≤ 1/2 → velocity c i - velocity c j = a*rate c n →
       ∀ z, TestedOn c k M z →
       ‖before c k i j n a β₀ z‖ ≤ C*(Real.sqrt (Moment.fraction c i j)+‖a‖) := by
-  obtain ⟨r,R,p,d,D⟩ := Exchange.estimate_eq s v b m q
+  obtain ⟨r,R,p,d,D⟩ := Exchange.estimate_eq_via s v b m q
   let U := max 1 (FlightCut.cap (FlightResponse.slice A R/T) η)
   have e : 0 < U := zero_lt_one.trans_le (le_max_left _ _)
   have L := m.trans d
@@ -113,6 +115,18 @@ public theorem prefix_estimate (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 �
   change 40*π*Real.sqrt (Moment.fraction c i j)+‖a‖*U ≤ _
   linarith only [show 0 ≤ U*Real.sqrt (Moment.fraction c i j) by positivity,
     show 0 ≤ π*‖a‖ by positivity]
+
+public theorem prefix_estimate (s : InfiniteReturns c) (v : ¬Ample c) (b : 1 ≤ B)
+    (A : ℝ) (t : 1 ≤ T) (w : 0 < η) (m : 1 ≤ M)
+    (q : ∀ t, 0 < t → t ≤ 1 → 0 < Γ t) :
+    ∃ r C : ℝ, 0 < r ∧ 0 < C ∧
+    ∀ {k i j n : ℕ} {a : ℂ} {β₀ : ℕ → ℂ} {x y δ : ℝ}, ‖critical k c‖ < r →
+      Source c k x y A B δ → Rings c k M Γ → i ≤ k → j ≤ k → n ≤ k → Chain c n β₀ →
+      ‖Moment.point c k n‖ ≤ T → η ≤ ‖dyn c (n+1)‖ →
+      Moment.fraction c i j ≤ 1/2 → velocity c i - velocity c j = a*rate c n →
+      ∀ z, TestedOn c k M z →
+      ‖before c k i j n a β₀ z‖ ≤ C*(Real.sqrt (Moment.fraction c i j)+‖a‖) := by
+  exact prefix_estimate_via s v b A t w m (via_rings q)
 
 end Exchange
 

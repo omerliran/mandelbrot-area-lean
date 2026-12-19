@@ -4767,6 +4767,127 @@ radii. Indeed a local bound would extend boundedness across the frontier.
 extracts one circle avoiding such points from `Rings`, even when the
 selected radii vary with the orbit.
 
+## Coverage from a single limiting critical orbit
+
+Use the namespace `FlightPressure.Chart.Plane.Exchange.Duration`.
+The [short-return theorem](MandelbrotArea/RimReturnPlaneFlightUniform.lean)
+below holds at every shielded time for every `InfiniteReturns c`.
+The coverage conclusions still have hypotheses. In particular, they
+do not give the dimension of the limiting orbit for a general parameter.
+
+### What has to be checked
+
+Write $u=P_k$, $x_j=P_j/u$, $E_h=|D_{h+1}|$ and use $V_j,L_j$ from
+the previous section. Choose $B,T\ge1$, $R,\eta>0$ and $m\in\mathbb N$.
+An [interior trial](MandelbrotArea/RimReturnPlaneFlightPass.lean) at
+tolerance $\varepsilon$ consists of a $B$-shielded $k$ with
+$|u|<\varepsilon$ and indices $i<j\le k$, $h\le j$ satisfying
+
+* $|x_h|\le T$, $E_h\ge\eta$ and $(m+1)(h+1)\le m(k+1)$,
+* $|x_i-x_h|,|x_j-x_h|\le\varepsilon$,
+* $|V_l-V_n|\le\varepsilon\max(|L_l|,|L_n|)$ whenever $l<n\le j$
+  and both $x_l,x_n$ are in $\overline B(x_h,R)$.
+
+The strong visit $h$ can be $i$ or $j$. There is no visit-count
+assumption. [`local_count`](MandelbrotArea/RimReturnPlaneFlightInterior.lean)
+bounds the number of visits in a possibly smaller fixed disk and gives
+a uniform positive lower bound for their $E_l$. Indeed squaring gives
+$$
+ |P_{l+1}-P_{h+1}|\le R'(2T+1)|u|^2
+$$
+for visits within $R'\le1$ of $x_h$. This lets us use
+[`FlightInterior.finite`](MandelbrotArea/SurgeryFlightInteriorFinite.lean).
+
+Take such trials on a sequence with tolerance going to zero and
+choose a free ultrafilter. Use the **full** orbit at each scale. Define
+$Z$ to be all $z$ such that every neighborhood of $z$ contains some
+$x_l$ eventually along the ultrafilter. Here $l$ can depend on the
+neighborhood and on the scale and has no time cutoff.
+
+* If for every $x\in\mathbb C$ the set of distances $|z-x|$, $z\in Z$,
+  contains no nontrivial interval,
+  [`interior_coverage`](MandelbrotArea/RimReturnPlaneFlightDimension.lean)
+  proves `Ample c`. One choice of ultrafilter suffices.
+* Write $Z_*$ for [`deepLimit`](MandelbrotArea/RimReturnPlaneFlightDeep.lean).
+  It consists of the nonzero $z\in Z$ for which the following holds
+  for every $A>0$. Some neighborhood of $z$ eventually contains only
+  visits $x_l$ for which
+  $$
+    \exists q,\ k<q\le l,\quad \exists w,\quad f_c^q(w)=0,\quad
+      A|w-c|<|u|^2.
+  $$
+  The neighborhood can depend on $A$. The same file proves that
+  $Z\setminus Z_*$ is countable. Thus
+  [`interior_length` and `interior_dimension`](MandelbrotArea/RimReturnPlaneFlightDimension.lean)
+  give coverage if $\mathcal H^1(Z_*)=0$, in particular if
+  $\dim_H Z_*<1$. These hypotheses concern a **limit of rescalings**.
+  Countability of the individual orbits does not establish them.
+* The [same tests](MandelbrotArea/RimReturnPlaneFlightSelect.lean)
+  also apply with the bounded local visit count from the previous
+  section in place of the interior visit. Slow motion relative to the
+  pair of rates is still required.
+
+### A necessary obstruction at slow collisions
+
+Suppose `Ample c` fails and arbitrarily accurate bounded-count trials
+exist. They can be restricted to any prescribed set of times $Q$ that
+still gives arbitrarily accurate trials. The theorem
+[`screen`](MandelbrotArea/RimReturnPlaneFlightScreen.lean) fixes
+$x\in\mathbb C$, $r\ge0$, $0<d\le1$, $|x|+r\le1/d$. For **every**
+$A>0$ and $\varepsilon>0$ a single trial in $Q$ at tolerance
+$\varepsilon$ has, for every $a\in[r,r+d]$, an $l$ satisfying the
+preimage test above and
+$$
+  \big||x_l-x|-a\big|<\varepsilon.
+$$
+[`Screen.project`](MandelbrotArea/RimReturnPlaneFlightProject.lean)
+selects one sequence with the same interval in every free ultralimit.
+Since the distance projection is 1-Lipschitz,
+[`deep_length`](MandelbrotArea/RimReturnPlaneFlightLength.lean)
+gives $\mathcal H^1(Z_*\cap\overline B(x,r+d))\ge d$ in each such limit.
+
+For the countability assertion, fix $A\ge B$ and a size bound on $x_l$.
+[`extended_base`](MandelbrotArea/RimReturnPlaneFlightHorizon.lean)
+finds a common last time through which a disk of radius proportional to
+$|u|^2$ remains clear, covering all these visits before the preimage
+test succeeds. [`depth_rank`](MandelbrotArea/RimReturnPlaneFlightDepth.lean)
+uses the finite derived-set rank for such disks. A countable union over
+integer bounds on size and on $A$ covers the exceptional positions.
+[`offset`](MandelbrotArea/RimReturnPlaneFlightOffset.lean) also gives
+a uniform gap in the radial distances of those visits before passage
+to any limit.
+
+### Why this replaces the inverse-branch test
+
+1. [`short`](MandelbrotArea/RimReturnPlaneFlightUniform.lean) gives
+   a radius arbitrarily close to any prescribed radius in
+   $[\delta/2,\delta]$ in the `Rings` test. All self-returns through
+   time $k$ satisfy the derivative and lift requirements on that circle
+   with a uniform positive radius. No avoidance assumption is used.
+   [`promote`](MandelbrotArea/RimReturnPlaneFlightLong.lean) therefore
+   leaves only times $n>k$ to check if using the inverse-branch criterion.
+2. If two normalized inverse branches on a common disk are very close,
+   the iterate at the difference of their times is close to the identity
+   on a smaller disk. [`separate`](MandelbrotArea/RimReturnPlaneFlightSeparate.lean)
+   rules this out for differences at most $k$. Compactness and analytic
+   uniqueness then give [finitely many limiting fixed points](MandelbrotArea/RimReturnPlaneFlightFixed.lean)
+   in a smaller closed disk. The [contact argument](MandelbrotArea/RimReturnPlaneFlightFinite.lean)
+   excludes obstructed points at every radius of an interval.
+3. For unrestricted times, a circle around zero clear of all posts
+   lets the near-identity estimate propagate around the circle.
+   [`hull`](MandelbrotArea/RimReturnPlaneFlightOrigin.lean) excludes this
+   by the zero derivative of every positive iterate at zero. A second
+   clear interval near the target center supplies the inverse lifts.
+   The [same compactness argument](MandelbrotArea/RimReturnPlaneFlightOpen.lean)
+   now controls all times.
+4. Missing limiting radii give uniform gaps for bounded centers and
+   radii by [compactness](MandelbrotArea/RimReturnPlaneFlightOmit.lean).
+   [`select`](MandelbrotArea/RimReturnPlaneFlightSelect.lean) requires
+   only finitely many resolutions at a time. The estimates from
+   [`crosses_via`](MandelbrotArea/RimReturnPlaneExchangeCrossing.lean)
+   to [`cluster_via`](MandelbrotArea/RimReturnPlaneExchangeCluster.lean)
+   allow a separate starting threshold at each resolution.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce
