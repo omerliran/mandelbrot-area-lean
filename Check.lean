@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneTaylorCoverage
 import MandelbrotArea.RimReturnPlaneBranchFinite
 import MandelbrotArea.RimReturnPlanePunctureFinite
 import MandelbrotArea.RadialSumCandidateTableRemainder
@@ -228,6 +229,25 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.envelope
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.estimate
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.remainder
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.post
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.matrix
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.simple
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.double
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.velocity_estimate
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.charge_lower
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.detect
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.circle
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.collision
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.speed
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.cluster
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.terminal
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.power_floor
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.power_energy
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.power_cluster
+#check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.coverage
 #check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.direct_value
 #check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.dense_value
 #check Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Branch.slope_bound
@@ -1350,6 +1370,25 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.envelope
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.estimate
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.remainder
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.post
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.matrix
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.simple
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.double
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.velocity_estimate
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.charge_lower
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.detect
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.circle
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.collision
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.speed
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.cluster
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.terminal
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.power_floor
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.power_energy
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.power_cluster
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.coverage
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.direct_value
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.dense_value
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Branch.slope_bound

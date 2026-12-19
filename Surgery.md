@@ -4533,6 +4533,127 @@ all the excluded posts are allowed. Applying the estimate to the
 orbit differentials still requires the growth bound relative to
 the observed amplitude. This leaves unconditional coverage open.
 
+## Coverage from slow relative motion in a cluster
+
+This test works at shallow returns. It uses the namespace
+`FlightPressure.Chart.Plane.Punctured.Moment`.
+Write $u=P_k$, $x_i=P_i/u$, $E_i=|D_{i+1}|$, and use parameter derivatives
+$$
+  V_i=P_i'/P_i,\qquad L_k=(D_k P_k)'/(D_k P_k).
+$$
+Fix $B,T,K\ge1$, $\omega\ge0$, $R>0$. Suppose `InfiniteReturns c` and that,
+for every $\varepsilon>0$, there is a $B$-shielded $k$ with $|u|<\varepsilon$
+satisfying
+$$
+  E_h^{-1}\le K(|P_h|/|u|)^\omega\quad (h<k).
+$$
+Suppose also that for the same $k$ there are $i<j\le k$ and $|x|\le T$ with
+$|x_i-x|,|x_j-x|\le\varepsilon$, such that
+$$
+ |V_l-V_n|\le\varepsilon |L_k|
+ \quad\text{whenever }l<n\le j,\quad |x_l-x|,|x_n-x|\le R .
+$$
+Then [`coverage`](MandelbrotArea/RimReturnPlaneTaylorCoverage.lean)
+proves `Ample c`. This uses no parameter gain, depth bound or assumption
+on $E_k$. If $L_k=0$ the hypotheses require equality of the corresponding
+velocities. The existence of the required sequence is open.
+
+### What failure of coverage forces
+
+For the same fixed constants, [`power_cluster`](MandelbrotArea/RimReturnPlaneTaylorCoverage.lean)
+gives $r,\varepsilon,\theta>0$. If $|u|<r$, the shielding and power bound
+hold and two visits $i<j$ are within $\varepsilon$ of $x$, there are
+$l<n\le j$ within $R$ of $x$ for which
+$$
+  V_l\ne V_n,\qquad |V_l-V_n|\ge\theta |L_k|.
+$$
+The selected pair can differ from $i,j$. Here are three inputs.
+
+* [`terminal`](MandelbrotArea/RimReturnPlaneTaylorFloor.lean) gives a uniform
+  lower bound on $E_k$ from any positive lower bound on $E_h$ just at
+  earlier visits with $|P_h|\le 2|u|$. Indeed a weak terminal visit would
+  give an earlier weak visit there by `Sweep.Packet.shielded` with
+  $2(h+1)\le k+1$. In particular, the power bound supplies the terminal
+  bound. [`power_energy`](MandelbrotArea/RimReturnPlaneTaylorFloor.lean)
+  now gives a uniform bound on
+  $W_m=\sum_{h<k}|u/P_h|^m/E_h$ for any integer $m>4+3\omega$.
+* At bounded $W_m$ and $E_k$ bounded below, each bounded disk in normalized
+  coordinates has [uniformly bounded visit count](MandelbrotArea/RimReturnPlaneTaylorVisit.lean).
+  For each earlier visit in the disk its single summand gives a lower
+  derivative bound. Then use `Sweep.count`.
+* [`cluster`](MandelbrotArea/RimReturnPlaneTaylorCluster.lean) uses induction
+  on that count. At radius $d$ choose a much smaller inner radius
+  using the isolated-pair estimate below. If the count drops, apply
+  induction. Otherwise the [first two visits](MandelbrotArea/RimReturnPlaneTaylorFirst.lean)
+  to the outer disk already lie in the inner disk. All other visits
+  before the second are separated from the first.
+
+### Detecting an isolated collision
+
+For $i<j\le k$ put $d=|P_i-P_j|/|P_i|$. Assume $x_i,x_j$ bounded,
+$E_j,E_k$ bounded below, and $W_{N+1}$ bounded for some fixed $N\ge0$.
+Suppose $x_i$ stays a positive distance from zero and every $x_h$
+with $h<j$, $h\ne i$. Then
+[`speed`](MandelbrotArea/RimReturnPlaneTaylorCollision.lean) gives
+$V_i\ne V_j$ and $|V_i-V_j|\ge\theta |L_k|$ for sufficiently small
+$|u|,d$ under shielding and failure of coverage.
+
+To prove this take $a$ with $V_i-V_j=a L_k$. Write $F_i$ for
+`Ratio.field` and $Q_k$ for `QuadTransfer.form`. Use the corrected
+forms $H_i(z)=u^2 F_i(uz)+uV_i/z$ and $J_k(z)=u^2 Q_k(uz)+uL_k/z$.
+On any fixed test window $W$ away from zero and all the normalized posts,
+[`velocity_estimate`](MandelbrotArea/RimReturnPlaneTaylorVelocity.lean)
+bounds
+$$
+ \sup_W |H_i-H_j-aJ_k|
+ \le \max\{C(\sqrt d+|a|),\
+       \varepsilon(2+|a|)(12288 A\,W_{N+1}+2+A)\}.
+$$
+Here $A$ is the source constant from the shield. Choose $\varepsilon$
+first, then $C$ and the smallness threshold on $|u|$. The result
+bounds every point of the window. The estimate uses the cut-off form
+for integrability. The cutoff is chosen to leave the entire test
+window unchanged.
+
+[`circle`](MandelbrotArea/RimReturnPlaneTaylorCircle.lean) finds a
+uniform test window containing a circle around $x_i$ with radius
+smaller than the separation bound. The circle avoids even the later
+posts, although some of them can lie inside. Subtract the polynomial
+part of $aJ_k$ using the remainder estimate below. The maximum principle
+after multiplication by $z-x_i$ then [bounds the residue](MandelbrotArea/RimReturnPlaneTaylorResidue.lean)
+of $H_i-H_j$ at $x_i$. Its modulus is
+$$
+ \left|\frac{uD_j}{P_jD_i}\right|\ge \frac{E_j}{8AT^3}
+ \quad (|x_i|,|x_j|\le T).
+$$
+This precludes $d$ and $|a|$ simultaneously small.
+
+### A Taylor estimate with all poles present
+
+For a principal part $a/(z-x)^2+b/(z-x)$, $x\ne0$, the exact
+[remainder](MandelbrotArea/RimReturnPlaneTaylorKernel.lean) after degree $N$ is
+$$
+  (z/x)^{N+1}\left(\frac a{(z-x)^2}
+                    +\frac{b-(N+1)a/x}{z-x}\right).
+$$
+On $|z|\le t$, $|z-x|\ge1/t$ the factor $|x|/|z-x|$ is at most
+$1+t^2$. This gives a bound by
+$t^{N+1}(1+t^2)(1+t^2+N+1)$ times
+$(|a|/|x|^2+|b|/|x|)/|x|^{N+1}$. Summing the
+[orbit coefficients](MandelbrotArea/RimReturnPlaneTaylorMatrix.lean)
+and treating zero separately gives the remainder weight
+$12288 A\,W_{N+1}+2+A$ for each corrected form.
+
+More generally, let $D$ be a remainder weight valid on all windows for
+one common polynomial. The earlier polynomial coefficient estimate
+controls that polynomial on all fixed windows. If the size at one
+observed point exceeds $\varepsilon D$ and the combined transfer
+and approximation errors $X+Y$, this gives the envelope needed for
+the six-value estimate. Thus
+[`Moment.estimate`](MandelbrotArea/RimReturnPlaneTaylorGrowth.lean)
+bounds the observed size by $\max\{C(X+Y),\varepsilon D\}$.
+No separate relative growth hypothesis remains for these orbit forms.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

@@ -6,7 +6,9 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
-[Six distinct first entries](Surgery.md#singularities-at-every-post-including-the-marked-value) eliminate the last restriction on the location of poles under failure of coverage. The [finite estimate](MandelbrotArea/RimReturnPlaneBranchFinite.lean) allows singularities at all normalized posts through the terminal time. It still needs relative growth control on the remaining region.
+[Coverage from slow relative motion in a cluster](Surgery.md#coverage-from-slow-relative-motion-in-a-cluster) is a new sufficient condition at shallow returns. It needs a power bound on earlier inverse derivatives and two close visits with slow relative parameter motion throughout their cluster. The [orbit estimate](MandelbrotArea/RimReturnPlaneTaylorVelocity.lean) controls the differential on every test window. Whether all infinitely renormalizable parameters satisfy a coverage test remains open.
+
+[Six distinct first entries](Surgery.md#singularities-at-every-post-including-the-marked-value) eliminate the last restriction on the location of poles under failure of coverage. The [finite estimate](MandelbrotArea/RimReturnPlaneBranchFinite.lean) allows singularities at all normalized posts through the terminal time. It uses relative growth control on the remaining region.
 
 At [shallow returns](Surgery.md#countably-many-singularities-at-shallow-returns) the set of limiting normalized posts is countable and has uniformly finite Cantor–Bendixson rank on each bounded disk. The single-chart [estimate](MandelbrotArea/RimReturnPlanePunctureFinite.lean) now allows arbitrary poles at every visit before first entry. This version needs a growth bound on the remaining region and does not allow an arbitrary singularity at the marked value.
 
