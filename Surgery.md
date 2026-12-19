@@ -5449,6 +5449,88 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Inverse branches and connected sets of failures
+
+Fix a family of [interior trials](MandelbrotArea/RimReturnPlaneFlightPass.lean)
+at arbitrarily small tolerances along one ultrafilter. Use $f(z)=z^2+c$,
+$u=P_k=f^k(c)$ and the clear set $D$ from the preceding argument.
+
+Call $o\in D$ liftable if there exists $d>0$ such that for every $a>0$
+the following holds eventually. Whenever $n>0$ and
+$$
+ z,\ y=f^n(z)\ \in \overline B(uo,|u|d),
+ \qquad |f^j(z)|\ge a |u| \quad(0\le j<n),
+$$
+there is a holomorphic right inverse of $f^n$ on $B(y,|u|d)$ taking
+$y$ to $z$. The same $d$ must work for all clearances $a$ and all $n$.
+The index threshold may depend on $a$. Write $F$ for the
+[set of failures](MandelbrotArea/RimReturnPlaneContinuationLaw.lean)
+within $D$.
+
+**Coverage theorem.** [Continuation.coverage](MandelbrotArea/RimReturnPlaneContinuationCoverage.lean)
+proves the coverage inequality if $F$ is totally disconnected. This
+allows uncountably many failures and imposes no separate condition
+near the accumulating excluded positions or at infinity. The new
+criterion still requires the trials and control of $F$. It does
+not establish either for general infinitely renormalizable parameters.
+
+### Why arbitrarily long return times are allowed
+
+1. Consider inverses of a sequence of positive iterates. Suppose that
+   rescaling by $u$ gives the identity in the limit on a disk, and
+   that the orbit over its center has fixed clearance. Moving a
+   short distance costs at most a factor of two in clearance, by
+   distortion on every suffix. At a liftable point the branches admit
+   a common extension. [Analytic uniqueness](MandelbrotArea/RimReturnPlaneContinuationSpread.lean)
+   and compactness give the identity on a larger disk. Thus the
+   existence of this germ is [locally constant](MandelbrotArea/RimReturnPlaneContinuationTransfer.lean)
+   on the liftable set.
+2. The complement of $D$ is countable. If $F$ is totally disconnected,
+   the liftable set is [open, dense and connected](MandelbrotArea/RimReturnPlaneContinuationExcept.lean).
+   An identity germ anywhere would give one for the same durations
+   at both $x$ and $-x$ for some nonzero $x$. The corresponding
+   [forward iterates](MandelbrotArea/RimReturnPlaneContinuationOpposite.lean)
+   would have to tend to these two distinct limits. But $f^n$ is even.
+3. If two bounded inverse charts with clearance and different durations
+   approach each other, the [difference of their durations](MandelbrotArea/RimReturnPlaneContinuationDifference.lean)
+   gives just such an identity germ. This proves
+   [uniform separation](MandelbrotArea/RimReturnPlaneContinuationSeparate.lean).
+   Compactness and the analytic identity theorem now give only
+   [finitely many fixed contacts](MandelbrotArea/RimReturnPlaneContinuationFinite.lean)
+   in a smaller disk.
+4. A regularity frontier required by failure of coverage cannot lie
+   wholly outside the liftable set. Near a liftable frontier point,
+   the preceding return argument forces lifts with forward derivative
+   below $10^{20}$. Every nearby frontier point is a fixed contact.
+   This [contradicts the interval of radii](MandelbrotArea/RimReturnPlaneContinuationBarrier.lean)
+   that the frontier must meet.
+
+### A simultaneous obstruction at every scale
+
+With the same trials, if coverage fails,
+[Continuation.obstruction](MandelbrotArea/RimReturnPlaneContinuationSimultaneous.lean)
+gives a **single nondegenerate compact connected set** $S\subset D$.
+For every $d>0$ there is an $a>0$ such that for every $\varepsilon>0$
+eventually **every** $o\in S$ admits a return as above with no
+inverse of the stated size, and with the following restriction.
+The witnesses $z,n$ may vary with $o$.
+
+Form the graph of matching differences from the preceding section
+using radius $|u|d$. Its vertices are the $i<n$ with
+$P_i\in B(y,1024|u|d)$. A positive lag $q$ is matched if
+$f^{n-q}(z)$ or $f^q(y)$ lies in the same ball.
+[Probability weights](MandelbrotArea/RimReturnPlaneContinuationWeight.lean)
+can be assigned to the vertices so that every independent set
+has mass less than $\varepsilon$.
+
+This also restricts samples unrelated to the critical orbit.
+For any $J\subset\{0,\ldots,m-1\}$ with no matched positive
+difference, [Continuation.density](MandelbrotArea/RimReturnPlaneContinuationDensity.lean)
+proves $|J|\le(n+m)\varepsilon$. Indeed, for each $t$ the vertices
+$i$ with $t\in i+J$ are independent. Summing their masses over
+$t<n+m$ counts each vertex $|J|$ times. This estimate supplies
+no bound on $n$ as $\varepsilon$ decreases.
+
 ## A common lag excludes the successive pattern
 
 **Correction to the two-collision test.** The order assumed in that

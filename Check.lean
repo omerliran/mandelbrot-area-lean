@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneContinuationDensity
 import MandelbrotArea.RimReturnPlaneSurvivorDichotomy
 import MandelbrotArea.RimReturnPlaneDeliveryCoverage
 import MandelbrotArea.RimReturnPlanePolarCoverage
@@ -244,6 +245,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.forward
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.opposite
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.transfer
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.no_identity
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.difference
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.apart_identity
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.separate
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.finite
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.no_barrier
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.coverage
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.continuum
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.heavy_of_cost
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.heavy_inverse
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.simultaneous
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.obstruction
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.density
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.sample
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.necessary_data
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.PathBarrier.backtrack
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.priced
@@ -1853,6 +1871,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.forward
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.opposite
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.transfer
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.no_identity
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.difference
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.apart_identity
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.separate
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.finite
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.no_barrier
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.coverage
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.continuum
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.heavy_of_cost
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.heavy_inverse
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.simultaneous
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.obstruction
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.density
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.sample
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Delivery.necessary_data
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.PathBarrier.backtrack
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Survivor.priced
