@@ -5171,6 +5171,72 @@ These conclusions do not supply the required collisions at every
 infinitely renormalizable parameter. Accumulation on all these scales
 also does not decide total disconnectedness of the limiting orbit.
 
+## A single expanding collision controls all isolated positions
+
+Keep the same $P_i,D_i,x_i$ and fix an ultrafilter along shielded indices $k$.
+Write $D$ for the open set avoiding zero and all limiting positions through
+time $k$, and $Z$ for the limiting **full** postcritical orbit. Let $E$ be
+the part of the plane outside every connected open region in $D\setminus Z$
+containing a compact connected set whose solid hull contains zero.
+
+The [geometric test](MandelbrotArea/RimReturnPlaneReachGeometry.lean)
+requires local total disconnectedness of $E$ at the accumulation points
+of $D^c$ and outside some disk. It places no further condition around
+individual isolated points of $D^c$. In particular $Z$ may accumulate
+there in connected sets.
+
+Assume `InfiniteReturns c` and arbitrarily fine
+[slow collisions](MandelbrotArea/RimReturnPlaneFlightPass.lean)
+(`Trial`) along the ultrafilter. Suppose there is a pair of indices
+$i<j\le k$ varying along it with $x_i,x_j\to x$,
+$|D_{i+1}|\ge\eta>0$ and $x$ isolated in $D^c$. Then
+[`collision_coverage`](MandelbrotArea/RimReturnPlaneReachCoverage.lean) gives
+$$
+  |D_j/D_i|\not\to 1 \quad\Longrightarrow\quad
+  \text{the coverage estimate holds.}
+$$
+This pair can be chosen independently of the slow collisions.
+
+### Why expansion at one point suffices
+
+1. If coverage fails, [`necessary`](MandelbrotArea/RimReturnPlaneReachNecessary.lean)
+   supplies for every compact $S\subset D$ an open $W\supset S$ with
+   [frontier](MandelbrotArea/RimReturnPlaneReachWall.lean) contained in $E$
+   and meeting $D$. A frontier point in $D$ cannot have a neighborhood
+   whose points all [reach](MandelbrotArea/RimReturnPlaneReachHit.lean) one
+   compact subset of $W$ by time $k$ in the scaled dynamics. The entry
+   time may vary with the point. The construction keeps the original
+   ultrafilter, so the limiting orbit and collision data are unchanged.
+2. The limiting lag map $G$ at $x$ has
+   [derivative](MandelbrotArea/RimReturnPlaneReachDerivative.lean)
+   $G'(0)=\lim D_j/D_i$ of modulus at least one, hence greater than one
+   here. Put a small closed annulus around $x$ in $S$. An outermost
+   point $z$ of $W^c$ inside it, if distinct from $x$, would be on
+   the frontier in $D$. Then $x+G(z-x)$ also lies outside $W$, by
+   [the entry restriction](MandelbrotArea/RimReturnPlaneReachLag.lean).
+   Choosing the inner radius sufficiently small keeps this image in the
+   outer disk, contradicting maximality. Thus a
+   [punctured disk](MandelbrotArea/RimReturnPlaneReachRepelling.lean) lies in $W$.
+3. Every prefix position has [a representative through time $j$](MandelbrotArea/RimReturnPlaneReachFold.lean)
+   with vanishing relative error. For a different nonzero isolated
+   position $y$, choose such an [earlier visit](MandelbrotArea/RimReturnPlaneReachOrder.lean)
+   tending to $y$. Uniform distortion transfers a small punctured
+   neighborhood to the one at $x$, with compact targets chosen locally.
+   At zero [use the critical step](MandelbrotArea/RimReturnPlaneReachOrigin.lean)
+   followed by $i$ iterates. The frontier restriction again gives
+   [punctured disks at all isolated positions](MandelbrotArea/RimReturnPlaneReachAll.lean).
+4. [Compactness](MandelbrotArea/RimReturnPlaneReachThin.lean) combines
+   the required starting sets into a single compact $S$ on the part
+   where $E$ may fail local total disconnectedness. The whole frontier
+   would now be totally disconnected, contradicting its maximum principle.
+
+With `InteriorTrial` in place of `Trial`, failure of coverage under the
+geometric test [forces an unstable neutral germ](MandelbrotArea/RimReturnPlaneReachCoverage.lean)
+at a nonzero isolated prefix point. [Every qualifying pair](MandelbrotArea/RimReturnPlaneReachNeutral.lean)
+at any isolated point then has a derivative ratio converging to a
+complex number of modulus one. Existence of slow collisions, the two
+remaining geometric tests and the neutral case are unresolved in general.
+
 ## A common lag excludes the successive pattern
 
 **Correction to the two-collision test.** The order assumed in that

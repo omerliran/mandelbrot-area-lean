@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneReachCoverage
 import MandelbrotArea.RadialSumWeightedZeroCandidates
 import MandelbrotArea.RimReturnPlaneDuoInterior
 import MandelbrotArea.RadialSumWeightedBandVerified
@@ -240,6 +241,54 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.lands.subset
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.opened
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.lands.fast
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.obstruction
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.short_contact
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.frontier_excluded
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.partial_limit
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.Wall.reindex
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.wall_of_visible
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.witness
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.force
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.access_of_no_wall
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.necessary
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.interior_necessary
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.Wall.lag
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.expands
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.outermost
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.collar_compact
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.collar_mem
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.filled_if
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.repelling
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.filled.move
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.shifted_reach
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.entry
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.shrink
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.inverse
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.compare
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.narrow
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.nearby
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.ordered.links
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.central_scale
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.central
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.quad_small
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.from_zero
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.fold
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.visits_near
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.early
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.isolated_ordered
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.all_isolated
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.all_repelling
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.Wall.not_thin
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.thin_ball
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.collect
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.no_wall
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.lag_deriv
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.necessary_neutral
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.collision_coverage
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.interior_neutral
 #check Periods.RadialSum.Weighted.Zeros.measured
 #check Periods.RadialSum.Weighted.Zeros.layer3
 #check Periods.RadialSum.Weighted.Zeros.layer4
@@ -1662,6 +1711,54 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.lands.subset
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.opened
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.lands.fast
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.obstruction
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.short_contact
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.frontier_excluded
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.partial_limit
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.Wall.reindex
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.wall_of_visible
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.witness
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.force
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.access_of_no_wall
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.necessary
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.interior_necessary
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.Wall.lag
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.expands
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.outermost
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.collar_compact
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.collar_mem
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.filled_if
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.repelling
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.filled.move
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.shifted_reach
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.entry
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.shrink
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.inverse
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.compare
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.narrow
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.nearby
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.ordered.links
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.central_scale
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.central
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.quad_small
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.from_zero
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.fold
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.visits_near
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.early
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.isolated_ordered
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.all_isolated
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.all_repelling
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.Wall.not_thin
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.thin_ball
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.collect
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.no_wall
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.lag_deriv
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.necessary_neutral
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.collision_coverage
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Reach.interior_neutral
 #print axioms Periods.RadialSum.Weighted.Zeros.measured
 #print axioms Periods.RadialSum.Weighted.Zeros.layer3
 #print axioms Periods.RadialSum.Weighted.Zeros.layer4
