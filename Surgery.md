@@ -4970,14 +4970,57 @@ limiting orbit, or prove coverage also in their absence. The geometry
 is a condition on the **full** limiting orbit, including arbitrarily
 late visits. The countability of $P$ alone does not establish either test.
 
+## A common lag excludes the successive pattern
+
+**Correction to the two-collision test.** The order assumed in that
+test is impossible at sufficiently fine resolution. Its conditional
+coverage implications are vacuous. They supply no evidence for coverage
+of infinitely renormalizable parameters. The earlier single-collision
+tests, including the [connected boundaries](#coverage-using-connected-boundaries)
+criterion, did not require this order.
+
+There is an unconditional dynamical conclusion. Fix $B,T\ge1$ and
+$\sigma>0$. Take a $B$-shielded $k$ at any `InfiniteReturns c` and
+put $x_a=P_a/P_k$. For an isolated close pair $i<j\le k$ require
+$|x_i|,|x_j|\le T$, $|x_i|\ge\sigma$ and $|x_l-x_i|\ge\sigma$
+for $l<j$, $l\ne i$. Also require
+$|x_i-x_j|\le\sigma/2$ and $|x_i-x_j|/|x_i|\le\varepsilon$.
+[`Duo.common_lag`](MandelbrotArea/RimReturnPlaneDuoLag.lean)
+gives a uniform $\varepsilon>0$ for which any two such pairs
+$i<j$ and $n<m$ with $j\le m$ satisfy
+$$
+ n<j,\qquad m-n=j-i.
+$$
+There is no condition on the limiting set, the parameter derivatives
+or coverage in this theorem.
+
+Here is why the first pair forces the timing of the second. Its
+terminal derivative $E_j$ is bounded below by `Exchange.floors`.
+The Koebe quarter theorem puts a disk of radius proportional to
+$|P_k|$ around $P_j$ in the image of a small source disk. The
+point $P_i$ has a preimage in that source disk. For **every** later
+$a$ with $j\le a\le k$ and $|x_a|\le T$,
+[`Duo.follows`](MandelbrotArea/RimReturnPlaneDuoShadow.lean)
+bounds $|x_{a-j+i}-x_a|$ by less than $\sigma/2$. If $n\ge j$,
+taking $a=n$ contradicts the isolation of $n$. Taking $a=m$,
+isolation forces $m-j+i=n$.
+
+[`Duo.impossible`, `no_two` and `no_pattern`](MandelbrotArea/RimReturnPlaneDuoImpossible.lean)
+extend the exclusion to the bounded clusters and the two isolated
+punctures. Since `Marked.reduce` supplies the counts for the marked
+version, that criterion has the same problem. A viable approach
+using multiple collisions must handle the shared lag.
+
 ## Coverage from two successive collisions
+
+**Superseded.** [The common-lag theorem](#a-common-lag-excludes-the-successive-pattern)
+rules out the hypotheses below. This section records the analytic
+argument and its limitation.
 
 The theorems in `FlightPressure.Chart.Plane.Exchange.Duration.Duo`
 remove **all parameter derivative conditions** when a second, suitably
 ordered collision is available. The proof uses a linear combination
-of two differences to cancel the unknown parameter velocity. Whether
-the required visits occur at every infinitely renormalizable parameter
-remains open.
+of two differences to cancel the unknown parameter velocity.
 
 ### An order test at two isolated punctures
 

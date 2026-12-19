@@ -6,7 +6,7 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
-[Coverage from two successive collisions](Surgery.md#coverage-from-two-successive-collisions) removes the parameter velocity test. At two isolated punctures, [the order of visits to two fixed disks](MandelbrotArea/RimReturnPlaneDuoPattern.lean) suffices under either connected-boundary criterion. The existence of those visits and the required geometry is open.
+**Correction.** [A common lag](Surgery.md#a-common-lag-excludes-the-successive-pattern) forces any two sufficiently close isolated pairs to overlap in time. Lean [excludes the successive pattern](MandelbrotArea/RimReturnPlaneDuoImpossible.lean) under shielding alone for `InfiniteReturns`. The two-collision coverage test is therefore vacuous. The single-collision tests below use different hypotheses.
 
 [Coverage using connected boundaries](Surgery.md#coverage-using-connected-boundaries) removes the dimension and projection tests. A [totally disconnected limit](MandelbrotArea/RimReturnPlaneFlightDisconnected.lean) suffices. Alternatively, [one clear region](MandelbrotArea/RimReturnPlaneFlightPassage.lean) can supply boundaries around just the initial punctures and infinity. Both tests still require the slow close visits.
 

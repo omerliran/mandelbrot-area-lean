@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneDuoImpossible
 import MandelbrotArea.RimReturnPlaneDuoPattern
 import MandelbrotArea.RimReturnPlaneFlightPassage
 import MandelbrotArea.RadialSumWeightedUnique
@@ -234,6 +235,11 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.follows
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.common_lag
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.impossible
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.no_two
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.no_pattern
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.first_floor
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.pole_bound
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.local_part
@@ -1541,6 +1547,11 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.follows
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.common_lag
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.impossible
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.no_two
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.no_pattern
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.first_floor
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.pole_bound
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.local_part
