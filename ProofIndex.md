@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 27,902 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,082 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 28,176 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,290 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1714,8 +1714,200 @@ These 27,902 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumCandidateGridAdaptiveCore](MandelbrotArea/RadialSumCandidateGridAdaptiveCore.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Adaptive.`** `Frame.mk.inj` `Frame.mk.injEq` `Frame.mk.sizeOf_spec` `bound.eq_1` `derivative_le` `size.eq_1` `speed.eq_1` `speed_le` `upper`
 * [RadialSumCandidateGridAdaptiveFinal](MandelbrotArea/RadialSumCandidateGridAdaptiveFinal.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.`** `Adaptive.Frame.ready.eq_1` `Adaptive.hit` `Adaptive.sound` `Adaptive.witness` `Blocks.high.eq_1`
 * [RadialSumCandidateGridAdaptivePropagation](MandelbrotArea/RadialSumCandidateGridAdaptivePropagation.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Adaptive.`** `Accurate.eq_1` `Frame.advance.eq_1` `advance` `frame.eq_1` `initial` `squared` `trajectory` `visit.eq_1` `visit.eq_2` `visit.eq_def`
+* [RadialSumCandidateGridBandEightEarly](MandelbrotArea/RadialSumCandidateGridBandEightEarly.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightEarly.`** `proof`
+* [RadialSumCandidateGridBandEightEarly1](MandelbrotArea/RadialSumCandidateGridBandEightEarly1.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightEarly1.`** `proof`
+* [RadialSumCandidateGridBandEightLater](MandelbrotArea/RadialSumCandidateGridBandEightLater.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater.`** `proof`
+* [RadialSumCandidateGridBandEightLater1](MandelbrotArea/RadialSumCandidateGridBandEightLater1.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater1.`** `proof`
+* [RadialSumCandidateGridBandEightLater10](MandelbrotArea/RadialSumCandidateGridBandEightLater10.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater10.`** `proof`
+* [RadialSumCandidateGridBandEightLater11](MandelbrotArea/RadialSumCandidateGridBandEightLater11.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater11.`** `proof`
+* [RadialSumCandidateGridBandEightLater12](MandelbrotArea/RadialSumCandidateGridBandEightLater12.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater12.`** `proof`
+* [RadialSumCandidateGridBandEightLater13](MandelbrotArea/RadialSumCandidateGridBandEightLater13.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater13.`** `proof`
+* [RadialSumCandidateGridBandEightLater14](MandelbrotArea/RadialSumCandidateGridBandEightLater14.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater14.`** `proof`
+* [RadialSumCandidateGridBandEightLater15](MandelbrotArea/RadialSumCandidateGridBandEightLater15.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater15.`** `proof`
+* [RadialSumCandidateGridBandEightLater16](MandelbrotArea/RadialSumCandidateGridBandEightLater16.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater16.`** `proof`
+* [RadialSumCandidateGridBandEightLater17](MandelbrotArea/RadialSumCandidateGridBandEightLater17.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater17.`** `proof`
+* [RadialSumCandidateGridBandEightLater18](MandelbrotArea/RadialSumCandidateGridBandEightLater18.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater18.`** `proof`
+* [RadialSumCandidateGridBandEightLater19](MandelbrotArea/RadialSumCandidateGridBandEightLater19.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater19.`** `proof`
+* [RadialSumCandidateGridBandEightLater2](MandelbrotArea/RadialSumCandidateGridBandEightLater2.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater2.`** `proof`
+* [RadialSumCandidateGridBandEightLater20](MandelbrotArea/RadialSumCandidateGridBandEightLater20.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater20.`** `proof`
+* [RadialSumCandidateGridBandEightLater21](MandelbrotArea/RadialSumCandidateGridBandEightLater21.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater21.`** `proof`
+* [RadialSumCandidateGridBandEightLater22](MandelbrotArea/RadialSumCandidateGridBandEightLater22.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater22.`** `proof`
+* [RadialSumCandidateGridBandEightLater23](MandelbrotArea/RadialSumCandidateGridBandEightLater23.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater23.`** `proof`
+* [RadialSumCandidateGridBandEightLater24](MandelbrotArea/RadialSumCandidateGridBandEightLater24.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater24.`** `proof`
+* [RadialSumCandidateGridBandEightLater25](MandelbrotArea/RadialSumCandidateGridBandEightLater25.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater25.`** `proof`
+* [RadialSumCandidateGridBandEightLater26](MandelbrotArea/RadialSumCandidateGridBandEightLater26.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater26.`** `proof`
+* [RadialSumCandidateGridBandEightLater27](MandelbrotArea/RadialSumCandidateGridBandEightLater27.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater27.`** `proof`
+* [RadialSumCandidateGridBandEightLater28](MandelbrotArea/RadialSumCandidateGridBandEightLater28.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater28.`** `proof`
+* [RadialSumCandidateGridBandEightLater29](MandelbrotArea/RadialSumCandidateGridBandEightLater29.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater29.`** `proof`
+* [RadialSumCandidateGridBandEightLater3](MandelbrotArea/RadialSumCandidateGridBandEightLater3.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater3.`** `proof`
+* [RadialSumCandidateGridBandEightLater30](MandelbrotArea/RadialSumCandidateGridBandEightLater30.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater30.`** `proof`
+* [RadialSumCandidateGridBandEightLater31](MandelbrotArea/RadialSumCandidateGridBandEightLater31.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater31.`** `proof`
+* [RadialSumCandidateGridBandEightLater32](MandelbrotArea/RadialSumCandidateGridBandEightLater32.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater32.`** `proof`
+* [RadialSumCandidateGridBandEightLater33](MandelbrotArea/RadialSumCandidateGridBandEightLater33.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater33.`** `proof`
+* [RadialSumCandidateGridBandEightLater34](MandelbrotArea/RadialSumCandidateGridBandEightLater34.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater34.`** `proof`
+* [RadialSumCandidateGridBandEightLater35](MandelbrotArea/RadialSumCandidateGridBandEightLater35.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater35.`** `proof`
+* [RadialSumCandidateGridBandEightLater36](MandelbrotArea/RadialSumCandidateGridBandEightLater36.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater36.`** `proof`
+* [RadialSumCandidateGridBandEightLater37](MandelbrotArea/RadialSumCandidateGridBandEightLater37.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater37.`** `proof`
+* [RadialSumCandidateGridBandEightLater38](MandelbrotArea/RadialSumCandidateGridBandEightLater38.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater38.`** `proof`
+* [RadialSumCandidateGridBandEightLater39](MandelbrotArea/RadialSumCandidateGridBandEightLater39.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater39.`** `proof`
+* [RadialSumCandidateGridBandEightLater4](MandelbrotArea/RadialSumCandidateGridBandEightLater4.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater4.`** `proof`
+* [RadialSumCandidateGridBandEightLater40](MandelbrotArea/RadialSumCandidateGridBandEightLater40.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater40.`** `proof`
+* [RadialSumCandidateGridBandEightLater41](MandelbrotArea/RadialSumCandidateGridBandEightLater41.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater41.`** `proof`
+* [RadialSumCandidateGridBandEightLater42](MandelbrotArea/RadialSumCandidateGridBandEightLater42.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater42.`** `proof`
+* [RadialSumCandidateGridBandEightLater43](MandelbrotArea/RadialSumCandidateGridBandEightLater43.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater43.`** `proof`
+* [RadialSumCandidateGridBandEightLater44](MandelbrotArea/RadialSumCandidateGridBandEightLater44.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater44.`** `proof`
+* [RadialSumCandidateGridBandEightLater45](MandelbrotArea/RadialSumCandidateGridBandEightLater45.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater45.`** `proof`
+* [RadialSumCandidateGridBandEightLater46](MandelbrotArea/RadialSumCandidateGridBandEightLater46.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater46.`** `proof`
+* [RadialSumCandidateGridBandEightLater47](MandelbrotArea/RadialSumCandidateGridBandEightLater47.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater47.`** `proof`
+* [RadialSumCandidateGridBandEightLater48](MandelbrotArea/RadialSumCandidateGridBandEightLater48.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater48.`** `proof`
+* [RadialSumCandidateGridBandEightLater49](MandelbrotArea/RadialSumCandidateGridBandEightLater49.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater49.`** `proof`
+* [RadialSumCandidateGridBandEightLater5](MandelbrotArea/RadialSumCandidateGridBandEightLater5.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater5.`** `proof`
+* [RadialSumCandidateGridBandEightLater50](MandelbrotArea/RadialSumCandidateGridBandEightLater50.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater50.`** `proof`
+* [RadialSumCandidateGridBandEightLater51](MandelbrotArea/RadialSumCandidateGridBandEightLater51.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater51.`** `proof`
+* [RadialSumCandidateGridBandEightLater52](MandelbrotArea/RadialSumCandidateGridBandEightLater52.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater52.`** `proof`
+* [RadialSumCandidateGridBandEightLater53](MandelbrotArea/RadialSumCandidateGridBandEightLater53.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater53.`** `proof`
+* [RadialSumCandidateGridBandEightLater54](MandelbrotArea/RadialSumCandidateGridBandEightLater54.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater54.`** `proof`
+* [RadialSumCandidateGridBandEightLater55](MandelbrotArea/RadialSumCandidateGridBandEightLater55.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater55.`** `proof`
+* [RadialSumCandidateGridBandEightLater56](MandelbrotArea/RadialSumCandidateGridBandEightLater56.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater56.`** `proof`
+* [RadialSumCandidateGridBandEightLater57](MandelbrotArea/RadialSumCandidateGridBandEightLater57.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater57.`** `proof`
+* [RadialSumCandidateGridBandEightLater58](MandelbrotArea/RadialSumCandidateGridBandEightLater58.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater58.`** `proof`
+* [RadialSumCandidateGridBandEightLater59](MandelbrotArea/RadialSumCandidateGridBandEightLater59.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater59.`** `proof`
+* [RadialSumCandidateGridBandEightLater6](MandelbrotArea/RadialSumCandidateGridBandEightLater6.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater6.`** `proof`
+* [RadialSumCandidateGridBandEightLater60](MandelbrotArea/RadialSumCandidateGridBandEightLater60.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater60.`** `proof`
+* [RadialSumCandidateGridBandEightLater61](MandelbrotArea/RadialSumCandidateGridBandEightLater61.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater61.`** `proof`
+* [RadialSumCandidateGridBandEightLater62](MandelbrotArea/RadialSumCandidateGridBandEightLater62.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater62.`** `proof`
+* [RadialSumCandidateGridBandEightLater7](MandelbrotArea/RadialSumCandidateGridBandEightLater7.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater7.`** `proof`
+* [RadialSumCandidateGridBandEightLater8](MandelbrotArea/RadialSumCandidateGridBandEightLater8.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater8.`** `proof`
+* [RadialSumCandidateGridBandEightLater9](MandelbrotArea/RadialSumCandidateGridBandEightLater9.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.EightLater9.`** `proof`
+* [RadialSumCandidateGridBandFourthEarly](MandelbrotArea/RadialSumCandidateGridBandFourthEarly.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthEarly.`** `proof`
+* [RadialSumCandidateGridBandFourthEarly1](MandelbrotArea/RadialSumCandidateGridBandFourthEarly1.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthEarly1.`** `proof`
+* [RadialSumCandidateGridBandFourthLater](MandelbrotArea/RadialSumCandidateGridBandFourthLater.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater.`** `proof`
+* [RadialSumCandidateGridBandFourthLater1](MandelbrotArea/RadialSumCandidateGridBandFourthLater1.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater1.`** `proof`
+* [RadialSumCandidateGridBandFourthLater10](MandelbrotArea/RadialSumCandidateGridBandFourthLater10.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater10.`** `proof`
+* [RadialSumCandidateGridBandFourthLater11](MandelbrotArea/RadialSumCandidateGridBandFourthLater11.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater11.`** `proof`
+* [RadialSumCandidateGridBandFourthLater12](MandelbrotArea/RadialSumCandidateGridBandFourthLater12.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater12.`** `proof`
+* [RadialSumCandidateGridBandFourthLater13](MandelbrotArea/RadialSumCandidateGridBandFourthLater13.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater13.`** `proof`
+* [RadialSumCandidateGridBandFourthLater14](MandelbrotArea/RadialSumCandidateGridBandFourthLater14.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater14.`** `proof`
+* [RadialSumCandidateGridBandFourthLater15](MandelbrotArea/RadialSumCandidateGridBandFourthLater15.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater15.`** `proof`
+* [RadialSumCandidateGridBandFourthLater2](MandelbrotArea/RadialSumCandidateGridBandFourthLater2.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater2.`** `proof`
+* [RadialSumCandidateGridBandFourthLater3](MandelbrotArea/RadialSumCandidateGridBandFourthLater3.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater3.`** `proof`
+* [RadialSumCandidateGridBandFourthLater4](MandelbrotArea/RadialSumCandidateGridBandFourthLater4.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater4.`** `proof`
+* [RadialSumCandidateGridBandFourthLater5](MandelbrotArea/RadialSumCandidateGridBandFourthLater5.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater5.`** `proof`
+* [RadialSumCandidateGridBandFourthLater6](MandelbrotArea/RadialSumCandidateGridBandFourthLater6.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater6.`** `proof`
+* [RadialSumCandidateGridBandFourthLater7](MandelbrotArea/RadialSumCandidateGridBandFourthLater7.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater7.`** `proof`
+* [RadialSumCandidateGridBandFourthLater8](MandelbrotArea/RadialSumCandidateGridBandFourthLater8.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater8.`** `proof`
+* [RadialSumCandidateGridBandFourthLater9](MandelbrotArea/RadialSumCandidateGridBandFourthLater9.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.FourthLater9.`** `proof`
+* [RadialSumCandidateGridBandOddEarly](MandelbrotArea/RadialSumCandidateGridBandOddEarly.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddEarly.`** `proof`
+* [RadialSumCandidateGridBandOddEarly1](MandelbrotArea/RadialSumCandidateGridBandOddEarly1.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddEarly1.`** `proof`
+* [RadialSumCandidateGridBandOddLater](MandelbrotArea/RadialSumCandidateGridBandOddLater.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater.`** `proof`
+* [RadialSumCandidateGridBandOddLater1](MandelbrotArea/RadialSumCandidateGridBandOddLater1.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater1.`** `proof`
+* [RadialSumCandidateGridBandOddLater10](MandelbrotArea/RadialSumCandidateGridBandOddLater10.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater10.`** `proof`
+* [RadialSumCandidateGridBandOddLater11](MandelbrotArea/RadialSumCandidateGridBandOddLater11.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater11.`** `proof`
+* [RadialSumCandidateGridBandOddLater12](MandelbrotArea/RadialSumCandidateGridBandOddLater12.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater12.`** `proof`
+* [RadialSumCandidateGridBandOddLater13](MandelbrotArea/RadialSumCandidateGridBandOddLater13.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater13.`** `proof`
+* [RadialSumCandidateGridBandOddLater14](MandelbrotArea/RadialSumCandidateGridBandOddLater14.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater14.`** `proof`
+* [RadialSumCandidateGridBandOddLater15](MandelbrotArea/RadialSumCandidateGridBandOddLater15.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater15.`** `proof`
+* [RadialSumCandidateGridBandOddLater16](MandelbrotArea/RadialSumCandidateGridBandOddLater16.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater16.`** `proof`
+* [RadialSumCandidateGridBandOddLater17](MandelbrotArea/RadialSumCandidateGridBandOddLater17.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater17.`** `proof`
+* [RadialSumCandidateGridBandOddLater18](MandelbrotArea/RadialSumCandidateGridBandOddLater18.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater18.`** `proof`
+* [RadialSumCandidateGridBandOddLater19](MandelbrotArea/RadialSumCandidateGridBandOddLater19.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater19.`** `proof`
+* [RadialSumCandidateGridBandOddLater2](MandelbrotArea/RadialSumCandidateGridBandOddLater2.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater2.`** `proof`
+* [RadialSumCandidateGridBandOddLater20](MandelbrotArea/RadialSumCandidateGridBandOddLater20.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater20.`** `proof`
+* [RadialSumCandidateGridBandOddLater21](MandelbrotArea/RadialSumCandidateGridBandOddLater21.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater21.`** `proof`
+* [RadialSumCandidateGridBandOddLater22](MandelbrotArea/RadialSumCandidateGridBandOddLater22.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater22.`** `proof`
+* [RadialSumCandidateGridBandOddLater23](MandelbrotArea/RadialSumCandidateGridBandOddLater23.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater23.`** `proof`
+* [RadialSumCandidateGridBandOddLater24](MandelbrotArea/RadialSumCandidateGridBandOddLater24.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater24.`** `proof`
+* [RadialSumCandidateGridBandOddLater25](MandelbrotArea/RadialSumCandidateGridBandOddLater25.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater25.`** `proof`
+* [RadialSumCandidateGridBandOddLater26](MandelbrotArea/RadialSumCandidateGridBandOddLater26.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater26.`** `proof`
+* [RadialSumCandidateGridBandOddLater27](MandelbrotArea/RadialSumCandidateGridBandOddLater27.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater27.`** `proof`
+* [RadialSumCandidateGridBandOddLater28](MandelbrotArea/RadialSumCandidateGridBandOddLater28.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater28.`** `proof`
+* [RadialSumCandidateGridBandOddLater29](MandelbrotArea/RadialSumCandidateGridBandOddLater29.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater29.`** `proof`
+* [RadialSumCandidateGridBandOddLater3](MandelbrotArea/RadialSumCandidateGridBandOddLater3.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater3.`** `proof`
+* [RadialSumCandidateGridBandOddLater30](MandelbrotArea/RadialSumCandidateGridBandOddLater30.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater30.`** `proof`
+* [RadialSumCandidateGridBandOddLater31](MandelbrotArea/RadialSumCandidateGridBandOddLater31.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater31.`** `proof`
+* [RadialSumCandidateGridBandOddLater32](MandelbrotArea/RadialSumCandidateGridBandOddLater32.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater32.`** `proof`
+* [RadialSumCandidateGridBandOddLater33](MandelbrotArea/RadialSumCandidateGridBandOddLater33.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater33.`** `proof`
+* [RadialSumCandidateGridBandOddLater34](MandelbrotArea/RadialSumCandidateGridBandOddLater34.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater34.`** `proof`
+* [RadialSumCandidateGridBandOddLater35](MandelbrotArea/RadialSumCandidateGridBandOddLater35.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater35.`** `proof`
+* [RadialSumCandidateGridBandOddLater36](MandelbrotArea/RadialSumCandidateGridBandOddLater36.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater36.`** `proof`
+* [RadialSumCandidateGridBandOddLater37](MandelbrotArea/RadialSumCandidateGridBandOddLater37.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater37.`** `proof`
+* [RadialSumCandidateGridBandOddLater38](MandelbrotArea/RadialSumCandidateGridBandOddLater38.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater38.`** `proof`
+* [RadialSumCandidateGridBandOddLater39](MandelbrotArea/RadialSumCandidateGridBandOddLater39.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater39.`** `proof`
+* [RadialSumCandidateGridBandOddLater4](MandelbrotArea/RadialSumCandidateGridBandOddLater4.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater4.`** `proof`
+* [RadialSumCandidateGridBandOddLater40](MandelbrotArea/RadialSumCandidateGridBandOddLater40.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater40.`** `proof`
+* [RadialSumCandidateGridBandOddLater41](MandelbrotArea/RadialSumCandidateGridBandOddLater41.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater41.`** `proof`
+* [RadialSumCandidateGridBandOddLater42](MandelbrotArea/RadialSumCandidateGridBandOddLater42.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater42.`** `proof`
+* [RadialSumCandidateGridBandOddLater43](MandelbrotArea/RadialSumCandidateGridBandOddLater43.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater43.`** `proof`
+* [RadialSumCandidateGridBandOddLater44](MandelbrotArea/RadialSumCandidateGridBandOddLater44.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater44.`** `proof`
+* [RadialSumCandidateGridBandOddLater45](MandelbrotArea/RadialSumCandidateGridBandOddLater45.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater45.`** `proof`
+* [RadialSumCandidateGridBandOddLater46](MandelbrotArea/RadialSumCandidateGridBandOddLater46.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater46.`** `proof`
+* [RadialSumCandidateGridBandOddLater47](MandelbrotArea/RadialSumCandidateGridBandOddLater47.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater47.`** `proof`
+* [RadialSumCandidateGridBandOddLater48](MandelbrotArea/RadialSumCandidateGridBandOddLater48.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater48.`** `proof`
+* [RadialSumCandidateGridBandOddLater5](MandelbrotArea/RadialSumCandidateGridBandOddLater5.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater5.`** `proof`
+* [RadialSumCandidateGridBandOddLater6](MandelbrotArea/RadialSumCandidateGridBandOddLater6.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater6.`** `proof`
+* [RadialSumCandidateGridBandOddLater7](MandelbrotArea/RadialSumCandidateGridBandOddLater7.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater7.`** `proof`
+* [RadialSumCandidateGridBandOddLater8](MandelbrotArea/RadialSumCandidateGridBandOddLater8.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater8.`** `proof`
+* [RadialSumCandidateGridBandOddLater9](MandelbrotArea/RadialSumCandidateGridBandOddLater9.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.OddLater9.`** `proof`
+* [RadialSumCandidateGridBandTwiceEarly](MandelbrotArea/RadialSumCandidateGridBandTwiceEarly.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceEarly.`** `proof`
+* [RadialSumCandidateGridBandTwiceEarly1](MandelbrotArea/RadialSumCandidateGridBandTwiceEarly1.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceEarly1.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater](MandelbrotArea/RadialSumCandidateGridBandTwiceLater.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater1](MandelbrotArea/RadialSumCandidateGridBandTwiceLater1.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater1.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater10](MandelbrotArea/RadialSumCandidateGridBandTwiceLater10.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater10.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater11](MandelbrotArea/RadialSumCandidateGridBandTwiceLater11.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater11.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater12](MandelbrotArea/RadialSumCandidateGridBandTwiceLater12.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater12.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater13](MandelbrotArea/RadialSumCandidateGridBandTwiceLater13.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater13.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater14](MandelbrotArea/RadialSumCandidateGridBandTwiceLater14.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater14.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater15](MandelbrotArea/RadialSumCandidateGridBandTwiceLater15.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater15.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater16](MandelbrotArea/RadialSumCandidateGridBandTwiceLater16.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater16.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater17](MandelbrotArea/RadialSumCandidateGridBandTwiceLater17.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater17.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater18](MandelbrotArea/RadialSumCandidateGridBandTwiceLater18.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater18.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater19](MandelbrotArea/RadialSumCandidateGridBandTwiceLater19.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater19.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater2](MandelbrotArea/RadialSumCandidateGridBandTwiceLater2.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater2.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater20](MandelbrotArea/RadialSumCandidateGridBandTwiceLater20.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater20.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater21](MandelbrotArea/RadialSumCandidateGridBandTwiceLater21.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater21.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater22](MandelbrotArea/RadialSumCandidateGridBandTwiceLater22.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater22.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater23](MandelbrotArea/RadialSumCandidateGridBandTwiceLater23.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater23.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater24](MandelbrotArea/RadialSumCandidateGridBandTwiceLater24.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater24.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater25](MandelbrotArea/RadialSumCandidateGridBandTwiceLater25.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater25.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater26](MandelbrotArea/RadialSumCandidateGridBandTwiceLater26.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater26.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater27](MandelbrotArea/RadialSumCandidateGridBandTwiceLater27.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater27.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater28](MandelbrotArea/RadialSumCandidateGridBandTwiceLater28.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater28.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater29](MandelbrotArea/RadialSumCandidateGridBandTwiceLater29.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater29.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater3](MandelbrotArea/RadialSumCandidateGridBandTwiceLater3.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater3.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater30](MandelbrotArea/RadialSumCandidateGridBandTwiceLater30.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater30.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater31](MandelbrotArea/RadialSumCandidateGridBandTwiceLater31.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater31.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater32](MandelbrotArea/RadialSumCandidateGridBandTwiceLater32.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater32.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater33](MandelbrotArea/RadialSumCandidateGridBandTwiceLater33.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater33.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater34](MandelbrotArea/RadialSumCandidateGridBandTwiceLater34.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater34.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater35](MandelbrotArea/RadialSumCandidateGridBandTwiceLater35.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater35.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater36](MandelbrotArea/RadialSumCandidateGridBandTwiceLater36.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater36.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater37](MandelbrotArea/RadialSumCandidateGridBandTwiceLater37.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater37.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater38](MandelbrotArea/RadialSumCandidateGridBandTwiceLater38.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater38.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater39](MandelbrotArea/RadialSumCandidateGridBandTwiceLater39.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater39.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater4](MandelbrotArea/RadialSumCandidateGridBandTwiceLater4.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater4.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater40](MandelbrotArea/RadialSumCandidateGridBandTwiceLater40.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater40.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater41](MandelbrotArea/RadialSumCandidateGridBandTwiceLater41.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater41.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater42](MandelbrotArea/RadialSumCandidateGridBandTwiceLater42.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater42.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater43](MandelbrotArea/RadialSumCandidateGridBandTwiceLater43.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater43.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater44](MandelbrotArea/RadialSumCandidateGridBandTwiceLater44.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater44.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater45](MandelbrotArea/RadialSumCandidateGridBandTwiceLater45.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater45.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater46](MandelbrotArea/RadialSumCandidateGridBandTwiceLater46.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater46.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater47](MandelbrotArea/RadialSumCandidateGridBandTwiceLater47.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater47.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater48](MandelbrotArea/RadialSumCandidateGridBandTwiceLater48.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater48.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater49](MandelbrotArea/RadialSumCandidateGridBandTwiceLater49.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater49.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater5](MandelbrotArea/RadialSumCandidateGridBandTwiceLater5.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater5.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater50](MandelbrotArea/RadialSumCandidateGridBandTwiceLater50.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater50.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater51](MandelbrotArea/RadialSumCandidateGridBandTwiceLater51.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater51.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater52](MandelbrotArea/RadialSumCandidateGridBandTwiceLater52.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater52.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater6](MandelbrotArea/RadialSumCandidateGridBandTwiceLater6.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater6.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater7](MandelbrotArea/RadialSumCandidateGridBandTwiceLater7.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater7.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater8](MandelbrotArea/RadialSumCandidateGridBandTwiceLater8.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater8.`** `proof`
+* [RadialSumCandidateGridBandTwiceLater9](MandelbrotArea/RadialSumCandidateGridBandTwiceLater9.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.TwiceLater9.`** `proof`
 * [RadialSumCandidateGridBlocks](MandelbrotArea/RadialSumCandidateGridBlocks.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.`** `Blocks.PacketFor.append` `Blocks.collect` `Blocks.collectFor` `Blocks.cut_mono` `Blocks.cut_shift` `Blocks.oddFromFive.eq_1` `Blocks.packet` `Blocks.packetFor` `Blocks.testFor.eq_1` `Blocks.testFor.eq_2` `Blocks.testFor.eq_def` `Chosen.eq_1`
 * [RadialSumCandidateGridCore](MandelbrotArea/RadialSumCandidateGridCore.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.`** `G.mk.inj` `G.mk.injEq` `G.mk.sizeOf_spec` `Seed.mk.inj` `Seed.mk.injEq` `Seed.mk.sizeOf_spec` `State.mk.inj` `State.mk.injEq` `State.mk.sizeOf_spec`
+* [RadialSumCandidateGridFast](MandelbrotArea/RadialSumCandidateGridFast.lean)
+* [RadialSumCandidateGridFastPackets](MandelbrotArea/RadialSumCandidateGridFastPackets.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.`** `early_sound` `later.eq_1` `later_sound` `unite`
+* [RadialSumCandidateGridFastSound](MandelbrotArea/RadialSumCandidateGridFastSound.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.`** `accepted` `recover.eq_1` `run.eq_1` `run_sound` `walk.eq_1` `walk.eq_2` `walk.eq_def`
 * [RadialSumCandidateGridFiltered](MandelbrotArea/RadialSumCandidateGridFiltered.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.`** `adaptive_sound` `selected` `single`
 * [RadialSumCandidateGridFilteredTotal](MandelbrotArea/RadialSumCandidateGridFilteredTotal.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.`** `eight_packet` `posteight_packet` `preeight_packet` `twice_packet`
 * [RadialSumCandidateGridFinal](MandelbrotArea/RadialSumCandidateGridFinal.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.`** `State.good.eq_1` `check_mass` `gap` `unit_bound` `witness`
@@ -1742,6 +1934,7 @@ These 27,902 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumCandidateGridSample](MandelbrotArea/RadialSumCandidateGridSample.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Sample.`** `certificate`
 * [RadialSumCandidateGridSorted](MandelbrotArea/RadialSumCandidateGridSorted.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.`** `Inside.eq_1` `Seed.check.eq_1` `check.eq_1` `check.eq_2` `check.eq_def` `collect` `cut.eq_1` `margin.eq_1` `mass.eq_1` `separate` `total.eq_1` `total.eq_2` `total.eq_def`
 * [RadialSumCandidateGridState](MandelbrotArea/RadialSumCandidateGridState.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.`** `G.away` `G.bound` `G.double_error` `Stable.d` `Stable.enclosed` `Stable.j` `State.step.eq_1` `advance` `norm_error` `run.eq_1` `run.eq_2` `run.eq_def` `start` `trajectory`
+* [RadialSumCandidateGridTranslated](MandelbrotArea/RadialSumCandidateGridTranslated.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Fast.`** `decode.eq_1` `imag_value` `real_value` `scale` `scale_add` `square_add`
 * [RadialSumCandidateGridTwice1](MandelbrotArea/RadialSumCandidateGridTwice1.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Twice1.`** `proof`
 * [RadialSumCandidateGridTwice2](MandelbrotArea/RadialSumCandidateGridTwice2.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Twice2.`** `proof`
 * [RadialSumCandidateGridTwice3](MandelbrotArea/RadialSumCandidateGridTwice3.lean) **`MandelbrotArea.Periods.RadialSum.Candidate.Grid.Blocks.Twice3.`** `proof`
@@ -2335,6 +2528,12 @@ These 27,902 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumUniform](MandelbrotArea/RadialSumUniform.lean) **`MandelbrotArea.Periods.RadialSum.Spectrum.`** `compare` `compare_squares` `earn.eq_1` `families_sum` `gain.eq_1` `log_min` `miss.eq_1` `miss_sum` `misses` `offset_limit` `sum_gain` `uniform`
 * [RadialSumVelocity](MandelbrotArea/RadialSumVelocity.lean) **`MandelbrotArea.Periods.RadialSum.`** `cramer` `rate_formula`
 * [RadialSumWeightedBalance](MandelbrotArea/RadialSumWeightedBalance.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.`** `amount_sum` `balances` `corrections` `defect.eq_1` `rest_ge` `row.eq_1` `transmission`
+* [RadialSumWeightedBandDenominator](MandelbrotArea/RadialSumWeightedBandDenominator.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.`** `Estimates.no_affine_numerator` `denominator_identity`
+* [RadialSumWeightedBandDominance](MandelbrotArea/RadialSumWeightedBandDominance.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.Estimates.`** `dominates` `starting`
+* [RadialSumWeightedBandRows](MandelbrotArea/RadialSumWeightedBandRows.lean) **`MandelbrotArea.Periods.RadialSum.`** `Candidate.Grid.Blocks.Fast.fourth.eq_1` `Weighted.Band.Estimates.area` `Weighted.Band.Estimates.eight` `Weighted.Band.Estimates.fourth` `Weighted.Band.Estimates.odd` `Weighted.Band.Estimates.twice` `Weighted.Band.account` `Weighted.Band.certify`
+* [RadialSumWeightedBandSigns](MandelbrotArea/RadialSumWeightedBandSigns.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.Estimates.`** `low` `one` `three` `two`
+* [RadialSumWeightedBandSums](MandelbrotArea/RadialSumWeightedBandSums.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.`** `Estimates.outside` `complement` `divisible` `first_pair` `layer`
+* [RadialSumWeightedBandVerified](MandelbrotArea/RadialSumWeightedBandVerified.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.`** `attracting_floor` `both_proposals` `negative_four` `negative_once` `no_short_denominator` `no_two_ratios` `obstruction` `positive_before_four` `positive_eight` `positive_remainder` `verified`
 * [RadialSumWeightedBands](MandelbrotArea/RadialSumWeightedBands.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.`** `factor.eq_1` `factor_bound` `factor_step` `factor_zero` `tail_continuous` `tail_step` `tail_sum`
 * [RadialSumWeightedBase](MandelbrotArea/RadialSumWeightedBase.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.`** `Admissible.bound` `Admissible.mul` `Admissible.nonneg` `Admissible.one` `column` `dir.eq_1` `packet.eq_1` `rotation.eq_1` `series.eq_1` `series_one` `sum_dir`
 * [RadialSumWeightedConvex](MandelbrotArea/RadialSumWeightedConvex.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.`** `reciprocal_secant` `strict_secant`
@@ -2349,7 +2548,7 @@ These 27,902 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumWeightedRadial](MandelbrotArea/RadialSumWeightedRadial.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.`** `all_areas` `weighted_atoms` `weighted_radial`
 * [RadialSumWeightedReference](MandelbrotArea/RadialSumWeightedReference.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.`** `away` `difference` `gap_eq` `line.eq_1` `one_value` `ratio.eq_1` `reference.eq_1` `reference_eq` `same_sign` `zero_value`
 * [RadialSumWeightedSecant](MandelbrotArea/RadialSumWeightedSecant.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.`** `curvature.eq_1` `line_secant` `margin` `peak` `sharp`
-* [RadialSumWeightedSelected](MandelbrotArea/RadialSumWeightedSelected.lean) **`MandelbrotArea.Periods.RadialSum.`** `Candidate.Grid.Blocks.eight.eq_1` `Candidate.Grid.Blocks.once.eq_1` `Weighted.eight_area` `Weighted.total` `Weighted.twice_area`
+* [RadialSumWeightedSelected](MandelbrotArea/RadialSumWeightedSelected.lean) **`MandelbrotArea.Periods.RadialSum.`** `Candidate.Grid.Blocks.eight.eq_1` `Candidate.Grid.Blocks.once.eq_1` `Weighted.eight_area` `Weighted.eight_lower` `Weighted.lower` `Weighted.total` `Weighted.twice_area` `Weighted.twice_lower`
 * [RadialSumWeightedSigns](MandelbrotArea/RadialSumWeightedSigns.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.`** `all_four` `all_four_upper` `exact_band` `first_two` `remainder` `second` `second_upper`
 * [RadialSumWeightedUnique](MandelbrotArea/RadialSumWeightedUnique.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.`** `comparison_iff` `either_unique` `remains_negative` `rescaled` `testValue.eq_1` `unique_comparison` `unique_zero` `value_at_one` `value_secant` `zero_radial`
 * [RadialSumWindows](MandelbrotArea/RadialSumWindows.lean) **`MandelbrotArea.Periods.RadialSum.`** `Ready.cost` `Ready.extendsTo` `Ready.later` `Ready.pos` `Ready.prime` `available` `readout.eq_1` `readout_error` `readout_limit` `rowCharge.eq_1` `row_error` `target.eq_1` `unweighted`
@@ -3571,20 +3770,26 @@ These 27,902 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPlaneCircles](MandelbrotArea/RimReturnPlaneCircles.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `Clear.rim` `Fills.missing` `Flow.pair_zero` `radius_hit` `rejoin` `touch`
 * [RimReturnPlaneDense](MandelbrotArea/RimReturnPlaneDense.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `dense_zero` `exclude`
 * [RimReturnPlaneDomain](MandelbrotArea/RimReturnPlaneDomain.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `BoundedOn.compact` `BoundedOn.inside` `BoundedOn.mono` `BoundedOn.union` `bounded_of_limit` `point_limit` `regularSet_open` `sheet_open` `sheet_reach` `sheet_sub`
+* [RimReturnPlaneDuoAdvance](MandelbrotArea/RimReturnPlaneDuoAdvance.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `bounded` `first` `gap` `indices` `last` `next` `reduction` `repeat_gap` `shifted` `strong`
 * [RimReturnPlaneDuoCharge](MandelbrotArea/RimReturnPlaneDuoCharge.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `Pair.close` `Pair.first` `Pair.last` `Pair.left` `Pair.relax` `Pair.right` `Pair.separate` `Pair.small` `charge_gap`
 * [RimReturnPlaneDuoClusters](MandelbrotArea/RimReturnPlaneDuoClusters.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `coverage` `exclude`
 * [RimReturnPlaneDuoContrast](MandelbrotArea/RimReturnPlaneDuoContrast.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `change_cost` `difference.eq_1` `uniform_cost` `zero_cost`
 * [RimReturnPlaneDuoCoverage](MandelbrotArea/RimReturnPlaneDuoCoverage.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `Marked.reduce` `disconnected_coverage` `marked_disconnected` `marked_shells` `omits_coverage` `shells_coverage`
 * [RimReturnPlaneDuoDetect](MandelbrotArea/RimReturnPlaneDuoDetect.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `cross` `detect_pair` `earlier`
+* [RimReturnPlaneDuoDomain](MandelbrotArea/RimReturnPlaneDuoDomain.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `extend` `same_domain`
 * [RimReturnPlaneDuoExtract](MandelbrotArea/RimReturnPlaneDuoExtract.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `Hit.extract` `Hit.first` `Hit.last` `Hit.left` `Hit.relax` `Hit.right` `Hit.size` `Successive.count` `Successive.left` `Successive.order` `Successive.relax` `Successive.right` `Successive.stable` `smaller`
 * [RimReturnPlaneDuoFloor](MandelbrotArea/RimReturnPlaneDuoFloor.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `first_floor`
+* [RimReturnPlaneDuoHorizon](MandelbrotArea/RimReturnPlaneDuoHorizon.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `horizon`
 * [RimReturnPlaneDuoImpossible](MandelbrotArea/RimReturnPlaneDuoImpossible.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `impossible` `no_pattern` `no_two`
 * [RimReturnPlaneDuoIsolated](MandelbrotArea/RimReturnPlaneDuoIsolated.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `avoid_compact` `isolated_count`
 * [RimReturnPlaneDuoLag](MandelbrotArea/RimReturnPlaneDuoLag.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `Pair.distance` `common_lag`
 * [RimReturnPlaneDuoPattern](MandelbrotArea/RimReturnPlaneDuoPattern.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `Alone.focus` `pattern_disconnected` `pattern_shells` `pattern_test`
 * [RimReturnPlaneDuoPoles](MandelbrotArea/RimReturnPlaneDuoPoles.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `local_part` `pole_bound`
 * [RimReturnPlaneDuoSeparate](MandelbrotArea/RimReturnPlaneDuoSeparate.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `incompatible` `separate`
-* [RimReturnPlaneDuoShadow](MandelbrotArea/RimReturnPlaneDuoShadow.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `follows`
+* [RimReturnPlaneDuoShadow](MandelbrotArea/RimReturnPlaneDuoShadow.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.`** `follows` `relative_shift`
+* [RimReturnPlaneDuoSpacing](MandelbrotArea/RimReturnPlaneDuoSpacing.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `spacing`
+* [RimReturnPlaneDuoSubsequent](MandelbrotArea/RimReturnPlaneDuoSubsequent.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `subsequent` `subsequent_count`
+* [RimReturnPlaneDuoTrial](MandelbrotArea/RimReturnPlaneDuoTrial.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `select` `trial_horizon`
 * [RimReturnPlaneExchangeAbsorb](MandelbrotArea/RimReturnPlaneExchangeAbsorb.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.`** `Peak.absorb` `mass_union`
 * [RimReturnPlaneExchangeBoundary](MandelbrotArea/RimReturnPlaneExchangeBoundary.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.`** `boundary` `small`
 * [RimReturnPlaneExchangeBudget](MandelbrotArea/RimReturnPlaneExchangeBudget.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.`** `compare` `pooled`
@@ -3660,6 +3865,7 @@ These 27,902 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPlaneFlightLength](MandelbrotArea/RimReturnPlaneFlightLength.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `deep_length` `radial_size`
 * [RimReturnPlaneFlightLocal](MandelbrotArea/RimReturnPlaneFlightLocal.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Region.`** `around` `blocked_finite` `connected` `contacts` `continuum` `opened`
 * [RimReturnPlaneFlightLong](MandelbrotArea/RimReturnPlaneFlightLong.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `combine` `promote`
+* [RimReturnPlaneFlightLoose](MandelbrotArea/RimReturnPlaneFlightLoose.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `Ends.far` `Ends.local_test` `Ends.trim` `ends_coverage` `interior_ends` `loose_open` `loose_separated` `uncovered_closed`
 * [RimReturnPlaneFlightOffset](MandelbrotArea/RimReturnPlaneFlightOffset.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `offset` `rescale_dist`
 * [RimReturnPlaneFlightOmit](MandelbrotArea/RimReturnPlaneFlightOmit.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `eventual_gap` `of_null`
 * [RimReturnPlaneFlightOpen](MandelbrotArea/RimReturnPlaneFlightOpen.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `gradual` `open_circle` `rings` `via`
@@ -3670,6 +3876,7 @@ These 27,902 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPlaneFlightRadius](MandelbrotArea/RimReturnPlaneFlightRadius.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `radius`
 * [RimReturnPlaneFlightRange](MandelbrotArea/RimReturnPlaneFlightRange.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `Separated.apart` `Separated.zero` `initial` `unlimited`
 * [RimReturnPlaneFlightRegion](MandelbrotArea/RimReturnPlaneFlightRegion.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `Encloses.extend` `Region.propagate` `compact_analytic`
+* [RimReturnPlaneFlightRegions](MandelbrotArea/RimReturnPlaneFlightRegions.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `interior_regions` `regions_access` `regions_coverage`
 * [RimReturnPlaneFlightRemovable](MandelbrotArea/RimReturnPlaneFlightRemovable.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `fill_compact` `fills_outside` `regular_extension` `thin_frontier`
 * [RimReturnPlaneFlightScarcity](MandelbrotArea/RimReturnPlaneFlightScarcity.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `circle_disk` `sweep_out` `width_le` `width_pos`
 * [RimReturnPlaneFlightScatter](MandelbrotArea/RimReturnPlaneFlightScatter.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `add_countable` `dense_outside` `encircle` `surround_hull`
@@ -3681,6 +3888,7 @@ These 27,902 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPlaneFlightTail](MandelbrotArea/RimReturnPlaneFlightTail.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `complete` `fill` `split_time` `subinterval` `tail_coverage` `tail_inside`
 * [RimReturnPlaneFlightTrace](MandelbrotArea/RimReturnPlaneFlightTrace.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `Near.relax` `near_eventually` `near_subset`
 * [RimReturnPlaneFlightTrials](MandelbrotArea/RimReturnPlaneFlightTrials.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `eventually_via` `sparse_coverage` `trial_coverage`
+* [RimReturnPlaneFlightUncovered](MandelbrotArea/RimReturnPlaneFlightUncovered.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `Tracks.relax` `compact_window` `frontier_uncovered`
 * [RimReturnPlaneFlightUniform](MandelbrotArea/RimReturnPlaneFlightUniform.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.`** `short`
 * [RimReturnPlaneFlightWindows](MandelbrotArea/RimReturnPlaneFlightWindows.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Shells.`** `access`
 * [RimReturnPlaneGrowth](MandelbrotArea/RimReturnPlaneGrowth.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `linear` `second`

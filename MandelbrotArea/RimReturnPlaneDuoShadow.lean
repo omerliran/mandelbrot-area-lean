@@ -87,28 +87,19 @@ open QuadTransfer.Bands.Test.Prefix (rate velocity)
 namespace Duo
 variable {l₁ l₂ i₁ i₂ j₁ j₂ : ℕ} {Z : Set ℂ} {C₀ C₁ : ℝ}
 
-/-- A strong normalized visit has a uniformly large image of the source disk.
-Every earlier point close to it shadows all later bounded visits through k. -/
-public theorem follows (t : 1 ≤ T) (a : 1 ≤ A) (e : 0 < η) (p : 0 < α) :
-    ∃ γ : ℝ, 0 < γ ∧ ∀ {c : ℂ} {k i j n : ℕ} {r R B δ : ℝ},
-      Source c k r R A B δ → j ≤ n → n ≤ k → η ≤ ‖dyn c (j+1)‖ →
-      ‖Moment.point c k j‖ ≤ T → ‖Moment.point c k n‖ ≤ T →
-      dist (Moment.point c k i) (Moment.point c k j) ≤ γ →
-      dist (Moment.point c k (n-j+i)) (Moment.point c k n) < α := by
+/-- The input visit i can be later than the horizon. The output error is
+relative to the orbit value at n, with no restriction on its modulus. -/
+public theorem relative_shift (t : 1 ≤ T) (a : 1 ≤ A)
+    (v : 0 < ν) (w : 16*ν ≤ 1) (Ω : Source c k r R A B δ) (m : j ≤ n) (l : n ≤ k)
+    (g : η ≤ ‖dyn c (j+1)‖) (h : ‖Moment.point c k j‖ ≤ T)
+    (z : dist (Moment.point c k i) (Moment.point c k j) ≤ ν*η/(16*T*A)) :
+    dist (Moment.point c k (n-j+i)) (Moment.point c k n) ≤ 8*ν*‖Moment.point c k n‖ := by
   have u := one_pos.trans_le t
   have y := one_pos.trans_le a
-  let ν := min (1/16) (α/(16*T))
-  have v : 0 < ν := by unfold ν; positivity
-  have w : 16*ν ≤ 1 := by linarith only [show ν ≤ 1/16 from min_le_left _ _]
-  have b : 16*ν*T ≤ α := by
-    linarith only [(le_div_iff₀ (by positivity : 0 < 16*T)).mp
-      (show ν ≤ α/(16*T) from min_le_right _ _)]
   let γ := ν*η/(16*T*A)
-  refine ⟨γ,by unfold γ; positivity,?_⟩
-  intro c k i j n r R B δ Ω m l g h f z
   have Y := Ω.clear.pos
   have Q := Ω.pos
-  rw [Moment.point,norm_div,Ω.final,div_le_iff₀ Q] at h f
+  rw [Moment.point,norm_div,Ω.final,div_le_iff₀ Q] at h
   rw [Moment.point,Moment.point,scale_dist,Ω.final,div_le_iff₀ Q] at z
   have Z : ball c (ν*R) ⊆ ball c R := ball_subset_ball
     (by linarith only [mul_le_mul_of_nonneg_right w Y.le,Y])
@@ -136,11 +127,34 @@ public theorem follows (t : 1 ≤ T) (a : 1 ≤ A) (e : 0 < η) (p : 0 < α) :
   have Eq : critical (n-j+i) c = (quad c)^[n] x := by
     rw [critical_eq,iterate_add_apply,← critical_eq,← E,← iterate_add_apply,
       Nat.sub_add_cancel m]
-  rw [Moment.point,Moment.point,scale_dist,Ω.final,div_lt_iff₀ Q,Eq]
+  rw [Moment.point,Moment.point,scale_dist,Ω.final,norm_div,Ω.final,← mul_div_assoc,Eq]
   have C : R*‖dyn c n‖ ≤ 4*‖critical n c‖ := Ω.clear.slope l
+  apply div_le_div_of_nonneg_right _ Q.le
   linarith only [G,mul_le_mul_of_nonneg_right (mem_ball.mp U).le (norm_nonneg (dyn c n)),
-    mul_le_mul_of_nonneg_left C v.le,mul_le_mul_of_nonneg_left f v.le,
-    mul_le_mul_of_nonneg_right b Q.le,mul_pos p Q]
+    mul_le_mul_of_nonneg_left C v.le]
+
+/-- A strong normalized visit has a uniformly large image of the source disk.
+Every earlier point close to it shadows all later bounded visits through k. -/
+public theorem follows (t : 1 ≤ T) (a : 1 ≤ A) (e : 0 < η) (p : 0 < α) :
+    ∃ γ : ℝ, 0 < γ ∧ ∀ {c : ℂ} {k i j n : ℕ} {r R B δ : ℝ},
+      Source c k r R A B δ → j ≤ n → n ≤ k → η ≤ ‖dyn c (j+1)‖ →
+      ‖Moment.point c k j‖ ≤ T → ‖Moment.point c k n‖ ≤ T →
+      dist (Moment.point c k i) (Moment.point c k j) ≤ γ →
+      dist (Moment.point c k (n-j+i)) (Moment.point c k n) < α := by
+  have u := one_pos.trans_le t
+  have y := one_pos.trans_le a
+  let ν := min (1/16) (α/(16*T))
+  have v : 0 < ν := by unfold ν; positivity
+  have w : 16*ν ≤ 1 := by linarith only [show ν ≤ 1/16 from min_le_left _ _]
+  have b : 16*ν*T ≤ α := by
+    linarith only [(le_div_iff₀ (by positivity : 0 < 16*T)).mp
+      (show ν ≤ α/(16*T) from min_le_right _ _)]
+  let γ := ν*η/(16*T*A)
+  refine ⟨γ,by unfold γ; positivity,?_⟩
+  intro c k i j n r R B δ Ω m l g h f z
+  have U := relative_shift t a v w Ω m l g h z
+  exact U.trans_lt (by
+    linarith only [b,mul_le_mul_of_nonneg_left f v.le,p])
 
 end Duo
 

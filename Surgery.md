@@ -4970,6 +4970,105 @@ limiting orbit, or prove coverage also in their absence. The geometry
 is a condition on the **full** limiting orbit, including arbitrarily
 late visits. The countability of $P$ alone does not establish either test.
 
+## Coverage using separate regions
+
+Write $D$ for the analytic domain left by the limiting normalized
+prefix, $P=D^c$ for its countable exceptional set (including zero), and
+$Z$ for the limit using the **full** orbit. Use the same ultrafilter
+for these limits and the visits in the [collision test](MandelbrotArea/RimReturnPlaneFlightPass.lean).
+A [region](MandelbrotArea/RimReturnPlaneFlightLocal.lean) is an open
+connected subset of $D\setminus Z$ containing a compact connected set
+whose entire hull contains zero. In particular, an enclosing circle
+suffices for the hull condition.
+
+Let $F$ be the closed set left after deleting **all** such regions.
+The regions need not intersect one another. Each of the following
+geometry tests suffices for coverage with arbitrarily fine trials.
+
+* [Compact part](MandelbrotArea/RimReturnPlaneFlightRegions.lean).
+  For some compact $S\subset D$, the set $F\setminus S$ is totally
+  disconnected. Even continua of $Z$ can lie in $S$.
+* [Local form](MandelbrotArea/RimReturnPlaneFlightLoose.lean).
+  At each point of $P$, and at every point of sufficiently large
+  modulus, there is an open neighborhood $V$ on which $F\cap V$
+  is totally disconnected. There is no common lower bound on the
+  neighborhood sizes. These are the hypotheses of `ends_coverage`
+  for trials and `interior_ends` for interior trials.
+
+The [compact window lemma](MandelbrotArea/RimReturnPlaneFlightUncovered.lean)
+gives a single normalization window containing $S$ eventually. If a
+region meets the frontier of local boundedness of the normalized
+test maps, openness makes the region meet the set of local boundedness
+itself. Propagation through that particular region then excludes the
+frontier point. Thus the entire frontier lies in $F\setminus S$.
+[Extension](MandelbrotArea/RimReturnPlaneFlightRemovable.lean) and
+the obstruction to a bounded normalization prove coverage.
+
+For the local form take $S$ to be the complement of the union of
+all admissible $V$. This is compact and avoids $P$. To separate two
+different points of $F\setminus S$, intersect $F$ with a small closed
+ball in one such $V$ around the first point. This compact totally
+disconnected set admits a smaller neighborhood with frontier disjoint
+from it, missing the second point. Any connected subset of $F\setminus S$
+through both points would have to meet the frontier.
+
+The local form still requires information about arbitrarily late
+visits. Neither this geometry nor the existence of slow collisions
+is proved for general infinitely renormalizable parameters.
+
+## Delay before a new orbit position
+
+At a shielded time $k$ write $r=|P_k|$, $x_n=P_n/P_k$ and
+$E_i=|D_{i+1}|$. Fix $B,T\ge1$ and $\eta>0$. A revisit means
+$$
+ i<j\le k,\qquad E_i\ge\eta,\qquad
+ |x_i|,|x_j|\le T,\qquad |x_j-x_i|\le\varepsilon .
+$$
+There is no separation from earlier visits, no time margin at $i$ or
+$j$, and no derivative test at $j$. The argument uses `InfiniteReturns`
+and $B$-shielding. It makes no assumption about coverage.
+
+* [`Revisit.subsequent` and `subsequent_count`](MandelbrotArea/RimReturnPlaneDuoSubsequent.lean)
+  give a fixed neighborhood of $x_i$ in which **all later** visits
+  through $k$ have a derivative floor and a uniform count bound.
+  For a source disk of radius $R=r^2/A$, the comparison
+  $R|D_i|\le32|P_i-P_n|+8R|D_n|$ and $r\le A|P_n|$
+  give $E_n\ge\eta/(16TA)$ when $|x_n-x_i|\le\eta/(128TA)$.
+* [`relative_shift`](MandelbrotArea/RimReturnPlaneDuoShadow.lean)
+  applies Koebe's theorem at the strong visit. For $p=j-i$,
+  [`repeat_gap` and `shifted`](MandelbrotArea/RimReturnPlaneDuoAdvance.lean)
+  control $x_{n+mp}$ relative to $x_n$, $i\le n\le k$, as long
+  as a fixed exponential factor times $\varepsilon$ is small.
+  The shifted index may exceed $k$.
+* The [spacing theorem](MandelbrotArea/RimReturnPlaneDuoSpacing.lean)
+  then yields $k<i+Np$ for some uniform integer $N$ at sufficiently
+  small tolerance. Otherwise $N$ repetitions would all fit inside
+  the neighborhood, exceeding the count bound.
+
+Consequently [`Revisit.horizon`](MandelbrotArea/RimReturnPlaneDuoHorizon.lean)
+gives $L>1$ such that, whenever $m\in\mathbb N$ and
+$0<L^{m+1}\varepsilon\le1$,
+$$
+  n\le k+m(k+1-i)\quad\Longrightarrow\quad
+  \exists w\le k,\quad |x_n-x_w|\le L^{m+1}\varepsilon |x_n|.
+$$
+For every [interior trial](MandelbrotArea/RimReturnPlaneDuoTrial.lean)
+one may replace the time bound by $n\le k+m(k+1)$ with a different
+constant depending also on the interior fraction. The marked strong
+visit can occur on either side of a close pair. The earlier local
+count theorem supplies a strong earlier visit if the mark is the
+second one.
+
+[`Revisit.extend`](MandelbrotArea/RimReturnPlaneDuoDomain.lean)
+proves equality of the two limiting analytic domains whenever
+$L^{m+1}\varepsilon\to0$. In particular the extra posts still have
+only the original countable set of possible limiting positions.
+For example one can take tolerances $L^{-2m-2}$ with $m\to\infty$.
+The proof uses no bound on parameter velocities. It does not give
+such a bound or control the full orbit after these growing intervals.
+The coverage criteria requiring slow motion and information on the
+full limiting orbit remain conditional.
+
 ## A common lag excludes the successive pattern
 
 **Correction to the two-collision test.** The order assumed in that

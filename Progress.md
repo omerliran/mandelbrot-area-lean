@@ -6,6 +6,12 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Signs of the corrections](RadialSum.md#signs-on-both-sides-of-the-class-four-modulo-eight) are now determined for all three period classes if either proposed formula holds. The sum for periods indivisible by four is positive unconditionally. Both candidates require a negative sum for $4\bmod 8$ and a positive sum for multiples of eight. [Lean checks the selected components](MandelbrotArea/RadialSumWeightedBandVerified.lean) from their orbit data. The exact evaluation at weight one is still open.
+
+[A delay before new orbit positions](Surgery.md#delay-before-a-new-orbit-position) holds after a return near a single strong visit. [Spacing](MandelbrotArea/RimReturnPlaneDuoSpacing.lean) needs no separation from predecessors or time margin. [Every interior trial](MandelbrotArea/RimReturnPlaneDuoTrial.lean) controls the normalized orbit for growing multiples of the original observation time. Slow motion and control of still later visits remain open.
+
+[Separate regions](Surgery.md#coverage-using-separate-regions) suffice in the slow collision test. A [local condition](MandelbrotArea/RimReturnPlaneFlightLoose.lean) on the set left after removing those regions is needed only at excluded prefix positions and near infinity.
+
 **Correction.** [A common lag](Surgery.md#a-common-lag-excludes-the-successive-pattern) forces any two sufficiently close isolated pairs to overlap in time. Lean [excludes the successive pattern](MandelbrotArea/RimReturnPlaneDuoImpossible.lean) under shielding alone for `InfiniteReturns`. The two-collision coverage test is therefore vacuous. The single-collision tests below use different hypotheses.
 
 [Coverage using connected boundaries](Surgery.md#coverage-using-connected-boundaries) removes the dimension and projection tests. A [totally disconnected limit](MandelbrotArea/RimReturnPlaneFlightDisconnected.lean) suffices. Alternatively, [one clear region](MandelbrotArea/RimReturnPlaneFlightPassage.lean) can supply boundaries around just the initial punctures and infinity. Both tests still require the slow close visits.

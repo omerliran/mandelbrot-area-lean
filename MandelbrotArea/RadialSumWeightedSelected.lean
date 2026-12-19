@@ -57,7 +57,7 @@ open scoped Classical
 variable {χ : ℕ → ℝ} {t v u α β : ℝ} {f₀ : ↑components → ℝ}
 open Candidate.Grid
 
-private theorem lower {S : Finset ↑components} (a : 0 ≤ t) (b : t ≤ 1)
+public theorem lower {S : Finset ↑components} (a : 0 ≤ t) (b : t ≤ 1)
     (s : ∀ U ∈ S, 1 < period U ∧ factor k (padicValNat 2 (period U)) t = 1) :
     (∑ U ∈ S, volume.real U.val) ≤ masses k t := by
   have m := tail_sum rest_total.summable a b (fun U ↦ padicValNat 2 (period U)) k
@@ -68,11 +68,9 @@ private theorem lower {S : Finset ↑components} (a : 0 ≤ t) (b : t ≤ 1)
   intro U _
   exact mul_nonneg (by unfold factor;split <;> positivity) (rest_ge U)
 
-public theorem twice_area : 0.21111361733577 < masses 1 0 := by
-  obtain ⟨_,S,h,p⟩ := Blocks.twice_packet
-  have d : ∀ U ∈ S, 2 < period U ∧ 2 ∣ period U ∧ ¬ 4 ∣ period U := by
-    intro U e
-    simpa only [Blocks.once,decide_eq_true_eq] using (h U e).1
+public theorem twice_lower {S : Finset ↑components}
+    (d : ∀ U ∈ S, 2 < period U ∧ 2 ∣ period U ∧ ¬ 4 ∣ period U) :
+    π / 16 + (∑ U ∈ S, volume.real U.val) ≤ masses 1 0 := by
   have u : Disjoint (Collar.block 2) S := Finset.disjoint_left.mpr fun U i j ↦
     (d U j).1.ne (Collar.mem_block.mp i).symm
   have e : ∀ U ∈ Collar.block 2 ∪ S, 1 < period U ∧
@@ -89,21 +87,34 @@ public theorem twice_area : 0.21111361733577 < masses 1 0 := by
     exact ⟨by omega,ite_eq_left (by omega)⟩
   have w := lower le_rfl zero_le_one e
   rw [Finset.sum_union u,← Collar.area_block,Periods.area,layer_two,Interior.bulb_area] at w
+  exact w
+
+public theorem eight_lower {S : Finset ↑components}
+    (h : ∀ U ∈ S, Blocks.eight (period U) = true) :
+    (∑ U ∈ S, volume.real U.val) ≤ masses 3 1 := by
+  have e : ∀ U ∈ S, 1 < period U ∧ factor 3 (padicValNat 2 (period U)) 1 = 1 := by
+    intro U u
+    have d : 2^3 ∣ period U := by
+      rw [show (2:ℕ)^3 = 8 by decide]
+      simpa only [Blocks.eight,decide_eq_true_eq] using h U u
+    have m := (padicValNat_dvd_iff_le (period_pos U).ne').mp d
+    exact ⟨lt_of_lt_of_le (by decide : 1 < 2^3) (Nat.le_of_dvd (period_pos U) d),
+      by rw [factor,ite_eq_left m,one_pow]⟩
+  exact lower zero_le_one le_rfl e
+
+public theorem twice_area : 0.21111361733577 < masses 1 0 := by
+  obtain ⟨_,S,h,p⟩ := Blocks.twice_packet
+  have d : ∀ U ∈ S, 2 < period U ∧ 2 ∣ period U ∧ ¬ 4 ∣ period U := by
+    intro U e
+    simpa only [Blocks.once,decide_eq_true_eq] using (h U e).1
+  have w := twice_lower d
   rw [mass,H] at p
   push_cast at p
   linarith only [w,p,Real.pi_gt_d20]
 
 public theorem eight_area : 0.00634990566027 < masses 3 1 := by
   obtain ⟨_,S,h,p⟩ := Blocks.eight_packet
-  have e : ∀ U ∈ S, 1 < period U ∧ factor 3 (padicValNat 2 (period U)) 1 = 1 := by
-    intro U u
-    have d : 2^3 ∣ period U := by
-      rw [show (2:ℕ)^3 = 8 by decide]
-      simpa only [Blocks.eight,decide_eq_true_eq] using (h U u).1
-    have m := (padicValNat_dvd_iff_le (period_pos U).ne').mp d
-    exact ⟨lt_of_lt_of_le (by decide : 1 < 2^3) (Nat.le_of_dvd (period_pos U) d),
-      by rw [factor,ite_eq_left m,one_pow]⟩
-  have w := lower zero_le_one le_rfl e
+  have w := eight_lower (fun U u ↦ (h U u).1)
   rw [mass,H] at p
   push_cast at p
   linarith only [w,p,Real.pi_gt_d20]

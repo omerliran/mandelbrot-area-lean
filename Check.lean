@@ -12,6 +12,9 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumWeightedBandVerified
+import MandelbrotArea.RimReturnPlaneDuoDomain
+import MandelbrotArea.RimReturnPlaneFlightLoose
 import MandelbrotArea.RimReturnPlaneDuoImpossible
 import MandelbrotArea.RimReturnPlaneDuoPattern
 import MandelbrotArea.RimReturnPlaneFlightPassage
@@ -235,6 +238,48 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.relative_shift
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.repeat_gap
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.shifted
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.reduction
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.subsequent
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.subsequent_count
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.spacing
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.horizon
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.select
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.trial_horizon
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.same_domain
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.extend
+#check Periods.RadialSum.Candidate.Grid.Blocks.Fast.accepted
+#check Periods.RadialSum.Candidate.Grid.Blocks.Fast.run_sound
+#check Periods.RadialSum.Candidate.Grid.Blocks.Fast.unite
+#check Periods.RadialSum.Weighted.Band.certify
+#check Periods.RadialSum.Weighted.Band.account
+#check Periods.RadialSum.Weighted.Band.divisible
+#check Periods.RadialSum.Weighted.Band.layer
+#check Periods.RadialSum.Weighted.Band.first_pair
+#check Periods.RadialSum.Weighted.Band.complement
+#check Periods.RadialSum.Weighted.Band.verified
+#check Periods.RadialSum.Weighted.Band.attracting_floor
+#check Periods.RadialSum.Weighted.Band.positive_before_four
+#check Periods.RadialSum.Weighted.Band.negative_once
+#check Periods.RadialSum.Weighted.Band.negative_four
+#check Periods.RadialSum.Weighted.Band.positive_eight
+#check Periods.RadialSum.Weighted.Band.positive_remainder
+#check Periods.RadialSum.Weighted.Band.both_proposals
+#check Periods.RadialSum.Weighted.Band.obstruction
+#check Periods.RadialSum.Weighted.Band.no_short_denominator
+#check Periods.RadialSum.Weighted.Band.no_two_ratios
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.compact_window
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.frontier_uncovered
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.regions_access
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.regions_coverage
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.interior_regions
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.loose_separated
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.uncovered_closed
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ends.trim
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.ends_coverage
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.interior_ends
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.follows
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.common_lag
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.impossible
@@ -1547,6 +1592,48 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.relative_shift
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.repeat_gap
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.shifted
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.reduction
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.subsequent
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.subsequent_count
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.spacing
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.horizon
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.select
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.trial_horizon
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.same_domain
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.extend
+#print axioms Periods.RadialSum.Candidate.Grid.Blocks.Fast.accepted
+#print axioms Periods.RadialSum.Candidate.Grid.Blocks.Fast.run_sound
+#print axioms Periods.RadialSum.Candidate.Grid.Blocks.Fast.unite
+#print axioms Periods.RadialSum.Weighted.Band.certify
+#print axioms Periods.RadialSum.Weighted.Band.account
+#print axioms Periods.RadialSum.Weighted.Band.divisible
+#print axioms Periods.RadialSum.Weighted.Band.layer
+#print axioms Periods.RadialSum.Weighted.Band.first_pair
+#print axioms Periods.RadialSum.Weighted.Band.complement
+#print axioms Periods.RadialSum.Weighted.Band.verified
+#print axioms Periods.RadialSum.Weighted.Band.attracting_floor
+#print axioms Periods.RadialSum.Weighted.Band.positive_before_four
+#print axioms Periods.RadialSum.Weighted.Band.negative_once
+#print axioms Periods.RadialSum.Weighted.Band.negative_four
+#print axioms Periods.RadialSum.Weighted.Band.positive_eight
+#print axioms Periods.RadialSum.Weighted.Band.positive_remainder
+#print axioms Periods.RadialSum.Weighted.Band.both_proposals
+#print axioms Periods.RadialSum.Weighted.Band.obstruction
+#print axioms Periods.RadialSum.Weighted.Band.no_short_denominator
+#print axioms Periods.RadialSum.Weighted.Band.no_two_ratios
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.compact_window
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.frontier_uncovered
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.regions_access
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.regions_coverage
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.interior_regions
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.loose_separated
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.uncovered_closed
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ends.trim
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.ends_coverage
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.interior_ends
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.follows
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.common_lag
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.impossible

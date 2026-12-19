@@ -644,6 +644,98 @@ Hence $T(s)\le0$ implies $T(t)<0$ for all $s<t\le1$.
 [`remains_negative` and `unique_zero`](MandelbrotArea/RadialSumWeightedUnique.lean)
 combine this with continuity and the positive correction at zero.
 
+### Signs on both sides of the class four modulo eight
+
+The signed corrections $E_n$ have positive total over all periods
+indivisible by four. This conclusion is unconditional. The other
+three rows in the table assume only $|H|\le 1.5065918956$.
+Both proposed values of the unweighted radial sum would imply that
+ceiling by [`trial_window`](MandelbrotArea/RadialSumWeightedModels.lean).
+
+| Periods | Correction sum | Verified inequality |
+| --- | --- | ---: |
+| $4\nmid n$ | $C_0+C_1$ | $>0.00000846140090$ |
+| $n\equiv2\bmod 4$ | $C_1$ | $<-0.00001602963815$ |
+| $n\equiv4\bmod 8$ | $C_2$ | $<-0.00110444288953$ |
+| $8\mid n$ | $\sum_{k\ge3}C_k$ | $>0.00000137429675$ |
+
+In particular, under the ceiling the periods **outside** the class
+$4\bmod 8$ contribute more than $0.00000983569765$ in total. These
+[tests](MandelbrotArea/RadialSumWeightedBandVerified.lean) locate
+the negative contribution that either formula would require.
+They leave both candidate equalities open.
+
+There is a second obstruction to summing by a rational function
+of the dyadic weight. Under the ceiling,
+[`dominates`](MandelbrotArea/RadialSumWeightedBandDominance.lean)
+gives
+$
+ |C_2|>5|C_1|,\qquad |C_2|>|C_0|+3|C_1|.
+$
+Suppose $D(t)=1+q_1t+q_2t^2+t^3G(t)$ with $G$ continuous on $[0,1]$.
+If $D(t)C(t)$ is affine then
+[`denominator_identity`](MandelbrotArea/RadialSumWeightedBandDenominator.lean)
+forces $C_2+q_1 C_1+q_2 C_0=0$. This contradicts the inequalities
+when $|q_1|\le3$, $|q_2|\le1$. In particular neither proposal extends
+to a law $(1-st)(1-ut)C(t)=\alpha+\beta t$ with real
+$|s|,|u|\le1$. An identity only at $t=1$ need not extend in this way.
+
+#### Accounting for the infinite tails
+
+Write $Q=\sum_{k\ge3}X_k$ and $\lambda=(1+g)/16$. The
+[absolute convergence identities](MandelbrotArea/RadialSumWeightedBandSums.lean)
+allow the groupings in the table. Besides the coefficient formula
+above, the [sign proof](MandelbrotArea/RadialSumWeightedBandSigns.lean)
+uses the transfer equation `inflow` at $t=1$ and $k=2$,
+$$
+ \sum_{k\ge3}C_k=(1-g)Q-\frac{1+g}{14}
+ \left(X_2+Q+\frac{X_1}8+\frac{X_0}{64}+\frac{\pi}{128}\right).
+$$
+The parenthesis equals
+$|H|-3\pi/8-7X_1/8-63X_0/64+\pi/128$. Thus lower bounds on
+$Q,X_1,X_0$ and the ceiling suffice. The coefficient of $X_0$
+in $C_0+C_1$ is $1-g-\lambda>0$ and that of $X_1$ is $1-g>0$.
+For this sum only the lower bounds are needed.
+
+#### Area certificates
+
+The [four area bounds](MandelbrotArea/RadialSumWeightedBandRows.lean)
+use the exact period-two area, a certified period-three lower bound
+and the following finite packets. Each nonreal representative
+contributes two components, including its conjugate. A real
+representative contributes one. The packet area is at least
+$2\pi t/10^{12}$. The last column also includes the indicated
+periods two and three.
+
+| Sum | Representatives | Real | $t$ | Strict lower bound |
+| --- | ---: | ---: | ---: | ---: |
+| $X_0$ | 46,705 | 31 | 4,283,359,555 | 0.08345555994902467 |
+| $X_1$ | 47,841 | 44 | 2,404,917,682 | 0.21146008429388086 |
+| $X_2$ | 18,000 | 29 | 4,262,788,614 | 0.02678389078709723 |
+| $Q$ | 60,496 | 67 | 1,050,422,789 | 0.00660000103417140 |
+
+Adding $3\pi/8$ gives $|H|>1.50639678116034$ unconditionally.
+The [ScienceJournal data](https://sciencejournal.ai/studies/sha256:273f8c3d75de1377c17f8861b884972d8e223531df0288abebaa305ea2cb245e)
+supplied starting coordinates. The study's total bound covers more
+components. Here the separate sums by period are essential.
+
+Lean checks all 33,440,667 orbit steps with `decide +kernel`.
+[Early and later packets](MandelbrotArea/RadialSumCandidateGridFastPackets.lean)
+are disjoint by period. The shorter orbits through period 17 use
+the first two inverse coefficients when possible. The other tests
+use the first coefficient alone. Within each packet the certified
+disks are ordered by real coordinate, and the conjugate pairs are
+separated from the real axis.
+
+The [fast arithmetic](MandelbrotArea/RadialSumCandidateGridFast.lean)
+translates each integer coordinate by $2L^2$ for grid denominator
+$L$. The [product rules](MandelbrotArea/RadialSumCandidateGridTranslated.lean)
+use a positive-output check to rule out truncated subtraction before
+division. [`Fast.accepted` and `Fast.run_sound`](MandelbrotArea/RadialSumCandidateGridFastSound.lean)
+prove that acceptance implies the original adaptive enclosure and
+component-area tests. The full certificate can be rebuilt with
+`lake build MandelbrotArea.RadialSumWeightedBandVerified`.
+
 ### Every pair of Taylor orders
 
 The exact transmission factors also admit a closed form beyond first
