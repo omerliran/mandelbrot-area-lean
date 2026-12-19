@@ -4441,6 +4441,98 @@ at the earlier posts. Two issues remain for actual orbit differentials.
 The marked value itself can carry a pole if one includes later terms,
 and the relative growth bound on the windows still needs justification.
 
+## Singularities at every post including the marked value
+
+Let $c$ satisfy `InfiniteReturns` and suppose `Ample c` fails. For every
+fixed shield constant $B\ge 1$ and ultrafilter,
+[`Punctured.Branch.exclude`](MandelbrotArea/RimReturnPlaneBranchExclude.lean)
+gives $r>0$ with the following property. Take shielded times $k_i$,
+$|u_i|=|P_{k_i}|<r$, and differentials $Z_i$ with `Budget c 0`
+errors tending to zero. Suppose $H$ is analytic on an open set $O$
+with countable complement and $u_i^2 Z_i(u_i z)$ converges jointly
+to $H(z)$ at each point of some dense open set. Then $H=0$ on $O$.
+There is **no regularity assumption at any marked value**.
+Neither the convergence set nor $O$ needs to contain zero.
+
+### Why six distinct marks suffice
+
+Suppose $H$ is nonzero. For any one limit chart, the
+[extension argument](MandelbrotArea/RimReturnPlanePunctureDirect.lean)
+produces an even entire $f$ with $f'(0)=0$, $f(0)\ne 0$, $f(b)=0$
+and $f'^2 H\circ f=aH$ for $a\ne0$ wherever both sides are defined.
+The proof of [`dense_value`](MandelbrotArea/RimReturnPlanePunctureDense.lean)
+uses joint convergence only on a dense open set.
+[`values`](MandelbrotArea/RimReturnPlaneBranchSupply.lean) selects
+six such maps with distinct values $y_i=f_i(0)$. Each new first entry
+precedes every visit inside a disk strictly larger than the previous
+bound on the normalized marked values.
+
+If $H$ had a continuous representative near $y_i$ up to a countable
+exceptional set, the pullback equation for $f_i$ would force a
+vanishing representative at zero. The argument using omission above
+excludes this. Conversely a representative at a point $x$ propagates
+to $f(x)$ along any unramified branch by a local inverse.
+Thus for any one of the six maps $f$,
+[`forced_critical`](MandelbrotArea/RimReturnPlaneBranchTransport.lean)
+shows that
+$$
+  x\in O,\quad f^n(x)=y_i
+    \quad\Longrightarrow\quad (f^n)'(x)=0
+$$
+for every $n$ and every $i$, even for a value supplied by a different map.
+
+### The disk estimate for six totally ramified values
+
+Fix six distinct complex numbers $y_i$. Suppose $g$ is analytic
+on a neighborhood of a closed disk $\overline B(c,r)$ and every
+preimage there of each $y_i$ is a critical point.
+[`derivative`](MandelbrotArea/RimReturnPlaneBranchUniform.lean)
+bounds $|g'(c)|$ by a constant depending only on $r$, the $y_i$
+and an upper bound on $|g(c)|$.
+
+1. The [quotient](MandelbrotArea/RimReturnPlaneBranchOrder.lean)
+   $Q=g'^3/\prod_i(g-y_i)$ extends with value zero at each hit.
+   A zero of multiplicity $m\ge2$ leaves order $3(m-1)-m>0$.
+   The locally constant case also gives zero.
+2. Put $s(z)=r^2-|z-c|^2$ and $P=1+\sum_i |g-y_i|$.
+   Maximize $s^3 |Q|P$. At a positive maximum $x$ all seven terms
+   $Q,Q(g-y_i)$ are nonzero. Multiply them by the holomorphic weight
+   $((r^2-\overline{x-c}(z-c))/s(x))^6$. A
+   [quadratic estimate](MandelbrotArea/RimReturnPlaneBranchWeight.lean)
+   on the sum of their moduli bounds their derivatives. This uses
+   [local square roots and the maximum principle](MandelbrotArea/RimReturnPlaneBranchQuadratic.lean).
+   Subtracting the contribution from the derivative of the common
+   factor yields [the bound](MandelbrotArea/RimReturnPlaneBranchTerms.lean)
+   $s(x)^2|g'(x)|^2\le112r^2 P(x)(d+d^2)$, where
+   $d=\min_i |g(x)-y_i|$.
+3. By [separation](MandelbrotArea/RimReturnPlaneBranchSeparation.lean),
+   $P(x)\le C(1+d)$ and $d(1+d)^5\le C^5|\prod_i(g(x)-y_i)|$.
+   The square of the maximum is therefore at most a fixed multiple
+   of $r^6 d/(1+d)^2$. Evaluating at the disk center proves the claim.
+
+For the iterates of the entire map $f$, this bound
+[propagates boundedness](MandelbrotArea/RimReturnPlaneBranchControl.lean)
+over a common small disk by the mean value inequality up to first
+exit. A point of non-omission has arbitrarily near it a point
+eventually mapping to a fixed point or its negative. Evenness makes
+the tail constant there, so the iterates are uniformly bounded on a
+smaller disk from some time onward. That gives local omission, a
+contradiction. Thus the non-omission set is contained in $O^c$,
+contradicting [`explosion`](MandelbrotArea/RimReturnPlanePunctureExplosion.lean).
+
+### The finite estimate with all posts removed
+
+[`Branch.estimate`](MandelbrotArea/RimReturnPlaneBranchFinite.lean)
+uses the preceding finite estimate's notation with $n=k+1$, so each
+window $W_t$ stays $1/t$ away from zero and **every** $P_j/P_k$ for
+$j\le k$. There is no marker input. Fix $c,B,M,\Lambda$ as above,
+with `InfiniteReturns c` and failure of `Ample c`. Then there exist
+$r>0$ and $R\ge M$ such that for all shielded $k$ with $|P_k|<r$,
+the same conclusion $A\le R(X+Y)$ holds. All orders and residues at
+all the excluded posts are allowed. Applying the estimate to the
+orbit differentials still requires the growth bound relative to
+the observed amplitude. This leaves unconditional coverage open.
+
 ## Remaining work
 
 The construction is in the dynamical plane. To apply it one must produce

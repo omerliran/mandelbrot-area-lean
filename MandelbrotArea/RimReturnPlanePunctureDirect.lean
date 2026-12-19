@@ -79,14 +79,16 @@ variable {O W J : Set ℂ} {e q h : ℂ → ℂ}
 variable {a b : ℂ}
 namespace Punctured
 variable {D₀ E₁ E₂ : Set ℂ} {y₀ : ℂ} {N₀ : ℕ}
-/-- A single passage suffices. The form is allowed to have singularities
-on any closed countable set missing the marked critical value. -/
-public theorem direct_zero [l.NeBot] (s : InfiniteReturns c) (b : 1 ≤ B)
+/-- Marked values of entire even maps satisfying the common pullback law. -/
+@[expose] public def criticalValues (H : ℂ → ℂ) (O : Set ℂ) : Set ℂ :=
+  {x | ∃ f : ℂ → ℂ, ∃ a b : ℂ, Law f H univ O a ∧ (∀ z, f (-z) = f z) ∧
+    deriv f 0 = 0 ∧ f 0 ≠ 0 ∧ f b = 0 ∧ f 0 = x}
+
+public theorem direct_value [l.NeBot] (s : InfiniteReturns c) (b : 1 ≤ B)
     (t : ∀ i, Shielded c (κ₀ i) B) (j : Passage c κ₀ ν₀ P₀ V₁ Y G p v l K)
-    (k : IsOpen O) (w : (Oᶜ).Countable) (h : AnalyticOnNhd ℂ H O) (y : v*p ∈ O)
+    (k : IsOpen O) (w : (Oᶜ).Countable) (h : AnalyticOnNhd ℂ H O) (n : ¬ EqOn H 0 O)
     (o : IsOpen V₀) (r : V₀.Nonempty) (d : V₀ ⊆ ball 0 1)
-    (e : Direct G H v V₀) : EqOn H 0 O := by
-  by_contra n
+    (e : Direct G H v V₀) : v*p ∈ criticalValues H O := by
   let L := Ultrafilter.of l
   let Z := returns c κ₀ ν₀
   let W := sheet (L:Filter ι) Z
@@ -136,7 +138,18 @@ public theorem direct_zero [l.NeBot] (s : InfiniteReturns c) (b : 1 ≤ B)
     obtain ⟨u,i,L⟩ := w
     change G u = z^2 at L
     exact (M u i _ ((neg_sq z).trans L.symm)).trans (M u i z L.symm).symm
-  exact U.impossible l f₀ u m (by rwa [y₀])
+  exact ⟨f,a₀,b₀,U,l,f₀,u,m,y₀⟩
+
+/-- A single passage suffices. The form is allowed to have singularities
+on any closed countable set missing the marked critical value. -/
+public theorem direct_zero [l.NeBot] (s : InfiniteReturns c) (b : 1 ≤ B)
+    (t : ∀ i, Shielded c (κ₀ i) B) (j : Passage c κ₀ ν₀ P₀ V₁ Y G p v l K)
+    (k : IsOpen O) (w : (Oᶜ).Countable) (h : AnalyticOnNhd ℂ H O) (y : v*p ∈ O)
+    (o : IsOpen V₀) (r : V₀.Nonempty) (d : V₀ ⊆ ball 0 1)
+    (e : Direct G H v V₀) : EqOn H 0 O := by
+  by_contra n
+  obtain ⟨f,a,b₀,L,v₀,t₀,u,m,Z⟩ := direct_value s b t j k w h n o r d e
+  exact L.impossible v₀ t₀ u m (by rwa [Z])
 
 end Punctured
 

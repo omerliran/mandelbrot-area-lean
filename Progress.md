@@ -6,7 +6,9 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
-At [shallow returns](Surgery.md#countably-many-singularities-at-shallow-returns) the set of limiting normalized posts is countable and has uniformly finite Cantor–Bendixson rank on each bounded disk. A [finite estimate](MandelbrotArea/RimReturnPlanePunctureFinite.lean) now allows arbitrary poles at every visit before first entry. It still needs a growth bound on the remaining region and does not allow an arbitrary singularity at the marked value.
+[Six distinct first entries](Surgery.md#singularities-at-every-post-including-the-marked-value) eliminate the last restriction on the location of poles under failure of coverage. The [finite estimate](MandelbrotArea/RimReturnPlaneBranchFinite.lean) allows singularities at all normalized posts through the terminal time. It still needs relative growth control on the remaining region.
+
+At [shallow returns](Surgery.md#countably-many-singularities-at-shallow-returns) the set of limiting normalized posts is countable and has uniformly finite Cantor–Bendixson rank on each bounded disk. The single-chart [estimate](MandelbrotArea/RimReturnPlanePunctureFinite.lean) now allows arbitrary poles at every visit before first entry. This version needs a growth bound on the remaining region and does not allow an arbitrary singularity at the marked value.
 
 The [odd-period correction](RadialSum.md#a-positive-correction-after-summing-all-odd-periods) is strictly positive. The [period-four correction](RadialSum.md#period-four-alone-exceeds-the-proposed-deficits) alone is more negative than either conjectured total. Both finite expressions therefore require positive net cancellation from the remaining periods. The full radial sum remains unevaluated.
 

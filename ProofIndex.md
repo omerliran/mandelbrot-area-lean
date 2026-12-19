@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 27,265 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 4,922 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 27,307 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 4,933 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -3527,6 +3527,17 @@ These 27,265 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPatch](MandelbrotArea/RimReturnPatch.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Shape.`** `Patch.choose` `Patch.isOpen` `Patch.merge` `Patch.root` `disk_patch`
 * [RimReturnPayment](MandelbrotArea/RimReturnPayment.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Stop.`** `backward` `forward`
 * [RimReturnPlaneBackward](MandelbrotArea/RimReturnPlaneBackward.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `backward`
+* [RimReturnPlaneBranchControl](MandelbrotArea/RimReturnPlaneBranchControl.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Branch.`** `control` `spreads`
+* [RimReturnPlaneBranchExclude](MandelbrotArea/RimReturnPlaneBranchExclude.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Branch.`** `all_posts` `exclude` `six` `zero`
+* [RimReturnPlaneBranchFinite](MandelbrotArea/RimReturnPlaneBranchFinite.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Branch.`** `estimate` `finite`
+* [RimReturnPlaneBranchOrder](MandelbrotArea/RimReturnPlaneBranchOrder.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Branch.`** `analytic_quotient` `product.eq_1` `quotient.eq_1`
+* [RimReturnPlaneBranchQuadratic](MandelbrotArea/RimReturnPlaneBranchQuadratic.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Branch.`** `slope_bound` `tangent`
+* [RimReturnPlaneBranchSeparation](MandelbrotArea/RimReturnPlaneBranchSeparation.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Branch.`** `product_bound` `separation`
+* [RimReturnPlaneBranchSupply](MandelbrotArea/RimReturnPlaneBranchSupply.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Branch.`** `values`
+* [RimReturnPlaneBranchTerms](MandelbrotArea/RimReturnPlaneBranchTerms.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Branch.`** `factor.eq_1` `factor_one` `mass.eq_1` `mass_continuous` `mass_sum` `maximum` `regular` `terms.eq_1` `terms.eq_2` `terms_analytic` `terms_ne`
+* [RimReturnPlaneBranchTransport](MandelbrotArea/RimReturnPlaneBranchTransport.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Branch.`** `along` `forced_critical` `forward` `singular`
+* [RimReturnPlaneBranchUniform](MandelbrotArea/RimReturnPlaneBranchUniform.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Branch.`** `derivative` `uniform`
+* [RimReturnPlaneBranchWeight](MandelbrotArea/RimReturnPlaneBranchWeight.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Branch.`** `analytic_weight` `at_centre` `gap.eq_1` `positive` `weight.eq_1` `weighted` `weighted_deriv`
 * [RimReturnPlaneCalm](MandelbrotArea/RimReturnPlaneCalm.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `Sparse.closed` `Sparse.compact` `Sparse.fixed_calm` `open_calm`
 * [RimReturnPlaneCircles](MandelbrotArea/RimReturnPlaneCircles.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `Clear.rim` `Fills.missing` `Flow.pair_zero` `radius_hit` `rejoin` `touch`
 * [RimReturnPlaneDense](MandelbrotArea/RimReturnPlaneDense.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `dense_zero` `exclude`
@@ -3548,8 +3559,8 @@ These 27,265 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPlanePostRank](MandelbrotArea/RimReturnPlanePostRank.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `post_countable` `post_rank`
 * [RimReturnPlanePunctureBoundary](MandelbrotArea/RimReturnPlanePunctureBoundary.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `continuation` `plane`
 * [RimReturnPlanePunctureBounded](MandelbrotArea/RimReturnPlanePunctureBounded.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `compact_bound` `prefix_bound` `propagate`
-* [RimReturnPlanePunctureDense](MandelbrotArea/RimReturnPlanePunctureDense.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `dense_zero`
-* [RimReturnPlanePunctureDirect](MandelbrotArea/RimReturnPlanePunctureDirect.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `direct_zero`
+* [RimReturnPlanePunctureDense](MandelbrotArea/RimReturnPlanePunctureDense.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `dense_value` `dense_zero`
+* [RimReturnPlanePunctureDirect](MandelbrotArea/RimReturnPlanePunctureDirect.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `direct_value` `direct_zero`
 * [RimReturnPlanePunctureDomain](MandelbrotArea/RimReturnPlanePunctureDomain.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `disk` `remove`
 * [RimReturnPlanePunctureExhaustion](MandelbrotArea/RimReturnPlanePunctureExhaustion.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `exhaustion` `zero`
 * [RimReturnPlanePunctureExplosion](MandelbrotArea/RimReturnPlanePunctureExplosion.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.`** `calm_omits` `expansion` `explosion`

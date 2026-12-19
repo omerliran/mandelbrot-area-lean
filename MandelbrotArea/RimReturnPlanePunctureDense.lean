@@ -78,12 +78,12 @@ variable {O W J : Set ℂ} {e q h : ℂ → ℂ}
 variable {a b : ℂ}
 namespace Punctured
 variable {D₀ E₁ E₂ : Set ℂ} {y₀ : ℂ} {N₀ : ℕ}
-public theorem dense_zero [l.NeBot] (s : InfiniteReturns c)
+public theorem dense_value [l.NeBot] (s : InfiniteReturns c)
     (b : 1 ≤ B) (k : 1 ≤ K) (T : Tested c κ₀ l Z₀ B)
     (a : Passage c κ₀ ν₀ P₀ V₁ Y G p v l K)
-    (q₀ : IsOpen O) (e₁ : (Oᶜ).Countable) (h : AnalyticOnNhd ℂ H O) (y₁ : v*p ∈ O)
+    (q₀ : IsOpen O) (e₁ : (Oᶜ).Countable) (h : AnalyticOnNhd ℂ H O) (n : ¬ EqOn H 0 O)
     (o : IsOpen U) (u : Dense U)
-    (w : ∀ x ∈ U, Regular l (forms c κ₀ Z₀) H x) : EqOn H 0 O := by
+    (w : ∀ x ∈ U, Regular l (forms c κ₀ Z₀) H x) : v*p ∈ criticalValues H O := by
   obtain ⟨ρ,r,J⟩ := saturate s b k T
   have v₀ := norm_pos_iff.mp (one_pos.trans_le a.scale)
   obtain ⟨V,g,⟨y,m⟩,q,z⟩ := section_open (ball 0 1) isOpen_ball
@@ -101,7 +101,7 @@ public theorem dense_zero [l.NeBot] (s : InfiniteReturns c)
   have B₁ : V ∩ G ⁻¹' W ∈ 𝓝 l := inter_mem (g.mem_nhds i)
     ((a.family.analytic _ (q i)).continuousAt ((square_open S O).mem_nhds E))
   obtain ⟨δ,v₁,q₁⟩ := Metric.mem_nhds_iff.mp B₁
-  refine direct_zero s b T.shield a q₀ e₁ h y₁ isOpen_ball ⟨l,mem_ball_self v₁⟩
+  refine direct_value s b T.shield a q₀ e₁ h n isOpen_ball ⟨l,mem_ball_self v₁⟩
     (q₁.trans (inter_subset_left.trans q)) ?_
   intro y j t k
   obtain ⟨f,p₀⟩ := z y (q₁ j).1
@@ -112,6 +112,16 @@ public theorem dense_zero [l.NeBot] (s : InfiniteReturns c)
     · rw [Q]
       exact d.2
   exact J a (p₀ t k).1 (p₀ t k).2 (mem_ball_zero_iff.mp (q (q₁ j).1)) k (w _ U₀) (w _ f)
+
+public theorem dense_zero [l.NeBot] (s : InfiniteReturns c)
+    (b : 1 ≤ B) (k : 1 ≤ K) (T : Tested c κ₀ l Z₀ B)
+    (a : Passage c κ₀ ν₀ P₀ V₁ Y G p v l K)
+    (q₀ : IsOpen O) (e₁ : (Oᶜ).Countable) (h : AnalyticOnNhd ℂ H O) (y₁ : v*p ∈ O)
+    (o : IsOpen U) (u : Dense U)
+    (w : ∀ x ∈ U, Regular l (forms c κ₀ Z₀) H x) : EqOn H 0 O := by
+  by_contra n
+  obtain ⟨f,a,b₀,L,v₀,t₀,u₀,m,Z⟩ := dense_value s b k T a q₀ e₁ h n o u w
+  exact L.impossible v₀ t₀ u₀ m (by rwa [Z])
 
 end Punctured
 
