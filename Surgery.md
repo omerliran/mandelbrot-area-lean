@@ -5237,6 +5237,65 @@ at any isolated point then has a derivative ratio converging to a
 complex number of modulus one. Existence of slow collisions, the two
 remaining geometric tests and the neutral case are unresolved in general.
 
+## Removing the multiplier condition
+
+For a fixed ultrafilter and a parameter satisfying `InfiniteReturns c`,
+[`Polar.coverage`](MandelbrotArea/RimReturnPlanePolarCoverage.lean)
+proves coverage from just the following hypotheses.
+
+* There are arbitrarily fine [`Trial`](MandelbrotArea/RimReturnPlaneFlightPass.lean)
+  collisions along the ultrafilter, with fixed shielding constant,
+  size bound, positive cluster radius and finite visit bound.
+  One can also supply `InteriorTrial`
+  with its own constants, using `Polar.interior_coverage`.
+* For the same limiting prefix and full orbit,
+  [`Accumulation`](MandelbrotArea/RimReturnPlaneReachGeometry.lean)
+  holds. This checks local total disconnectedness of the uncovered
+  set near nonisolated excluded positions and outside a sufficiently
+  large disk.
+
+The preceding test on $D_j/D_i$ has disappeared. In particular a neutral
+return, even with no analytic linearization, causes no extra condition.
+Neither statement supplies the collisions or the two geometric conditions
+for a general infinitely renormalizable parameter.
+
+### Why colliding poles are harmless at isolated positions
+
+The earlier transfer estimate admitted arbitrary analytic fields on the
+test windows. For the actual parameter calculation, it suffices to estimate
+a smaller class. In a closed disk $\overline B(x,r)$ take the distinct
+normalized prefix points in the disk and include zero. Denote this finite
+set by $A$ and write
+$$Q(z)=\prod_{p\in A}(z-p)^2.$$
+The two [corrected fields](MandelbrotArea/RimReturnPlanePolarFields.lean)
+used in the velocity calculation have principal parts of order at most
+two. Their difference, including the multiple chosen to cancel the
+parameter term, therefore admits an analytic extension after multiplication
+by $Q$. The equality with the transfer field is needed only on the
+expanding windows. It survives normalization by a scalar.
+
+Suppose $|H|\le1$ on the boundary circle, the circle avoids $A$,
+and there are at most $N$ prefix visits in the disk. At an interior
+point $z$ of the disk satisfying the window test with constant $M$,
+each $|z-p|\ge 1/M$. For any $w$ on the boundary,
+$$
+ |w-p|\le |z-p|+2r\le(1+2rM)|z-p|.
+$$
+The [maximum principle applied to $QH$](MandelbrotArea/RimReturnPlanePolarMaximum.lean)
+gives $|H(z)|\le (1+2rM)^{2(N+1)}$. No lower bound on
+the distance between poles appears.
+
+At an isolated excluded position, [bounded local counts](MandelbrotArea/RimReturnPlaneDuoIsolated.lean)
+are automatic. Putting [one small circle](MandelbrotArea/RimReturnPlanePolarIsolated.lean)
+in the initial compact set now makes the whole punctured disk regular.
+[Compactness](MandelbrotArea/RimReturnPlanePolarExclude.lean) handles all
+such disks in the part where the geometry test is absent. This contradicts
+the [obstruction from a failed estimate](MandelbrotArea/RimReturnPlanePolarObstruction.lean).
+The resulting [uniform bound](MandelbrotArea/RimReturnPlanePolarEstimate.lean)
+on each fixed window gives a positive [velocity gap](MandelbrotArea/RimReturnPlanePolarCollision.lean)
+for a separated first pair. [Induction on the visit count](MandelbrotArea/RimReturnPlanePolarCluster.lean)
+gives the contradiction to a slow trial.
+
 ## A common lag excludes the successive pattern
 
 **Correction to the two-collision test.** The order assumed in that

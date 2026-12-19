@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[The multiplier condition has been removed](Surgery.md#removing-the-multiplier-condition). For slow collisions with a bounded local visit count, only the geometric tests near nonisolated excluded positions and at infinity remain. The proof uses the actual order-two poles of the parameter calculation. General existence of these trials and geometric bounds remains open.
+
 [A single expanding collision](Surgery.md#a-single-expanding-collision-controls-all-isolated-positions) removes the local geometric test at every isolated prefix position. This still requires slow collisions and tests at nonisolated positions and infinity. Failure under those tests and an interior slow collision would force an unstable neutral return.
 
 [Two simple real zeros](RadialSum.md#exactly-two-zeros-of-the-signed-correction) are the only zeros of the correction in the closed unit disk if the attracting area is at most 1.50714139. Both candidate values would imply [narrower intervals](MandelbrotArea/RadialSumWeightedZeroCandidates.lean) and rule out an affine numerator over an analytic denominator. The area ceiling and both candidate equalities remain unproved.
