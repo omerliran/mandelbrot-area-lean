@@ -87,23 +87,22 @@ open QuadTransfer.Bands.Test.Prefix (rate velocity)
 namespace Duo
 variable {l₁ l₂ i₁ i₂ j₁ j₂ : ℕ} {Z : Set ℂ} {C₀ C₁ : ℝ}
 
-/-- The input visit i can be later than the horizon. The output error is
-relative to the orbit value at n, with no restriction on its modulus. -/
-public theorem relative_shift (t : 1 ≤ T) (a : 1 ≤ A)
-    (v : 0 < ν) (w : 16*ν ≤ 1) (Ω : Source c k r R A B δ) (m : j ≤ n) (l : n ≤ k)
-    (g : η ≤ ‖dyn c (j+1)‖) (h : ‖Moment.point c k j‖ ≤ T)
-    (z : dist (Moment.point c k i) (Moment.point c k j) ≤ ν*η/(16*T*A)) :
-    dist (Moment.point c k (n-j+i)) (Moment.point c k n) ≤ 8*ν*‖Moment.point c k n‖ := by
+/-- Lift any point close to a strong visit back to the small source disk. -/
+public theorem lift_point (t : 1 ≤ T) (a : 1 ≤ A)
+    (v : 0 < ν) (w : 16*ν ≤ 1) (Ω : Source c k r R A B δ) (l : j ≤ k)
+    (g : η ≤ ‖dyn c (j+1)‖) (h : ‖Moment.point c k j‖ ≤ T) {z₀ : ℂ}
+    (z : dist z₀ (critical j c)/r ≤ ν*η/(16*T*A)) :
+    ∃ x ∈ ball c (ν*R), (quad c)^[j] x = z₀ := by
   have u := one_pos.trans_le t
   have y := one_pos.trans_le a
   let γ := ν*η/(16*T*A)
   have Y := Ω.clear.pos
   have Q := Ω.pos
   rw [Moment.point,norm_div,Ω.final,div_le_iff₀ Q] at h
-  rw [Moment.point,Moment.point,scale_dist,Ω.final,div_le_iff₀ Q] at z
+  rw [div_le_iff₀ Q] at z
   have Z : ball c (ν*R) ⊆ ball c R := ball_subset_ball
     (by linarith only [mul_le_mul_of_nonneg_right w Y.le,Y])
-  have X : critical i c ∈ ball ((quad c)^[j] c) (ν*R*‖deriv ((quad c)^[j]) c‖/4) := by
+  have X : z₀ ∈ ball ((quad c)^[j] c) (ν*R*‖deriv ((quad c)^[j]) c‖/4) := by
     rw [mem_ball,← critical_eq,(state _ _ _).2.deriv]
     change _ < ν*R*‖dyn c j‖/4
     have q : η ≤ 2*(T*r)*‖dyn c j‖ := by
@@ -117,8 +116,20 @@ public theorem relative_shift (t : 1 ≤ T) (a : 1 ≤ A)
       linarith only [L]
     have O := norm_pos_iff.mpr (Ω.returns.nonzero j)
     exact z.trans_lt (f₀.trans_lt (by linarith only [show 0 < ν*R*‖dyn c j‖ by positivity]))
-  obtain ⟨x,U,E⟩ := koebe_quarter' ((iterate_entire c _).mono (subset_univ _))
-    ((Ω.injective (m.trans l)).mono Z) X
+  exact koebe_quarter' ((iterate_entire c _).mono (subset_univ _))
+    ((Ω.injective l).mono Z) X
+
+/-- The input visit i can be later than the horizon. The output error is
+relative to the orbit value at n, with no restriction on its modulus. -/
+public theorem relative_shift (t : 1 ≤ T) (a : 1 ≤ A)
+    (v : 0 < ν) (w : 16*ν ≤ 1) (Ω : Source c k r R A B δ) (m : j ≤ n) (l : n ≤ k)
+    (g : η ≤ ‖dyn c (j+1)‖) (h : ‖Moment.point c k j‖ ≤ T)
+    (z : dist (Moment.point c k i) (Moment.point c k j) ≤ ν*η/(16*T*A)) :
+    dist (Moment.point c k (n-j+i)) (Moment.point c k n) ≤ 8*ν*‖Moment.point c k n‖ := by
+  have Y := Ω.clear.pos
+  have Q := Ω.pos
+  rw [Moment.point,Moment.point,scale_dist,Ω.final] at z
+  obtain ⟨x,U,E⟩ := lift_point t a v w Ω (m.trans l) g h z
   have G := (physical_growth ((iterate_entire c _).mono (subset_univ _))
     (Ω.injective l) (z:=x) (by
       linarith only [mem_ball.mp U,mul_le_mul_of_nonneg_right w Y.le,Y])).1

@@ -5069,6 +5069,108 @@ such a bound or control the full orbit after these growing intervals.
 The coverage criteria requiring slow motion and information on the
 full limiting orbit remain conditional.
 
+## Instability at a single strong revisit
+
+Let $P_i=f_c^i(c)$, $D_i=(f_c^i)'(c)$, $r=|P_k|$, $x_i=P_i/P_k$.
+For `InfiniteReturns c` and a $B$-shielded $k$, suppose
+$$
+ i<j\le k,\quad |D_{i+1}|\ge\eta>0,\quad
+ |x_i|,|x_j|\le T,\qquad |x_j-x_i|\le\varepsilon .
+$$
+Write $p=j-i$. The first three results use only these dynamical conditions,
+with $B,T\ge1$. There is no separation, time margin, velocity or
+full-orbit geometry assumption.
+
+### The disk before the first loss of injectivity
+
+* For a source disk of radius $r^2/A$ and $0<t<1$,
+  [`Revisit.monotone`](MandelbrotArea/RimReturnPlaneDuoSlope.lean) gives
+  $$
+    \varepsilon\le t^2\eta/(8TA)
+    \quad\Longrightarrow\quad |D_j|\ge(1-t)^3|D_i|.
+  $$
+  The return is univalent on the Koebe disk at $P_i$ of radius
+  $r^2|D_i|/(4A)$. If its central derivative had smaller modulus,
+  [the growth theorem](MandelbrotArea/RimReturnPlaneDuoShrink.lean)
+  would give a strictly trapped disk of relative radius $t$.
+* There is an $L>1$ depending only on $B,T,\eta$ such that
+  $L^{m+1}\varepsilon\le1$ implies injectivity through time
+  $k+mp$ on $B(c,r^2/L^{m+1})$. Every iterate through this time
+  misses zero there. One [lift](MandelbrotArea/RimReturnPlaneDuoLift.lean)
+  moves the whole smaller disk backwards by one lag. Iteration
+  [extends the tower](MandelbrotArea/RimReturnPlaneDuoClear.lean).
+  [`longer`](MandelbrotArea/RimReturnPlaneDuoLonger.lean) replaces
+  $p$ by $k+1-i$ for positive tolerance, using the spacing estimate.
+  For an [interior trial](MandelbrotArea/RimReturnPlaneDuoBeyond.lean)
+  one can use $k+1$, allowing $L$ to depend on its time margin.
+* Conversely, for each fixed $A'\ge B$ there are $N$ and $d>0$
+  such that $0<\varepsilon\le d$ forces
+  $$
+    k<q\le k+Np,\qquad f_c^q(z)=0,\qquad A'|z-c|<r^2
+  $$
+  for some $q,z$. If the disk stayed clear, one could
+  [renormalize the same pair](MandelbrotArea/RimReturnPlaneDuoRetarget.lean)
+  at $k+Np$ because $|P_{k+Np}|\le 2r$. The spacing bound at
+  this later time gives a contradiction.
+  See [`forced_depth`](MandelbrotArea/RimReturnPlaneDuoForced.lean).
+  The constants need not be uniform as $A'$ increases.
+
+### Dynamics seen at the first visit
+
+For a fixed parameter and sequences with $\varepsilon\to0$ along
+an ultrafilter, the centered maps
+$$
+ G_k(w)=\frac{f_c^p(P_i+P_k w)-P_i}{P_k}
+$$
+[converge locally uniformly](MandelbrotArea/RimReturnPlaneDuoAnalytic.lean)
+on some disk at zero to a univalent analytic map $G$ with
+$G(0)=0$ and $|G'(0)|\ge1$. Here the indices $i,j,k$ vary together.
+The derivatives at zero converge as well.
+
+Crucially $G$ is **unstable**. There is a fixed $\rho>0$ such that
+arbitrarily close to zero some point eventually leaves $B(0,\rho)$.
+Indeed the precritical point above starts close to zero in this chart.
+Subtracting lags from $q$ until it falls in $[i,k]$ shows that one of
+the first $N$ images must leave the small Koebe disk. Otherwise the
+point would lift to an earlier zero in the original source disk.
+[The bound on $N$](MandelbrotArea/RimReturnPlaneDuoUnstable.lean)
+for each starting radius lets the [instability pass to the limit](MandelbrotArea/RimReturnPlaneDuoUnstableLimit.lean).
+Thus [an analytic conjugacy to any rotation](MandelbrotArea/RimReturnPlaneDuoLinearization.lean)
+is impossible. The neutral case without such a conjugacy is still open.
+
+### Where new limiting positions must occur
+
+Use the prefix domain $D$ and full post limit $Z$ of the preceding
+sections. The [`Fine` hypothesis](MandelbrotArea/RimReturnPlaneDuoDepth.lean)
+requires arbitrarily close strong revisits along the filter. Every
+bounded visit at any fixed precritical depth is then
+[within $O(\varepsilon)$ of the prefix in relative distance](MandelbrotArea/RimReturnPlaneDuoShallow.lean).
+In particular `deepLimit` is exactly $Z\cap D$. For each $z\in D$
+there is one neighborhood that works at every fixed depth. The
+threshold for the return sequence can depend on the depth.
+
+With arbitrarily fine interior trials, Lean finds a nonzero collision
+point $x$ isolated among the excluded prefix positions. There are
+$C>1$ and $d_0>0$ such that
+$$
+  0<d\le d_0\quad\Longrightarrow\quad
+  \exists z\in Z\cap D,\qquad d\le|z-x|\le Cd .
+$$
+Indeed [recurrence](MandelbrotArea/RimReturnPlaneDuoEscape.lean) forces
+the orbit $x_{i+mp}$ out of a fixed neighborhood, and the
+[first departure](MandelbrotArea/RimReturnPlaneDuoAnnulus.lean)
+at each smaller radius has bounded overshoot. The bounded prefix
+count near an interior visit [isolates the limiting prefix point](MandelbrotArea/RimReturnPlaneDuoIsolation.lean).
+The resulting [deep set cannot be closed](MandelbrotArea/RimReturnPlaneDuoDeep.lean).
+The same $G$ preserves both $Z$ and $Z\cap D$ locally in the sense
+that $z\mapsto x+G(z-x)$ sends sufficiently near points back into the
+respective set. See [`Focused.limit`](MandelbrotArea/RimReturnPlaneDuoLocal.lean)
+and [`interior_action`](MandelbrotArea/RimReturnPlaneDuoInterior.lean).
+
+These conclusions do not supply the required collisions at every
+infinitely renormalizable parameter. Accumulation on all these scales
+also does not decide total disconnectedness of the limiting orbit.
+
 ## A common lag excludes the successive pattern
 
 **Correction to the two-collision test.** The order assumed in that

@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Instability at a single strong revisit](Surgery.md#instability-at-a-single-strong-revisit) follows without a velocity or orbit geometry test. The [analytic return limit](MandelbrotArea/RimReturnPlaneDuoAnalytic.lean) cannot be conjugate to a rotation. For an interior collision, [new positions](MandelbrotArea/RimReturnPlaneDuoInterior.lean) must accumulate near an isolated limiting prefix point. Existence of the required collisions and general coverage remain open.
+
 [Signs of the corrections](RadialSum.md#signs-on-both-sides-of-the-class-four-modulo-eight) are now determined for all three period classes if either proposed formula holds. The sum for periods indivisible by four is positive unconditionally. Both candidates require a negative sum for $4\bmod 8$ and a positive sum for multiples of eight. [Lean checks the selected components](MandelbrotArea/RadialSumWeightedBandVerified.lean) from their orbit data. The exact evaluation at weight one is still open.
 
 [A delay before new orbit positions](Surgery.md#delay-before-a-new-orbit-position) holds after a return near a single strong visit. [Spacing](MandelbrotArea/RimReturnPlaneDuoSpacing.lean) needs no separation from predecessors or time margin. [Every interior trial](MandelbrotArea/RimReturnPlaneDuoTrial.lean) controls the normalized orbit for growing multiples of the original observation time. Slow motion and control of still later visits remain open.
