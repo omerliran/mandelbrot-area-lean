@@ -521,6 +521,129 @@ Each row assumes only the hypothesis in its first column.
 The last row also implies $\sum_{p\ge5}E_p>0.00167753234216$.
 There is no proof here that any row's hypothesis holds or fails.
 
+### A unique weighted comparison below an area ceiling
+
+For the notation in this section use `Weighted`. The theorem
+[`unique_comparison`](MandelbrotArea/RadialSumWeightedUnique.lean)
+assumes only $|H|\le1.50682$. Under that hypothesis exactly one
+$0<t<1$ satisfies
+$$
+ \sum_{|z|=1}t^{j(z)} R(z)=-2\left(\frac{3\pi}8+Y(t)\right),
+ \qquad
+ Y(t)=\frac{\pi(7a-8+t)(16-t)}
+ {2[30(8-t)v-7(16-t)a]},
+$$
+where $a=\zeta(3)$, $v=\zeta(4)$ and
+$j(z)=\max(\nu_2(\operatorname{ord}(z))-1,0)$ on roots of unity.
+Other points have zero contribution. The area ceiling is a hypothesis.
+Each proposed finite value above implies it. The weight selected by the
+theorem has no known finite expression. The requested unweighted value
+is at $t=1$.
+
+#### Why these weights
+
+The admissible period weights $\chi$ here are completely multiplicative
+on the positive integers, take values in $[0,1]$ and satisfy $\chi(1)=1$.
+To use one weight $W(z)$ at a radial limit, impose
+$W(z)=\chi(p)$ for **every** contributing equation $z^p=-1$.
+[`compatible_iff`](MandelbrotArea/RadialSumWeightedFrequency.lean)
+proves that this property is equivalent to
+$\chi(p)=t^{\nu_2(p)}$ at positive integers, where $t=\chi(2)$.
+Indeed all odd periods share $-1$, and $z^p=-1$ forces
+$\nu_2(\operatorname{ord}(z))=1+\nu_2(p)$.
+
+Write $L_\chi(k)=\sum_{n\ge1}\chi(n)/n^k$. The two
+[weighted contact sums](MandelbrotArea/RadialSumWeightedPrimitive.lean)
+and the [transfer identity](MandelbrotArea/RadialSumWeightedBalance.lean) give
+$$
+ K_\chi=\frac{L_\chi(3)}{L_\chi(4)}-1,\qquad
+ B_\chi=\frac{L_\chi(3)-1}{2L_\chi(4)},\qquad
+ \sum_{n\ge1}\chi(n) E_n =
+ (1-K_\chi)\sum_{n>1}\chi(n)A_n-\pi B_\chi .
+$$
+A [single prime weight](MandelbrotArea/RadialSumWeightedPrime.lean)
+$\chi(n)=t^{\nu_p(n)}$ replaces $\zeta(k)$ by
+$(p^k-1)\zeta(k)/(p^k-t)$ for $k>1$.
+For $p=2$ denote the two series above by $C(t)$ and $X(t)$,
+respectively, so $C$ is `change`. The
+[radial formula](MandelbrotArea/RadialSumWeightedFactors.lean) is
+$$
+ \sum_{|z|=1}t^{j(z)}R(z)=-2(3\pi/8+X(t)),\qquad
+ X(t)=Y(t)+\frac{15(8-t)v}{30(8-t)v-7(16-t)a}C(t).
+$$
+The factor of $C(t)$ is strictly positive throughout $[0,1]$.
+[`comparison_iff`](MandelbrotArea/RadialSumWeightedUnique.lean)
+identifies the displayed comparison exactly with $C(t)=0$.
+
+#### Coefficients and area tests
+
+Write $X_k=\sum_{n>1,\nu_2(n)=k} A_n$ and
+$C_k=\sum_{\nu_2(n)=k} E_n$ with $n\ge1$. Set
+$g=(14a-15v)/(15v)$, $J_0=\pi/2$ and $J_{k+1}=(X_k+J_k)/8$.
+[`coefficient`](MandelbrotArea/RadialSumWeightedDecompose.lean)
+gives the identity at every order
+$$
+ C_{k+1}=(1-g)X_{k+1}-\frac{1+g}{16}(X_k+J_k)
+              -\mathbf{1}_{k=0}\frac{\pi}{30v}.
+$$
+The proof [removes one power at a time](MandelbrotArea/RadialSumWeightedBands.lean)
+and extends each quotient to zero by continuity and absolute convergence.
+
+The [new area certificates](MandelbrotArea/RadialSumWeightedSelected.lean) give
+$$
+ X_1>0.21111361733577,\qquad
+ \sum_{k\ge3}X_k>0.00634990566027 .
+$$
+Each estimate uses 1,056 pairs of complex conjugate centers. The
+first includes the exact period-two bulb and the second includes
+one real center of period eight. The starting approximations came from
+the [ScienceJournal component data](https://sciencejournal.ai/studies/sha256:273f8c3d75de1377c17f8861b884972d8e223531df0288abebaa305ea2cb245e).
+Each [packet](MandelbrotArea/RadialSumCandidateGridFilteredTotal.lean)
+checks the period, disjointness and a first-coefficient lower bound
+in Lean. The numerical area estimates of the source are not hypotheses.
+
+Two [unconditional consequences](MandelbrotArea/RadialSumWeightedSigns.lean) are
+$$
+ C_2<(1-g)(|H|-1.50690659341465),\qquad
+ C_0+C_1>-0.00051409465016 .
+$$
+In particular any [affine dependence](MandelbrotArea/RadialSumWeightedModels.lean)
+of $C(t)$ on $t$ would imply $|H|>1.50690659341465$.
+Each finite candidate instead requires
+$$
+ \sum_{n\equiv4\bmod 8}E_n<-0.00030318466865,\qquad
+ \sum_{4\mid n} E_n<-0.00058051253984.
+$$
+
+#### Proof of the unique crossing
+
+Put $Z(t)=(X(t)-X_0)/t$ and $L(t)=(Y(t)-Y(0))/t$.
+For $0<s<t\le1$ define the secant difference
+$$
+ D[f]=(1-t)f(s)+(t-s)f(1)-(1-s)f(t),\qquad
+ F=(t-s)(1-t)(1-s).
+$$
+[`strict_secant`](MandelbrotArea/RadialSumWeightedConvex.lean)
+proves $D[Z]\ge F\sum_{k\ge3}X_k$. For a monomial of degree two
+the difference equals $F$. Increasing the degree from $j$ to $j+1$
+adds $(1-s)(1-t)(t^j-s^j)\ge0$.
+
+The [rational function](MandelbrotArea/RadialSumWeightedReference.lean)
+$L(t)$ is $b+qt/(1-rt)$ with $r=(30v-7a)/(240v-112a)$.
+[Certified bounds](MandelbrotArea/RadialSumWeightedCurvature.lean)
+give $0<r<0.192247$ and $qr/(1-r)<0.006697$.
+Then $D[L]=F\,qr/[(1-r)(1-rs)(1-rt)]$.
+[`margin`](MandelbrotArea/RadialSumWeightedSecant.lean) uses
+$(1-s)(1-t)(s+t)\le8/27$ to show
+$D[L]-D[Z]<0.001(t-s)$.
+
+By the odd-period sign $X_0>Y(0)$, the reciprocal term in
+$T(t)=(X(t)-Y(t))/t=(X_0-Y(0))/t+Z(t)-L(t)$ has nonnegative secant
+difference. If $|H|\le1.50682$, then $T(1)<-0.001$.
+Hence $T(s)\le0$ implies $T(t)<0$ for all $s<t\le1$.
+[`remains_negative` and `unique_zero`](MandelbrotArea/RadialSumWeightedUnique.lean)
+combine this with continuity and the positive correction at zero.
+
 ### Every pair of Taylor orders
 
 The exact transmission factors also admit a closed form beyond first

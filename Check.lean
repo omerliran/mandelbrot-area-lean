@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumWeightedUnique
 import MandelbrotArea.RimReturnPlaneFlightDimension
 import MandelbrotArea.RimReturnPlaneExchangeCoverage
 import MandelbrotArea.RimReturnPlaneTaylorCoverage
@@ -231,6 +232,33 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.Weighted.contacts
+#check Periods.RadialSum.Weighted.slopes
+#check Periods.RadialSum.Weighted.balances
+#check Periods.RadialSum.Weighted.modified
+#check Periods.RadialSum.Weighted.weighted_radial
+#check Periods.RadialSum.Weighted.compatible_iff
+#check Periods.RadialSum.Weighted.dyadic
+#check Periods.RadialSum.Weighted.radial_formula
+#check Periods.RadialSum.Weighted.pieces_step
+#check Periods.RadialSum.Weighted.inflow
+#check Periods.RadialSum.Weighted.coefficient
+#check Periods.RadialSum.Weighted.change_continuous
+#check Periods.RadialSum.Weighted.twice_area
+#check Periods.RadialSum.Weighted.eight_area
+#check Periods.RadialSum.Weighted.second_upper
+#check Periods.RadialSum.Weighted.first_two
+#check Periods.RadialSum.Weighted.necessary
+#check Periods.RadialSum.Weighted.nonlinear
+#check Periods.RadialSum.Weighted.affine_lower
+#check Periods.RadialSum.Weighted.strict_secant
+#check Periods.RadialSum.Weighted.margin
+#check Periods.RadialSum.Weighted.remains_negative
+#check Periods.RadialSum.Weighted.unique_zero
+#check Periods.RadialSum.Weighted.either_unique
+#check Periods.RadialSum.Weighted.zero_radial
+#check Periods.RadialSum.Weighted.comparison_iff
+#check Periods.RadialSum.Weighted.unique_comparison
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.crosses_via
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.unobstructed_via
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.estimate_via
@@ -1448,6 +1476,33 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.Weighted.contacts
+#print axioms Periods.RadialSum.Weighted.slopes
+#print axioms Periods.RadialSum.Weighted.balances
+#print axioms Periods.RadialSum.Weighted.modified
+#print axioms Periods.RadialSum.Weighted.weighted_radial
+#print axioms Periods.RadialSum.Weighted.compatible_iff
+#print axioms Periods.RadialSum.Weighted.dyadic
+#print axioms Periods.RadialSum.Weighted.radial_formula
+#print axioms Periods.RadialSum.Weighted.pieces_step
+#print axioms Periods.RadialSum.Weighted.inflow
+#print axioms Periods.RadialSum.Weighted.coefficient
+#print axioms Periods.RadialSum.Weighted.change_continuous
+#print axioms Periods.RadialSum.Weighted.twice_area
+#print axioms Periods.RadialSum.Weighted.eight_area
+#print axioms Periods.RadialSum.Weighted.second_upper
+#print axioms Periods.RadialSum.Weighted.first_two
+#print axioms Periods.RadialSum.Weighted.necessary
+#print axioms Periods.RadialSum.Weighted.nonlinear
+#print axioms Periods.RadialSum.Weighted.affine_lower
+#print axioms Periods.RadialSum.Weighted.strict_secant
+#print axioms Periods.RadialSum.Weighted.margin
+#print axioms Periods.RadialSum.Weighted.remains_negative
+#print axioms Periods.RadialSum.Weighted.unique_zero
+#print axioms Periods.RadialSum.Weighted.either_unique
+#print axioms Periods.RadialSum.Weighted.zero_radial
+#print axioms Periods.RadialSum.Weighted.comparison_iff
+#print axioms Periods.RadialSum.Weighted.unique_comparison
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.crosses_via
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.unobstructed_via
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.estimate_via

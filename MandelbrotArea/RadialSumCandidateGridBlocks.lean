@@ -55,18 +55,19 @@ open scoped Classical
 
 namespace Blocks
 
-variable {h s t : ℕ} {X Y Z : ℤ} {P : ℕ → Prop} {F : Seed → Bool}
+variable {Q : ↑components → Prop} {select : ℕ → Bool}
+  {h s t : ℕ} {X Y Z : ℤ} {P : ℕ → Prop} {F : Seed → Bool}
 
-@[expose] public def Packet (P : ℕ → Prop) (h : ℕ) (X Y : ℤ) (t : ℕ) :=
+@[expose] public def PacketFor (Q : ↑components → Prop) (P : ℕ → Prop) (h : ℕ) (X Y : ℤ) (t : ℕ) :=
   X ≤ Y ∧ ∃ S : Finset ↑components,
-    (∀ U ∈ S, Chosen U ∧ P (period U) ∧ Inside h X Y U) ∧
+    (∀ U ∈ S, Q U ∧ P (period U) ∧ Inside h X Y U) ∧
     2 * mass t ≤ ∑ U ∈ S, volume.real U.val
 
-@[expose] public def test (h : ℕ) (F : Seed → Bool) (X Y : ℤ) : List Seed → Bool
+@[expose] public def testFor (select : ℕ → Bool) (h : ℕ) (F : Seed → Bool) (X Y : ℤ) : List Seed → Bool
   | [] => decide (X ≤ Y)
   | u::us => decide (X + margin h < u.c.x) && decide ((margin h:ℤ) < u.c.y) &&
-    decide (4 ≤ u.n) && decide (u.n % 2 = 0) && F u &&
-    test h F (u.c.x+margin h) Y us
+    select (u.n+1) && F u &&
+    testFor select h F (u.c.x+margin h) Y us
 
 @[expose] public def high (h : ℕ) (u : Seed) : Bool :=
   decide (18 ≤ u.n) && Adaptive.visit h u.c u.t (Adaptive.frame h u.c) u.n
@@ -74,8 +75,8 @@ variable {h s t : ℕ} {X Y Z : ℤ} {P : ℕ → Prop} {F : Seed → Bool}
 public lemma cut_mono (h : ℕ) (b : X ≤ Y) : cut h X ≤ cut h Y :=
   div_le_div_of_nonneg_right (by exact_mod_cast b) (pos h).le
 
-public lemma Packet.append (l : Packet P h X Y s) (r : Packet P h Y Z t) :
-    Packet P h X Z (s+t) := by
+public lemma PacketFor.append (l : PacketFor Q P h X Y s) (r : PacketFor Q P h Y Z t) :
+    PacketFor Q P h X Z (s+t) := by
   obtain ⟨a,S,n,m⟩ := l
   obtain ⟨b,T,c,d⟩ := r
   have w : Disjoint S T := Finset.disjoint_left.mpr fun U i j ↦
@@ -99,7 +100,7 @@ public lemma Packet.append (l : Packet P h X Y s) (r : Packet P h Y Z t) :
   ∀ u, F u = true → P (u.n+1) ∧ Hits (u.c.val h) h u.n u.t ∧
     Hits (conj (u.c.val h)) h u.n u.t
 
-private lemma shift (h : ℕ) (X : ℤ) :
+public lemma cut_shift (h : ℕ) (X : ℤ) :
     cut h (X+margin h) = cut h X + radius h := by
   have a : (margin h:ℝ)/L h = radius h := by
     rw [margin,L,radius]
@@ -111,14 +112,15 @@ private lemma shift (h : ℕ) (X : ℤ) :
   rw [Int.cast_add,Int.cast_natCast,add_div,a]
 
 private lemma between {u : Seed} (p : X + margin h < u.c.x)
-    (q : (margin h:ℤ) < u.c.y) (d : 4 ≤ u.n) (e : u.n % 2 = 0)
-    (j : Sound P h F) (f : F u = true) : Packet P h X (u.c.x+margin h) u.t := by
+    (q : (margin h:ℤ) < u.c.y) (d : select (u.n+1) = true)
+    (e : ∀ T : ↑components, select (period T) = true → Q T)
+    (j : Sound P h F) (f : F u = true) : PacketFor Q P h X (u.c.x+margin h) u.t := by
   obtain ⟨A,⟨U,a,b,c⟩,⟨V,a',b',c'⟩⟩ := j u f
   have l : cut h X + radius h < (u.c.val h).re := by
-    rw [← shift]
+    rw [← cut_shift]
     exact div_lt_div_of_pos_right (by exact_mod_cast p) (pos h)
   have y : radius h < (u.c.val h).im := by
-    have r : cut h (margin h) = radius h := by simpa [cut] using shift h 0
+    have r : cut h (margin h) = radius h := by simpa [cut] using cut_shift h 0
     rw [← r]
     exact div_lt_div_of_pos_right (by exact_mod_cast q) (pos h)
   rw [dist_eq_norm] at c c'
@@ -132,9 +134,9 @@ private lemma between {u : Seed} (p : X + margin h < u.c.x)
     linarith [(abs_le.mp k₀).1,(abs_le.mp k₁).2]
   have w (T : ↑components) (a : period T = u.n+1)
       (m : |(central T).val.re-(u.c.val h).re| ≤ radius h) :
-      Chosen T ∧ P (period T) ∧ Inside h X (u.c.x+margin h) T := by
-    refine ⟨⟨by omega,by omega⟩,a.symm ▸ A,?_⟩
-    rw [Inside,shift]
+      Q T ∧ P (period T) ∧ Inside h X (u.c.x+margin h) T := by
+    refine ⟨e T (a.symm ▸ d),a.symm ▸ A,?_⟩
+    rw [Inside,cut_shift]
     change _ ∧ _ ≤ (u.c.val h).re + _
     constructor <;> linarith [(abs_le.mp m).1,(abs_le.mp m).2]
   refine ⟨by omega,{U,V},?_,?_⟩
@@ -146,15 +148,31 @@ private lemma between {u : Seed} (p : X + margin h < u.c.x)
   · rw [Finset.sum_pair k]
     linarith
 
-public theorem collect {us : List Seed} (q : Sound P h F) (k : test h F X Y us = true) :
-    Packet P h X Y (total us) := by
+public theorem collectFor {us : List Seed}
+    (e : ∀ T : ↑components, select (period T) = true → Q T)
+    (q : Sound P h F) (k : testFor select h F X Y us = true) :
+    PacketFor Q P h X Y (total us) := by
   induction us generalizing X with
   | nil =>
-    simp only [test,decide_eq_true_eq] at k
+    simp only [testFor,decide_eq_true_eq] at k
     exact ⟨k,∅,by simp,by simp [total,mass]⟩
   | cons u us ih =>
-    simp only [test,Bool.and_eq_true,decide_eq_true_eq] at k
-    exact (between k.1.1.1.1.1 k.1.1.1.1.2 k.1.1.1.2 k.1.1.2 q k.1.2).append (ih k.2)
+    simp only [testFor,Bool.and_eq_true,decide_eq_true_eq] at k
+    exact (between k.1.1.1.1 k.1.1.1.2 k.1.1.2 e q k.1.2).append (ih k.2)
+
+public theorem packetFor {us : List Seed}
+    (e : ∀ T : ↑components, select (period T) = true → Q T) (q : Sound P h F)
+    (k : testFor select h F X Y us = true ∧ total us = t) : PacketFor Q P h X Y t :=
+  k.2 ▸ collectFor e q k.1
+
+@[expose] public def oddFromFive (n : ℕ) : Bool := decide (5 ≤ n ∧ ¬ 2 ∣ n)
+
+public abbrev Packet := PacketFor Chosen
+public abbrev test := testFor oddFromFive
+
+public theorem collect {us : List Seed} (q : Sound P h F) (k : test h F X Y us = true) :
+    Packet P h X Y (total us) :=
+  collectFor (fun _ b ↦ by simpa only [oddFromFive,decide_eq_true_eq,Chosen] using b) q k
 
 public theorem packet {us : List Seed} (q : Sound P h F)
     (k : test h F X Y us = true ∧ total us = t) : Packet P h X Y t :=

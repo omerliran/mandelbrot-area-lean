@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+The [weighted comparison](RadialSum.md#a-unique-weighted-comparison-below-an-area-ceiling) holds at exactly one interior weight if $|H|\le1.50682$. Each proposed unweighted value [requires a negative aggregate correction](MandelbrotArea/RadialSumWeightedModels.lean) at periods $4\bmod 8$. The area ceiling and the evaluation at $t=1$ remain open.
+
 [Coverage from a single limiting critical orbit](Surgery.md#coverage-from-a-single-limiting-critical-orbit) gives an [interior-visit criterion](MandelbrotArea/RimReturnPlaneFlightDimension.lean) with no count or inverse-branch assumption. It needs slow close visits and a condition on the limiting orbit. If coverage fails at arbitrarily accurate slow clusters of bounded size, [deep late visits must account for a whole interval of limiting distances](MandelbrotArea/RimReturnPlaneFlightLength.lean).
 
 [Coverage from local visit counts and inverse returns](Surgery.md#coverage-from-local-visit-counts-and-inverse-returns) replaces the global power bound on earlier inverse derivatives with a local visit count and a test on inverse branches of nearby returns. Slow motion is measured against the two visits’ own rates. The [transfer estimate](MandelbrotArea/RimReturnPlaneExchangeEstimate.lean) needs no growth bound. The new coverage criterion is conditional.
