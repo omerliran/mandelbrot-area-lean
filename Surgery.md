@@ -5449,6 +5449,80 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Coverage from visits in a derivative band
+
+Write $f(z)=z^2+c$, $P_i=f^i(c)$ and $u=P_k$. Assume
+`InfiniteReturns c` and arbitrarily fine [interior trials](MandelbrotArea/RimReturnPlaneFlightPass.lean)
+along a fixed ultrafilter. Let $D$ exclude zero and the limiting
+positions $P_j/u$ for $j\le k$.
+
+[Ordered.coverage](MandelbrotArea/RimReturnPlaneOrderedCoverage.lean)
+proves the coverage inequality under this test. In each nondegenerate
+compact connected $S\subset D$, find one $x\in S$ and $d>0$ for which
+the following holds. For every $a>0$ there is a fixed $N$ such that
+frequently every orbit segment with
+$$z,\ y=f^n(z)\in\overline B(ux,|u|d),\qquad
+ |f^j(z)|\ge a|u|\quad(0\le j<n)$$
+has at most $N$ indices $0<i<n$ satisfying both
+$$
+  |f^i(z)-y|<|u|d,\qquad
+  1/24<|(f^{n-i})'(f^i(z))|<4 .
+$$
+The other visits and the total time are unrestricted.
+The proof needs no inverse assumption in this test. The trials and
+the bounded counts both remain to be proved or eliminated.
+
+### Packing with only past visits
+
+For any shielded family along an ultrafilter,
+[Ordered.countable](MandelbrotArea/RimReturnPlaneOrderedUniform.lean)
+gives a countable exceptional set. At every other $o$, for fixed
+$a>0$ and $N$, there is an $r>0$ such that eventually the following
+holds with $R=|u|r$. Let $n>0$, $y=f^n(z)\in\overline B(uo,R)$
+and require the same clearance $a$ as above. Take the times
+$i<n$ with $P_i\in B(y,1024R)$. Join two of them if their positive
+difference $q$ has $f^{n-q}(z)\in B(y,1024R)$. If every nonempty
+induced subgraph has a vertex of degree at most $N$, the inverse
+sending $y$ to $z$ extends to $B(y,250R)$.
+
+This allows any forward orbit after $y$. At most $N$ visits to
+$B(y,1024R)$ strictly between the endpoints [suffice](MandelbrotArea/RimReturnPlaneOrderedFirst.lean).
+No trial or collision hypothesis enters the countable exception theorem.
+With strong revisits, one $r$ works at each $o\in D$ independently of
+$a,N$. The threshold index may still depend on both.
+
+The new [packing estimate](MandelbrotArea/RimReturnPlaneOrderedPacking.lean)
+uses disks $G_i$ with $G_i(v_i)=c$. For $i<j$ only the omission of
+$G_j(0)$ by $G_i$ is required. Delete the marks in **decreasing**
+index order. Each remaining disk still lifts to the current projection,
+so each deletion charges its squared rim distance to the derivative.
+The projection starts on a bounded region omitting two preimages of
+zero. One lies arbitrarily close to $c$ in units of $|u|^2$ and the
+other provides a reference distance comparable to $|u|^2$. The image
+of any fixed inner disk under the original projection then stays
+closer to $c$ than all the marks. This puts an arbitrarily small bound
+on the total cost. Coloring the graph gives the inverse theorem.
+
+### What failure would require
+
+Start at an endpoint of a failed inverse over a disk of radius $R$.
+Choose the last $N$ earlier visits to $B(y,1024R)$. Each remaining
+segment lifts over $B(y,250R)$. If there are too few visits, the
+whole path lifts. If one of the selected derivatives is at least $4$,
+its inverse sends $B(y,R)$ into a disk of radius $R/2$ at the visit.
+The [shorter prefix](MandelbrotArea/RimReturnPlaneOrderedDescent.lean)
+must fail at that radius. This process terminates, with total movement
+bounded by $2048R$. At termination every selected derivative is below
+$4$. Its [lower bound](MandelbrotArea/RimReturnPlaneOrderedBand.lean)
+comes from Koebe's quarter theorem. A derivative at most $1/24$ would
+produce a strictly trapped disk and hence an attracting cycle.
+
+If coverage fails, [one compact connected set](MandelbrotArea/RimReturnPlaneOrderedSimultaneous.lean)
+of positive diameter in $D$ must have these witnesses at every scale.
+For each $d>0$, one $a>0$ works for all $N$ and eventually all points
+of the set simultaneously. The final lift disks can be arbitrarily
+small relative to $|u|d$.
+
 ## Inverse branches and connected sets of failures
 
 Fix a family of [interior trials](MandelbrotArea/RimReturnPlaneFlightPass.lean)

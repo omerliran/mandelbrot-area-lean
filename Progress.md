@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Coverage from visits in a derivative band](Surgery.md#coverage-from-visits-in-a-derivative-band). With interior trials, it suffices to bound the number of earlier visits whose remaining derivative lies between $1/24$ and $4$, at one point per nontrivial continuum. A separate inverse theorem for shielded families uses only past visits and holds outside a countable set.
+
 [A lower bound on finite coefficient blocks](Research.md#the-contact-at-minus-three-quarters). Every doubling progression of exponents starting at 16 or above has infinitely many blocks with mass greater than $1/(10^6 k^3)$. The third logarithmic moment diverges. The resulting area test still admits both proposed values for the attracting area.
 
 [Inverse branches and connected sets of failures](Surgery.md#inverse-branches-and-connected-sets-of-failures). With arbitrarily fine interior trials, coverage follows if failures of local lifting are totally disconnected. A counterexample would force one compact connected set of failures with simultaneous matching of return times at every scale. The trials and exclusion of that obstruction remain open.

@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Coverage from visits in a derivative band](Surgery.md#coverage-from-visits-in-a-derivative-band). With interior trials, it suffices to bound the number of earlier visits whose remaining derivative lies between $1/24$ and $4$, at one point per nontrivial continuum. A separate inverse theorem for shielded families uses only past visits and holds outside a countable set.
+
 [A lower bound on finite coefficient blocks](Research.md#the-contact-at-minus-three-quarters). Every doubling progression of exponents starting at 16 or above has infinitely many blocks with mass greater than $1/(10^6 k^3)$. The third logarithmic moment diverges. The resulting area test still admits both proposed values for the attracting area.
 
 [Inverse branches and connected sets of failures](Surgery.md#inverse-branches-and-connected-sets-of-failures). With arbitrarily fine interior trials, coverage follows if failures of local lifting are totally disconnected. A counterexample would force one compact connected set of failures with simultaneous matching of return times at every scale. The trials and exclusion of that obstruction remain open.
