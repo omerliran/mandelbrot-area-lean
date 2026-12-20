@@ -2,8 +2,8 @@
 
 The largest run in this directory gives
 $$
- |H|\ge \frac{637447057173341117469404547515961591}{2^{120}}\pi
-     > 1.50658803321822642255102659 .
+ |H|\ge \frac{637447630619395790594660950026499172}{2^{120}}\pi
+     > 1.50658938854170614457291764 .
 $$
 Here $H$ is the union of all attracting components. Each such component
 lies in the Mandelbrot set. The computation uses C++ integer arithmetic
@@ -38,14 +38,14 @@ for source in check fast merge quadratic
 do
   c++ -O3 -std=c++20 "$source.cpp" -lgmpxx -lgmp -o "bin/$source"
 done
-python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through sprouts
+python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through nano
 ```
 
 Use local include and library paths for GMP when installed outside the
 compiler's search path. Each run needs an unused output directory.
-Allow at least 90 GB of free disk space for the longest run. Its search
-and verification can take many hours. The merge holds all retained
-proposals in memory before sorting by period.
+Allow at least 100 GB of free disk space for the longest run. Its search
+and verification can take many hours. The merge holds all proposals in
+memory before sorting by period. Use at least 32 GB of RAM for `nano`.
 `--through base` checks only the original seeds. `--prepare-only`
 generates the arbitrary-precision inputs and certifies nothing.
 All generation and verification after obtaining the input are offline.
@@ -63,10 +63,14 @@ All generation and verification after obtaining the input are offline.
 | `tier` | 243,045,765 | 1.50658703592389549723303804 |
 | `wide` | 258,279,542 | 1.50658782603754240380634650 |
 | `sprouts` | 275,988,232 | 1.50658803321822642255102659 |
+| `third` | 290,428,566 | 1.50658816271621509825940672 |
+| `finer` | 341,840,198 | 1.50658877361440741429992983 |
+| `ultra` | 542,062,818 | 1.50658916290378772975100207 |
+| `nano` | 582,885,811 | 1.50658938854170614457291764 |
 
-The last row retained 137,996,028 representatives and dropped 35,339,423
+The last row retained 291,445,514 representatives and dropped 46,337,626
 overlapping or repeated proposals before reflection. The maximum
-period retained was 6,084. The last line of `periods.txt` contains the
+period retained was 9,450. The last line of `periods.txt` contains the
 totals. Different floating-point implementations can give different
 proposals and change the exact last digits. Every run checks its own
 proposals. A smaller list still gives a lower bound.
@@ -89,7 +93,10 @@ generation of parents. The `--offspring` option initializes the slope
 from the orbit derivatives, with zero as its quadratic correction.
 This approximation only seeds the subsequent search. A failed Newton
 iteration contributes nothing. Overlaps between discovery lists are
-checked in the final merge. All `--through` options operate cumulatively.
+checked in the final merge. The `refined` stage checks longer prefixes
+for selected centers from `wide`. The `nano` mesh searches four
+horizontal residue classes separately, then checks up to two coefficients
+at their centers. All `--through` options operate cumulatively.
 
 The three checkers independently start from dyadic coordinates.
 Write $f_c(z)=z^2+c$, $Z_j(c)=f_c^j(0)$, $D_j=Z'_j(c)$ and

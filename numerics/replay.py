@@ -60,6 +60,16 @@ EXTRA = [
     ),
     ("wide", "grid2", ("atoms", "grid", "mesh"), ("9", "700", "2e-15", "14")),
     ("sprouts", "offspring", ("wide",), ("1e-18", "1", "1", "24000")),
+    ("third", "offspring", ("upper", "later"), ("1e-18", "1e-17", "1", "24000")),
+    (
+        "finer",
+        "offspring",
+        ("add", "next", "beyond", "deep"),
+        ("1e-18", "1e-17", "1", "24000"),
+    ),
+    ("refined", "refine", ("wide",), (1e-12, 2, True)),
+    ("ultra", "satellites", ("atoms",), ("1e-19", "1e-18", "512", "32000")),
+    ("nano", "grid4", ("atoms", "grid", "mesh", "wide"), ("10", "882", "3e-16", "14")),
 ]
 
 
@@ -102,7 +112,8 @@ def proposed(args, tag, tool, sources, opts):
             feed([args.tools / "satellites", *opts, "--offspring"], inputs, f)
     else:
         inputs = [
-            out / f"{s}.sat" if s == "wide" else grid_atoms(args, s) for s in sources
+            out / f"{s}.sat" if s in ("wide", "nano") else grid_atoms(args, s)
+            for s in sources
         ]
         with sat.open("xb") as f:
             if tool in ("sweep", "grid2", "grid4"):

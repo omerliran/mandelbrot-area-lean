@@ -5449,6 +5449,116 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Moving preimages at expanding returns
+
+Write $P_i(c)=f_c^i(c)$, $f_c(z)=z^2+c$, $u=P_k(c)$ and let
+$d_k$ denote the distance from $c$ to the nearest center of period
+at most $k+1$. Assume `InfiniteReturns c`. A shielded strong revisit
+here means
+
+* $|u|^2\le B|z-c|$ whenever $f_c^h(z)=0$ and $h\le k$,
+* $i<j\le k$, $|P_i|,|P_j|\le T|u|$, $|P_j-P_i|\le\epsilon|u|$,
+* $|(f_c^{i+1})'(c)|\ge\eta$ with the derivative in the dynamical variable.
+
+Fix $B,T\ge1$ and $\eta>0$ and put $q=j-i$. No hypothesis on parameter
+derivatives, visit counts or the limiting geometry is needed below.
+
+### A bound on the drop in distance to centers
+
+For every fixed $m$ there is $b>0$ such that, for every such revisit
+with $\epsilon$ small enough,
+$$
+ d_{k+m(k+1-i)}\ \ge\ b\,d_k .
+$$
+This [parameter estimate](MandelbrotArea/RimReturnPlaneMotionWindow.lean)
+also works through fixed multiples of $k+1$ if $k+1-i$ is at least a
+fixed fraction of $k+1$. The constant may depend on the multiple.
+If $P_j(a)/P_i(a)$ stays uniformly close enough to one on
+$B(c,d_k)$, [any prescribed smaller concentric disk](MandelbrotArea/RimReturnPlaneMotionIterate.lean)
+stays free of centers through $k+mq$ in the orbit index.
+
+For the proof, a center with new index $n$ in the next interval
+would make $P_j(a)$ a preimage of zero of depth $n-j$.
+The index $n-j+i$ is still in the cleared range. Continue the
+preimage as $Z$ on that disk. Then $P_i$ and $P_i-Z$ are everywhere
+nonzero and distinct. A [relative distance bound](MandelbrotArea/RimReturnPlaneMotionDistance.lean)
+at $c$ gives [separation after moving](MandelbrotArea/RimReturnPlaneMotionVisible.lean)
+by the two omitted values of their quotient. But
+[normality](MandelbrotArea/RimReturnPlaneMotionRatio.lean) and
+[Schwarz's lemma](MandelbrotArea/RimReturnPlaneMotionShift.lean) keep
+the marked visits close on a uniform fraction. Repeat this argument
+[one lag at a time](MandelbrotArea/RimReturnPlaneMotionPreserve.lean)
+and use the [spacing estimate](MandelbrotArea/RimReturnPlaneDuoSpacing.lean).
+
+### A single moving target
+
+Take a family along an ultrafilter with $\epsilon\to0$ and suppose
+$$
+ |(f_c^q)'(P_i(c))|\ge 1+2\delta,\qquad \delta>0
+$$
+eventually. [Revisit.moving_landing](MandelbrotArea/RimReturnPlaneMotionMoving.lean)
+proves the following for every fixed $0<\theta\le1$.
+There are an integer $m>0$ and constants $b,C>0$ such that eventually
+there is a function $Y$ holomorphic on $B(c,2bd_k)$ with
+$f_a^{mq}(Y(a))=0$ there, and on $\overline B(c,bd_k)$,
+$$
+ \left|\frac{Y(a)}{P_i(a)}-1\right|\le\theta,\qquad
+ |(f_a^{mq})'(Y(a))|\le C .
+$$
+The constants can depend on $\theta$ and on the family. The depth is
+an exact multiple of the lag. The bound is on the forward derivative
+in the starting point.
+
+1. A hole in the scaled prefix remains a [hole of fixed radius](MandelbrotArea/RimReturnPlaneMotionHole.lean)
+   through $k+Mq$ for any fixed $M$, eventually depending on $M$.
+   The complement of the available points is countable. Zero is
+   available by shielding.
+2. For a fixed scaled target $x$, consider $f_c^n(z)=ux$,
+   $0<n\le k+Mq$. Seek $w$ with $f_c^n(w)=0$ and
+   $$
+     |w-z|\,|(f_c^n)'(z)|\le K|u|,\qquad
+     |(f_c^n)'(w)|\le K|(f_c^n)'(z)|.
+   $$
+   At zero use $w=z$. [Moving the target](MandelbrotArea/RimReturnPlaneMotionMove.lean)
+   a short distance inside a hole adjusts $K$ independently of $M$.
+   By [connectedness](MandelbrotArea/RimReturnPlaneMotionPlane.lean)
+   this gives a [dense open set of targets](MandelbrotArea/RimReturnPlaneMotionDense.lean)
+   with one $K(x)$ valid for all fixed $M$. The order of choices matters.
+3. On a [uniform disk](MandelbrotArea/RimReturnPlaneMotionBranch.lean)
+   about $P_i$, the lag map expands distances by at least $1+\delta$
+   after a fixed reduction of radius. Take one target from step 2
+   near the limit of $P_i/u$. [Pull it back](MandelbrotArea/RimReturnPlaneMotionBack.lean)
+   for $m$ lags. The two distance errors decay geometrically, apart
+   from a term controlled by $\epsilon$. Choose $m$ **after** $K(x)$.
+   The [landing at the base parameter](MandelbrotArea/RimReturnPlaneMotionTame.lean)
+   then has any prescribed relative accuracy and uniformly bounded derivative.
+4. The [comparison along its orbit](MandelbrotArea/RimReturnPlaneMotionSlow.lean)
+   permits derivative transport. Use the distance estimate above
+   for this fixed $m$, then [continue the preimage](MandelbrotArea/RimReturnPlaneMotionMobile.lean)
+   and [retain its relative position](MandelbrotArea/RimReturnPlaneMotionRetain.lean)
+   on a smaller disk.
+
+A moving preimage alone does not force the critical orbit to meet it.
+An intersection with quantitative control, the neutral case and the
+existence of strong revisits in general remain unresolved.
+
+### Varying both coordinates
+
+Under just the strong revisit conditions, [Revisit.normal_lag](MandelbrotArea/RimReturnPlaneMotionNormal.lean)
+gives fixed $b,r,C>0$ for which
+$$
+ \left| \frac{f_a^q(P_i(a)z)}{P_i(a)} \right| \le C
+ \quad\text{when}\quad |a-c|\le b d_k,\quad |z-1|\le r
+$$
+for every sufficiently accurate revisit. This bound holds regardless of
+the expansion factor. A [precritical target](MandelbrotArea/RimReturnPlaneMotionTarget.lean)
+at depth at most $Nq$ lies within half the modulus of $P_i(c)$ of
+that value. On the smaller parameter disk, [separation](MandelbrotArea/RimReturnPlaneMotionSeparation.lean)
+from all preimages through $(N+1)q$ leaves a disk of starting values
+whose images omit both zero and the target. The
+[two omissions](MandelbrotArea/RimReturnPlaneMotionOmit.lean)
+give the estimate on the product of the two disks.
+
 ## A single point of positive frequency
 
 Use the [same disks, counts, clearance and slow trials](#coverage-from-relative-frequencies-in-two-disks)

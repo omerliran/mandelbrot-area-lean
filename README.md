@@ -6,6 +6,10 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Moving preimages at expanding returns](Surgery.md#moving-preimages-at-expanding-returns). A strong revisit preserves a fixed fraction of the distance to earlier centers for any fixed number of further return intervals. Under uniform expansion, Lean constructs a nearby preimage of zero moving with bounded landing derivative. Neither result requires a parameter velocity bound. The existence of revisits, the neutral case and an intersection with the critical orbit remain open.
+
+[Attracting area calculation](numerics/README.md). The search through `nano` gives $|H|>1.50658938854170$ from 582,885,811 components. These integer checks run outside Lean and leave both proposed values open.
+
 [A single point of positive frequency](Surgery.md#a-single-point-of-positive-frequency). Lean removes the countable exceptional set in the two-disk test. One point of positive relative frequency per continuum with repeated visits now suffices under the same slow trials. General existence of the trials and the frequency condition remain open.
 
 [Attracting area calculation](numerics/README.md). An integer check of two Taylor coefficients and a wider search give $|H|>1.50658803321822$ through `sprouts` from 275,988,232 components. The calculation runs outside Lean. Both proposed values remain open.
