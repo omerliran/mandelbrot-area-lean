@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[How a small derivative delays a change of scale](Surgery.md#how-a-small-derivative-delays-a-change-of-scale). A drop in nearest-center distance near a weak visit forces a preimage of zero near that visit whose derivative grows at an explicit rate. This gives a longer window in which the distance stays nearly constant if coverage fails.
+
 [A short neutral period at every weak visit](Surgery.md#a-short-neutral-period-at-every-weak-visit). A single period from a bounded list controls the orbit ratio up to sign, the dynamical derivative ratio and its logarithmic derivative. The result holds unconditionally with a fixed fraction of time remaining and at every visit if coverage fails. The simultaneous rigidity has yet to be excluded.
 
 [Exceptional scales for changes in center distance](Surgery.md#exceptional-scales-for-changes-in-center-distance). If coverage fails, among the dyadic band indices through $2^n$ only $o(n)$ bands admit a fixed relative change of nearest-center distance within logarithmic time of a shielded return. Each late exception requires exponential growth at an isolated record of the phase logarithmic derivative.
@@ -28,7 +30,7 @@ two independent ways to recover the exact sum.
 
 [Moving preimages at expanding returns](Surgery.md#moving-preimages-at-expanding-returns). A strong revisit preserves a fixed fraction of the distance to earlier centers for any fixed number of further return intervals. Under uniform expansion, Lean constructs a nearby preimage of zero moving with bounded landing derivative. Neither result requires a parameter velocity bound. The intersection argument above uses these preimages.
 
-[Attracting area calculation](numerics/README.md). The search through `inventory` gives $|H|>1.50659001903568613052$ from 981,392,328 components. [Lean counts](MandelbrotArea/RadialSumInventory.lean) all 2,095,988 components through period 21. The area checks run outside Lean. [The direct correction test](RadialSum.md#testing-the-class-four-modulo-eight-directly) leaves both candidates open.
+[Attracting area calculation](numerics/README.md). The search through `inventory` gives $|H|>1.50659007833544513748$ from 1,086,049,274 components. [Lean counts](MandelbrotArea/RadialSumInventoryExtended.lean) all 16,772,858 components through period 24. The area checks run outside Lean. [The direct correction test](RadialSum.md#testing-the-class-four-modulo-eight-directly) leaves both candidates open.
 
 [A single point of positive frequency](Surgery.md#a-single-point-of-positive-frequency). Lean removes the countable exceptional set in the two-disk test. One point of positive relative frequency per continuum with repeated visits now suffices under the same slow trials. General existence of the trials and the frequency condition remain open.
 

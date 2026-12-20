@@ -107,7 +107,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("output", type=Path)
     ap.add_argument("--tools", type=Path, default=Path.cwd())
-    ap.add_argument("--through", type=int, choices=range(2, 22), default=21)
+    ap.add_argument("--through", type=int, choices=range(2, 25), default=24)
     args = ap.parse_args()
     table = evaluate(args.output, args.tools.resolve(), args.through)
     print("Certified centers", sum(r[1] for r in table.values()))

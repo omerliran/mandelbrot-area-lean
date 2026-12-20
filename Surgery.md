@@ -5449,6 +5449,67 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## How a small derivative delays a change of scale
+
+Assume `InfiniteReturns c`. Set $P_i(a)=f_a^i(a)$,
+$E_i(a)=(f_a^{i+1})'(a)$, with the derivative taken in the
+dynamical plane. Let $d_k$ denote the distance from $c$ to
+the nearest center of period at most $k+1$. Fix $B,T\ge1$,
+$0<\alpha<1$ and an integer $N$ satisfying
+$$
+   N > 2\left(\frac{1+\alpha}{1-\alpha}\right)^2 .
+$$
+
+At a shielded time $k$ set $r=|P_k(c)|$, so
+$r^2\le B|x-c|$ whenever $f_c^h(x)=0$ and $h\le k$.
+If coverage fails, then for **every** fixed $K$, at all sufficiently
+late shielded times and all $i\le k$ with $|P_i(c)|\le Tr$,
+[Lean proves](MandelbrotArea/RimReturnPlaneSeparatorAllWindow.lean)
+$$
+ m\le k+1,\quad |E_i(c)| (4^m r)^N\le K
+ \quad\Longrightarrow\quad d_{i+m}\ge\alpha d_k .
+$$
+
+At $i=k$ this extends the window $4^m r=O(1)$ when
+$|E_k(c)|\to0$. The extra time before rounding is
+$\log_4(1/|E_k(c)|)/N$, subject to the cap $k+1$.
+[A frequent violation](MandelbrotArea/RimReturnPlaneSeparatorWindowCoverage.lean)
+proves `Ample c`. No such violation has been established.
+
+### Keeping the actual derivative
+
+There is a more precise [necessary condition](MandelbrotArea/RimReturnPlaneSeparatorTracePrice.lean).
+Fix $K$ and $\varepsilon>0$. At all sufficiently late shielded times,
+if $|E_i(c)|$ is sufficiently small and $P_{i+h}(a)=0$ for
+$0<h\le k+1$, $|a-c|\le\alpha d_k$, there is an $x$ with
+$$
+ f_c^h(x)=0,\qquad |x-P_i(c)|<\varepsilon r,\qquad
+ |E_i(c)|\,|(f_c^h)'(x)|^N>K.
+$$
+This allows the preimage derivative to grow. For the coarser result
+use the [first factor](MandelbrotArea/RimReturnPlaneSeparatorRootGrowth.lean)
+to bound it by $|x|4^h$. The case of $|E_i(c)|$ bounded below
+then follows from [the earlier window](MandelbrotArea/RimReturnPlaneSeparatorBoth.lean).
+
+For the proof let $Z$ be the moving preimage on $B(c,d_k)$,
+and put $g(a)=(f_a^h)'(Z(a))$. If $|Z(c)|\le (T+\varepsilon)r$,
+then on each strictly smaller disk $|g|$ has a
+[uniform positive lower bound](MandelbrotArea/RimReturnPlaneSeparatorSlopeFloor.lean)
+and $|E_i|$ a uniform upper bound. Both functions are nonvanishing.
+Choose $\alpha<s<1$ with $2(1+s)^2\le N(1-s)^2$.
+[Apply Harnack](MandelbrotArea/RimReturnPlaneSeparatorCompensate.lean)
+to the two logarithms with opposite signs on the disk of radius
+$(\alpha/s)d_k$. The bounds at radius $\alpha d_k$ cost factors
+$(1+s)/(1-s)$ and its reciprocal. Thus bounded
+$|E_i(c)||g(c)|^N$ would give a
+[uniform bound](MandelbrotArea/RimReturnPlaneSeparatorTradeRadius.lean)
+on $|E_i(a)||g(a)|^2$. At a meeting $Z(a)=P_i(a)$,
+[the multiplier derivative estimate](MandelbrotArea/RimReturnPlaneSeparatorTradePrice.lean)
+would then give a bounded ratio between center distance and conformal
+radius. Under failure of coverage this is
+[impossible](MandelbrotArea/RimReturnPlaneSeparatorTradeFree.lean)
+at late centers.
+
 ## A short neutral period at every weak visit
 
 Let $P_i(a)=f_a^i(a)$, $E_i(a)=(f_a^{i+1})'(a)$, where this prime

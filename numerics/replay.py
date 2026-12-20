@@ -96,6 +96,8 @@ EXTRA = [
         ("wide", "nano"),
         ("1e-19", "1e-18", "1", "32000"),
     ),
+    ("ribs", "satellites", ("grid", "mesh"), ("1e-19", "1e-18", "1", "32000")),
+    ("inner", "satellites", ("atoms",), ("1e-19", "1e-18", "1", "512")),
 ]
 
 
@@ -253,7 +255,7 @@ def extra(args, full):
     if args.through == "inventory":
         from inventory import evaluate, replace_periods
 
-        table = evaluate(out / "inventory", args.tools, 21)
+        table = evaluate(out / "inventory", args.tools, 24)
         replace_periods(merged, table, combined)
     name, reps, count, dropped, t = combined.read_text().splitlines()[-1].split()
     if name != "total" or int(t) <= 0:

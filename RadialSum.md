@@ -651,9 +651,9 @@ and exactly $j$ factors of two, $Q=\sum_{j\ge3} X_j$ and
 $g=14\zeta(3)/(15\zeta(4))-1$. The correction for periods congruent
 to four modulo eight is
 
-$$
+$
 C_2=(1-g)X_2-\frac{1+g}{16}(X_1+X_0/8+\pi/16).
-$$
+$
 
 [`exact_four` and `four_error`](MandelbrotArea/RadialSumWeightedBandError.lean)
 bound $C_2$ from four lower bounds and a ceiling on $|H|$.
@@ -663,29 +663,29 @@ gives the highest.
 
 | Part | Distinct components checked | Lower bound |
 | --- | ---: | ---: |
-| $X_0$ | 145,673,608 | 0.08350893583966712196 |
-| $X_1$ | 194,922,189 | 0.21150615121796282481 |
-| $X_2$ | 192,088,219 | 0.02682957523108528490 |
-| $Q$ | 448,708,311 | 0.00664811165079843442 |
+| $X_0$ | 167,680,298 | 0.08350894755678467768 |
+| $X_1$ | 215,956,546 | 0.21150616346396219253 |
+| $X_2$ | 209,348,565 | 0.02682958619765354684 |
+| $Q$ | 493,063,864 | 0.00664813602087225599 |
 
 These are [external integer checks](numerics/README.md#testing-the-two-proposed-attracting-areas)
-rounded down. Including the main cardioid gives $|H|>1.50659001903568613052$.
-The [component count](MandelbrotArea/RadialSumInventory.lean) through
-period 21 is 2,095,988. Lean proves the exact count period by period.
+rounded down. Including the main cardioid gives $|H|>1.50659007833544513748$.
+The [component count](MandelbrotArea/RadialSumInventoryExtended.lean) through
+period 24 is 16,772,858. Lean proves the exact count period by period.
 The integer checks found that many distinct centers over these periods.
 For larger periods the search is partial. The four lower bounds are
 explicit hypotheses of
-[`inventory_candidates`](MandelbrotArea/RadialSumWeightedBandInventory.lean).
+[`extended_candidates`](MandelbrotArea/RadialSumWeightedBandExtended.lean).
 Lean proves that under those hypotheses either proposed value
 of the unweighted sum requires
 
-$$
--0.001251943912652548<C_2<-0.001250021712897727.
-$$
+$
+-0.001251930393731921<C_2<-0.001250069166094958.
+$
 
 Evaluating the two ceilings separately with [rational intervals](numerics/bands.py)
 still gives overlapping ranges. The gap from the lower bound to
-the smaller proposed attracting area is about $1.8693\cdot10^{-6}$.
+the smaller proposed attracting area is about $1.8101\cdot10^{-6}$.
 The two proposed areas differ by about $1.722\cdot10^{-10}$.
 Neither is excluded. No estimate for the nonattracting part of the
 Mandelbrot set is used here.
