@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Coverage from slow collisions alone](Surgery.md#coverage-from-slow-collisions-alone). Lean removes the extra geometric hypothesis from the single collision criterion. Every clear point admits inverse branches at a uniform relative size, with no time bound on the return. Existence of arbitrarily accurate slow collisions with a fixed visit bound is still open.
+
 [Testing only the start of the critical orbit](Surgery.md#testing-only-the-start-of-the-critical-orbit). For a terminal return with bounded exit derivative, Lean tests a radial lower bound on an initial fraction and counts only nearby failed inverses there with a controlled time-weighted derivative. A bounded count gives a component of bounded score or a uniform inverse disk. The middle of the orbit is unrestricted.
 
 [Child area terms from a mean-one function](RadialSum.md#child-area-terms-from-a-mean-one-function). For every fixed parent Lean controls the actual child coefficients through a constant times the squared attachment order. For the first $N$ area terms the total absolute error above order $Q$ is at most $720\pi M^2N^3/Q^4$ when $16N\le\delta Q^2$. Three pooled coefficients remove the leading part of a paired derivative sum.

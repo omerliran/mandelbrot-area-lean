@@ -5449,6 +5449,104 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Coverage from slow collisions alone
+
+[Bridge.coverage](MandelbrotArea/RimReturnPlaneBridgeCoverage.lean)
+removes the geometric assumptions from the single collision test.
+Assume `InfiniteReturns c`. Put $f(z)=z^2+c$, $P_i=f^i(c)$,
+$D_i=(f^i)'(c)$, $E_i=|D_{i+1}|$, $V_i=P_i'/P_i$ and
+$L_i=(D_iP_i)'/(D_iP_i)$, using parameter derivatives in $V_i,L_i$.
+
+Fix $B,T\ge1$, $R>0$ and $N\in\mathbb N$. Suppose that for every
+$\varepsilon>0$ there are $k$, $i<j\le k$ and $x\in\mathbb C$ satisfying
+the [finite orbit test](MandelbrotArea/RimReturnPlaneFlightPass.lean).
+
+* Write $u=P_k$. Require $|u|<\varepsilon$, $|x|\le T$ and shielding,
+  meaning $|u|^2\le B|z-c|$ whenever $f^a(z)=0$ for some $a\le k$.
+* Both $P_i/u$ and $P_j/u$ are within $\varepsilon$ of $x$.
+* The set $I=\{l\le j:|P_l/u-x|\le R\}$ has at most $N$ elements.
+  For all $l<n$ in $I$ require
+  $|V_l-V_n|\le\varepsilon\max(|L_l|,|L_n|)$.
+
+Then there exists $K>0$ such that, for every sufficiently large $m$,
+at least $m$ distinct attracting components $U$ satisfy
+$$
+  \pi |c-c_U|^2 \le K m\,\operatorname{area}(U),
+$$
+where $c_U$ is the center. The same conclusion follows from
+[interior trials](MandelbrotArea/RimReturnPlaneFlightPass.lean)
+with a strong visit and a time margin in place of the count.
+These implications do not show that either kind of trial occurs
+for every parameter in the class.
+
+### An inverse theorem with unrestricted return times
+
+Work along an ultrafilter. Use only [Fine](MandelbrotArea/RimReturnPlaneDuoDepth.lean)
+for now. This means shielding and a pair of normalized positions
+approaching each other in a bounded disk, with $E_i$ at the first
+visit bounded below by a positive constant. The clear set $D$ is
+the complement of zero and the limiting positions of $P_l/u$ for
+$l\le k$. Its complement is countable and closed.
+
+[Bridge.over](MandelbrotArea/RimReturnPlaneBridgeEverywhere.lean)
+proves the following for every $o\in D$. There exists $d>0$ such that,
+for each $\alpha>0$, eventually every segment $z,f(z),\ldots,f^n(z)$
+with $n>0$,
+$$
+  |f^n(z)-uo|\le d|u|,\qquad |f^j(z)|\ge\alpha|u|\quad(0\le j<n)
+$$
+admits an analytic inverse of $f^n$ on $B(f^n(z),d|u|)$ through $z$.
+The starting point can be anywhere and $d$ is independent of $\alpha$.
+Thus the [set of failures](MandelbrotArea/RimReturnPlaneContinuationLaw.lean)
+is empty. The [focus theorem](MandelbrotArea/RimReturnPlaneOrderedFocus.lean)
+supplies Fine for finite trials, and [trial_lifts](MandelbrotArea/RimReturnPlaneOrderedUnrestrictedTime.lean)
+now applies.
+
+### Where the test point comes from
+
+1. [Spacing and extra clearance](MandelbrotArea/RimReturnPlaneBridgeSpare.lean)
+   give a controlled first entry chart $G$ of order $n$ with $n+1\le j-i$.
+   It satisfies $f^n(c+u^2G(z))=uvz$, $G(p)=0$, $1\le |v|\le K$ and
+   $1-|p|\ge1/K$. All $|P_l|$ through $k+n+1$ exceed a fixed positive
+   multiple of $|u|$.
+2. Choose $b_k^2=G(0)$. The point $ub_k$ reaches zero in $n+1$ steps.
+   [Koebe's theorem](MandelbrotArea/RimReturnPlaneBridgeGap.lean)
+   gives a uniform separation between $b_k$ and every $P_l/u$, $l\le k$.
+   Proximity would make $P_{l+n+1}/u$ small. The same argument at zero
+   uses $P_n/u$. Consequently a [limit](MandelbrotArea/RimReturnPlaneBridgeSelect.lean)
+   $b$ of these test points belongs to $D$.
+3. In any fixed compact $W\subset D$ only
+   [boundedly many](MandelbrotArea/RimReturnPlaneBridgeVisits.lean)
+   positive visits of $f^a(ub_k)/u$ can occur before zero. Indeed,
+   for $a=l+1$ with $l<n$, $Y(z)=f^l(c+u^2G(z))$ is univalent and
+   omits zero. If $Y(0)/u\in W$, then $Y(p)=P_l$ has size $O_W(|u|)$
+   and is separated from $Y(0)$ by a fixed multiple of $|u|$.
+   [Reverse growth](MandelbrotArea/RimReturnPlaneBridgeCharge.lean)
+   forces $E_l$ to be bounded below. The strong return count applies.
+
+### Joining the target to the test point
+
+[Bend a segment](MandelbrotArea/RimReturnPlaneBridgeBend.lean) between
+$o$ and $b$ by replacing $t$ by $t+i\beta t(1-t)$. For distinct
+endpoints each excluded point rules out at most one height $\beta$.
+The resulting arc has a compact neighborhood in $D$. Precompose
+the polynomial with $-\log(1-\rho z)/M$ where
+$\rho=1-\exp(-(M+1))$. For large $M$ its image stays within
+$(1+\pi)/M$ of $[0,1]$ and contains both endpoints.
+This [univalent disk](MandelbrotArea/RimReturnPlaneBridgePath.lean)
+persists under [small movements](MandelbrotArea/RimReturnPlaneBridgeStable.lean)
+of the two prescribed values.
+
+Pull back this disk at physical scale $u$. When a pullback contains
+$c$, the [cut estimate](MandelbrotArea/RimReturnPlaneBridgeCuts.lean)
+uses the same test point each time. The number of visits bounds the
+number of classes needed for disjointness. [Uniform depth](MandelbrotArea/RimReturnPlaneBridgeUniform.lean)
+on the compact chart region lets the total loss of derivative be as
+small as required. The [surviving disk](MandelbrotArea/RimReturnPlaneBridgeCompact.lean)
+therefore still contains the test point at each stage.
+[Carrying the construction](MandelbrotArea/RimReturnPlaneBridgeCarry.lean)
+through the full segment gives the [inverse](MandelbrotArea/RimReturnPlaneBridgeLift.lean).
+
 ## Testing only the start of the critical orbit
 
 Let $P_i=f_c^i(c)$, $A_i=|P_i|$, $D_i=|(f_c^i)'(c)|$,
