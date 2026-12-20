@@ -5449,6 +5449,101 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Exceptional scales for changes in center distance
+
+Let $P_i=f_c^i(c)$, $D_i=|(f_c^i)'(c)|$, and $d_i$ be the distance
+to the nearest center of period at most $i+1$. Fix an infinitely
+renormalizable $c$, $B\ge1$ and $\delta>0$. Write $r=|P_k|$
+at a shielded time, so $r^2\le B|x-c|$ whenever $f_c^j(x)=0$
+for some $j\le k$.
+
+### Counting exceptional bands
+
+For any $L>1$ and $A>0$, call band $j$ exceptional if it contains
+even one shielded time $k$ for which there is an $n$ satisfying
+$$
+  2^{-j-1}<r\le 2^{-j},\qquad L^{|n-k|}r\le A,\qquad
+  \max(d_n/d_k,d_k/d_n)\ge1+\delta .
+$$
+If `Ample c` fails, [Lean proves](MandelbrotArea/RimReturnPlaneSeparatorScaleCount.lean)
+that there is an integer $g$ **independent of $L,A$ and $N$** such
+that for every fixed positive integer $N$, every sufficiently late
+interval of band indices $[m,Nm]$ contains at most $g$ exceptional
+bands. The starting threshold can depend on $L,A,N$.
+
+More precisely, if even one shielded return belongs to band $i$,
+then [every sufficiently late band](MandelbrotArea/RimReturnPlaneSeparatorOccupied.lean)
+$j$ with $i+g\le j\le Ni$ is free of exceptions. The shielding
+constant for band $i$ may be chosen separately, before $g$.
+
+Write $F(n)$ for the count of exceptional bands from $0$ through $2^n$.
+For any positive integer $D$, use $N=2^{Dg}$ to get
+$F(n+Dg)\le F(n)+g$ for all sufficiently large $n$.
+[Induction](MandelbrotArea/RimReturnPlaneSeparatorTally.lean) gives
+$D F(n)\le n+C_D$. Thus
+[`sparse`](MandelbrotArea/RimReturnPlaneSeparatorScaleSparse.lean) gives
+$$
+   \lim_{n\to\infty}\frac{F(n)}{n}=0 .
+$$
+A violation proves coverage. This counts bands among **all** dyadic
+scales. There may be very few bands containing shielded times.
+
+### The missing radii
+
+[Backward changes](#windows-at-every-shielded-return) are already
+excluded. A forward change gives an early preimage $y$ of zero at
+depth $i<n-k$ with $|y-c|\le C_0r^2$. For any $K$-shielded time $j$
+write $R=|P_j|$. If $R>KC_0r$, shielding forces $j<i$.
+For any fixed integer $N>0$, choose $u>1$ with $u^N<L$.
+Then $u^j R$ diverges at late $K$-shielded times if coverage fails,
+while $L^{n-k}r\le A$. Thus the
+[power estimate](MandelbrotArea/RimReturnPlaneSeparatorPowerSeparation.lean)
+and [`vacant`](MandelbrotArea/RimReturnPlaneSeparatorVacant.lean)
+give, for every fixed $M>0$,
+$$
+  R>KC_0r\quad\Longrightarrow\quad R^N>Mr
+$$
+simultaneously for all $K$-shielded times, once $k$ is large.
+[Use $M=2$](MandelbrotArea/RimReturnPlaneSeparatorBand.lean)
+for the band count.
+
+### Expansion at a single isolated record
+
+There is also a restriction at the early preimage itself. This part
+begins **without** assuming failure of coverage. Given $T\ge32$,
+[`drop_or_peak`](MandelbrotArea/RimReturnPlaneSeparatorDropPeak.lean)
+gives $U,\eta>0$ such that, for every shielded $k$ and $k<n\le2k$
+with $d_k\ge(1+\delta)d_n$, one of the following holds.
+
+* Some $m<n-k$ satisfies $|P_m|\le Ur$ and $D_{m+1}\ge\eta$.
+* There is a depth $0<i<n-k$ with a root $y$ of $f_c^i$ such that
+  all other roots $x$ through depth $i$ satisfy
+  $T^2|y-c|<|x-c|$. Moreover
+  $$
+  T^2|P_i|\le64,\quad D_{i+1}>T,\quad rD_i>T,\quad
+  |P_i|\le4C_0r^2D_i,\qquad
+  \frac{D_i}{|P_i|}>T\,\frac{D_j}{|P_j|}\quad(j<i).
+  $$
+
+In the absence of a comparable initial visit,
+[spacing forces coalescence](MandelbrotArea/RimReturnPlaneSeparatorEarlyBranch.lean)
+of all the roots at depths below $n-k$ near $c$. Take the first
+depth in this cluster. The [empty annulus theorem](RimReturn.md#from-a-hole-in-the-set-of-preimages-to-a-univalent-disk)
+gives [univalence](MandelbrotArea/RimReturnPlaneSeparatorFirstDisk.lean)
+on $B(c,2T^2C_0r^2)$. The quarter theorem on each earlier iterate
+and a growth estimate at the root give the
+[strict record](MandelbrotArea/RimReturnPlaneSeparatorPeak.lean).
+
+If coverage fails and $L^{n-k}r\le A$, the
+[initial visits](MandelbrotArea/RimReturnPlaneSeparatorRemote.lean)
+are excluded at every fixed multiple of the scale for large $k$.
+Consequently [`fast_peak`](MandelbrotArea/RimReturnPlaneSeparatorFastPeak.lean)
+gives arbitrarily late isolated records with $D_i>H L^i$ for any
+fixed $H>0$ along such drops. The exponential growth test therefore
+needs to be checked only at the isolated records `Peak c i T` for
+one fixed $T>0$. Existence of enough drops or exclusion of the
+isolated records remains open.
+
 ## Spacing of visits and forward control
 
 Write $P_i=f_c^i(c)$, $D_i=|(f_c^i)'(c)|$, $E_i=D_{i+1}$
