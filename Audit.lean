@@ -68,9 +68,9 @@ import MandelbrotArea.RescaleWeightedWindow
 import MandelbrotArea.RimReturnGapNearRegular
 import MandelbrotArea.RimReturnGapPowerArcWide
 import MandelbrotArea.RimReturnGapPowerDiaTest
-import MandelbrotArea.RimReturnPlaneBridgeCoverage
 import MandelbrotArea.RimReturnPlaneContinuationDensity
 import MandelbrotArea.RimReturnPlaneDuoImpossible
+import MandelbrotArea.RimReturnPlaneLagCoverage
 import MandelbrotArea.RimReturnPlaneSeparatorCoverage
 import MandelbrotArea.RimReturnPlaneSeparatorSparseCoverage
 import MandelbrotArea.RimReturnPlaneSeparatorStable
@@ -129,5 +129,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 6362 do throwError "Expected 6362 project modules, checked {found}"
+  unless found == 6403 do throwError "Expected 6403 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

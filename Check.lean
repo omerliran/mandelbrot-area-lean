@@ -12,6 +12,47 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneLagEnlarge
+import MandelbrotArea.RimReturnPlaneLagImage
+import MandelbrotArea.RimReturnPlaneLagCentered
+import MandelbrotArea.RimReturnPlaneLagPowers
+import MandelbrotArea.RimReturnPlaneLagAnnulus
+import MandelbrotArea.RimReturnPlaneLagStay
+import MandelbrotArea.RimReturnPlaneLagStable
+import MandelbrotArea.RimReturnPlaneLagStrict
+import MandelbrotArea.RimReturnPlaneLagBounded
+import MandelbrotArea.RimReturnPlaneLagFinite
+import MandelbrotArea.RimReturnPlaneLagEndpoint
+import MandelbrotArea.RimReturnPlaneLagCarry
+import MandelbrotArea.RimReturnPlaneLagObstruct
+import MandelbrotArea.RimReturnPlaneLagRotation
+import MandelbrotArea.RimReturnPlaneLagAffine
+import MandelbrotArea.RimReturnPlaneLagRescale
+import MandelbrotArea.RimReturnPlaneLagUniform
+import MandelbrotArea.RimReturnPlaneLagDirection
+import MandelbrotArea.RimReturnPlaneLagFlexible
+import MandelbrotArea.RimReturnPlaneLagActual
+import MandelbrotArea.RimReturnPlaneLagComplex
+import MandelbrotArea.RimReturnPlaneLagLeading
+import MandelbrotArea.RimReturnPlaneLagResonance
+import MandelbrotArea.RimReturnPlaneLagFamily
+import MandelbrotArea.RimReturnPlaneLagNonresonant
+import MandelbrotArea.RimReturnPlaneLagCharts
+import MandelbrotArea.RimReturnPlaneLagStrong
+import MandelbrotArea.RimReturnPlaneLagShort
+import MandelbrotArea.RimReturnPlaneLagIncompatible
+import MandelbrotArea.RimReturnPlaneLagTailored
+import MandelbrotArea.RimReturnPlaneLagBlocked
+import MandelbrotArea.RimReturnPlaneLagEarly
+import MandelbrotArea.RimReturnPlaneLagPrior
+import MandelbrotArea.RimReturnPlaneLagFactors
+import MandelbrotArea.RimReturnPlaneLagDichotomy
+import MandelbrotArea.RimReturnPlaneLagRoots
+import MandelbrotArea.RimReturnPlaneLagUniformCount
+import MandelbrotArea.RimReturnPlaneLagParabolic
+import MandelbrotArea.RimReturnPlaneLagAutomatic
+import MandelbrotArea.RimReturnPlaneLagNeighborhood
+import MandelbrotArea.RimReturnPlaneLagCoverage
 import MandelbrotArea.RimReturnPlaneBridgeCompact
 import MandelbrotArea.RimReturnPlaneBridgeMarks
 import MandelbrotArea.RimReturnPlaneBridgeIndependent
@@ -729,6 +770,76 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.one_more
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.enlarge
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.local_lift
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.return_image
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.initial_disk
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.advance
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.base
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.slope
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.powers
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.endpoint
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.annulus
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.stay
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.stable_power
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.strict
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.bounded_expansion
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.prefix_count
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.margin
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.initial_inj
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.upper_endpoint
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.step_branch
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.transfer_size
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.transmit
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.obstruct
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.affine_shift
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.near_affine
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.affine_limit
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.obstruct_zoom
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.balanced_error
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.affine_finite
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.direction_at
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.flexible
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.actual_cycle
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.complex_period
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.leading
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.chord
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.resonance
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.converge_disk
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.squeeze_pair
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.nonresonant
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.zoom_entire
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.zoom_point
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.zoom_pair
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.zoom_scale
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.zoom_test
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.last_square
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.strong_bound
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.short_bound
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.incompatible
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.tailored
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.blocked_at
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.early_floor
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.exit_ratio
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.exit_size
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.prior
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.factor
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.exit_limit
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.slope_limit
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.infinite_count
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.count_iff
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.infinite_order
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.neutral
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.classify
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.expanding_count
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.power_test
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.no_periodic_germ
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.parabolic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.shrink
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.automatic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.neighborhood
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.coverage
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.compact_cover
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Mark.post
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Mark.omit
@@ -3901,6 +4012,76 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.one_more
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.enlarge
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.local_lift
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.return_image
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.initial_disk
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.advance
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.base
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.slope
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.powers
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.endpoint
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.annulus
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.stay
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.stable_power
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.strict
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.bounded_expansion
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.prefix_count
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.margin
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.initial_inj
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.upper_endpoint
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.step_branch
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.transfer_size
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.transmit
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.obstruct
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.affine_shift
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.near_affine
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.affine_limit
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.obstruct_zoom
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.balanced_error
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.affine_finite
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.direction_at
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.flexible
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.actual_cycle
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.complex_period
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.leading
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.chord
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.resonance
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.converge_disk
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.squeeze_pair
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.nonresonant
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.zoom_entire
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.zoom_point
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.zoom_pair
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.zoom_scale
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.zoom_test
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.last_square
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.strong_bound
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.short_bound
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.incompatible
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.tailored
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.blocked_at
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.early_floor
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.exit_ratio
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.exit_size
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.prior
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.factor
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.exit_limit
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.slope_limit
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.infinite_count
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.count_iff
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.infinite_order
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.neutral
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.classify
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.expanding_count
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.power_test
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.no_periodic_germ
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.parabolic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.shrink
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.automatic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.neighborhood
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.ExpansionGap.coverage
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.compact_cover
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Mark.post
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Mark.omit

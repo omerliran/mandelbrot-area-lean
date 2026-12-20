@@ -5449,6 +5449,120 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Expanding and parabolic collisions
+
+Let $c$ satisfy `InfiniteReturns`. Write $f(z)=z^2+c$,
+$P_i=f^i(c)$, $D_i=(f^i)'(c)$, $E_i=|D_{i+1}|$, $u=P_k$ and $X_l=P_l/u$.
+Fix $B,T\ge1$ and $\eta>0$. Consider shielded times $k$,
+meaning $|u|^2\le B|z-c|$ whenever $f^a(z)=0$ for some $a\le k$.
+A strong pair consists of $i<j\le k$ with $|X_i|,|X_j|\le T$
+and $E_i\ge\eta$. In a collision $|X_j-X_i|\to0$.
+
+### The two alternatives
+
+Along any ultrafilter of strong collisions the ratios $D_j/D_i$
+and $D_{j+1}/D_{i+1}$ have the same finite limit $\mu$.
+[Lean proves the dichotomy](MandelbrotArea/RimReturnPlaneLagRoots.lean)
+without a hypothesis on parameter motion or failure of coverage.
+
+* If $|\mu|>1$, there are fixed $R>0$ and $N$ such that eventually
+  at most $N$ of the $X_l$ through **all of $k$** lie within $R$
+  of $X_i$.
+* Otherwise $\mu$ is a root of unity. For every fixed $R>0$ the
+  number of visits within $R$ of $X_i$ through **$i$ alone** tends
+  to infinity. The limiting germ $G$ of
+  $(f^{j-i}(P_i+uz)-P_i)/u$ fixes zero and has derivative $\mu$.
+  Whenever $\mu^q=1$, $q>0$, its $q$-th iterate has a
+  [nonzero higher term](MandelbrotArea/RimReturnPlaneLagParabolic.lean),
+  $G^q(z)-z=z^{m+1}H(z)$ near zero with $m>0$ and $H(0)\ne0$.
+
+There is also a [finite version](MandelbrotArea/RimReturnPlaneLagUniformCount.lean).
+For any positive tolerances $e(m)$ there are $\delta>0$ and $N$
+such that if $|X_j-X_i|\le\delta$ and $|D_j/D_i|\le1+\delta$,
+then $|(D_j/D_i)^m-1|<e(m)$ for some $1\le m\le N$.
+The tolerances can decrease arbitrarily fast. The theorem does
+not provide a single bound on the order independent of them.
+
+### A coverage test with no visit count
+
+Fix also $A>1$. For each $\theta>0$ suppose there is $R>0$
+such that, for every $\varepsilon>0$, some strong pair as above
+has $|X_j-X_i|\le\varepsilon$, $|D_j|\ge A|D_i|$, and the
+following property. For all $l<n\le j$ satisfying
+$$
+ |X_l-X_i|, |X_n-X_i|\le R,\qquad
+ E_l,E_n\ge\theta,\qquad |D_n|\ge(1+\theta)|D_l|,
+$$
+require
+$$
+ |V_l-V_n|\le\varepsilon\max(|L_l|,|L_n|),\qquad
+ V_l=P_l'/P_l,\quad L_l=(D_lP_l)'/(D_lP_l)
+$$
+where the last two derivatives are in the parameter.
+
+Then [coverage holds](MandelbrotArea/RimReturnPlaneLagCoverage.lean).
+Indeed, there is a [uniform neighborhood](MandelbrotArea/RimReturnPlaneLagNeighborhood.lean)
+of every sufficiently accurate expanding pair containing only boundedly
+many visits. All visits in it are strong and every two are uniformly
+expanding in time order. The [scale tends to zero](MandelbrotArea/RimReturnPlaneLagAutomatic.lean)
+automatically. This gives the hypotheses of the
+[earlier criterion](#coverage-from-slow-collisions-alone).
+It remains open whether such pairs with the velocity condition
+occur at every infinitely renormalizable parameter.
+
+### Why isolated neutral collisions are impossible
+
+For every fixed $m$, the $m$-fold return based at $P_i$ has
+[limiting displacement zero and derivative $\mu^m$](MandelbrotArea/RimReturnPlaneLagPowers.lean)
+in the rescaled coordinate. Suppose $|\mu|=1$ and the limiting
+position is isolated among the limiting normalized posts. Extra
+clearance for each fixed $m$ gives an inverse on a disk of radius
+$d_m|u|$ about the endpoint. The [annulus](MandelbrotArea/RimReturnPlaneLagAnnulus.lean)
+between that disk and a disk of fixed relative radius contains no
+critical values of the iterate, eventually for that $m$.
+[Extension by square roots](MandelbrotArea/RimReturnPlaneLagEnlarge.lean)
+and the quarter theorem thus give a [single stability radius](MandelbrotArea/RimReturnPlaneLagStable.lean)
+valid for each fixed power. This contradicts
+[instability](MandelbrotArea/RimReturnPlaneLagStrict.lean).
+A [fixed count through $i$](MandelbrotArea/RimReturnPlaneLagFinite.lean)
+suffices for a uniform expansion gap, as does a fixed fractional
+margin in time after a strong $i$.
+
+### Why accumulation forces a root of unity
+
+At $L$ a fixed multiple of $|u|$, work after one squaring, so
+$n=i+1$ and $L^2\le |P_n-c|\le C L^2$. A [later strong visit](MandelbrotArea/RimReturnPlaneLagObstruct.lean)
+of this kind with $|D_n|\ge\eta$ excludes an approximate identity
+for **any** earlier $m\le n$ on the disk about $P_m$ of radius
+$|D_m|L^2/1024$, measured in units of $|D_m|L^2$. The time of
+the approximate identity can be any positive integer through $k+1$.
+A univalent branch [transfers the estimate forward](MandelbrotArea/RimReturnPlaneLagCarry.lean)
+to the original scale at $P_n$.
+
+Consequently an earlier weak visit with a short balanced return
+has a rescaled affine limit which must be a nonzero translation.
+For any rotation about a finite point, some power is uniformly close
+to the identity on a bounded disk. This gives the [complex derivative
+estimate](MandelbrotArea/RimReturnPlaneLagDirection.lean) without
+a guided chart. In particular, [repelling periodic points](MandelbrotArea/RimReturnPlaneLagComplex.lean)
+near sufficiently weak earlier visits have a choice of short return
+with multiplier close to $1$ in the complex plane.
+
+If the first position has arbitrarily many nearby earlier visits,
+some of them must be arbitrarily weak. The [descent on a finite
+list of periods](MandelbrotArea/RimReturnPlaneLagTailored.lean)
+permits the accuracy and the time cost to depend on the resulting
+inverse radius. The resulting short return and the original lag
+commute in a common chart. In the limiting argument the short return
+is tangent to the identity and is nontrivial on this chart. Comparing
+the [first nonzero term of its displacement](MandelbrotArea/RimReturnPlaneLagResonance.lean)
+with the two orders of composition forces $\mu^m=1$ for some $m>0$.
+The [uniform obstruction](MandelbrotArea/RimReturnPlaneLagNonresonant.lean)
+works with moving test points. It gives a [positive derivative
+floor](MandelbrotArea/RimReturnPlaneLagEarly.lean) near every
+prescribed nonzero multiplier of infinite order, hence the
+[local count](MandelbrotArea/RimReturnPlaneLagPrior.lean).
+
 ## Coverage from slow collisions alone
 
 [Bridge.coverage](MandelbrotArea/RimReturnPlaneBridgeCoverage.lean)
