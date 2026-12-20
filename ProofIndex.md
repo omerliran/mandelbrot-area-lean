@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 29,020 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,501 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 29,069 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,514 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1164,8 +1164,21 @@ These 29,020 theorem names come from the Lean environment used by [Audit.lean](A
 * [ParityCancellation](MandelbrotArea/ParityCancellation.lean) **`MandelbrotArea.AlternatingZeta.`** `absolute` `amount.eq_1` `lower` `nonnegative` `parity` `scale.eq_1` `sieve` `upper`
 * [ParitySlices](MandelbrotArea/ParitySlices.lean) **`MandelbrotArea.AlternatingZeta.`** `even_half` `oddPart.eq_1` `odd_half` `odd_squares` `stripe.eq_1` `stripe_sum`
 * [PartialFractions](MandelbrotArea/PartialFractions.lean) `AddGroupSeminorm.mk.congr_simp` `MandelbrotArea.Periods.Susceptibility.Parts.eqn` `MandelbrotArea.Periods.Susceptibility.Parts.far` `MandelbrotArea.Periods.Susceptibility.Parts.local_analytic` `MandelbrotArea.Periods.Susceptibility.Parts.off` `MandelbrotArea.Periods.Susceptibility.Parts.polar_sum` `MandelbrotArea.Periods.Susceptibility.Parts.reconstruction` `MandelbrotArea.Periods.Susceptibility.Parts.sum_residues`
+* [PassageBands](MandelbrotArea/PassageBands.lean) **`MandelbrotArea.Passage.`** `budget` `harmonic` `increasing` `start.eq_1` `trade`
 * [PassageCenter](MandelbrotArea/PassageCenter.lean) **`MandelbrotArea.Periods.Renorm.Landing.Tube.`** `center` `horizontal` `margin` `upright` `variation`
+* [PassageChange](MandelbrotArea/PassageChange.lean) **`MandelbrotArea.Passage.`** `cut.eq_1` `decrease` `inverse_error` `remainder`
+* [PassageDamped](MandelbrotArea/PassageDamped.lean) **`MandelbrotArea.Passage.`** `damped` `gap` `gap_frequently` `half`
+* [PassageExceeds](MandelbrotArea/PassageExceeds.lean) **`MandelbrotArea.Passage.`** `exceeds` `numerical` `scale`
+* [PassageLaurent](MandelbrotArea/PassageLaurent.lean) **`MandelbrotArea.Passage.`** `change.eq_1` `change_sum` `laurent` `short_part`
+* [PassageLog](MandelbrotArea/PassageLog.lean) **`MandelbrotArea.Passage.`** `caratheodory` `magnitude`
+* [PassageMap](MandelbrotArea/PassageMap.lean) **`MandelbrotArea.Passage.`** `approach` `avoids` `exterior` `param.eq_1` `pole.eq_1` `pole_bound` `pole_id`
+* [PassageProgression](MandelbrotArea/PassageProgression.lean) **`MandelbrotArea.Passage.`** `area_upper` `factor_difference` `frequent` `improve` `progression`
+* [PassageRadius](MandelbrotArea/PassageRadius.lean) **`MandelbrotArea.Passage.`** `cut_mem` `jump` `lower`
 * [PassageScales](MandelbrotArea/PassageScales.lean) **`MandelbrotArea.Periods.Renorm.Landing.`** `Passage.tube` `Tube.back` `Tube.cross` `Tube.defect` `Tube.gap` `Tube.height` `Tube.radius` `Tube.safe` `Tube.small` `Tube.thin` `Tube.vertical`
+* [PassageSquares](MandelbrotArea/PassageSquares.lean) **`MandelbrotArea.Passage.`** `all_partial` `power_cost` `series_bound` `small`
+* [PassageStrip](MandelbrotArea/PassageStrip.lean) **`MandelbrotArea.Passage.`** `contact` `contact_in` `strip`
+* [PassageTest](MandelbrotArea/PassageTest.lean) **`MandelbrotArea.Passage.`** `radial_test`
+* [PassageThird](MandelbrotArea/PassageThird.lean) **`MandelbrotArea.Passage.`** `block.eq_1` `log_block` `no_cubic_decay` `third_moment`
 * [PassageVertical](MandelbrotArea/PassageVertical.lean) **`MandelbrotArea.Periods.Renorm.Landing.Tube.`** `phase_slope` `quadratic` `slope_estimate` `speed`
 * [PassageWindow](MandelbrotArea/PassageWindow.lean) **`MandelbrotArea.Periods.Renorm.Landing.`** `Prepared.box` `Prepared.close` `Prepared.diagonal` `Prepared.gap_scale` `Prepared.inside` `Prepared.near` `Prepared.param_dist` `Prepared.param_scale` `Prepared.parameter` `Prepared.period` `Prepared.phase` `Prepared.phase_scale` `Prepared.rate` `Prepared.shift` `Prepared.target` `Prepared.toTube` `Tube.prepare`
 * [PathCoverage](MandelbrotArea/PathCoverage.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Route.`** `path_coverage` `path_estimate` `tube_coverage` `tube_estimate`

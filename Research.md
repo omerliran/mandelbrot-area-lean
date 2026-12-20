@@ -52,6 +52,51 @@ $$
 At $s=k\log 2$ we have $1-x^n\ge 1/2$ for $n>2^k$. It follows that
 $s^6 g(s)$ does not tend to zero. This is `slow_gap`.
 
+### The contact at minus three quarters
+
+Write $B(k)=\sum_{2^k<n\le 2^{2k}}w_n$. Lean proves the following
+[finite block estimate](MandelbrotArea/PassageProgression.lean).
+Starting from **any** integer $k_0\ge16$, infinitely many of the
+exponents $k=2^j k_0$ satisfy
+$$
+ k^3 B(k)>10^{-6}.
+$$
+In particular the [third logarithmic moment](MandelbrotArea/PassageThird.lean)
+$\sum_n(\log n)^3 w_n$ diverges. For those same indices,
+[the endpoint gap](MandelbrotArea/PassageDamped.lean) satisfies
+$F(1)-F(1-2^{-k})>1/(2\cdot10^6 k^3)$. These statements concern
+subsequences. Ray's sixth power estimate above holds at every sufficiently
+large index.
+
+Here is how exterior geometry enters.
+
+1. Let $p=-3/4$. The period-one and period-two components meet there.
+   The two [disk constraints](MandelbrotArea/PassageStrip.lean) give
+   $|\operatorname{Re}(c-p)^{-1}|\le2$ for $c\notin M$.
+   Put $\psi(z)=z^{-1}+\sum b_n z^n$ on the punctured unit disk.
+   Applying Schwarz's lemma to exponentials of $i/(\psi-p)$ gives
+   [a displacement](MandelbrotArea/PassageRadius.lean) of at least
+   $1/(40k)$ between $\psi(z)$ and $\psi((1-4^{-2k})z)$ for some
+   $1/2\le |z|<1$.
+2. Suppose that every block in a doubling progression falls at or
+   below the stated threshold. A [harmonic sum](MandelbrotArea/PassageBands.lean)
+   of at most $k$ on one block bounds the sum of $|b_n|$ over the
+   block by $1/(1000k)$. [Adding along the progression](MandelbrotArea/PassageSquares.lean)
+   bounds the entire tail in absolute value by $2/(1000k)$.
+3. The [first terms](MandelbrotArea/PassageLaurent.lean) and the pole
+   contribute at most $6/4^k$ to the displacement. This gives
+   [a contradiction](MandelbrotArea/PassageExceeds.lean) for $k\ge16$.
+   The argument applies again after any finite number of doublings.
+
+With $A(N)=1-\sum_{n<N} w_n$, the same exponents satisfy
+$$
+ |H|\le |M| < \pi\left(A(2^k+1)-\frac{1}{10^6 k^3}\right).
+$$
+[This necessary test](MandelbrotArea/PassageTest.lean) applies to
+every proposed value $-2|H|$ of the unweighted radial sum. It uses
+only $H\subset M$ and leaves both numerical candidates open. The
+block theorem does not locate the first successful exponent.
+
 ### What an equation would force
 
 1. [Damped.lean](MandelbrotArea/Damped.lean) sets $v_0=g$ and

@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PassageTest
 import MandelbrotArea.RimReturnPlaneContinuationDensity
 import MandelbrotArea.RimReturnPlaneSurvivorDichotomy
 import MandelbrotArea.RimReturnPlaneDeliveryCoverage
@@ -245,6 +246,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Passage.contact
+#check Passage.strip
+#check Passage.jump
+#check Passage.laurent
+#check Passage.progression
+#check Passage.factor_difference
+#check Passage.area_upper
+#check Passage.gap_frequently
+#check Passage.no_cubic_decay
+#check Passage.third_moment
+#check Passage.radial_test
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.forward
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.opposite
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.transfer
@@ -1871,6 +1883,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Passage.contact
+#print axioms Passage.strip
+#print axioms Passage.jump
+#print axioms Passage.laurent
+#print axioms Passage.progression
+#print axioms Passage.factor_difference
+#print axioms Passage.area_upper
+#print axioms Passage.gap_frequently
+#print axioms Passage.no_cubic_decay
+#print axioms Passage.third_moment
+#print axioms Passage.radial_test
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.forward
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.opposite
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Continuation.transfer
