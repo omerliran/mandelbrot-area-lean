@@ -12,6 +12,31 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryRootFloorReciprocalLoss
+import MandelbrotArea.SurgeryRootFloorWindowExpansion
+import MandelbrotArea.SurgeryRootFloorRecordInterval
+import MandelbrotArea.SurgeryRootFloorRecordCharge
+import MandelbrotArea.SurgeryRootFloorFreeSpeed
+import MandelbrotArea.SurgeryRootFloorFreeDerivative
+import MandelbrotArea.SurgeryRootFloorDerivativePeak
+import MandelbrotArea.SurgeryRootFloorHarnackInterval
+import MandelbrotArea.SurgeryRootFloorPowerInterval
+import MandelbrotArea.SurgeryRootFloorWideInterval
+import MandelbrotArea.SurgeryRootFloorForwardDeficit
+import MandelbrotArea.SurgeryRootFloorForwardWindow
+import MandelbrotArea.SurgeryRootFloorTimeWindow
+import MandelbrotArea.SurgeryRootFloorPowerCharge
+import MandelbrotArea.SurgeryRootFloorLargeCharge
+import MandelbrotArea.SurgeryRootFloorCollar
+import MandelbrotArea.SurgeryRootFloorCollarSuffix
+import MandelbrotArea.SurgeryRootFloorCollarSpeed
+import MandelbrotArea.SurgeryRootFloorCollarPeak
+import MandelbrotArea.SurgeryRootFloorCollarSeparation
+import MandelbrotArea.SurgeryRootFloorCollarGuard
+import MandelbrotArea.SurgeryRootFloorCollarWalk
+import MandelbrotArea.SurgeryRootFloorCollarReturn
+import MandelbrotArea.SurgeryRootFloorCollarScale
+import MandelbrotArea.SurgeryRootFloorFixedDrop
 import MandelbrotArea.SurgeryRootFloorWideSpeed
 import MandelbrotArea.SurgeryRootFloorWideProducts
 import MandelbrotArea.SurgeryRootFloorWideSeparation
@@ -386,6 +411,55 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.RootFloor.expansion_nonneg
+#check Periods.Surgery.RootFloor.expansion_next
+#check Periods.Surgery.RootFloor.step_distance
+#check Periods.Surgery.RootFloor.reciprocal_step
+#check Periods.Surgery.RootFloor.loss_step
+#check Periods.Surgery.RootFloor.loss_interval
+#check Periods.Surgery.RootFloor.loss_to_root
+#check Periods.Surgery.RootFloor.cost_to_root
+#check Periods.Surgery.RootFloor.record_interval
+#check Periods.Surgery.RootFloor.relative_expansion
+#check Periods.Surgery.RootFloor.record_charge
+#check Periods.Surgery.RootFloor.free_speed
+#check Periods.Surgery.RootFloor.free_derivative
+#check Periods.Surgery.RootFloor.root_peak
+#check Periods.Surgery.RootFloor.harnack_ratio
+#check Periods.Surgery.RootFloor.free_interval
+#check Periods.Surgery.RootFloor.expansion_pos
+#check Periods.Surgery.RootFloor.power_interval
+#check Periods.Surgery.RootFloor.through_start
+#check Periods.Surgery.RootFloor.wide_interval
+#check Periods.Surgery.RootFloor.first_step
+#check Periods.Surgery.RootFloor.forward_first
+#check Periods.Surgery.RootFloor.forward_pos
+#check Periods.Surgery.RootFloor.forward_mono
+#check Periods.Surgery.RootFloor.relative_forward
+#check Periods.Surgery.RootFloor.forward_deficit
+#check Periods.Surgery.RootFloor.forward_window
+#check Periods.Surgery.RootFloor.time_window
+#check Periods.Surgery.RootFloor.power_charge
+#check Periods.Surgery.RootFloor.large_charge
+#check Periods.Surgery.RootFloor.Collar.one
+#check Periods.Surgery.RootFloor.Collar.clear
+#check Periods.Surgery.RootFloor.Collar.strict
+#check Periods.Surgery.RootFloor.Collar.lower
+#check Periods.Surgery.RootFloor.Collar.core
+#check Periods.Surgery.RootFloor.Collar.suffix
+#check Periods.Surgery.RootFloor.collar_tail
+#check Periods.Surgery.RootFloor.collar_speed
+#check Periods.Surgery.RootFloor.collar_failure
+#check Periods.Surgery.RootFloor.collar_window
+#check Periods.Surgery.RootFloor.collar_separation
+#check Periods.Surgery.RootFloor.collar_guard
+#check Periods.Surgery.RootFloor.balance_walk
+#check Periods.Surgery.RootFloor.guard_derivative
+#check Periods.Surgery.RootFloor.collar_derivative
+#check Periods.Surgery.RootFloor.collar_return
+#check Periods.Surgery.RootFloor.collar_scale
+#check Periods.Surgery.RootFloor.fixed_drop
+#check Periods.Surgery.RootFloor.fixed_floor
 #check Periods.Surgery.RootFloor.wide_speed
 #check Periods.Surgery.RootFloor.wide_products
 #check Periods.Surgery.RootFloor.wide_failure
@@ -2662,6 +2736,55 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.RootFloor.expansion_nonneg
+#print axioms Periods.Surgery.RootFloor.expansion_next
+#print axioms Periods.Surgery.RootFloor.step_distance
+#print axioms Periods.Surgery.RootFloor.reciprocal_step
+#print axioms Periods.Surgery.RootFloor.loss_step
+#print axioms Periods.Surgery.RootFloor.loss_interval
+#print axioms Periods.Surgery.RootFloor.loss_to_root
+#print axioms Periods.Surgery.RootFloor.cost_to_root
+#print axioms Periods.Surgery.RootFloor.record_interval
+#print axioms Periods.Surgery.RootFloor.relative_expansion
+#print axioms Periods.Surgery.RootFloor.record_charge
+#print axioms Periods.Surgery.RootFloor.free_speed
+#print axioms Periods.Surgery.RootFloor.free_derivative
+#print axioms Periods.Surgery.RootFloor.root_peak
+#print axioms Periods.Surgery.RootFloor.harnack_ratio
+#print axioms Periods.Surgery.RootFloor.free_interval
+#print axioms Periods.Surgery.RootFloor.expansion_pos
+#print axioms Periods.Surgery.RootFloor.power_interval
+#print axioms Periods.Surgery.RootFloor.through_start
+#print axioms Periods.Surgery.RootFloor.wide_interval
+#print axioms Periods.Surgery.RootFloor.first_step
+#print axioms Periods.Surgery.RootFloor.forward_first
+#print axioms Periods.Surgery.RootFloor.forward_pos
+#print axioms Periods.Surgery.RootFloor.forward_mono
+#print axioms Periods.Surgery.RootFloor.relative_forward
+#print axioms Periods.Surgery.RootFloor.forward_deficit
+#print axioms Periods.Surgery.RootFloor.forward_window
+#print axioms Periods.Surgery.RootFloor.time_window
+#print axioms Periods.Surgery.RootFloor.power_charge
+#print axioms Periods.Surgery.RootFloor.large_charge
+#print axioms Periods.Surgery.RootFloor.Collar.one
+#print axioms Periods.Surgery.RootFloor.Collar.clear
+#print axioms Periods.Surgery.RootFloor.Collar.strict
+#print axioms Periods.Surgery.RootFloor.Collar.lower
+#print axioms Periods.Surgery.RootFloor.Collar.core
+#print axioms Periods.Surgery.RootFloor.Collar.suffix
+#print axioms Periods.Surgery.RootFloor.collar_tail
+#print axioms Periods.Surgery.RootFloor.collar_speed
+#print axioms Periods.Surgery.RootFloor.collar_failure
+#print axioms Periods.Surgery.RootFloor.collar_window
+#print axioms Periods.Surgery.RootFloor.collar_separation
+#print axioms Periods.Surgery.RootFloor.collar_guard
+#print axioms Periods.Surgery.RootFloor.balance_walk
+#print axioms Periods.Surgery.RootFloor.guard_derivative
+#print axioms Periods.Surgery.RootFloor.collar_derivative
+#print axioms Periods.Surgery.RootFloor.collar_return
+#print axioms Periods.Surgery.RootFloor.collar_scale
+#print axioms Periods.Surgery.RootFloor.fixed_drop
+#print axioms Periods.Surgery.RootFloor.fixed_floor
 #print axioms Periods.Surgery.RootFloor.wide_speed
 #print axioms Periods.Surgery.RootFloor.wide_products
 #print axioms Periods.Surgery.RootFloor.wide_failure

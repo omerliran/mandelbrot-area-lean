@@ -5449,6 +5449,101 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Fixed and cumulative drops
+
+Let $f(z)=z^2+c$, $P_i=f^i(c)$, $D_i=(f^i)'(c)$, $E_i=|D_{i+1}|$
+and $\rho_i=\min\{|x-c|:f^j(x)=0,\ 0\le j\le i\}$. Here $c$ lies
+outside the attracting locus. The distances are in the dynamical plane.
+
+### One step
+
+For **every** $\eta>0$ there is a constant $a_\eta>0$ such that
+$$
+ \rho_{n-1}\ge (1+\eta)\rho_n\quad\Longrightarrow\quad E_n\ge a_\eta.
+$$
+If also $E_n\le K$, $K\ge1$, there is a constant $B=B(K,\eta)$ with
+$$
+ |P_n|^2\le B E_n\rho_n .
+$$
+Both [theorems](MandelbrotArea/SurgeryRootFloorFixedDrop.lean)
+omit the weighted record assumption from the earlier fixed-drop test.
+The second gives shielding with constant $BK$. A [larger drop](#unconditional-return-estimate)
+gives sharper constants and injectivity on an enlarged disk.
+
+The proof works on a disk that extends through the nearest terminal root.
+The gap to earlier roots gives [lower bounds](MandelbrotArea/SurgeryRootFloorCollar.lean)
+on the earlier iterates. A [logarithmic derivative estimate](MandelbrotArea/SurgeryRootFloorCollarSpeed.lean)
+then converts a peak anywhere on a slightly smaller disk into a large
+derivative at $c$. A close pair of terminal roots would give just such
+a peak. [Shortening at the peak](MandelbrotArea/SurgeryRootFloorCollarPeak.lean)
+contradicts the last-iterate estimate. The [spacing](MandelbrotArea/SurgeryRootFloorCollarSeparation.lean)
+bounds the number of roots. [Subdividing paths](MandelbrotArea/SurgeryRootFloorCollarWalk.lean)
+from a single root controls the variation of the terminal derivative.
+[Integration along a radius](MandelbrotArea/SurgeryRootFloorCollarReturn.lean)
+gives the return estimate. Combining it with
+$\rho_n\le \mathrm{scaleCost}\,|P_n|^2$ gives the derivative floor.
+
+### An arbitrary interval
+
+Here take $c$ in the Mandelbrot set outside the attracting locus.
+Let $0<m\le n$, $d>0$, $T>1$ and suppose
+$$
+ \rho_{m-1}\ge 4Td,\qquad \rho_n\le d .
+$$
+There are universal $B,C\ge1$ with
+$$
+ \boxed{\displaystyle
+ \sum_{i=m}^n E_i\ \ge\
+ \frac1B\left(\frac{Td}{C(m+1)^3}\right)^{2/(T+1)} .}
+$$
+Lean proves the [logarithmic form](MandelbrotArea/SurgeryRootFloorTimeWindow.lean).
+Neither an individual step of prescribed size nor an assumption
+on the derivatives is required. In particular, if
+$2\log(C(m+1)^3/(Td))\le T+1$, the sum is
+[at least $1/(eB)$](MandelbrotArea/SurgeryRootFloorLargeCharge.lean).
+
+For a second version let $d=\rho_n<\rho_{n-1}$, choose any integer
+$N\ge2$, and suppose $\rho_{m-1}\ge 2Nd$. The parameter need only lie
+outside the attracting locus. The [power estimate](MandelbrotArea/SurgeryRootFloorPowerCharge.lean)
+gives
+$$
+ d\,\frac{|D_m|}{|P_m|}\le A_N\left(\sum_{i=m}^n E_i\right)^N .
+$$
+If $m$ is a weighted record with fixed constant $K$, then even
+$\rho_{m-1}\ge(1+\eta)\rho_n$ gives
+[$\sum_{i=m}^n E_i\ge a(K,\eta)>0$](MandelbrotArea/SurgeryRootFloorRecordCharge.lean).
+No drop at $n$ itself is needed in this last version.
+
+### Why a sum occurs
+
+Take a nearest preimage $z$ of depth $j\in[m,n]$ and write
+$U_i=|f^i(z)-P_i|/|D_i|$ for $m\le i\le j$. The quadratic identity
+implies $U_{i+1}\le U_i(1+U_i|D_i|/(2|P_i|))$. Hence
+$1/U_i-1/U_{i+1}\le |D_i|/(2|P_i|)$. Since $f^j(z)=0$,
+[summing](MandelbrotArea/SurgeryRootFloorWindowExpansion.lean) yields
+$$
+ \frac1{U_m}\le\frac{|D_j|}{|P_j|}
+                 +\frac12\sum_{i=m}^{j-1}\frac{|D_i|}{|P_i|}.
+$$
+
+At a weighted record the [disk estimate](MandelbrotArea/SurgeryRootFloorRecordDisk.lean)
+directly gives $U_m\le C|z-c|$. For the general interval it suffices
+to handle small $E_m$, since otherwise the sum already has a lower bound.
+The one-step result then excludes roots through $m$ in the disk of
+radius $2Td$. On the disk of radius $Td$,
+$|(f^m)'|\le C|P_m|/(Td)$ by the
+[logarithmic speed bound](MandelbrotArea/SurgeryRootFloorFreeDerivative.lean).
+The derivative has no zeros there. Applying
+[Harnack's inequality](MandelbrotArea/SurgeryRootFloorHarnackInterval.lean)
+to its logarithmic deficit between $c$ and a point of maximum derivative
+on the closed disk of radius $|z-c|$ bounds $U_m$. The ratio of the two
+radii explains the exponent in the interval bound. The conversion uses
+$|D_m|\ge (m+1)^{-3}$ and $|P_m|\le2$.
+
+These estimates do not bound the sum of the **reciprocal** derivatives
+that enters coverage, or guarantee that sufficiently many drops occur
+at weighted records.
+
 ## A drop in distance to preimages
 
 Take $c$ outside the attracting locus, $f(z)=z^2+c$, $P_i=f^i(c)$,
