@@ -5449,6 +5449,46 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## A sharp derivative test for expanding revisits
+
+Continue with the [strong revisits](#rigidity-at-every-strong-revisit)
+and notation below. There is no condition on the limiting modulus
+of the phase derivative $\Lambda_k$. If coverage fails,
+[the analytic limit](MandelbrotArea/RimReturnPlaneMotionExterior.lean)
+$G$ of $\Lambda_k$ has $|G(z)|\ge 1$ for all $|z|<1$.
+In particular [the two limits](MandelbrotArea/RimReturnPlaneMotionLimitRate.lean)
+
+$$
+u=\lim |\Lambda_k(0)|,\qquad
+v=\lim d_k\left|\frac{E'_j(c)}{E_j(c)}-\frac{E'_i(c)}{E_i(c)}\right|
+$$
+
+exist along the ultrafilter and obey $1\le u$ and $v\le 2\log u$.
+Consequently [a frequent excess](MandelbrotArea/RimReturnPlaneMotionRateGap.lean)
+of the second quantity over $2\log|\Lambda_k(0)|$ by any fixed
+positive amount proves coverage. The constant two is the
+Carathéodory bound for exterior-valued analytic functions. Whether
+it is attained by these particular limits is unknown.
+
+Here is how the proof extends the neutral result.
+
+1. Work on any closed subdisk of radius less than one. Use
+   [the extra time](MandelbrotArea/RimReturnPlaneMotionExtra.lean)
+   before reaching a closer center to get
+   [nearby preimages of zero](MandelbrotArea/RimReturnPlaneMotionDeepZero.lean)
+   throughout this subdisk. The number of passes can depend on the
+   subdisk and accuracy.
+2. A [uniform bound on the phase maps](MandelbrotArea/RimReturnPlaneMotionBroad.lean)
+   near one makes the trapping argument work on each of these
+   subdisks, giving the exterior constraint.
+3. Apply [Carathéodory's inequality](MandelbrotArea/RimReturnPlaneMotionExteriorRate.lean)
+   at zero. The visit ratio tends to one, so the analytic limit
+   of $E_j/E_i$ is $G$ as well. Passing to the derivative gives
+   $v=|G'(0)/G(0)|$.
+
+This test can detect expanding revisits even when the two orbit values
+move together. It does not establish the existence of such a violation.
+
 ## Rigidity of neutral return derivatives
 
 Use the [strong close revisits](#rigidity-at-every-strong-revisit)

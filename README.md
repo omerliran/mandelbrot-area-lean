@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[A sharp derivative test for expanding revisits](Surgery.md#a-sharp-derivative-test-for-expanding-revisits). Under failure of coverage, the limiting phase derivative has modulus at least one throughout the normalized disk. Lean bounds the limiting difference of the scaled logarithmic derivatives by twice the log of the expansion factor.
+
 [Rigidity of neutral return derivatives](Surgery.md#rigidity-of-neutral-return-derivatives). If the phase derivative approaches modulus one at the base parameter and coverage fails, Lean proves that the limiting derivative is constant across the full normalized disk. A second test uses the logarithmic derivatives of the dynamical derivative products.
 
 [Rigidity at every strong revisit](Surgery.md#rigidity-at-every-strong-revisit). Lean removes the expansion hypothesis. Failure of coverage forces both locally uniform convergence of the visit ratio to one and stability of nearest-center distances through any fixed multiple of the remaining return time. Flat revisits and the existence of strong close revisits remain open.

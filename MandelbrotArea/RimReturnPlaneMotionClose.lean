@@ -89,26 +89,25 @@ namespace Revisit
 
 open Rescaling Rescaling.Span Schottky
 variable {D H : ℝ} {Y Z : ℂ → ℂ}
-/-- Relative closeness propagates across a fixed half disk whenever
-there is no meeting. The accuracy at the center can be chosen after
-the desired accuracy on the half disk. -/
-public theorem keep_close (p : 0 < ε) :
-    ∃ d : ℝ, 0 < d ∧ ∀ {c : ℂ} {R : ℝ} {m i : ℕ} {Z : ℂ → ℂ},
-      0 < R → 0 < m → Pull c R m Z →
+
+/-- A configurable inner disk for a pair of disjoint graphs. -/
+public theorem keep_close_core (H : ℝ) (p : 0 < ε) :
+    ∃ d : ℝ, 0 < d ∧ ∀ {c : ℂ} {R r D : ℝ} {m i : ℕ} {Z : ℂ → ℂ},
+      Punctures.Core c R r D H → 0 ≤ r → 0 < m → Pull c R m Z →
       (∀ a ∈ ball c R, critical i a ≠ 0) →
       (∀ a ∈ ball c R, critical i a ≠ Z a) →
       dist (Z c) (critical i c) ≤ d*‖critical i c‖ →
-      ∀ a ∈ closedBall c (R/2), dist (Z a / critical i a) 1 ≤ ε := by
+      ∀ a ∈ closedBall c r, dist (Z a / critical i a) 1 ≤ ε := by
   let K := max 1 (1/ε)
   have k : 1 ≤ K := le_max_left ..
-  let A := Punctures.cost 2 K
-  have P := one_pos.trans_le (Punctures.cost_one k 2)
+  let A := Punctures.cost H K
+  have P := one_pos.trans_le (Punctures.cost_one k H)
   refine ⟨1/A/2,by unfold A; positivity,?_⟩
-  intro c R m i Z y j W z t e a g
-  have Q : Punctures.Core c R (R/2) (R/2) 2 := ⟨half_pos y,by linarith,by linarith⟩
+  intro c R r D m i Z Q y j W z t e a g
+  have h : 0 < R := by linarith only [Q.pos,Q.room,y]
   have U : AnalyticOnNhd ℂ (critical i) (ball c R) :=
     fun a _ ↦ (critical_entire i).analyticAt a
-  have V := Rescaling.carry Q g (mem_closedBall_self (half_pos y).le) k U
+  have V := Rescaling.carry Q g (mem_closedBall_self y) k U
     (U.fun_sub W.ana) z (fun a b ↦ sub_ne_zero.mpr (t a b)) (by
       intro a b E
       apply W.simple_root j b (i:=0)
@@ -130,7 +129,23 @@ public theorem keep_close (p : 0 < ε) :
   have Y := mul_le_mul_of_nonneg_left e (show 0 ≤ A from P.le)
   rw [← mul_assoc,X] at Y
   change ‖critical i c‖ ≤ A*dist (Z c) (critical i c) at G
-  linarith only [G,Y,norm_pos_iff.mpr (z _ (mem_ball_self y))]
+  linarith only [G,Y,norm_pos_iff.mpr (z _ (mem_ball_self h))]
+
+/-- Relative closeness propagates across a fixed half disk whenever
+there is no meeting. The accuracy at the center can be chosen after
+the desired accuracy on the half disk. -/
+public theorem keep_close (p : 0 < ε) :
+    ∃ d : ℝ, 0 < d ∧ ∀ {c : ℂ} {R : ℝ} {m i : ℕ} {Z : ℂ → ℂ},
+      0 < R → 0 < m → Pull c R m Z →
+      (∀ a ∈ ball c R, critical i a ≠ 0) →
+      (∀ a ∈ ball c R, critical i a ≠ Z a) →
+      dist (Z c) (critical i c) ≤ d*‖critical i c‖ →
+      ∀ a ∈ closedBall c (R/2), dist (Z a / critical i a) 1 ≤ ε := by
+  obtain ⟨d,q,F⟩ := keep_close_core 2 p
+  refine ⟨d,q,?_⟩
+  intro c R m i Z y
+  have Q : Punctures.Core c R (R/2) (R/2) 2 := ⟨half_pos y,by linarith,by linarith⟩
+  exact F Q (half_pos y).le
 
 end Revisit
 end Duo
