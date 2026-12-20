@@ -5449,6 +5449,109 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Spacing of visits and forward control
+
+Write $P_i=f_c^i(c)$, $D_i=|(f_c^i)'(c)|$, $E_i=D_{i+1}$
+and $d_i$ for the distance to the nearest center of period at
+most $i+1$. Suppose `InfiniteReturns c`. Fix $B,T\ge1$, set
+$r=|P_k|$ and assume $k$ is shielded, meaning $r^2\le B|y-c|$
+for all $f_c^h(y)=0$, $0\le h\le k$.
+
+### An earlier period within each time gap
+
+For some $A\ge1$, $\eta>0$ depending only on $B,T$,
+[every pair of visits](MandelbrotArea/RimReturnPlaneSeparatorSpacing.lean)
+satisfies
+$$
+  i<j\le k,\quad |P_i|,|P_j|\le Tr
+  \quad\Longrightarrow\quad
+  \exists m<j-i,\qquad |P_m|\le Ar,\quad E_m\ge\eta .
+$$
+The period $m+1$ here means the length of a critical orbit segment.
+The theorem does not require failure of coverage.
+
+To see why, fix a positive integer $N$ and take the **first** $m$
+meeting suitable size and derivative bounds chosen independently of
+$N$. If $E_i$ is sufficiently small,
+[`common_time`](MandelbrotArea/RimReturnPlaneSeparatorFirst.lean)
+guarantees such an $m$, $N(m+1)\le i+1$, and a disk of radius
+$\sigma_N r$ about $P_i$ containing no preimage of zero of positive
+depth through $N(m+1)$. For this,
+[choose a periodic point](MandelbrotArea/RimReturnPlaneSeparatorPrecision.lean)
+near $P_{i+1}$ with error small compared to the radius of its inverse
+chart. Its period $Q$ satisfies $m+1\le Q$.
+[A derivative estimate](MandelbrotArea/RimReturnPlaneSeparatorUnramified.lean)
+for $f_c^{NQ}$ on a smaller disk and
+[the critical point of the quadratic](MandelbrotArea/RimReturnPlaneSeparatorSafe.lean)
+give the exclusion. At a strong visit the lift from the original
+shielded disk gives [exclusion through $k-i$](MandelbrotArea/RimReturnPlaneSeparatorProtect.lean).
+
+Now use $N=1$. If the gap is too short to contain the earlier period,
+both cases give an excluded disk through $j-i$.
+In the absence of any comparable visit before time $j-i$,
+[an inverse branch](MandelbrotArea/RimReturnPlaneSeparatorPrecede.lean)
+of $f_c^{j-i}$ at $P_j$ taking $P_j$ to $P_i$ would extend to a large
+disk in units of $r$. Its image omits zero. Koebe's quarter and growth
+estimates then put the image of zero in the excluded disk. Finally
+[retain a strong visit](MandelbrotArea/RimReturnGapSubperiodBound.lean)
+with a fixed increase in the radius.
+
+If coverage fails, [`spaced`](MandelbrotArea/RimReturnPlaneSeparatorCoalesce.lean)
+and the [earlier rate bound](#windows-at-every-shielded-return)
+give $L^{j-i}r\to\infty$ for every fixed $L>1$ as $k\to\infty$.
+Consequently, for fixed $C$, all preimages of zero within $Cr^2$
+of $c$ at depths less than $h\le k$ with $L^h r$ bounded have
+diameter $o(r^2)$ by [coalescence](MandelbrotArea/RimReturnGapDebitCollapse.lean).
+This still permits a single cluster.
+
+### Forward distances
+
+Assume `Ample c` fails. For any $\alpha\in(0,1)$ and $\sigma>0$,
+at sufficiently late shielded times, suppose $i\le k$, $|P_i|\le Tr$
+and $E_i$ is sufficiently small. For every $1\le h\le k+1$,
+[`trace_root`](MandelbrotArea/RimReturnPlaneSeparatorTrace.lean) gives
+$$
+ |a-c|\le\alpha d_k,\quad f_a^{i+h}(a)=0
+ \quad\Longrightarrow\quad
+ \exists x,\quad f_c^h(x)=0,\quad |x-P_i|<\sigma r.
+$$
+The [short preimage](#short-preimages-with-bounded-derivative)
+tracks $P_i$ in parameter space. The preimage through $P_i(a)$
+can move back to $c$ on the same disk. [Closeness transfers](MandelbrotArea/RimReturnPlaneSeparatorPulls.lean)
+between the two preimages, including when their depths differ.
+Thus [exclusion on the phase disk](MandelbrotArea/RimReturnPlaneSeparatorDelay.lean)
+implies $d_{i+h}\ge\alpha d_k$. For fixed $N$,
+[`forward`](MandelbrotArea/RimReturnPlaneSeparatorForward.lean)
+applies this at $h=N(m+1)$ using the same first period for every
+sufficiently weak visit. When $i=k$, a fixed drop by time $n>k$
+therefore requires $L^{n-k}r\to\infty$ for every fixed $L>1$
+along sequences with $E_k\to0$.
+
+### Removing the weakness assumption
+
+Allow arbitrary $E_k$. For $n>k$ and fixed $\delta>0$, $L>1$, if
+$$
+  d_k\ge(1+\delta)d_n,\qquad L^{n-k}r\ \text{is bounded},
+$$
+then [`large_mass`](MandelbrotArea/RimReturnPlaneSeparatorRapid.lean)
+gives $r\sum_{j<n-k}D_j\to\infty$. Indeed a drop forces a zero
+within $Cr^2$ of $c$ of depth less than $n-k$. For a bound
+$r\sum_{j<n-k}D_j\le A$, the
+[quadratic error estimate](MandelbrotArea/RimReturnPlaneSeparatorMass.lean)
+forces some $|P_j|\le2CAr$ before $n-k$. Such a visit inherits
+shielding and contradicts the earlier rate bound.
+
+In particular, if $D_j\le K L^j$ for all $j$, the geometric sum
+[excludes this drop](MandelbrotArea/RimReturnPlaneSeparatorBoth.lean).
+The elementary $D_j\le4^j$ suffices for the two-sided statement
+$$
+  4^{|n-k|}r\ \text{bounded}
+  \quad\Longrightarrow\quad d_n/d_k\to1 .
+$$
+No condition is imposed on the orbit at time $n$. A fixed drop in
+this window infinitely often proves coverage. The existence of such
+drops, or a contradiction to the remaining slow changes, is open.
+
 ## Rigidity for all close visits
 
 Let $s$ be the hypothesis `InfiniteReturns c`, let $P_i=f_c^i(c)$,

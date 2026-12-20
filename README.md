@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Spacing of visits and forward control](Surgery.md#spacing-of-visits-and-forward-control). At a shielded return, any two visits on its scale force an earlier strong visit of period at most their time gap. Under failure of coverage, the nearest-center distance changes by a vanishing fraction both before and after the return whenever $4^{|n-k|}|P_k|$ stays bounded.
+
 [Rigidity for all close visits](Surgery.md#rigidity-for-all-close-visits). Lean removes the derivative lower bound on both visits. If coverage fails, a single tolerance controls how their ratio and logarithmic velocities vary at every shielded return. The [short preimage theorem](Surgery.md#short-preimages-with-bounded-derivative) also applies when coverage holds. It gives a derivative bound independent of the requested fraction of the return time.
 
 [Windows at every shielded return](Surgery.md#windows-at-every-shielded-return). Lean removes the lower bound on the terminal derivative. Under failure of coverage, a fixed fractional drop in the nearest-center distance ending at such a return takes longer than any fixed multiple of the logarithm of the inverse return radius. The elapsed time is controlled by shorter strong periods.
