@@ -12,6 +12,27 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryRootFloorPointSample
+import MandelbrotArea.SurgeryRootFloorPointGap
+import MandelbrotArea.SurgeryRootFloorPointOccupation
+import MandelbrotArea.SurgeryRootFloorPointLast
+import MandelbrotArea.SurgeryRootFloorPointComplete
+import MandelbrotArea.SurgeryRootFloorPointSummable
+import MandelbrotArea.SurgeryRootFloorPointCost
+import MandelbrotArea.SurgeryRootFloorPointPasts
+import MandelbrotArea.SurgeryRootFloorPointPast
+import MandelbrotArea.SurgeryRootFloorShiftAtoms
+import MandelbrotArea.SurgeryRootFloorShiftVisible
+import MandelbrotArea.SurgeryRootFloorShiftPath
+import MandelbrotArea.SurgeryRootFloorShiftCoefficients
+import MandelbrotArea.SurgeryRootFloorShiftNonzero
+import MandelbrotArea.SurgeryRootFloorShiftUnique
+import MandelbrotArea.SurgeryRootFloorShiftResponse
+import MandelbrotArea.SurgeryRootFloorShiftCancellation
+import MandelbrotArea.SurgeryRootFloorShiftJet
+import MandelbrotArea.SurgeryRootFloorShiftInterior
+import MandelbrotArea.SurgeryRootFloorShiftPreimages
+import MandelbrotArea.SurgeryRootFloorShiftLocus
 import MandelbrotArea.SurgeryRootFloorReciprocalLoss
 import MandelbrotArea.SurgeryRootFloorWindowExpansion
 import MandelbrotArea.SurgeryRootFloorRecordInterval
@@ -411,6 +432,61 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.RootFloor.at_mul
+#check Periods.Surgery.RootFloor.weight_copy
+#check Periods.Surgery.RootFloor.at_sample
+#check Periods.Surgery.RootFloor.AtSample.occupation
+#check Periods.Surgery.RootFloor.AtSample.last
+#check Periods.Surgery.RootFloor.AtSample.shrink
+#check Periods.Surgery.RootFloor.from_point_nn
+#check Periods.Surgery.RootFloor.AtSample.complete
+#check Periods.Surgery.RootFloor.heavy_mem
+#check Periods.Surgery.RootFloor.heavy_regular
+#check Periods.Surgery.RootFloor.heavy_summable
+#check Periods.Surgery.RootFloor.past_weight
+#check Periods.Surgery.RootFloor.AtSample.past
+#check Periods.Surgery.RootFloor.avoid_prefix
+#check Periods.Surgery.RootFloor.heavy_pasts
+#check Periods.Surgery.RootFloor.earlier
+#check Periods.Surgery.RootFloor.heavy_past
+#check Periods.Surgery.RootFloor.shift_invariant
+#check Periods.Surgery.RootFloor.shift_atom
+#check Periods.Surgery.RootFloor.orbit_closed_forward
+#check Periods.Surgery.RootFloor.orbit_closed_bound
+#check Periods.Surgery.RootFloor.heavy_visible
+#check Periods.Surgery.RootFloor.path_pos
+#check Periods.Surgery.RootFloor.Past.path_neg
+#check Periods.Surgery.RootFloor.coeff_pos
+#check Periods.Surgery.RootFloor.coeff_neg
+#check Periods.Surgery.RootFloor.by_side
+#check Periods.Surgery.RootFloor.Past.path_step
+#check Periods.Surgery.RootFloor.Past.path_orbit
+#check Periods.Surgery.RootFloor.Past.coeff_step
+#check Periods.Surgery.RootFloor.Past.coeff_sum
+#check Periods.Surgery.RootFloor.Past.to_point
+#check Periods.Surgery.RootFloor.Past.simple
+#check Periods.Surgery.RootFloor.path_zero
+#check Periods.Surgery.RootFloor.coeff_zero
+#check Periods.Surgery.RootFloor.Past.inside
+#check Periods.Surgery.RootFloor.Past.nonzero
+#check Periods.Surgery.RootFloor.Past.all_heavy
+#check Periods.Surgery.RootFloor.heavy_countable
+#check Periods.Surgery.RootFloor.Response.propagate
+#check Periods.Surgery.RootFloor.Response.equal
+#check Periods.Surgery.RootFloor.Response.cancel
+#check Periods.Surgery.RootFloor.Past.no_response
+#check Periods.Surgery.RootFloor.jet_start
+#check Periods.Surgery.RootFloor.jet_fst
+#check Periods.Surgery.RootFloor.jet_forward
+#check Periods.Surgery.RootFloor.jet_compact
+#check Periods.Surgery.RootFloor.light_of_bounded
+#check Periods.Surgery.RootFloor.in_M_bound
+#check Periods.Surgery.RootFloor.heavy_frontier
+#check Periods.Surgery.RootFloor.Light.branch
+#check Periods.Surgery.RootFloor.Light.both
+#check Periods.Surgery.RootFloor.Past.action
+#check Periods.Surgery.RootFloor.Past.injective
+#check Periods.Surgery.RootFloor.Past.locus
 #check Periods.Surgery.RootFloor.expansion_nonneg
 #check Periods.Surgery.RootFloor.expansion_next
 #check Periods.Surgery.RootFloor.step_distance
@@ -2736,6 +2812,61 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.RootFloor.at_mul
+#print axioms Periods.Surgery.RootFloor.weight_copy
+#print axioms Periods.Surgery.RootFloor.at_sample
+#print axioms Periods.Surgery.RootFloor.AtSample.occupation
+#print axioms Periods.Surgery.RootFloor.AtSample.last
+#print axioms Periods.Surgery.RootFloor.AtSample.shrink
+#print axioms Periods.Surgery.RootFloor.from_point_nn
+#print axioms Periods.Surgery.RootFloor.AtSample.complete
+#print axioms Periods.Surgery.RootFloor.heavy_mem
+#print axioms Periods.Surgery.RootFloor.heavy_regular
+#print axioms Periods.Surgery.RootFloor.heavy_summable
+#print axioms Periods.Surgery.RootFloor.past_weight
+#print axioms Periods.Surgery.RootFloor.AtSample.past
+#print axioms Periods.Surgery.RootFloor.avoid_prefix
+#print axioms Periods.Surgery.RootFloor.heavy_pasts
+#print axioms Periods.Surgery.RootFloor.earlier
+#print axioms Periods.Surgery.RootFloor.heavy_past
+#print axioms Periods.Surgery.RootFloor.shift_invariant
+#print axioms Periods.Surgery.RootFloor.shift_atom
+#print axioms Periods.Surgery.RootFloor.orbit_closed_forward
+#print axioms Periods.Surgery.RootFloor.orbit_closed_bound
+#print axioms Periods.Surgery.RootFloor.heavy_visible
+#print axioms Periods.Surgery.RootFloor.path_pos
+#print axioms Periods.Surgery.RootFloor.Past.path_neg
+#print axioms Periods.Surgery.RootFloor.coeff_pos
+#print axioms Periods.Surgery.RootFloor.coeff_neg
+#print axioms Periods.Surgery.RootFloor.by_side
+#print axioms Periods.Surgery.RootFloor.Past.path_step
+#print axioms Periods.Surgery.RootFloor.Past.path_orbit
+#print axioms Periods.Surgery.RootFloor.Past.coeff_step
+#print axioms Periods.Surgery.RootFloor.Past.coeff_sum
+#print axioms Periods.Surgery.RootFloor.Past.to_point
+#print axioms Periods.Surgery.RootFloor.Past.simple
+#print axioms Periods.Surgery.RootFloor.path_zero
+#print axioms Periods.Surgery.RootFloor.coeff_zero
+#print axioms Periods.Surgery.RootFloor.Past.inside
+#print axioms Periods.Surgery.RootFloor.Past.nonzero
+#print axioms Periods.Surgery.RootFloor.Past.all_heavy
+#print axioms Periods.Surgery.RootFloor.heavy_countable
+#print axioms Periods.Surgery.RootFloor.Response.propagate
+#print axioms Periods.Surgery.RootFloor.Response.equal
+#print axioms Periods.Surgery.RootFloor.Response.cancel
+#print axioms Periods.Surgery.RootFloor.Past.no_response
+#print axioms Periods.Surgery.RootFloor.jet_start
+#print axioms Periods.Surgery.RootFloor.jet_fst
+#print axioms Periods.Surgery.RootFloor.jet_forward
+#print axioms Periods.Surgery.RootFloor.jet_compact
+#print axioms Periods.Surgery.RootFloor.light_of_bounded
+#print axioms Periods.Surgery.RootFloor.in_M_bound
+#print axioms Periods.Surgery.RootFloor.heavy_frontier
+#print axioms Periods.Surgery.RootFloor.Light.branch
+#print axioms Periods.Surgery.RootFloor.Light.both
+#print axioms Periods.Surgery.RootFloor.Past.action
+#print axioms Periods.Surgery.RootFloor.Past.injective
+#print axioms Periods.Surgery.RootFloor.Past.locus
 #print axioms Periods.Surgery.RootFloor.expansion_nonneg
 #print axioms Periods.Surgery.RootFloor.expansion_next
 #print axioms Periods.Surgery.RootFloor.step_distance

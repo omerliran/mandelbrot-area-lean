@@ -5449,6 +5449,116 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## A single orbit for all concentration points
+
+Let $c$ be infinitely renormalizable. Write $f(z)=z^2+c$,
+$P_i=f^i(c)$, $D_i=(f^i)'(c)$ and $W_n=\sum_{i=0}^n |D_i|^{-1}$.
+Call $x$ a concentration point if there is an $\varepsilon>0$ such that
+for every $r>0$ and arbitrarily large $n$,
+$$
+ \frac{1}{W_n}\sum_{\substack{0\le i\le n\\ |P_i-x|\le r}}
+ \frac{1}{|D_i|}>\varepsilon.
+$$
+This is the negation of [Light](MandelbrotArea/SurgeryRootFloorPostcritical.lean).
+Allowing any subset of the displayed indices in the definition gives
+the same condition by positivity.
+
+The [classification](MandelbrotArea/SurgeryRootFloorShiftLocus.lean)
+holds **across all choices of cutoff sequence**. If concentration
+occurs, the set of all such points is exactly one injective trajectory
+$(z_t)_{t\in\mathbb Z}$, with $z_{t+1}=f(z_t)$.
+Every $z_t$ lies in the closed critical orbit, outside the grand orbit
+of zero. The parameter [lies on the boundary of $M$](MandelbrotArea/SurgeryRootFloorShiftInterior.lean).
+After placing any one of the concentration points at $z_0$,
+the coefficients
+$$
+ b_j=\frac{1}{(f^j)'(z_0)},\qquad
+ b_{-j}=(f^j)'(z_{-j}) \qquad (j\ge0)
+$$
+satisfy
+$$
+ b_0=1,\quad b_t=2z_t b_{t+1},\quad
+ \sum_{t\in\mathbb Z}|b_t|<\infty,\qquad
+ \sum_{t\in\mathbb Z} b_t\ne0 .
+$$
+Both directions and the complex phases matter here. In particular the
+last sum does not refer to the radial sum of component areas.
+
+### Obtaining both halves of the orbit
+
+For each fixed $m$, [nearby visits](MandelbrotArea/SurgeryRootFloorPointGap.lean)
+to $x$ have gaps greater than $m$, since the closed critical orbit
+has no periodic points. Over the following $m$ steps, each visit
+reproduces, up to a factor of two, the reciprocal derivatives at $x$,
+scaled by the weight of the visit. Write
+$F_m(x)=\sum_{j=0}^m |(f^j)'(x)|^{-1}$.
+For a sufficiently small fixed radius $r$ and any subset $I$ of the
+visits within $r/2$ through time $n$, the [complete estimate](MandelbrotArea/SurgeryRootFloorPointComplete.lean)
+is
+$$
+ F_m(x)\sum_{i\in I}|D_i|^{-1}\le 18W_n+\frac{64}{r}F_m(x).
+$$
+The [last visit](MandelbrotArea/SurgeryRootFloorPointLast.lean)
+may lack time to reproduce the segment. Its weight is either at most
+$64/r$ or controlled by an earlier visit within radius $r$. Since
+$W_n\to\infty$, concentration gives $F_m(x)\le18/\varepsilon$ for
+every $m$. [No forward derivative at $x$ vanishes](MandelbrotArea/SurgeryRootFloorPointSummable.lean).
+
+For the other direction, first shrink the disk to exclude visits
+with $i<m$. The $m+1$ positions ending at each visit are disjoint
+across visits. The [chain rule and disjointness](MandelbrotArea/SurgeryRootFloorPointCost.lean)
+give
+$$
+ \sum_{i\in I} |D_i|^{-1}
+     \sum_{j=0}^m |(f^j)'(P_{i-j})|\le W_n.
+$$
+Select a visit with inner sum at most $1/\varepsilon$ and endpoint
+arbitrarily close to $x$. As $m$ increases, [compactness](MandelbrotArea/SurgeryRootFloorPointPast.lean)
+gives a single infinite past with a summable series.
+
+### Ruling out a second orbit
+
+The forward derivatives grow without bound, so the Cauchy estimate
+puts $x$ in the [closure of the escaping set](MandelbrotArea/SurgeryRootFloorShiftVisible.lean).
+For a family of poles at $z_t$ let $Q(w)=\sum_t b_t/(w-z_t)$.
+If $\sum_t b_t=0$, the [transfer calculation](MandelbrotArea/SurgeryRootFloorShiftAtoms.lean)
+cancels the extra pole at $c$ and gives
+$$
+ Q(w)+Q(-w)=(2w)^2 Q(f(w)).
+$$
+[Exterior vanishing](MandelbrotArea/CauchyPayment.lean) and
+[boundary detection](MandelbrotArea/BoundaryAtoms.lean) then force
+the total coefficient at $x$ to vanish. This contradicts $b_0=1$
+because the orbit cannot return to $x$.
+
+If a second concentration point lies outside this trajectory,
+take the two families of poles together. Multiply each by the total
+coefficient of the other and subtract. Now the combined sum is zero,
+but the second point has a nonzero coefficient. This is the
+[uniqueness argument](MandelbrotArea/SurgeryRootFloorShiftUnique.lean).
+Finally, [lightness pulls back](MandelbrotArea/SurgeryRootFloorBackward.lean)
+and [descends from both preimages](MandelbrotArea/SurgeryRootFloorShiftPreimages.lean).
+These implications force every point of the trajectory to participate.
+
+### Why the parameter must lie on the boundary
+
+If all parameter derivatives $P_i'(c)$ are bounded, the
+[closure of their graph along the orbit](MandelbrotArea/SurgeryRootFloorShiftJet.lean),
+including $(0,0)$, gives bounded nonempty sets $G_t$ above $z_t$
+such that $v\in G_t$ implies $2z_t v+1\in G_{t+1}$.
+For any two choices $v,w\in G_t$, the difference $b_t(v-w)$
+is preserved along the pushed choices. It tends to zero by summability,
+so [the weighted value is unique](MandelbrotArea/SurgeryRootFloorShiftResponse.lean).
+Choose any $v_t\in G_t$. Then $b_{t+1}v_{t+1}-b_t v_t=b_{t+1}$.
+[Summing in both directions](MandelbrotArea/SurgeryRootFloorShiftCancellation.lean)
+forces $\sum_t b_t=0$, a contradiction. An interior parameter has the
+needed uniform derivative bound by Cauchy's estimate on a fixed disk.
+
+This does not exclude the single orbit for a boundary parameter.
+Even when concentration is absent, the estimates control weight in
+small fixed disks and give no rate on the shrinking scale of a return.
+The implication from infinite renormalizability to coverage remains open.
+
 ## Fixed and cumulative drops
 
 Let $f(z)=z^2+c$, $P_i=f^i(c)$, $D_i=(f^i)'(c)$, $E_i=|D_{i+1}|$
