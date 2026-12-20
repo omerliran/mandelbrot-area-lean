@@ -51,6 +51,15 @@ EXTRA = [
     ),
     ("thin", "satellites", ("atoms",), ("1e-18", "1e-17", "512", "18000")),
     ("tier", "offspring", ("upper", "later"), ("1e-17", "1", "1", "24000")),
+    ("gridjet", "quadratic", ("grid", "mesh"), (0.0,)),
+    (
+        "satjet",
+        "quadratic",
+        ("add", "next", "minor", "buds", "branches", "smallbuds"),
+        (1e-17,),
+    ),
+    ("wide", "grid2", ("atoms", "grid", "mesh"), ("9", "700", "2e-15", "14")),
+    ("sprouts", "offspring", ("wide",), ("1e-18", "1", "1", "24000")),
 ]
 
 
@@ -92,11 +101,14 @@ def proposed(args, tag, tool, sources, opts):
         with sat.open("xb") as f:
             feed([args.tools / "satellites", *opts, "--offspring"], inputs, f)
     else:
-        inputs = [grid_atoms(args, s) for s in sources]
+        inputs = [
+            out / f"{s}.sat" if s == "wide" else grid_atoms(args, s) for s in sources
+        ]
         with sat.open("xb") as f:
-            if tool == "sweep":
-                for j in range(2):
-                    feed([args.tools / "grid", *opts, str(j), "2"], inputs, f)
+            if tool in ("sweep", "grid2", "grid4"):
+                parts = 4 if tool == "grid4" else 2
+                for j in range(parts):
+                    feed([args.tools / "grid", *opts, str(j), str(parts)], inputs, f)
             else:
                 feed([args.tools / tool, *opts], inputs, f)
     return sat
@@ -118,6 +130,22 @@ def refine(source, out, tag, cutoff, shards, compact):
     return paths
 
 
+def quadratic_inputs(out, sources, cutoff, dest):
+    count = 0
+    for s in sources:
+        with (out / f"{s}.sat").open("rb") as data:
+            for row in data:
+                if cutoff:
+                    p, _, _, a = row.split()
+                    if float(a) < cutoff * int(p):
+                        continue
+                dest.write(row)
+                count += 1
+    if not count:
+        raise ValueError("no quadratic proposals")
+    return count
+
+
 def extra(args, full):
     out = args.output
     short = []
@@ -133,23 +161,48 @@ def extra(args, full):
             if tag == args.through:
                 break
             continue
-        sat = proposed(args, tag, tool, sources, opts)
         good = out / f"{tag}.out"
         retry = out / f"{tag}.seed"
-        with sat.open("rb") as f, good.open("xb") as g, retry.open("xb") as h:
-            subprocess.run(
-                [args.tools / "fast"], stdin=f, stdout=g, stderr=h, check=True
-            )
+        quad = tool in ("quadratic", "grid2", "grid4")
+        if tool != "quadratic":
+            proposed(args, tag, tool, sources, opts)
+        with good.open("xb") as g, retry.open("xb") as h:
+            if tool == "quadratic":
+                with subprocess.Popen(
+                    [args.tools / "quadratic"],
+                    stdin=subprocess.PIPE,
+                    stdout=g,
+                    stderr=h,
+                ) as proc:
+                    with proc.stdin as dest:
+                        expected = quadratic_inputs(out, sources, *opts, dest)
+                    if proc.wait():
+                        raise RuntimeError("quadratic check failed")
+            else:
+                sat = out / f"{tag}.sat"
+                expected = linecount(sat)
+                with sat.open("rb") as f:
+                    subprocess.run(
+                        [args.tools / ("quadratic" if quad else "fast")],
+                        stdin=f,
+                        stdout=g,
+                        stderr=h,
+                        check=True,
+                    )
         nr = linecount(retry)
         ng = linecount(good)
-        if not ng or ng + nr != linecount(sat):
-            raise RuntimeError(f"wrong row count for {sat}")
+        if not ng or ng + nr != expected:
+            raise RuntimeError(f"wrong row count for {tag}")
         short.append(good)
         if nr:
             unfiltered = out / f"{tag}.retry"
-            run([args.tools / "check", "--linear"], retry, unfiltered)
+            run(
+                [args.tools / "check"] if quad else [args.tools / "check", "--linear"],
+                retry,
+                unfiltered,
+            )
             if nr != linecount(unfiltered):
-                raise RuntimeError(f"retry failed for {sat}")
+                raise RuntimeError(f"retry failed for {tag}")
             full.append(unfiltered)
         print(tag, ng, "short checks and", nr, "full retries", flush=True)
         if tag == args.through:

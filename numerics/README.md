@@ -2,8 +2,8 @@
 
 The largest run in this directory gives
 $$
- |H|\ge \frac{637446635211715001249632185991395933}{2^{120}}\pi
-     > 1.50658703592389549723303804 .
+ |H|\ge \frac{637447057173341117469404547515961591}{2^{120}}\pi
+     > 1.50658803321822642255102659 .
 $$
 Here $H$ is the union of all attracting components. Each such component
 lies in the Mandelbrot set. The computation uses C++ integer arithmetic
@@ -34,16 +34,16 @@ for source in satellites grid
 do
   c++ -O3 -std=c++20 -ffp-contract=fast "$source.cpp" -o "bin/$source"
 done
-for source in check fast merge
+for source in check fast merge quadratic
 do
   c++ -O3 -std=c++20 "$source.cpp" -lgmpxx -lgmp -o "bin/$source"
 done
-python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through tier
+python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through sprouts
 ```
 
 Use local include and library paths for GMP when installed outside the
 compiler's search path. Each run needs an unused output directory.
-Allow at least 55 GB of free disk space for the longest run. Its search
+Allow at least 90 GB of free disk space for the longest run. Its search
 and verification can take many hours. The merge holds all retained
 proposals in memory before sorting by period.
 `--through base` checks only the original seeds. `--prepare-only`
@@ -61,10 +61,12 @@ All generation and verification after obtaining the input are offline.
 | `polish` | 64,385,475 | 1.50658037053090001068864086 |
 | `full` | 113,234,628 | 1.50658209897723863069664524 |
 | `tier` | 243,045,765 | 1.50658703592389549723303804 |
+| `wide` | 258,279,542 | 1.50658782603754240380634650 |
+| `sprouts` | 275,988,232 | 1.50658803321822642255102659 |
 
-The last row retained 121,524,284 representatives and dropped 7,569,931
+The last row retained 137,996,028 representatives and dropped 35,339,423
 overlapping or repeated proposals before reflection. The maximum
-period retained was 6,006. The last line of `periods.txt` contains the
+period retained was 6,084. The last line of `periods.txt` contains the
 totals. Different floating-point implementations can give different
 proposals and change the exact last digits. Every run checks its own
 proposals. A smaller list still gives a lower bound.
@@ -89,7 +91,7 @@ This approximation only seeds the subsequent search. A failed Newton
 iteration contributes nothing. Overlaps between discovery lists are
 checked in the final merge. All `--through` options operate cumulatively.
 
-The two checkers independently start from dyadic coordinates.
+The three checkers independently start from dyadic coordinates.
 Write $f_c(z)=z^2+c$, $Z_j(c)=f_c^j(0)$, $D_j=Z'_j(c)$ and
 $A_j=(f_c^j)''(0)$, with the last derivative in the initial point.
 For $j\ge1$ the recurrences are
@@ -132,6 +134,30 @@ The same updates at the earlier positive indices allow the next step.
 Only a completed prefix contributes, with each squared lower bound
 rounded down in units of $2^{-120}$.
 
+### A short calculation for the quadratic coefficient
+
+[Quadratic](quadratic.cpp) checks more coefficients on the meshes
+and on a selection of satellite candidates. For the second coefficient
+alone, keep $C_j=Z_j''(c)/2$ and $H_j=A_j'(c)$, starting with
+$C_1=H_1=0$. Differentiate the two updates to get
+$
+ C_{j+1}=2Z_jC_j+D_j^2,\qquad H_{j+1}=2(Z_jH_j+D_jA_j).
+$
+Suppress the index $p$ at the center. Evenness in the initial point
+gives $u_1=1/A$, $D b_1=u_1$ and
+$
+ A u_2 + H b_1 u_1=0,\qquad
+ D b_2 + C b_1^2 + A u_1^2/2=u_2.
+$
+Consequently
+$
+ b_2=-b_1/2-(H/A+C/D)b_1^2
+     =-\frac{D^2 A^2+2D H+2 A C}{2A^3D^3}.
+$
+The signed numerator is evaluated as a single disk to keep cancellation
+before taking its lower norm bound. Use the upper norms of $D$ and $A$
+in the denominator. The added area term in units of $\pi$ is $2|b_2|^2$.
+
 ### Integer arithmetic
 
 * [Check](check.cpp) uses complex disks in integer units $1/L$ with
@@ -160,6 +186,18 @@ rounded down in units of $2^{-120}$.
   Larger values or an inconclusive test send the row to `check --linear`.
   If $d,a$ are the integer upper bounds on the final derivatives,
   the contribution is $\lfloor 2^{248}/(da)^2\rfloor$.
+* [Quadratic](quadratic.cpp) uses the orbit and contraction tests
+  above with complex disks on grids of 32 fractional bits for $D,A$
+  and 16 for $C,H$. A rescaled product gets three extra integer
+  units after flooring the midpoint coordinates and the radius.
+  A sum of two such products gets six. The bound on the coordinates
+  and radii is $2^{61}$, with upper norms below $2^{62}$.
+  Each product of a norm and a radius is less than $2^{123}$ and
+  the sum of three fits in 128 bits. Larger inputs fail the test.
+  The numerator of $b_2$ is formed in GMP at 128 fractional bits.
+  If $t$ is its nonnegative lower norm in these units, the second
+  contribution is $\lfloor 2^{247} t^2/(da)^6\rfloor$. Failed
+  proposals go to `check` with two coefficients requested.
 * [Merge](merge.cpp) groups by exact period and floors each
   midpoint coordinate to a grid of spacing $2^{-34}$. Each verified
   center lies in the rectangle $[x-1,x+2]\times[y-1,y+2]$ in grid
@@ -191,3 +229,5 @@ This verifies the sampled contributions by a different algorithm.
 It does not check disjointness. The reference run checked 512 such
 rows and compared 607,153 short-integer rows to the corresponding
 GMP bounds. In those comparisons the short checker was conservative.
+A further 4,950 two-coefficient comparisons against GMP gave the same
+outcome, with every short lower bound at most the GMP result.

@@ -6,6 +6,10 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[A single point of positive frequency](Surgery.md#a-single-point-of-positive-frequency). Lean removes the countable exceptional set in the two-disk test. One point of positive relative frequency per continuum with repeated visits now suffices under the same slow trials. General existence of the trials and the frequency condition remain open.
+
+[Attracting area calculation](numerics/README.md). An integer check of two Taylor coefficients and a wider search give $|H|>1.50658803321822$ through `sprouts` from 275,988,232 components. The calculation runs outside Lean. Both proposed values remain open.
+
 [Relative frequencies in two disks](Surgery.md#coverage-from-relative-frequencies-in-two-disks). Under arbitrarily fine slow trials, a position-only test on critical orbit segments suffices. A failure requires a continuum with repeated visits to every neighborhood, yet outside a countable subset the fraction of visits in a smaller disk vanishes on excursions avoiding zero. The trials and exclusion of that behavior remain open.
 
 [Attracting area calculation](numerics/README.md). The enlarged search and integer checks through `tier` give $|H|>1.50658703592389$ from 243,045,765 components. The checks run outside Lean. Both proposed values remain open.

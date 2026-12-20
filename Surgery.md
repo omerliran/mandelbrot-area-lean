@@ -5449,6 +5449,52 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## A single point of positive frequency
+
+Use the [same disks, counts, clearance and slow trials](#coverage-from-relative-frequencies-in-two-disks)
+as below. [Ordered.one_point](MandelbrotArea/RimReturnPlaneOrderedEverywhere.lean)
+proves coverage if **one point** of each nontrivial compact connected
+subset of $D$ with repeated visits everywhere has positive relative
+frequency. The previous uncountability requirement has been removed.
+
+Indeed, fix a point in $D$ outside both the liftable and reversible
+regions. Even at such a point fixed by a limiting inverse branch,
+[Ordered.no_fast](MandelbrotArea/RimReturnPlaneOrderedNoFast.lean)
+proves the following. Given any outer radius $\epsilon>0$ and fixed
+clearance $a>0$, there is an inner radius $0<d<\epsilon$ such that,
+for every $N$, eventually **all** positive returns from the inner
+disk to itself with that clearance have more than $N$ intermediate
+visits in the outer disk. This holds for arbitrary starting points.
+The disks have center $uo$ and radii multiplied by $|u|$.
+Counting disjoint gaps gives the scarcity condition at **every** point
+of the same continuum if coverage fails.
+
+### Repeating the inverse
+
+* First fix a disk for the [derivative cap](MandelbrotArea/RimReturnPlaneOrderedReturnCap.lean).
+  The bounded family of normalized inverse charts has a
+  [finite net](MandelbrotArea/RimReturnPlaneOrderedDurations.lean).
+  Outside reversibility, charts of distinct durations are separated
+  at fixed clearance. Thus some $M$ rules out charts of all durations
+  $n,2n,\ldots,(M+1)n$ on this disk, uniformly in $n>0$.
+* Suppose a return of length $n$ has at most $N$ intermediate visits.
+  Lift on a larger disk. A small displacement of the target
+  [preserves clearance and controls the count](MandelbrotArea/RimReturnPlaneOrderedConcatenation.lean)
+  in a smaller disk. Start at the original target and
+  [apply this inverse repeatedly](MandelbrotArea/RimReturnPlaneOrderedRepetition.lean).
+  The initial radius is chosen after $M$ and before $N$.
+  Each of the first $M+1$ steps uses the same original estimate.
+  The clearance stays at least $a/2$ and the joined count is at most
+  $(M+1)(N+1)$.
+* Apply the [cap to the joined segments](MandelbrotArea/RimReturnPlaneOrderedCapped.lean).
+  Their [charts](MandelbrotArea/RimReturnPlaneOrderedPowers.lean)
+  have clearance $a/4$ on the original fixed disk. This contradicts
+  the choice of $M$.
+
+The proof leaves two issues. Infinite renormalizability must still
+supply the trials, or a substitute for them. Repeated visits alone
+have yet to give a point of positive relative frequency.
+
 ## Coverage from relative frequencies in two disks
 
 Let $f(z)=z^2+c$, $P_j=f^j(c)$ and $u=P_k$. Fix an ultrafilter

@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneOrderedEverywhere
 import MandelbrotArea.RimReturnPlaneOrderedPositions
 import MandelbrotArea.RimReturnPlaneOrderedCritical
 import MandelbrotArea.RimReturnPlaneOrderedCoverage
@@ -249,6 +250,18 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.chart_net
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.duration_bound
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.join_prior
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.turn
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.backward_step
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.backward_run
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Capped.chart
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.safe_run
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.no_fast
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.scarcity_all
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.everywhere
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.one_point
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.opposite_times
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.reversible_open
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.no_residual
@@ -1947,6 +1960,18 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.chart_net
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.duration_bound
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.join_prior
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.turn
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.backward_step
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.backward_run
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Capped.chart
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.safe_run
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.no_fast
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.scarcity_all
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.everywhere
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.one_point
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.opposite_times
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.reversible_open
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.no_residual
