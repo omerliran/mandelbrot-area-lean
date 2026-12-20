@@ -12,6 +12,23 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryRootFloorSlopingMinimum
+import MandelbrotArea.SurgeryRootFloorSlopingPrefix
+import MandelbrotArea.SurgeryRootFloorTimedNearest
+import MandelbrotArea.SurgeryRootFloorTimedPrefix
+import MandelbrotArea.SurgeryRootFloorTimedCoverage
+import MandelbrotArea.SurgeryRootFloorTimedCount
+import MandelbrotArea.SurgeryRootFloorSumBands
+import MandelbrotArea.SurgeryRootFloorTerminalTotal
+import MandelbrotArea.SurgeryRootFloorWeightedSeparation
+import MandelbrotArea.SurgeryRootFloorTerminalSelect
+import MandelbrotArea.SurgeryRootFloorInverseSize
+import MandelbrotArea.SurgeryRootFloorReflectedSmall
+import MandelbrotArea.SurgeryRootFloorTerminalLink
+import MandelbrotArea.SurgeryRootFloorMiddleExcludes
+import MandelbrotArea.SurgeryRootFloorRingInverse
+import MandelbrotArea.SurgeryRootFloorFractionDisk
+import MandelbrotArea.SurgeryRootFloorDiskProtection
 import MandelbrotArea.RadialSumQuadraticZeta
 import MandelbrotArea.RadialSumQuadraticFilter
 import MandelbrotArea.RadialSumQuadraticMoments
@@ -533,6 +550,39 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.RootFloor.sloping_minimum
+#check Periods.Surgery.RootFloor.sloping_step
+#check Periods.Surgery.RootFloor.sloping_prefix
+#check Periods.Surgery.RootFloor.timed_nonneg
+#check Periods.Surgery.RootFloor.timed_of_slope
+#check Periods.Surgery.RootFloor.timed_nearest
+#check Periods.Surgery.RootFloor.timed_prefix
+#check Periods.Surgery.RootFloor.timed_test
+#check Periods.Surgery.RootFloor.timed_coverage
+#check Periods.Surgery.RootFloor.timed_half
+#check Periods.Surgery.RootFloor.timed_count
+#check Periods.Surgery.RootFloor.timed_sequence
+#check Periods.Surgery.RootFloor.sum_from_bands
+#check Periods.Surgery.RootFloor.terminal_total
+#check Periods.Surgery.RootFloor.weighted_separation
+#check Periods.Surgery.RootFloor.terminal_select
+#check Periods.Surgery.RootFloor.inverse_omits
+#check Periods.Surgery.RootFloor.inverse_quarter
+#check Periods.Surgery.RootFloor.inverse_size
+#check Periods.Surgery.RootFloor.half_growth
+#check Periods.Surgery.RootFloor.reflected_small
+#check Periods.Surgery.RootFloor.inverse_obstruction
+#check Periods.Surgery.RootFloor.disk_compose
+#check Periods.Surgery.RootFloor.terminal_link
+#check Periods.Surgery.RootFloor.middle_excludes
+#check Periods.Surgery.RootFloor.contact_scale
+#check Periods.Surgery.RootFloor.OnRing.weaken
+#check Periods.Surgery.RootFloor.ring_inverse
+#check Periods.Surgery.RootFloor.fraction_disk
+#check Periods.Surgery.RootFloor.half_orbit_disk
+#check Periods.Surgery.RootFloor.disk_protection
+#check Periods.Surgery.RootFloor.disk_shield
+#check Periods.Surgery.RootFloor.half_orbit_shield
 #check Periods.RadialSum.Affine.Quadratic.zeta_sum
 #check Periods.RadialSum.Affine.Quadratic.zeta_cast
 #check Periods.RadialSum.Affine.Quadratic.zeta_one
@@ -3272,6 +3322,39 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.RootFloor.sloping_minimum
+#print axioms Periods.Surgery.RootFloor.sloping_step
+#print axioms Periods.Surgery.RootFloor.sloping_prefix
+#print axioms Periods.Surgery.RootFloor.timed_nonneg
+#print axioms Periods.Surgery.RootFloor.timed_of_slope
+#print axioms Periods.Surgery.RootFloor.timed_nearest
+#print axioms Periods.Surgery.RootFloor.timed_prefix
+#print axioms Periods.Surgery.RootFloor.timed_test
+#print axioms Periods.Surgery.RootFloor.timed_coverage
+#print axioms Periods.Surgery.RootFloor.timed_half
+#print axioms Periods.Surgery.RootFloor.timed_count
+#print axioms Periods.Surgery.RootFloor.timed_sequence
+#print axioms Periods.Surgery.RootFloor.sum_from_bands
+#print axioms Periods.Surgery.RootFloor.terminal_total
+#print axioms Periods.Surgery.RootFloor.weighted_separation
+#print axioms Periods.Surgery.RootFloor.terminal_select
+#print axioms Periods.Surgery.RootFloor.inverse_omits
+#print axioms Periods.Surgery.RootFloor.inverse_quarter
+#print axioms Periods.Surgery.RootFloor.inverse_size
+#print axioms Periods.Surgery.RootFloor.half_growth
+#print axioms Periods.Surgery.RootFloor.reflected_small
+#print axioms Periods.Surgery.RootFloor.inverse_obstruction
+#print axioms Periods.Surgery.RootFloor.disk_compose
+#print axioms Periods.Surgery.RootFloor.terminal_link
+#print axioms Periods.Surgery.RootFloor.middle_excludes
+#print axioms Periods.Surgery.RootFloor.contact_scale
+#print axioms Periods.Surgery.RootFloor.OnRing.weaken
+#print axioms Periods.Surgery.RootFloor.ring_inverse
+#print axioms Periods.Surgery.RootFloor.fraction_disk
+#print axioms Periods.Surgery.RootFloor.half_orbit_disk
+#print axioms Periods.Surgery.RootFloor.disk_protection
+#print axioms Periods.Surgery.RootFloor.disk_shield
+#print axioms Periods.Surgery.RootFloor.half_orbit_shield
 #print axioms Periods.RadialSum.Affine.Quadratic.zeta_sum
 #print axioms Periods.RadialSum.Affine.Quadratic.zeta_cast
 #print axioms Periods.RadialSum.Affine.Quadratic.zeta_one

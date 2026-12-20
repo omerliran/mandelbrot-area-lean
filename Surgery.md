@@ -5449,6 +5449,99 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Uniform inverse disks from a factor of two
+
+Let $P_j=f_c^j(c)$, $A_j=|P_j|$, $D_j=|(f_c^j)'(c)|$ and
+$E_j=D_{j+1}=2A_jD_j$. Assume $c$ has no attracting cycle. There is
+a universal $\delta\in(0,1]$ such that
+$$
+ \left(\forall j<\lfloor(n+1)/2\rfloor,\quad 2A_n\le A_j\right)
+ \quad\Longrightarrow\quad
+ f_c^n\text{ has a univalent inverse on }B(P_n,\delta A_n)
+ \text{ sending }P_n\text{ to }c.
+$$
+[The disk theorem](MandelbrotArea/SurgeryRootFloorFractionDisk.lean)
+requires no derivative bound and leaves the latter part of the orbit
+unrestricted. More generally, fix $b\in\mathbb N$ and $\mu>0$.
+The same conclusion holds with $\delta=\delta(b,\mu)$ if $n+1\le bt$,
+$2A_n\le A_j$ for $j<t$ and $\mu A_n\le A_j$ for $t\le j<n-t$.
+
+Writing $S$ for the universal constant `scaleCost`, Lean deduces
+[protection from all preimages](MandelbrotArea/SurgeryRootFloorDiskProtection.lean)
+$$
+  \delta\le 2 S E_n,\qquad
+  f_c^j(x)=0,\quad j\le n
+    \ \Longrightarrow\ \delta A_n^2\le 2 E_n |x-c|.
+$$
+Thus a bound $E_n\le K$ gives shielding with constant $2K/\delta$
+directly. This proves a dynamical inverse estimate. Getting a
+parameter component with bounded score still requires further work.
+
+### Choosing a disk inside a block
+
+For the induction put $r=A_n/2$ and allow the endpoint to vary in
+$(1+\epsilon)r\le A_n\le(3-\epsilon)r$. Assume $A_i\ge4r$ for $i<t$.
+Write $d_l=|P_l-P_n|$ and fix $0<R\le\epsilon r/2$. Consider
+$I=\{l\le n:n-l\le t,\ d_l\le R\}$, which includes $n$.
+
+1. The [segment inequality](Cubic.md#complementary-inverse-radii) gives
+   $D_l\le8D_n$ on $I$. All the marked radii lie in $[r,3r]$.
+   In each band $D\le D_l\le2D$ there are at most $N$ marks,
+   for a universal $N$ by [the block count](MandelbrotArea/SurgeryVariableDiskBlock.lean)
+   applied to $2rD\le E_l\le12rD$.
+   [Summing downwards from the maximum](MandelbrotArea/SurgeryRootFloorSumBands.lean)
+   gives [$\sum_{l\in I} D_l\le C D_n$](MandelbrotArea/SurgeryRootFloorTerminalTotal.lean)
+   with absolute $C\ge8$.
+2. Set $w_i=R D_i/(C D_n)$. Minimize
+   $d_l+\sum_{i\in I,\ i\le l}w_i$ on $I$.
+   [The minimizer](MandelbrotArea/SurgeryRootFloorTerminalSelect.lean)
+   satisfies $d_l+w_l\le R$ and
+   $|P_i-P_l|\ge w_l$ at every $i<l$ with $n-i\le t$.
+   This covers even marks outside $I$.
+3. If the inverse through $c$ at $P_l$ fails on radius $w_l$,
+   there is a [contact](MandelbrotArea/RimReturnGapVisitHit.lean)
+   of some order $k<l$ with $|P_k-P_l|<w_l$. By the previous step,
+   $n-k>t$. The initial exclusion gives $k\ge t$. Now $k+1\le(b-1)t$
+   and $P_k$ lies in the wider annulus with margin $\epsilon/2$.
+   By induction there is an inverse through $c$ at $P_k$ on
+   radius $\tau r$. For $w_l\le\eta\tau r$, $\eta\le1/2$,
+   [comparison on the overlap](MandelbrotArea/SurgeryRootFloorReflectedSmall.lean)
+   forces $A_{l-k-1}^2<16S A_k^2\eta$.
+   Since $l-k-1+t<n$, sufficiently small $\eta$ contradicts
+   [the lower bound in the middle or the initial exclusion](MandelbrotArea/SurgeryRootFloorMiddleExcludes.lean).
+4. Choose $R=\min(\epsilon/2,\eta\tau)r$. We now have the inverse
+   at $P_l$. The final $n-l$ iterates have an inverse at $P_n$
+   on radius $r$ through $P_l$, with derivative of modulus $D_l/D_n$.
+   [Koebe growth](MandelbrotArea/SurgeryRootFloorTerminalLink.lean)
+   sends the subdisk of radius $R/(4C)$ into the disk at $P_l$.
+   This [completes the induction](MandelbrotArea/SurgeryRootFloorRingInverse.lean).
+
+### Restricting the coverage test by derivative size
+
+Define $W_i=(i+1)D_i$. If $j$ is a closest point to $P_n$
+among $P_0,\ldots,P_{t-1}$, where $\lfloor(n+1)/2\rfloor\le t\le n$,
+then [$W_j\le36W_n$](MandelbrotArea/SurgeryRootFloorTimedNearest.lean).
+For an early $j$ with $R=|P_j-P_n|>0$, minimize
+$(n+1)|P_l-P_n|+(l+1)R$ over all $l\le n$. The
+[minimizer](MandelbrotArea/SurgeryRootFloorSlopingMinimum.lean)
+lies in the second half, has $|P_l-P_n|\le R/2$, and satisfies
+$(i+1)R\le(n+1)|P_k-P_l|$ for $k<l-i$. The
+[two segment estimates](MandelbrotArea/SurgeryRootFloorSlopingPrefix.lean)
+at $n$ and $l$ give the derivative bound.
+
+Consequently the [count and sequence tests](MandelbrotArea/SurgeryRootFloorTimedCount.lean)
+for growing $E_n$ in the next section need check only the indices
+$j$ with $W_j\le36W_n$, increasing the radius factor by two.
+For $n+1\le 2^m t$, [iteration](MandelbrotArea/SurgeryRootFloorTimedPrefix.lean)
+gives for each $j<t$ some $i<t$ with
+$$
+ W_i\le36^m W_n,\qquad |P_i-P_n|\le(2^m-1)|P_j-P_n|.
+$$
+The [coverage criterion](MandelbrotArea/SurgeryRootFloorTimedCoverage.lean)
+at bounded $E_n$ thus only tests $W_i\le36^m W_n$, with a larger
+radius factor. We have not yet forced sufficiently many qualifying
+returns from infinite renormalization.
+
 ## Coverage from an initial fraction of the orbit
 
 Put $P_i=f_c^i(c)$, $A_i=|P_i|$, $D_i=|(f_c^i)'(c)|$ and
