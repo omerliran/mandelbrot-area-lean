@@ -5449,6 +5449,123 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Coverage from an initial fraction of the orbit
+
+Put $P_i=f_c^i(c)$, $A_i=|P_i|$, $D_i=|(f_c^i)'(c)|$ and
+$E_i=D_{i+1}=2A_iD_i$. Assume $c$ has no attracting cycle.
+For each integer $b\ge1$ and each $K\ge1$ there are uniform
+$C\ge1$ and $D>0$. Suppose
+$$
+   n+1\le bt,\qquad E_n\le K,\qquad
+   C A_n< A_j\quad(0\le j<t).
+$$
+Then [`forward_fraction`](MandelbrotArea/SurgeryRootFloorForwardFraction.lean)
+gives an attracting component $U$ with
+$$
+    t<\operatorname{period}(U)\le n+1,\qquad
+    |c-a_U|^2 J_U^2\le D,
+$$
+where $a_U$ is its center and $J_U$ the modulus of the multiplier
+derivative there. In particular $t=\lfloor n/b\rfloor+1$ works.
+[Arbitrarily late instances](MandelbrotArea/SurgeryRootFloorForwardCoverage.lean)
+give `Ample c`. The early comparison leaves all positions from
+$t$ to $n-1$ unrestricted. It uses no distance to a parameter
+center, preimage separation, or derivative record.
+
+### The short gap estimate
+
+Let $i<n$, $A_i\le T A_n$, and $R\ge1$. The key
+[inequality](MandelbrotArea/SurgeryRootFloorGapSlope.lean) is
+$$
+ \left(\forall j<n-i,\ A_j\ge 3 R A_n\right)
+   \quad\Longrightarrow\quad R E_i\le T^2 E_n .
+$$
+For $m=n-i-1$ the branch of $f_c^{-m}$ through $P_{i+1}$ is
+defined on $B(P_n,2 R A_n)$. Its image misses $c$ since
+$A_m\ge3 R A_n$. Koebe's quarter theorem gives
+$R A_n\le2 A_i^2 |(f_c^m)'(P_{i+1})|$.
+Multiplication by $E_i$ gives the claim by the chain rule.
+
+In particular, suppose $n-i\le t$, $i+1\le bt$ and $E_n\le K$. Put
+$p=\log_2(27/4)$ and $R=1+256 b^p T^2 K$. Either some $j<t$
+has $A_j<3R A_n$, or $256 b^p E_i<1$. The latter forces an
+[early visit](MandelbrotArea/OrbitPowerReturn.lean) with
+$b(j+1)<i+1$ and $A_j<16 A_i$. Thus
+[`short_pair_radius`](MandelbrotArea/SurgeryRootFloorShortPair.lean)
+gives $j<t$ with $A_j\le\max(3R,16T)A_n$.
+
+For the induction on $b$, the
+[predecessor alternative](MandelbrotArea/SurgeryRootFloorLinkedVisit.lean)
+either supplies the component at period $n+1$ or gives $i<n$ with
+$A_i\le T A_n$, $D_i\le(27/4)D_n$ and $E_i\le(27/4)TK$.
+Here $T$ depends only on $K$. A gap at most $t$ contradicts
+the early comparison by the preceding estimate. A longer gap
+gives $i+1\le (b-1)t$. Apply the induction hypothesis at $i$
+with its larger cap. The constants can grow with $b$ and $K$.
+
+### Exact period and growing derivatives
+
+For $n>0$ one can keep the exact period by checking the first
+$\lfloor(n+1)/2\rfloor$ values. There is a universal nondecreasing
+$\Phi\ge1$ such that
+$$
+  \Phi(E_n) A_n<A_j \quad(0\le j<\lfloor(n+1)/2\rfloor)
+$$
+forces [full depth](MandelbrotArea/SurgeryRootFloorHalfForward.lean).
+Use the [depth function](MandelbrotArea/RimReturnExteriorGrowth.lean)
+$\Lambda$, take $b=2$, $T=\Lambda(E_n)$ and $K=\max(1,E_n)$
+in the short gap formula. Every remaining $i<n$ satisfies
+$n-i\le t$ and $i+1\le2t$. Thus the component has period $n+1$
+and score at most $4E_n^2$. [`half_count` and `half_sequence`](MandelbrotArea/SurgeryRootFloorHalfCount.lean)
+give coverage for an injective list of such times $n_i$ with
+$E_{n_i}^2\le K(i+1)$. The condition on the early radii still
+depends on the derivative at the selected time.
+
+### What failure would force
+
+* For each $b,K$, every sufficiently late $n$ with $E_n\le K$
+  has a [strong visit](MandelbrotArea/SurgeryRootFloorForwardStrong.lean)
+  $i\le\lfloor n/b\rfloor$ with $A_i\le C A_n$ and $E_i\ge\delta$.
+  One $\delta>0$ works for all $b,K$, by
+  [`Subperiod.retained`](MandelbrotArea/RimReturnGapSubperiodBound.lean).
+  In particular $A_n D_i\ge\delta/(2C)$.
+* For each $m,K$ there is $T\ge1$ so that beyond any fixed cutoff
+  there are [at least $m$ distinct earlier visits](MandelbrotArea/SurgeryRootFloorEarlierVisits.lean)
+  with $A_i\le T A_n$ and $D_i\le (27/4)^m D_n$ at every sufficiently
+  late $n$ with $E_n\le K$. A
+  [two-coordinate ordering argument](MandelbrotArea/SurgeryRootFloorLatePair.lean)
+  moves [each predecessor](MandelbrotArea/SurgeryRootFloorLaterPredecessor.lean)
+  past a fixed cutoff. [A smaller count](MandelbrotArea/SurgeryRootFloorSparseCoverage.lean)
+  infinitely often suffices for coverage. These $m$ visits need
+  not lie in the early portion.
+* For $c\in M$ this implies a
+  [rate restriction](MandelbrotArea/SurgeryRootFloorSubexponential.lean)
+  $L^n A_n\to\infty$ along all $E_n\le K$ for every fixed $L>1$.
+  The Lean proof uses a separate [preimage estimate](MandelbrotArea/SurgeryRootFloorRate.lean)
+  $1\le144\cdot16^j|z-c|$ when $f_c^j(z)=0$.
+
+### Backward and finite sum tests
+
+Write $\rho_t$ for the least distance from $c$ to a point reaching
+zero at a time $0\le j<t$, for $t>0$. Two visits $i<n$ with
+$A_i,A_n\le r$ imply
+[$\rho_{n-i}\le9S r^2$](MandelbrotArea/SurgeryRootFloorSecondVisit.lean)
+with the absolute constant $S=$ `scaleCost`. If no early visit
+lands in the triple disk, the
+[same inverse branch](MandelbrotArea/SurgeryRootFloorLiftVisit.lean)
+lifts zero within $9A_i^2$ of $c$. Combining the gap with the
+prefix through $i$ [halves the depth](MandelbrotArea/SurgeryRootFloorHalfDepth.lean).
+More generally the [induction](MandelbrotArea/SurgeryRootFloorFraction.lean)
+works under $\rho_t>C A_n^2$ and gives
+[coverage at arbitrarily late successes](MandelbrotArea/SurgeryRootFloorFractionCoverage.lean).
+The [finite sum test](MandelbrotArea/SurgeryRootFloorPrefixCharge.lean)
+$C A_n^2\sum_{j<t}D_j/A_j<1$ suffices, since
+$1\le\rho_t\sum_{j<t}D_j/A_j$.
+
+A parameter with slowly decreasing minimum return radii might
+satisfy all these necessary conditions for failure. We have not
+excluded this for infinitely renormalizable parameters.
+
 ## Coverage from a drop over an interval
 
 Write $f(z)=z^2+c$, $P_i=f^i(c)$, $D_i=(f^i)'(c)$, $E_i=|D_{i+1}|$,

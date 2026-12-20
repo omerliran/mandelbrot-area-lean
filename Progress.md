@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Coverage from an initial fraction of the orbit](Surgery.md#coverage-from-an-initial-fraction-of-the-orbit). Lean proves a component exists when a return with bounded exit derivative is sufficiently small compared with every visit in a fixed initial fraction. At half the orbit one can retain the exact period and allow derivative growth. The existence of enough qualifying returns at every infinitely renormalizable parameter remains open.
+
 [Two fixed circles for all iterates](RadialSum.md#two-fixed-circles-for-all-iterates). Lean recovers the entire attracting area and the unweighted radial sum by averaging log integrals of the multiplier resultant at radii $1$ and $e^{-1}$. A second formula uses rational trace polynomials, with no rate condition linking the period cutoff to the radius. Both retain a limit. The finite evaluation and the exceptional area remain open.
 
 [Coverage from a drop over an interval](Surgery.md#coverage-from-a-drop-over-an-interval). At a sufficiently large drop in distance to dynamical preimages of zero, a bound on the terminal derivative alone gives an attracting component of the required period. Lean removes the earlier derivative and cancellation conditions from this test. It also [improves the global and local derivative exponents](Cubic.md#complementary-inverse-radii) from $3$ to $\log_2(27/4)$ and bounds the [growth of reciprocal sums](Surgery.md#growth-across-a-fixed-number-of-steps) over every fixed time interval. The existence of sufficiently many qualifying drops is open.

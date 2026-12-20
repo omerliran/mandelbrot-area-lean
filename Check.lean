@@ -12,6 +12,26 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryRootFloorLiftVisit
+import MandelbrotArea.SurgeryRootFloorSecondVisit
+import MandelbrotArea.SurgeryRootFloorHalfDepth
+import MandelbrotArea.SurgeryRootFloorLinkedVisit
+import MandelbrotArea.SurgeryRootFloorFraction
+import MandelbrotArea.SurgeryRootFloorFractionCoverage
+import MandelbrotArea.SurgeryRootFloorLatePair
+import MandelbrotArea.SurgeryRootFloorLaterPredecessor
+import MandelbrotArea.SurgeryRootFloorEarlierVisits
+import MandelbrotArea.SurgeryRootFloorPrefixCharge
+import MandelbrotArea.SurgeryRootFloorSparseCoverage
+import MandelbrotArea.SurgeryRootFloorRate
+import MandelbrotArea.SurgeryRootFloorSubexponential
+import MandelbrotArea.SurgeryRootFloorGapSlope
+import MandelbrotArea.SurgeryRootFloorShortPair
+import MandelbrotArea.SurgeryRootFloorForwardFraction
+import MandelbrotArea.SurgeryRootFloorForwardCoverage
+import MandelbrotArea.SurgeryRootFloorForwardStrong
+import MandelbrotArea.SurgeryRootFloorHalfForward
+import MandelbrotArea.SurgeryRootFloorHalfCount
 import MandelbrotArea.RadialSumLogDiskPotential
 import MandelbrotArea.RadialSumLogDiskRoots
 import MandelbrotArea.RadialSumLogDiskParseval
@@ -480,6 +500,40 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.RootFloor.lift_visit
+#check Periods.Surgery.RootFloor.second_visit
+#check Periods.Surgery.RootFloor.between_visits
+#check Periods.Surgery.RootFloor.half_root
+#check Periods.Surgery.RootFloor.half_depth
+#check Periods.Surgery.RootFloor.half_component
+#check Periods.Surgery.RootFloor.linked
+#check Periods.Surgery.RootFloor.predecessor
+#check Periods.Surgery.RootFloor.fraction
+#check Periods.Surgery.RootFloor.fraction_coverage
+#check Periods.Surgery.RootFloor.fraction_failure
+#check Periods.Surgery.RootFloor.compare_tags
+#check Periods.Surgery.RootFloor.late_pair
+#check Periods.Surgery.RootFloor.later_predecessor
+#check Periods.Surgery.RootFloor.earlier_visits
+#check Periods.Surgery.RootFloor.prefix_charge
+#check Periods.Surgery.RootFloor.early_charge
+#check Periods.Surgery.RootFloor.charge_growth
+#check Periods.Surgery.RootFloor.sparse_coverage
+#check Periods.Surgery.RootFloor.backward_radius
+#check Periods.Surgery.RootFloor.fraction_rate
+#check Periods.Surgery.RootFloor.subexponential
+#check Periods.Surgery.RootFloor.rate_coverage
+#check Periods.Surgery.RootFloor.gap_slope
+#check Periods.Surgery.RootFloor.short_pair_radius
+#check Periods.Surgery.RootFloor.short_pair
+#check Periods.Surgery.RootFloor.forward_fraction
+#check Periods.Surgery.RootFloor.forward_coverage
+#check Periods.Surgery.RootFloor.forward_failure
+#check Periods.Surgery.RootFloor.forward_strong
+#check Periods.Surgery.RootFloor.forward_growth
+#check Periods.Surgery.RootFloor.half_forward
+#check Periods.Surgery.RootFloor.half_count
+#check Periods.Surgery.RootFloor.half_sequence
 #check Periods.RadialSum.LogDisk.weight_integrable
 #check Periods.RadialSum.LogDisk.radial_log
 #check Periods.RadialSum.LogDisk.circle_product
@@ -3035,6 +3089,40 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.RootFloor.lift_visit
+#print axioms Periods.Surgery.RootFloor.second_visit
+#print axioms Periods.Surgery.RootFloor.between_visits
+#print axioms Periods.Surgery.RootFloor.half_root
+#print axioms Periods.Surgery.RootFloor.half_depth
+#print axioms Periods.Surgery.RootFloor.half_component
+#print axioms Periods.Surgery.RootFloor.linked
+#print axioms Periods.Surgery.RootFloor.predecessor
+#print axioms Periods.Surgery.RootFloor.fraction
+#print axioms Periods.Surgery.RootFloor.fraction_coverage
+#print axioms Periods.Surgery.RootFloor.fraction_failure
+#print axioms Periods.Surgery.RootFloor.compare_tags
+#print axioms Periods.Surgery.RootFloor.late_pair
+#print axioms Periods.Surgery.RootFloor.later_predecessor
+#print axioms Periods.Surgery.RootFloor.earlier_visits
+#print axioms Periods.Surgery.RootFloor.prefix_charge
+#print axioms Periods.Surgery.RootFloor.early_charge
+#print axioms Periods.Surgery.RootFloor.charge_growth
+#print axioms Periods.Surgery.RootFloor.sparse_coverage
+#print axioms Periods.Surgery.RootFloor.backward_radius
+#print axioms Periods.Surgery.RootFloor.fraction_rate
+#print axioms Periods.Surgery.RootFloor.subexponential
+#print axioms Periods.Surgery.RootFloor.rate_coverage
+#print axioms Periods.Surgery.RootFloor.gap_slope
+#print axioms Periods.Surgery.RootFloor.short_pair_radius
+#print axioms Periods.Surgery.RootFloor.short_pair
+#print axioms Periods.Surgery.RootFloor.forward_fraction
+#print axioms Periods.Surgery.RootFloor.forward_coverage
+#print axioms Periods.Surgery.RootFloor.forward_failure
+#print axioms Periods.Surgery.RootFloor.forward_strong
+#print axioms Periods.Surgery.RootFloor.forward_growth
+#print axioms Periods.Surgery.RootFloor.half_forward
+#print axioms Periods.Surgery.RootFloor.half_count
+#print axioms Periods.Surgery.RootFloor.half_sequence
 #print axioms Periods.RadialSum.LogDisk.weight_integrable
 #print axioms Periods.RadialSum.LogDisk.radial_log
 #print axioms Periods.RadialSum.LogDisk.circle_product

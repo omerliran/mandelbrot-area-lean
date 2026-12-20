@@ -24,7 +24,6 @@ import MandelbrotArea.LocalCubicRateCoverage
 import MandelbrotArea.LocalCubicTargetCoverage
 import MandelbrotArea.MissedReturns
 import MandelbrotArea.OptimalSublevel
-import MandelbrotArea.OrbitPowerReturn
 import MandelbrotArea.PairedCoverage
 import MandelbrotArea.PassageTest
 import MandelbrotArea.PerturbCriterion
@@ -90,8 +89,13 @@ import MandelbrotArea.SurgeryRootFloorDeepDrop
 import MandelbrotArea.SurgeryRootFloorDropCount
 import MandelbrotArea.SurgeryRootFloorDropObstruction
 import MandelbrotArea.SurgeryRootFloorEitherMass
+import MandelbrotArea.SurgeryRootFloorForwardStrong
+import MandelbrotArea.SurgeryRootFloorHalfCount
 import MandelbrotArea.SurgeryRootFloorLargeCharge
+import MandelbrotArea.SurgeryRootFloorPrefixCharge
 import MandelbrotArea.SurgeryRootFloorSlow
+import MandelbrotArea.SurgeryRootFloorSparseCoverage
+import MandelbrotArea.SurgeryRootFloorSubexponential
 import MandelbrotArea.SurgeryRootFloorWindowComponent
 import MandelbrotArea.TargetDensity
 import MandelbrotArea.TerminalCoverage
@@ -123,5 +127,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 6113 do throwError "Expected 6113 project modules, checked {found}"
+  unless found == 6133 do throwError "Expected 6133 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"
