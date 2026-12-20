@@ -5449,6 +5449,126 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Diameter growth and wandering components
+
+Let $f(z)=z^2+c$, $P_i=f^i(c)$, $D_i=|(f^i)'(c)|$. Assume
+`InfiniteReturns c`. For each [level](HighPeriods.md) of period $q$,
+let $K$ be its central little filled Julia set. Write $K_j=f^j(K)$.
+The tower is the union of the $K_j$ for $0\le j<q$. The set
+$J_\infty$ below is the intersection of **all** these towers.
+A continuum here means a nonempty compact connected set.
+
+### A dichotomy in the dynamical plane
+
+If $D_n$ does not have a bound $D_n\le C_L L^n$ for every $L>1$,
+there is some $t>0$ such that **uncountably many distinct connected
+components of $J_\infty$** have all of the following properties.
+
+* Each is a continuum of diameter at least $t$.
+* Each meets the closure of the forward orbit of zero.
+* For each such component $X$, the sets $f^i(X)$, $i\ge0$, are pairwise disjoint.
+
+The formal statement [`countable_slow`](MandelbrotArea/TileGrowthUncountable.lean)
+uses the contrapositive. Different components are disjoint.
+The last property compares iterates of a single component.
+
+For context, [Levin and Przytycki, Corollary 1.4](https://arxiv.org/pdf/2212.13070#page=5)
+establish zero growth exponent at the critical value for infinitely
+many satellite renormalizations. Their Remark 1.1 discusses the
+obstruction from a nontrivial continuum in $J_\infty$. The argument
+here uses finite diameter estimates. It does not formalize their
+satellite theorem or assume it in Lean.
+
+### Consequence for coverage
+
+Let $d_n$ be distance to the nearest center of period at most $n+1$.
+Suppose that for some fixed $B\ge1$, $\delta>0$, $L>1$ and $A>0$
+there are arbitrarily large $B$-shielded times $k$ and indices $n$
+with
+$$
+ L^{n-k}|P_k|\le A,\qquad (1+\delta)d_n\le d_k .
+$$
+At such times $|P_k|^2\le B|y-c|$ whenever $f^j(y)=0$ with $j\le k$.
+If `Ample c` fails, [`many_wandering`](MandelbrotArea/RimReturnPlaneSeparatorWanderingCoverage.lean)
+gives the uncountable family above. Thus countability at each fixed
+positive diameter suffices for coverage **under the displayed drop
+hypothesis**. Both the existence of the drops and exclusion of the
+geometric obstruction remain open in general.
+
+### One finite cycle
+
+Write $d=\operatorname{diam}S$, $d'=\operatorname{diam}f(S)$ for
+a continuum $S$. Then
+$$
+ d^2\le4d',\qquad 2|x|d\le d'+2d^2\le9d'\quad(x\in S).
+$$
+To prove the [first inequality](MandelbrotArea/TileGrowthSpan.lean),
+take endpoints $y,z$ of a diameter and a point $w$ of $S$ equidistant
+from them. Each distance to $w$ is at least $d/2$, and
+$d\le |y+w|+|z+w|$. Now apply the difference of squares.
+For the [second inequality](MandelbrotArea/TileGrowthStep.lean) use
+$2|x|\le |y+z|+2d$. In particular $2|x|d\le b d'$ if $b>1$ and
+$bd\le(b-1)|x|$.
+
+Fix $L>1$, choose $b=(1+L)/2$ and $N$ with $9^3<(L/b)^N$.
+[Nonperiodicity of zero and continuity](MandelbrotArea/TileGrowthSpacing.lean)
+give $r>0$ such that any $q$ consecutive iterates visit the closed
+$r$-disk at most $q/N+1$ times. Set $t=(b-1)r/b$.
+For a level with $q\ge N$, suppose that at most $q/N$ of
+$K_1,\ldots,K_q$ have diameter greater than $t$.
+[Multiply the one-step bounds](MandelbrotArea/TileGrowthProduct.lean)
+starting at any $x\in K_1$. The diameters telescope, with the final
+diameter at most the starting diameter, which is positive. There
+are at most $3q/N$ exceptions to the factor $b$. This gives
+[the bound $|(f^q)'(x)|\le L^q$](MandelbrotArea/TileGrowthCycle.lean).
+The same level [therefore gives](MandelbrotArea/TileGrowthIterate.lean)
+$D_n\le4^q L^n$ for **every** $n$.
+
+### Passing to deeper levels
+
+Let $a_q(t)$ be the fraction of the $q$ tiles with diameter above $t$.
+For $q\mid n$ the [nesting theorem](MandelbrotArea/Nesting.lean) sends
+the later tile $K'_{i+1}$ into $K_{1+(i\bmod q)}$.
+For fixed $q,t$ there is a radius $r>0$ such that
+$$
+ a_n(t)\le a_q(t)\,a_n(r).
+$$
+Indeed if $K'_{i+1}$ has diameter above $t$, its whole block of $q$
+tiles has diameters above $r$. This follows from
+[$d^2\le4d'$ and $d'\le4d$](MandelbrotArea/TileGrowthNeighbors.lean).
+For $0\le j<q$ the [injection](MandelbrotArea/TileGrowthBlocks.lean)
+$(i,j)\mapsto(i\bmod q,q\lfloor i/q\rfloor+j)$ gives
+[the product bound](MandelbrotArea/TileGrowthFraction.lean).
+Every fixed level divides every sufficiently high level. If
+$a_n(r)\le b_0<1$ occurs on arbitrarily high levels for every
+$r>0$ with the same $b_0$, [iteration](MandelbrotArea/TileGrowthShare.lean)
+makes $a_q(t)$ arbitrarily small for any fixed $t$.
+Otherwise, [for each prescribed fraction below one](MandelbrotArea/RimReturnPlaneSeparatorLargeTiles.lean),
+some positive diameter threshold is exceeded by more than this
+fraction of the tiles at every sufficiently high level.
+
+### Why there are uncountably many components
+
+Choose a threshold with more than half the tiles above it at all
+sufficiently high levels. Suppose a residue accounts for at least
+$1/M$ of all positions in large tiles along arbitrarily high levels.
+Choose an intermediate multiple $q\ge2M$. Removing any one finer
+residue leaves at least $1/(2M)$ of the positions.
+[Counting twice](MandelbrotArea/TileGrowthResidues.lean) and using
+the finite pigeonhole principle gives
+[two fixed finer residues](MandelbrotArea/TileGrowthTwins.lean)
+that each retain a positive share along arbitrarily high levels.
+
+Repeat this [binary choice](MandelbrotArea/TileGrowthFork.lean).
+Each infinite sequence gives a nested intersection. Compactness keeps
+a [pair of separated points and a point in the orbit closure](MandelbrotArea/TileGrowthLimits.lean).
+Two different choices at a split can meet only at a periodic point.
+No periodic point survives all levels, so the [limits are disjoint](MandelbrotArea/TileGrowthSeparate.lean).
+The same label argument gives [wandering](MandelbrotArea/TileGrowthWandering.lean).
+Every connected subset of $J_\infty$ stays in a
+[single label at each level](MandelbrotArea/TileGrowthLabel.lean).
+Consequently each limit is a [whole connected component](MandelbrotArea/TileGrowthComponent.lean).
+
 ## Early progressions without derivative assumptions
 
 Write $P_l(a)=f_a^l(a)$, $P_l=P_l(c)$, $E_l=|(f_c^{l+1})'(c)|$,

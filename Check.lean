@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneSeparatorWanderingCoverage
 import MandelbrotArea.RimReturnPlaneSeparatorSparseCoverage
 import MandelbrotArea.RadialSumWeightedBandNearby
 import MandelbrotArea.RimReturnPlaneSeparatorStable
@@ -273,6 +274,48 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Envelope.DiameterGrowth.span_bound
+#check Periods.Renorm.Envelope.DiameterGrowth.tangent
+#check Periods.Renorm.Envelope.DiameterGrowth.coarse
+#check Periods.Renorm.Envelope.DiameterGrowth.fine
+#check Periods.Renorm.Envelope.DiameterGrowth.frequency
+#check Periods.Renorm.Envelope.DiameterGrowth.product
+#check Periods.Renorm.Envelope.DiameterGrowth.full_turn
+#check Periods.Renorm.Envelope.DiameterGrowth.cycle
+#check Periods.Renorm.Envelope.DiameterGrowth.iterate_cycles
+#check Periods.Renorm.Envelope.DiameterGrowth.finite_test
+#check Periods.Renorm.Envelope.DiameterGrowth.slow
+#check Periods.Renorm.Envelope.DiameterGrowth.from_mean
+#check Periods.Renorm.Envelope.DiameterGrowth.projection
+#check Periods.Renorm.Envelope.DiameterGrowth.successive
+#check Periods.Renorm.Envelope.DiameterGrowth.spread
+#check Periods.Renorm.Envelope.DiameterGrowth.blocks
+#check Periods.Renorm.Envelope.DiameterGrowth.multiply
+#check Periods.Renorm.Envelope.DiameterGrowth.powers
+#check Periods.Renorm.Envelope.DiameterGrowth.infrequent
+#check Periods.Renorm.Envelope.DiameterGrowth.remove_class
+#check Periods.Renorm.Envelope.DiameterGrowth.two_classes
+#check Periods.Renorm.Envelope.DiameterGrowth.Many.refine
+#check Periods.Renorm.Envelope.DiameterGrowth.BranchTile.fork
+#check Periods.Renorm.Envelope.DiameterGrowth.BranchTile.separate
+#check Periods.Renorm.Envelope.DiameterGrowth.nested_size
+#check Periods.Renorm.Envelope.DiameterGrowth.BranchTile.survives
+#check Periods.Renorm.Envelope.DiameterGrowth.core_aperiodic
+#check Periods.Renorm.Envelope.DiameterGrowth.BranchTile.wandering
+#check Periods.Renorm.Envelope.DiameterGrowth.family_at
+#check Periods.Renorm.Envelope.DiameterGrowth.alternative
+#check Periods.Renorm.Envelope.DiameterGrowth.same_label
+#check Periods.Renorm.Envelope.DiameterGrowth.full_wrap
+#check Periods.Renorm.Envelope.DiameterGrowth.BranchTile.component
+#check Periods.Renorm.Envelope.DiameterGrowth.uncountable
+#check Periods.Renorm.Envelope.DiameterGrowth.countable_slow
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.tile_clearance
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.large_fraction
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.tile_coverage
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.share_coverage
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.most_large
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.many_wandering
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.countable_coverage
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.terminal_lift
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.last_root
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.long_zeros
@@ -2330,6 +2373,48 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.span_bound
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.tangent
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.coarse
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.fine
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.frequency
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.product
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.full_turn
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.cycle
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.iterate_cycles
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.finite_test
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.slow
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.from_mean
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.projection
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.successive
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.spread
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.blocks
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.multiply
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.powers
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.infrequent
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.remove_class
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.two_classes
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.Many.refine
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.BranchTile.fork
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.BranchTile.separate
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.nested_size
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.BranchTile.survives
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.core_aperiodic
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.BranchTile.wandering
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.family_at
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.alternative
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.same_label
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.full_wrap
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.BranchTile.component
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.uncountable
+#print axioms Periods.Renorm.Envelope.DiameterGrowth.countable_slow
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.tile_clearance
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.large_fraction
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.tile_coverage
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.share_coverage
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.most_large
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.many_wandering
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.countable_coverage
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.terminal_lift
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.last_root
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.long_zeros

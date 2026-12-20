@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Diameter growth and wandering components](Surgery.md#diameter-growth-and-wandering-components). If rapid distance drops recur and coverage fails, uncountably many connected components of the common tower in the dynamical plane have a uniform positive lower bound on diameter. Each meets the postcritical closure and wanders. The [derivative estimate](MandelbrotArea/TileGrowthUncountable.lean) is independent of the drop hypothesis.
+
 [Early progressions without derivative assumptions](Surgery.md#early-progressions-without-derivative-assumptions). A sufficiently quick drop in nearest-center distance after close visits forces an early arithmetic progression if coverage fails. The [coverage test](MandelbrotArea/RimReturnPlaneSeparatorSparseCoverage.lean) uses only positions and times to exclude a pair in that progression. The existence of the required configurations remains open.
 
 [A common short period at a distance drop](Surgery.md#a-common-short-period-at-a-distance-drop). If coverage fails, a drop across comparable visits forces one of a bounded list of periods to give the same nearly neutral return at an endpoint and an early weak visit. The [derivative comparison](Surgery.md#comparing-derivatives-between-visits) holds without a coverage hypothesis.

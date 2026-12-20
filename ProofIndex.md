@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 29,861 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,878 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 29,950 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,907 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -4378,6 +4378,7 @@ These 29,861 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPlaneSeparatorLagRate](MandelbrotArea/RimReturnPlaneSeparatorLagRate.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.GuardedLag.`** `neutral_rate`
 * [RimReturnPlaneSeparatorLagTrap](MandelbrotArea/RimReturnPlaneSeparatorLagTrap.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.GuardedLag.`** `exterior` `signed_map` `signed_power`
 * [RimReturnPlaneSeparatorLagVariation](MandelbrotArea/RimReturnPlaneSeparatorLagVariation.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.GuardedLag.`** `denominator` `variation`
+* [RimReturnPlaneSeparatorLargeTiles](MandelbrotArea/RimReturnPlaneSeparatorLargeTiles.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `most_large` `share_coverage`
 * [RimReturnPlaneSeparatorLastNear](MandelbrotArea/RimReturnPlaneSeparatorLastNear.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `last_near` `last_near_base`
 * [RimReturnPlaneSeparatorLastRoot](MandelbrotArea/RimReturnPlaneSeparatorLastRoot.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `last_root`
 * [RimReturnPlaneSeparatorLaterClearance](MandelbrotArea/RimReturnPlaneSeparatorLaterClearance.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `later_clearance`
@@ -4463,6 +4464,7 @@ These 29,861 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPlaneSeparatorTally](MandelbrotArea/RimReturnPlaneSeparatorTally.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.Scale.`** `slow_tally` `tally_le` `tally_step`
 * [RimReturnPlaneSeparatorTarget](MandelbrotArea/RimReturnPlaneSeparatorTarget.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.`** `target_near`
 * [RimReturnPlaneSeparatorTerminalLift](MandelbrotArea/RimReturnPlaneSeparatorTerminalLift.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `terminal_lift`
+* [RimReturnPlaneSeparatorTileCoverage](MandelbrotArea/RimReturnPlaneSeparatorTileCoverage.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `large_fraction` `tile_clearance` `tile_coverage`
 * [RimReturnPlaneSeparatorTrace](MandelbrotArea/RimReturnPlaneSeparatorTrace.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `trace_root`
 * [RimReturnPlaneSeparatorTraceNear](MandelbrotArea/RimReturnPlaneSeparatorTraceNear.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `NearWeak.mono` `NearWeak.self` `trace_near`
 * [RimReturnPlaneSeparatorTracePrice](MandelbrotArea/RimReturnPlaneSeparatorTracePrice.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `expensive_trace`
@@ -4478,6 +4480,7 @@ These 29,861 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPlaneSeparatorUpperCompare](MandelbrotArea/RimReturnPlaneSeparatorUpperCompare.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `upper_compare`
 * [RimReturnPlaneSeparatorUpperSlope](MandelbrotArea/RimReturnPlaneSeparatorUpperSlope.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.GuardedLag.`** `upper_slope`
 * [RimReturnPlaneSeparatorVacant](MandelbrotArea/RimReturnPlaneSeparatorVacant.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `vacant` `vacant_coverage`
+* [RimReturnPlaneSeparatorWanderingCoverage](MandelbrotArea/RimReturnPlaneSeparatorWanderingCoverage.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `countable_coverage` `many_wandering`
 * [RimReturnPlaneSeparatorWeak](MandelbrotArea/RimReturnPlaneSeparatorWeak.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.`** `Slice.floor` `Slice.order` `Slice.other` `Slice.size` `Slice.time` `weak`
 * [RimReturnPlaneSeparatorWeakWindow](MandelbrotArea/RimReturnPlaneSeparatorWeakWindow.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `weak_window`
 * [RimReturnPlaneSeparatorWeightedNear](MandelbrotArea/RimReturnPlaneSeparatorWeightedNear.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.`** `weighted_near` `weighted_near_base`
@@ -5810,6 +5813,32 @@ These 29,861 theorem names come from the Lean environment used by [Audit.lean](A
 * [ThirdSlots](MandelbrotArea/ThirdSlots.lean) **`MandelbrotArea.CubicTwist.`** `code.eq_1` `power_mod` `scale` `scaled` `stretch.eq_1` `stretch_inj` `stretch_range` `supported` `third_slots`
 * [Three](MandelbrotArea/Three.lean) **`MandelbrotArea.Three.`** `F_one` `area` `cycle` `deriv_three` `disjoint_core` `exists_attracting` `inj` `measurable_domain` `measurable_region` `mem_iff` `mult.eq_1` `param_deriv` `region.eq_1` `region_subset` `remaining.eq_1` `subset` `trace.eq_1`
 * [TileContacts](MandelbrotArea/TileContacts.lean) **`MandelbrotArea.Periods.Renorm.Envelope.`** `Family.iUnion` `point_contact` `thin_pair` `tile_add` `tile_mod` `tile_next` `tile_thin` `wrap`
+* [TileGrowthBlocks](MandelbrotArea/TileGrowthBlocks.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `blocks`
+* [TileGrowthBranch](MandelbrotArea/TileGrowthBranch.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `BranchTile.compact` `BranchTile.connected` `BranchTile.in_tower` `BranchTile.level` `BranchTile.many` `BranchTile.mk.inj` `BranchTile.mk.injEq` `BranchTile.mk.sizeOf_spec` `BranchTile.start` `BranchTile.wide` `contact_after` `subset_parent`
+* [TileGrowthComponent](MandelbrotArea/TileGrowthComponent.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.BranchTile.`** `component`
+* [TileGrowthCycle](MandelbrotArea/TileGrowthCycle.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `absorb` `cycle` `full_turn`
+* [TileGrowthFamily](MandelbrotArea/TileGrowthFamily.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `alternative` `family_at`
+* [TileGrowthFork](MandelbrotArea/TileGrowthFork.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.BranchTile.`** `fork` `step`
+* [TileGrowthFraction](MandelbrotArea/TileGrowthFraction.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `at_most_one` `fraction.eq_1` `multiply`
+* [TileGrowthIterate](MandelbrotArea/TileGrowthIterate.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `finite_test` `initial_bound` `iterate_cycles`
+* [TileGrowthLabel](MandelbrotArea/TileGrowthLabel.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `same_label` `same_positive`
+* [TileGrowthLimits](MandelbrotArea/TileGrowthLimits.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `BranchTile.survives` `BranchTile.touches` `nested_size`
+* [TileGrowthMany](MandelbrotArea/TileGrowthMany.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `class_data` `first_many`
+* [TileGrowthMean](MandelbrotArea/TileGrowthMean.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `from_mean` `slow`
+* [TileGrowthNeighbors](MandelbrotArea/TileGrowthNeighbors.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `projection` `successive` `within`
+* [TileGrowthProduct](MandelbrotArea/TileGrowthProduct.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `exceptionalSteps.eq_1` `product`
+* [TileGrowthResidues](MandelbrotArea/TileGrowthResidues.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `pick_class` `remove_class` `two_classes`
+* [TileGrowthSeparate](MandelbrotArea/TileGrowthSeparate.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.BranchTile.`** `aperiodic` `chain.congr_simp` `chain.eq_1` `chain.eq_2` `chain.eq_def` `increasing` `next.congr_simp` `separate` `through_level`
+* [TileGrowthShare](MandelbrotArea/TileGrowthShare.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `infrequent` `powers`
+* [TileGrowthSpacing](MandelbrotArea/TileGrowthSpacing.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `frequency` `no_short_loop` `spacing_count`
+* [TileGrowthSpan](MandelbrotArea/TileGrowthSpan.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `chord` `endpoints` `middle` `span_bound`
+* [TileGrowthSpread](MandelbrotArea/TileGrowthSpread.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `spread`
+* [TileGrowthStep](MandelbrotArea/TileGrowthStep.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `coarse` `fine` `tangent`
+* [TileGrowthTwins](MandelbrotArea/TileGrowthTwins.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.Many.`** `refine`
+* [TileGrowthUncountable](MandelbrotArea/TileGrowthUncountable.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `binary_range` `countable_slow` `uncountable`
+* [TileGrowthWandering](MandelbrotArea/TileGrowthWandering.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `BranchTile.inside` `BranchTile.wandering` `core_aperiodic` `core_forward`
+* [TileGrowthWidth](MandelbrotArea/TileGrowthWidth.lean) **`MandelbrotArea.Periods.Renorm.Envelope.DiameterGrowth.`** `first` `follows` `through` `tile_compact` `wrap_width`
+* [TileGrowthWrap](MandelbrotArea/TileGrowthWrap.lean) **`MandelbrotArea.Periods.Renorm.Envelope.`** `DiameterGrowth.full_wrap` `DiameterGrowth.positive_tile` `tile.eq_1`
 * [TipBarrier](MandelbrotArea/TipBarrier.lean) **`MandelbrotArea.Periods.Renorm.Tip.`** `apart` `barrier` `classified` `undecided.advance` `undecided.fixed` `undecided.inside`
 * [TipCoverage](MandelbrotArea/TipCoverage.lean) **`MandelbrotArea.Periods.Renorm.Tip.`** `excursion` `obstruction` `separated` `tip` `uniform`
 * [TipRadii](MandelbrotArea/TipRadii.lean) **`MandelbrotArea.Periods.Renorm.Tip.`** `backward` `critical_two` `radius` `rim` `shrink`
