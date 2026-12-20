@@ -12,6 +12,21 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryRootFloorConnectedGrowth
+import MandelbrotArea.SurgeryRootFloorNearZeroSize
+import MandelbrotArea.SurgeryRootFloorMarkedSize
+import MandelbrotArea.SurgeryRootFloorTinyTotal
+import MandelbrotArea.SurgeryRootFloorBlockSelect
+import MandelbrotArea.SurgeryRootFloorReflectedPull
+import MandelbrotArea.SurgeryRootFloorWholePiece
+import MandelbrotArea.SurgeryRootFloorUniformMark
+import MandelbrotArea.SurgeryRootFloorSplitMark
+import MandelbrotArea.SurgeryRootFloorConnectedPull
+import MandelbrotArea.SurgeryRootFloorLateExit
+import MandelbrotArea.SurgeryRootFloorEndFloor
+import MandelbrotArea.SurgeryRootFloorFullFloor
+import MandelbrotArea.SurgeryRootFloorDiskOrComponent
+import MandelbrotArea.SurgeryRootFloorUnshieldedEarly
 import MandelbrotArea.SurgeryRootFloorSlopingMinimum
 import MandelbrotArea.SurgeryRootFloorSlopingPrefix
 import MandelbrotArea.SurgeryRootFloorTimedNearest
@@ -550,6 +565,35 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.RootFloor.small_branch
+#check Periods.Surgery.RootFloor.connected_growth
+#check Periods.Surgery.RootFloor.marked_omits
+#check Periods.Surgery.RootFloor.small_rate
+#check Periods.Surgery.RootFloor.near_zero_size
+#check Periods.Surgery.RootFloor.marked_size
+#check Periods.Surgery.RootFloor.tiny_expand
+#check Periods.Surgery.RootFloor.tiny_total
+#check Periods.Surgery.RootFloor.block_total
+#check Periods.Surgery.RootFloor.block_select
+#check Periods.Surgery.RootFloor.contact_image
+#check Periods.Surgery.RootFloor.reflected_pull
+#check Periods.Surgery.RootFloor.last_piece
+#check Periods.Surgery.RootFloor.whole_piece
+#check Periods.Surgery.RootFloor.uniform_mark
+#check Periods.Surgery.RootFloor.square_close
+#check Periods.Surgery.RootFloor.last_middle
+#check Periods.Surgery.RootFloor.split_mark
+#check Periods.Surgery.RootFloor.connected_pull
+#check Periods.Surgery.RootFloor.connected_half_scale
+#check Periods.Surgery.RootFloor.late_exit
+#check Periods.Surgery.RootFloor.MissesScore.trim
+#check Periods.Surgery.RootFloor.end_floor
+#check Periods.Surgery.RootFloor.full_floor
+#check Periods.Surgery.RootFloor.disk_or_component
+#check Periods.Surgery.RootFloor.shield_or_component
+#check Periods.Surgery.RootFloor.eventual_disk
+#check Periods.Surgery.RootFloor.unshielded_coverage
+#check Periods.Surgery.RootFloor.unshielded_early
 #check Periods.Surgery.RootFloor.sloping_minimum
 #check Periods.Surgery.RootFloor.sloping_step
 #check Periods.Surgery.RootFloor.sloping_prefix
@@ -3322,6 +3366,35 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.RootFloor.small_branch
+#print axioms Periods.Surgery.RootFloor.connected_growth
+#print axioms Periods.Surgery.RootFloor.marked_omits
+#print axioms Periods.Surgery.RootFloor.small_rate
+#print axioms Periods.Surgery.RootFloor.near_zero_size
+#print axioms Periods.Surgery.RootFloor.marked_size
+#print axioms Periods.Surgery.RootFloor.tiny_expand
+#print axioms Periods.Surgery.RootFloor.tiny_total
+#print axioms Periods.Surgery.RootFloor.block_total
+#print axioms Periods.Surgery.RootFloor.block_select
+#print axioms Periods.Surgery.RootFloor.contact_image
+#print axioms Periods.Surgery.RootFloor.reflected_pull
+#print axioms Periods.Surgery.RootFloor.last_piece
+#print axioms Periods.Surgery.RootFloor.whole_piece
+#print axioms Periods.Surgery.RootFloor.uniform_mark
+#print axioms Periods.Surgery.RootFloor.square_close
+#print axioms Periods.Surgery.RootFloor.last_middle
+#print axioms Periods.Surgery.RootFloor.split_mark
+#print axioms Periods.Surgery.RootFloor.connected_pull
+#print axioms Periods.Surgery.RootFloor.connected_half_scale
+#print axioms Periods.Surgery.RootFloor.late_exit
+#print axioms Periods.Surgery.RootFloor.MissesScore.trim
+#print axioms Periods.Surgery.RootFloor.end_floor
+#print axioms Periods.Surgery.RootFloor.full_floor
+#print axioms Periods.Surgery.RootFloor.disk_or_component
+#print axioms Periods.Surgery.RootFloor.shield_or_component
+#print axioms Periods.Surgery.RootFloor.eventual_disk
+#print axioms Periods.Surgery.RootFloor.unshielded_coverage
+#print axioms Periods.Surgery.RootFloor.unshielded_early
 #print axioms Periods.Surgery.RootFloor.sloping_minimum
 #print axioms Periods.Surgery.RootFloor.sloping_step
 #print axioms Periods.Surgery.RootFloor.sloping_prefix

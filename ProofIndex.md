@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 30,734 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,183 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 30,763 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,198 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -5608,6 +5608,7 @@ These 30,734 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryRootFloorBlockCut](MandelbrotArea/SurgeryRootFloorBlockCut.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `block.eq_1` `block_le` `block_split` `block_start` `critical_after` `from_point_continuous`
 * [SurgeryRootFloorBlockGrowth](MandelbrotArea/SurgeryRootFloorBlockGrowth.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `block_choice` `block_induction` `later_growth`
 * [SurgeryRootFloorBlockPrices](MandelbrotArea/SurgeryRootFloorBlockPrices.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `copy_price` `forward_ratio` `small_copy`
+* [SurgeryRootFloorBlockSelect](MandelbrotArea/SurgeryRootFloorBlockSelect.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `block_select` `block_total`
 * [SurgeryRootFloorBound](MandelbrotArea/SurgeryRootFloorBound.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `bound`
 * [SurgeryRootFloorBoundedDrops](MandelbrotArea/SurgeryRootFloorBoundedDrops.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `bounded_component` `bounded_coverage` `bounded_drops`
 * [SurgeryRootFloorBranchWindow](MandelbrotArea/SurgeryRootFloorBranchWindow.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `branch_window`
@@ -5627,6 +5628,8 @@ These 30,734 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryRootFloorCollarSuffix](MandelbrotArea/SurgeryRootFloorCollarSuffix.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `Collar.suffix` `collar_tail`
 * [SurgeryRootFloorCollarWalk](MandelbrotArea/SurgeryRootFloorCollarWalk.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `balance_walk` `guard_derivative`
 * [SurgeryRootFloorCompare](MandelbrotArea/SurgeryRootFloorCompare.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `distance_compare` `precritical`
+* [SurgeryRootFloorConnectedGrowth](MandelbrotArea/SurgeryRootFloorConnectedGrowth.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `connected_growth` `small_branch`
+* [SurgeryRootFloorConnectedPull](MandelbrotArea/SurgeryRootFloorConnectedPull.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `connected_half_scale` `connected_pull`
 * [SurgeryRootFloorCoverage](MandelbrotArea/SurgeryRootFloorCoverage.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `coverage` `single`
 * [SurgeryRootFloorCross](MandelbrotArea/SurgeryRootFloorCross.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `cross`
 * [SurgeryRootFloorCubicChain](MandelbrotArea/SurgeryRootFloorCubicChain.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `cubic_chain`
@@ -5636,6 +5639,7 @@ These 30,734 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryRootFloorDerivativePeak](MandelbrotArea/SurgeryRootFloorDerivativePeak.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `root_peak`
 * [SurgeryRootFloorDescent](MandelbrotArea/SurgeryRootFloorDescent.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `advance` `descend`
 * [SurgeryRootFloorDirection](MandelbrotArea/SurgeryRootFloorDirection.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `direction` `little` `toward`
+* [SurgeryRootFloorDiskOrComponent](MandelbrotArea/SurgeryRootFloorDiskOrComponent.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `disk_or_component` `shield_or_component`
 * [SurgeryRootFloorDiskProtection](MandelbrotArea/SurgeryRootFloorDiskProtection.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `disk_protection` `disk_shield` `half_orbit_shield`
 * [SurgeryRootFloorDiskSpeed](MandelbrotArea/SurgeryRootFloorDiskSpeed.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `disk_inside` `disk_speed`
 * [SurgeryRootFloorDropCount](MandelbrotArea/SurgeryRootFloorDropCount.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `drop_count` `drop_scale`
@@ -5647,6 +5651,7 @@ These 30,734 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryRootFloorEarlierRoot](MandelbrotArea/SurgeryRootFloorEarlierRoot.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `earlier_root`
 * [SurgeryRootFloorEarlierVisits](MandelbrotArea/SurgeryRootFloorEarlierVisits.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `earlier_visits`
 * [SurgeryRootFloorEitherMass](MandelbrotArea/SurgeryRootFloorEitherMass.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `either_mass` `first_mass`
+* [SurgeryRootFloorEndFloor](MandelbrotArea/SurgeryRootFloorEndFloor.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `MissesScore.trim` `end_floor`
 * [SurgeryRootFloorEndpoint](MandelbrotArea/SurgeryRootFloorEndpoint.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `endpoint` `orbit_endpoint`
 * [SurgeryRootFloorEntryMass](MandelbrotArea/SurgeryRootFloorEntryMass.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `entry_mass`
 * [SurgeryRootFloorEntryPrice](MandelbrotArea/SurgeryRootFloorEntryPrice.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `entry_count` `entry_price`
@@ -5667,6 +5672,7 @@ These 30,734 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryRootFloorFractionDisk](MandelbrotArea/SurgeryRootFloorFractionDisk.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `fraction_disk` `half_orbit_disk`
 * [SurgeryRootFloorFreeDerivative](MandelbrotArea/SurgeryRootFloorFreeDerivative.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `free_derivative`
 * [SurgeryRootFloorFreeSpeed](MandelbrotArea/SurgeryRootFloorFreeSpeed.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `free_speed`
+* [SurgeryRootFloorFullFloor](MandelbrotArea/SurgeryRootFloorFullFloor.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `full_floor`
 * [SurgeryRootFloorGapCost](MandelbrotArea/SurgeryRootFloorGapCost.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `gap_cost`
 * [SurgeryRootFloorGapSlope](MandelbrotArea/SurgeryRootFloorGapSlope.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `gap_slope`
 * [SurgeryRootFloorHalfCount](MandelbrotArea/SurgeryRootFloorHalfCount.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `half_count` `half_sequence`
@@ -5679,6 +5685,7 @@ These 30,734 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryRootFloorIsolatedDrop](MandelbrotArea/SurgeryRootFloorIsolatedDrop.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `isolated_drop`
 * [SurgeryRootFloorLargeCharge](MandelbrotArea/SurgeryRootFloorLargeCharge.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `large_charge`
 * [SurgeryRootFloorLastVisit](MandelbrotArea/SurgeryRootFloorLastVisit.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `Sample.complete` `terminal`
+* [SurgeryRootFloorLateExit](MandelbrotArea/SurgeryRootFloorLateExit.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `late_exit`
 * [SurgeryRootFloorLateLift](MandelbrotArea/SurgeryRootFloorLateLift.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `late_lift` `late_reciprocal`
 * [SurgeryRootFloorLatePair](MandelbrotArea/SurgeryRootFloorLatePair.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `compare_tags` `late_pair`
 * [SurgeryRootFloorLatePeak](MandelbrotArea/SurgeryRootFloorLatePeak.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `late_budget` `late_peak`
@@ -5692,6 +5699,7 @@ These 30,734 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryRootFloorLogarithmicGain](MandelbrotArea/SurgeryRootFloorLogarithmicGain.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `logarithmic_gain` `slope_combine`
 * [SurgeryRootFloorLongSample](MandelbrotArea/SurgeryRootFloorLongSample.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `divergent` `long_sample`
 * [SurgeryRootFloorMarkedPeak](MandelbrotArea/SurgeryRootFloorMarkedPeak.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `earlier_count` `marked_peak`
+* [SurgeryRootFloorMarkedSize](MandelbrotArea/SurgeryRootFloorMarkedSize.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `marked_size`
 * [SurgeryRootFloorMass](MandelbrotArea/SurgeryRootFloorMass.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `Controlled.limit` `combine` `parts` `total.eq_1`
 * [SurgeryRootFloorMassWindow](MandelbrotArea/SurgeryRootFloorMassWindow.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `mass_window` `peak_window`
 * [SurgeryRootFloorMatchedMass](MandelbrotArea/SurgeryRootFloorMatchedMass.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `matched_mass`
@@ -5701,6 +5709,7 @@ These 30,734 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryRootFloorMovingDisk](MandelbrotArea/SurgeryRootFloorMovingDisk.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `moving_disk`
 * [SurgeryRootFloorMovingError](MandelbrotArea/SurgeryRootFloorMovingError.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `moving_error`
 * [SurgeryRootFloorMovingSum](MandelbrotArea/SurgeryRootFloorMovingSum.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `moving_sum`
+* [SurgeryRootFloorNearZeroSize](MandelbrotArea/SurgeryRootFloorNearZeroSize.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `marked_omits` `near_zero_size` `small_rate`
 * [SurgeryRootFloorOccupation](MandelbrotArea/SurgeryRootFloorOccupation.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Sample.`** `mass` `occupation`
 * [SurgeryRootFloorOrbitAlong](MandelbrotArea/SurgeryRootFloorOrbitAlong.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `MassBound.along` `heavy_iterate` `heavy_ne` `heavy_opposite`
 * [SurgeryRootFloorOrbitList](MandelbrotArea/SurgeryRootFloorOrbitList.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `list_at` `uniform_limited`
@@ -5738,6 +5747,7 @@ These 30,734 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryRootFloorRecordDrop](MandelbrotArea/SurgeryRootFloorRecordDrop.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `record_drop`
 * [SurgeryRootFloorRecordInterval](MandelbrotArea/SurgeryRootFloorRecordInterval.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `record_interval` `relative_expansion`
 * [SurgeryRootFloorRecordSlope](MandelbrotArea/SurgeryRootFloorRecordSlope.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `record_slope`
+* [SurgeryRootFloorReflectedPull](MandelbrotArea/SurgeryRootFloorReflectedPull.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `contact_image` `reflected_pull`
 * [SurgeryRootFloorReflectedSmall](MandelbrotArea/SurgeryRootFloorReflectedSmall.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `inverse_obstruction` `reflected_small`
 * [SurgeryRootFloorResume](MandelbrotArea/SurgeryRootFloorResume.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `resume`
 * [SurgeryRootFloorRetain](MandelbrotArea/SurgeryRootFloorRetain.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `retain`
@@ -5778,6 +5788,7 @@ These 30,734 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryRootFloorSpatialCoverage](MandelbrotArea/SurgeryRootFloorSpatialCoverage.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `spatial_coverage` `spatial_limit`
 * [SurgeryRootFloorSpatialSum](MandelbrotArea/SurgeryRootFloorSpatialSum.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `spatial_sum`
 * [SurgeryRootFloorSpeedGap](MandelbrotArea/SurgeryRootFloorSpeedGap.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `speed_gap`
+* [SurgeryRootFloorSplitMark](MandelbrotArea/SurgeryRootFloorSplitMark.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `split_mark`
 * [SurgeryRootFloorStep](MandelbrotArea/SurgeryRootFloorStep.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `step`
 * [SurgeryRootFloorSubexponential](MandelbrotArea/SurgeryRootFloorSubexponential.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `rate_coverage` `subexponential`
 * [SurgeryRootFloorSublevelBound](MandelbrotArea/SurgeryRootFloorSublevelBound.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `sublevel_bound`
@@ -5794,15 +5805,19 @@ These 30,734 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryRootFloorTimedCoverage](MandelbrotArea/SurgeryRootFloorTimedCoverage.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `timed_coverage` `timed_test`
 * [SurgeryRootFloorTimedNearest](MandelbrotArea/SurgeryRootFloorTimedNearest.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `timed.eq_1` `timed_nearest` `timed_nonneg` `timed_of_slope`
 * [SurgeryRootFloorTimedPrefix](MandelbrotArea/SurgeryRootFloorTimedPrefix.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `timed_prefix`
+* [SurgeryRootFloorTinyTotal](MandelbrotArea/SurgeryRootFloorTinyTotal.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `tiny_expand` `tiny_total`
 * [SurgeryRootFloorTransported](MandelbrotArea/SurgeryRootFloorTransported.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `transported`
 * [SurgeryRootFloorTravel](MandelbrotArea/SurgeryRootFloorTravel.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `travel`
 * [SurgeryRootFloorTwoBounds](MandelbrotArea/SurgeryRootFloorTwoBounds.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `two_bounds`
+* [SurgeryRootFloorUniformMark](MandelbrotArea/SurgeryRootFloorUniformMark.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `last_middle` `square_close` `uniform_mark`
 * [SurgeryRootFloorUniformTotal](MandelbrotArea/SurgeryRootFloorUniformTotal.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `uniform_total`
 * [SurgeryRootFloorUniqueTail](MandelbrotArea/SurgeryRootFloorUniqueTail.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `critical_in_orbit` `unique_next` `unique_tail`
+* [SurgeryRootFloorUnshieldedEarly](MandelbrotArea/SurgeryRootFloorUnshieldedEarly.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `eventual_disk` `unshielded_coverage` `unshielded_early`
 * [SurgeryRootFloorUpperValue](MandelbrotArea/SurgeryRootFloorUpperValue.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `half_disk` `upper_value`
 * [SurgeryRootFloorVariation](MandelbrotArea/SurgeryRootFloorVariation.lean) **`MandelbrotArea.Periods.`** `ReturnJet.Reciprocal.Translation.partialSum.eq_1` `Surgery.RootFloor.local_variation` `Surgery.RootFloor.partial_piece`
 * [SurgeryRootFloorWalk](MandelbrotArea/SurgeryRootFloorWalk.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `transfer`
 * [SurgeryRootFloorWeightedSeparation](MandelbrotArea/SurgeryRootFloorWeightedSeparation.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `weighted_separation`
+* [SurgeryRootFloorWholePiece](MandelbrotArea/SurgeryRootFloorWholePiece.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `last_piece` `whole_piece`
 * [SurgeryRootFloorWideInterval](MandelbrotArea/SurgeryRootFloorWideInterval.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `first_step` `wide_interval`
 * [SurgeryRootFloorWideProducts](MandelbrotArea/SurgeryRootFloorWideProducts.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `wide_failure` `wide_products`
 * [SurgeryRootFloorWideSeparation](MandelbrotArea/SurgeryRootFloorWideSeparation.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `wide_separation`

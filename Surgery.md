@@ -5449,6 +5449,110 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Connected pullbacks and the middle of the orbit
+
+Use $P_j=f_c^j(c)$, $A_j=|P_j|$, $D_j=|(f_c^j)'(c)|$ and
+$E_j=D_{j+1}=2A_jD_j$. Suppose $c$ has no attracting cycle.
+For each integer $b\ge1$ and $K\ge1$ there are constants
+$\delta>0$ and $D>0$. Assume only
+$$
+ n+1\le bt,\qquad E_n\le K,\qquad 2A_n\le A_i\quad (0\le i<t).
+$$
+[Lean proves](MandelbrotArea/SurgeryRootFloorDiskOrComponent.lean)
+at least one of the following conclusions.
+
+* Some attracting component $U$ has $t<p(U)\le n+1$ and
+  $|c-a_U|^2 J_U^2\le D$.
+* There is a univalent inverse of $f_c^n$ through $c$ on
+  $B(P_n,\delta A_n)$.
+
+The second conclusion gives $A_n^2\le (2K/\delta)|x-c|$ whenever
+$f_c^j(x)=0$ and $0\le j\le n$. Thus either we have a component
+or we have shielding. The lower bound on middle visits in the
+[next section](#uniform-inverse-disks-from-a-factor-of-two)
+has been removed from this alternative. For the inverse disk
+alone the next section still supplies a result without any cap on $E_n$.
+
+[If coverage fails](MandelbrotArea/SurgeryRootFloorUnshieldedEarly.lean),
+the second conclusion holds at every sufficiently late qualifying
+visit. In particular, when $E_n\le K$ and shielding fails for a
+sufficiently large fixed constant, there must be a visit with
+$bi\le n$ and $A_i<2A_n$. The factor two is independent of $b,K$.
+The constant in the shielding test can depend on both. It remains
+open how to force enough components when only the disk is obtained,
+or when a very early visit prevents the factor two test.
+
+### A uniform estimate for connected sets
+
+For each $b$ and $\eta>0$ there is $\tau>0$ such that
+$n+1\le bt$, $2A_n\le A_i$ for $i<t$, and a connected set $S$
+with $c\in S$ satisfy
+$$
+ f_c^n(S)\subset B(P_n,\tau A_n)
+   \quad\Longrightarrow\quad S\subset B(c,\eta A_n^2).
+$$
+[This estimate](MandelbrotArea/SurgeryRootFloorConnectedPull.lean)
+has no derivative hypothesis. It applies to the entire connected
+set, even if an intermediate image contains zero.
+
+Use the stronger formulation with initial exclusion $A_i\ge4r$
+for $i<t$ and endpoint $A_n+hr\le3r$, where $0<h\le1$.
+Replace $A_n$ in the two disk radii by $r$. Here is the induction
+on the number $b$ of blocks.
+
+1. A [marked inverse](MandelbrotArea/SurgeryRootFloorMarkedSize.lean)
+   of any iterate of length $k$ with $k+1\le bt$, given in unit
+   disk coordinates over a disk of radius at most $r/16$ centered
+   within $3r$ of zero and sending the center to within $r^2$ of $c$,
+   has derivative of modulus at most $C_b r^2$ at the center.
+   If $c$ is absent from the inner half, use Koebe's quarter theorem.
+   If it is present and $4 A_k\le r$, use the
+   [exit derivative floor](MandelbrotArea/SurgeryRootFloorNearZeroSize.lean)
+   $256b^{\log_2(27/4)}E_k\ge1$ and distortion. Otherwise the disk
+   omits zero, so the image omits all preimages through depth $k$.
+   A nearby preimage yields the bound. Consequently a sufficiently
+   small concentric target [controls a whole connected set](MandelbrotArea/SurgeryRootFloorUniformMark.lean).
+2. Use the induction hypothesis with margin $h/2$. For an inverse
+   failure over a small disk, a contact of order $k$ with $n-k>t$
+   produces a [connected pullback through $c$](MandelbrotArea/SurgeryRootFloorReflectedPull.lean).
+   It contains the point $P_{l-k}$, where $l$ is the terminal time
+   at which the lift was attempted. Since $k+1\le(b-1)t$, the
+   induction hypothesis gives $A_{l-k-1}<\mu r$ for a prescribed
+   $\mu>0$. Also $k\ge t$ by the initial exclusion.
+3. If $A_i\ge\mu r$ for all $t\le i<n-t$, apply the
+   [block selection](MandelbrotArea/SurgeryRootFloorBlockSelect.lean)
+   from the next section, extended to very small targets using
+   [expansion between successive visits](MandelbrotArea/SurgeryRootFloorTinyTotal.lean).
+   Step 2 rules out every remaining contact, giving an
+   [inverse through $c$](MandelbrotArea/SurgeryRootFloorWholePiece.lean).
+   Step 1 then bounds $S$.
+4. Otherwise choose the last $i$ in the middle with $A_i<\mu r$.
+   Step 2 gives an inverse of $f_c^{n-i-1}$ through $P_{i+1}$.
+   Apply step 1 to $f_c^{i+1}(S)$ to put it in the disk of radius
+   $\mu^2r^2$ about $P_{i+1}$. Since $A_i<\mu r$, the
+   [quadratic step](MandelbrotArea/SurgeryRootFloorSplitMark.lean)
+   puts $f_c^i(S)$ within $4\mu r$ of $P_i$. Choose $\mu$ small
+   enough to invoke the induction hypothesis at $i$ with the
+   requested output tolerance. This choice precedes the application
+   of step 2 with the new tolerance $\mu^2$.
+
+### From connected pullbacks to a component or shielding
+
+Take $A_n\le2r$ and $E_n\le K$. Unless a component of controlled
+score exists, the [initial fraction theorem](MandelbrotArea/SurgeryRootFloorEndFloor.lean)
+gives $r\le C A_n$ and $rD_n\le CK$. If $A_i<r$ and all later
+$j<n-t$ have $A_j\ge r$, the last inverse from step 4 with
+$\mu=1$ gives [$E_i\le C_b rD_n$](MandelbrotArea/SurgeryRootFloorLateExit.lean).
+This includes any such $i$ in the final block.
+
+[Induct again on $b$](MandelbrotArea/SurgeryRootFloorFullFloor.lean).
+For the last such $i$ in the middle, apply the induction hypothesis
+with the new derivative cap because $i+1\le(b-1)t$.
+For each such $i$ in the last block apply the initial fraction
+theorem directly with the new cap. Thus the absence of a controlled
+component implies a positive uniform lower bound on $A_j/r$
+for **every** $j\le n$. With $r=A_n/2$ the inverse disk theorem applies.
+
 ## Uniform inverse disks from a factor of two
 
 Let $P_j=f_c^j(c)$, $A_j=|P_j|$, $D_j=|(f_c^j)'(c)|$ and

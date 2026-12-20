@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Connected pullbacks and the middle of the orbit](Surgery.md#connected-pullbacks-and-the-middle-of-the-orbit). Lean removes the middle-visit condition from the component or shielding alternative. A comparison at twice the final radius on any fixed initial fraction suffices at bounded exit derivative. A separate connected pullback estimate has no derivative cap.
+
 [Uniform inverse disks from a factor of two](Surgery.md#uniform-inverse-disks-from-a-factor-of-two). When the first half of an orbit stays at twice the final radius or farther, Lean gives a uniform inverse disk. A bounded exit derivative then gives shielding. A separate coverage criterion tests only earlier visits below a time-dependent derivative threshold.
 
 [Quadratic terms at every satellite depth](RadialSum.md#quadratic-terms-at-every-satellite-depth). Lean sums a quadratic model over all finite paths in six zeta values, corrects the period-two disk exactly, and bounds the real part of a second derivative term at satellite contacts. An absolutely convergent correction from periods three and higher remains open.
