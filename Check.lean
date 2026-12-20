@@ -12,6 +12,8 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneSeparatorStable
+import MandelbrotArea.RimReturnPlaneSeparatorListDrop
 import MandelbrotArea.RimReturnPlaneSeparatorWindowCoverage
 import MandelbrotArea.RadialSumInventoryExtended
 import MandelbrotArea.RadialSumWeightedBandExtended
@@ -269,6 +271,45 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.blocked_orbit
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.inverse_cost
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.omitted_origin
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.inverse_stretch
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.slope_compare
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.near_origin
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.orbit_floor
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.output_slope
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.upper_compare
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.inverse_window
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.compare_visits
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.inverse_near
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.inverse_alive
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.phase_cap
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.fraction_portion
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.controlled_drop
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.early_copy
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.either_copy
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.copy_coverage
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.stable
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.NearWeak.self
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.NearWeak.mono
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.trace_near
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.fixed_near
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.move_match
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.square_close
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.weighted_near
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.all_near
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.initial_floor
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.transfer_shield
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.Quiet.shrink
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.last_near
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.reserve
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.cap_passes
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.common_drop
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.test_count
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.entry
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.list_drop
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.list_coverage
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.Compensation.log_upper
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.Compensation.trade
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.Compensation.product
@@ -2255,6 +2296,45 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.blocked_orbit
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.inverse_cost
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.omitted_origin
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.inverse_stretch
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.slope_compare
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.near_origin
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.orbit_floor
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.output_slope
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.upper_compare
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.inverse_window
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.compare_visits
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.inverse_near
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.inverse_alive
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.phase_cap
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.fraction_portion
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.controlled_drop
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.early_copy
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.either_copy
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.copy_coverage
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.stable
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.NearWeak.self
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.NearWeak.mono
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.trace_near
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.fixed_near
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.move_match
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.square_close
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.weighted_near
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.all_near
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.initial_floor
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.transfer_shield
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.Quiet.shrink
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.last_near
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.reserve
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.cap_passes
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.common_drop
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.test_count
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.entry
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.list_drop
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.list_coverage
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.Compensation.log_upper
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.Compensation.trade
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.Compensation.product

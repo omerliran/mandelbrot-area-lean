@@ -1,6 +1,7 @@
 module
 
 public import MandelbrotArea.RimReturnPlaneSeparatorMarkedDisk
+public import MandelbrotArea.RimReturnPlaneSeparatorTraceNear
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -110,7 +111,8 @@ variable {y₀ : ℕ × ℂ} {y₁ : ι → ℕ × ℂ}
 
 /-- A common periodic point and period at each index. The bounds on
 the radius and on the two orbit scales are independent of the demanded
-accuracy. The period becomes short relative to the time of the visit. -/
+accuracy. The period becomes short relative to the time of the visit. A nearby visit can supply
+the small derivative. -/
 public structure Matching (l : Filter ι) (c : ℂ) (κ₀ I₀ : ι → ℕ)
     (y₁ : ι → ℕ × ℂ) (B T α κ₁ : ℝ) (m : ℕ) : Prop where
   infinite : InfiniteReturns c
@@ -124,7 +126,7 @@ public structure Matching (l : Filter ι) (c : ℂ) (κ₀ I₀ : ι → ℕ)
     I₀ v ≤ κ₀ v ∧ ‖critical (I₀ v) c‖ ≤ T*‖critical (κ₀ v) c‖ ∧
     Sweep.NearlyNeutral.Marked c (κ₀ v) (α*‖critical (κ₀ v) c‖) ((T/α)^2) κ₁ m (y₁ v)
   visits : ∀ ε : ℝ, 0 < ε → ∀ u : ℕ, ∀ᶠ v in l,
-    ‖dyn c (I₀ v+1)‖ ≤ ε ∧ Sweep.NearlyNeutral.Match c (κ₀ v) u
+    NearWeak c (κ₀ v) (I₀ v) ε ∧ Sweep.NearlyNeutral.Match c (κ₀ v) u
       (α*‖critical (κ₀ v) c‖) κ₁ 1 ε (I₀ v) (y₁ v)
 
 namespace Matching

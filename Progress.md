@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[A common short period at a distance drop](Surgery.md#a-common-short-period-at-a-distance-drop). If coverage fails, a drop across comparable visits forces one of a bounded list of periods to give the same nearly neutral return at an endpoint and an early weak visit. The [derivative comparison](Surgery.md#comparing-derivatives-between-visits) holds without a coverage hypothesis.
+
 [How a small derivative delays a change of scale](Surgery.md#how-a-small-derivative-delays-a-change-of-scale). A drop in nearest-center distance near a weak visit forces a preimage of zero near that visit whose derivative grows at an explicit rate. This gives a longer window in which the distance stays nearly constant if coverage fails.
 
 [A short neutral period at every weak visit](Surgery.md#a-short-neutral-period-at-every-weak-visit). A single period from a bounded list controls the orbit ratio up to sign, the dynamical derivative ratio and its logarithmic derivative. The result holds unconditionally with a fixed fraction of time remaining and at every visit if coverage fails. The simultaneous rigidity has yet to be excluded.

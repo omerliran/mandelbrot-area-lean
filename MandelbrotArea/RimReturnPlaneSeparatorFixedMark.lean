@@ -108,11 +108,11 @@ variable {Q h j₀ : ℕ} {W₁ : ι → ℂ} {κ₁ : ℝ}
 open Extension
 variable {y₀ : ℕ × ℂ} {y₁ : ι → ℕ × ℂ}
 
-public theorem fixed_mark (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T)
+public theorem fixed_near (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T)
     (o : 0 < α) (d : α ≤ 1) {A : ℕ} (a : 0 < A)
     (p : 0 < β) (q : β < 1) (u : 0 < ε) (N m : ℕ) (κ₁ : ℝ) :
     ∃ n : ℕ, ∃ θ : ℝ, 0 < θ ∧ ∀ k ≥ n, ∀ i y, 0 < m →
-      Selected c k i A m y B T α κ₁ → ‖dyn c (i+1)‖ ≤ θ →
+      Selected c k i A m y B T α κ₁ → NearWeak c k i θ →
       Sweep.NearlyNeutral.Match c k n (α*‖critical k c‖) κ₁ 1 θ i y →
       Quiet c k i y.1 N β ε := by
   by_contra! h
@@ -128,10 +128,20 @@ public theorem fixed_mark (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T)
     have X : Tendsto r atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
     filter_upwards [X.eventually (gt_mem_nhds δ₀),eventually_ge_atTop j] with v J E
     obtain ⟨_,_,F,G,_⟩ := H v
-    exact ⟨F.trans (le_of_lt J),loosen G E (le_of_lt J)⟩
+    exact ⟨F.mono (le_of_lt J),loosen G E (le_of_lt J)⟩
   have W := V.available a (Eventually.of_forall (fun v ↦ (H v).2.1.place))
   obtain ⟨v,g⟩ := (V.quiet W p q u N).exists
   exact (H v).2.2.2.2 g
+
+public theorem fixed_mark (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T)
+    (o : 0 < α) (d : α ≤ 1) {A : ℕ} (a : 0 < A)
+    (p : 0 < β) (q : β < 1) (u : 0 < ε) (N m : ℕ) (κ₁ : ℝ) :
+    ∃ n : ℕ, ∃ θ : ℝ, 0 < θ ∧ ∀ k ≥ n, ∀ i y, 0 < m →
+      Selected c k i A m y B T α κ₁ → ‖dyn c (i+1)‖ ≤ θ →
+      Sweep.NearlyNeutral.Match c k n (α*‖critical k c‖) κ₁ 1 θ i y →
+      Quiet c k i y.1 N β ε := by
+  obtain ⟨n,θ,h,F⟩ := fixed_near s b t o d a p q u N m κ₁
+  exact ⟨n,θ,h,fun k K i y R V W U ↦ F k K i y R V (NearWeak.self V.time W) U⟩
 
 end WeakReturn
 

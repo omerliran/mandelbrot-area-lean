@@ -126,7 +126,7 @@ public theorem room (p : 0 < β) (q : β < 1) (N : ℕ)
   · obtain ⟨K,k,H⟩ := hw.separate N
     have g := hw.positive
     have t := one_pos.trans_le k
-    obtain ⟨θ,h,V⟩ := trace_root s f hw.fence hw.width p q (div_pos g t)
+    obtain ⟨θ,h,V⟩ := trace_near s f hw.fence hw.width p q (div_pos g t)
     filter_upwards [hw.base,hw.visits _ h N,H,hw.late.eventually V] with v Z W X Y a u j J
     by_cases d : j ≤ κ₀ v
     · exact U v a u _ (by omega)

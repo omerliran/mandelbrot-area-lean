@@ -5449,6 +5449,121 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## A common short period at a distance drop
+
+Assume `InfiniteReturns c` and use $P_i,E_i,r,B,T$ as in
+[the derivative comparison](#comparing-derivatives-between-visits).
+Let $d_n$ be the distance to the nearest center of period at most
+$n+1$. Consider a shielded $k$, an earlier visit $i$ and a cutoff $n$
+with
+$$
+ i<k,\quad |P_i|\le Tr,\quad h=k-i,\quad i\le n,\quad h\le n+1,
+ \qquad d_n\ge (1+\delta)d_k .
+$$
+The cutoff covers the lengths $i+1$ and $h$.
+
+If `Ample c` fails, there are constants $A\ge1$, $\eta>0$ and
+$J\in\mathbb N$ with the following consequence. Make one list of
+periods $Q=m+1$ for $0\le m\le k$ using just
+$$
+  |P_m|\le Ar,\qquad E_m\ge\eta.
+$$
+[Its length is at most $J$](MandelbrotArea/RimReturnPlaneSeparatorPeriodTests.lean).
+Fix any $\delta,\varepsilon,C>0$, $0<\beta<1$ and positive
+integer $N$. [At every sufficiently late drop](MandelbrotArea/RimReturnPlaneSeparatorListDrop.lean)
+as above, some $Q$ on the list satisfies $NQ<h$ and the following test.
+
+* The endpoint $l$ is $k$ or $i$. The choice $l=i$ is allowed only
+  if $E_k>C E_i$. Thus with bounded derivative growth one can
+  require $l=k$.
+* Some $j\le l$ satisfies
+  $(N+1)(j+1)\le l+1$, $E_j\le\varepsilon$ and
+  $|P_j-P_l|\le\varepsilon|P_l|$.
+* The **same** $Q$ satisfies the [quiet period estimates](#the-estimates-for-the-same-period)
+  at $j$ and $l$, both normalized with $d_l$ and tested at
+  $N,\beta,\varepsilon$. These include a nearly neutral dynamical
+  derivative, a small logarithmic derivative difference, estimates
+  on the whole smaller parameter disk, and clearance from centers
+  for $N$ passes.
+
+The [stronger statement](MandelbrotArea/RimReturnPlaneSeparatorCommonDrop.lean)
+also gives a single point fixed by $f_c^Q$ close to both $P_{j+1}$
+and $P_{l+1}$. Its multiplier has absolute value in $(1,1+\varepsilon)$.
+The [coverage test](MandelbrotArea/RimReturnPlaneSeparatorListDrop.lean)
+does not need this point as an input. Finding sufficiently many
+qualifying drops and ruling out simultaneous satisfaction of the
+tests remain open.
+
+### Why the period can be taken so short
+
+1. If $E_k\le C E_i$ and the final position has no earlier weak
+   neighbor before $h$, the [inverse branch](MandelbrotArea/RimReturnPlaneSeparatorInverseNear.lean)
+   gives a disk around $P_i$ on which all intermediate iterates
+   avoid zero. The derivative ratio bounds the forward derivative.
+   [The quarter theorem](MandelbrotArea/RimReturnPlaneSeparatorFractionPortion.lean)
+   now supplies all the hypotheses for the existing period window,
+   contradicting the drop. This forces a weak visit near $P_k$,
+   even in [an arbitrarily short initial fraction of the gap](MandelbrotArea/RimReturnPlaneSeparatorEarlyCopy.lean).
+   If there is no such visit, $E_i$ must be small by the uniform
+   upper bound on $E_k$. This gives an [early weak visit near $P_i$](MandelbrotArea/RimReturnPlaneSeparatorEitherCopy.lean).
+2. A weak neighbor [supplies a moving preimage](MandelbrotArea/RimReturnPlaneSeparatorTraceNear.lean)
+   for the indicated visit. Thus the [matching argument](MandelbrotArea/RimReturnPlaneSeparatorMatching.lean)
+   accepts `NearWeak` in the first conjunct of `Matching.visits`.
+   Use `NearWeak.self` for a weak visit itself. The
+   [same period works throughout a neighborhood](MandelbrotArea/RimReturnPlaneSeparatorAllNear.lean)
+   at all later visits with the specified size and time conditions.
+   There is also a [weighted version](MandelbrotArea/RimReturnPlaneSeparatorWeightedNear.lean).
+3. For $l=k$ use the short time bound on $j$. For $l=i$ apply
+   the theorem with $i$ as the shielded time, with a disk fraction
+   $\gamma\ge\beta$ so close to one that $\gamma(1+\delta)>1$.
+   If $NQ\ge h$, [clearance would give](MandelbrotArea/RimReturnPlaneSeparatorCommonPeriod.lean)
+   $d_k\ge\gamma d_i\ge\gamma(1+\delta)d_k$. This is impossible.
+
+Even the [weaker conclusion about period length alone](MandelbrotArea/RimReturnPlaneSeparatorStable.lean)
+is uniform in a useful way. Both thresholds $A,\eta$ for a strong
+period can be chosen from $B,T$ alone, independent of $c,N,\delta$.
+
+## Comparing derivatives between visits
+
+Write $P_i=f_c^i(c)$ and $E_i=|(f_c^{i+1})'(c)|$ with the derivative
+in the dynamical plane. Fix $B,T\ge1$. At a shielded time $k$, set
+$r=|P_k|$. Shielding means $r^2\le B|x-c|$ for every $x$ mapping
+to zero in at most $k$ steps.
+
+[Lean proves](MandelbrotArea/RimReturnPlaneSeparatorComparable.lean)
+the following statement without any hypothesis about coverage. There
+are $A\ge1$ and $\eta>0$ chosen **before** any integer $N\ge1$.
+For that $N$ there are constants $C\ge1$ and $d>0$ such that,
+for any `InfiniteReturns c` and any
+$$
+  i<j\le k,\quad |P_i|,|P_j|\le Tr,\quad h=j-i,
+$$
+either there is an $m$ with
+$$
+ N(m+1)<h,\qquad |P_m|\le Ar,\qquad E_m\ge\eta,
+$$
+or both $E_i\le C E_j$ and $E_j\le C E_i$. In the second case
+when no such $m$ exists, the inverse of $f_c^h$ taking $P_j$
+to $P_i$ extends through $B(P_j,dr)$.
+
+* If the inverse is [blocked](MandelbrotArea/RimReturnPlaneSeparatorInverseCost.lean),
+  there is an earlier weak visit close to $P_j$ before time $h$.
+  A sufficiently weak visit would force an even
+  [shorter strong period](MandelbrotArea/RimReturnPlaneSeparatorInverseWindow.lean).
+  The quarter theorem on the inverse branch gives the
+  [first inequality](MandelbrotArea/RimReturnPlaneSeparatorInverseStretch.lean).
+* For the other direction use the [exclusion disk](MandelbrotArea/RimReturnPlaneSeparatorProtect.lean)
+  around $P_i$. If $f_c^h(x)$ is small compared to the preceding
+  critical values, the [inverse estimate](MandelbrotArea/RimReturnPlaneSeparatorOrigin.lean)
+  gives a zero within a small multiple of $|x|$ of $x$.
+  Thus on a smaller disk the [final values stay away from zero](MandelbrotArea/RimReturnPlaneSeparatorOrbitFloor.lean)
+  in units of $r$. Applying Cauchy to the reciprocal gives the
+  [opposite inequality](MandelbrotArea/RimReturnPlaneSeparatorUpperCompare.lean).
+
+The constants $C,d$ can deteriorate with $N$. This controls the
+derivatives through fixed multiples of the first eligible period.
+It leaves the behavior over longer intervals open.
+
 ## How a small derivative delays a change of scale
 
 Assume `InfiniteReturns c`. Set $P_i(a)=f_a^i(a)$,
