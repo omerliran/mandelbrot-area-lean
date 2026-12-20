@@ -2,8 +2,8 @@
 
 The largest run in this directory gives
 $$
- |H|\ge \frac{637447641264752504071883971647593668}{2^{120}}\pi
-     > 1.50658941370170469407258200 .
+ |H|\ge \frac{637447697268636695372584618014933341}{2^{120}}\pi
+     > 1.50658954606529597096978284 .
 $$
 Here $H$ is the union of all attracting components. Each such component
 lies in the Mandelbrot set. The computation uses C++ integer arithmetic
@@ -38,7 +38,7 @@ for source in check fast merge quadratic
 do
   c++ -O3 -std=c++20 "$source.cpp" -lgmpxx -lgmp -o "bin/$source"
 done
-python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through nanofull
+python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through descendants
 python3 -B bands.py results/periods.txt
 ```
 
@@ -46,7 +46,7 @@ Use local include and library paths for GMP when installed outside the
 compiler's search path. Each run needs an unused output directory.
 Allow at least 100 GB of free disk space for the longest run. Its search
 and verification can take many hours. The merge holds all proposals in
-memory before sorting by period. Use at least 32 GB of RAM for `nanofull`.
+memory before sorting by period. Use at least 32 GB of RAM for `descendants`.
 `--through base` checks only the original seeds. `--prepare-only`
 generates the arbitrary-precision inputs and certifies nothing.
 All generation and verification after obtaining the input are offline.
@@ -69,10 +69,11 @@ All generation and verification after obtaining the input are offline.
 | `ultra` | 542,062,818 | 1.50658916290378772975100207 |
 | `nano` | 582,885,811 | 1.50658938854170614457291764 |
 | `nanofull` | 584,493,919 | 1.50658941370170469407258200 |
+| `descendants` | 686,306,790 | 1.50658954606529597096978284 |
 
-The last row retained 292,249,754 representatives and dropped 59,165,410
+The last row retained 343,156,433 representatives and dropped 59,826,070
 overlapping or repeated proposals before reflection. The maximum
-period retained was 9,450. The last line of `periods.txt` contains the
+period retained was 10,672. The last line of `periods.txt` contains the
 totals. Different floating-point implementations can give different
 proposals and change the exact last digits. Every run checks its own
 proposals. A smaller list still gives a lower bound.
@@ -82,7 +83,7 @@ proposals. A smaller list still gives a lower bound.
 [The rational check](bands.py) groups the contributions by the
 highest power of two dividing each period. It uses the exact cardioid
 area in place of its lower bound. It checks the period totals against
-the summary row. Numerical inputs to Lean's [four-band test](../MandelbrotArea/RadialSumWeightedBandTest.lean)
+the summary row. Numerical inputs to Lean's [four-band test](../MandelbrotArea/RadialSumWeightedBandDescendants.lean)
 are rounded **down** to 20 places. These four inputs remain explicit
 hypotheses in Lean.
 
@@ -121,7 +122,18 @@ for selected centers from `wide`. The `nano` mesh searches four
 horizontal residue classes separately, then checks up to two coefficients
 at their centers. The `nanosat` stage searches for satellites of those
 centers. The `nanofull` stage computes longer prefixes for selected
-parents. All `--through` options operate cumulatively.
+parents. The `descendants` stage generates 51,567,339 further proposals
+from five earlier satellite lists. Of these, 51,558,275 passed the
+short check and 9,064 passed the higher precision retry. These counts
+include repeats. All `--through` options operate cumulatively.
+
+The [input reader](proposal.hpp) accepts finite subnormal coordinates.
+Even a coordinate rounded to zero must pass the same integer disk
+test as every other guess. On the reference run one imaginary
+coordinate below the normal binary64 range stopped a standard
+stream extraction. The affected batch resumed with coordinates
+smaller than $10^{-100}$ rounded to zero, far below one Q60 unit.
+The total number of completed checks matches the proposal count.
 
 The three checkers independently start from dyadic coordinates.
 Write $f_c(z)=z^2+c$, $Z_j(c)=f_c^j(0)$, $D_j=Z'_j(c)$ and

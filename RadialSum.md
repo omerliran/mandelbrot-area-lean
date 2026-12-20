@@ -663,25 +663,25 @@ gives the highest.
 
 | Part | Distinct components checked | Lower bound |
 | --- | ---: | ---: |
-| $X_0$ | 109,566,577 | 0.08350888275400463280 |
-| $X_1$ | 126,043,026 | 0.21150604502086028912 |
-| $X_2$ | 113,700,138 | 0.02682945526949771864 |
-| $Q$ | 235,184,177 | 0.00664778556116958907 |
+| $X_0$ | 111,636,435 | 0.08350888556295168664 |
+| $X_1$ | 137,513,986 | 0.21150606093894786057 |
+| $X_2$ | 132,419,860 | 0.02682948010493774502 |
+| $Q$ | 304,736,508 | 0.00664787436228621430 |
 
 These are [external integer checks](numerics/README.md#testing-the-two-proposed-attracting-areas)
-rounded down. Including the main cardioid gives $|H|>1.50658941370170469407$.
+rounded down. Including the main cardioid gives $|H|>1.50658954606529597096$.
 The four lower bounds are explicit hypotheses of
-[`four_candidates`](MandelbrotArea/RadialSumWeightedBandTest.lean).
+[`descendant_candidates`](MandelbrotArea/RadialSumWeightedBandDescendants.lean).
 Lean proves that under those hypotheses either proposed value
 of the unweighted sum requires
 
 $$
--0.00125209139292418<C_2<-0.00124954678769118.
+-0.001252059944728464<C_2<-0.001249651435975843.
 $$
 
 Evaluating the two ceilings separately with [rational intervals](numerics/bands.py)
 still gives overlapping ranges. The gap from the lower bound to
-the smaller proposed attracting area is about $2.475\cdot10^{-6}$.
+the smaller proposed attracting area is about $2.3423\cdot10^{-6}$.
 The two proposed areas differ by about $1.722\cdot10^{-10}$.
 Neither is excluded. No estimate for the nonattracting part of the
 Mandelbrot set is used here.

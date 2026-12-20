@@ -5449,6 +5449,120 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Period windows without a collision assumption
+
+Suppose `InfiniteReturns c`. Let $P_j=f_c^j(c)$,
+$E_j=|(f_c^{j+1})'(c)|$ and $d_j$ be the distance to the nearest
+center of period at most $j+1$. The derivative is in the phase plane.
+Write $u=P_k$. Shielding at $k$ means $|u|^2\le B|x-c|$ for every
+$x$ with $f_c^h(x)=0$ for some $0\le h\le k$.
+
+Fix $B,T\ge1$, $\eta>0$. At a shielded time suppose that
+
+$$
+ i<k,\qquad |P_i|\le T|u|,\qquad E_i,E_k\ge\eta.
+$$
+
+The two positions may be far apart on the scale $|u|$.
+If coverage fails, [the uniform estimate](MandelbrotArea/RimReturnPlaneSeparatorUniform.lean)
+is
+
+$$
+     \frac{d_{\max(i,k-i-1)}}{d_k}\longrightarrow 1
+     \qquad(k\longrightarrow\infty).
+$$
+
+The ratio is at least one by monotonicity. The cutoff in periods is
+the longer of $i+1$ and $k-i$. A fixed fractional decrease from this
+cutoff infinitely often [proves coverage](MandelbrotArea/RimReturnPlaneSeparatorCoverage.lean).
+The window ends at $k$. The [longer window for close visits](#rigidity-at-every-strong-revisit)
+uses a different hypothesis.
+
+### Returns that the dynamics supplies
+
+For each fixed $B\ge1$, $\eta>0$, and integer $N\ge1$, if coverage
+fails, there are $T\ge1$ and $\theta>0$ with the following property.
+For any $\epsilon>0$, at every sufficiently late $B$-shielded return
+with $E_k\ge\eta$, there exist $m\le i<k$ such that
+$$
+\begin{gathered}
+ |P_i|,|P_m|\le T|u|,\qquad E_i,E_m\ge\theta,\\
+ N(m+1)\le k-i,\qquad k+1\le 2^N(i+1),\qquad
+ d_i<(1+\epsilon)d_k .
+\end{gathered}
+$$
+
+* [One step](MandelbrotArea/RimReturnPlaneSeparatorCut.lean) uses
+  the upper bound on $E_k$ from shielding. If there were no earlier
+  visit within a sufficiently large constant times $|u|$, the
+  [deep return theorem](RimReturn.md#coverage-from-deep-returns-with-no-energy-bound)
+  would apply. The [splitting theorem](MandelbrotArea/RimReturnGapSweepSplit.lean)
+  now writes $k+1$ as the sum of two periods of strong visits.
+  Use the larger as the cutoff in the uniform estimate.
+* [Iteration](MandelbrotArea/RimReturnPlaneSeparatorWindows.lean) applies
+  the same argument to the larger piece with the adjusted shield
+  constant and derivative floor. Choose the shortest period removed.
+  It fits at least $N$ times in the total length removed.
+* [The unconditional alternative](MandelbrotArea/RimReturnPlaneSeparatorRecurring.lean)
+  applies to every infinitely renormalizable parameter. Either there
+  is coverage, or such windows occur at arbitrarily late times with
+  $|P_k|$ arbitrarily small. This uses the recurring strong shielded
+  returns already provided by [the inverse chart construction](RimReturn.md#controlled-returns-and-the-number-of-earlier-visits).
+
+The constants $T,\theta$ may deteriorate with $N$. The shorter period
+$m+1$ may be negligible compared with $k+1$. Neither a fixed fraction
+of the full period nor a conflicting lower bound on the gain has been
+established.
+
+### Why a decrease would force a contradiction
+
+Write $q=k-i$, $n=\max(i,q-1)$, and work along an ultrafilter.
+In normalized phase coordinates consider
+$$
+     F(z)=f_c^q(P_i+uz)/u .
+$$
+The indices of $F$ are suppressed. On a fixed disk about zero these
+maps are bounded by [lifting to the shielded disk](MandelbrotArea/RimReturnPlaneSeparatorStart.lean).
+The limit on the component $W$ of eventual local boundedness
+containing zero is [nonconstant](MandelbrotArea/RimReturnPlaneSeparatorActive.lean)
+by the derivative bounds at the two visits.
+
+1. Every point of $\partial W$ is approximated by zeros of $F$
+   with [uniformly bounded derivative](MandelbrotArea/RimReturnPlaneSeparatorZeros.lean)
+   for fixed accuracy. Indeed, at any finite boundary value outside
+   the [countable limiting postcritical set](MandelbrotArea/RimReturnPlanePostRank.lean),
+   the derivative must grow on approach from inside, since otherwise
+   an inverse disk would extend the bounded region. Choose a fixed
+   interior sample with large derivative. Its derivative is still
+   bounded along the filter. [Continuation to zero](MandelbrotArea/RimReturnPlaneSeparatorTarget.lean)
+   gives the desired preimage. In a neighborhood with no such
+   preimages, the finite boundary values would therefore belong
+   to a closed countable set. The [local boundary argument](MandelbrotArea/RimReturnPlaneSeparatorOmit.lean)
+   excludes this. Compactness gives a common cap on each bounded
+   part of the frontier.
+2. A fixed decrease in distance would give a center $a$ inside
+   $B(c,d_n)$ with a fixed margin and period $i+1+h$, $1\le h\le q$.
+   Thus a moving depth-$h$ preimage $Y$ meets $P_i$ at $a$.
+   Its [phase derivative at the base](MandelbrotArea/RescaleFreeGrowth.lean)
+   must exceed any fixed bound eventually. In contrast, the
+   depth-$q$ roots $Z$ with derivative below any prescribed cap
+   avoid $P_i$ throughout a slightly smaller parameter disk.
+3. On the initial fiber one obtains a [path of fixed width](MandelbrotArea/RimReturnPlaneSeparatorRoad.lean)
+   from $P_i$ to $Y(c)$ avoiding all those $Z(c)$. For the ratios
+   $1+gV$, where $g=Y/P_i-1$ and $V=P_i/(P_i-Z)$, take logarithms
+   vanishing at $a$. The coordinates $V$ are bounded, holomorphic
+   and disjoint. Harnack applied to differences gives
+   [coherent logarithms](MandelbrotArea/RimReturnPlaneSeparatorLogs.lean).
+   The resulting path is expressed as chains of arbitrarily short
+   steps. Its width is fixed **before** the derivative cap.
+4. Choose the cap from step 1 for an accuracy smaller than that
+   width. In normalized coordinates the path now
+   [cannot cross the frontier](MandelbrotArea/RimReturnPlaneSeparatorBound.lean).
+   Consequently $F$ is bounded on a uniform disk at its endpoint.
+   The [earlier landing estimate](MandelbrotArea/RimReturnPlaneSeparatorPrice.lean)
+   bounds $|(f_c^h)'(Y(c))|$ there. This contradicts step 2 and
+   proves [the distance estimate](MandelbrotArea/RimReturnPlaneSeparatorDistance.lean).
+
 ## A sharp derivative test for expanding revisits
 
 Continue with the [strong revisits](#rigidity-at-every-strong-revisit)

@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Period windows without a collision assumption](Surgery.md#period-windows-without-a-collision-assumption). If coverage fails, Lean proves that the distance to centers changes by a vanishing fraction over the final window determined by two strong returns. At every sufficiently late strong shielded return the dynamics supplies such a window. Its length relative to the full period remains uncontrolled.
+
 [A sharp derivative test for expanding revisits](Surgery.md#a-sharp-derivative-test-for-expanding-revisits). Under failure of coverage, the limiting phase derivative has modulus at least one throughout the normalized disk. Lean bounds the limiting difference of the scaled logarithmic derivatives by twice the log of the expansion factor.
 
 [Rigidity of neutral return derivatives](Surgery.md#rigidity-of-neutral-return-derivatives). If the phase derivative approaches modulus one at the base parameter and coverage fails, Lean proves that the limiting derivative is constant across the full normalized disk. A second test uses the logarithmic derivatives of the dynamical derivative products.
@@ -16,7 +18,7 @@ The [swarm proof directory](swarm/README.md) contains the checker version, twelv
 
 [Moving preimages at expanding returns](Surgery.md#moving-preimages-at-expanding-returns). A strong revisit preserves a fixed fraction of the distance to earlier centers for any fixed number of further return intervals. Under uniform expansion, Lean constructs a nearby preimage of zero moving with bounded landing derivative. Neither result requires a parameter velocity bound. The intersection argument above uses these preimages.
 
-[Attracting area calculation](numerics/README.md). The search through `nanofull` gives $|H|>1.50658941370170469407$ from 584,493,919 components. The integer checks run outside Lean. [The direct correction test](RadialSum.md#testing-the-class-four-modulo-eight-directly) leaves both candidates open.
+[Attracting area calculation](numerics/README.md). The search through `descendants` gives $|H|>1.50658954606529597096$ from 686,306,790 components. The integer checks run outside Lean. [The direct correction test](RadialSum.md#testing-the-class-four-modulo-eight-directly) leaves both candidates open.
 
 [A single point of positive frequency](Surgery.md#a-single-point-of-positive-frequency). Lean removes the countable exceptional set in the two-disk test. One point of positive relative frequency per continuum with repeated visits now suffices under the same slow trials. General existence of the trials and the frequency condition remain open.
 

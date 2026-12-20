@@ -3,6 +3,7 @@
 // and Q16 for C and H. See README for the orbit and area identities.
 // A binary64 square root only proposes an upper bound. Integer comparisons
 // certify every proposal. Failure at any step rejects the row.
+#include "proposal.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -143,7 +144,10 @@ int main() {
   std::cin.tie(nullptr);
   S p;
   double x, y, proposal;
-  while (std::cin >> p >> x >> y >> proposal) {
+  while (std::cin >> std::ws && !std::cin.eof()) {
+    if (!(std::cin >> p) || !proposal_value(std::cin, x) ||
+        !proposal_value(std::cin, y) || !proposal_value(std::cin, proposal))
+      return 2;
     if (p < 1 || p > 65536 || !(std::abs(x) < 2. && std::abs(y) < 2.))
       return 2;
     V m{S(std::ldexp(x, 60)), S(std::ldexp(std::abs(y), 60))};
@@ -161,5 +165,5 @@ int main() {
       std::cerr << p << " " << std::scientific << std::setprecision(17) << x
                 << " " << y << " 2\n";
   }
-  return std::cin.eof() && std::cout && std::cerr ? 0 : 3;
+  return std::cin.eof() && !std::cin.bad() && std::cout && std::cerr ? 0 : 3;
 }
