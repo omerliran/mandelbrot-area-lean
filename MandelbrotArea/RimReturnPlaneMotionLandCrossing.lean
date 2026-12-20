@@ -1,0 +1,140 @@
+module
+
+public import MandelbrotArea.RimReturnPlaneMotionBand
+public import MandelbrotArea.RimReturnPlaneMotionPower
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.Complex.Schwarz
+import Ray.Analytic.Log
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Real.Pi.Bounds
+import Ray.Koebe.Koebe
+import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.MeasureTheory.Measure.Real
+import Mathlib.MeasureTheory.Constructions.HaarToSphere
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Complex.MeanValue
+import Mathlib.Analysis.SpecialFunctions.PolarCoord
+
+/-!
+# Landing after a large derivative crossing
+-/
+
+open Set Filter Function Metric MeasureTheory
+open scoped Topology Real ENNReal
+
+namespace MandelbrotArea.Periods.Surgery
+noncomputable section
+
+open Renorm Renorm.Contraction Renorm.Contraction.Carve Univalent.Cut
+
+variable {c x y z w v : ℂ} {n i j k m : ℕ}
+  {r R t s τ L C P M B A ε δ σ : ℝ} {S U E : Set ℂ}
+  {f g φ ψ : ℂ → ℂ} {κ β : ℂ → ℝ} {V : ↑components}
+
+namespace FlightPressure
+
+open Visits Expansion Julia Envelope Recurrence
+open QuadTransfer QuadTransfer.Bands.Test
+open Flight Flight.Jet
+open scoped Classical
+
+variable {D V₀ : Set ℂ} {F G H E₀ : ℂ → ℂ} {u : ℂ}
+variable {N : ℕ} {b₀ : Fin (N+1) → ℂ}
+open MandelbrotArea.Univalent
+variable {K d η β₁ μ ν ρ θ : ℝ}
+variable {ι : Type} {l : Filter ι} {Y : ι → ℂ → ℂ}
+variable {T α : ℝ} {p : ℂ}
+open Ramified.Landing.FullPull
+open Gap Gap.RigidReturn
+open Gap.RigidReturn.Sweep.Branches.Power.Diameter
+open Sweep.Branches.Power
+variable {κ₀ ν₀ : ι → ℕ} {P₀ V₁ : ι → ℂ}
+variable {X : ℝ} {Z₀ : ι → ℂ → ℂ} {X₀ : ι → ℝ}
+open Punctures
+variable {ξ : Type} {q₀ : Filter ξ} {I : ξ → ι} {W : ξ → ℂ}
+namespace Chart
+namespace Plane
+variable {O W J : Set ℂ} {e q h : ℂ → ℂ}
+variable {a b : ℂ}
+namespace Exchange
+open Exterior.Sweep
+variable {V A₁ A₂ W₀ : Set ℂ} {h₀ ξ₀ L₀ d₀ M₀ : ℝ} {o : ℂ}
+open Punctured
+variable {r₁ : ι → ℝ} {U₁ : ι → Set ℂ}
+variable {Γ : ℝ → ℝ}
+namespace Duration
+variable {K₀ L₁ : ℝ} {s₀ : ℂ} {τ₁ : ι → ℕ} {G₀ Y₀ : ι → ℂ → ℂ}
+open Moment FlightWindow
+open QuadTransfer.Bands.Test.Prefix (rate velocity)
+namespace Duo
+namespace Revisit
+
+open Rescaling Rescaling.Span Schottky
+variable {D H : ℝ} {Y Z : ℂ → ℂ}
+
+/-- Converting the large derivative at a crossing into a nearby
+preimage of controlled derivative. -/
+public lemma land_crossing (s : InfiniteReturns c)
+    (p : 0 < θ) (q : 0 < K)
+    (u : ‖z‖ ≤ θ/2)
+    (h : K/(θ/2) < ‖deriv ((lagMap c k i j)^[m]) z‖)
+    (v : ‖deriv ((lagMap c k i j)^[m]) z‖ ≤ C)
+    (f : Landing c (critical k c) (m*(j-i))
+      (Moment.point c k i + (lagMap c k i j)^[m] z) K) :
+    ∃ w, (quad c)^[m*(j-i)] w = 0 ∧ dist w (critical i c) ≤ θ*‖critical k c‖ ∧
+      ‖deriv ((quad c)^[m*(j-i)]) w‖ ≤ K*C := by
+  let x := critical i c + critical k c*z
+  have a := s.no_center k
+  have J : (quad c)^[m*(j-i)] x =
+      critical k c * (Moment.point c k i + (lagMap c k i j)^[m] z) := by
+    rw [Moment.point,lag_power s,mul_add,mul_div_cancel₀ _ a,mul_div_cancel₀ _ a]
+    unfold x
+    ring
+  obtain ⟨w,W,E,F⟩ := f x J
+  rw [lag_power_deriv s] at h v
+  refine ⟨w,W,?_,F.trans (mul_le_mul_of_nonneg_left v q.le)⟩
+  have e : dist x (critical i c) ≤ θ/2*‖critical k c‖ := by
+    unfold x
+    rw [dist_eq_norm,add_sub_cancel_left,norm_mul,mul_comm]
+    exact mul_le_mul_of_nonneg_right u (norm_nonneg _)
+  have d : dist w x ≤ θ/2*‖critical k c‖ := by
+    apply le_of_mul_le_mul_right _ ((div_pos q (half_pos p)).trans h)
+    apply E.trans
+    have A := (div_lt_iff₀ (half_pos p)).mp h
+    linarith only [mul_le_mul_of_nonneg_right A.le (norm_nonneg (critical k c))]
+  linarith only [dist_triangle w x (critical i c),e,d]
+
+end Revisit
+end Duo
+
+end Duration
+
+end Exchange
+
+
+end Plane
+end Chart
+
+end FlightPressure
+
+end
+end MandelbrotArea.Periods.Surgery

@@ -5449,6 +5449,92 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Rigidity at every strong revisit
+
+[`revisit_flat` and `revisit_coverage`](MandelbrotArea/RimReturnPlaneMotionDivide.lean)
+remove the phase expansion assumption from the next section.
+Write $P_h(a)=f_a^h(a)$, $u=P_k(c)$, $q=j-i$, and let $d_k$ be the distance
+from $c$ to the nearest center of period at most $k+1$.
+Suppose `InfiniteReturns c` holds. Consider a family, along an
+ultrafilter, with fixed $B,T\ge1$ and $\eta>0$ such that
+
+* $|u|^2\le B|x-c|$ for every $x$ with $f_c^h(x)=0$, $0\le h\le k$,
+* $i<j\le k$, $|P_i(c)|,|P_j(c)|\le T|u|$, $|(f_c^{i+1})'(c)|\ge\eta$,
+* $|P_i(c)-P_j(c)|/|u|\to0$.
+
+The prime here denotes differentiation in the dynamical plane.
+If `Ample c` fails, then locally uniformly on $|z|<1$,
+
+$$
+\frac{P_j(c+d_kz)}{P_i(c+d_kz)}\longrightarrow 1.
+$$
+
+Hence a single point in this open disk where the ratio fails to
+converge to one suffices for coverage. Two consequences give
+additional tests.
+
+* [Logarithmic velocities](MandelbrotArea/RimReturnPlaneMotionUniversal.lean)
+  obey $d_k|P'_j(c)/P_j(c)-P'_i(c)/P_i(c)|\to0$, with primes
+  now denoting parameter derivatives.
+* [Nearest centers](MandelbrotArea/RimReturnPlaneMotionGain.lean)
+  obey $d_n\ge\alpha d_j$ eventually, simultaneously for every
+  $n\le k+m(k+1-i)$, for any fixed positive $\alpha<1$ and
+  integer $m\ge0$. In particular $d_n/d_j\to1$ uniformly for
+  $j\le n\le k+m(k+1-i)$. The proof [ends the original prefix
+  at the second visit](MandelbrotArea/RimReturnPlaneMotionEnd.lean),
+  where the shield constant can be replaced by $T^2B$.
+
+### Finding a common parameter disk
+
+The main quantifier in [`Approach`](MandelbrotArea/RimReturnPlaneMotionPair.lean)
+is a positive disk fraction chosen **before** the desired accuracy.
+The number of return passes and upper bounds on derivatives can
+depend on the accuracy.
+
+1. [A first crossing](MandelbrotArea/RimReturnPlaneMotionFirst.lean)
+   of a small annulus gives a point of large derivative by the mean
+   value theorem. The earlier images of the starting disk stay
+   bounded. [Uniform inverse continuation around the annulus](MandelbrotArea/RimReturnPlaneMotionBand.lean)
+   and [the landing estimate](MandelbrotArea/RimReturnPlaneMotionBounded.lean)
+   give a preimage of zero arbitrarily close to $P_i$ in units of
+   $|u|$, with bounded derivative and depth $mq$ for a fixed $m$.
+   [The next position is close too](MandelbrotArea/RimReturnPlaneMotionDouble.lean).
+2. If $mq\le k$ eventually for **every** fixed $m$,
+   [the original disk suffices](MandelbrotArea/RimReturnPlaneMotionShort.lean)
+   to move the second position. Otherwise $k<mq$ eventually for
+   some fixed $m$. Thus $i$ is an interior time, and the local visit
+   count provides [an empty annulus](MandelbrotArea/RimReturnPlaneMotionQuiet.lean)
+   about $P_i/u$ of any prescribed relative width.
+   [A uniform gap persists](MandelbrotArea/RimReturnPlaneMotionClear.lean)
+   for every fixed number of further lags.
+3. [Upper and lower derivative bounds](MandelbrotArea/RimReturnPlaneMotionPhase.lean)
+   in a small phase disk control the derivative remaining after
+   [the first exit](MandelbrotArea/RimReturnPlaneMotionBreak.lean).
+   By [compactness](MandelbrotArea/RimReturnPlaneMotionCommon.lean)
+   one small ball of exit points works at every accuracy.
+   Take one precritical exit there and move it on a fixed parameter
+   disk. [Redirect all the segments](MandelbrotArea/RimReturnPlaneMotionReplace.lean)
+   to that representative by univalent inverse branches. At each
+   intermediate step the branch omits $P_i$, since its forward
+   image stays in the inner disk. [Koebe's quarter theorem](MandelbrotArea/RimReturnPlaneMotionDisplace.lean)
+   bounds the resulting distances to $P_i$ by twice their original
+   values, independently of how many steps are involved.
+4. Under failure of coverage, a moving preimage with controlled
+   location and derivative [avoids the earlier critical orbit](MandelbrotArea/RimReturnPlaneMotionLongFree.lean)
+   on any prescribed smaller disk. A meeting would produce a
+   [bounded distance times multiplier derivative](MandelbrotArea/RimReturnPlaneMotionLongPrice.lean)
+   at a late center. [Induction](MandelbrotArea/RimReturnPlaneMotionRepeat.lean)
+   now continues the entire chain on half the representative's
+   parameter disk. [Closeness at the base point](MandelbrotArea/RimReturnPlaneMotionNear.lean)
+   propagates to both positions on a common smaller disk.
+   The [identity principle](MandelbrotArea/RimReturnPlaneMotionThrough.lean)
+   then gives the result on the full normalized disk.
+
+The conclusion includes neutral returns. It still permits the ratio
+to tend to one, with nearly unchanged nearest-center distances.
+There is also no proof here that every infinitely renormalizable
+parameter admits these strong close revisits.
+
 ## Coverage from motion at expanding revisits
 
 Take the [shielded strong revisits](#moving-preimages-at-expanding-returns)
@@ -5525,10 +5611,9 @@ by nonrepetition. These centers contradict
 fails. See [`circle_coverage`](MandelbrotArea/RimReturnPlaneMotionCircle.lean)
 for the order of the quantifiers.
 
-Still open are the existence of suitable strong revisits, neutral
-returns and expanding returns whose parameter ratio tends to one.
-The proof gives no conclusion about the area of the residual set
-without resolving those cases.
+The [more general proof](#rigidity-at-every-strong-revisit)
+also handles neutral returns. Existence of suitable strong revisits
+and the case where the ratio converges to one remain open.
 
 ## Moving preimages at expanding returns
 

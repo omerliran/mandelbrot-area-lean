@@ -113,6 +113,25 @@ public lemma relative_velocity (s : InfiniteReturns c) (k i j : ℕ) :
   have q := s.no_center j
   field_simp
 
+/-- Convergence on the full disk controls the first derivatives. -/
+public lemma flat_derivative (s : InfiniteReturns c)
+    (w : ∀ᶠ v in l, I₀ v ≤ κ₀ v)
+    (h : TendstoLocallyUniformlyOn (fun v ↦ relativeVisit c (κ₀ v) (I₀ v) (J₁ v))
+      (fun _ ↦ 1) l (ball 0 1)) :
+    Tendsto (fun v ↦ proximity c (κ₀ v) * ‖velocity c (J₁ v) - velocity c (I₀ v)‖)
+      l (𝓝 0) := by
+  have X := mem_ball_self (x:=(0:ℂ)) one_pos
+  have D := h.deriv (w.mono fun _ y ↦
+    (relative_analytic s y _).differentiableOn) isOpen_ball
+  have Z := ((D.tendsto_at X).div (h.tendsto_at X) (by exact one_ne_zero)).norm
+  simp only [deriv_const',zero_div,norm_zero] at Z
+  apply Z.congr'
+  filter_upwards with i
+  change ‖deriv (relativeVisit c (κ₀ i) (I₀ i) (J₁ i)) 0 /
+      relativeVisit c (κ₀ i) (I₀ i) (J₁ i) 0‖ = _
+  rw [relative_velocity s,norm_mul,Complex.norm_real,
+    Real.norm_of_nonneg (proximity_pos s.exceptional_mem.2 _).le]
+
 /-- The difference of logarithmic velocities is negligible on the
 parameter scale if an expanding revisit does not give coverage. -/
 public theorem velocity_flat (L : Ultrafilter ι) (s : InfiniteReturns c)
@@ -125,17 +144,7 @@ public theorem velocity_flat (L : Ultrafilter ι) (s : InfiniteReturns c)
     Tendsto (fun v ↦ proximity c (κ₀ v) * ‖velocity c (J₁ v) - velocity c (I₀ v)‖)
       (L:Filter ι) (𝓝 0) := by
   have h := expanding_flat L s b₀ t e p w a f
-  have X := mem_ball_self (x:=(0:ℂ)) one_pos
-  have D := h.deriv ((w _ one_pos).mono fun _ y ↦
-    (relative_analytic s (y.2.first.le.trans y.2.last) _).differentiableOn) isOpen_ball
-  have Z := ((D.tendsto_at X).div (h.tendsto_at X) (by exact one_ne_zero)).norm
-  simp only [deriv_const',zero_div,norm_zero] at Z
-  apply Z.congr'
-  filter_upwards with i
-  change ‖deriv (relativeVisit c (κ₀ i) (I₀ i) (J₁ i)) 0 /
-      relativeVisit c (κ₀ i) (I₀ i) (J₁ i) 0‖ = _
-  rw [relative_velocity s,norm_mul,Complex.norm_real,
-    Real.norm_of_nonneg (proximity_pos s.exceptional_mem.2 _).le]
+  exact flat_derivative s ((w 1 one_pos).mono fun _ y ↦ y.2.first.le.trans y.2.last) h
 
 public theorem velocity_coverage (L : Ultrafilter ι) (s : InfiniteReturns c)
     (b₀ : 1 ≤ B) (t : 1 ≤ T) (e : 0 < η) (p : 0 < δ)

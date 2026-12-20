@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 29,321 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,636 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 29,402 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,680 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -2609,9 +2609,11 @@ These 29,321 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumWeightedBalance](MandelbrotArea/RadialSumWeightedBalance.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.`** `amount_sum` `balances` `corrections` `defect.eq_1` `rest_ge` `row.eq_1` `transmission`
 * [RadialSumWeightedBandDenominator](MandelbrotArea/RadialSumWeightedBandDenominator.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.`** `Estimates.no_affine_numerator` `denominator_identity`
 * [RadialSumWeightedBandDominance](MandelbrotArea/RadialSumWeightedBandDominance.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.Estimates.`** `dominates` `starting`
+* [RadialSumWeightedBandError](MandelbrotArea/RadialSumWeightedBandError.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.`** `exact_four` `floor_from_four` `four_error` `partialFour.eq_1`
 * [RadialSumWeightedBandRows](MandelbrotArea/RadialSumWeightedBandRows.lean) **`MandelbrotArea.Periods.RadialSum.`** `Candidate.Grid.Blocks.Fast.fourth.eq_1` `Weighted.Band.Estimates.area` `Weighted.Band.Estimates.eight` `Weighted.Band.Estimates.fourth` `Weighted.Band.Estimates.odd` `Weighted.Band.Estimates.twice` `Weighted.Band.account` `Weighted.Band.certify`
 * [RadialSumWeightedBandSigns](MandelbrotArea/RadialSumWeightedBandSigns.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.Estimates.`** `low` `one` `three` `two`
 * [RadialSumWeightedBandSums](MandelbrotArea/RadialSumWeightedBandSums.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.`** `Estimates.outside` `complement` `divisible` `first_pair` `layer`
+* [RadialSumWeightedBandTest](MandelbrotArea/RadialSumWeightedBandTest.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.`** `four_candidates` `four_test`
 * [RadialSumWeightedBandVerified](MandelbrotArea/RadialSumWeightedBandVerified.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.`** `attracting_floor` `both_proposals` `negative_four` `negative_once` `no_short_denominator` `no_two_ratios` `obstruction` `positive_before_four` `positive_eight` `positive_remainder` `verified`
 * [RadialSumWeightedBands](MandelbrotArea/RadialSumWeightedBands.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.`** `factor.eq_1` `factor_bound` `factor_step` `factor_zero` `tail_continuous` `tail_step` `tail_sum`
 * [RadialSumWeightedBase](MandelbrotArea/RadialSumWeightedBase.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.`** `Admissible.bound` `Admissible.mul` `Admissible.nonneg` `Admissible.one` `column` `dir.eq_1` `packet.eq_1` `rotation.eq_1` `series.eq_1` `series_one` `sum_dir`
@@ -4059,57 +4061,99 @@ These 29,321 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPlaneMotionAffordable](MandelbrotArea/RimReturnPlaneMotionAffordable.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `affordable`
 * [RimReturnPlaneMotionAround](MandelbrotArea/RimReturnPlaneMotionAround.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `circles`
 * [RimReturnPlaneMotionBack](MandelbrotArea/RimReturnPlaneMotionBack.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Stretch.`** `back` `pull`
+* [RimReturnPlaneMotionBand](MandelbrotArea/RimReturnPlaneMotionBand.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `ring_landing`
 * [RimReturnPlaneMotionBasis](MandelbrotArea/RimReturnPlaneMotionBasis.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `sample_family`
+* [RimReturnPlaneMotionBounded](MandelbrotArea/RimReturnPlaneMotionBounded.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `bounded_landing`
 * [RimReturnPlaneMotionBox](MandelbrotArea/RimReturnPlaneMotionBox.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `relative_box`
 * [RimReturnPlaneMotionBranch](MandelbrotArea/RimReturnPlaneMotionBranch.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `univalent_lag`
+* [RimReturnPlaneMotionBreak](MandelbrotArea/RimReturnPlaneMotionBreak.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `Crossing.endpt` `Crossing.exit` `Crossing.first` `Crossing.inside` `Crossing.outer` `Crossing.second` `first_exit` `remaining_price`
 * [RimReturnPlaneMotionChart](MandelbrotArea/RimReturnPlaneMotionChart.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `atScale.eq_1` `relative_analytic` `relative_height` `scale_distance` `scale_sphere`
 * [RimReturnPlaneMotionCircle](MandelbrotArea/RimReturnPlaneMotionCircle.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `circle_coverage`
+* [RimReturnPlaneMotionClear](MandelbrotArea/RimReturnPlaneMotionClear.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `exit_clear`
+* [RimReturnPlaneMotionClose](MandelbrotArea/RimReturnPlaneMotionClose.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `keep_close`
+* [RimReturnPlaneMotionCommon](MandelbrotArea/RimReturnPlaneMotionCommon.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `Exits.mono` `common_exits` `exits_split`
+* [RimReturnPlaneMotionCompact](MandelbrotArea/RimReturnPlaneMotionCompact.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `Landing.enlarge` `compact_landing`
 * [RimReturnPlaneMotionCompare](MandelbrotArea/RimReturnPlaneMotionCompare.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `compare_target` `simultaneous`
 * [RimReturnPlaneMotionConfined](MandelbrotArea/RimReturnPlaneMotionConfined.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `confined_closed` `confined_interior` `interior_zero`
+* [RimReturnPlaneMotionControl](MandelbrotArea/RimReturnPlaneMotionControl.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `LocalStep.suffix` `price_sum` `step_control`
+* [RimReturnPlaneMotionCross](MandelbrotArea/RimReturnPlaneMotionCross.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `cross_interval`
+* [RimReturnPlaneMotionDeepen](MandelbrotArea/RimReturnPlaneMotionDeepen.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `deepen`
 * [RimReturnPlaneMotionDense](MandelbrotArea/RimReturnPlaneMotionDense.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `many_landings`
+* [RimReturnPlaneMotionDisplace](MandelbrotArea/RimReturnPlaneMotionDisplace.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `mark_stays` `move_omitting` `shift_chain`
 * [RimReturnPlaneMotionDistance](MandelbrotArea/RimReturnPlaneMotionDistance.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `precritical_distance`
+* [RimReturnPlaneMotionDivide](MandelbrotArea/RimReturnPlaneMotionDivide.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `always_approach` `revisit_coverage` `revisit_flat`
+* [RimReturnPlaneMotionDouble](MandelbrotArea/RimReturnPlaneMotionDouble.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `nearby_hits` `small_hit`
+* [RimReturnPlaneMotionEnd](MandelbrotArea/RimReturnPlaneMotionEnd.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `second_end`
+* [RimReturnPlaneMotionEndpoints](MandelbrotArea/RimReturnPlaneMotionEndpoints.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `choose_pass` `exits_all`
 * [RimReturnPlaneMotionExit](MandelbrotArea/RimReturnPlaneMotionExit.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `last_exit`
 * [RimReturnPlaneMotionExpansion](MandelbrotArea/RimReturnPlaneMotionExpansion.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `sustained`
 * [RimReturnPlaneMotionExtend](MandelbrotArea/RimReturnPlaneMotionExtend.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `parameter_lags`
 * [RimReturnPlaneMotionFamily](MandelbrotArea/RimReturnPlaneMotionFamily.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.LocalFamily.`** `bound` `drift` `initial` `parameter` `radius` `slices` `slope` `top` `width`
+* [RimReturnPlaneMotionFiniteRun](MandelbrotArea/RimReturnPlaneMotionFiniteRun.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `bounded_run`
+* [RimReturnPlaneMotionFirst](MandelbrotArea/RimReturnPlaneMotionFirst.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `first_large` `iterate_price`
 * [RimReturnPlaneMotionFlat](MandelbrotArea/RimReturnPlaneMotionFlat.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `expanding_coverage` `expanding_flat`
+* [RimReturnPlaneMotionGain](MandelbrotArea/RimReturnPlaneMotionGain.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `gain_coverage` `second_distance`
+* [RimReturnPlaneMotionGeneral](MandelbrotArea/RimReturnPlaneMotionGeneral.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `moving_landing_all` `tame_all`
+* [RimReturnPlaneMotionHeight](MandelbrotArea/RimReturnPlaneMotionHeight.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `root_height`
 * [RimReturnPlaneMotionHole](MandelbrotArea/RimReturnPlaneMotionHole.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `keep_hole`
 * [RimReturnPlaneMotionInside](MandelbrotArea/RimReturnPlaneMotionInside.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `bring_inside`
 * [RimReturnPlaneMotionIntercept](MandelbrotArea/RimReturnPlaneMotionIntercept.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `intercept`
 * [RimReturnPlaneMotionIterate](MandelbrotArea/RimReturnPlaneMotionIterate.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `preserve_many`
 * [RimReturnPlaneMotionJump](MandelbrotArea/RimReturnPlaneMotionJump.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `earlier_inside` `first_jump`
 * [RimReturnPlaneMotionLag](MandelbrotArea/RimReturnPlaneMotionLag.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `land_fixed` `stretch_lag`
+* [RimReturnPlaneMotionLandCrossing](MandelbrotArea/RimReturnPlaneMotionLandCrossing.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `land_crossing`
 * [RimReturnPlaneMotionLanding](MandelbrotArea/RimReturnPlaneMotionLanding.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `landing_zero` `phase_step`
 * [RimReturnPlaneMotionLate](MandelbrotArea/RimReturnPlaneMotionLate.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `visit_late`
+* [RimReturnPlaneMotionLevel](MandelbrotArea/RimReturnPlaneMotionLevel.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `level_free`
+* [RimReturnPlaneMotionLift](MandelbrotArea/RimReturnPlaneMotionLift.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `long_lift`
 * [RimReturnPlaneMotionLimit](MandelbrotArea/RimReturnPlaneMotionLimit.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `relative_limit`
+* [RimReturnPlaneMotionLongFree](MandelbrotArea/RimReturnPlaneMotionLongFree.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `long_free`
+* [RimReturnPlaneMotionLongPrice](MandelbrotArea/RimReturnPlaneMotionLongPrice.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `long_pos` `long_price`
+* [RimReturnPlaneMotionLongSpeed](MandelbrotArea/RimReturnPlaneMotionLongSpeed.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `long_speed`
+* [RimReturnPlaneMotionMean](MandelbrotArea/RimReturnPlaneMotionMean.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `cross_large`
 * [RimReturnPlaneMotionMeeting](MandelbrotArea/RimReturnPlaneMotionMeeting.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `first_at_meeting` `meeting_derivative` `meeting_score`
 * [RimReturnPlaneMotionMobile](MandelbrotArea/RimReturnPlaneMotionMobile.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `Mobile.close` `Mobile.positive` `Mobile.root` `Mobile.slope` `mobile_of_slow`
 * [RimReturnPlaneMotionMove](MandelbrotArea/RimReturnPlaneMotionMove.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Landing.`** `move`
 * [RimReturnPlaneMotionMoving](MandelbrotArea/RimReturnPlaneMotionMoving.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `moving_landing`
+* [RimReturnPlaneMotionNear](MandelbrotArea/RimReturnPlaneMotionNear.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `near_pull`
 * [RimReturnPlaneMotionNormal](MandelbrotArea/RimReturnPlaneMotionNormal.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `normal_lag`
 * [RimReturnPlaneMotionOmit](MandelbrotArea/RimReturnPlaneMotionOmit.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `lag_omits` `relativeMap.eq_1` `relative_bound`
+* [RimReturnPlaneMotionPair](MandelbrotArea/RimReturnPlaneMotionPair.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `close_pair`
+* [RimReturnPlaneMotionPhase](MandelbrotArea/RimReturnPlaneMotionPhase.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `LocalStep.lower` `LocalStep.move` `LocalStep.upper` `phase_origin` `phase_step_bounds`
 * [RimReturnPlaneMotionPlane](MandelbrotArea/RimReturnPlaneMotionPlane.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `target_plane`
+* [RimReturnPlaneMotionPower](MandelbrotArea/RimReturnPlaneMotionPower.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `lag_power` `lag_power_deriv` `lag_power_zero`
 * [RimReturnPlaneMotionPrefix](MandelbrotArea/RimReturnPlaneMotionPrefix.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `sample_dynamic` `sample_price`
 * [RimReturnPlaneMotionPreserve](MandelbrotArea/RimReturnPlaneMotionPreserve.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `preserve`
 * [RimReturnPlaneMotionPrice](MandelbrotArea/RimReturnPlaneMotionPrice.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `priced_meeting`
+* [RimReturnPlaneMotionQuiet](MandelbrotArea/RimReturnPlaneMotionQuiet.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `interior_ring` `prefix_ring`
 * [RimReturnPlaneMotionRatio](MandelbrotArea/RimReturnPlaneMotionRatio.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `ratio_analytic` `ratio_bound`
+* [RimReturnPlaneMotionRedirect](MandelbrotArea/RimReturnPlaneMotionRedirect.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `common_approach`
+* [RimReturnPlaneMotionRepeat](MandelbrotArea/RimReturnPlaneMotionRepeat.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `run_pull`
+* [RimReturnPlaneMotionReplace](MandelbrotArea/RimReturnPlaneMotionReplace.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `replace_endpoint`
 * [RimReturnPlaneMotionRetain](MandelbrotArea/RimReturnPlaneMotionRetain.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `retain`
+* [RimReturnPlaneMotionRetainDistance](MandelbrotArea/RimReturnPlaneMotionRetainDistance.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `retain_distance`
+* [RimReturnPlaneMotionRing](MandelbrotArea/RimReturnPlaneMotionRing.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `target_ring`
 * [RimReturnPlaneMotionRoute](MandelbrotArea/RimReturnPlaneMotionRoute.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `landable_zero` `target_neighborhood`
+* [RimReturnPlaneMotionRun](MandelbrotArea/RimReturnPlaneMotionRun.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `Run.head` `Run.tail` `late_levels`
 * [RimReturnPlaneMotionSample](MandelbrotArea/RimReturnPlaneMotionSample.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `relative_at_one` `relative_center` `relative_slope` `sample.eq_1` `sample_next` `sample_zero`
 * [RimReturnPlaneMotionSchwarz](MandelbrotArea/RimReturnPlaneMotionSchwarz.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `half_derivative` `scaled_change` `scaled_slope`
 * [RimReturnPlaneMotionSeparation](MandelbrotArea/RimReturnPlaneMotionSeparation.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `moved_separation`
 * [RimReturnPlaneMotionShadow](MandelbrotArea/RimReturnPlaneMotionShadow.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `sample_limit`
 * [RimReturnPlaneMotionShift](MandelbrotArea/RimReturnPlaneMotionShift.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `ratio_base` `ratio_shift`
+* [RimReturnPlaneMotionShort](MandelbrotArea/RimReturnPlaneMotionShort.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `short_approach`
 * [RimReturnPlaneMotionSlow](MandelbrotArea/RimReturnPlaneMotionSlow.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `comparable_of_disk` `slow_at_lag`
 * [RimReturnPlaneMotionSpread](MandelbrotArea/RimReturnPlaneMotionSpread.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `stretch_of_injective`
 * [RimReturnPlaneMotionStable](MandelbrotArea/RimReturnPlaneMotionStable.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `stable_cost`
 * [RimReturnPlaneMotionStretch](MandelbrotArea/RimReturnPlaneMotionStretch.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `Stretch.factor` `Stretch.growth` `Stretch.injective` `Stretch.radius` `Stretch.regular` `Stretch.slope` `stretch_of_slope`
 * [RimReturnPlaneMotionTame](MandelbrotArea/RimReturnPlaneMotionTame.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `tame`
 * [RimReturnPlaneMotionTarget](MandelbrotArea/RimReturnPlaneMotionTarget.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `target`
+* [RimReturnPlaneMotionThrough](MandelbrotArea/RimReturnPlaneMotionThrough.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `approach_flat`
 * [RimReturnPlaneMotionTube](MandelbrotArea/RimReturnPlaneMotionTube.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `stable_tube`
 * [RimReturnPlaneMotionUnit](MandelbrotArea/RimReturnPlaneMotionUnit.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `unit_cost`
-* [RimReturnPlaneMotionVelocity](MandelbrotArea/RimReturnPlaneMotionVelocity.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `relativeVisit.eq_1` `relative_velocity` `velocity_coverage` `velocity_flat`
+* [RimReturnPlaneMotionUniversal](MandelbrotArea/RimReturnPlaneMotionUniversal.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `strong_velocity_coverage` `strong_velocity_flat`
+* [RimReturnPlaneMotionVelocity](MandelbrotArea/RimReturnPlaneMotionVelocity.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `flat_derivative` `relativeVisit.eq_1` `relative_velocity` `velocity_coverage` `velocity_flat`
 * [RimReturnPlaneMotionVisible](MandelbrotArea/RimReturnPlaneMotionVisible.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `visible`
+* [RimReturnPlaneMotionWidth](MandelbrotArea/RimReturnPlaneMotionWidth.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `width_bound`
 * [RimReturnPlaneMotionWindow](MandelbrotArea/RimReturnPlaneMotionWindow.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `distance_lower` `parameter_multiple` `parameter_window`
 * [RimReturnPlaneMotionWorking](MandelbrotArea/RimReturnPlaneMotionWorking.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.`** `Stretch.trim` `working_disk`
 * [RimReturnPlaneNatural](MandelbrotArea/RimReturnPlaneNatural.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `Coordinate.ana` `Coordinate.center` `Coordinate.inj` `Coordinate.op` `Coordinate.slope` `Coordinate.zero` `coordinate` `open_image` `rigid`

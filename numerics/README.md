@@ -2,8 +2,8 @@
 
 The largest run in this directory gives
 $$
- |H|\ge \frac{637447630619395790594660950026499172}{2^{120}}\pi
-     > 1.50658938854170614457291764 .
+ |H|\ge \frac{637447641264752504071883971647593668}{2^{120}}\pi
+     > 1.50658941370170469407258200 .
 $$
 Here $H$ is the union of all attracting components. Each such component
 lies in the Mandelbrot set. The computation uses C++ integer arithmetic
@@ -38,14 +38,15 @@ for source in check fast merge quadratic
 do
   c++ -O3 -std=c++20 "$source.cpp" -lgmpxx -lgmp -o "bin/$source"
 done
-python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through nano
+python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through nanofull
+python3 -B bands.py results/periods.txt
 ```
 
 Use local include and library paths for GMP when installed outside the
 compiler's search path. Each run needs an unused output directory.
 Allow at least 100 GB of free disk space for the longest run. Its search
 and verification can take many hours. The merge holds all proposals in
-memory before sorting by period. Use at least 32 GB of RAM for `nano`.
+memory before sorting by period. Use at least 32 GB of RAM for `nanofull`.
 `--through base` checks only the original seeds. `--prepare-only`
 generates the arbitrary-precision inputs and certifies nothing.
 All generation and verification after obtaining the input are offline.
@@ -67,13 +68,35 @@ All generation and verification after obtaining the input are offline.
 | `finer` | 341,840,198 | 1.50658877361440741429992983 |
 | `ultra` | 542,062,818 | 1.50658916290378772975100207 |
 | `nano` | 582,885,811 | 1.50658938854170614457291764 |
+| `nanofull` | 584,493,919 | 1.50658941370170469407258200 |
 
-The last row retained 291,445,514 representatives and dropped 46,337,626
+The last row retained 292,249,754 representatives and dropped 59,165,410
 overlapping or repeated proposals before reflection. The maximum
 period retained was 9,450. The last line of `periods.txt` contains the
 totals. Different floating-point implementations can give different
 proposals and change the exact last digits. Every run checks its own
 proposals. A smaller list still gives a lower bound.
+
+## Testing the two proposed attracting areas
+
+[The rational check](bands.py) groups the contributions by the
+highest power of two dividing each period. It uses the exact cardioid
+area in place of its lower bound. It checks the period totals against
+the summary row. Numerical inputs to Lean's [four-band test](../MandelbrotArea/RadialSumWeightedBandTest.lean)
+are rounded **down** to 20 places. These four inputs remain explicit
+hypotheses in Lean.
+
+For the candidates the script bounds $\zeta(4)$ by $\pi^4/90$ using
+both sides of Machin's identity. For $\zeta(3)$ write
+$b_n=1/(n+1)^3=\int_0^1 t^n\log^2(t)\,dt/2$ and use the expansion
+$1/(1+t)=\sum_{j\ge0}(1-t)^j/2^{j+1}$. Integrating gives
+$3\zeta(3)/4=\sum_{j\ge0}\Delta^j b_0/2^{j+1}$ where
+$\Delta b_n=b_n-b_{n+1}$. Every difference belongs to $[0,1]$,
+so the remainder for $\zeta(3)$ after 160 terms is at most
+$(4/3)2^{-160}$. All bounds are propagated with rational arithmetic.
+The two candidate ceilings allow overlapping intervals for the
+[period correction](../RadialSum.md#testing-the-class-four-modulo-eight-directly).
+Neither candidate is excluded.
 
 ## Separating search and verification
 
@@ -96,7 +119,9 @@ iteration contributes nothing. Overlaps between discovery lists are
 checked in the final merge. The `refined` stage checks longer prefixes
 for selected centers from `wide`. The `nano` mesh searches four
 horizontal residue classes separately, then checks up to two coefficients
-at their centers. All `--through` options operate cumulatively.
+at their centers. The `nanosat` stage searches for satellites of those
+centers. The `nanofull` stage computes longer prefixes for selected
+parents. All `--through` options operate cumulatively.
 
 The three checkers independently start from dyadic coordinates.
 Write $f_c(z)=z^2+c$, $Z_j(c)=f_c^j(0)$, $D_j=Z'_j(c)$ and

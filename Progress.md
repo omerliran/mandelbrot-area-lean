@@ -6,11 +6,13 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
-[Coverage from motion at expanding revisits](Surgery.md#coverage-from-motion-at-expanding-revisits). At uniformly expanding strong close revisits, Lean proves coverage if the ratio of the two orbit values fails to tend to one anywhere in the normalized parameter disk. Failure of coverage forces locally uniform convergence to one. The flat, neutral and missing revisit cases remain open.
+[Rigidity at every strong revisit](Surgery.md#rigidity-at-every-strong-revisit). Lean removes the expansion hypothesis. Failure of coverage forces both locally uniform convergence of the visit ratio to one and stability of nearest-center distances through any fixed multiple of the remaining return time. Flat revisits and the existence of strong close revisits remain open.
+
+[Coverage from motion at expanding revisits](Surgery.md#coverage-from-motion-at-expanding-revisits). At uniformly expanding strong close revisits, Lean proves coverage if the ratio of the two orbit values fails to tend to one anywhere in the normalized parameter disk. Failure of coverage forces locally uniform convergence to one. The result above extends this to neutral revisits.
 
 [Moving preimages at expanding returns](Surgery.md#moving-preimages-at-expanding-returns). A strong revisit preserves a fixed fraction of the distance to earlier centers for any fixed number of further return intervals. Under uniform expansion, Lean constructs a nearby preimage of zero moving with bounded landing derivative. Neither result requires a parameter velocity bound. The intersection argument above uses these preimages.
 
-[Attracting area calculation](numerics/README.md). The search through `nano` gives $|H|>1.50658938854170$ from 582,885,811 components. These integer checks run outside Lean and leave both proposed values open.
+[Attracting area calculation](numerics/README.md). The search through `nanofull` gives $|H|>1.50658941370170469407$ from 584,493,919 components. The integer checks run outside Lean. [The direct correction test](RadialSum.md#testing-the-class-four-modulo-eight-directly) leaves both candidates open.
 
 [A single point of positive frequency](Surgery.md#a-single-point-of-positive-frequency). Lean removes the countable exceptional set in the two-disk test. One point of positive relative frequency per continuum with repeated visits now suffices under the same slow trials. General existence of the trials and the frequency condition remain open.
 

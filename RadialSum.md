@@ -644,6 +644,48 @@ Hence $T(s)\le0$ implies $T(t)<0$ for all $s<t\le1$.
 [`remains_negative` and `unique_zero`](MandelbrotArea/RadialSumWeightedUnique.lean)
 combine this with continuity and the positive correction at zero.
 
+### Testing the class four modulo eight directly
+
+Write $X_j$ for the sum of attracting areas with period above one
+and exactly $j$ factors of two, $Q=\sum_{j\ge3} X_j$ and
+$g=14\zeta(3)/(15\zeta(4))-1$. The correction for periods congruent
+to four modulo eight is
+
+$$
+C_2=(1-g)X_2-\frac{1+g}{16}(X_1+X_0/8+\pi/16).
+$$
+
+[`exact_four` and `four_error`](MandelbrotArea/RadialSumWeightedBandError.lean)
+bound $C_2$ from four lower bounds and a ceiling on $|H|$.
+If at most $R$ of area remains unallocated, adding it to $X_1$
+gives the lowest possible correction and adding it to $X_2$
+gives the highest.
+
+| Part | Distinct components checked | Lower bound |
+| --- | ---: | ---: |
+| $X_0$ | 109,566,577 | 0.08350888275400463280 |
+| $X_1$ | 126,043,026 | 0.21150604502086028912 |
+| $X_2$ | 113,700,138 | 0.02682945526949771864 |
+| $Q$ | 235,184,177 | 0.00664778556116958907 |
+
+These are [external integer checks](numerics/README.md#testing-the-two-proposed-attracting-areas)
+rounded down. Including the main cardioid gives $|H|>1.50658941370170469407$.
+The four lower bounds are explicit hypotheses of
+[`four_candidates`](MandelbrotArea/RadialSumWeightedBandTest.lean).
+Lean proves that under those hypotheses either proposed value
+of the unweighted sum requires
+
+$$
+-0.00125209139292418<C_2<-0.00124954678769118.
+$$
+
+Evaluating the two ceilings separately with [rational intervals](numerics/bands.py)
+still gives overlapping ranges. The gap from the lower bound to
+the smaller proposed attracting area is about $2.475\cdot10^{-6}$.
+The two proposed areas differ by about $1.722\cdot10^{-10}$.
+Neither is excluded. No estimate for the nonattracting part of the
+Mandelbrot set is used here.
+
 ### Signs on both sides of the class four modulo eight
 
 The signed corrections $E_n$ have positive total over all periods

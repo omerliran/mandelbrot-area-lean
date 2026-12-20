@@ -70,6 +70,8 @@ EXTRA = [
     ("refined", "refine", ("wide",), (1e-12, 2, True)),
     ("ultra", "satellites", ("atoms",), ("1e-19", "1e-18", "512", "32000")),
     ("nano", "grid4", ("atoms", "grid", "mesh", "wide"), ("10", "882", "3e-16", "14")),
+    ("nanosat", "offspring", ("nano",), ("1e-18", "1", "1", "32000")),
+    ("nanofull", "refine", ("nano",), (1e-12, 3, True)),
 ]
 
 
