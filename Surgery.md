@@ -5449,6 +5449,67 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Rigidity of neutral return derivatives
+
+Use the [strong close revisits](#rigidity-at-every-strong-revisit)
+below and put $a=c+d_kz$. In addition to the ratio of the two orbit
+values, consider the **phase derivative**
+
+$$
+\Lambda_k(z)=(f_a^{j-i})'(P_i(a)).
+$$
+
+Suppose $|\Lambda_k(0)|\to 1$. If coverage fails,
+[`neutral_slope`](MandelbrotArea/RimReturnPlaneMotionNeutralSlope.lean)
+gives a single $\mu\in\mathbb C$, $|\mu|=1$, such that
+$\Lambda_k\to\mu$ locally uniformly on $|z|<1$ along the ultrafilter.
+The angle is fixed across the entire parameter disk in the limit.
+
+For an explicit test let $E_h(a)=(f_a^{h+1})'(a)$ denote the
+derivative in the dynamical plane, evaluated at the critical value.
+[`neutral_rate` and `neutral_rate_coverage`](MandelbrotArea/RimReturnPlaneMotionNeutralRate.lean)
+show that failure of coverage also forces
+
+$$
+d_k\left|\frac{E'_i(c)}{E_i(c)}-\frac{E'_j(c)}{E_j(c)}\right|\longrightarrow0,
+$$
+
+where the primes on $E_i,E_j$ denote parameter derivatives. A fixed
+positive lower bound on a frequent set of indices suffices for
+coverage. The separate [velocity test](MandelbrotArea/RimReturnPlaneMotionUniversal.lean)
+uses $P_i,P_j$ instead of $E_i,E_j$ and also applies away from
+neutrality.
+
+### Why a contracting limit is excluded near the origin
+
+* Write $F_a(w)=f_a^{j-i}(P_i(a)w)/P_i(a)$.
+  [`mobile_zeros`](MandelbrotArea/RimReturnPlaneMotionZeroes.lean)
+  gives, for any $\epsilon>0$, a fixed $m>0$ such that eventually
+  for **every** $|z|\le 1/8$ there is $w$ within $\epsilon$ of one
+  with $F_a^m(w)=0$. This uses the stability of the distance to
+  earlier centers to continue a precritical point for $m$ lags.
+* The ratio theorem gives $F_a(1)\to1$. A fixed deficit of
+  $|F_a'(1)|$ below one would give a [trapping disk](MandelbrotArea/RimReturnPlaneMotionTrap.lean)
+  about one, contradicting the nearby preimage of zero.
+  [`no_contraction`](MandelbrotArea/RimReturnPlaneMotionContract.lean)
+  gives a positive fraction of the disk independent of the deficit.
+* The identity $E_j(a)/E_i(a)=\Lambda_k(z)F_a(1)$, an upper
+  bound on the two derivatives and [Harnack control](MandelbrotArea/RimReturnPlaneMotionHeightModel.lean)
+  on the reciprocal of the first give [analytic limits](MandelbrotArea/RimReturnPlaneMotionRatioLimit.lean)
+  on the full disk. In the neutral case the limit of the phase
+  derivative attains a local minimum of its absolute value at zero.
+  The minimum modulus and identity principles make it constant.
+* Independently, every fixed power of $E_i/E_j$ eventually
+  has [the same bound](MandelbrotArea/RimReturnPlaneMotionReverse.lean)
+  on a fixed disk, while its absolute value at the center tends
+  to one. The [Cauchy derivative estimate](MandelbrotArea/RimReturnPlaneMotionPowerSlope.lean)
+  applied to the $n$th power gains a factor of $1/n$ for the
+  logarithmic derivative, giving the stated rate test.
+
+These results constrain a possible counterexample. They still allow
+a constant neutral phase derivative together with a flat visit ratio,
+and they assume the strong revisits exist.
+
 ## Rigidity at every strong revisit
 
 [`revisit_flat` and `revisit_coverage`](MandelbrotArea/RimReturnPlaneMotionDivide.lean)
