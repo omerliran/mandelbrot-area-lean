@@ -5449,6 +5449,87 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Coverage from motion at expanding revisits
+
+Take the [shielded strong revisits](#moving-preimages-at-expanding-returns)
+below along an ultrafilter, with fixed $B,T,\eta$ and $\epsilon\to0$.
+Suppose the phase derivative at the first visit satisfies
+$|(f_c^{j-i})'(P_i(c))|\ge1+2\delta$ eventually for some fixed $\delta>0$.
+Here $P_i(c)=f_c^i(c)$ and $d_k$ is the distance to the nearest center
+of period at most $k+1$. The [parameter ratio](MandelbrotArea/RimReturnPlaneMotionChart.lean) is
+
+$$
+Q(z)=\frac{P_j(c+d_k z)}{P_i(c+d_k z)},\qquad |z|<1.
+$$
+
+[`expanding_flat` and `expanding_coverage`](MandelbrotArea/RimReturnPlaneMotionFlat.lean)
+prove that failure of `Ample c` forces $Q\to1$ locally uniformly on
+this entire open disk. **One** fixed point of the disk at which this
+convergence fails suffices for coverage. In particular,
+[`velocity_coverage`](MandelbrotArea/RimReturnPlaneMotionVelocity.lean)
+applies if, for some $\beta>0$ and all sufficiently close revisits
+along the filter,
+
+$$
+d_k\left|\frac{P'_j(c)}{P_j(c)}-\frac{P'_i(c)}{P_i(c)}\right|\ge\beta,
+$$
+
+where the primes here are parameter derivatives. The criterion using
+$Q$ also detects higher order motion. There is no empty region,
+visit count or transversality hypothesis in the implication from
+failure of coverage to $Q\to1$.
+
+### Why the orbit meets a moving preimage
+
+1. [Normality on compact subdisks](MandelbrotArea/RimReturnPlaneMotionLimit.lean)
+   gives an analytic limit. If it differs from one anywhere,
+   isolated zeros and compactness give [arbitrarily small circles](MandelbrotArea/RimReturnPlaneMotionAround.lean)
+   on which $|Q-1|\ge\theta>0$ eventually.
+2. Put $q=j-i$ and $F_a(z)=f_a^q(P_i(a)z)/P_i(a)$. Choose a phase
+   radius $r$ so that each $F_a$ [expands distances](MandelbrotArea/RimReturnPlaneMotionWorking.lean)
+   by at least $L=1+\delta$ on the disk of radius $2r$ about 1,
+   with $|F_a(1)-1|<(L-1)r$. Take the [moving preimage](MandelbrotArea/RimReturnPlaneMotionMoving.lean)
+   $Y(a)$ of depth $mq$ with $|Y(a)/P_i(a)-1|\le r/4$.
+   Only now choose a circle as in step 1 small enough for both estimates.
+3. Write $Z_s(a)=F_a^s(1)$. Choose $n$ with $L^n\theta>2r$.
+   [At the base parameter](MandelbrotArea/RimReturnPlaneMotionShadow.lean)
+   all $Z_s$ through $n+1$ eventually stay within $r/4$ of 1.
+   Take the closed set inside the parameter circle on which
+   $|Z_s-1|\le r$ through $n+1$. Consecutive displacements grow
+   by at least $L$, so this set misses the outer circle.
+   [At its frontier](MandelbrotArea/RimReturnPlaneMotionExit.lean)
+   only the last sample can first reach distance $r$.
+4. The final sample and the normalized target are at distance at
+   least $3r/4$ on that frontier and at most $r/2$ at $c$.
+   [The maximum modulus principle](MandelbrotArea/RimReturnPlaneMotionIntercept.lean)
+   applied to the reciprocal difference forces a meeting.
+
+### From a meeting to coverage
+
+[Parameter stability](MandelbrotArea/RimReturnPlaneMotionTube.lean)
+gives a disk of radius proportional to the chosen parameter radius
+around the meeting. The proportion can be exponentially small in
+$n$, which is already fixed. On this disk the final sample is bounded.
+[Cauchy estimates](MandelbrotArea/RimReturnPlaneMotionStable.lean)
+control the derivative of the difference. The derivative of the moving
+unit $P_i$ cancels at the meeting. The expanding prefix has no critical
+hit, and a holomorphic preimage cannot hit zero early by
+[`Pull.simple_root`](MandelbrotArea/PullRegular.lean).
+Thus the [period is exact](MandelbrotArea/RimReturnPlaneMotionMeeting.lean),
+and [`affordable`](MandelbrotArea/RimReturnPlaneMotionAffordable.lean)
+bounds the product of the distance to $c$ and the norm of the multiplier
+derivative, independently of the original return time.
+The [second visit tends to infinity](MandelbrotArea/RimReturnPlaneMotionLate.lean)
+by nonrepetition. These centers contradict
+[`late_center`](MandelbrotArea/RescaleCrossingGrowth.lean) if coverage
+fails. See [`circle_coverage`](MandelbrotArea/RimReturnPlaneMotionCircle.lean)
+for the order of the quantifiers.
+
+Still open are the existence of suitable strong revisits, neutral
+returns and expanding returns whose parameter ratio tends to one.
+The proof gives no conclusion about the area of the residual set
+without resolving those cases.
+
 ## Moving preimages at expanding returns
 
 Write $P_i(c)=f_c^i(c)$, $f_c(z)=z^2+c$, $u=P_k(c)$ and let
@@ -5538,9 +5619,9 @@ in the starting point.
    and [retain its relative position](MandelbrotArea/RimReturnPlaneMotionRetain.lean)
    on a smaller disk.
 
-A moving preimage alone does not force the critical orbit to meet it.
-An intersection with quantitative control, the neutral case and the
-existence of strong revisits in general remain unresolved.
+The [intersection argument above](#coverage-from-motion-at-expanding-revisits)
+requires motion in the normalized parameter disk. A moving preimage
+alone gives no such guarantee.
 
 ### Varying both coordinates
 

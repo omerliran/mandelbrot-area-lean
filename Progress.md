@@ -6,7 +6,9 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
-[Moving preimages at expanding returns](Surgery.md#moving-preimages-at-expanding-returns). A strong revisit preserves a fixed fraction of the distance to earlier centers for any fixed number of further return intervals. Under uniform expansion, Lean constructs a nearby preimage of zero moving with bounded landing derivative. Neither result requires a parameter velocity bound. The existence of revisits, the neutral case and an intersection with the critical orbit remain open.
+[Coverage from motion at expanding revisits](Surgery.md#coverage-from-motion-at-expanding-revisits). At uniformly expanding strong close revisits, Lean proves coverage if the ratio of the two orbit values fails to tend to one anywhere in the normalized parameter disk. Failure of coverage forces locally uniform convergence to one. The flat, neutral and missing revisit cases remain open.
+
+[Moving preimages at expanding returns](Surgery.md#moving-preimages-at-expanding-returns). A strong revisit preserves a fixed fraction of the distance to earlier centers for any fixed number of further return intervals. Under uniform expansion, Lean constructs a nearby preimage of zero moving with bounded landing derivative. Neither result requires a parameter velocity bound. The intersection argument above uses these preimages.
 
 [Attracting area calculation](numerics/README.md). The search through `nano` gives $|H|>1.50658938854170$ from 582,885,811 components. These integer checks run outside Lean and leave both proposed values open.
 
