@@ -1,6 +1,6 @@
 module
 
-public import MandelbrotArea.SurgeryRootFloorShiftInterior
+public import MandelbrotArea.SurgeryRootFloorOrbitMass
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -59,16 +59,18 @@ variable {Z : ℕ → ℂ} {t : ℤ}
 
 variable {U W V : ℤ → ℂ} {G : ℤ → Set ℂ}
 
+variable {α β γ : ℝ} {J : Finset ℤ}
+
 /-- Shift a collection of visits by one step. A neighborhood of a
 noncritical point has bounded inverse derivative for this step. -/
-public lemma Light.branch (s : InfiniteReturns c) (h : Light c x)
-    (v : x ≠ 0) (e : 0 < ε) :
+public lemma Limited.branch (s : InfiniteReturns c) (h : Limited c x (ε*D))
+    (p : 0 < D) (e : D < 2*‖x‖) :
     ∃ r : ℝ, 0 < r ∧ ∀ᶠ n : ℕ in atTop, ∀ I : Finset ℕ,
     (∀ i ∈ I, 0 < i ∧ i ≤ n ∧ dist (critical i.pred c) x ≤ r) →
     (∑ i ∈ I, ‖dyn c i‖⁻¹) ≤ ε*weights c n := by
-  have p := norm_pos_iff.mpr v
-  obtain ⟨R,b,H⟩ := h (ε*‖x‖) (by positivity)
-  refine ⟨min R (‖x‖/2),by positivity,?_⟩
+  obtain ⟨R,b,H⟩ := h
+  have v := sub_pos.mpr e
+  refine ⟨min R ((2*‖x‖-D)/2),by positivity,?_⟩
   filter_upwards [H] with n f I a
   have step (i) (t : i ∈ I) : i.pred+1=i := Nat.succ_pred_eq_of_pos (a i t).1
   have F : InjOn Nat.pred (I : Set ℕ) := by
@@ -80,11 +82,11 @@ public lemma Light.branch (s : InfiniteReturns c) (h : Light c x)
     exact ⟨Nat.le_trans (Nat.pred_le i) (a i l).2.1,(le_min_iff.mp (a i l).2.2).1⟩)
   rw [Finset.sum_image F] at T
   apply le_of_mul_le_mul_left _ p
-  rw [Finset.mul_sum,show ‖x‖*(ε*weights c n)=ε*‖x‖*weights c n by ring]
+  rw [Finset.mul_sum,show D*(ε*weights c n)=ε*D*weights c n by ring]
   apply le_trans _ T
   apply Finset.sum_le_sum
   intro i t
-  have L : ‖x‖ ≤ 2*‖critical i.pred c‖ := by
+  have L : D ≤ 2*‖critical i.pred c‖ := by
     have B := (le_min_iff.mp (a i t).2.2).2
     rw [dist_comm,dist_eq_norm] at B
     linarith only [B,norm_sub_norm_le x (critical i.pred c)]
@@ -94,14 +96,19 @@ public lemma Light.branch (s : InfiniteReturns c) (h : Light c x)
     (norm_pos_iff.mpr (s.nonzero _)),one_mul,M]
   exact mul_le_mul_of_nonneg_right L (norm_nonneg _)
 
-public theorem Light.both (s : InfiniteReturns c) (h : Light c x) (g : Light c (-x)) :
-    Light c (quad c x) := by
-  by_cases k : x = 0
-  · rw [k,show quad c 0 = c by simp [quad]]
-    exact postcritical s 0
-  intro ε e
-  obtain ⟨r,p,F⟩ := h.branch s k (half_pos e)
-  obtain ⟨R,q,G⟩ := g.branch s (neg_ne_zero.mpr k) (half_pos e)
+public lemma Light.branch (s : InfiniteReturns c) (h : Light c x)
+    (v : x ≠ 0) (e : 0 < ε) :
+    ∃ r : ℝ, 0 < r ∧ ∀ᶠ n : ℕ in atTop, ∀ I : Finset ℕ,
+    (∀ i ∈ I, 0 < i ∧ i ≤ n ∧ dist (critical i.pred c) x ≤ r) →
+    (∑ i ∈ I, ‖dyn c i‖⁻¹) ≤ ε*weights c n := by
+  have p := norm_pos_iff.mpr v
+  exact Limited.branch s (h (ε*‖x‖) (by positivity)) p (by linarith only [p])
+
+public theorem Limited.forward (s : InfiniteReturns c) (h : Limited c x (α*D))
+    (g : Light c (-x)) (k : x ≠ 0) (t : 0 < D) (w : D < 2*‖x‖) (v : α < ε) :
+    Limited c (quad c x) ε := by
+  obtain ⟨r,p,F⟩ := h.branch s t w
+  obtain ⟨R,q,G⟩ := g.branch s (neg_ne_zero.mpr k) (sub_pos.mpr v)
   have d : 0 < dist c (quad c x) := dist_pos.mpr fun v ↦
     k (sq_eq_zero_iff.mp (add_eq_right.mp (show x^2+c=c from v.symm)))
   refine ⟨min (r*R) (dist c (quad c x)/2),by positivity,?_⟩
@@ -112,7 +119,7 @@ public theorem Light.both (s : InfiniteReturns c) (h : Light c x) (g : Light c (
     | succ i => exact Nat.succ_pos _
   let f := fun i : ℕ ↦ dist (critical i.pred c) x ≤ r
   rw [← Finset.sum_filter_add_sum_filter_not I f,
-    show ε*weights c n = ε/2*weights c n + ε/2*weights c n by ring]
+    show ε*weights c n = α*weights c n + (ε-α)*weights c n by ring]
   apply add_le_add
   · apply u
     intro i b
@@ -135,6 +142,30 @@ public theorem Light.both (s : InfiniteReturns c) (h : Light c x) (g : Light c (
   exact (lt_of_le_of_lt (mul_le_mul_of_nonneg_left W.le p.le)
     (mul_lt_mul_of_pos_right (lt_of_not_ge z) (q.trans W))).not_ge
     (A.trans_le (le_min_iff.mp (a _ t).2).1)
+
+public theorem Light.both (s : InfiniteReturns c) (h : Light c x) (g : Light c (-x)) :
+    Light c (quad c x) := by
+  by_cases k : x = 0
+  · rw [k,show quad c 0 = c by simp [quad]]
+    exact postcritical s 0
+  intro ε e
+  have p := norm_pos_iff.mpr k
+  exact Limited.forward s (h (ε/2*‖x‖) (by positivity)) g k p (by linarith only [p])
+    (half_lt_self e)
+
+/-- The entire mass at the next point comes from the single
+predecessor when the opposite point is light. -/
+public theorem MassBound.forward (s : InfiniteReturns c) (h : MassBound c x A)
+    (g : Light c (-x)) (k : x ≠ 0) (a : 0 < A) :
+    MassBound c (quad c x) (A/(2*‖x‖)) := by
+  intro ε p
+  have w := norm_pos_iff.mpr k
+  obtain ⟨α,v,u⟩ := exists_between p
+  have j : 0 < α := lt_trans (by positivity) v
+  rw [div_lt_iff₀ (by positivity),mul_comm α,← div_lt_iff₀ j] at v
+  obtain ⟨D,d,b⟩ := exists_between v
+  exact Limited.forward s (h _ (by rw [mul_comm];exact (div_lt_iff₀ j).mp d)) g k
+    (lt_trans (by positivity) d) b u
 
 end
 end MandelbrotArea.Periods.Surgery.RootFloor

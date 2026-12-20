@@ -14,6 +14,87 @@ This is uniform in the parameter, including parameters outside $M$.
 For every infinitely renormalizable parameter it holds for **every** $n$.
 For context, see [Levin, Przytycki and Shen on lower Lyapunov exponents](https://arxiv.org/abs/1304.6178).
 
+## Complementary inverse radii
+
+The [stronger bound](MandelbrotArea/OrbitPowerLower.lean) has the same
+hypothesis as the cubic bound. Set
+$p=2+\log_2(27/16)=\log_2(27/4)<3$. Then
+$$
+ \boxed{1\le(n+1)^p |D_n|}.
+$$
+The namespace is `MandelbrotArea.Periods.Renorm.Visits.OrbitPower`.
+Here is the step used in the induction. Choose $k<n$ with $r=|P_k-P_n|$
+minimal, then $i<n-k$ with $R=|P_i-P_n|$ minimal in that prefix.
+For any positive $A,B$,
+$$
+ 1\le A^p|D_k|,\quad 1\le B^p|D_i|
+ \quad\Longrightarrow\quad 1\le (A+B)^p|D_n|.
+$$
+Taking $A=k+1$, $B=n-k$ proves the claim. One can also
+[restart at a cutoff](MandelbrotArea/OrbitPowerRestart.lean).
+If $1\le A^p|D_j|$ for every $0\le j\le m$, then for all $h>0$
+through the given horizon,
+$$
+ 1\le(2A+h-1)^p|D_{m+h}|.
+$$
+
+### The inequality for the two branches
+
+If $r=0$, the cycle through $P_k$ has multiplier of modulus at least
+one, so $|D_k|\le|D_n|$. Otherwise $R\ge r>0$. Apply (1) below first
+at $k$ with radius $R$, then at $i$ with radius $r$. Use fractions
+$b=B/(A+B)$ and $1-b$, respectively. Failure of the conclusion gives
+$$
+ \begin{aligned}
+ bR&<(1+b)^2(r+bR)(1-b)^p,\\
+ (1-b)r&<(2-b)^2(R+(1-b)r)b^p .
+ \end{aligned}
+$$
+Write $U(x)=(2-x)^2 x^p$ and $t=b(1-b)$. The
+[inequality that rules this out](MandelbrotArea/OrbitPowerConflict.lean)
+is
+$$
+ U(b)U(1-b)\le t(1-U(b))(1-U(1-b)).
+$$
+It is equivalent to the [symmetric bound](MandelbrotArea/OrbitPowerBalance.lean)
+$$
+ U(b)+U(1-b)+(1-t)(2+t)^2t^{p-1}\le1 .
+$$
+There is equality at $b=1/2$. At $r=R$ the single-branch estimate
+with fraction $1/2$ gives $|D_k|\le(27/4)|D_n|$, explaining the choice
+$2^p=27/4$.
+
+For the verification take $b\le1/2$ by symmetry. Write $\alpha=p-2$.
+Use [upper tangents](MandelbrotArea/OrbitPowerExponent.lean) for
+$x^\alpha$ at $1/2$ for $x=b$ and at $1/4$ for $x=t$.
+For $x=1-b$ use the tangent at $1$ when $b\le1/4$ and the
+one at $1/2$ otherwise. The values at the three points are rational.
+The [resulting bounds](MandelbrotArea/OrbitPowerBounds.lean) are
+affine in $\alpha\in[3/4,7/9]$. At both endpoints Lean checks
+nonnegative Bernstein coefficients for the differences from one
+on [the first interval](MandelbrotArea/OrbitPowerOuter.lean) and
+[the second interval](MandelbrotArea/OrbitPowerInner.lean).
+
+### A first return as the unit of time
+
+With $X_j=f_c^j(0)$ and no attracting cycle of period at most $n>0$,
+let $m\ge1$ satisfy $|X_j|\ge16|X_n|$ for all $0<j<m$. Then
+[the local estimate](MandelbrotArea/OrbitPowerReturn.lean) gives
+$$
+ \boxed{\displaystyle |D_n|\ge\frac1{256}\left(\frac mn\right)^p}.
+$$
+The proof uses the [corrected condition](MandelbrotArea/OrbitPowerMiss.lean)
+$(1+17|D_n|)|P_n-c|\le(1+m/n)R_0$, where $R_0=|X_n|^2$ for the
+application. For a hypothetical first failure, the gap $h=n-k$
+to the [nearest earlier visit](MandelbrotArea/OrbitPowerNeighbor.lean)
+satisfies $m\le h\le n/2$. Here $b=h/n$. The
+[second estimate](MandelbrotArea/OrbitPowerSecond.lean) follows by
+applying the induction hypothesis when $16R\le(m/h)^pR_0$.
+In the other case the small distance $r\le16|D_n|R_0$ already
+gives $r<Rb^p$. Thus both cases lead to the same symmetric
+contradiction. The code also treats the derivative divided by a
+fixed exponential rate under the corresponding multiplier bounds.
+
 ## Proof
 
 Suppose $n$ is the first violation. For $i<n$ put $q=n-i$, $y=P_n$.

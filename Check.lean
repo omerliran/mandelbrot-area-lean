@@ -12,6 +12,36 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryRootFloorOrbitMass
+import MandelbrotArea.SurgeryRootFloorOrbitAlong
+import MandelbrotArea.SurgeryRootFloorOrbitTotal
+import MandelbrotArea.SurgeryRootFloorOrbitList
+import MandelbrotArea.SurgeryRootFloorOrbitMoving
+import MandelbrotArea.OrbitPowerExponent
+import MandelbrotArea.OrbitPowerBounds
+import MandelbrotArea.OrbitPowerOuter
+import MandelbrotArea.OrbitPowerInner
+import MandelbrotArea.OrbitPowerBalance
+import MandelbrotArea.OrbitPowerConflict
+import MandelbrotArea.OrbitPowerLower
+import MandelbrotArea.OrbitPowerRestart
+import MandelbrotArea.OrbitPowerShare
+import MandelbrotArea.OrbitPowerMiss
+import MandelbrotArea.OrbitPowerNeighbor
+import MandelbrotArea.OrbitPowerSecond
+import MandelbrotArea.OrbitPowerReturn
+import MandelbrotArea.SurgeryRootFloorBlockCut
+import MandelbrotArea.SurgeryRootFloorBlockPrices
+import MandelbrotArea.SurgeryRootFloorBlockChoice
+import MandelbrotArea.SurgeryRootFloorBlockGrowth
+import MandelbrotArea.SurgeryRootFloorBoundedDrops
+import MandelbrotArea.SurgeryRootFloorDeepDrop
+import MandelbrotArea.SurgeryRootFloorDropCount
+import MandelbrotArea.SurgeryRootFloorShadowFloor
+import MandelbrotArea.SurgeryRootFloorRootDistance
+import MandelbrotArea.SurgeryRootFloorHalfLimit
+import MandelbrotArea.SurgeryRootFloorTerminalDrop
+import MandelbrotArea.SurgeryRootFloorWindowComponent
 import MandelbrotArea.SurgeryRootFloorPointSample
 import MandelbrotArea.SurgeryRootFloorPointGap
 import MandelbrotArea.SurgeryRootFloorPointOccupation
@@ -432,6 +462,105 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.RootFloor.from_point_pos
+#check Periods.Surgery.RootFloor.orbit_mass
+#check Periods.Surgery.RootFloor.heavy_ne
+#check Periods.Surgery.RootFloor.heavy_opposite
+#check Periods.Surgery.RootFloor.heavy_iterate
+#check Periods.Surgery.RootFloor.MassBound.along
+#check Periods.Surgery.RootFloor.heavy_order
+#check Periods.Surgery.RootFloor.mass_total
+#check Periods.Surgery.RootFloor.list_at
+#check Periods.Surgery.RootFloor.uniform_limited
+#check Periods.Surgery.RootFloor.moving_disks
+#check Periods.Surgery.RootFloor.Limited.branch
+#check Periods.Surgery.RootFloor.Limited.forward
+#check Periods.Surgery.RootFloor.MassBound.forward
+#check Periods.Renorm.Visits.OrbitPower.fraction_id
+#check Periods.Renorm.Visits.OrbitPower.exponent_id
+#check Periods.Renorm.Visits.OrbitPower.fraction_limits
+#check Periods.Renorm.Visits.OrbitPower.exponent_pos
+#check Periods.Renorm.Visits.OrbitPower.exponent_lt_three
+#check Periods.Renorm.Visits.OrbitPower.tangent
+#check Periods.Renorm.Visits.OrbitPower.half_tangent
+#check Periods.Renorm.Visits.OrbitPower.quarter_tangent
+#check Periods.Renorm.Visits.OrbitPower.interpolate
+#check Periods.Renorm.Visits.OrbitPower.outer_left
+#check Periods.Renorm.Visits.OrbitPower.outer_right
+#check Periods.Renorm.Visits.OrbitPower.outer_le
+#check Periods.Renorm.Visits.OrbitPower.inner_left
+#check Periods.Renorm.Visits.OrbitPower.inner_right
+#check Periods.Renorm.Visits.OrbitPower.inner_le
+#check Periods.Renorm.Visits.OrbitPower.term_id
+#check Periods.Renorm.Visits.OrbitPower.term_le
+#check Periods.Renorm.Visits.OrbitPower.product_id
+#check Periods.Renorm.Visits.OrbitPower.mix_le
+#check Periods.Renorm.Visits.OrbitPower.balance_half
+#check Periods.Renorm.Visits.OrbitPower.balance
+#check Periods.Renorm.Visits.OrbitPower.factor
+#check Periods.Renorm.Visits.OrbitPower.conflict
+#check Periods.Renorm.Visits.OrbitPower.earlier_power
+#check Periods.Renorm.Visits.OrbitPower.combine
+#check Periods.Renorm.Visits.OrbitPower.lower
+#check Periods.Renorm.Visits.OrbitPower.reciprocal
+#check Periods.Renorm.Visits.OrbitPower.nearest_derivative
+#check Periods.Renorm.Visits.OrbitPower.prefix_step
+#check Periods.Renorm.Visits.OrbitPower.restart
+#check Periods.Renorm.Visits.OrbitPower.power_share
+#check Periods.Renorm.Visits.OrbitPower.power_room
+#check Periods.Renorm.Visits.OrbitPower.power_compare
+#check Periods.Renorm.Visits.OrbitPower.near_rate
+#check Periods.Renorm.Visits.OrbitPower.nearby_distance
+#check Periods.Renorm.Visits.OrbitPower.Miss.time
+#check Periods.Renorm.Visits.OrbitPower.Miss.small
+#check Periods.Renorm.Visits.OrbitPower.Miss.distance
+#check Periods.Renorm.Visits.OrbitPower.Miss.twice
+#check Periods.Renorm.Visits.OrbitPower.Miss.zero
+#check Periods.Renorm.Visits.OrbitPower.Miss.first_time
+#check Periods.Renorm.Visits.OrbitPower.Miss.strict
+#check Periods.Renorm.Visits.OrbitPower.Miss.length
+#check Periods.Renorm.Visits.OrbitPower.Miss.tiny
+#check Periods.Renorm.Visits.OrbitPower.Miss.neighbor_close
+#check Periods.Renorm.Visits.OrbitPower.Miss.factor
+#check Periods.Renorm.Visits.OrbitPower.Miss.half
+#check Periods.Renorm.Visits.OrbitPower.Miss.distinct
+#check Periods.Renorm.Visits.OrbitPower.Miss.short_bound
+#check Periods.Renorm.Visits.OrbitPower.Miss.second
+#check Periods.Renorm.Visits.OrbitPower.Miss.impossible
+#check Periods.Renorm.Visits.OrbitPower.corrected_rate
+#check Periods.Renorm.Visits.OrbitPower.local_rate
+#check Periods.Renorm.Visits.OrbitPower.rate_return
+#check Periods.Renorm.Visits.OrbitPower.local_return
+#check Periods.Renorm.Visits.OrbitPower.early
+#check Periods.Renorm.Visits.OrbitPower.earlier_fraction
+#check Periods.Surgery.RootFloor.block_start
+#check Periods.Surgery.RootFloor.block_split
+#check Periods.Surgery.RootFloor.block_le
+#check Periods.Surgery.RootFloor.from_point_continuous
+#check Periods.Surgery.RootFloor.critical_after
+#check Periods.Surgery.RootFloor.forward_ratio
+#check Periods.Surgery.RootFloor.copy_price
+#check Periods.Surgery.RootFloor.small_copy
+#check Periods.Surgery.RootFloor.heavy_choice
+#check Periods.Surgery.RootFloor.light_step
+#check Periods.Surgery.RootFloor.block_choice
+#check Periods.Surgery.RootFloor.block_induction
+#check Periods.Surgery.RootFloor.later_growth
+#check Periods.Surgery.RootFloor.bounded_component
+#check Periods.Surgery.RootFloor.bounded_coverage
+#check Periods.Surgery.RootFloor.bounded_drops
+#check Periods.Surgery.RootFloor.deep_drop
+#check Periods.Surgery.RootFloor.drop_scale
+#check Periods.Surgery.RootFloor.drop_count
+#check Periods.Surgery.RootFloor.small_step
+#check Periods.Surgery.RootFloor.small_shadow
+#check Periods.Surgery.RootFloor.preimage_floor
+#check Periods.Surgery.RootFloor.separate_depth
+#check Periods.Surgery.RootFloor.after_prefix
+#check Periods.Surgery.RootFloor.half_limit
+#check Periods.Surgery.RootFloor.terminal_drop
+#check Periods.Surgery.RootFloor.window_component
+#check Periods.Surgery.RootFloor.window_coverage
 #check Periods.Surgery.RootFloor.at_mul
 #check Periods.Surgery.RootFloor.weight_copy
 #check Periods.Surgery.RootFloor.at_sample
@@ -2812,6 +2941,105 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.RootFloor.from_point_pos
+#print axioms Periods.Surgery.RootFloor.orbit_mass
+#print axioms Periods.Surgery.RootFloor.heavy_ne
+#print axioms Periods.Surgery.RootFloor.heavy_opposite
+#print axioms Periods.Surgery.RootFloor.heavy_iterate
+#print axioms Periods.Surgery.RootFloor.MassBound.along
+#print axioms Periods.Surgery.RootFloor.heavy_order
+#print axioms Periods.Surgery.RootFloor.mass_total
+#print axioms Periods.Surgery.RootFloor.list_at
+#print axioms Periods.Surgery.RootFloor.uniform_limited
+#print axioms Periods.Surgery.RootFloor.moving_disks
+#print axioms Periods.Surgery.RootFloor.Limited.branch
+#print axioms Periods.Surgery.RootFloor.Limited.forward
+#print axioms Periods.Surgery.RootFloor.MassBound.forward
+#print axioms Periods.Renorm.Visits.OrbitPower.fraction_id
+#print axioms Periods.Renorm.Visits.OrbitPower.exponent_id
+#print axioms Periods.Renorm.Visits.OrbitPower.fraction_limits
+#print axioms Periods.Renorm.Visits.OrbitPower.exponent_pos
+#print axioms Periods.Renorm.Visits.OrbitPower.exponent_lt_three
+#print axioms Periods.Renorm.Visits.OrbitPower.tangent
+#print axioms Periods.Renorm.Visits.OrbitPower.half_tangent
+#print axioms Periods.Renorm.Visits.OrbitPower.quarter_tangent
+#print axioms Periods.Renorm.Visits.OrbitPower.interpolate
+#print axioms Periods.Renorm.Visits.OrbitPower.outer_left
+#print axioms Periods.Renorm.Visits.OrbitPower.outer_right
+#print axioms Periods.Renorm.Visits.OrbitPower.outer_le
+#print axioms Periods.Renorm.Visits.OrbitPower.inner_left
+#print axioms Periods.Renorm.Visits.OrbitPower.inner_right
+#print axioms Periods.Renorm.Visits.OrbitPower.inner_le
+#print axioms Periods.Renorm.Visits.OrbitPower.term_id
+#print axioms Periods.Renorm.Visits.OrbitPower.term_le
+#print axioms Periods.Renorm.Visits.OrbitPower.product_id
+#print axioms Periods.Renorm.Visits.OrbitPower.mix_le
+#print axioms Periods.Renorm.Visits.OrbitPower.balance_half
+#print axioms Periods.Renorm.Visits.OrbitPower.balance
+#print axioms Periods.Renorm.Visits.OrbitPower.factor
+#print axioms Periods.Renorm.Visits.OrbitPower.conflict
+#print axioms Periods.Renorm.Visits.OrbitPower.earlier_power
+#print axioms Periods.Renorm.Visits.OrbitPower.combine
+#print axioms Periods.Renorm.Visits.OrbitPower.lower
+#print axioms Periods.Renorm.Visits.OrbitPower.reciprocal
+#print axioms Periods.Renorm.Visits.OrbitPower.nearest_derivative
+#print axioms Periods.Renorm.Visits.OrbitPower.prefix_step
+#print axioms Periods.Renorm.Visits.OrbitPower.restart
+#print axioms Periods.Renorm.Visits.OrbitPower.power_share
+#print axioms Periods.Renorm.Visits.OrbitPower.power_room
+#print axioms Periods.Renorm.Visits.OrbitPower.power_compare
+#print axioms Periods.Renorm.Visits.OrbitPower.near_rate
+#print axioms Periods.Renorm.Visits.OrbitPower.nearby_distance
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.time
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.small
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.distance
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.twice
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.zero
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.first_time
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.strict
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.length
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.tiny
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.neighbor_close
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.factor
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.half
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.distinct
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.short_bound
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.second
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.impossible
+#print axioms Periods.Renorm.Visits.OrbitPower.corrected_rate
+#print axioms Periods.Renorm.Visits.OrbitPower.local_rate
+#print axioms Periods.Renorm.Visits.OrbitPower.rate_return
+#print axioms Periods.Renorm.Visits.OrbitPower.local_return
+#print axioms Periods.Renorm.Visits.OrbitPower.early
+#print axioms Periods.Renorm.Visits.OrbitPower.earlier_fraction
+#print axioms Periods.Surgery.RootFloor.block_start
+#print axioms Periods.Surgery.RootFloor.block_split
+#print axioms Periods.Surgery.RootFloor.block_le
+#print axioms Periods.Surgery.RootFloor.from_point_continuous
+#print axioms Periods.Surgery.RootFloor.critical_after
+#print axioms Periods.Surgery.RootFloor.forward_ratio
+#print axioms Periods.Surgery.RootFloor.copy_price
+#print axioms Periods.Surgery.RootFloor.small_copy
+#print axioms Periods.Surgery.RootFloor.heavy_choice
+#print axioms Periods.Surgery.RootFloor.light_step
+#print axioms Periods.Surgery.RootFloor.block_choice
+#print axioms Periods.Surgery.RootFloor.block_induction
+#print axioms Periods.Surgery.RootFloor.later_growth
+#print axioms Periods.Surgery.RootFloor.bounded_component
+#print axioms Periods.Surgery.RootFloor.bounded_coverage
+#print axioms Periods.Surgery.RootFloor.bounded_drops
+#print axioms Periods.Surgery.RootFloor.deep_drop
+#print axioms Periods.Surgery.RootFloor.drop_scale
+#print axioms Periods.Surgery.RootFloor.drop_count
+#print axioms Periods.Surgery.RootFloor.small_step
+#print axioms Periods.Surgery.RootFloor.small_shadow
+#print axioms Periods.Surgery.RootFloor.preimage_floor
+#print axioms Periods.Surgery.RootFloor.separate_depth
+#print axioms Periods.Surgery.RootFloor.after_prefix
+#print axioms Periods.Surgery.RootFloor.half_limit
+#print axioms Periods.Surgery.RootFloor.terminal_drop
+#print axioms Periods.Surgery.RootFloor.window_component
+#print axioms Periods.Surgery.RootFloor.window_coverage
 #print axioms Periods.Surgery.RootFloor.at_mul
 #print axioms Periods.Surgery.RootFloor.weight_copy
 #print axioms Periods.Surgery.RootFloor.at_sample

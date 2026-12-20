@@ -5449,6 +5449,114 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Coverage from a drop over an interval
+
+Write $f(z)=z^2+c$, $P_i=f^i(c)$, $D_i=(f^i)'(c)$, $E_i=|D_{i+1}|$,
+$\rho_i=\min_{0\le j\le i}\min_{f^j(z)=0}|z-c|$. Let $c$ be outside
+the attracting locus. Fix $K\ge1$.
+
+**One step.** There are $T\ge2$, $D>0$ depending only on $K$ such
+that for every $n>0$,
+$$
+ E_n\le K,\qquad \rho_{n-1}\ge T\rho_n
+ \quad\Longrightarrow\quad
+ \exists H,\quad p_H=n+1,\qquad \operatorname{score}(c,H)\le D.
+$$
+Here $H$ is an attracting component, $p_H$ is its period and the
+score is squared distance to the center times squared modulus of
+the multiplier derivative there. [Lean combines the two steps](MandelbrotArea/SurgeryRootFloorBoundedDrops.lean)
+of the proof. The [return estimate](MandelbrotArea/SurgeryRootFloorDropReturn.lean)
+gives a deep critical return for a sufficiently large $T$.
+The [exterior transfer argument](RimReturn.md#coverage-from-deep-returns-with-no-energy-bound)
+gives the component. In particular the earlier derivative record,
+earlier power envelope and lower bound on a cancellation ratio in
+the [older tests](#three-tests-for-coverage) are all unnecessary at
+a sufficiently large drop. In the reverse direction a return with
+$|P_i|\ge1000L|P_n|$ for every $i<n$, $L\ge1$, gives
+[$\rho_{n-1}>L\rho_n$](MandelbrotArea/SurgeryRootFloorDeepDrop.lean)
+with no upper bound on $E_n$.
+
+**Multiple steps.** Suppose also $c\in M$. Increasing $T$ by a universal
+factor, it suffices that $2\le m\le n$, $E_n\le K$ and for some
+$y$ with $f^n(y)=0$,
+$$
+ \rho_{m-1}\ge T4^{n-m}|y-c|.
+$$
+The root has to have depth $n$. It need not be the closest such root.
+The [component and coverage theorems](MandelbrotArea/SurgeryRootFloorWindowComponent.lean)
+allow an arbitrary choice of the starting time at each cutoff.
+Arbitrarily late successes suffice for coverage.
+
+For the proof, [every preimage](MandelbrotArea/SurgeryRootFloorShadowFloor.lean)
+$f^h(x)=0$, $h>0$, satisfies $1\le3\cdot4^h|x|$. Otherwise $f^h$
+maps the disk of radius $2|x|$ about zero into the closed disk of
+half that radius. To see this, after the first step the difference
+from the orbit of $x$ is at most $5|x|^2$. A difference bounded by
+$t(1+t)$, $0\le t\le1$, becomes at most $4t(1+4t)$ by the quadratic
+identity and the radius two bound along the reference orbit.
+Iterating gives the strict trapping needed for attraction.
+
+It follows that if $f^h(x)=f^j(z)=0$, $j<h$, then
+[$1\le6\cdot4^h|x-z|$](MandelbrotArea/SurgeryRootFloorRootDistance.lean).
+Apply the same difference estimate up to time $j$ and then the preimage
+bound with depth $h-j$. Meanwhile $f^{m-1}$ omits $0,c$ on the disk
+of radius $\rho_{m-1}$ about $c$. Thus $f^m$ has a
+[uniform bound on the half disk](MandelbrotArea/SurgeryRootFloorHalfLimit.lean).
+The derivative estimate on the quarter disk shows that an earlier root
+close to $y$ would violate separation after $m$ steps. This proves the
+[one-step drop needed at the end](MandelbrotArea/SurgeryRootFloorTerminalDrop.lean).
+
+**Variable derivatives.** There is also a single nondecreasing
+$\Phi\ge2$ such that it suffices, for every large integer $N$, to
+have $N$ distinct positive indices $n$ with
+$$
+ E_n^2\le K N,\qquad \rho_{n-1}\ge\Phi(E_n)\rho_n.
+$$
+[The counting proof](MandelbrotArea/SurgeryRootFloorDropCount.lean)
+uses the period to distinguish the components. The function $\Phi$
+is existential. The results leave open the existence of enough such
+drops for every infinitely renormalizable parameter.
+
+## Growth across a fixed number of steps
+
+For $c$ infinitely renormalizable put $W_n=\sum_{i=0}^n |D_i|^{-1}$.
+Lean proves that for every fixed $m$ and every $B>27/4$,
+$$
+ W_{n+m}\le B W_n\qquad\text{for all sufficiently large }n.
+$$
+Only the onset depends on the delay $m$. The result also applies to
+parameters with [concentration](#a-single-orbit-for-all-concentration-points).
+
+To prove it, induct on the delay and consider a new block with indices
+$n+1,\ldots,n+1+m$. Near a point with negligible relative mass,
+the first new term is arbitrarily small relative to $W_{n+1}$, so
+[the shorter delay suffices](MandelbrotArea/SurgeryRootFloorBlockChoice.lean).
+At a concentration point every finite forward segment is regular.
+If $|D_{n+1}|$ stays bounded away from zero, the new block has bounded
+weight there, negligible since $W_n\to\infty$. Otherwise the nearest
+earlier visit is close enough to reproduce the whole block, with a
+gap longer than $m$. The [nearest derivative bound](MandelbrotArea/OrbitPowerRestart.lean)
+and [continuity of the forward sum](MandelbrotArea/SurgeryRootFloorBlockPrices.lean)
+give a copy starting at $j+1$ with $j+1+m\le n$ and
+$$
+ W_{n+1+m}-W_n\le B(W_{j+1+m}-W_j).
+$$
+Compactness makes this alternative uniform. By [strong induction](MandelbrotArea/SurgeryRootFloorBlockGrowth.lean)
+the estimate $W_{j+1+m}\le B W_j+C$ gives an upper bound
+$(B-1)W_n+C$ on the new block. The same $C$ works at every step.
+Take $B$ slightly smaller at the start to absorb $C$.
+
+There is a separate [finite mass estimate](MandelbrotArea/SurgeryRootFloorOrbitTotal.lean)
+across different subsequences. Suppose that for every $x$ in a finite
+set, arbitrarily small disks about $x$ capture a fraction greater than
+$\varepsilon_x>0$ of $W_n$ at arbitrarily late cutoffs. Then
+$\sum_x\varepsilon_x\le18$. The proof orders the points along one
+orbit and [propagates bounds forward](MandelbrotArea/SurgeryRootFloorOrbitAlong.lean).
+In particular for each $\varepsilon>0$, outside any fixed neighborhood
+of at most $18/\varepsilon$ such points,
+[all sufficiently small moving disks](MandelbrotArea/SurgeryRootFloorOrbitMoving.lean)
+capture at most a fraction $\varepsilon$ for all late cutoffs.
+
 ## A single orbit for all concentration points
 
 Let $c$ be infinitely renormalizable. Write $f(z)=z^2+c$,
