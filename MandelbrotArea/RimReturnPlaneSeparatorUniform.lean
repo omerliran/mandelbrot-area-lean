@@ -92,6 +92,7 @@ variable {D H : ℝ} {Y Z : ℂ → ℂ}
 namespace Separator
 variable {I₀ J₁ : ι → ℕ} {Z₁ : ι → ℂ} {Y₁ : ι → ℂ → ℂ}
 
+
 open Rescaling Rescaling.Growth
 open Complex (exp)
 variable {D H : ℝ}
@@ -101,11 +102,11 @@ open Rescaling.Span
 
 open Punctures.Contacts
 
-/-- The distance estimate is uniform over all strong earlier
+/-- The distance estimate is uniform over all controlled earlier
 marks at a fixed scale and all admissible intermediate cutoffs. -/
-public theorem uniform (s : InfiniteReturns c) (f : ¬Ample c)
+public theorem Portion.uniform (s : InfiniteReturns c) (f : ¬Ample c)
     (d₀ : 0 < δ) (b : 1 ≤ B) (t : 1 ≤ T) (e : 0 < η) :
-    ∀ᶠ k : ℕ in atTop, ∀ i m n, Ends c k i m B T η →
+    ∀ᶠ k : ℕ in atTop, ∀ i m n, Portion c k i m B T η →
       i ≤ n → m ≤ n → n < k →
         proximity c n < (1+δ)*proximity c k := by
   by_contra! h
@@ -122,9 +123,18 @@ public theorem uniform (s : InfiniteReturns c) (f : ¬Ample c)
     have := r i
     have := y i
     omega
-  obtain ⟨i,z⟩ := (distance L s f d₀ b t e H (Eventually.of_forall a)
+  obtain ⟨i,z⟩ := (Portion.distance L s f d₀ b t e H (Eventually.of_forall a)
     (Eventually.of_forall fun i ↦ ⟨r i,y i,l i⟩)).exists
   exact z.not_ge (P i)
+
+public theorem uniform (s : InfiniteReturns c) (f : ¬Ample c)
+    (d₀ : 0 < δ) (b : 1 ≤ B) (t : 1 ≤ T) (e : 0 < η) :
+    ∀ᶠ k : ℕ in atTop, ∀ i m n, Ends c k i m B T η →
+      i ≤ n → m ≤ n → n < k →
+        proximity c n < (1+δ)*proximity c k := by
+  obtain ⟨d,p,H⟩ := portions s b t e
+  filter_upwards [Portion.uniform s f d₀ b t p] with k G i m n w
+  exact G i m n (H w)
 
 /-- The natural cutoff is the larger of the prefix length and the
 remaining length, both indexed from zero. -/

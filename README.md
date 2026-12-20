@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Windows at every shielded return](Surgery.md#windows-at-every-shielded-return). Lean removes the lower bound on the terminal derivative. Under failure of coverage, a fixed fractional drop in the nearest-center distance ending at such a return takes longer than any fixed multiple of the logarithm of the inverse return radius. The elapsed time is controlled by shorter strong periods.
+
 [Period windows without a collision assumption](Surgery.md#period-windows-without-a-collision-assumption). If coverage fails, Lean proves that the distance to centers changes by a vanishing fraction over the final window determined by two strong returns. At every sufficiently late strong shielded return the dynamics supplies such a window. Its length relative to the full period remains uncontrolled.
 
 [A sharp derivative test for expanding revisits](Surgery.md#a-sharp-derivative-test-for-expanding-revisits). Under failure of coverage, the limiting phase derivative has modulus at least one throughout the normalized disk. Lean bounds the limiting difference of the scaled logarithmic derivatives by twice the log of the expansion factor.

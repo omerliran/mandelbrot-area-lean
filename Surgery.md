@@ -5449,6 +5449,106 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Windows at every shielded return
+
+Use $P_j=f_c^j(c)$, $E_j=|(f_c^{j+1})'(c)|$, $r=|P_k|$.
+Write $d_j$ for the distance to the closest center of period at most
+$j+1$. Assume `InfiniteReturns c` and fix $B\ge1$. At a shielded time
+$k$, every $x$ that reaches zero in at most $k$ steps satisfies
+$r^2\le B|x-c|$. There is **no lower bound on $E_k$** in the
+following results.
+
+### A bound in terms of the elapsed time
+
+If `Ample c` fails, then for fixed $\delta>0$, every sequence of
+drops
+$$
+    d_n\ge (1+\delta)d_k,\qquad k\longrightarrow\infty
+$$
+ending at shielded times satisfies
+$$
+    L^{k-n}|P_k|\longrightarrow\infty\quad\text{for every fixed }L>1.
+$$
+This is [`Separator.logarithmic`](MandelbrotArea/RimReturnPlaneSeparatorElapsed.lean).
+Thus every fixed multiple of $\log(1/r)$ steps before the return
+sees a vanishing relative change in $d$. The starting time $n$
+can vary and has no shielding hypothesis.
+Even without a drop, [`subexponential`](MandelbrotArea/RimReturnPlaneSeparatorRate.lean)
+gives $L^k|P_k|\to\infty$ at shielded returns if coverage fails.
+The two contrapositives are `interval_coverage` and `rate_coverage`.
+
+### An exact sum of shorter periods
+
+Fix an integer $N\ge1$. If coverage fails, there exist $T\ge1$ and
+$\theta>0$ such that, for any $\delta>0$, at every sufficiently late
+shielded time $k$ there is a cutoff $i$ and a list of $N$ indices
+$m_j$ with
+$$
+\begin{gathered}
+ k-i=\sum_{j=1}^N(m_j+1),\qquad k+1\le 2^N(i+1),
+ \qquad \min_j m_j\le i,\\
+ |P_i|,|P_{m_j}|\le Tr,\qquad E_{m_j}\ge\theta,\qquad
+ d_i<(1+\delta)d_k .
+\end{gathered}
+$$
+[The list](MandelbrotArea/RimReturnPlaneSeparatorSum.lean) allows
+repetitions. [Iteration](MandelbrotArea/RimReturnPlaneSeparatorIterate.lean)
+retains the exact elapsed time. Taking the
+[shortest entry](MandelbrotArea/RimReturnPlaneSeparatorBackward.lean)
+shows that a drop from $n$ to $k$ as above requires a strong visit
+$m$ with
+$$
+    N(m+1)<k-n,\qquad
+    \theta\le 2Tr\,|(f_c^m)'(c)|\le 2Tr\,4^m .
+$$
+Choose $N$ with $L^N\ge16$. Then
+$L^{k-n}r\ge\theta^2/(4T^2 r)$, which diverges since
+[shielded radii shrink](MandelbrotArea/RescaleRetreatCutoff.lean).
+For the result with exponent $k$, repeatedly take the shorter
+piece of a split. [Every fixed initial fraction](MandelbrotArea/RimReturnPlaneSeparatorPrefix.lean)
+then contains a strong visit at a comparable radius.
+
+### Why the derivative floor can be removed
+
+The [path argument](#period-windows-without-a-collision-assumption)
+needs [three local estimates](MandelbrotArea/RimReturnPlaneSeparatorPortion.lean)
+for $F(z)=f_c^{m+1}(P_i+P_k z)/P_k$, with $m+1+i=k$.
+They are boundedness on a fixed disk, a positive lower bound for
+$|F'(0)|$, and clearance from preimages of zero up to depth $m+1$.
+The [uniform distance theorem](MandelbrotArea/RimReturnPlaneSeparatorUniform.lean)
+now takes these local hypotheses directly.
+
+* For weak $E_k$, [the packet theorem](MandelbrotArea/RimReturnGapPacketFraction.lean)
+  produces a visit $j$ with $2(j+1)\le k+1$ and $|P_j|\le2r$.
+  The [inverse branch](MandelbrotArea/RimReturnGapSweepDeep.lean)
+  gives $m\le j$, $4r\le R\le Cr$ and a univalent $g$ on the unit disk
+  such that
+  $$
+    f_c^m(g(w))=P_k+Rw,\quad g(0)=c+P_i^2,\quad
+    g(v)=c,\quad |v|\le1-\alpha
+  $$
+  for fixed $\alpha>0$. The visits at $m$ and $i$ have bounded
+  relative size. The shorter one at $m$ is strong.
+* The branch comparison gives $\alpha^2 E_i\le256C E_k$, while
+  $r\le A|P_i|$ by shielding. [The chain rule](MandelbrotArea/RimReturnPlaneSeparatorFloor.lean)
+  gives $|F'(0)|\ge\alpha^2/(256CA)$ even when both $E_i,E_k$ vanish
+  in the limit.
+* Koebe growth gives $|g'(0)|\ge\alpha^2 |P_i|^2$. The
+  [small disk estimate](MandelbrotArea/RimReturnPlaneSeparatorRoom.lean)
+  puts $c+(P_i+P_kz)^2$ in $g(B(0,1/(128C)))$ for all sufficiently
+  small $|z|$, uniformly. The final image has distance at most
+  $r/128$ from $P_k$. An earlier zero after the first step would
+  put $c$ in a forbidden intermediate image of $g$.
+  [These estimates](MandelbrotArea/RimReturnPlaneSeparatorAlive.lean)
+  give [the required local control](MandelbrotArea/RimReturnPlaneSeparatorGraft.lean).
+* The [weak case](MandelbrotArea/RimReturnPlaneSeparatorWeak.lean)
+  and [strong case](MandelbrotArea/RimReturnPlaneSeparatorCut.lean)
+  together give a [split at every late shielded time](MandelbrotArea/RimReturnPlaneSeparatorSlice.lean).
+
+A longer window proportional to $k$ is still open. Both $T$ and
+$\theta$ can deteriorate with $N$. There is also no proof that
+a fixed fractional drop must occur.
+
 ## Period windows without a collision assumption
 
 Suppose `InfiniteReturns c`. Let $P_j=f_c^j(c)$,

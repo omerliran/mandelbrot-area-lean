@@ -92,6 +92,7 @@ variable {D H : ℝ} {Y Z : ℂ → ℂ}
 namespace Separator
 variable {I₀ J₁ : ι → ℕ} {Z₁ : ι → ℂ} {Y₁ : ι → ℂ → ℂ}
 
+
 open Rescaling Rescaling.Growth
 open Complex (exp)
 variable {D H : ℝ}
@@ -101,17 +102,17 @@ open Rescaling.Span
 
 open Punctures.Contacts
 
-/-- On a shielded segment whose endpoints are strong visits, the
+/-- On a shielded segment satisfying local estimates, the
 distance to earlier centers cannot drop by a fixed fraction over
 the remaining window. There is no closeness hypothesis. -/
-public theorem distance (L : Ultrafilter ι) (s : InfiniteReturns c) (f : ¬Ample c)
+public theorem Portion.distance (L : Ultrafilter ι) (s : InfiniteReturns c) (f : ¬Ample c)
     (d₀ : 0 < δ) (b : 1 ≤ B) (t : 1 ≤ T) (e : 0 < η)
     (h : Tendsto J₁ (L:Filter ι) atTop)
-    (w : ∀ᶠ i in (L:Filter ι), Ends c (κ₀ i) (I₀ i) (ν₀ i) B T η)
+    (w : ∀ᶠ i in (L:Filter ι), Portion c (κ₀ i) (I₀ i) (ν₀ i) B T η)
     (y : ∀ᶠ i in (L:Filter ι), I₀ i ≤ J₁ i ∧ ν₀ i ≤ J₁ i ∧ J₁ i < κ₀ i) :
     ∀ᶠ i in (L:Filter ι), proximity c (J₁ i) < (1+δ)*proximity c (κ₀ i) := by
-  obtain ⟨U,ρ,p,G⟩ := access s f d₀ b t e
-  obtain ⟨m,F,q,v⟩ := active L s b t e w
+  obtain ⟨U,ρ,p,G⟩ := Portion.access s f d₀ b t e
+  obtain ⟨m,F,q,v⟩ := Portion.active L s e w
   have W : ∀ᶠ i in (L:Filter ι), ν₀ i+1 ≤ κ₀ i := w.mono fun i h ↦
     (Nat.le_add_right _ _).trans_eq h.time
   obtain ⟨C,K,r,k,H⟩ := path_bound L s b (w.mono (fun _ j ↦ j.shield)) W q v m U p
@@ -120,6 +121,15 @@ public theorem distance (L : Ultrafilter ι) (s : InfiniteReturns c) (f : ¬Ampl
   by_contra! o
   obtain ⟨x,n,P,l,l₀,a,D⟩ := X κ₀ I₀ ν₀ i Z A.1 A.2.1 A.2.2 o
   exact D.not_ge (price s κ₀ ν₀ (mark c κ₀ I₀) i p k (Y x n P) l₀ a)
+
+public theorem distance (L : Ultrafilter ι) (s : InfiniteReturns c) (f : ¬Ample c)
+    (d₀ : 0 < δ) (b : 1 ≤ B) (t : 1 ≤ T) (e : 0 < η)
+    (h : Tendsto J₁ (L:Filter ι) atTop)
+    (w : ∀ᶠ i in (L:Filter ι), Ends c (κ₀ i) (I₀ i) (ν₀ i) B T η)
+    (y : ∀ᶠ i in (L:Filter ι), I₀ i ≤ J₁ i ∧ ν₀ i ≤ J₁ i ∧ J₁ i < κ₀ i) :
+    ∀ᶠ i in (L:Filter ι), proximity c (J₁ i) < (1+δ)*proximity c (κ₀ i) := by
+  obtain ⟨d,p,H⟩ := portions s b t e
+  exact Portion.distance L s f d₀ b t p h (w.mono (fun _ a ↦ H a)) y
 
 end Separator
 

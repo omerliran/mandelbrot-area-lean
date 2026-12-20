@@ -1,6 +1,6 @@
 module
 
-public import MandelbrotArea.RimReturnPlaneSeparatorStart
+public import MandelbrotArea.RimReturnPlaneSeparatorPortion
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -92,6 +92,42 @@ variable {D H : ℝ} {Y Z : ℂ → ℂ}
 namespace Separator
 variable {I₀ J₁ : ι → ℕ} {Z₁ : ι → ℂ} {Y₁ : ι → ℂ → ℂ}
 
+
+/-- A nonconstant analytic limit on the initial component for every
+controlled segment. -/
+public theorem Portion.active (L : Ultrafilter ι) (s : InfiniteReturns c)
+    (e : 0 < η)
+    (w : ∀ᶠ i in (L:Filter ι), Portion c (κ₀ i) (I₀ i) (ν₀ i) B T η) :
+    let Y := segment c κ₀ ν₀ (mark c κ₀ I₀)
+    (0:ℂ) ∈ sheet (L:Filter ι) Y ∧
+    ∃ f, SheetMap f (sheet (L:Filter ι) Y) ∧
+      ∀ z ∈ sheet (L:Filter ι) Y,
+        Regular (L:Filter ι) Y f z ∧
+        Regular (L:Filter ι) (deriv ∘ Y) (deriv f) z := by
+  intro Y
+  have m : (0:ℂ) ∈ sheet (L:Filter ι) Y := by
+    refine mem_connectedComponentIn ⟨ball 0 η,ball_mem_nhds _ e,2,?_⟩
+    filter_upwards [w] with i h z g
+    change ‖segment c κ₀ ν₀ (mark c κ₀ I₀) i z‖ ≤ 2
+    rw [segment,returns,mark,start_scale s]
+    exact h.cap z (mem_ball_zero_iff.mp g)
+  obtain ⟨f,g,V⟩ := sheet_limit L (show ∀ i, AnalyticOnNhd ℂ (Y i) univ from entire _ _ _ _)
+  refine ⟨m,f,⟨sheet_open,isPreconnected_connectedComponentIn,g,?_⟩,V⟩
+  by_contra! H
+  have J : f =ᶠ[𝓝 0] fun _ ↦ f 0 :=
+    (sheet_open.eventually_mem m).mono fun z l ↦ H z l 0 m
+  have Q : deriv f 0 = 0 :=
+    ((hasDerivAt_const (0:ℂ) (f 0)).congr_of_eventuallyEq J).deriv
+  have P := ((V 0 m).2.comp (I:=id) (Z:=fun _ ↦ (0:ℂ)) tendsto_id
+    tendsto_const_nhds).norm
+  have X := ge_of_tendsto P (b:=η) (by
+    filter_upwards [w] with i h
+    change η ≤ ‖deriv (segment c κ₀ ν₀ (mark c κ₀ I₀) i) 0‖
+    rw [slope_at s,mark,start_scale s,mul_zero,add_zero]
+    exact h.gain)
+  rw [Q,norm_zero] at X
+  exact e.not_ge X
+
 /-- A nonconstant analytic limit on the initial component for every
 strong segment on a shielded scale. -/
 public theorem active (L : Ultrafilter ι) (s : InfiniteReturns c)
@@ -103,32 +139,8 @@ public theorem active (L : Ultrafilter ι) (s : InfiniteReturns c)
       ∀ z ∈ sheet (L:Filter ι) Y,
         Regular (L:Filter ι) Y f z ∧
         Regular (L:Filter ι) (deriv ∘ Y) (deriv f) z := by
-  intro Y
-  obtain ⟨A,p,F⟩ := FlightWindow.source b
-  have q := one_pos.trans_le p
-  have U := one_pos.trans_le t
-  let d := (1/16)*η/(16*T*A)
-  have j : 0 < d := by unfold d; positivity
-  have m : (0:ℂ) ∈ sheet (L:Filter ι) Y := by
-    refine mem_connectedComponentIn ⟨ball 0 d,ball_mem_nhds _ j,2,?_⟩
-    filter_upwards [w] with i h z g
-    exact start_disk h (F s h.shield h.last) t (mem_ball_zero_iff.mp g)
-  obtain ⟨f,g,V⟩ := sheet_limit L (show ∀ i, AnalyticOnNhd ℂ (Y i) univ from entire _ _ _ _)
-  refine ⟨m,f,⟨sheet_open,isPreconnected_connectedComponentIn,g,?_⟩,V⟩
-  by_contra! H
-  have J : f =ᶠ[𝓝 0] fun _ ↦ f 0 :=
-    (sheet_open.eventually_mem m).mono fun z l ↦ H z l 0 m
-  have Q : deriv f 0 = 0 :=
-    ((hasDerivAt_const (0:ℂ) (f 0)).congr_of_eventuallyEq J).deriv
-  have P := ((V 0 m).2.comp (I:=id) (Z:=fun _ ↦ (0:ℂ)) tendsto_id
-    tendsto_const_nhds).norm.mul_const (A*(256*scaleCost*(T^2*B)^2))
-  have X := ge_of_tendsto P (b:=η) (by
-    filter_upwards [w] with i h
-    change η ≤ ‖deriv (segment c κ₀ ν₀ (mark c κ₀ I₀) i) 0‖ * _
-    rw [slope_at s,mark,start_scale s,mul_zero,add_zero]
-    exact h.gain (F s h.shield h.last) b t)
-  rw [Q,norm_zero,zero_mul] at X
-  exact e.not_ge X
+  obtain ⟨d,p,H⟩ := portions s b t e
+  exact Portion.active L s p (w.mono (fun _ a ↦ H a))
 
 end Separator
 

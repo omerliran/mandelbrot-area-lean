@@ -92,6 +92,7 @@ variable {D H : ℝ} {Y Z : ℂ → ℂ}
 namespace Separator
 variable {I₀ J₁ : ι → ℕ} {Z₁ : ι → ℂ} {Y₁ : ι → ℂ → ℂ}
 
+
 open Rescaling Rescaling.Growth
 open Complex (exp)
 variable {D H : ℝ}
@@ -104,11 +105,11 @@ open Punctures.Contacts
 /-- A gain in the time window would make a very fast earlier
 landing accessible from the first mark in phase space, avoiding all
 controlled terminal roots. The two derivative cutoffs are free. -/
-public theorem access (s : InfiniteReturns c) (f : ¬Ample c)
+public theorem Portion.access (s : InfiniteReturns c) (f : ¬Ample c)
     (d₀ : 0 < δ) (b : 1 ≤ B) (t : 1 ≤ T) (e : 0 < η) :
     ∃ U ρ : ℝ, 0 < ρ ∧ ∀ C D : ℝ, 0 < C → 0 < D →
       ∀ᶠ n : ℕ in atTop, ∀ {ι : Type} (κ I ν : ι → ℕ) (v : ι),
-        Ends c (κ v) (I v) (ν v) B T η →
+        Portion c (κ v) (I v) (ν v) B T η →
         I v ≤ n → ν v ≤ n → n < κ v →
         (1+δ)*proximity c (κ v) ≤ proximity c n →
         let Z := mark c κ I
@@ -116,7 +117,7 @@ public theorem access (s : InfiniteReturns c) (f : ¬Ample c)
           (corridor (segment c κ ν Z v) U C ρ) ρ 0 x ∧
           ∃ j ≤ ν v+1, (quad c)^[j] (critical (κ v) c*(Z v+x)) = 0 ∧
             D < ‖mulAt c (critical (κ v) c*(Z v+x)) j‖ := by
-  obtain ⟨A,h,J⟩ := margins s b t e
+  obtain ⟨A,h,J⟩ := Portion.margins (c:=c) (B:=B) t e
   have A₀ := one_pos.trans_le h
   have L := one_le_mul_of_one_le_of_one_le (one_le_pow₀ t (n:=2)) b
   obtain ⟨K,d,k,p,H⟩ := road s f d₀ L h
@@ -163,6 +164,26 @@ public theorem access (s : InfiniteReturns c) (f : ¬Ample c)
   refine ⟨_,U₁,U₂,_,Nat.succ_le_succ h₂,?_⟩
   rw [add_sub_cancel,mul_div_cancel₀ _ (s.no_center _)]
   exact ⟨Z₀,X⟩
+
+public theorem access (s : InfiniteReturns c) (f : ¬Ample c)
+    (d₀ : 0 < δ) (b : 1 ≤ B) (t : 1 ≤ T) (e : 0 < η) :
+    ∃ U ρ : ℝ, 0 < ρ ∧ ∀ C D : ℝ, 0 < C → 0 < D →
+      ∀ᶠ n : ℕ in atTop, ∀ {ι : Type} (κ I ν : ι → ℕ) (v : ι),
+        Ends c (κ v) (I v) (ν v) B T η →
+        I v ≤ n → ν v ≤ n → n < κ v →
+        (1+δ)*proximity c (κ v) ≤ proximity c n →
+        let Z := mark c κ I
+        ∃ x : ℂ, x ≠ 0 ∧ Rescaling.Growth.Crossing
+          (corridor (segment c κ ν Z v) U C ρ) ρ 0 x ∧
+          ∃ j ≤ ν v+1, (quad c)^[j] (critical (κ v) c*(Z v+x)) = 0 ∧
+            D < ‖mulAt c (critical (κ v) c*(Z v+x)) j‖ := by
+  obtain ⟨d,p,H⟩ := portions s b t e
+  obtain ⟨U,ρ,j,G⟩ := Portion.access s f d₀ b t p
+  refine ⟨U,ρ,j,?_⟩
+  intro C D r y
+  filter_upwards [G C D r y] with n W
+  intro ι κ I ν v w
+  exact W κ I ν v (H w)
 
 end Separator
 

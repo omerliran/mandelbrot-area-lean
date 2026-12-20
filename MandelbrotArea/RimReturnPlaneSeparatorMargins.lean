@@ -92,6 +92,7 @@ variable {D H : ℝ} {Y Z : ℂ → ℂ}
 namespace Separator
 variable {I₀ J₁ : ι → ℕ} {Z₁ : ι → ℂ} {Y₁ : ι → ℂ → ℂ}
 
+
 open Rescaling Rescaling.Growth
 open Complex (exp)
 variable {D H : ℝ}
@@ -101,6 +102,30 @@ open Rescaling.Span
 
 /-- Uniform input constants for the path theorem. Both visits
 are separated in scale from every preimage through the lag. -/
+public theorem Portion.margins (t : 1 ≤ T) (e : 0 < η) :
+    ∃ A : ℝ, 1 ≤ A ∧ ∀ {k i m : ℕ}, Portion c k i m B T η →
+      (∀ n ≤ k, ∀ y ∈ zeros c n, ‖critical i c‖^2 ≤ T^2*B*dist y c) ∧
+      ‖critical i c‖ ≤ T*‖critical k c‖ ∧
+      ∀ j ≤ m+1, ∀ z, (quad c)^[j] z = 0 →
+        ‖critical i c‖ ≤ A*dist (critical i c) z ∧
+        ‖critical k c‖ ≤ A*dist z (critical i c) := by
+  let A := max 1 (T/η)
+  refine ⟨A,le_max_left ..,?_⟩
+  intro k i m w
+  refine ⟨?_,w.size,?_⟩
+  · rintro n l y ⟨j,r,E⟩
+    apply (pow_le_pow_left₀ (norm_nonneg _) w.size 2).trans
+    rw [mul_pow,mul_assoc]
+    exact mul_le_mul_of_nonneg_left (w.shield j (r.trans l) y E) (sq_nonneg _)
+  intro j l z o
+  have W : T*‖critical k c‖ ≤ A*dist z (critical i c) := by
+    apply le_trans _ (mul_le_mul_of_nonneg_right
+      (show T/η ≤ A from le_max_right ..) dist_nonneg)
+    rw [div_mul_eq_mul_div,le_div_iff₀ e]
+    linarith only [mul_le_mul_of_nonneg_left (w.avoid j l z o) (zero_le_one.trans t)]
+  exact ⟨by rw [dist_comm]; exact w.size.trans W,
+    (le_mul_of_one_le_left (norm_nonneg _) t).trans W⟩
+
 public theorem margins (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T) (e : 0 < η) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ {k i m : ℕ}, Ends c k i m B T η →
       (∀ n ≤ k, ∀ y ∈ zeros c n, ‖critical i c‖^2 ≤ T^2*B*dist y c) ∧
@@ -108,32 +133,9 @@ public theorem margins (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T) (e : 
       ∀ j ≤ m+1, ∀ z, (quad c)^[j] z = 0 →
         ‖critical i c‖ ≤ A*dist (critical i c) z ∧
         ‖critical k c‖ ≤ A*dist z (critical i c) := by
-  obtain ⟨U,u,F⟩ := FlightWindow.source b
-  let d := (1/16)*η/(16*T*U)
-  have Y := one_pos.trans_le t
-  have X := one_pos.trans_le u
-  have P : 0 < d := by unfold d; positivity
-  let A := max 1 (T/d)
-  refine ⟨A,le_max_left ..,?_⟩
-  intro k i m w
-  have g := norm_pos_iff.mpr (s.no_center k)
-  have h := w.size
-  rw [Moment.point,norm_div,div_le_iff₀ g] at h
-  refine ⟨?_,h,?_⟩
-  · rintro n l y ⟨j,r,E⟩
-    apply (pow_le_pow_left₀ (norm_nonneg _) h 2).trans
-    rw [mul_pow,mul_assoc]
-    exact mul_le_mul_of_nonneg_left (w.shield j (r.trans l) y E) (sq_nonneg _)
-  intro j l z o
-  have E : d*‖critical k c‖ < dist z (critical i c) :=
-    (lt_div_iff₀ g).mp (w.separation (F s w.shield w.last) t l o)
-  have W : T*‖critical k c‖ ≤ A*dist z (critical i c) := by
-    apply le_trans _ (mul_le_mul_of_nonneg_right
-      (show T/d ≤ A from le_max_right ..) dist_nonneg)
-    rw [div_mul_eq_mul_div,le_div_iff₀ P]
-    linarith only [mul_le_mul_of_nonneg_left E.le Y.le]
-  exact ⟨by rw [dist_comm]; exact h.trans W,
-    (le_mul_of_one_le_left g.le t).trans W⟩
+  obtain ⟨d,p,H⟩ := portions s b t e
+  obtain ⟨A,r,J⟩ := Portion.margins (c:=c) (B:=B) t p
+  exact ⟨A,r,fun w ↦ J (H w)⟩
 
 end Separator
 
