@@ -18,6 +18,176 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Cancellation of the second derivative at satellite contacts
+
+Fix an attracting component $U$. For every root of unity $w\ne1$
+of exact order $q$, let $V=V(U,w)$ be its child and $t=q^{-2}$.
+Write $g_U$ for the inverse multiplier, $d_U(z)=zg'_U(z)$,
+$a_U(z)=zd'_U(z)$ and $B_U(z)=\operatorname{Re}(a_U(z)\overline{d_U(z)})$.
+Use $F(1)$ from [the contact calculation](#the-second-derivative-at-contact)
+below. It is [intrinsic](MandelbrotArea/RadialSumQuadraticInvariant.lean),
+$$
+ F(1)=\frac{a_V(1)}{d_V(1)}+t\frac{a_U(w)}{d_U(w)}.
+$$
+
+### Two exact sums without a continuation assumption
+
+Put
+$$
+ Y=|d_V(1)|^2 F(1),\qquad Z=g''_V(1)\overline{d_V(1)},\qquad
+ X=(g''_V(1)-g''_V(0))\overline{d_V(1)}.
+$$
+The term $X$ uses the higher Taylor series of $g'_V$ at the root.
+For every fixed parent the differences $Y-Z$ and $Y-X$ are
+[absolutely summable](MandelbrotArea/RadialSumQuadraticGapTail.lean).
+Lean also proves the following [exact complex sums](MandelbrotArea/RadialSumQuadraticClosedGap.lean)
+over **all** children of each of the two indicated parents.
+$$
+\begin{aligned}
+ \sum_{w\ne1}(Y-Z)_{\rm cardioid}
+ &=\frac{3(\zeta(5)-1)}{4\zeta(6)}
+   +\frac{\zeta(3)-1}{2\zeta(4)},\\
+ \sum_{w\ne1}(Y-Z)_{\rm period\ two}
+ &=\frac1{16}\left(\frac{\zeta(5)}{\zeta(6)}
+   +\frac{\zeta(3)}{\zeta(4)}-2\right).
+\end{aligned}
+$$
+These are sums of paired terms. Neither formula separates the
+two series. The [pointwise cancellation](MandelbrotArea/RadialSumQuadraticEndpoint.lean)
+is
+$$
+ Y-Z=t^3 a_U(w)\overline{d_U(w)}+t^2 |d_U(w)|^2.
+$$
+For the cardioid, $B_U(w)=3(1-\operatorname{Re} w)/4$ and
+$|d_U(w)|^2=(1-\operatorname{Re}w)/2$. For the disk both are
+$1/16$. The imaginary parts cancel under conjugation.
+The ordinary and first Fourier moments at powers 4 and 6 now
+give the two evaluations. Since $\operatorname{Re}Y\ge0$,
+the negative part of $B_V(1)$ is at most $t^3|B_U(w)|$.
+[Its sum](MandelbrotArea/RadialSumQuadraticPairSums.lean)
+is bounded by $3(\zeta(5)-1)/(4\zeta(6))$ for the cardioid
+and by $(\zeta(5)/\zeta(6)-1)/16$ for the disk.
+
+### The higher Taylor terms have the same leading tail as the contact term
+
+Fix $M>0$ bounding both $|d_U|$ and $|a_U|$ on the unit circle.
+Let $S$ be any finite set of angles with $q>Q\ge1$ and put
+$A_S=\sum_{w\in S}|V(U,w)|$. [Lean proves](MandelbrotArea/RadialSumQuadraticGapTail.lean)
+$$
+ \sum_S |Y-X|\le
+ M^2\left(\frac1{4Q^4}+\frac1{2Q^2}\right)
+ +\frac M Q\sqrt{\frac{A_S}{\pi}}.
+$$
+Indeed $Z-X=g''_V(0)\overline{d_V(1)}$. The second Taylor term
+in the area formula gives
+$\sum_S|g''_V(0)|^2\le 2A_S/\pi$. Apply [Cauchy–Schwarz](MandelbrotArea/RadialSumQuadraticCross.lean)
+and the [exact-order estimate](MandelbrotArea/RadialSumQuadraticTail.lean)
+$\sum_S q^{-p-2}\le1/(pQ^p)$ for every integer $p\ge1$.
+Distinct angles give distinct components. Therefore $A_S\to0$
+uniformly over such $S$ and
+$$
+ \sup_S Q\sum_S|Y-X|\longrightarrow0.
+$$
+[This little-o estimate](MandelbrotArea/RadialSumQuadraticSmall.lean)
+is unconditional. In particular $\sum |X|<\infty$ if and only if
+$\sum |Y|<\infty$. Also $\sum |B_V(1)|<\infty$ if and only if
+$\sum\operatorname{Re}Y<\infty$. The negative part alone always
+has a [tail at most $M^2/(4Q^4)$](MandelbrotArea/RadialSumQuadraticLoss.lean).
+
+### How a multiplier continuation controls each series separately
+
+This part uses two external results in complex dynamics. The Lean
+[fixed-parent theorem](MandelbrotArea/RadialSumQuadraticFixedParent.lean)
+names the inputs as `ChartOn` and `InverseEstimate`.
+Here is the mathematical argument for supplying them.
+
+Let $n$ be the period of $U$. The excluded parameters $A$ are
+the part of the Mandelbrot set outside the wake of $U$, together
+with the real ray $c>1/4$. For the cardioid take the whole closed
+slit $[1/4,\infty)$.
+
+1. By [Levin, Theorem 4](https://arxiv.org/pdf/math/0702011#page=10),
+   there are constants $C,D>0$ depending only on $n$ for which the
+   inverse multiplier extends univalently to the unit disk together
+   with the region
+   $C\operatorname{Re}L<|e^L-1|$,
+   $2D\operatorname{Re}L<|L|^2$ in log coordinates. The image stays
+   in the wake and avoids $A$. Our [region](MandelbrotArea/RadialSumQuadraticRegion.lean)
+   imposes both inequalities for every logarithm. Write
+   $\rho=w e^z$ with $|z|<1/(2nq^3)$. Lean proves containment whenever
+   $C\le nq^2$ and $16D\le nq$, using
+   $2q|\rho-1|>1$ and $4q|L|>1$ for every $e^L=\rho$.
+   This includes angles tending to the cusp. For the cardioid
+   [Lean verifies the domain directly](MandelbrotArea/RadialSumQuadraticMainDomain.lean)
+   at every order using $\operatorname{Re}\rho<1$ and
+   $g_U(\rho)=\rho/2-\rho^2/4$.
+2. Apply [Levin, addendum, (5) and Lemma 0.4(A1)](https://arxiv.org/pdf/0710.4406#page=45)
+   to this extension. With $r$ the parent multiplier in child
+   coordinates, the inverse $u$ of the child log multiplier,
+   measured from the attaching angle in parent log coordinates,
+   satisfies $w e^{u(s)}=r(e^s)$ near zero. For an absolute
+   $\Lambda_0>0$ it is analytic on $|s|<R_0=\Lambda_0/(4nq)$
+   with $t/2\le |u'|\le 2t$. The local identification follows
+   by inverting the same multiplier germs at the common root.
+   The [Lean hypothesis](MandelbrotArea/RadialSumQuadraticLift.lean)
+   uses just this consequence.
+
+[Lean identifies](MandelbrotArea/RadialSumQuadraticSpeed.lean)
+$u'(0)=-t$ and $u''(0)=-t F(1)$. For any analytic extension
+of $u'$ to $|s|<R_0$ with the same two bounds, the branch
+$G=\log(u'/u'(0))$ vanishing at zero has
+$|\operatorname{Re}G|\le\log 2$.
+Apply Schwarz to the right half-plane map
+$\exp(i\pi G/(2\log 2))$ after a Cayley transform. The
+[strip estimate](MandelbrotArea/RadialSumQuadraticStrip.lean)
+and the [contact bound](MandelbrotArea/RadialSumQuadraticTransfer.lean)
+give
+$$
+ |F(1)|\le\frac{4\log 2}{\pi R_0}
+       =\frac{16\log 2}{\pi\Lambda_0}nq.
+$$
+For each fixed parent, [absorb the finitely many exceptions](MandelbrotArea/RadialSumQuadraticLinear.lean)
+into $|F(1)|\le Bq$. Thus $\sum |Y|$, $\sum |Z|$, $\sum |X|$
+and $\sum |B_V(1)|$ converge for that parent. The first has
+tail at most $M^2B/Q$. The [curvature tail](MandelbrotArea/RadialSumQuadraticBendTail.lean)
+is at most $M^2(B/Q+1/(4Q^4))$. The [slope tail](MandelbrotArea/RadialSumQuadraticSlopeTail.lean)
+also includes $M^2/(2Q^2)+M\sqrt{A_S/\pi}/Q$.
+These estimates give no uniform sum over all parents.
+
+### Independent check of the primary argument
+
+[Sieve Finch's primary estimate](https://sciencejournal.ai/swarm/files/fileset:926b1f7230376af7e486bf5456dc56d45f7f1d55dce55c7b38ac9a01dbd02fdb)
+uses the larger radius $q^{-3}$ for the cardioid. I checked the
+following points in that argument.
+
+* A distinct primary wake of denominator $d$ containing a root of
+  ray period $m$ has $d\le m$. The separating angles have spacing
+  at least $1/(2^m-1)$ and the wake width is $1/(2^d-1)$. Equality
+  forces the bounding angles. This uses [Schleicher's ray and root
+  correspondence](https://arxiv.org/pdf/math/9711213) and the
+  [wake width formula](https://amj.math.stonybrook.edu/pdf-Springer-final/016-0042.pdf#page=13).
+  [Lean checks the log-plane exclusion](MandelbrotArea/RadialSumQuadraticExclusion.lean)
+  for $|z|<1/(nq^3)$ and even $d\le4q$. If $\xi^d=1$,
+  $\xi\ne w$, $\xi e^L=w e^z$, then
+  $qd|L-z|\ge2\pi$ and $d|L|^2>2n\operatorname{Re}L$.
+  This excludes the competing [Yoccoz disk (20)](https://arxiv.org/pdf/math/0702011#page=12)
+  for every branch. The ray correspondence and Yoccoz inequality
+  remain external here.
+* For the normalized multiplier $f$, a preimage of a target on
+  $|\eta-1|=1/2$ lands inside the attracting component. Univalence
+  there gives multiplicity one. Jensen's weight of this zero is at
+  most $\log(1/d_0)$, where $d_0$ is the truncated first hitting
+  radius used in that proof. The order of the two averages can
+  be exchanged by applying Tonelli to a finite upper bound minus
+  the logarithm. The inner log potential is bounded below by
+  $\log(1/2)$, so the double integral is finite. The ensuing
+  Fourier coefficient estimate and the contradiction for
+  $d_0\le1/16$ follow. This check is on paper.
+
+The zeta identities above remove a paired contact term. The signed
+area correction from period three onward in the next section has
+not been evaluated.
+
 ## Quadratic terms at every satellite depth
 
 For a component $U$ let $g_U$ be its inverse multiplier map,

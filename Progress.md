@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Cancellation of the second derivative at satellite contacts](RadialSum.md#cancellation-of-the-second-derivative-at-satellite-contacts). For every fixed parent Lean proves an unconditional error of order $o(1/Q)$ after pairing two derivative terms. It evaluates two related sums over actual children of the cardioid and period-two disk. Separate absolute convergence uses external multiplier estimates.
+
 [Connected pullbacks and the middle of the orbit](Surgery.md#connected-pullbacks-and-the-middle-of-the-orbit). Lean removes the middle-visit condition from the component or shielding alternative. A comparison at twice the final radius on any fixed initial fraction suffices at bounded exit derivative. A separate connected pullback estimate has no derivative cap.
 
 [Uniform inverse disks from a factor of two](Surgery.md#uniform-inverse-disks-from-a-factor-of-two). When the first half of an orbit stays at twice the final radius or farther, Lean gives a uniform inverse disk. A bounded exit derivative then gives shielding. A separate coverage criterion tests only earlier visits below a time-dependent derivative threshold.

@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 30,763 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,198 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 30,869 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,234 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -2566,34 +2566,70 @@ These 30,763 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumQuadraticAcceleration](MandelbrotArea/RadialSumQuadraticAcceleration.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `acceleration.eq_1` `acceleration_contact` `curvature_identity` `curvature_inequality` `pairing.eq_1` `velocity.eq_1` `velocity_contact`
 * [RadialSumQuadraticAdjacent](MandelbrotArea/RadialSumQuadraticAdjacent.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `adjacent_bound` `adjacent_mark` `interior_mark`
 * [RadialSumQuadraticAdjustment](MandelbrotArea/RadialSumQuadraticAdjustment.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `adjustment.eq_1` `adjustment_error` `adjustment_self` `correction.eq_1` `correction_first` `primitive_correction` `satellite_correction`
+* [RadialSumQuadraticAnnulus](MandelbrotArea/RadialSumQuadraticAnnulus.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `annulus`
+* [RadialSumQuadraticBand](MandelbrotArea/RadialSumQuadraticBand.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `band_bound` `local_band`
+* [RadialSumQuadraticBend](MandelbrotArea/RadialSumQuadraticBend.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `bend.eq_1` `bend_linear` `child_bend` `pairing_bend`
+* [RadialSumQuadraticBendTail](MandelbrotArea/RadialSumQuadraticBendTail.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `bend_summable` `chargeTail.eq_1` `child_pairing_summable` `finite_bend`
 * [RadialSumQuadraticBounds](MandelbrotArea/RadialSumQuadraticBounds.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `bilinear` `bound_one` `energy_ge` `energy_le` `mixed_abs` `value_ge` `value_le`
 * [RadialSumQuadraticCap](MandelbrotArea/RadialSumQuadraticCap.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `remainder_cap` `remainder_cost`
+* [RadialSumQuadraticCentered](MandelbrotArea/RadialSumQuadraticCentered.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `centered_half_plane`
 * [RadialSumQuadraticCharts](MandelbrotArea/RadialSumQuadraticCharts.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `chart.eq_1` `chart_deriv` `energy.eq_1` `finitePart.eq_1` `higher_terms` `main_chart` `main_origin` `main_value` `tail_nonneg` `value.eq_1`
+* [RadialSumQuadraticClosedGap](MandelbrotArea/RadialSumQuadraticClosedGap.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `disk_endpoint` `disk_jets` `main_endpoint`
+* [RadialSumQuadraticComplexGap](MandelbrotArea/RadialSumQuadraticComplexGap.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `gap_average` `symmetric_average`
 * [RadialSumQuadraticContact](MandelbrotArea/RadialSumQuadraticContact.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `contact_gradient` `first_contact` `second_contact` `tangent_deriv`
+* [RadialSumQuadraticCross](MandelbrotArea/RadialSumQuadraticCross.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `cross_cost` `offspring_le` `squared_cost`
 * [RadialSumQuadraticCurvature](MandelbrotArea/RadialSumQuadraticCurvature.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `remainder_bound` `remainder_root` `remainder_second`
 * [RadialSumQuadraticCycle](MandelbrotArea/RadialSumQuadraticCycle.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `cycleSet.eq_1` `cycle_card` `cycle_member` `cycle_total` `sink_exact`
 * [RadialSumQuadraticDecay](MandelbrotArea/RadialSumQuadraticDecay.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `contract` `decay.eq_1` `decay_mem` `partialValue.eq_1` `partial_estimate`
+* [RadialSumQuadraticDenominator](MandelbrotArea/RadialSumQuadraticDenominator.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `denominator_cost` `denominator_count` `step_cost`
 * [RadialSumQuadraticDisk](MandelbrotArea/RadialSumQuadraticDisk.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `childArea.eq_1` `disk.eq_1` `disk_chart` `disk_correction` `disk_ne` `disk_negative` `disk_period` `disk_propagated` `halfTurn.eq_1` `order_minus` `tail_disk`
+* [RadialSumQuadraticEndpoint](MandelbrotArea/RadialSumQuadraticEndpoint.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `endpoint_identity` `forcedTerm.eq_1` `forced_real` `slopeProduct.eq_1` `slopeTerm.eq_1` `slope_norm`
+* [RadialSumQuadraticEnergySum](MandelbrotArea/RadialSumQuadraticEnergySum.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `disk_energy` `disk_energy_sum` `main_energy` `main_energy_sum` `real_difference`
+* [RadialSumQuadraticEnvelope](MandelbrotArea/RadialSumQuadraticEnvelope.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `child_speed` `envelope_exists`
 * [RadialSumQuadraticError](MandelbrotArea/RadialSumQuadraticError.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `error.eq_1` `higher.eq_1` `higherSlope.eq_1` `higher_deriv` `primitive_error` `reassemble` `satellite_error`
 * [RadialSumQuadraticExactStart](MandelbrotArea/RadialSumQuadraticExactStart.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `exactStart.eq_1` `exact_split` `exact_start_eq` `exact_sum` `remaining.eq_1` `remaining_eq` `remaining_total`
+* [RadialSumQuadraticExclusion](MandelbrotArea/RadialSumQuadraticExclusion.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `rotation_exclusion`
 * [RadialSumQuadraticExpression](MandelbrotArea/RadialSumQuadraticExpression.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `Expressible.add` `Expressible.div` `Expressible.mul` `Expressible.nat` `Expressible.one` `Expressible.pi` `Expressible.sub` `Expressible.two` `express_zeta`
 * [RadialSumQuadraticFactors](MandelbrotArea/RadialSumQuadraticFactors.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `alpha.eq_1` `alpha_bounds` `beta_bounds` `gamma.eq_1` `gamma_floor` `mass_nonnegative` `zeta_four_le`
 * [RadialSumQuadraticFilter](MandelbrotArea/RadialSumQuadraticFilter.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `discount.eq_1` `filter_rows` `pcharge.eq_1` `power_columns` `power_filter` `power_rows`
+* [RadialSumQuadraticFixedParent](MandelbrotArea/RadialSumQuadraticFixedParent.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `fixed_parent` `primary_sums` `sums_of_linear`
+* [RadialSumQuadraticGap](MandelbrotArea/RadialSumQuadraticGap.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `endpointTerm.eq_1` `endpoint_gap` `slope_gap`
+* [RadialSumQuadraticGapTail](MandelbrotArea/RadialSumQuadraticGapTail.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `endpoint_difference` `finite_gap` `slope_difference`
 * [RadialSumQuadraticGlobal](MandelbrotArea/RadialSumQuadraticGlobal.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `correction_total` `difference.eq_1` `difference_total` `finite_part` `forecast_edge` `forecast_sum` `forecast_zero` `quadratic_model` `tail.eq_1` `tail_main` `unweighted`
 * [RadialSumQuadraticGrammar](MandelbrotArea/RadialSumQuadraticGrammar.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `express_alpha` `express_beta` `express_cosine` `express_gamma` `express_mass` `express_start` `sum_from_remainder`
 * [RadialSumQuadraticHalfPlane](MandelbrotArea/RadialSumQuadraticHalfPlane.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `half_real` `remainder.eq_1` `remainder_formula` `remainder_open`
 * [RadialSumQuadraticIndex](MandelbrotArea/RadialSumQuadraticIndex.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `count_inside` `disjoint_neutral` `index_inside` `poly_inside` `simple_inside`
 * [RadialSumQuadraticIndexBalance](MandelbrotArea/RadialSumQuadraticIndexBalance.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `index_balance` `other_nonnegative` `sink_cycle`
+* [RadialSumQuadraticInvariant](MandelbrotArea/RadialSumQuadraticInvariant.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `child_pairing` `invariant.eq_1` `invariant_eq` `invariant_nonnegative` `normalized.eq_1`
 * [RadialSumQuadraticKernel](MandelbrotArea/RadialSumQuadraticKernel.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `kernel.eq_1` `kernel_formula` `kernel_nonneg` `kernel_sum`
+* [RadialSumQuadraticLift](MandelbrotArea/RadialSumQuadraticLift.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `ChartOn.restrict` `lift_band`
+* [RadialSumQuadraticLinear](MandelbrotArea/RadialSumQuadraticLinear.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `bounded_order` `linear_of_region` `order_limit`
+* [RadialSumQuadraticLoss](MandelbrotArea/RadialSumQuadraticLoss.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `finite_loss` `inheritedBend.eq_1` `inherited_bounded` `inherited_summable` `loss_summable` `loss_upper` `totalBend.eq_1` `total_nonneg`
+* [RadialSumQuadraticMainDomain](MandelbrotArea/RadialSumQuadraticMainDomain.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `main_domain` `main_patch`
 * [RadialSumQuadraticMoments](MandelbrotArea/RadialSumQuadraticMoments.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `angle_sum` `discount_sum`
+* [RadialSumQuadraticPairSums](MandelbrotArea/RadialSumQuadraticPairSums.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `disk_inheritance` `disk_loss` `main_inheritance` `main_loss`
+* [RadialSumQuadraticPairValues](MandelbrotArea/RadialSumQuadraticPairValues.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `cardioid_jets` `cardioid_pairing` `disk_pairing`
 * [RadialSumQuadraticPower](MandelbrotArea/RadialSumQuadraticPower.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `power_kernel` `power_variance`
+* [RadialSumQuadraticRegion](MandelbrotArea/RadialSumQuadraticRegion.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `patch_real` `patch_subset` `window.eq_1`
 * [RadialSumQuadraticRemainder](MandelbrotArea/RadialSumQuadraticRemainder.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `ratio_inverse` `remainder_regular` `second_dslope` `slope_ne` `tangent_ne`
+* [RadialSumQuadraticRotation](MandelbrotArea/RadialSumQuadraticRotation.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `rotation_distance`
 * [RadialSumQuadraticRows](MandelbrotArea/RadialSumQuadraticRows.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `cross_row` `firstRow.eq_1` `first_row` `last_row`
 * [RadialSumQuadraticShift](MandelbrotArea/RadialSumQuadraticShift.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `ratio.eq_1` `ratio_positive` `ratio_power` `relative` `shift.eq_1` `shift_formula`
+* [RadialSumQuadraticSlit](MandelbrotArea/RadialSumQuadraticSlit.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `avoid_slit` `patch_left`
+* [RadialSumQuadraticSlopeProduct](MandelbrotArea/RadialSumQuadraticSlopeProduct.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `slope_product_le`
+* [RadialSumQuadraticSlopeTail](MandelbrotArea/RadialSumQuadraticSlopeTail.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `finite_slope` `slope_summable`
+* [RadialSumQuadraticSmall](MandelbrotArea/RadialSumQuadraticSmall.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `forced_iff` `real_iff` `small_gap`
+* [RadialSumQuadraticSpeed](MandelbrotArea/RadialSumQuadraticSpeed.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `parent_nonzero` `speed.eq_1` `speed_analytic` `speed_slope` `speed_start`
 * [RadialSumQuadraticSquares](MandelbrotArea/RadialSumQuadraticSquares.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `mixed.eq_1` `shifted_first` `shifted_last` `shifted_mixed`
+* [RadialSumQuadraticStrip](MandelbrotArea/RadialSumQuadraticStrip.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `centered_strip`
+* [RadialSumQuadraticTail](MandelbrotArea/RadialSumQuadraticTail.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `denominator_range` `denominator_tail`
 * [RadialSumQuadraticTotal](MandelbrotArea/RadialSumQuadraticTotal.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `childArea_of` `childArea_sum` `localArea.eq_1` `localArea_le` `localArea_sum` `treeArea.eq_1` `treeArea_bound` `treeArea_nonneg` `treeArea_sum`
+* [RadialSumQuadraticTransfer](MandelbrotArea/RadialSumQuadraticTransfer.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `patch_bound` `primary_bound` `region_bound`
 * [RadialSumQuadraticTree](MandelbrotArea/RadialSumQuadraticTree.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `all_paths` `finite_bound` `model_area`
+* [RadialSumQuadraticTurnGap](MandelbrotArea/RadialSumQuadraticTurnGap.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `turn_gap` `turn_order_ge_two` `turn_order_pos`
 * [RadialSumQuadraticValue](MandelbrotArea/RadialSumQuadraticValue.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `alpha_eq` `angle_pos` `beta_eq` `cosine.eq_1` `gamma_eq` `row_identity` `value_sum`
+* [RadialSumQuadraticVanishing](MandelbrotArea/RadialSumQuadraticVanishing.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `offspring_small` `power_area` `variable_area`
+* [RadialSumQuadraticWindow](MandelbrotArea/RadialSumQuadraticWindow.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `window_gap` `window_log` `window_one` `window_size`
 * [RadialSumQuadraticWords](MandelbrotArea/RadialSumQuadraticWords.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `cut.eq_1` `cut_ge` `cut_le` `march.eq_1` `march.eq_2` `march.eq_def` `partial_step`
 * [RadialSumQuadraticZeta](MandelbrotArea/RadialSumQuadraticZeta.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.`** `mass.eq_1` `mass_lt` `zeta.eq_1` `zeta_cast` `zeta_mono` `zeta_one` `zeta_pos` `zeta_sum`
 * [RadialSumRealPoleLevel](MandelbrotArea/RadialSumRealPoleLevel.lean) **`MandelbrotArea.Periods.RadialSum.TracePair.`** `Project.rank.eq_1` `RealPole.divides` `RealPole.highest` `RealPole.label` `RealPole.length` `RealPole.nonzero` `RealPole.positive` `RealPole.rank` `RealPole.slope` `RealPole.time` `RealPole.vanishes`
