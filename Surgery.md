@@ -5449,6 +5449,98 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Where reciprocal derivatives can concentrate
+
+Write $f(z)=z^2+c$, $P_i=f^i(c)$, $D_i=(f^i)'(c)$,
+$W_n=\sum_{j=0}^n |D_j|^{-1}$ and $\sigma_i=\sum_{j=0}^i D_j^{-1}$.
+For every infinitely renormalizable parameter $c$,
+[$W_n$ tends to infinity](MandelbrotArea/SurgeryRootFloorLongSample.lean).
+Consider the probability weights $1/(W_n|D_i|)$ at $P_i$, for $0\le i\le n$.
+
+If $f^a(x)=f^b(0)$ for **any** fixed nonnegative integers $a,b$, then
+for every $\varepsilon>0$ there is an $r>0$ such that for all sufficiently
+large $n$,
+$$
+ \sum_{\substack{i\le n\\ |P_i-x|\le r}}\frac1{|D_i|}\le\varepsilon W_n .
+$$
+This is [orbit_relation](MandelbrotArea/SurgeryRootFloorBackward.lean).
+It includes every individual point of the critical orbit and all of its
+iterated preimages. The radius may depend on $x$. The estimate leaves
+open whether mass can concentrate at another point of the orbit closure.
+
+### Proof and endpoint control
+
+* [Small visits](MandelbrotArea/SurgeryRootFloorShare.lean) satisfy a
+  stronger inequality. For sufficiently small $r$ and **every** $n$,
+  $\sum_{i\le n,\ |P_i|\le r}|D_{i+1}|^{-1}\le\varepsilon W_n$.
+  The left side can include the step beyond the cutoff.
+* A visit near zero lands near $c$ on the following step. A
+  [spatial estimate](MandelbrotArea/SurgeryRootFloorPhaseChange.lean)
+  compares reciprocal derivatives along the next block with those at
+  the start of the orbit. The length is chosen using the earliest
+  preimage of zero in an enlarged disk. The
+  [blocks are disjoint](MandelbrotArea/SurgeryRootFloorOccupation.lean)
+  and the mass copied by each grows as the visit radius decreases.
+  At the [last visit](MandelbrotArea/SurgeryRootFloorLastVisit.lean)
+  the extra reciprocal is at most $512$ or at most $8016$ times
+  the reciprocal after an earlier visit within $1002$ times the radius.
+* This gives the estimate near $c$ after removing the initial term.
+  [Tower labels and injectivity](MandelbrotArea/SurgeryRootFloorUniqueTail.lean)
+  give a unique predecessor in the closed orbit at each following step.
+  Compactness then [propagates the estimate forward](MandelbrotArea/SurgeryRootFloorPostcritical.lean).
+  Pulling back uses $|D_i|^{-1}\le4|D_{i+1}|^{-1}$. When the final term
+  is present, its small share of $W_{n+1}$ gives $W_{n+1}\le2W_n$.
+
+### Two sufficient conditions for coverage
+
+Here $d_n$ denotes distance to the nearest center of period at most $n+1$
+and $\rho_n$ the distance to the nearest preimage of zero of depth at
+most $n$. The target [Ample](MandelbrotArea/AreaDisks.lean) supplies
+arbitrarily many attracting components with controlled ratios of
+squared center distance to area.
+
+1. Fix $K\ge1$ and a nonnegative integer $N$. There is a $\delta>0$
+   such that [coverage follows](MandelbrotArea/SurgeryRootFloorCoverage.lean)
+   for $c$ outside the attracting locus when arbitrarily late $n$ satisfy
+   $|D_{n+1}|\le K$ and
+   $$W_n |P_n|^{2N}\le\delta W_i |z-c|^N
+      \qquad(i<n,\ f^i(z)=0).$$
+   The test places no injectivity assumption on a disk about $c$.
+2. Suppose $c$ is infinitely renormalizable. Fix $B,T\ge1$. At times
+   $k$ with $r=|P_k|$ and $r^2\le B\rho_k$, consider $i<j\le k$
+   with $|P_i|\le Tr$ and $|P_j-P_i|\le\delta r$.
+   If coverage fails in the sense $\neg\mathrm{Ample}(c)$, then
+   for every fixed $m\ge0$ and $\varepsilon>0$ there is a single
+   $\delta>0$ giving
+   $$
+   r^{2m}|P_{j+1}^{(m)}(c)-P_{i+1}^{(m)}(c)|
+          \le\varepsilon r^2 W_k^m
+   $$
+   for all such triples. These are
+   [parameter derivatives](MandelbrotArea/SurgeryRootFloorPairedDerivatives.lean).
+   In particular, [coverage follows](MandelbrotArea/SurgeryRootFloorPairedSums.lean)
+   if $|D_{j+1}\sigma_j-D_{i+1}\sigma_i|>\varepsilon W_k$ occurs for
+   every $\delta>0$ at some such pair with a fixed $\varepsilon>0$.
+   When $|\sigma_j|\ge\eta W_k$ and $|D_{j+1}-D_{i+1}|\ge u>0$,
+   failure of coverage forces
+   [$|D_{i+1}|(W_j-W_i)\ge u\eta W_k/2$](MandelbrotArea/SurgeryRootFloorSeparation.lean)
+   at sufficiently close pairs.
+
+Neither sufficient condition has been proved for every infinitely
+renormalizable parameter. Two further estimates may help with this step.
+With $S_n=\max_{i\le n}|\sigma_i|$, if $f^i(z)=0$ implies
+$|z-c|>\mathrm{width}\,r^2$ for $i<n$ and $c$ is outside the attracting
+locus, a universal $A$ gives
+$$
+ |\sigma_i(a)-\sigma_i(c)|\le A W_n S_n |a-c|/r^2,\qquad
+ i\le n,\quad |a-c|\le r^2/(A W_n).
+$$
+The [signed estimate](MandelbrotArea/SurgeryRootFloorSignedChange.lean)
+preserves cancellation. Separately, if there are only countably many
+wandering components at each positive diameter threshold, then
+[$L^n d_n\to\infty$ for every $L>1$](MandelbrotArea/SurgeryRootFloorSlow.lean)
+at an infinitely renormalizable parameter.
+
 ## Distance to centers and cancellation
 
 Fix any parameter $c$ outside the attracting locus $H$. Write

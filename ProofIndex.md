@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 29,998 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,930 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 30,065 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,961 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -5532,28 +5532,59 @@ These 29,998 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryRootFloorActual](MandelbrotArea/SurgeryRootFloorActual.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `center_weight` `lift_weight` `weight_compare`
 * [SurgeryRootFloorAnnularLift](MandelbrotArea/SurgeryRootFloorAnnularLift.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `branch_lift` `branch_size`
 * [SurgeryRootFloorAnnularStep](MandelbrotArea/SurgeryRootFloorAnnularStep.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `branch_factor` `branch_gap` `branch_prefix`
+* [SurgeryRootFloorBackward](MandelbrotArea/SurgeryRootFloorBackward.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `Light.backward` `Light.pull` `orbit_relation`
+* [SurgeryRootFloorBelow](MandelbrotArea/SurgeryRootFloorBelow.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `Below.root` `RootBound.deep` `RootBound.weaken`
+* [SurgeryRootFloorBend](MandelbrotArea/SurgeryRootFloorBend.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `bend.eq_1` `bendSum_step` `bend_step` `bend_zero` `next_nonzero`
+* [SurgeryRootFloorBendDisk](MandelbrotArea/SurgeryRootFloorBendDisk.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `bend_disk`
 * [SurgeryRootFloorBound](MandelbrotArea/SurgeryRootFloorBound.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `bound`
 * [SurgeryRootFloorCancellation](MandelbrotArea/SurgeryRootFloorCancellation.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `cancellation`
+* [SurgeryRootFloorChain](MandelbrotArea/SurgeryRootFloorChain.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `bendSum.eq_1` `inverse_motion` `partial_motion` `swing.eq_1`
 * [SurgeryRootFloorCircle](MandelbrotArea/SurgeryRootFloorCircle.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `separate_values`
 * [SurgeryRootFloorCompare](MandelbrotArea/SurgeryRootFloorCompare.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `distance_compare` `precritical`
+* [SurgeryRootFloorCoverage](MandelbrotArea/SurgeryRootFloorCoverage.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `coverage` `single`
 * [SurgeryRootFloorCross](MandelbrotArea/SurgeryRootFloorCross.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `cross`
+* [SurgeryRootFloorDerivativeLift](MandelbrotArea/SurgeryRootFloorDerivativeLift.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `derivative_lift` `derivative_next` `factor_loss`
 * [SurgeryRootFloorDescent](MandelbrotArea/SurgeryRootFloorDescent.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `advance` `descend`
 * [SurgeryRootFloorDirection](MandelbrotArea/SurgeryRootFloorDirection.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `direction` `little` `toward`
 * [SurgeryRootFloorEndpoint](MandelbrotArea/SurgeryRootFloorEndpoint.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `endpoint` `orbit_endpoint`
+* [SurgeryRootFloorFamily](MandelbrotArea/SurgeryRootFloorFamily.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `family_change`
 * [SurgeryRootFloorFirstLarge](MandelbrotArea/SurgeryRootFloorFirstLarge.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `first_large` `initial_control`
+* [SurgeryRootFloorLastVisit](MandelbrotArea/SurgeryRootFloorLastVisit.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `Sample.complete` `terminal`
 * [SurgeryRootFloorLinearStep](MandelbrotArea/SurgeryRootFloorLinearStep.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `linear_step`
 * [SurgeryRootFloorLogarithm](MandelbrotArea/SurgeryRootFloorLogarithm.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `logarithmic_compare` `noncancellation`
+* [SurgeryRootFloorLongSample](MandelbrotArea/SurgeryRootFloorLongSample.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `divergent` `long_sample`
 * [SurgeryRootFloorMass](MandelbrotArea/SurgeryRootFloorMass.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `Controlled.limit` `combine` `parts` `total.eq_1`
+* [SurgeryRootFloorMoment](MandelbrotArea/SurgeryRootFloorMoment.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.RootBound.`** `high` `mass` `moment`
+* [SurgeryRootFloorOccupation](MandelbrotArea/SurgeryRootFloorOccupation.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Sample.`** `mass` `occupation`
+* [SurgeryRootFloorPairedDerivatives](MandelbrotArea/SurgeryRootFloorPairedDerivatives.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `paired_derivatives`
+* [SurgeryRootFloorPairedSquare](MandelbrotArea/SurgeryRootFloorPairedSquare.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `near_square` `paired_square`
+* [SurgeryRootFloorPairedSums](MandelbrotArea/SurgeryRootFloorPairedSums.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `paired_sums` `reaction` `response_coverage`
+* [SurgeryRootFloorParameterFloor](MandelbrotArea/SurgeryRootFloorParameterFloor.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `parameter_floor`
+* [SurgeryRootFloorPeak](MandelbrotArea/SurgeryRootFloorPeak.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `peak`
+* [SurgeryRootFloorPhaseChange](MandelbrotArea/SurgeryRootFloorPhaseChange.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `phase_change` `sample_change`
+* [SurgeryRootFloorPolydisk](MandelbrotArea/SurgeryRootFloorPolydisk.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `derivative_near` `polydisk`
 * [SurgeryRootFloorPolynomial](MandelbrotArea/SurgeryRootFloorPolynomial.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `cubic_prices` `low_compare` `polynomial_compare` `quartic`
+* [SurgeryRootFloorPostcritical](MandelbrotArea/SurgeryRootFloorPostcritical.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `Light.forward` `postcritical`
 * [SurgeryRootFloorPrices](MandelbrotArea/SurgeryRootFloorPrices.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `Prices.mono` `Prices.one` `Prices.pos` `Prices.sum` `transport`
 * [SurgeryRootFloorRecord](MandelbrotArea/SurgeryRootFloorRecord.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `close` `initial`
 * [SurgeryRootFloorRetain](MandelbrotArea/SurgeryRootFloorRetain.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `retain`
+* [SurgeryRootFloorSample](MandelbrotArea/SurgeryRootFloorSample.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `Sample.before` `Sample.copy` `Sample.gap` `sample`
+* [SurgeryRootFloorSeparation](MandelbrotArea/SurgeryRootFloorSeparation.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `segment_mass` `separation`
+* [SurgeryRootFloorShare](MandelbrotArea/SurgeryRootFloorShare.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `near_value` `small_share`
+* [SurgeryRootFloorShieldDisk](MandelbrotArea/SurgeryRootFloorShieldDisk.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `shield_disk`
+* [SurgeryRootFloorShortStep](MandelbrotArea/SurgeryRootFloorShortStep.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `short_step`
+* [SurgeryRootFloorSignedChange](MandelbrotArea/SurgeryRootFloorSignedChange.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `signed_change`
 * [SurgeryRootFloorSimultaneous](MandelbrotArea/SurgeryRootFloorSimultaneous.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `simultaneous`
+* [SurgeryRootFloorSlow](MandelbrotArea/SurgeryRootFloorSlow.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `countable_distance` `escape_distance`
+* [SurgeryRootFloorSmall](MandelbrotArea/SurgeryRootFloorSmall.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `precritical_floor` `precritical_small`
 * [SurgeryRootFloorSpeedGap](MandelbrotArea/SurgeryRootFloorSpeedGap.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `speed_gap`
 * [SurgeryRootFloorStep](MandelbrotArea/SurgeryRootFloorStep.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `step`
+* [SurgeryRootFloorSwing](MandelbrotArea/SurgeryRootFloorSwing.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `bend_bound` `swing_bound`
 * [SurgeryRootFloorTravel](MandelbrotArea/SurgeryRootFloorTravel.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `travel`
 * [SurgeryRootFloorTwoBounds](MandelbrotArea/SurgeryRootFloorTwoBounds.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `two_bounds`
 * [SurgeryRootFloorUniformTotal](MandelbrotArea/SurgeryRootFloorUniformTotal.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `uniform_total`
+* [SurgeryRootFloorUniqueTail](MandelbrotArea/SurgeryRootFloorUniqueTail.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `critical_in_orbit` `unique_next` `unique_tail`
+* [SurgeryRootFloorUpperValue](MandelbrotArea/SurgeryRootFloorUpperValue.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `half_disk` `upper_value`
 * [SurgeryRootFloorVariation](MandelbrotArea/SurgeryRootFloorVariation.lean) **`MandelbrotArea.Periods.`** `ReturnJet.Reciprocal.Translation.partialSum.eq_1` `Surgery.RootFloor.local_variation` `Surgery.RootFloor.partial_piece`
 * [SurgeryRootFloorWalk](MandelbrotArea/SurgeryRootFloorWalk.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `transfer`
 * [SurgeryRootFloorWindow](MandelbrotArea/SurgeryRootFloorWindow.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `collision_window`

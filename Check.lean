@@ -12,6 +12,37 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryRootFloorSmall
+import MandelbrotArea.SurgeryRootFloorPeak
+import MandelbrotArea.SurgeryRootFloorSlow
+import MandelbrotArea.SurgeryRootFloorShortStep
+import MandelbrotArea.SurgeryRootFloorDerivativeLift
+import MandelbrotArea.SurgeryRootFloorPolydisk
+import MandelbrotArea.SurgeryRootFloorBend
+import MandelbrotArea.SurgeryRootFloorChain
+import MandelbrotArea.SurgeryRootFloorSwing
+import MandelbrotArea.SurgeryRootFloorFamily
+import MandelbrotArea.SurgeryRootFloorBendDisk
+import MandelbrotArea.SurgeryRootFloorSignedChange
+import MandelbrotArea.SurgeryRootFloorPhaseChange
+import MandelbrotArea.SurgeryRootFloorSample
+import MandelbrotArea.SurgeryRootFloorOccupation
+import MandelbrotArea.SurgeryRootFloorMoment
+import MandelbrotArea.SurgeryRootFloorBelow
+import MandelbrotArea.SurgeryRootFloorCoverage
+import MandelbrotArea.SurgeryRootFloorParameterFloor
+import MandelbrotArea.SurgeryRootFloorUpperValue
+import MandelbrotArea.SurgeryRootFloorShieldDisk
+import MandelbrotArea.SurgeryRootFloorPairedSquare
+import MandelbrotArea.SurgeryRootFloorPairedDerivatives
+import MandelbrotArea.SurgeryRootFloorPairedSums
+import MandelbrotArea.SurgeryRootFloorSeparation
+import MandelbrotArea.SurgeryRootFloorLongSample
+import MandelbrotArea.SurgeryRootFloorLastVisit
+import MandelbrotArea.SurgeryRootFloorShare
+import MandelbrotArea.SurgeryRootFloorUniqueTail
+import MandelbrotArea.SurgeryRootFloorPostcritical
+import MandelbrotArea.SurgeryRootFloorBackward
 import MandelbrotArea.SurgeryRootFloorDescent
 import MandelbrotArea.SurgeryRootFloorEndpoint
 import MandelbrotArea.SurgeryRootFloorPrices
@@ -297,6 +328,63 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.RootFloor.precritical_small
+#check Periods.Surgery.RootFloor.precritical_floor
+#check Periods.Surgery.RootFloor.peak
+#check Periods.Surgery.RootFloor.escape_distance
+#check Periods.Surgery.RootFloor.countable_distance
+#check Periods.Surgery.RootFloor.short_step
+#check Periods.Surgery.RootFloor.derivative_next
+#check Periods.Surgery.RootFloor.factor_loss
+#check Periods.Surgery.RootFloor.derivative_lift
+#check Periods.Surgery.RootFloor.derivative_near
+#check Periods.Surgery.RootFloor.polydisk
+#check Periods.Surgery.RootFloor.bend_step
+#check Periods.Surgery.RootFloor.inverse_motion
+#check Periods.Surgery.RootFloor.partial_motion
+#check Periods.Surgery.RootFloor.bend_bound
+#check Periods.Surgery.RootFloor.swing_bound
+#check Periods.Surgery.RootFloor.family_change
+#check Periods.Surgery.RootFloor.bend_disk
+#check Periods.Surgery.RootFloor.signed_change
+#check Periods.Surgery.RootFloor.sample_change
+#check Periods.Surgery.RootFloor.phase_change
+#check Periods.Surgery.RootFloor.sample
+#check Periods.Surgery.RootFloor.Sample.mass
+#check Periods.Surgery.RootFloor.Sample.occupation
+#check Periods.Surgery.RootFloor.RootBound.mass
+#check Periods.Surgery.RootFloor.RootBound.moment
+#check Periods.Surgery.RootFloor.RootBound.high
+#check Periods.Surgery.RootFloor.RootBound.deep
+#check Periods.Surgery.RootFloor.Below.root
+#check Periods.Surgery.RootFloor.single
+#check Periods.Surgery.RootFloor.coverage
+#check Periods.Surgery.RootFloor.parameter_floor
+#check Periods.Surgery.RootFloor.half_disk
+#check Periods.Surgery.RootFloor.upper_value
+#check Periods.Surgery.RootFloor.shield_disk
+#check Periods.Surgery.RootFloor.near_square
+#check Periods.Surgery.RootFloor.paired_square
+#check Periods.Surgery.RootFloor.paired_derivatives
+#check Periods.Surgery.RootFloor.reaction
+#check Periods.Surgery.RootFloor.paired_sums
+#check Periods.Surgery.RootFloor.response_coverage
+#check Periods.Surgery.RootFloor.segment_mass
+#check Periods.Surgery.RootFloor.separation
+#check Periods.Surgery.RootFloor.divergent
+#check Periods.Surgery.RootFloor.long_sample
+#check Periods.Surgery.RootFloor.terminal
+#check Periods.Surgery.RootFloor.Sample.complete
+#check Periods.Surgery.RootFloor.small_share
+#check Periods.Surgery.RootFloor.near_value
+#check Periods.Surgery.RootFloor.critical_in_orbit
+#check Periods.Surgery.RootFloor.unique_tail
+#check Periods.Surgery.RootFloor.unique_next
+#check Periods.Surgery.RootFloor.Light.forward
+#check Periods.Surgery.RootFloor.postcritical
+#check Periods.Surgery.RootFloor.Light.backward
+#check Periods.Surgery.RootFloor.Light.pull
+#check Periods.Surgery.RootFloor.orbit_relation
 #check Periods.Surgery.RootFloor.descend
 #check Periods.Surgery.RootFloor.advance
 #check Periods.Surgery.RootFloor.endpoint
@@ -2434,6 +2522,63 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.RootFloor.precritical_small
+#print axioms Periods.Surgery.RootFloor.precritical_floor
+#print axioms Periods.Surgery.RootFloor.peak
+#print axioms Periods.Surgery.RootFloor.escape_distance
+#print axioms Periods.Surgery.RootFloor.countable_distance
+#print axioms Periods.Surgery.RootFloor.short_step
+#print axioms Periods.Surgery.RootFloor.derivative_next
+#print axioms Periods.Surgery.RootFloor.factor_loss
+#print axioms Periods.Surgery.RootFloor.derivative_lift
+#print axioms Periods.Surgery.RootFloor.derivative_near
+#print axioms Periods.Surgery.RootFloor.polydisk
+#print axioms Periods.Surgery.RootFloor.bend_step
+#print axioms Periods.Surgery.RootFloor.inverse_motion
+#print axioms Periods.Surgery.RootFloor.partial_motion
+#print axioms Periods.Surgery.RootFloor.bend_bound
+#print axioms Periods.Surgery.RootFloor.swing_bound
+#print axioms Periods.Surgery.RootFloor.family_change
+#print axioms Periods.Surgery.RootFloor.bend_disk
+#print axioms Periods.Surgery.RootFloor.signed_change
+#print axioms Periods.Surgery.RootFloor.sample_change
+#print axioms Periods.Surgery.RootFloor.phase_change
+#print axioms Periods.Surgery.RootFloor.sample
+#print axioms Periods.Surgery.RootFloor.Sample.mass
+#print axioms Periods.Surgery.RootFloor.Sample.occupation
+#print axioms Periods.Surgery.RootFloor.RootBound.mass
+#print axioms Periods.Surgery.RootFloor.RootBound.moment
+#print axioms Periods.Surgery.RootFloor.RootBound.high
+#print axioms Periods.Surgery.RootFloor.RootBound.deep
+#print axioms Periods.Surgery.RootFloor.Below.root
+#print axioms Periods.Surgery.RootFloor.single
+#print axioms Periods.Surgery.RootFloor.coverage
+#print axioms Periods.Surgery.RootFloor.parameter_floor
+#print axioms Periods.Surgery.RootFloor.half_disk
+#print axioms Periods.Surgery.RootFloor.upper_value
+#print axioms Periods.Surgery.RootFloor.shield_disk
+#print axioms Periods.Surgery.RootFloor.near_square
+#print axioms Periods.Surgery.RootFloor.paired_square
+#print axioms Periods.Surgery.RootFloor.paired_derivatives
+#print axioms Periods.Surgery.RootFloor.reaction
+#print axioms Periods.Surgery.RootFloor.paired_sums
+#print axioms Periods.Surgery.RootFloor.response_coverage
+#print axioms Periods.Surgery.RootFloor.segment_mass
+#print axioms Periods.Surgery.RootFloor.separation
+#print axioms Periods.Surgery.RootFloor.divergent
+#print axioms Periods.Surgery.RootFloor.long_sample
+#print axioms Periods.Surgery.RootFloor.terminal
+#print axioms Periods.Surgery.RootFloor.Sample.complete
+#print axioms Periods.Surgery.RootFloor.small_share
+#print axioms Periods.Surgery.RootFloor.near_value
+#print axioms Periods.Surgery.RootFloor.critical_in_orbit
+#print axioms Periods.Surgery.RootFloor.unique_tail
+#print axioms Periods.Surgery.RootFloor.unique_next
+#print axioms Periods.Surgery.RootFloor.Light.forward
+#print axioms Periods.Surgery.RootFloor.postcritical
+#print axioms Periods.Surgery.RootFloor.Light.backward
+#print axioms Periods.Surgery.RootFloor.Light.pull
+#print axioms Periods.Surgery.RootFloor.orbit_relation
 #print axioms Periods.Surgery.RootFloor.descend
 #print axioms Periods.Surgery.RootFloor.advance
 #print axioms Periods.Surgery.RootFloor.endpoint
