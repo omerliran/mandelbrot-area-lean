@@ -12,6 +12,41 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumQuadraticSchur
+import MandelbrotArea.RadialSumQuadraticProfile
+import MandelbrotArea.RadialSumQuadraticCayley
+import MandelbrotArea.RadialSumQuadraticRecover
+import MandelbrotArea.RadialSumQuadraticResponse
+import MandelbrotArea.RadialSumQuadraticPooled
+import MandelbrotArea.RadialSumQuadraticProfileMean
+import MandelbrotArea.RadialSumQuadraticPooledFatou
+import MandelbrotArea.RadialSumQuadraticNoAtom
+import MandelbrotArea.RadialSumQuadraticTransitionRoom
+import MandelbrotArea.RadialSumQuadraticReach
+import MandelbrotArea.RadialSumQuadraticReachChart
+import MandelbrotArea.RadialSumQuadraticBoundedCollar
+import MandelbrotArea.RadialSumQuadraticParentTaylor
+import MandelbrotArea.RadialSumQuadraticTransitionError
+import MandelbrotArea.RadialSumQuadraticInnerFourier
+import MandelbrotArea.RadialSumQuadraticMajorant
+import MandelbrotArea.RadialSumQuadraticChartError
+import MandelbrotArea.RadialSumQuadraticSquare
+import MandelbrotArea.RadialSumQuadraticChartAverage
+import MandelbrotArea.RadialSumQuadraticRealFourier
+import MandelbrotArea.RadialSumQuadraticCaratheodory
+import MandelbrotArea.RadialSumQuadraticPredicted
+import MandelbrotArea.RadialSumQuadraticChildCoefficients
+import MandelbrotArea.RadialSumQuadraticModeArea
+import MandelbrotArea.RadialSumQuadraticModeError
+import MandelbrotArea.RadialSumQuadraticEarly
+import MandelbrotArea.RadialSumQuadraticEarlyTotal
+import MandelbrotArea.RadialSumQuadraticPooledCoefficient
+import MandelbrotArea.RadialSumQuadraticSecondDifference
+import MandelbrotArea.RadialSumQuadraticTransitionMoment
+import MandelbrotArea.RadialSumQuadraticMoment
+import MandelbrotArea.RadialSumQuadraticMomentError
+import MandelbrotArea.RadialSumQuadraticMomentSum
+import MandelbrotArea.RadialSumQuadraticImprovedTail
 import MandelbrotArea.SurgeryRootFloorPassage
 import MandelbrotArea.SurgeryRootFloorNoIdentity
 import MandelbrotArea.SurgeryRootFloorNoReturn
@@ -636,6 +671,118 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.Affine.Quadratic.shift_ne
+#check Periods.RadialSum.Affine.Quadratic.schur_bound
+#check Periods.RadialSum.Affine.Quadratic.schur_product
+#check Periods.RadialSum.Affine.Quadratic.schur_analytic
+#check Periods.RadialSum.Affine.Quadratic.profile_pos
+#check Periods.RadialSum.Affine.Quadratic.schur_endpoint
+#check Periods.RadialSum.Affine.Quadratic.profile_root
+#check Periods.RadialSum.Affine.Quadratic.profile_regular
+#check Periods.RadialSum.Affine.Quadratic.profile_mean
+#check Periods.RadialSum.Affine.Quadratic.profile_cap
+#check Periods.RadialSum.Affine.Quadratic.transition_ne
+#check Periods.RadialSum.Affine.Quadratic.transition_inverse
+#check Periods.RadialSum.Affine.Quadratic.schur_denom
+#check Periods.RadialSum.Affine.Quadratic.transition_formula
+#check Periods.RadialSum.Affine.Quadratic.profile_transition
+#check Periods.RadialSum.Affine.Quadratic.transition_center
+#check Periods.RadialSum.Affine.Quadratic.branch_contact
+#check Periods.RadialSum.Affine.Quadratic.root_weight
+#check Periods.RadialSum.Affine.Quadratic.weight_bound
+#check Periods.RadialSum.Affine.Quadratic.weight_summable
+#check Periods.RadialSum.Affine.Quadratic.response_zero
+#check Periods.RadialSum.Affine.Quadratic.response_root
+#check Periods.RadialSum.Affine.Quadratic.response_analytic
+#check Periods.RadialSum.Affine.Quadratic.response_bound
+#check Periods.RadialSum.Affine.Quadratic.response_nonneg
+#check Periods.RadialSum.Affine.Quadratic.response_summable
+#check Periods.RadialSum.Affine.Quadratic.pooled_regular
+#check Periods.RadialSum.Affine.Quadratic.pooled_mean
+#check Periods.RadialSum.Affine.Quadratic.main_pooled
+#check Periods.RadialSum.Affine.Quadratic.disk_pooled
+#check Periods.RadialSum.Affine.Quadratic.pooled_lower
+#check Periods.RadialSum.Affine.Quadratic.pooled_tail
+#check Periods.RadialSum.Affine.Quadratic.response_limit
+#check Periods.RadialSum.Affine.Quadratic.pooled_fatou
+#check Periods.RadialSum.Affine.Quadratic.pooled_curvature
+#check Periods.RadialSum.Affine.Quadratic.no_contact_atom
+#check Periods.RadialSum.Affine.Quadratic.transition_bound
+#check Periods.RadialSum.Affine.Quadratic.transition_displacement
+#check Periods.RadialSum.Affine.Quadratic.transition_room
+#check Periods.RadialSum.Affine.Quadratic.reach_root
+#check Periods.RadialSum.Affine.Quadratic.reach_connected
+#check Periods.RadialSum.Affine.Quadratic.reach_cases
+#check Periods.RadialSum.Affine.Quadratic.reach_transition
+#check Periods.RadialSum.Affine.Quadratic.reach_control
+#check Periods.RadialSum.Affine.Quadratic.reach_analytic
+#check Periods.RadialSum.Affine.Quadratic.reach_chart
+#check Periods.RadialSum.Affine.Quadratic.bounded_collar
+#check Periods.RadialSum.Affine.Quadratic.BoundedCollar.base
+#check Periods.RadialSum.Affine.Quadratic.BoundedCollar.speed
+#check Periods.RadialSum.Affine.Quadratic.BoundedCollar.inner
+#check Periods.RadialSum.Affine.Quadratic.BoundedCollar.linear
+#check Periods.RadialSum.Affine.Quadratic.BoundedCollar.tangent
+#check Periods.RadialSum.Affine.Quadratic.BoundedCollar.quadratic
+#check Periods.RadialSum.Affine.Quadratic.transition_analytic
+#check Periods.RadialSum.Affine.Quadratic.transition_residue
+#check Periods.RadialSum.Affine.Quadratic.transition_difference
+#check Periods.RadialSum.Affine.Quadratic.inner_fourier
+#check Periods.RadialSum.Affine.Quadratic.scaled_analytic
+#check Periods.RadialSum.Affine.Quadratic.unit_average
+#check Periods.RadialSum.Affine.Quadratic.average_majorant
+#check Periods.RadialSum.Affine.Quadratic.coeff_majorant
+#check Periods.RadialSum.Affine.Quadratic.chartError_analytic
+#check Periods.RadialSum.Affine.Quadratic.chartError_bound
+#check Periods.RadialSum.Affine.Quadratic.chartError_inner
+#check Periods.RadialSum.Affine.Quadratic.transition_identity
+#check Periods.RadialSum.Affine.Quadratic.poisson_floor
+#check Periods.RadialSum.Affine.Quadratic.transition_square
+#check Periods.RadialSum.Affine.Quadratic.transition_range
+#check Periods.RadialSum.Affine.Quadratic.transition_start
+#check Periods.RadialSum.Affine.Quadratic.chartError_coeff
+#check Periods.RadialSum.Affine.Quadratic.inner_real_fourier
+#check Periods.RadialSum.Affine.Quadratic.inner_caratheodory
+#check Periods.RadialSum.Affine.Quadratic.disk_caratheodory
+#check Periods.RadialSum.Affine.Quadratic.transition_coeff
+#check Periods.RadialSum.Affine.Quadratic.chartError_exact
+#check Periods.RadialSum.Affine.Quadratic.inner_radius
+#check Periods.RadialSum.Affine.Quadratic.discrepancy
+#check Periods.RadialSum.Affine.Quadratic.predicted_cap
+#check Periods.RadialSum.Affine.Quadratic.child_coeff
+#check Periods.RadialSum.Affine.Quadratic.mode_eq
+#check Periods.RadialSum.Affine.Quadratic.area_predicted
+#check Periods.RadialSum.Affine.Quadratic.mode_sum
+#check Periods.RadialSum.Affine.Quadratic.sq_variation
+#check Periods.RadialSum.Affine.Quadratic.area_error
+#check Periods.RadialSum.Affine.Quadratic.area_bound
+#check Periods.RadialSum.Affine.Quadratic.model_bound
+#check Periods.RadialSum.Affine.Quadratic.order_window
+#check Periods.RadialSum.Affine.Quadratic.early_le
+#check Periods.RadialSum.Affine.Quadratic.early_bound
+#check Periods.RadialSum.Affine.Quadratic.early_error
+#check Periods.RadialSum.Affine.Quadratic.early_total
+#check Periods.RadialSum.Affine.Quadratic.early_total_error
+#check Periods.RadialSum.Affine.Quadratic.pooled_coeff
+#check Periods.RadialSum.Affine.Quadratic.coefficient_sub
+#check Periods.RadialSum.Affine.Quadratic.coefficient_scale
+#check Periods.RadialSum.Affine.Quadratic.coefficient_double_shift
+#check Periods.RadialSum.Affine.Quadratic.transition_moment
+#check Periods.RadialSum.Affine.Quadratic.response_mode
+#check Periods.RadialSum.Affine.Quadratic.moment_response
+#check Periods.RadialSum.Affine.Quadratic.moment_sum
+#check Periods.RadialSum.Affine.Quadratic.moment_estimate
+#check Periods.RadialSum.Affine.Quadratic.moment_chart
+#check Periods.RadialSum.Affine.Quadratic.moment_exact
+#check Periods.RadialSum.Affine.Quadratic.moment_discrepancy
+#check Periods.RadialSum.Affine.Quadratic.moment_tail
+#check Periods.RadialSum.Affine.Quadratic.moment_summable
+#check Periods.RadialSum.Affine.Quadratic.corrected_sum
+#check Periods.RadialSum.Affine.Quadratic.main_corrected
+#check Periods.RadialSum.Affine.Quadratic.disk_corrected
+#check Periods.RadialSum.Affine.Quadratic.BoundedCollar.controls
+#check Periods.RadialSum.Affine.Quadratic.improved_gap
+#check Periods.RadialSum.Affine.Quadratic.improved_tail
 #check Periods.Surgery.RootFloor.Passage.size
 #check Periods.Surgery.RootFloor.Passage.shift
 #check Periods.Surgery.RootFloor.point_avoiding
@@ -3584,6 +3731,118 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.Affine.Quadratic.shift_ne
+#print axioms Periods.RadialSum.Affine.Quadratic.schur_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.schur_product
+#print axioms Periods.RadialSum.Affine.Quadratic.schur_analytic
+#print axioms Periods.RadialSum.Affine.Quadratic.profile_pos
+#print axioms Periods.RadialSum.Affine.Quadratic.schur_endpoint
+#print axioms Periods.RadialSum.Affine.Quadratic.profile_root
+#print axioms Periods.RadialSum.Affine.Quadratic.profile_regular
+#print axioms Periods.RadialSum.Affine.Quadratic.profile_mean
+#print axioms Periods.RadialSum.Affine.Quadratic.profile_cap
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_ne
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_inverse
+#print axioms Periods.RadialSum.Affine.Quadratic.schur_denom
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_formula
+#print axioms Periods.RadialSum.Affine.Quadratic.profile_transition
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_center
+#print axioms Periods.RadialSum.Affine.Quadratic.branch_contact
+#print axioms Periods.RadialSum.Affine.Quadratic.root_weight
+#print axioms Periods.RadialSum.Affine.Quadratic.weight_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.weight_summable
+#print axioms Periods.RadialSum.Affine.Quadratic.response_zero
+#print axioms Periods.RadialSum.Affine.Quadratic.response_root
+#print axioms Periods.RadialSum.Affine.Quadratic.response_analytic
+#print axioms Periods.RadialSum.Affine.Quadratic.response_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.response_nonneg
+#print axioms Periods.RadialSum.Affine.Quadratic.response_summable
+#print axioms Periods.RadialSum.Affine.Quadratic.pooled_regular
+#print axioms Periods.RadialSum.Affine.Quadratic.pooled_mean
+#print axioms Periods.RadialSum.Affine.Quadratic.main_pooled
+#print axioms Periods.RadialSum.Affine.Quadratic.disk_pooled
+#print axioms Periods.RadialSum.Affine.Quadratic.pooled_lower
+#print axioms Periods.RadialSum.Affine.Quadratic.pooled_tail
+#print axioms Periods.RadialSum.Affine.Quadratic.response_limit
+#print axioms Periods.RadialSum.Affine.Quadratic.pooled_fatou
+#print axioms Periods.RadialSum.Affine.Quadratic.pooled_curvature
+#print axioms Periods.RadialSum.Affine.Quadratic.no_contact_atom
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_displacement
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_room
+#print axioms Periods.RadialSum.Affine.Quadratic.reach_root
+#print axioms Periods.RadialSum.Affine.Quadratic.reach_connected
+#print axioms Periods.RadialSum.Affine.Quadratic.reach_cases
+#print axioms Periods.RadialSum.Affine.Quadratic.reach_transition
+#print axioms Periods.RadialSum.Affine.Quadratic.reach_control
+#print axioms Periods.RadialSum.Affine.Quadratic.reach_analytic
+#print axioms Periods.RadialSum.Affine.Quadratic.reach_chart
+#print axioms Periods.RadialSum.Affine.Quadratic.bounded_collar
+#print axioms Periods.RadialSum.Affine.Quadratic.BoundedCollar.base
+#print axioms Periods.RadialSum.Affine.Quadratic.BoundedCollar.speed
+#print axioms Periods.RadialSum.Affine.Quadratic.BoundedCollar.inner
+#print axioms Periods.RadialSum.Affine.Quadratic.BoundedCollar.linear
+#print axioms Periods.RadialSum.Affine.Quadratic.BoundedCollar.tangent
+#print axioms Periods.RadialSum.Affine.Quadratic.BoundedCollar.quadratic
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_analytic
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_residue
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_difference
+#print axioms Periods.RadialSum.Affine.Quadratic.inner_fourier
+#print axioms Periods.RadialSum.Affine.Quadratic.scaled_analytic
+#print axioms Periods.RadialSum.Affine.Quadratic.unit_average
+#print axioms Periods.RadialSum.Affine.Quadratic.average_majorant
+#print axioms Periods.RadialSum.Affine.Quadratic.coeff_majorant
+#print axioms Periods.RadialSum.Affine.Quadratic.chartError_analytic
+#print axioms Periods.RadialSum.Affine.Quadratic.chartError_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.chartError_inner
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_identity
+#print axioms Periods.RadialSum.Affine.Quadratic.poisson_floor
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_square
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_range
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_start
+#print axioms Periods.RadialSum.Affine.Quadratic.chartError_coeff
+#print axioms Periods.RadialSum.Affine.Quadratic.inner_real_fourier
+#print axioms Periods.RadialSum.Affine.Quadratic.inner_caratheodory
+#print axioms Periods.RadialSum.Affine.Quadratic.disk_caratheodory
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_coeff
+#print axioms Periods.RadialSum.Affine.Quadratic.chartError_exact
+#print axioms Periods.RadialSum.Affine.Quadratic.inner_radius
+#print axioms Periods.RadialSum.Affine.Quadratic.discrepancy
+#print axioms Periods.RadialSum.Affine.Quadratic.predicted_cap
+#print axioms Periods.RadialSum.Affine.Quadratic.child_coeff
+#print axioms Periods.RadialSum.Affine.Quadratic.mode_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.area_predicted
+#print axioms Periods.RadialSum.Affine.Quadratic.mode_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.sq_variation
+#print axioms Periods.RadialSum.Affine.Quadratic.area_error
+#print axioms Periods.RadialSum.Affine.Quadratic.area_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.model_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.order_window
+#print axioms Periods.RadialSum.Affine.Quadratic.early_le
+#print axioms Periods.RadialSum.Affine.Quadratic.early_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.early_error
+#print axioms Periods.RadialSum.Affine.Quadratic.early_total
+#print axioms Periods.RadialSum.Affine.Quadratic.early_total_error
+#print axioms Periods.RadialSum.Affine.Quadratic.pooled_coeff
+#print axioms Periods.RadialSum.Affine.Quadratic.coefficient_sub
+#print axioms Periods.RadialSum.Affine.Quadratic.coefficient_scale
+#print axioms Periods.RadialSum.Affine.Quadratic.coefficient_double_shift
+#print axioms Periods.RadialSum.Affine.Quadratic.transition_moment
+#print axioms Periods.RadialSum.Affine.Quadratic.response_mode
+#print axioms Periods.RadialSum.Affine.Quadratic.moment_response
+#print axioms Periods.RadialSum.Affine.Quadratic.moment_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.moment_estimate
+#print axioms Periods.RadialSum.Affine.Quadratic.moment_chart
+#print axioms Periods.RadialSum.Affine.Quadratic.moment_exact
+#print axioms Periods.RadialSum.Affine.Quadratic.moment_discrepancy
+#print axioms Periods.RadialSum.Affine.Quadratic.moment_tail
+#print axioms Periods.RadialSum.Affine.Quadratic.moment_summable
+#print axioms Periods.RadialSum.Affine.Quadratic.corrected_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.main_corrected
+#print axioms Periods.RadialSum.Affine.Quadratic.disk_corrected
+#print axioms Periods.RadialSum.Affine.Quadratic.BoundedCollar.controls
+#print axioms Periods.RadialSum.Affine.Quadratic.improved_gap
+#print axioms Periods.RadialSum.Affine.Quadratic.improved_tail
 #print axioms Periods.Surgery.RootFloor.Passage.size
 #print axioms Periods.Surgery.RootFloor.Passage.shift
 #print axioms Periods.Surgery.RootFloor.point_avoiding

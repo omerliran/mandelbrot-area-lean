@@ -18,6 +18,115 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Child area terms from a mean-one function
+
+Fix an attracting component $U$. Write $g_U$ for its inverse multiplier,
+$d_U(z)=zg'_U(z)$, and $w$ for a root of unity of order $q>1$.
+Let $V=V(U,w)$ be the child, $t=q^{-2}$, and
+$W_w=|d_V(1)|^2=t^2|d_U(w)|^2$. Write $c_j(f)=[z^j]f$.
+Lean gives the following estimates using only a collar of the fixed
+parent. No continuation estimate at the successive children is assumed.
+
+### A growing part of each actual area series
+
+There are [constants](MandelbrotArea/RadialSumQuadraticBoundedCollar.lean)
+$0<\delta\le1$ and $M>0$ such that $g_U$ is holomorphic on a
+neighborhood of $|z|\le1+\delta$ and $|g'_U|,|g''_U|\le M$ there.
+Use the transition $T_w$ defined below. For
+$1\le j\le\delta q^2/16$ the
+[coefficient estimate](MandelbrotArea/RadialSumQuadraticChildCoefficients.lean) is
+$$
+ |c_j(g_V)-t d_U(w)c_j(T_w)|\le 160 M j/q^4,\qquad
+ |c_j(g_V)|\le14M/q^2 .
+$$
+Let $A_N(w)=\pi\sum_{j=1}^N j|c_j(g_V)|^2$ and
+$B_N(w)=\pi W_w\sum_{j=1}^N j|c_j(T_w)|^2$.
+The $A_N$ [sum to the component area in the limit](MandelbrotArea/RadialSumQuadraticModeArea.lean).
+For any $Q\ge1$ and $16N\le\delta Q^2$,
+[Lean proves](MandelbrotArea/RadialSumQuadraticEarlyTotal.lean)
+$$
+ \sum_{q>Q} A_N(w)\le\frac{98\pi M^2 N^2}{Q^2},\qquad
+ \sum_{q>Q}|A_N(w)-B_N(w)|\le\frac{720\pi M^2 N^3}{Q^4}.
+$$
+Here and below the sums range over individual roots, each occurring
+once. The inequalities hold for every finite subset, hence also
+for the nonnegative sums. The error tends to zero for $N=o(Q^{4/3})$.
+These bounds do not control the higher terms at fixed $Q$.
+
+### Recovering the transition
+
+Write $R$ for the parent multiplier in child coordinates. It satisfies
+$R(1)=w$, $R'(1)=-tw$ and $g_V=g_U\circ R$ near $1$.
+Set
+$$
+ F=t\frac{R+w}{R-w}-\frac{1+z}{1-z},\quad
+ \sigma=\frac{F-1}{F+1},\quad
+ \Phi_w=\frac{1+z\sigma}{1-z\sigma},\quad
+ T_w=\frac{2(R-w)}{t(R+w)} .
+$$
+The [profile](MandelbrotArea/RadialSumQuadraticProfile.lean) $\Phi_w$
+has positive real part, mean one on every inner circle, and
+$\Phi_w(1)=F(1)$. It [determines the transition](MandelbrotArea/RadialSumQuadraticRecover.lean)
+by $2zT_w=1-z^2-(1-z)^2\Phi_w$.
+In particular [$2c_j(T_w)$](MandelbrotArea/RadialSumQuadraticTransitionMoment.lean)
+equals $-c_{j+1}(\Phi_w)+2c_j(\Phi_w)-c_{j-1}(\Phi_w)-\mathbf1_{j=1}$
+for $j\ge1$.
+
+For $0\le r<1$ and $8t/(1-r)\le\delta$, the closed disk of radius
+$r$ together with the segment $[0,1]$ maps under $R$ into the
+parent collar. The [identity theorem](MandelbrotArea/RadialSumQuadraticReachChart.lean)
+extends the chart identity along this set.
+[The pointwise error](MandelbrotArea/RadialSumQuadraticChartError.lean)
+is bounded there on $|z|\le r$ by
+$$
+ |g_V(z)-g_U(w)-t d_U(w) T_w(z)|\le5Mt^2|T_w(z)|^2 .
+$$
+The [harmonic majorant](MandelbrotArea/RadialSumQuadraticSquare.lean)
+$(1-|z|)|T_w(z)|^2\le4\operatorname{Re}T_w(z)$ and
+$\operatorname{Re}T_w(0)\le2$ save a factor of $1-r$ over using
+the maximum of $|T_w|^2$. Extract the
+[Fourier coefficient](MandelbrotArea/RadialSumQuadraticChartAverage.lean)
+at $r=1-1/(2j)$. The estimate uses $r^j\ge1/2$ and
+[$|c_j(T_w)|\le4$](MandelbrotArea/RadialSumQuadraticCaratheodory.lean).
+
+### A single function for all the children
+
+The [holomorphic sum](MandelbrotArea/RadialSumQuadraticPooled.lean)
+$\mathcal P_U(z)=\sum_w W_w\Phi_w(z)$ has
+[mean](MandelbrotArea/RadialSumQuadraticProfileMean.lean)
+$\sum_w W_w$ on every inner circle. This is
+$(\zeta(3)-1)/(2\zeta(4))$ for the cardioid and
+$(\zeta(3)/\zeta(4)-1)/16$ for the period-two disk.
+Each [Taylor coefficient](MandelbrotArea/RadialSumQuadraticPooledCoefficient.lean)
+can be summed term by term.
+
+In the notation $Y,Z,X$ of the next section, put
+$D(f)=c_3(f)-2c_2(f)+c_1(f)$. Then
+$D(W_w\Phi_w)=-2W_wc_2(T_w)$. The
+[exact decomposition](MandelbrotArea/RadialSumQuadraticMomentSum.lean) is
+$$
+ \sum_w(Y-X)=\sum_w(Y-Z)+D(\mathcal P_U)+\sum_w e_w,\qquad
+ e_w=2\big(c_2(g_V)-t d_U(w)c_2(T_w)\big)\overline{d_V(1)}.
+$$
+All three sums converge absolutely. For $32\le\delta Q^2$,
+[the new residual](MandelbrotArea/RadialSumQuadraticMomentError.lean)
+and [the original difference](MandelbrotArea/RadialSumQuadraticImprovedTail.lean)
+satisfy
+$$
+ \sum_{q>Q}|e_w|\le\frac{160 M^2}{Q^4},\qquad
+ \sum_{q>Q}|Y-X|\le\frac{161M^2}{Q^4}+\frac{6M^2}{Q^2}.
+$$
+These bounds eliminate the unknown total area of the children from
+the earlier estimate.
+
+Finally, as $z\to1$ anywhere in the disk,
+[$(1-|z|)\sum_w|W_w\Phi_w(z)|\to0$](MandelbrotArea/RadialSumQuadraticNoAtom.lean).
+An upper bound on $\operatorname{Re}\mathcal P_U$ along just one
+sequence approaching $1$ would [imply](MandelbrotArea/RadialSumQuadraticPooledFatou.lean)
+$\sum_w\operatorname{Re}Y<\infty$ and absolute summability of the
+signed contact curvatures. The displayed limit allows slower growth.
+Such an upper bound and a closed form for the full area remain open.
+
 ## Cancellation of the second derivative at satellite contacts
 
 Fix an attracting component $U$. For every root of unity $w\ne1$
