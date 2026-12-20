@@ -63,12 +63,12 @@ open RigidReturn RigidReturn.Extension
 open LocalCubic.Target
 variable {U T₀ : Set ℂ} {M : ℝ}
 
-
-public lemma Segments.window (h : Segments c y t n R) (p : 0 < R) (a : 0 < D)
+/-- Only the specific segment being compared is needed. -/
+public lemma single_window (h : Backward.Inverse c (critical j c) (critical i c) (j-i) R) (p : 0 < R) (a : 0 < D)
     (u : D ≤ ‖dyn c i‖ ∧ ‖dyn c i‖ ≤ 16*D)
     (v : D ≤ ‖dyn c j‖ ∧ ‖dyn c j‖ ≤ 16*D)
     (e : dist (critical j c) y ≤ R/1000000000)
-    (l : i ≤ j) (s : j-i ≤ t) (w : j ≤ n) :
+    (l : i ≤ j) :
     WideFlat.Window c (critical i c) y (j-i) R := by
   have f : (quad c)^[j-i] (critical i c) = critical j c := by
     rw [critical_eq,← iterate_add_apply,Nat.sub_add_cancel l,← critical_eq]
@@ -77,17 +77,25 @@ public lemma Segments.window (h : Segments c y t n R) (p : 0 < R) (a : 0 < D)
   have r := a.trans_le u.1
   refine ⟨p,f.symm ▸ e,?_,?_,?_⟩
   · rw [f]
-    exact inverse_reduce (h.back w (by linarith only [e,p]) l s) (half_pos p) (by linarith)
+    exact inverse_reduce h (half_pos p) (by linarith)
   · apply le_of_mul_le_mul_right _ r
     linarith only [d,v.1,u.2]
   apply le_of_mul_le_mul_right _ r
   linarith only [d,u.1,v.2]
 
-public lemma Segments.slope (h : Segments c y t n R)
-    (s : c ∉ attracting) (p : 0 < R) (e : dist (critical n c) y ≤ R)
-    (l : i ≤ n) (b : n-i ≤ t) (o : dist (critical i c) (critical n c) ≤ R) :
+public lemma Segments.window (h : Segments c y t n R) (p : 0 < R) (a : 0 < D)
+    (u : D ≤ ‖dyn c i‖ ∧ ‖dyn c i‖ ≤ 16*D)
+    (v : D ≤ ‖dyn c j‖ ∧ ‖dyn c j‖ ≤ 16*D)
+    (e : dist (critical j c) y ≤ R/1000000000)
+    (l : i ≤ j) (s : j-i ≤ t) (w : j ≤ n) :
+    WideFlat.Window c (critical i c) y (j-i) R := by
+  exact single_window (h.back w (by linarith only [e,p]) l s) p a u v e l
+
+public lemma single_slope (h : Backward.Inverse c (critical n c) (critical i c) (n-i) R)
+    (s : c ∉ attracting) (p : 0 < R)
+    (l : i ≤ n) (o : dist (critical i c) (critical n c) ≤ R) :
     ‖dyn c i‖ ≤ 8*‖dyn c n‖ := by
-  obtain ⟨g,Z,Q⟩ := h.back le_rfl e l b
+  obtain ⟨g,Z,Q⟩ := h
   have f := Visits.radius_le (no_short_of_out s n _ (Nat.sub_le _ _)) Z one_pos le_rfl
   have j := Z.slope Charts.center_mem
   rw [Q] at f j
@@ -96,6 +104,13 @@ public lemma Segments.slope (h : Segments c y t n R)
   apply le_mul_of_one_le_left (norm_nonneg _)
   apply le_of_mul_le_mul_right _ p
   linarith only [j,mul_le_mul_of_nonneg_left x (norm_nonneg (mulAt c (critical i c) (n-i)))]
+
+
+public lemma Segments.slope (h : Segments c y t n R)
+    (s : c ∉ attracting) (p : 0 < R) (e : dist (critical n c) y ≤ R)
+    (l : i ≤ n) (b : n-i ≤ t) (o : dist (critical i c) (critical n c) ≤ R) :
+    ‖dyn c i‖ ≤ 8*‖dyn c n‖ := by
+  exact single_slope (h.back le_rfl e l b) s p l o
 
 end
 end MandelbrotArea.Periods.Surgery.RootFloor

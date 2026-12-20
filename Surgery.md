@@ -5449,6 +5449,117 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Testing only the start of the critical orbit
+
+Let $P_i=f_c^i(c)$, $A_i=|P_i|$, $D_i=|(f_c^i)'(c)|$,
+$E_i=D_{i+1}$ and $T_i=(i+1)D_i$. A failed inverse at scale
+$\eta$ at $i$ means there is no univalent inverse of $f_c^i$
+through $c$ on $B(P_i,\eta A_i)$.
+
+### A component or a disk
+
+Fix integers $b,k\ge0$, $K\ge1$ and $\eta>0$.
+[Lean gives](MandelbrotArea/SurgeryRootFloorPrefixChoice.lean)
+$0<\gamma\le1/4$ and $D>0$ with the following property. Take a
+parameter without an attracting cycle. Suppose
+$$
+ n+1\le bt,\qquad E_n\le K,\qquad
+ A_i\ge(1-\gamma)A_n\quad (0\le i<t).
+$$
+Among these first $t$ indices count only those satisfying **all three**
+conditions
+$$
+ |P_i-P_n|<\eta A_n,\qquad
+ T_i\le516^{k+1+b}T_n,\qquad
+ \text{failed inverse at scale }\eta.
+$$
+If at most $k$ such indices exist, at least one conclusion holds.
+
+* Some attracting component $U$ has $t<p(U)\le n+1$ and
+  $(|c-a_U|J_U)^2\le D$, with $a_U$ the center and $J_U$ the
+  modulus of the multiplier derivative there.
+* There is a univalent inverse through $c$ on $B(P_n,\gamma A_n)$.
+  In this case $\gamma\le2S E_n$ and
+  $\gamma A_n^2\le2 E_n|x-c|$ whenever $f_c^j(x)=0$ for $j\le n$.
+  Here $S$ denotes the absolute constant `scaleCost`.
+
+The [explicit derivative cutoff](MandelbrotArea/SurgeryRootFloorPrefixBarrier.lean)
+is independent of $K$ and $\eta$. The interval $t\le i<n$ has no
+test of any kind. In particular, there is no lower bound on how
+close a visit in that interval can come to zero.
+
+### Consequence for coverage
+
+Write $\rho_n$ for the distance from $c$ to the closest preimage
+of zero through depth $n$. Let $d_n$ be the distance to the nearest
+center of period at most $n+1$.
+[The coverage theorem](MandelbrotArea/SurgeryRootFloorPrefixCoverage.lean)
+gives constants $\gamma$ as above and $B\ge1$. If $c$ belongs to
+the Mandelbrot set outside the attracting locus, the tests hold
+infinitely often, and at each such time **at least one** of
+$$
+ 2 S E_n<\gamma,\qquad A_n^2>B\rho_n,\qquad
+ d_{n-1}\ge(1+\delta)d_n
+$$
+holds for a fixed $\delta>0$, then `Ample c` follows.
+Indeed, in the absence of coverage the first conclusion above
+eventually fails because its periods would be unbounded. The
+second conclusion rules out the first two inequalities. It
+also gives the shielding needed for the
+[small gain theorem](RimReturn.md#a-fixed-gain-at-a-shielded-time-suffices).
+Thus the last inequality eventually fails as well.
+
+**Open step.** The returns already available for infinitely
+renormalizable parameters can be shielded with small relative gain.
+The argument does not show that every such parameter meets the tests.
+
+### Finding an earlier failure with a controlled derivative
+
+1. Consider a contact of order $i<j$. An inverse branch of $f_c^i$
+   on $B(P_j,d)$ takes $P_j$ to $P_{j-i}$ and $P_i$ to $c$.
+   To exclude contacts near $P_n$, impose only
+   $j\le n$, $D_j\le8D_n$, $|P_j-P_n|\le R$, $d\le R$ and
+   $i<u$, where $n\le2u$. In their absence, for each $h\le n$
+   [there is an inverse](MandelbrotArea/SurgeryRootFloorTaper.lean)
+   of $f_c^{n-h}$ through $P_h$ on the disk at $P_n$ of radius
+   $(h+1)R/(32(n+1))$. The key is to
+   [minimize](MandelbrotArea/SurgeryRootFloorLateMinimum.lean)
+   $(n+1)|P_l-P_n|+(l+1)R$ on the last block $n-l\le u$.
+   The short inverse to $P_l$ gives $D_l\le8D_n$. For a longer
+   pullback, the time penalty separates the remaining possible
+   contacts at $P_l$ by the required amount.
+2. The [derivative comparison](MandelbrotArea/SurgeryRootFloorTimedLoss.lean)
+   is $R T_h\le(128|P_h-P_n|+4R)T_n$. When there is a
+   contact, minimize $s=\max(|P_j-P_n|,|P_i-P_j|)$ over the
+   admissible pairs of indices. Then $s>0$, and the exclusion
+   holds at radius $s/2$. Since $|P_i-P_n|\le2s$, this
+   [forces](MandelbrotArea/SurgeryRootFloorTimedHit.lean)
+   $T_i\le516T_n$.
+3. With a reference point $y$ such that $A_h\ge r=|y|>0$ for
+   $h<t$, take $u=\max(t,n-t)$. A sufficiently small failed
+   inverse at $P_n$ sufficiently near $y$
+   [forces such a pair](MandelbrotArea/SurgeryRootFloorForcePair.lean)
+   in any prescribed small relative disk. Here one uses the
+   packing argument only on segments ending at $j$ with
+   $D_j\le8D_n$. The prefix excludes an almost identity return
+   at this fixed relative scale.
+4. If $P_i$ has an inverse through $c$ at radius $R=\delta r$
+   with $R\le A_i\le2r$, $d\le R/2$, the overlapping branches give
+   [the complementary slope estimate](MandelbrotArea/SurgeryRootFloorReflectedExit.lean)
+   $R D_{j-i}\le64S A_i^2D_j$. At the same time $A_{j-i-1}/r$
+   is arbitrarily small for $d/R$ sufficiently small. The
+   initial fraction theorem [produces a component](MandelbrotArea/SurgeryRootFloorProtectedHit.lean)
+   with period in $(t,j-i]$ and bounded score.
+5. In its absence $i$ also has a failed inverse. If $i\ge t$
+   then $i+t<n$ and $D_i\le516bD_n$. This allows
+   [induction on the block count](MandelbrotArea/SurgeryRootFloorPrefixFailure.lean).
+   Once in the prefix, the radial floor holds throughout the
+   earlier orbit. Taking $t=\lfloor n/2\rfloor+1$ at this
+   stage [halves the time](MandelbrotArea/SurgeryRootFloorHalfExplicit.lean)
+   with loss at most $516$ in $T$. Iteration gives the required
+   count. Finally [take](MandelbrotArea/SurgeryRootFloorPrefixRecord.lean)
+   $y=(1-\gamma)P_n$ to allow approximate minima.
+
 ## Failed inverse disks at separated times
 
 Let $P_i=f_c^i(c)$, $A_i=|P_i|$, $D_i=|(f_c^i)'(c)|$ and

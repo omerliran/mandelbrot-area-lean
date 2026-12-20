@@ -62,10 +62,11 @@ open RigidReturn RigidReturn.Extension
 open LocalCubic.Target
 variable {U T₀ : Set ℂ} {M : ℝ}
 
-
-public theorem segment_packing (e : 0 < ε) :
+/-- Local version. Only windows between members of I are tested. -/
+public theorem pair_packing (e : 0 < ε) :
     ∃ M : ℕ, ∀ {c y : ℂ} {n t : ℕ} {R D : ℝ} {I : Finset ℕ},
-      0 < R → 0 < D → Segments c y t n R →
+      0 < R → 0 < D → (∀ i ∈ I, ∀ j ∈ I, i ≤ j →
+        Backward.Inverse c (critical j c) (critical i c) (j-i) R) →
       ¬ WideFlat.Return c y (t+1) R ε →
       (∀ i ∈ I, dist (critical i c) y ≤ R/1000000000) →
       (∀ i ∈ I, D ≤ ‖dyn c i‖ ∧ ‖dyn c i‖ ≤ 16*D) →
@@ -79,8 +80,8 @@ public theorem segment_packing (e : 0 < ε) :
   have f (i j : ↑I) : j.val-i.val ≤ t :=
     (Nat.sub_le_sub_right (u _ j.property).1 _).trans (u _ i.property).2
   have q (i : ↑I) : WideFlat.Window c (critical k c) y (i.val-k) R :=
-    w.window p a (b k g) (b _ i.property) (l _ i.property) (o i) (f ⟨k,g⟩ i)
-      (u _ i.property).1
+    single_window (w k g _ i.property (o i)) p a (b k g) (b _ i.property)
+      (l _ i.property) (o i)
   obtain ⟨i,j,r,m⟩ := h (ι:=↑I) (f:=fun i ↦ (quad c)^[i.val-k]) (R:=R/1000000)
     (by simpa using v) (by positivity) p (fun _ ↦ iterate_entire _ _)
     (fun i _ g ↦ (q i).bounded g)
@@ -89,6 +90,22 @@ public theorem segment_packing (e : 0 < ε) :
   · exact ⟨_,Nat.sub_pos_of_lt x,Nat.lt_succ_of_le (f i j),(q i).transfer (o i) x m⟩
   exact ⟨_,Nat.sub_pos_of_lt x,Nat.lt_succ_of_le (f j i),(q j).transfer (o j) x
     (fun _ e ↦ by rw [dist_comm]; exact m _ e)⟩
+
+
+public theorem segment_packing (e : 0 < ε) :
+    ∃ M : ℕ, ∀ {c y : ℂ} {n t : ℕ} {R D : ℝ} {I : Finset ℕ},
+      0 < R → 0 < D → Segments c y t n R →
+      ¬ WideFlat.Return c y (t+1) R ε →
+      (∀ i ∈ I, dist (critical i c) y ≤ R/1000000000) →
+      (∀ i ∈ I, D ≤ ‖dyn c i‖ ∧ ‖dyn c i‖ ≤ 16*D) →
+      (∀ i ∈ I, i ≤ n ∧ n-i ≤ t) → I.card ≤ M := by
+  obtain ⟨M,H⟩ := pair_packing e
+  refine ⟨M,?_⟩
+  intro c y n t R D I p a w z l b u
+  refine H p a ?_ z l b u
+  intro i h j v q
+  exact w.back (u _ v).1 (by linarith only [l _ v,p]) q
+    ((Nat.sub_le_sub_right (u _ v).1 _).trans (u _ h).2)
 
 end
 end MandelbrotArea.Periods.Surgery.RootFloor
