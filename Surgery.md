@@ -5449,6 +5449,128 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Locating a large partial sum after a return
+
+Use $P_i=f_c^i(c)$, $D_i=(f_c^i)'(c)$, $E_i=|D_{i+1}|$,
+$W_n=\sum_{j=0}^n|D_j|^{-1}$ and $\sigma_i=\sum_{j=0}^iD_j^{-1}$.
+Let $d_h$ be the distance to centers of period at most $h+1$.
+Assume $c$ is infinitely renormalizable. Write $r=|P_k|$ and fix
+$B\ge1$. Throughout this section the cutoff $k$ is **shielded**,
+meaning $r^2\le B|z-c|$ for every $f_c^i(z)=0$ with $i\le k$.
+
+### From preimages to actual returns
+
+For each $C\ge1$ and $\varepsilon>0$, take $A\ge1$ sufficiently large
+in terms of $B,C,\varepsilon$. If $i<h\le k$, some preimage of zero of
+depth at most $i$ is within $Cr^2$ of $c$, and all $|P_j|>Ar$ for
+$j<h$, then
+$$
+  W_h-W_i\le\varepsilon W_h .
+$$
+The [bound](MandelbrotArea/SurgeryRootFloorDelayMass.lean) includes
+the step into the larger disk when $h$ is its first entry time.
+There is no upper bound on the time spent before entry.
+
+Here is the proof. In the absence of such a return the short preimages
+[cluster](MandelbrotArea/RimReturnPlaneSeparatorEarlyBranch.lean)
+and one gets an earlier index $m\le i$ with a zero of $f_c^m$
+on a univalent disk. By increasing $A$, the disk can have any fixed
+multiple of the preimage scale as radius, and $E_m$ can be forced
+arbitrarily large. If there were a preimage at distance comparable to
+$|P_m|^2$ from $c$ of depth less than $h-m-1$, take a square root after
+subtracting $c$. Its [lift](MandelbrotArea/SurgeryRootFloorSeparateLift.lean)
+under $f_c^m$ would give a second point too far from the first zero for
+clustering. The resulting [empty annulus](MandelbrotArea/SurgeryRootFloorBranchWindow.lean)
+compares the full sum starting at $P_{m+1}$ with $W_{h-m-1}$.
+In the original sum this contribution is multiplied by $1/E_m$.
+This [pays for the entire interval](MandelbrotArea/SurgeryRootFloorGapCost.lean).
+
+### Counting visits by the mass accumulated before entry
+
+Fix $T\ge1$. There is $A\ge T$ depending on $B,T$ such that whenever
+$h\le k$ and $|P_j|>Ar$ for $j<h$,
+$$
+  W_h\sum_{\substack{i\le k\\|P_i|\le Tr}}\frac{1}{E_i}
+      \le 32068\,W_k .
+$$
+The [proof](MandelbrotArea/SurgeryRootFloorEntryMass.lean) applies
+the delay estimate to the start of the copied blocks in the
+[occupation bound](MandelbrotArea/SurgeryRootFloorLastVisit.lean).
+Only actual orbit visits appear in the conclusion. The
+[center-distance version](MandelbrotArea/SurgeryRootFloorEntryPrice.lean)
+gives
+$$
+  r^2\sum_{\substack{i\le k\\|P_i|\le Tr}}\frac{1}{E_i}
+      \le C_B W_k d_h
+$$
+with $C_B$ independent of $T$. If $W_k d_h/r^2$ is bounded, then the
+number of these visits is bounded and each $E_i$ is bounded below.
+This uses $d_h$, which can exceed $d_k$.
+
+### Where cancellation must fail
+
+Fix $L>0$ and assume $W_kd_k\le Lr^2$. There are
+$\varepsilon,\delta,\eta>0$ and $A\ge1$ depending only on $B,L$, and
+indices $h\le i\le k$, for which
+$$
+\begin{aligned}
+ |P_h|&\le 2Ar,\qquad E_h\ge\eta, \qquad |\sigma_i|>\varepsilon W_k,\\
+ |P_j|&>Ar,\qquad |P_j|\ge |P_h|+\delta r \quad(j<h).
+\end{aligned}
+$$
+The [earlier estimate](MandelbrotArea/SurgeryRootFloorLogarithm.lean)
+placed no restriction on the location of the large partial sum.
+The [new result](MandelbrotArea/SurgeryRootFloorMarkedPeak.lean)
+puts it at or after an actual separated return with a derivative floor.
+
+* Start with a center $a$ at distance $d_k$. The
+  [more general localization](MandelbrotArea/SurgeryRootFloorLocalized.lean)
+  allows any center of period $n+1\le k+1$ satisfying
+  $W_k|a-c|\le Lr^2$. Up to the first nearby preimage of zero, use
+  a [linear approximation](MandelbrotArea/SurgeryRootFloorFinalLinear.lean)
+  on an enlarged disk. If all subsequent partial sums were small,
+  [restart the lift](MandelbrotArea/SurgeryRootFloorLateLift.lean)
+  on the smaller univalent disk. The result would be a preimage of
+  zero inside that disk, contradicting its clearance.
+* Apply the delay bound to [carry a large sum to the first entry](MandelbrotArea/SurgeryRootFloorAfterClear.lean)
+  if it occurs too early. A [choice of entry radius](MandelbrotArea/SurgeryRootFloorFirstEntry.lean)
+  between $Ar$ and $2Ar$ supplies the separation and derivative floor.
+
+The assumption on $W_kd_k$ is still needed. It remains possible that
+the partial sum is large only **after** the separated visit.
+
+### Comparing all the steps following two close visits
+
+Suppose $j\le k$, $E_j\ge\eta>0$, $|P_j|\le Tr$ and
+$|P_i-P_j|\le\delta r$. For any prescribed $\varepsilon>0$ one
+can choose $\delta>0$ depending only on $B,T,\eta,\varepsilon$ such
+that, for every $h+j\le k$,
+$$
+ \left| E_i (W_{h+i}-W_i)-E_j(W_{h+j}-W_j)\right|
+      \le\varepsilon E_j (W_{h+j}-W_j).
+$$
+The [same error](MandelbrotArea/SurgeryRootFloorMatchedMass.lean)
+works with the two terms on the left replaced by
+$D_{i+1}(\sigma_{h+i}-\sigma_i)$ and
+$D_{j+1}(\sigma_{h+j}-\sigma_j)$.
+This follows from [termwise relative errors](MandelbrotArea/SurgeryRootFloorMatchedRatios.lean).
+There is no requirement $i+h\le k$.
+
+If additionally $i\le k$, $|P_i|\le Tr$ and coverage fails in the sense
+$\neg\mathrm{Ample}(c)$, then for sufficiently small $\delta$,
+$$
+  |D_{i+1}\sigma_{h+i}-D_{j+1}\sigma_{h+j}|\le\varepsilon W_k .
+$$
+[This comparison](MandelbrotArea/SurgeryRootFloorTransported.lean)
+holds simultaneously for all the same $h$.
+Consequently a [neighborhood of $P_j$](MandelbrotArea/SurgeryRootFloorMassWindow.lean)
+of radius a fixed multiple of $r$ has bounded visit count and a
+derivative floor in either of two cases. One is
+$W_k-W_j\ge\alpha W_k$ for some fixed $\alpha>0$, irrespective of
+coverage. The other is $|\sigma_l|\ge\alpha W_k$ at some $j\le l\le k$
+under failure of coverage. Neither test requires a minimum number
+of iterates between $j$ and $k$.
+
 ## Where reciprocal derivatives can concentrate
 
 Write $f(z)=z^2+c$, $P_i=f^i(c)$, $D_i=(f^i)'(c)$,

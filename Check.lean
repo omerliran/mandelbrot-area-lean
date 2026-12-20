@@ -12,6 +12,32 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryRootFloorEntryMass
+import MandelbrotArea.SurgeryRootFloorEntryPrice
+import MandelbrotArea.SurgeryRootFloorScaledDerivative
+import MandelbrotArea.SurgeryRootFloorShiftedRatio
+import MandelbrotArea.SurgeryRootFloorMatchedRatios
+import MandelbrotArea.SurgeryRootFloorTailError
+import MandelbrotArea.SurgeryRootFloorMatchedMass
+import MandelbrotArea.SurgeryRootFloorTransported
+import MandelbrotArea.SurgeryRootFloorBeforePeak
+import MandelbrotArea.SurgeryRootFloorLocalWindow
+import MandelbrotArea.SurgeryRootFloorMassWindow
+import MandelbrotArea.SurgeryRootFloorResume
+import MandelbrotArea.SurgeryRootFloorFinalLinear
+import MandelbrotArea.SurgeryRootFloorLateLift
+import MandelbrotArea.SurgeryRootFloorLatePeak
+import MandelbrotArea.SurgeryRootFloorFirstNear
+import MandelbrotArea.SurgeryRootFloorLocalized
+import MandelbrotArea.SurgeryRootFloorAnnularTotal
+import MandelbrotArea.SurgeryRootFloorSeparateLift
+import MandelbrotArea.SurgeryRootFloorClusterGap
+import MandelbrotArea.SurgeryRootFloorBranchWindow
+import MandelbrotArea.SurgeryRootFloorGapCost
+import MandelbrotArea.SurgeryRootFloorDelayMass
+import MandelbrotArea.SurgeryRootFloorAfterClear
+import MandelbrotArea.SurgeryRootFloorFirstEntry
+import MandelbrotArea.SurgeryRootFloorMarkedPeak
 import MandelbrotArea.SurgeryRootFloorSmall
 import MandelbrotArea.SurgeryRootFloorPeak
 import MandelbrotArea.SurgeryRootFloorSlow
@@ -328,6 +354,44 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.RootFloor.entry_mass
+#check Periods.Surgery.RootFloor.entry_price
+#check Periods.Surgery.RootFloor.entry_count
+#check Periods.Surgery.RootFloor.scaled_deriv
+#check Periods.Surgery.RootFloor.quotient_error
+#check Periods.Surgery.RootFloor.ratio_shift
+#check Periods.Surgery.RootFloor.shifted_ratio
+#check Periods.Surgery.RootFloor.matched_ratios
+#check Periods.Surgery.RootFloor.tail_sum
+#check Periods.Surgery.RootFloor.tail_norm
+#check Periods.Surgery.RootFloor.tail_error
+#check Periods.Surgery.RootFloor.matched_mass
+#check Periods.Surgery.RootFloor.transported
+#check Periods.Surgery.RootFloor.before_mass
+#check Periods.Surgery.RootFloor.before_peak
+#check Periods.Surgery.RootFloor.local_window
+#check Periods.Surgery.RootFloor.mass_window
+#check Periods.Surgery.RootFloor.peak_window
+#check Periods.Surgery.RootFloor.resume
+#check Periods.Surgery.RootFloor.final_linear
+#check Periods.Surgery.RootFloor.late_reciprocal
+#check Periods.Surgery.RootFloor.late_lift
+#check Periods.Surgery.RootFloor.late_budget
+#check Periods.Surgery.RootFloor.late_peak
+#check Periods.Surgery.RootFloor.first_near
+#check Periods.Surgery.RootFloor.localized
+#check Periods.Surgery.RootFloor.annular_total
+#check Periods.Surgery.RootFloor.separate_lift
+#check Periods.Surgery.RootFloor.cluster_gap
+#check Periods.Surgery.RootFloor.weights_parts
+#check Periods.Surgery.RootFloor.branch_window
+#check Periods.Surgery.RootFloor.gap_cost
+#check Periods.Surgery.RootFloor.delay_mass
+#check Periods.Surgery.RootFloor.after_clear
+#check Periods.Surgery.RootFloor.first_entry
+#check Periods.Surgery.RootFloor.entry_floor
+#check Periods.Surgery.RootFloor.marked_peak
+#check Periods.Surgery.RootFloor.earlier_count
 #check Periods.Surgery.RootFloor.precritical_small
 #check Periods.Surgery.RootFloor.precritical_floor
 #check Periods.Surgery.RootFloor.peak
@@ -2522,6 +2586,44 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.RootFloor.entry_mass
+#print axioms Periods.Surgery.RootFloor.entry_price
+#print axioms Periods.Surgery.RootFloor.entry_count
+#print axioms Periods.Surgery.RootFloor.scaled_deriv
+#print axioms Periods.Surgery.RootFloor.quotient_error
+#print axioms Periods.Surgery.RootFloor.ratio_shift
+#print axioms Periods.Surgery.RootFloor.shifted_ratio
+#print axioms Periods.Surgery.RootFloor.matched_ratios
+#print axioms Periods.Surgery.RootFloor.tail_sum
+#print axioms Periods.Surgery.RootFloor.tail_norm
+#print axioms Periods.Surgery.RootFloor.tail_error
+#print axioms Periods.Surgery.RootFloor.matched_mass
+#print axioms Periods.Surgery.RootFloor.transported
+#print axioms Periods.Surgery.RootFloor.before_mass
+#print axioms Periods.Surgery.RootFloor.before_peak
+#print axioms Periods.Surgery.RootFloor.local_window
+#print axioms Periods.Surgery.RootFloor.mass_window
+#print axioms Periods.Surgery.RootFloor.peak_window
+#print axioms Periods.Surgery.RootFloor.resume
+#print axioms Periods.Surgery.RootFloor.final_linear
+#print axioms Periods.Surgery.RootFloor.late_reciprocal
+#print axioms Periods.Surgery.RootFloor.late_lift
+#print axioms Periods.Surgery.RootFloor.late_budget
+#print axioms Periods.Surgery.RootFloor.late_peak
+#print axioms Periods.Surgery.RootFloor.first_near
+#print axioms Periods.Surgery.RootFloor.localized
+#print axioms Periods.Surgery.RootFloor.annular_total
+#print axioms Periods.Surgery.RootFloor.separate_lift
+#print axioms Periods.Surgery.RootFloor.cluster_gap
+#print axioms Periods.Surgery.RootFloor.weights_parts
+#print axioms Periods.Surgery.RootFloor.branch_window
+#print axioms Periods.Surgery.RootFloor.gap_cost
+#print axioms Periods.Surgery.RootFloor.delay_mass
+#print axioms Periods.Surgery.RootFloor.after_clear
+#print axioms Periods.Surgery.RootFloor.first_entry
+#print axioms Periods.Surgery.RootFloor.entry_floor
+#print axioms Periods.Surgery.RootFloor.marked_peak
+#print axioms Periods.Surgery.RootFloor.earlier_count
 #print axioms Periods.Surgery.RootFloor.precritical_small
 #print axioms Periods.Surgery.RootFloor.precritical_floor
 #print axioms Periods.Surgery.RootFloor.peak
