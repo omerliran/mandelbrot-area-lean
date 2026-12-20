@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Rigidity for all close visits](Surgery.md#rigidity-for-all-close-visits). Lean removes the derivative lower bound on both visits. If coverage fails, a single tolerance controls how their ratio and logarithmic velocities vary at every shielded return. The [short preimage theorem](Surgery.md#short-preimages-with-bounded-derivative) also applies when coverage holds. It gives a derivative bound independent of the requested fraction of the return time.
+
 [Windows at every shielded return](Surgery.md#windows-at-every-shielded-return). Lean removes the lower bound on the terminal derivative. Under failure of coverage, a fixed fractional drop in the nearest-center distance ending at such a return takes longer than any fixed multiple of the logarithm of the inverse return radius. The elapsed time is controlled by shorter strong periods.
 
 [Period windows without a collision assumption](Surgery.md#period-windows-without-a-collision-assumption). If coverage fails, Lean proves that the distance to centers changes by a vanishing fraction over the final window determined by two strong returns. At every sufficiently late strong shielded return the dynamics supplies such a window. Its length relative to the full period remains uncontrolled.

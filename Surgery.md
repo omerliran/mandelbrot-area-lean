@@ -5449,6 +5449,88 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Rigidity for all close visits
+
+Let $s$ be the hypothesis `InfiniteReturns c`, let $P_i=f_c^i(c)$,
+$E_i=|(f_c^{i+1})'(c)|$, $V_i=P'_i(c)/P_i(c)$, and let $d_k$
+be the distance to the nearest center of period at most $k+1$.
+The prime in $V_i$ means differentiation in parameter space.
+Fix $B,T\ge 1$. Write $r=|P_k|$. Shielding at $k$ is the inequality
+$r^2\le B|x-c|$ whenever $f_c^h(x)=0$ for some $0\le h\le k$.
+
+### One tolerance for every pair
+
+Suppose `Ample c` fails. Fix $0<\alpha<1$ and $\varepsilon>0$.
+[Lean gives a single $\delta>0$](MandelbrotArea/RimReturnPlaneSeparatorModulus.lean)
+such that at **every** shielded time $k$, whenever
+$$
+  i<j\le k,\qquad |P_i|\le Tr,\qquad |P_j-P_i|\le\delta r,
+$$
+we have
+$$
+ d_k|V_j-V_i|<\varepsilon,\qquad
+ \left|1-\frac{P_j(a)}{P_i(a)}\right|<\varepsilon
+ \quad\text{for all }|a-c|\le\alpha d_k.
+$$
+Here $P_i(a)=f_a^i(a)$. Neither $E_i$ nor $E_j$ has a positive
+lower bound in the hypotheses. In the
+[limit statement](MandelbrotArea/RimReturnPlaneSeparatorUniversal.lean)
+the earlier `Revisit` field for the derivative is set to zero, so
+its inequality is automatic. The proof splits into the
+[strong case](#rigidity-at-every-strong-revisit) and a new
+[weak case](MandelbrotArea/RimReturnPlaneSeparatorShadow.lean).
+The finite statement follows by extracting a sequence of
+counterexamples and using compact convergence.
+
+### Short preimages with bounded derivative
+
+Here only $s$ and the geometric hypotheses are needed.
+[For every $\varepsilon>0$](MandelbrotArea/RimReturnPlaneSeparatorNear.lean)
+there is $C\ge1$ such that for each integer $b\ge1$ some $\theta>0$
+has the following property. At a shielded time $k$, if $i\le k$,
+$|P_i|\le Tr$ and $E_i\le\theta$, there exist $x$ and $1\le m\le i$ with
+$$
+ bm\le i+1,\quad f_c^m(x)=0,\quad |x-P_i|<\varepsilon r,\quad
+ |(f_c^m)'(x)|\le C .
+$$
+Crucially, $C$ is fixed before $b$.
+
+1. [The selection argument](MandelbrotArea/RimReturnPlaneSeparatorProfile.lean)
+   retains a positive minimum inverse radius through the finite induction
+   on return labels. A [nearby periodic point](MandelbrotArea/RimReturnPlaneSeparatorChoose.lean)
+   then comes with a uniform neighborhood in units of $r^2$.
+   On a smaller neighborhood, [one trip](MandelbrotArea/RimReturnPlaneSeparatorTurn.lean)
+   increases the distance to this point by a factor of at most $36$.
+2. [A bounded number of trips](MandelbrotArea/RimReturnPlaneSeparatorBuffer.lean)
+   suffices to find a nearby point that hits zero one step earlier.
+   [Pulling both points back](MandelbrotArea/RimReturnPlaneSeparatorPull.lean)
+   by the quadratic map costs a square root in accuracy.
+   The [lifted disk](MandelbrotArea/RimReturnPlaneSeparatorLift.lean)
+   has radius comparable to $r$. On it $f_c^m$ is bounded in units
+   of $r$, and its derivative has modulus at least one at the disk center.
+3. The zero obtained this way could have a large derivative.
+   [Rescale this disk](MandelbrotArea/RimReturnPlaneSeparatorLocalMap.lean)
+   and take a limit on the component of local boundedness containing
+   its center. The slope at the center makes the limit nonconstant.
+   If the frontier comes close, use the
+   [boundary zeros](MandelbrotArea/RimReturnPlaneSeparatorZeros.lean).
+   Otherwise a compact disk lies inside that component and the original
+   zero has a controlled derivative by Cauchy estimates.
+   [The replacement](MandelbrotArea/RimReturnPlaneSeparatorReplace.lean)
+   keeps the same iterate, with
+   [one derivative cap](MandelbrotArea/RimReturnPlaneSeparatorSelect.lean).
+
+Finally, under failure of coverage, [one motion of the zero](MandelbrotArea/RimReturnPlaneSeparatorFollow.lean)
+avoids all earlier critical visits on compact subdisks by
+[`long_free`](MandelbrotArea/RimReturnPlaneMotionLongFree.lean).
+The initial tolerance for this motion is fixed before the derivative
+cap. Both close visits track the same zero, so their ratio stays near one.
+
+The conclusion still allows configurations in which all these ratios
+stay near one, or there are no arbitrarily close pairs on this scale.
+The [longer periods of near-constant center distance](#rigidity-at-every-strong-revisit)
+in the strong case use further hypotheses. Unconditional coverage is open.
+
 ## Windows at every shielded return
 
 Use $P_j=f_c^j(c)$, $E_j=|(f_c^{j+1})'(c)|$, $r=|P_k|$.
