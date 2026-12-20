@@ -2,8 +2,8 @@
 
 The largest run in this directory gives
 $$
- |H|\ge \frac{637441255757829305639743781368771574}{2^{120}}\pi
-     > 1.50657432173726896080618981 .
+ |H|\ge \frac{637446635211715001249632185991395933}{2^{120}}\pi
+     > 1.50658703592389549723303804 .
 $$
 Here $H$ is the union of all attracting components. Each such component
 lies in the Mandelbrot set. The computation uses C++ integer arithmetic
@@ -38,12 +38,14 @@ for source in check fast merge
 do
   c++ -O3 -std=c++20 "$source.cpp" -lgmpxx -lgmp -o "bin/$source"
 done
-python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through grid
+python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through tier
 ```
 
 Use local include and library paths for GMP when installed outside the
 compiler's search path. Each run needs an unused output directory.
-Allow hours of CPU time and several GB of disk space for the long runs.
+Allow at least 55 GB of free disk space for the longest run. Its search
+and verification can take many hours. The merge holds all retained
+proposals in memory before sorting by period.
 `--through base` checks only the original seeds. `--prepare-only`
 generates the arbitrary-precision inputs and certifies nothing.
 All generation and verification after obtaining the input are offline.
@@ -56,10 +58,13 @@ All generation and verification after obtaining the input are offline.
 | `fill` | 6,388,383 | 1.50655615992041257685562597 |
 | `deep` | 50,542,969 | 1.50656634395089838376095587 |
 | `grid` | 54,307,341 | 1.50657432173726896080618981 |
+| `polish` | 64,385,475 | 1.50658037053090001068864086 |
+| `full` | 113,234,628 | 1.50658209897723863069664524 |
+| `tier` | 243,045,765 | 1.50658703592389549723303804 |
 
-The last row retained 27,154,192 representatives and dropped 25,770
+The last row retained 121,524,284 representatives and dropped 7,569,931
 overlapping or repeated proposals before reflection. The maximum
-period retained was 3,762. The last line of `periods.txt` contains the
+period retained was 6,006. The last line of `periods.txt` contains the
 totals. Different floating-point implementations can give different
 proposals and change the exact last digits. Every run checks its own
 proposals. A smaller list still gives a lower bound.
@@ -73,6 +78,16 @@ The order and size filters in `replay.py` only affect discovery.
 [Grid](grid.cpp) refines a mesh where the orbit is sensitive to the
 parameter and tries Newton steps near new minima of the absolute
 critical orbit. The grid is adaptive and makes no completeness claim.
+
+The `polish` and `full` stages check extra coefficients of selected
+centers from the two mesh searches. The second sweep is split into
+two horizontal residue classes, with a separate discovery table for
+each class. Later stages take proposed satellite centers as the next
+generation of parents. The `--offspring` option initializes the slope
+from the orbit derivatives, with zero as its quadratic correction.
+This approximation only seeds the subsequent search. A failed Newton
+iteration contributes nothing. Overlaps between discovery lists are
+checked in the final merge. All `--through` options operate cumulatively.
 
 The two checkers independently start from dyadic coordinates.
 Write $f_c(z)=z^2+c$, $Z_j(c)=f_c^j(0)$, $D_j=Z'_j(c)$ and

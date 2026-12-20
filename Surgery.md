@@ -5449,6 +5449,105 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Coverage from relative frequencies in two disks
+
+Let $f(z)=z^2+c$, $P_j=f^j(c)$ and $u=P_k$. Fix an ultrafilter
+with arbitrarily accurate [slow trials](MandelbrotArea/RimReturnPlaneFlightPass.lean)
+and fixed constants $B,T,R,N$ as in the
+[critical orbit criterion](#coverage-by-testing-only-the-critical-orbit).
+Assume `InfiniteReturns c`. Let $D$ be the plane with zero and
+the limiting prefix positions $P_i/u$ for $i\le k$ removed.
+
+For $o\in D$ and $a>0$, consider any segment $P_j,\ldots,P_{j+n}$
+satisfying $|P_i|\ge a|u|$ for $j\le i<j+n$. Write $h(d)$ for the
+number of terms in the **whole** segment in $\overline B(uo,d|u|)$.
+The segment and its length can depend on $k$. Use the following two
+conditions at $o$.
+
+* **Repeated visits.** For every $d>0$ some $a>0$ works for arbitrarily
+  large counts. For every $M$, eventually some such segment has $h(d)>M$.
+* **Positive relative frequency.** There are $e,a>0$ such that for every
+  $0<d<e$ some integer $M$ works frequently. Some such segment has
+  $h(e)<M(h(d)-1)$. The clearance $a$ and outer radius $e$ are fixed
+  before the inner radius $d$. The subtraction requires two visits,
+  and prevents a single visit from passing the test.
+
+[Ordered.position_coverage](MandelbrotArea/RimReturnPlaneOrderedPositions.lean)
+proves `Ample c` if every nontrivial compact connected subset of $D$
+with repeated visits at all its points has **uncountably many points
+of positive relative frequency**. These two conditions use only critical
+orbit positions. The original slow trials still involve parameter
+derivatives. Neither the existence of the trials nor the frequency
+condition follows here from infinite renormalizability.
+
+### Whole disks and scarcity
+
+[Ordered.constrained](MandelbrotArea/RimReturnPlaneOrderedFrequency.lean)
+gives two simultaneous restrictions if coverage fails. There is one
+nontrivial compact connected set of failures in $D$ with repeated visits
+at every point. For each $o$ in this set, both disks below are centered
+at $uo$.
+
+1. For every sufficiently small $d>0$ and every fixed $M$, eventually
+   **every** starting point of the closed disk of radius $d|u|$ makes
+   more than $M$ positive-time visits to the open disk of radius
+   $2048d|u|$ before any hit of zero. This includes precritical and
+   escaping starting points.
+2. Outside a countable subset, for **every** $e,a>0$, there exists
+   $0<d<e$ such that for every $M$, eventually **every** segment of
+   **any** orbit with the indicated clearance satisfies
+   $M\max(h(d)-1,0)\le h(e)$. Here $h$ counts visits of that orbit.
+   Thus segments with many visits to the inner disk must spend a
+   vanishing fraction of their visits there relative to the outer disk.
+   There is no inconsistency between the two conclusions. In particular,
+   the first does not give the fixed clearance in the second.
+
+### Why the two restrictions hold
+
+1. Call a point reversible if inverse branches of positive iterates
+   on a disk of fixed scaled radius converge to the identity after
+   rescaling, with a fixed preterminal clearance above the center.
+   [Commutation and reflection](MandelbrotArea/RimReturnPlaneOrderedCommuting.lean)
+   exclude reversibility at $x$ and $-x$ for $x\ne0$, even with
+   different sequences of durations. Indeed the two forward iterates,
+   applied successively at $ux$, would give opposite limits in opposite
+   orders. Reversibility is [open](MandelbrotArea/RimReturnPlaneOrderedUnion.lean)
+   and propagates locally across liftable points. If the remaining
+   failures were totally disconnected, the union of those two open
+   regions would be dense and connected. Reflection would eliminate
+   reversibility, reducing to the earlier lifting criterion. This gives
+   a [continuum](MandelbrotArea/RimReturnPlaneOrderedUniversal.lean)
+   outside both open regions.
+2. In a failed lift, [move the mark](MandelbrotArea/RimReturnPlaneOrderedOffset.lean)
+   in each inverse chart to lie over a common auxiliary point in the
+   inner disk. Disk automorphisms retain [at least $1/256$](MandelbrotArea/RimReturnPlaneOrderedDisplaced.lean)
+   of the cost. An overlap at a moved mark would give a
+   [forward visit](MandelbrotArea/RimReturnPlaneOrderedFuture.lean)
+   of this one auxiliary point before zero. Boundedly many visits
+   would give a [packing bound](MandelbrotArea/RimReturnPlaneOrderedAccount.lean)
+   and [preserve enough width](MandelbrotArea/RimReturnPlaneOrderedCarry.lean)
+   to [lift](MandelbrotArea/RimReturnPlaneOrderedTestPoint.lean).
+   This proves the [whole disk assertion](MandelbrotArea/RimReturnPlaneOrderedWholeDisk.lean).
+3. A disk meeting the postcritical orbit contains a precritical point,
+   by recurrence and approximation at $c$. Take its
+   [last visit](MandelbrotArea/RimReturnPlaneOrderedLastRoot.lean)
+   to the enlarged disk before zero. A return between points very
+   near $uo$ with boundedly many earlier visits at a fixed outer scale
+   lifts on that scale. If the derivative were at least $10^4$, the
+   inverse would [move the last visit](MandelbrotArea/RimReturnPlaneOrderedMoveLast.lean)
+   to the inner disk. Distortion on every suffix controls the count
+   before the landing. Afterward the count stops. This contradicts
+   the first restriction and yields a [derivative cap](MandelbrotArea/RimReturnPlaneOrderedReturnCap.lean).
+   The inner radius is independent of the fixed bound on earlier visits.
+4. Outside the reversible region, [separation](MandelbrotArea/RimReturnPlaneOrderedLocalSeparate.lean)
+   applies locally to the bounded inverse charts. Fixed points of
+   their limits are locally finite at fixed clearance and chart size,
+   hence [countable](MandelbrotArea/RimReturnPlaneOrderedAnchors.lean)
+   over a sequence of scales decreasing to zero. Elsewhere a sufficiently
+   close return requires [arbitrarily many intervening visits](MandelbrotArea/RimReturnPlaneOrderedNoEarly.lean).
+   [Counting disjoint gaps](MandelbrotArea/RimReturnPlaneOrderedCountBetween.lean)
+   proves the [second restriction](MandelbrotArea/RimReturnPlaneOrderedScarcity.lean).
+
 ## Coverage by testing only the critical orbit
 
 Fix $f(z)=z^2+c$, $P_j=f^j(c)$, $D_j=(f^j)'(c)$ and $u=P_k$.

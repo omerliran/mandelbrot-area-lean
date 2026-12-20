@@ -21,13 +21,36 @@ BATCHES = [
     ("fill", "2e-14", "1", 1, 512, 1, 2),
 ]
 
-# Additional proposals validated with the bounded integer checker.
-# Rejected entries are rechecked using the multi-precision path.
+# Each proposal stage names its inputs. Only the original data has
+# to be downloaded. Every subsequent seed is generated locally.
+# A mesh sweep may be split into fixed horizontal residue classes.
+# Including all classes preserves the order of the reference merge.
 EXTRA = [
-    ("beyond", "1e-16", "1e-15", "512", "8192"),
-    ("minor", "1e-16", "2e-14", "1", "512"),
-    ("deep", "1e-17", "1e-16", "512", "12000"),
-    ("grid", "6", "320", "1e-14", "14"),
+    ("beyond", "satellites", ("atoms",), ("1e-16", "1e-15", "512", "8192")),
+    ("minor", "satellites", ("atoms",), ("1e-16", "2e-14", "1", "512")),
+    ("deep", "satellites", ("atoms",), ("1e-17", "1e-16", "512", "12000")),
+    ("grid", "grid", ("atoms",), ("6", "320", "1e-14", "14")),
+    ("buds", "satellites", ("grid",), ("1e-17", "1", "1", "4096")),
+    ("polish", "refine", ("grid",), (1e-13, 3, False)),
+    ("mesh", "sweep", ("atoms", "grid"), ("8", "512", "2e-14", "14")),
+    ("low", "satellites", ("atoms",), ("1e-18", "1e-16", "1", "512")),
+    ("smallbuds", "satellites", ("grid",), ("1e-18", "1e-17", "1", "4096")),
+    ("branches", "satellites", ("mesh",), ("1e-18", "1", "1", "4096")),
+    ("full", "refine", ("mesh",), (4e-13, 2, True)),
+    (
+        "later",
+        "offspring",
+        ("minor", "buds", "low", "branches", "smallbuds"),
+        ("1e-18", "1", "1", "24000"),
+    ),
+    (
+        "upper",
+        "offspring",
+        ("add", "next", "beyond", "deep"),
+        ("1e-17", "1", "1", "24000"),
+    ),
+    ("thin", "satellites", ("atoms",), ("1e-18", "1e-17", "512", "18000")),
+    ("tier", "offspring", ("upper", "later"), ("1e-17", "1", "1", "24000")),
 ]
 
 
@@ -36,14 +59,81 @@ def linecount(path):
         return sum(1 for _ in f)
 
 
+def feed(argv, inputs, dest):
+    with subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=dest) as process:
+        with process.stdin as pipe:
+            for path in inputs:
+                with path.open("rb") as data:
+                    shutil.copyfileobj(data, pipe)
+        if process.wait():
+            raise RuntimeError(f"proposal command failed: {argv}")
+
+
+def grid_atoms(args, tag):
+    out = args.output
+    if tag == "atoms":
+        return out / "atoms.txt"
+    atoms = out / f"{tag}.atoms"
+    if not atoms.exists():
+        seeds = out / f"{tag}.centers"
+        with (out / f"{tag}.sat").open() as f, seeds.open("x") as g:
+            print("# new seeds", file=g)
+            for row in f:
+                print(*row.split()[:3], file=g)
+        run([args.tools / "jets"], seeds, atoms)
+    return atoms
+
+
+def proposed(args, tag, tool, sources, opts):
+    out = args.output
+    sat = out / f"{tag}.sat"
+    if tool == "offspring":
+        inputs = [out / f"{name}.sat" for name in sources]
+        with sat.open("xb") as f:
+            feed([args.tools / "satellites", *opts, "--offspring"], inputs, f)
+    else:
+        inputs = [grid_atoms(args, s) for s in sources]
+        with sat.open("xb") as f:
+            if tool == "sweep":
+                for j in range(2):
+                    feed([args.tools / "grid", *opts, str(j), "2"], inputs, f)
+            else:
+                feed([args.tools / tool, *opts], inputs, f)
+    return sat
+
+
+def refine(source, out, tag, cutoff, shards, compact):
+    paths = [out / f"{tag}{j}.seed" for j in range(shards)]
+    with ExitStack() as stack, source.open() as data:
+        files = [stack.enter_context(path.open("x")) for path in paths]
+        count = 0
+        for j, row in enumerate(data):
+            p, x, y, v = row.split()
+            a = float(v)
+            if a < cutoff:
+                continue
+            order = 7 if a >= 1e-10 else 4 if a >= 1e-11 else 3 if a >= 1e-12 else 2
+            print(p, x, y, order, file=files[(count if compact else j) % shards])
+            count += 1
+    return paths
+
+
 def extra(args, full):
     out = args.output
     short = []
-    atoms = out / "atoms.txt"
-    for tag, *opts in EXTRA:
-        sat = out / f"{tag}.sat"
-        tool = "grid" if tag == "grid" else "satellites"
-        run([args.tools / tool, *opts], atoms, sat)
+    for tag, tool, sources, opts in EXTRA:
+        if tool == "refine":
+            paths = refine(out / f"{sources[0]}.sat", out, tag, *opts)
+            with ThreadPoolExecutor(max_workers=args.workers) as pool:
+                jobs = [
+                    pool.submit(check, args.tools / "check", path, False)
+                    for path in paths
+                ]
+                full.extend(job.result() for job in jobs)
+            if tag == args.through:
+                break
+            continue
+        sat = proposed(args, tag, tool, sources, opts)
         good = out / f"{tag}.out"
         retry = out / f"{tag}.seed"
         with sat.open("rb") as f, good.open("xb") as g, retry.open("xb") as h:

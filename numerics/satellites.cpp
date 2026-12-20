@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <numeric>
+#include <string>
 #include <vector>
 using C = std::complex<double>;
 using std::abs;
@@ -69,7 +70,7 @@ bool landing(C &c, int p, double &area) {
 struct Parent {
   int p;
   C c, u1, u2, a1, a2;
-  bool init(int pp, C cp, C aa, C bb) {
+  bool init(int pp, C cp, C aa, C bb, bool derive) {
     p = pp;
     c = cp;
     a1 = aa;
@@ -78,6 +79,10 @@ struct Parent {
     if (!eval(0., c, p, v))
       return false;
     u1 = 1. / v.e;
+    if (derive) {
+      a1 = u1 / v.g;
+      a2 = 0.;
+    }
     // Second coefficient of z(t). Differentiate log of the
     // product of the noncritical entries at t=0.
     C s = 0., z = c, d = 1.;
@@ -111,7 +116,8 @@ struct Parent {
   }
 };
 int main(int argc, char **argv) {
-  if (argc != 5)
+  bool derive = argc == 6 && std::string(argv[5]) == "--offspring";
+  if (argc != 5 && !derive)
     return 2;
   double low = std::atof(argv[1]), high = std::atof(argv[2]);
   int minp = std::atoi(argv[3]), maxp = std::atoi(argv[4]);
@@ -122,12 +128,19 @@ int main(int argc, char **argv) {
   long long work = 0;
   if (!(low > 0 && high > low && minp >= 1 && maxp > minp && maxp <= 65536))
     return 2;
-  while (std::scanf("%d%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf", &p, &x, &y, &a, &b,
-                    &d, &f, &k, &g, &h, &t, &u) == 12) {
+  g = 0.;
+  h = 0.;
+  t = 0.;
+  u = 0.;
+  while (derive ? std::scanf("%d%lf%lf%lf", &p, &x, &y, &a) == 4
+                : std::scanf("%d%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf", &p, &x, &y,
+                             &a, &b, &d, &f, &k, &g, &h, &t, &u) == 12) {
     if (p < 1 || p > 65536)
       return 2;
+    if (derive && (2 * p > maxp || a < 32. * p * low))
+      continue;
     Parent P;
-    if (!P.init(p, {x, y}, {g, h}, {t, u}))
+    if (!P.init(p, {x, y}, {g, h}, {t, u}, derive))
       continue;
     for (int q = std::max(2, minp / p + 1); q * p <= maxp; q++) {
       const double cost = a / (q * double(q) * q * q * q * p);

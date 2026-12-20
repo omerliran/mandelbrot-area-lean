@@ -6,6 +6,10 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Relative frequencies in two disks](Surgery.md#coverage-from-relative-frequencies-in-two-disks). Under arbitrarily fine slow trials, a position-only test on critical orbit segments suffices. A failure requires a continuum with repeated visits to every neighborhood, yet outside a countable subset the fraction of visits in a smaller disk vanishes on excursions avoiding zero. The trials and exclusion of that behavior remain open.
+
+[Attracting area calculation](numerics/README.md). The enlarged search and integer checks through `tier` give $|H|>1.50658703592389$ from 243,045,765 components. The checks run outside Lean. Both proposed values remain open.
+
 [Coverage by testing only the critical orbit](Surgery.md#coverage-by-testing-only-the-critical-orbit). Given arbitrarily fine slow trials, failure would force the critical orbit to repeat both position and complex derivative to arbitrary relative accuracy after arbitrarily many blocks, with no intervening close approach to zero. This removes the time margin and tests on other orbits. The trials and exclusion of those long repetitions remain open.
 
 [Computer-assisted lower bound](numerics/README.md). Integer disk arithmetic and disjointness checks on 54,307,341 attracting components give $|H|>1.50657432173726$. This computation is separate from the Lean certificate. It leaves both proposed values open.
