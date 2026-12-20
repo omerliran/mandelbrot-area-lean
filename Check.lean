@@ -12,6 +12,8 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumInventory
+import MandelbrotArea.RadialSumWeightedBandInventory
 import MandelbrotArea.RimReturnPlaneSeparatorScaleSparse
 import MandelbrotArea.RimReturnPlaneSeparatorBoth
 import MandelbrotArea.RimReturnPlaneSeparatorModulus
@@ -263,6 +265,13 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.Inventory.checks
+#check Periods.RadialSum.Inventory.correct
+#check Periods.RadialSum.Inventory.exact_card
+#check Periods.RadialSum.Inventory.block_card
+#check Periods.RadialSum.Inventory.total_count
+#check Periods.RadialSum.Weighted.Band.inventory_test
+#check Periods.RadialSum.Weighted.Band.inventory_candidates
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.first_disk
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.early_cluster
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.early_branch
@@ -2199,6 +2208,13 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.Inventory.checks
+#print axioms Periods.RadialSum.Inventory.correct
+#print axioms Periods.RadialSum.Inventory.exact_card
+#print axioms Periods.RadialSum.Inventory.block_card
+#print axioms Periods.RadialSum.Inventory.total_count
+#print axioms Periods.RadialSum.Weighted.Band.inventory_test
+#print axioms Periods.RadialSum.Weighted.Band.inventory_candidates
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.first_disk
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.early_cluster
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Duo.Revisit.Separator.WeakReturn.early_branch

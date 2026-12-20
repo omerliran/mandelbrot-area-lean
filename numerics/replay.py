@@ -78,6 +78,24 @@ EXTRA = [
         ("upper", "later", "tier", "finer", "third"),
         ("1e-19", "1e-18", "1", "32000"),
     ),
+    (
+        "grandchildren",
+        "offspring",
+        ("tier", "finer", "third", "sprouts", "nanosat"),
+        ("1e-18", "1", "1", "32000"),
+    ),
+    (
+        "ancestry",
+        "offspring",
+        ("add", "next", "beyond", "deep", "thin"),
+        ("1e-19", "1e-18", "1", "32000"),
+    ),
+    (
+        "meshbuds",
+        "offspring",
+        ("wide", "nano"),
+        ("1e-19", "1e-18", "1", "32000"),
+    ),
 ]
 
 
@@ -227,10 +245,16 @@ def extra(args, full):
         if tag == args.through:
             break
     combined = out / "periods.txt"
-    with combined.open("xb") as f:
+    merged = out / "before_inventory.txt" if args.through == "inventory" else combined
+    with merged.open("xb") as f:
         subprocess.run(
             [args.tools / "merge", *full, "--short", *short], stdout=f, check=True
         )
+    if args.through == "inventory":
+        from inventory import evaluate, replace_periods
+
+        table = evaluate(out / "inventory", args.tools, 21)
+        replace_periods(merged, table, combined)
     name, reps, count, dropped, t = combined.read_text().splitlines()[-1].split()
     if name != "total" or int(t) <= 0:
         raise ValueError("incomplete summary")
@@ -333,7 +357,9 @@ def main():
     )
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument(
-        "--through", choices=["base"] + [x[0] for x in BATCHES + EXTRA], default="add"
+        "--through",
+        choices=["base", "inventory"] + [x[0] for x in BATCHES + EXTRA],
+        default="add",
     )
     ap.add_argument(
         "--prepare-only",
@@ -354,7 +380,7 @@ def main():
             for path, linear in jobs
         ]
         outputs = [task.result() for task in tasks]
-    if args.through in {x[0] for x in EXTRA}:
+    if args.through == "inventory" or args.through in {x[0] for x in EXTRA}:
         extra(args, outputs)
         return
     total = Aggregate()

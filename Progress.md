@@ -26,7 +26,7 @@ two independent ways to recover the exact sum.
 
 [Moving preimages at expanding returns](Surgery.md#moving-preimages-at-expanding-returns). A strong revisit preserves a fixed fraction of the distance to earlier centers for any fixed number of further return intervals. Under uniform expansion, Lean constructs a nearby preimage of zero moving with bounded landing derivative. Neither result requires a parameter velocity bound. The intersection argument above uses these preimages.
 
-[Attracting area calculation](numerics/README.md). The search through `descendants` gives $|H|>1.50658954606529597096$ from 686,306,790 components. The integer checks run outside Lean. [The direct correction test](RadialSum.md#testing-the-class-four-modulo-eight-directly) leaves both candidates open.
+[Attracting area calculation](numerics/README.md). The search through `inventory` gives $|H|>1.50659001903568613052$ from 981,392,328 components. [Lean counts](MandelbrotArea/RadialSumInventory.lean) all 2,095,988 components through period 21. The area checks run outside Lean. [The direct correction test](RadialSum.md#testing-the-class-four-modulo-eight-directly) leaves both candidates open.
 
 [A single point of positive frequency](Surgery.md#a-single-point-of-positive-frequency). Lean removes the countable exceptional set in the two-disk test. One point of positive relative frequency per continuum with repeated visits now suffices under the same slow trials. General existence of the trials and the frequency condition remain open.
 

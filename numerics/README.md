@@ -2,8 +2,8 @@
 
 The largest run in this directory gives
 $$
- |H|\ge \frac{637447697268636695372584618014933341}{2^{120}}\pi
-     > 1.50658954606529597096978284 .
+ |H|\ge \frac{637447897385441481957402971036934800}{2^{120}}\pi
+     > 1.50659001903568613052677443 .
 $$
 Here $H$ is the union of all attracting components. Each such component
 lies in the Mandelbrot set. The computation uses C++ integer arithmetic
@@ -30,7 +30,7 @@ arithmetic certificates supplied by that study.
 curl -fSL 'https://sciencejournal.ai/api/v1/files/sha256:a32b291753008ff9ce7b52115422eaeb013465c1d52075a7030f369a601e170e' -o components.txt.gz
 mkdir -p bin
 c++ -O3 -std=c++20 jets.cpp -o bin/jets
-for source in satellites grid
+for source in satellites grid levels
 do
   c++ -O3 -std=c++20 -ffp-contract=fast "$source.cpp" -o "bin/$source"
 done
@@ -38,15 +38,15 @@ for source in check fast merge quadratic
 do
   c++ -O3 -std=c++20 "$source.cpp" -lgmpxx -lgmp -o "bin/$source"
 done
-python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through descendants
+python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through inventory
 python3 -B bands.py results/periods.txt
 ```
 
 Use local include and library paths for GMP when installed outside the
 compiler's search path. Each run needs an unused output directory.
-Allow at least 100 GB of free disk space for the longest run. Its search
+Allow at least 140 GB of free disk space for the longest run. Its search
 and verification can take many hours. The merge holds all proposals in
-memory before sorting by period. Use at least 32 GB of RAM for `descendants`.
+memory before sorting by period. Use at least 48 GB of RAM for `inventory`.
 `--through base` checks only the original seeds. `--prepare-only`
 generates the arbitrary-precision inputs and certifies nothing.
 All generation and verification after obtaining the input are offline.
@@ -70,20 +70,57 @@ All generation and verification after obtaining the input are offline.
 | `nano` | 582,885,811 | 1.50658938854170614457291764 |
 | `nanofull` | 584,493,919 | 1.50658941370170469407258200 |
 | `descendants` | 686,306,790 | 1.50658954606529597096978284 |
+| `grandchildren` | 687,276,720 | 1.50658955112966983328431211 |
+| `meshbuds` | 979,390,398 | 1.50659001833511308869715196 |
+| `inventory` | 981,392,328 | 1.50659001903568613052677443 |
 
-The last row retained 343,156,433 representatives and dropped 59,826,070
-overlapping or repeated proposals before reflection. The maximum
+The last row retained 490,751,954 representatives and dropped 95,448,039
+proposals, including the lists superseded by the inventory. The maximum
 period retained was 10,672. The last line of `periods.txt` contains the
 totals. Different floating-point implementations can give different
 proposals and change the exact last digits. Every run checks its own
 proposals. A smaller list still gives a lower bound.
+
+## Counting every center through period 21
+
+A shorter run checks just the first 21 periods. It uses the two
+compiled programs `levels` and `check` and Python's standard library,
+without any downloaded list of seeds.
+
+```sh
+python3 -B inventory.py early --tools bin
+```
+
+This run gives $|H|>1.50119407391034918441861478$ on its own.
+[Lean proves](../MandelbrotArea/RadialSumInventory.lean) the number of
+distinct components at each of those periods and a total of 2,095,988.
+If $N_p$ is the number at exact period $p$, then
+$\sum_{d\mid p}N_d=2^{p-1}$. [Inventory](inventory.py) computes this
+table independently and stops if its count for any period disagrees.
+
+[Levels](levels.cpp) follows $|f_c^p(0)|=6$ in the upper half-plane,
+using 16 steps and four starting guesses per turn in the image.
+See [Vigneron and Mihalache](https://arxiv.org/abs/2402.06083) for
+prior work on level lines and much larger enumerations. The tracing
+and Newton steps only generate proposals. The integer checker
+verifies the roots, their exact periods and the area lower bounds
+as below. In `--inventory` mode it labels each output row `Q192`
+and measures the area in units of $\pi/2^{192}$. [Aggregate](accumulate.py)
+checks disjointness including conjugates at spacing $2^{-80}$.
+The 1,101,745 input rows include duplicates and real centers.
+
+For each period the integer total is rounded down once to units of
+$\pi/2^{120}$. When extending a longer run, keep the complete count
+for that period and use the **larger** of its two lower bounds.
+This avoids adding a center a second time. All higher periods are
+copied unchanged. There is no completeness claim above period 21.
 
 ## Testing the two proposed attracting areas
 
 [The rational check](bands.py) groups the contributions by the
 highest power of two dividing each period. It uses the exact cardioid
 area in place of its lower bound. It checks the period totals against
-the summary row. Numerical inputs to Lean's [four-band test](../MandelbrotArea/RadialSumWeightedBandDescendants.lean)
+the summary row. Numerical inputs to Lean's [four-band test](../MandelbrotArea/RadialSumWeightedBandInventory.lean)
 are rounded **down** to 20 places. These four inputs remain explicit
 hypotheses in Lean.
 
@@ -125,7 +162,11 @@ centers. The `nanofull` stage computes longer prefixes for selected
 parents. The `descendants` stage generates 51,567,339 further proposals
 from five earlier satellite lists. Of these, 51,558,275 passed the
 short check and 9,064 passed the higher precision retry. These counts
-include repeats. All `--through` options operate cumulatively.
+include repeats. The next three stages apply the same search to
+other parent lists. The numbers of proposals, including repeats,
+were 6,840,930 in `grandchildren`, 107,528,790 in `ancestry` and
+67,746,025 in `meshbuds`. Respectively 546, 30,669 and 8,995
+proposals required a high precision retry. All `--through` options operate cumulatively.
 
 The [input reader](proposal.hpp) accepts finite subnormal coordinates.
 Even a coordinate rounded to zero must pass the same integer disk
@@ -176,7 +217,7 @@ $$
 $$
 The same updates at the earlier positive indices allow the next step.
 Only a completed prefix contributes, with each squared lower bound
-rounded down in units of $2^{-120}$.
+rounded down in units of $2^{-120}$ or $2^{-192}$ in inventory mode.
 
 ### A short calculation for the quadratic coefficient
 

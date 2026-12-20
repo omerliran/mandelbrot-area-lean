@@ -107,11 +107,11 @@ struct Orbit {
     if (f.hi() * L >= b.e * D[p].lo() || A[p].lo() <= 0 || Z[p].lo() > 0)
       throw Lost{};
   }
-  I lower(int K, int &used, bool linear) const {
+  I lower(int K, int &used, bool linear, int grid) const {
     if (K == 1 && linear) {
       used = 1;
       I b = A[p].hi() * D[p].hi();
-      return ((oneSq * oneSq) << 120) / (b * b);
+      return ((oneSq * oneSq) << grid) / (b * b);
     }
     vector<vector<Disc>> z(1), v(1);
     I r = 0;
@@ -142,7 +142,7 @@ struct Orbit {
         Disc g = (u - z[k][p]) / D[p];
         I b = g.lo();
         if (b > 0)
-          r += ((k * b * b) << 120) / oneSq;
+          r += ((k * b * b) << grid) / oneSq;
         used = k;
         if (k == K)
           break;
@@ -162,7 +162,8 @@ struct Orbit {
 
 int main(int argc, char **argv) {
   const bool linear = argc == 2 && std::string(argv[1]) == "--linear";
-  if (argc != 1 && !linear)
+  const bool inventory = argc == 2 && std::string(argv[1]) == "--inventory";
+  if (argc != 1 && !linear && !inventory)
     return 2;
   std::cin.tie(nullptr);
   std::ios::sync_with_stdio(false);
@@ -183,9 +184,12 @@ int main(int argc, char **argv) {
           m.y = -m.y;
         Orbit a(p, m, rad);
         int used = 0;
-        I r = a.lower(k, used, linear);
+        I r = a.lower(k, used, linear, inventory ? 192 : 120);
         if (used == 0 || r == 0)
           throw Lost{};
+        // Keep the fine-grid output incompatible with the ordinary merger.
+        if (inventory)
+          std::cout << "Q192 ";
         std::cout << p << " " << (m.x >> (bits - 80)) << " "
                   << (m.y >> (bits - 80)) << " " << r << " " << used << " "
                   << bits << "\n";

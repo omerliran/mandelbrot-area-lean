@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 29,669 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,790 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 29,676 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 5,792 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -2269,6 +2269,7 @@ These 29,669 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumInnerSlice](MandelbrotArea/RadialSumInnerSlice.lean) **`MandelbrotArea.Periods.RadialSum.TracePair.`** `Deform.velocity.eq_1` `Inner.block.eq_1` `Inner.expansion` `Inner.point_cont` `Inner.point_series` `Inner.power.eq_1` `Inner.uniform` `Inner.velocity_bound`
 * [RadialSumInnerTail](MandelbrotArea/RadialSumInnerTail.lean) **`MandelbrotArea.Periods.RadialSum.TracePair.Inner.`** `coefficient_bound` `control.eq_1` `shifted_tail` `vanish` `vanish_bound`
 * [RadialSumInvariance](MandelbrotArea/RadialSumInvariance.lean) **`MandelbrotArea.Periods.RadialSum.Stationary.`** `attracts` `disk_cycle` `return_pair`
+* [RadialSumInventory](MandelbrotArea/RadialSumInventory.lean) **`MandelbrotArea.Periods.RadialSum.Inventory.`** `block_card` `checks` `correct` `exact_card` `total_count`
 * [RadialSumJumpAxis](MandelbrotArea/RadialSumJumpAxis.lean) **`MandelbrotArea.Periods.RadialSum.TracePair.Jump.`** `exact_jump` `marked_base` `marked_cont` `marked_kernel` `marked_mean` `marked_moment` `marked_row` `marked_sum` `selected`
 * [RadialSumJumpBorel](MandelbrotArea/RadialSumJumpBorel.lean) **`MandelbrotArea.Periods.RadialSum.TracePair.Jump.`** `Probe.mul` `Probe.reflect` `factor_ne` `log_probe` `logarithm.eq_1` `on_pair` `on_slice` `reciprocal_probe`
 * [RadialSumJumpDifference](MandelbrotArea/RadialSumJumpDifference.lean) **`MandelbrotArea.Periods.RadialSum.TracePair.Jump.IsJump.`** `base` `kernel` `mean` `moment`
@@ -2611,6 +2612,7 @@ These 29,669 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumWeightedBandDescendants](MandelbrotArea/RadialSumWeightedBandDescendants.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.`** `descendant_candidates` `descendant_test`
 * [RadialSumWeightedBandDominance](MandelbrotArea/RadialSumWeightedBandDominance.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.Estimates.`** `dominates` `starting`
 * [RadialSumWeightedBandError](MandelbrotArea/RadialSumWeightedBandError.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.`** `exact_four` `floor_from_four` `four_error` `partialFour.eq_1`
+* [RadialSumWeightedBandInventory](MandelbrotArea/RadialSumWeightedBandInventory.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.`** `inventory_candidates` `inventory_test`
 * [RadialSumWeightedBandRows](MandelbrotArea/RadialSumWeightedBandRows.lean) **`MandelbrotArea.Periods.RadialSum.`** `Candidate.Grid.Blocks.Fast.fourth.eq_1` `Weighted.Band.Estimates.area` `Weighted.Band.Estimates.eight` `Weighted.Band.Estimates.fourth` `Weighted.Band.Estimates.odd` `Weighted.Band.Estimates.twice` `Weighted.Band.account` `Weighted.Band.certify`
 * [RadialSumWeightedBandSigns](MandelbrotArea/RadialSumWeightedBandSigns.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.Estimates.`** `low` `one` `three` `two`
 * [RadialSumWeightedBandSums](MandelbrotArea/RadialSumWeightedBandSums.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Band.`** `Estimates.outside` `complement` `divisible` `first_pair` `layer`
