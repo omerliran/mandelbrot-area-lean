@@ -110,6 +110,8 @@ EXTRA = [
         ("atoms", "grid", "mesh", "wide", "nano"),
         ("11", "1280", "8e-17", "14"),
     ),
+    ("halo", "satellites", ("atoms",), ("5e-20", "1e-19", "512", "48000")),
+    ("spray", "offspring", ("pico",), ("1e-19", "1", "1", "32000")),
 ]
 
 
@@ -260,9 +262,13 @@ def extra(args, full):
             break
     combined = out / "periods.txt"
     merged = out / "before_inventory.txt" if args.through == "inventory" else combined
+    options = ["--tight"] if args.tight else []
+    options.extend(["--batches", str(args.batches)])
     with merged.open("xb") as f:
         subprocess.run(
-            [args.tools / "merge", *full, "--short", *short], stdout=f, check=True
+            [args.tools / "merge", *options, *full, "--short", *short],
+            stdout=f,
+            check=True,
         )
     if args.through == "inventory":
         from inventory import evaluate, replace_periods
@@ -371,6 +377,12 @@ def main():
     )
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument(
+        "--tight", action="store_true", help="merge with individual disk bounds"
+    )
+    ap.add_argument(
+        "--batches", type=int, default=1, help="number of merge passes (1 to 128)"
+    )
+    ap.add_argument(
         "--through",
         choices=["base", "inventory"] + [x[0] for x in BATCHES + EXTRA],
         default="add",
@@ -382,6 +394,8 @@ def main():
     )
     args = ap.parse_args()
     args.tools = args.tools.resolve()
+    if not 1 <= args.batches <= 128:
+        ap.error("batches must be between 1 and 128")
     if args.workers < 1:
         ap.error("workers must be positive")
     jobs = prepare(args)

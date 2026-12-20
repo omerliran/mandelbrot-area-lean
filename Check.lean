@@ -12,6 +12,29 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryRootFloorDescent
+import MandelbrotArea.SurgeryRootFloorEndpoint
+import MandelbrotArea.SurgeryRootFloorPrices
+import MandelbrotArea.SurgeryRootFloorCompare
+import MandelbrotArea.SurgeryRootFloorPolynomial
+import MandelbrotArea.SurgeryRootFloorAnnularLift
+import MandelbrotArea.SurgeryRootFloorAnnularStep
+import MandelbrotArea.SurgeryRootFloorSpeedGap
+import MandelbrotArea.SurgeryRootFloorFirstLarge
+import MandelbrotArea.SurgeryRootFloorMass
+import MandelbrotArea.SurgeryRootFloorUniformTotal
+import MandelbrotArea.SurgeryRootFloorCircle
+import MandelbrotArea.SurgeryRootFloorSimultaneous
+import MandelbrotArea.SurgeryRootFloorActual
+import MandelbrotArea.SurgeryRootFloorDirection
+import MandelbrotArea.SurgeryRootFloorRetain
+import MandelbrotArea.SurgeryRootFloorVariation
+import MandelbrotArea.SurgeryRootFloorTwoBounds
+import MandelbrotArea.SurgeryRootFloorLinearStep
+import MandelbrotArea.SurgeryRootFloorAccumulated
+import MandelbrotArea.SurgeryRootFloorCancellation
+import MandelbrotArea.SurgeryRootFloorLogarithm
+import MandelbrotArea.RadialSumWeightedBandExpanded
 import MandelbrotArea.RimReturnPlaneSeparatorWanderingCoverage
 import MandelbrotArea.RimReturnPlaneSeparatorSparseCoverage
 import MandelbrotArea.RadialSumWeightedBandNearby
@@ -274,6 +297,44 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.RootFloor.descend
+#check Periods.Surgery.RootFloor.advance
+#check Periods.Surgery.RootFloor.endpoint
+#check Periods.Surgery.RootFloor.orbit_endpoint
+#check Periods.Surgery.RootFloor.transport
+#check Periods.Surgery.RootFloor.precritical
+#check Periods.Surgery.RootFloor.distance_compare
+#check Periods.Surgery.RootFloor.polynomial_compare
+#check Periods.Surgery.RootFloor.low_compare
+#check Periods.Surgery.RootFloor.branch_lift
+#check Periods.Surgery.RootFloor.branch_gap
+#check Periods.Surgery.RootFloor.branch_prefix
+#check Periods.Surgery.RootFloor.branch_factor
+#check Periods.Surgery.RootFloor.speed_gap
+#check Periods.Surgery.RootFloor.initial_control
+#check Periods.Surgery.RootFloor.first_large
+#check Periods.Surgery.RootFloor.parts
+#check Periods.Surgery.RootFloor.combine
+#check Periods.Surgery.RootFloor.uniform_total
+#check Periods.Surgery.RootFloor.separate_values
+#check Periods.Surgery.RootFloor.simultaneous
+#check Periods.Surgery.RootFloor.lift_weight
+#check Periods.Surgery.RootFloor.center_weight
+#check Periods.Surgery.RootFloor.weight_compare
+#check Periods.Surgery.RootFloor.direction
+#check Periods.Surgery.RootFloor.little
+#check Periods.Surgery.RootFloor.toward
+#check Periods.Surgery.RootFloor.retain
+#check Periods.Surgery.RootFloor.local_variation
+#check Periods.Surgery.RootFloor.partial_piece
+#check Periods.Surgery.RootFloor.two_bounds
+#check Periods.Surgery.RootFloor.linear_step
+#check Periods.Surgery.RootFloor.accumulated
+#check Periods.Surgery.RootFloor.cancellation
+#check Periods.Surgery.RootFloor.logarithmic_compare
+#check Periods.Surgery.RootFloor.noncancellation
+#check Periods.RadialSum.Weighted.Band.expanded_test
+#check Periods.RadialSum.Weighted.Band.expanded_candidates
 #check Periods.Renorm.Envelope.DiameterGrowth.span_bound
 #check Periods.Renorm.Envelope.DiameterGrowth.tangent
 #check Periods.Renorm.Envelope.DiameterGrowth.coarse
@@ -2373,6 +2434,44 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.RootFloor.descend
+#print axioms Periods.Surgery.RootFloor.advance
+#print axioms Periods.Surgery.RootFloor.endpoint
+#print axioms Periods.Surgery.RootFloor.orbit_endpoint
+#print axioms Periods.Surgery.RootFloor.transport
+#print axioms Periods.Surgery.RootFloor.precritical
+#print axioms Periods.Surgery.RootFloor.distance_compare
+#print axioms Periods.Surgery.RootFloor.polynomial_compare
+#print axioms Periods.Surgery.RootFloor.low_compare
+#print axioms Periods.Surgery.RootFloor.branch_lift
+#print axioms Periods.Surgery.RootFloor.branch_gap
+#print axioms Periods.Surgery.RootFloor.branch_prefix
+#print axioms Periods.Surgery.RootFloor.branch_factor
+#print axioms Periods.Surgery.RootFloor.speed_gap
+#print axioms Periods.Surgery.RootFloor.initial_control
+#print axioms Periods.Surgery.RootFloor.first_large
+#print axioms Periods.Surgery.RootFloor.parts
+#print axioms Periods.Surgery.RootFloor.combine
+#print axioms Periods.Surgery.RootFloor.uniform_total
+#print axioms Periods.Surgery.RootFloor.separate_values
+#print axioms Periods.Surgery.RootFloor.simultaneous
+#print axioms Periods.Surgery.RootFloor.lift_weight
+#print axioms Periods.Surgery.RootFloor.center_weight
+#print axioms Periods.Surgery.RootFloor.weight_compare
+#print axioms Periods.Surgery.RootFloor.direction
+#print axioms Periods.Surgery.RootFloor.little
+#print axioms Periods.Surgery.RootFloor.toward
+#print axioms Periods.Surgery.RootFloor.retain
+#print axioms Periods.Surgery.RootFloor.local_variation
+#print axioms Periods.Surgery.RootFloor.partial_piece
+#print axioms Periods.Surgery.RootFloor.two_bounds
+#print axioms Periods.Surgery.RootFloor.linear_step
+#print axioms Periods.Surgery.RootFloor.accumulated
+#print axioms Periods.Surgery.RootFloor.cancellation
+#print axioms Periods.Surgery.RootFloor.logarithmic_compare
+#print axioms Periods.Surgery.RootFloor.noncancellation
+#print axioms Periods.RadialSum.Weighted.Band.expanded_test
+#print axioms Periods.RadialSum.Weighted.Band.expanded_candidates
 #print axioms Periods.Renorm.Envelope.DiameterGrowth.span_bound
 #print axioms Periods.Renorm.Envelope.DiameterGrowth.tangent
 #print axioms Periods.Renorm.Envelope.DiameterGrowth.coarse

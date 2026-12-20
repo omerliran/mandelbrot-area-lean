@@ -5449,6 +5449,71 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Distance to centers and cancellation
+
+Fix any parameter $c$ outside the attracting locus $H$. Write
+$f(z)=z^2+c$, $P_i=f^i(c)$, $D_i=(f^i)'(c)$ **with its phase** and
+$$
+ W_n=\sum_{i=0}^n |D_i|^{-1},\qquad
+ \sigma_i=\sum_{j=0}^i D_j^{-1},\qquad S_n=\max_{i\le n}|\sigma_i|.
+$$
+Let $d_n$ be the distance from $c$ to the nearest center of period
+at most $n+1$. In the dynamical plane, set
+$\rho_n=\min\{|z-c|: f^j(z)=0,\ 0\le j\le n\}$.
+There is a universal constant $C$ such that **at every time**
+$$
+ (1+\log (W_n/S_n))\,\rho_n\le C W_n d_n .
+$$
+This [comparison](MandelbrotArea/SurgeryRootFloorLogarithm.lean) has
+no return, renormalization or coverage hypothesis. In fact, the
+[estimate with a free factor](MandelbrotArea/SurgeryRootFloorCancellation.lean)
+allows any $T>0$ with $S_n T e^T\le W_n$ in place of the logarithmic
+factor, with a change of constant.
+
+### Effect at a shielded return
+
+If $|P_n|^2\le B\rho_n$ and $W_n d_n\le L|P_n|^2$, then
+$|\sigma_i|\ge\eta(B,L)W_n$ for some $i\le n$, with $\eta(B,L)>0$.
+The second hypothesis is still needed. The conclusion concerns a
+partial sum, which could occur earlier than $n$. This leaves open
+whether such a sum produces a positive proportion of attracting
+parameters near every infinitely renormalizable parameter.
+
+### Why the inverse derivatives can be summed
+
+Work first on a disk of radius $R$ about $c$ whose fixed enlargement
+contains no preimage of zero at depths below $n$. The
+[sum at one point](MandelbrotArea/SurgeryRootFloorUniformTotal.lean)
+satisfies $\sum_{i=0}^n |(f^i)'(x)|^{-1}\le C W_n$ throughout this
+disk. The induction splits at the first large distortion. A branch
+then yields a [fresh annular gap](MandelbrotArea/SurgeryRootFloorAnnularStep.lean)
+and a derivative gain that pays for the remaining part of the sum.
+Applying Cauchy's integral formula to each inverse derivative on
+the common outer circle gives
+[positive bounds](MandelbrotArea/SurgeryRootFloorSimultaneous.lean)
+$b_i$ valid even at **different** points of the half disk, with
+$\sum_{i=0}^n b_i\le C W_n$.
+
+Take a nearby parameter $a$, put $d=|a-c|$ and start with $w_0=a$.
+Lifting a translation by $a-c$ through $f^i$ takes $w_{i-1}$ to
+$w_i$ with $f^i(w_i)=f_a^i(a)$. A lift costs at most $b_i d$ while
+the accumulated bound stays in the half disk. If $a$ is a center
+this produces a preimage of zero. This already gives
+[$\rho_n\le C W_n d_n$](MandelbrotArea/SurgeryRootFloorActual.lean).
+
+For the sharper bound, control both the distance moved and the
+[deviation from the linear step](MandelbrotArea/SurgeryRootFloorRetain.lean).
+Cauchy's derivative estimate gives the step error in terms of
+$b_i/R$ and the distance to $c$. The unweighted inverse derivative
+bound also applies with $C S_n$ because
+$D_i^{-1}=\sigma_i-\sigma_{i-1}$ for positive $i$.
+Thus the [accumulated error](MandelbrotArea/SurgeryRootFloorAccumulated.lean)
+in $w_i-c-\sigma_i(a-c)$ is bounded by
+$C S_n d(\exp(C d W_n/R)-1)$ when the resulting estimate
+stays within a quarter disk. Taking $a$ at distance $d_n$ and
+$R$ proportional to $W_n d_n/T$ proves the claim. Either the
+enlarged disk already has a preimage, or the lift supplies one.
+
 ## Diameter growth and wandering components
 
 Let $f(z)=z^2+c$, $P_i=f^i(c)$, $D_i=|(f^i)'(c)|$. Assume

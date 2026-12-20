@@ -2,8 +2,8 @@
 
 The largest run in this directory gives
 $$
- |H|\ge \frac{637448021430035104804937353678554477}{2^{120}}\pi
-     > 1.50659031221156361642845359 .
+ |H|\ge \frac{637448060816905208718472767865335653}{2^{120}}\pi
+     > 1.50659040530131357560125654 .
 $$
 Here $H$ is the union of all attracting components. Each such component
 lies in the Mandelbrot set. The computation uses C++ integer arithmetic
@@ -38,15 +38,17 @@ for source in check fast merge quadratic
 do
   c++ -O3 -std=c++20 "$source.cpp" -lgmpxx -lgmp -o "bin/$source"
 done
-python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through inventory
+python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through inventory --tight --batches 3
 python3 -B bands.py results/periods.txt
 ```
 
 Use local include and library paths for GMP when installed outside the
 compiler's search path. Each run needs an unused output directory.
-Allow at least 180 GB of free disk space for the longest run. Its search
-and verification can take many hours. The merge holds all proposals in
-memory before sorting by period. Use at least 48 GB of RAM for `inventory`.
+Allow at least 210 GB of free disk space for the longest run. Its search
+and verification can take many hours. With `--batches 3` the merge reads
+each input three times, sorting one residue class of periods per pass.
+Increasing the number of passes reduces peak memory. Without this option
+all proposals are held in memory together.
 `--through base` checks only the original seeds. `--prepare-only`
 generates the arbitrary-precision inputs and certifies nothing.
 All generation and verification after obtaining the input are offline.
@@ -75,11 +77,13 @@ All generation and verification after obtaining the input are offline.
 | `inner` | 1,069,449,404 | 1.50659007761821050368570817 |
 | `affiliates` | 1,127,431,531 | 1.50659010157182639216132971 |
 | `pico` | 1,219,960,451 | 1.50659031150891136014815279 |
-| `inventory` | 1,236,503,819 | 1.50659031221156361642845359 |
+| `spray` | 1,337,130,852 | 1.50659040459866131932095575 |
+| `inventory` | 1,353,674,220 | 1.50659040530131357560125654 |
 
-The last row retained 618,621,979 representatives and dropped 160,413,695
+Only the last two rows use `--tight`.
+The last row retained 677,207,431 representatives and dropped 213,630,225
 proposals, including the lists superseded by the inventory. The maximum
-period retained was 10,672. The last line of `periods.txt` contains the
+period retained was 10,944. The last line of `periods.txt` contains the
 totals. Different floating-point implementations can give different
 proposals and change the exact last digits. Every run checks its own
 proposals. A smaller list still gives a lower bound.
@@ -123,7 +127,7 @@ copied unchanged. There is no completeness claim above period 24.
 [The rational check](bands.py) groups the contributions by the
 highest power of two dividing each period. It uses the exact cardioid
 area in place of its lower bound. It checks the period totals against
-the summary row. Numerical inputs to Lean's [four-band test](../MandelbrotArea/RadialSumWeightedBandNearby.lean)
+the summary row. Numerical inputs to Lean's [four-band test](../MandelbrotArea/RadialSumWeightedBandExpanded.lean)
 are rounded **down** to 20 places. These four inputs remain explicit
 hypotheses in Lean.
 
@@ -175,7 +179,10 @@ respectively. The 43,856,392 and 1,413,618 proposals required 3,660
 and 46 retries. The `affiliates` stage applies the same size range to
 seven earlier satellite lists, giving 83,608,382 proposals with 7,937
 retries. The `pico` stage searches a finer mesh in four residue classes,
-with 56,298,179 proposals and 15,406 retries. Every retry passed.
+with 56,298,179 proposals and 15,406 retries. The `halo` stage checks
+53,496,490 satellite proposals from the original parents, including
+30,404 retries. The `spray` stage checks 58,305,492 from the `pico`
+parents, including 8,445 retries. Every retry passed.
 All `--through` options operate cumulatively.
 
 The [input reader](proposal.hpp) accepts finite subnormal coordinates.
@@ -303,7 +310,18 @@ in the denominator. The added area term in units of $\pi$ is $2|b_2|^2$.
   among reflections. For runs through `fill` the
   [Python accumulator](accumulate.py) instead uses a finer grid
   of spacing $2^{-80}$ and checks both orientations explicitly.
-  Both procedures can discard some valid contributions.
+  All methods can discard some valid contributions.
+* In `--tight` mode the merge floors each midpoint to a grid of
+  spacing $2^{-50}$. For a short row of disk radius $2^{-k}$ use
+  a closed square of half side $r=1+2^{50-\min(k,50)}$ in these
+  units. For a full row take $r=2$ to include the earlier rounding
+  to $2^{-80}$ and the disk radius $2^{-108}$. Compare all pairs
+  of intersecting squares at the same period. Retain a row only
+  if it wins every comparison by larger area, then smaller radius,
+  then earlier position in sorted order. Thus two retained squares
+  are disjoint. Count a reflection only if $y>r$. For different rows
+  reflection preserves separation since $y_1+y_2\ge |y_1-y_2|$.
+  Changing the number of merge passes preserves the comparisons.
 * The final integer sum is multiplied by a rational lower bound on
   $\pi/2^{120}$. The lower bound uses Machin's identity with 38
   terms for $\arctan(1/5)$ and 13 terms for $\arctan(1/239)$,
