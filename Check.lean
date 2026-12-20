@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneOrderedCritical
 import MandelbrotArea.RimReturnPlaneOrderedCoverage
 import MandelbrotArea.PassageTest
 import MandelbrotArea.RimReturnPlaneContinuationDensity
@@ -247,6 +248,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.prefix_floor
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trial_focus
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trial_obstruction
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trial_lifts
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trial_continuum
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trial_trails
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trial_coverage
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.stop_root
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trail.stop
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.transfer_visit
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.many.actual_count
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.actual_trails
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.block_cap
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.narrow
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.retrace_of_cap
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.actual_repetition
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.critical_coverage
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.packing
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.independent
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.sufficient
@@ -1896,6 +1914,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.prefix_floor
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trial_focus
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trial_obstruction
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trial_lifts
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trial_continuum
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trial_trails
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trial_coverage
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.stop_root
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.trail.stop
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.transfer_visit
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.many.actual_count
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.actual_trails
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.block_cap
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.narrow
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.retrace_of_cap
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.actual_repetition
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.critical_coverage
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.packing
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.independent
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.sufficient

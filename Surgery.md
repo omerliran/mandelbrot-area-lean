@@ -5449,6 +5449,78 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Coverage by testing only the critical orbit
+
+Fix $f(z)=z^2+c$, $P_j=f^j(c)$, $D_j=(f^j)'(c)$ and $u=P_k$.
+Assume `InfiniteReturns c` and arbitrarily accurate
+[trials](MandelbrotArea/RimReturnPlaneFlightPass.lean) along one
+ultrafilter, with fixed $B,T,R,N$. These require shielding and
+$|u|\to0$, a collision in a bounded disk with at most $N$ visits
+through the second index, and the slow relative velocity test in
+[the earlier criterion](#coverage-from-local-visit-counts-and-inverse-returns).
+There is no time margin or designated strong visit. Let $D$ exclude
+zero and the limiting positions $P_j/u$ for $j\le k$.
+
+[Ordered.critical_coverage](MandelbrotArea/RimReturnPlaneOrderedCritical.lean)
+proves `Ample c` under the following additional test on **just the
+critical orbit**. In each nondegenerate compact connected subset of
+$D$, find one $x$ and $d>0$ with this property. For every $a>0$,
+there are $\varepsilon>0$ and $L\in\mathbb N$ such that frequently
+there are **no** indices $i,j$ satisfying all of
+$$
+\begin{gathered}
+ i+L(k+1)<j,\qquad P_i,P_j\in\overline B(ux,d|u|),\\
+ |P_i-P_j|<\varepsilon|u|,\qquad |D_i-D_j|<\varepsilon|D_i|,\\
+ |P_\ell|\ge a|u|\qquad (i\le\ell<j).
+\end{gathered}
+$$
+The derivative comparison includes the complex argument. Since
+$D_i\ne0$ it says $|(f^{j-i})'(P_i)-1|<\varepsilon$.
+The exclusion only concerns arbitrarily long gaps inside a single
+excursion away from zero. Whether the test and the trials follow
+from infinite renormalizability remains open.
+
+### Proof of the reduction
+
+1. [A lower bound using only earlier visits](MandelbrotArea/RimReturnPlaneOrderedPrefix.lean)
+   applies to any shielded prefix. If $|P_i/u|\le T$ and at most
+   $J$ visits through $i$ lie within $R$ of $P_i/u$, then on a smaller
+   fixed disk all visits through $k$ have $|D_{\ell+1}|\ge\eta>0$
+   and their number is bounded. Induct on $J$. A much closer earlier
+   visit reduces $J$ on a smaller disk about that visit. In its absence,
+   the first-visit estimate applies directly. This works even at $i=k$.
+   [Selecting a focus](MandelbrotArea/RimReturnPlaneOrderedFocus.lean)
+   and [the barrier argument](MandelbrotArea/RimReturnPlaneOrderedBarrier.lean)
+   now give the [inverse test](MandelbrotArea/RimReturnPlaneOrderedUnrestrictedTime.lean)
+   and [derivative band criterion](MandelbrotArea/RimReturnPlaneOrderedTrials.lean)
+   for ordinary trials.
+2. If coverage fails, the band argument gives a failed inverse on
+   $B(y,r)$ with arbitrarily many selected suffixes. Each has an
+   inverse $g$ on $B(y,250r)$ and $1/4<|g'(y)|<24$. Here $r$ is a
+   physical radius that may be arbitrarily small. Start with the
+   longest selected suffix and [extend one step at a time](MandelbrotArea/RimReturnPlaneOrderedContact.lean)
+   on $B(y,r)$. If the image misses $c$, an analytic square root gives
+   the next step. Some last inverse $G$ of length $m$ must therefore
+   attain $c$. Its argument is exactly $P_m\in B(y,r)$.
+3. By [uniqueness](MandelbrotArea/RimReturnPlaneOrderedCommon.lean)
+   each selected inverse of length $q$ sends **this same** $P_m$
+   to $P_{m-q}$. Distortion in [both directions](MandelbrotArea/RimReturnPlaneOrderedTransfer.lean)
+   gives $|D_m|/8<|D_{m-q}|<48|D_m|$. Moving the target to $P_m$
+   costs at most a factor two in clearance, simultaneously along each
+   suffix. [Distinct times](MandelbrotArea/RimReturnPlaneOrderedActual.lean)
+   stay distinct. Thus the [large counts](MandelbrotArea/RimReturnPlaneOrderedExcursions.lean)
+   occur on one excursion of the critical orbit.
+4. At a clear point, [the count in each translated block](MandelbrotArea/RimReturnPlaneOrderedBlocks.lean)
+   of $k+1$ steps in a smaller disk is bounded independently of the
+   block's starting time. The prefix omits a larger disk and shielding
+   excludes near identity there for all durations at most $k$.
+   Select a large sublist, first by the
+   [complex ratio](MandelbrotArea/RimReturnPlaneOrderedNarrow.lean)
+   $D_i/D_m$, then by [position](MandelbrotArea/RimReturnPlaneOrderedRetrace.lean)
+   $P_i/u$. The [block bound](MandelbrotArea/RimReturnPlaneOrderedSpan.lean)
+   forces the required gap. The clearance is fixed before the accuracy
+   and the number of blocks.
+
 ## Coverage from visits in a derivative band
 
 Write $f(z)=z^2+c$, $P_i=f^i(c)$ and $u=P_k$. Assume

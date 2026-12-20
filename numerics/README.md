@@ -1,0 +1,178 @@
+# Lower bounds for the area of the attracting components
+
+The largest run in this directory gives
+$$
+ |H|\ge \frac{637441255757829305639743781368771574}{2^{120}}\pi
+     > 1.50657432173726896080618981 .
+$$
+Here $H$ is the union of all attracting components. Each such component
+lies in the Mandelbrot set. The computation uses C++ integer arithmetic
+and Python, outside the Lean kernel. For the separate formal lower bound
+see [the Lean certificate](../MandelbrotArea/RadialSumWeightedBandVerified.lean).
+There is no upper bound on the contributions left out. Both proposed
+[radial sums](../RadialSum.md) remain possible.
+
+## Replay
+
+Use a C++20 compiler with 64-bit `long`, signed and unsigned 128-bit
+integers, GMP with its C++ interface, and Python 3. The `fill` stage
+and all longer runs use NumPy and SciPy. The optional independent sample
+test uses python-flint. The reference run used Apple Clang 21 on arm64,
+NumPy 2.5.5, SciPy 1.18.1 and python-flint 0.9.0.
+
+From this directory, obtain the compressed `data/components.txt.gz`
+from the [original ScienceJournal study](https://sciencejournal.ai/studies/sha256:273f8c3d75de1377c17f8861b884972d8e223531df0288abebaa305ea2cb245e).
+The [replay driver](replay.py) checks the digest. Its input is a
+list of starting guesses only. It never uses area bounds or
+arithmetic certificates supplied by that study.
+
+```sh
+curl -fSL 'https://sciencejournal.ai/api/v1/files/sha256:a32b291753008ff9ce7b52115422eaeb013465c1d52075a7030f369a601e170e' -o components.txt.gz
+mkdir -p bin
+c++ -O3 -std=c++20 jets.cpp -o bin/jets
+for source in satellites grid
+do
+  c++ -O3 -std=c++20 -ffp-contract=fast "$source.cpp" -o "bin/$source"
+done
+for source in check fast merge
+do
+  c++ -O3 -std=c++20 "$source.cpp" -lgmpxx -lgmp -o "bin/$source"
+done
+python3 -B replay.py components.txt.gz results --tools bin --workers 4 --through grid
+```
+
+Use local include and library paths for GMP when installed outside the
+compiler's search path. Each run needs an unused output directory.
+Allow hours of CPU time and several GB of disk space for the long runs.
+`--through base` checks only the original seeds. `--prepare-only`
+generates the arbitrary-precision inputs and certifies nothing.
+All generation and verification after obtaining the input are offline.
+
+| Last stage | Distinct components | Strict lower bound rounded down |
+| --- | ---: | ---: |
+| `base` | 1,234,827 | 1.50652139832911608700981591 |
+| `add` | 2,349,137 | 1.50654256272797791067373086 |
+| `next` | 6,221,945 | 1.50655520283036642744621266 |
+| `fill` | 6,388,383 | 1.50655615992041257685562597 |
+| `deep` | 50,542,969 | 1.50656634395089838376095587 |
+| `grid` | 54,307,341 | 1.50657432173726896080618981 |
+
+The last row retained 27,154,192 representatives and dropped 25,770
+overlapping or repeated proposals before reflection. The maximum
+period retained was 3,762. The last line of `periods.txt` contains the
+totals. Different floating-point implementations can give different
+proposals and change the exact last digits. Every run checks its own
+proposals. A smaller list still gives a lower bound.
+
+## Separating search and verification
+
+[Jets](jets.cpp) estimates Taylor coefficients and allocates effort.
+[Satellites](satellites.cpp) uses a multiplier on the parent boundary
+to predict a child, then uses Newton iteration to find a seed.
+The order and size filters in `replay.py` only affect discovery.
+[Grid](grid.cpp) refines a mesh where the orbit is sensitive to the
+parameter and tries Newton steps near new minima of the absolute
+critical orbit. The grid is adaptive and makes no completeness claim.
+
+The two checkers independently start from dyadic coordinates.
+Write $f_c(z)=z^2+c$, $Z_j(c)=f_c^j(0)$, $D_j=Z'_j(c)$ and
+$A_j=(f_c^j)''(0)$, with the last derivative in the initial point.
+For $j\ge1$ the recurrences are
+$$
+ Z_1=c,\quad D_1=1,\quad A_1=2,\quad
+ D_{j+1}=2Z_jD_j+1,\quad A_{j+1}=2Z_jA_j.
+$$
+Take a closed disk of parameters with center $m$ and radius $r$.
+Enclose $Z_p(m)$ in modulus by $b$ and $D_p$ on the disk by a
+disk of center $d$ and radius $e$. The test $b<r(|d|-e)$
+makes $c\mapsto c-Z_p(c)/d$ a contraction of that closed disk
+into itself. Its unique fixed point is a superattracting center.
+All $Z_j$ for $1\le j<p$ are bounded away from zero on the disk,
+so the period is exact.
+
+## Area of each component
+
+Use the [unique center and multiplier chart](../MandelbrotArea/Uniformization.lean)
+of an attracting component $U$. For the inverse multiplier
+$g(t)=\sum b_k t^k$, the
+[image identity](../MandelbrotArea/MultiplierAccess.lean) and the
+[area formula](../MandelbrotArea/DirichletGrowth.lean) give
+$$
+ |U| = \pi\sum_{k\ge1} k|b_k|^2.
+$$
+The first term alone gives $\pi/|A_pD_p|^2$ at the center.
+For the higher terms, let $u(t)$ be the periodic point through zero.
+Compute $z_j=f_{g(t)}^j(u(t))$ and $v_j=(f_{g(t)}^j)'(u(t))$.
+They satisfy $z_{j+1}=z_j^2+g$, $v_{j+1}=2z_jv_j$, $z_0=u$, $v_0=1$,
+$z_p=u$ and $v_p=t$. In degree $k$ first put $u_k=b_k=0$ and
+compute the resulting coefficients $x=[t^k]z_p$ and $y=[t^k]v_p$.
+Replacing these zeros adds $D_p b_k$ and $A_p u_k$ respectively.
+Indeed the derivative in the initial point of $z_p$ vanishes at
+the center, and $v_p$ vanishes identically for initial point zero.
+Hence
+$$
+ u_k=(\mathbf1_{k=1}-y)/A_p,\qquad b_k=(u_k-x)/D_p .
+$$
+The same updates at the earlier positive indices allow the next step.
+Only a completed prefix contributes, with each squared lower bound
+rounded down in units of $2^{-120}$.
+
+### Integer arithmetic
+
+* [Check](check.cpp) uses complex disks in integer units $1/L$ with
+  $L=2^b$ and $b\in\{192,320,512\}$. The parameter radius is $2^{-108}$.
+  Norm bounds use integer square roots. For a product the radius before
+  rounding is bounded by $|x|r_y+|y|r_x+r_x r_y$ in physical units.
+  Division requires a positive lower modulus for the denominator.
+  The quotient displacement bound uses the midpoint quotient scaled
+  up by two integer units to cover truncation. Three added units
+  cover flooring the radius and truncating the two midpoint coordinates.
+  The initial Newton iteration only chooses the center of the disk.
+* [Fast](fast.cpp) checks the first coefficient using 60 fractional
+  bits for the orbit and 32 for the two derivatives. The orbit over
+  the disk and at the midpoint uses one common midpoint with two
+  different error radii. At each step their errors update by
+  $(2|z|+e_z)e_z+r$ and $(2|z|+e_0)e_0$ plus rounding. The
+  derivative error updates by $2((|z|+e_z)e_D+e_z|D|)$ plus rounding.
+  The bound for $|A|$ is multiplied by $2(|z|+e_z)$, rounded up.
+  A floating square root proposes an integer upper norm which is
+  checked by exact squaring. The strict contraction test uses the
+  floor of the required threshold plus one, squared.
+  Coordinates, radii and the second-derivative bound are below
+  $2^{61}$ at the start of each step. Accepted upper norms are below
+  $2^{62}$. The sums forming $2|z|+e_z$ stay below $2^{64}$,
+  and the products and sums before the shifts fit in 128 bits.
+  Larger values or an inconclusive test send the row to `check --linear`.
+  If $d,a$ are the integer upper bounds on the final derivatives,
+  the contribution is $\lfloor 2^{248}/(da)^2\rfloor$.
+* [Merge](merge.cpp) groups by exact period and floors each
+  midpoint coordinate to a grid of spacing $2^{-34}$. Each verified
+  center lies in the rectangle $[x-1,x+2]\times[y-1,y+2]$ in grid
+  units, since the disk radius is at most $2^{-35}$. Accept two
+  rows only if one coordinate differs by at least four units.
+  For $y\ge4$, the reflected rectangle is strictly below every
+  retained nonnegative-side rectangle. The same separation holds
+  among reflections. For runs through `fill` the
+  [Python accumulator](accumulate.py) instead uses a finer grid
+  of spacing $2^{-80}$ and checks both orientations explicitly.
+  Both procedures can discard some valid contributions.
+* The final integer sum is multiplied by a rational lower bound on
+  $\pi/2^{120}$. The lower bound uses Machin's identity with 38
+  terms for $\arctan(1/5)$ and 13 terms for $\arctan(1/239)$,
+  taking account of the minus sign. The displayed decimals round down.
+
+### Independent spot checks
+
+[Cross](cross.py) takes six-column output rows of `check`.
+It uses complex balls in FLINT, a fresh contraction test,
+fixed-point iteration in the parameter series and reversion of the
+multiplier series. For example, after replay run
+
+```sh
+head -n 20 results/base0.out | python3 -B cross.py
+```
+
+This verifies the sampled contributions by a different algorithm.
+It does not check disjointness. The reference run checked 512 such
+rows and compared 607,153 short-integer rows to the corresponding
+GMP bounds. In those comparisons the short checker was conservative.

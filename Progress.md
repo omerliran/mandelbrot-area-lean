@@ -6,6 +6,10 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Coverage by testing only the critical orbit](Surgery.md#coverage-by-testing-only-the-critical-orbit). Given arbitrarily fine slow trials, failure would force the critical orbit to repeat both position and complex derivative to arbitrary relative accuracy after arbitrarily many blocks, with no intervening close approach to zero. This removes the time margin and tests on other orbits. The trials and exclusion of those long repetitions remain open.
+
+[Computer-assisted lower bound](numerics/README.md). Integer disk arithmetic and disjointness checks on 54,307,341 attracting components give $|H|>1.50657432173726$. This computation is separate from the Lean certificate. It leaves both proposed values open.
+
 [Coverage from visits in a derivative band](Surgery.md#coverage-from-visits-in-a-derivative-band). With interior trials, it suffices to bound the number of earlier visits whose remaining derivative lies between $1/24$ and $4$, at one point per nontrivial continuum. A separate inverse theorem for shielded families uses only past visits and holds outside a countable set.
 
 [A lower bound on finite coefficient blocks](Research.md#the-contact-at-minus-three-quarters). Every doubling progression of exponents starting at 16 or above has infinitely many blocks with mass greater than $1/(10^6 k^3)$. The third logarithmic moment diverges. The resulting area test still admits both proposed values for the attracting area.
