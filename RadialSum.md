@@ -1,11 +1,12 @@
-# The unweighted radial sum from polynomial roots
+# The unweighted radial sum from polynomials
 
 Let $A_p$ be the area of the attracting components of exact period $p$.
 Write $H$ for their union over all $p$ and $R(w)$ for the scaled radial
 limit of [Towers](Towers.md). The target is
 $\sum_{|w|=1}R(w)=-2|H|$.
 
-**Status.** Lean verifies a cancellation law, an explicit formula at every
+**Status.** The two fixed circles below give an integral limit for the entire sum.
+Lean also verifies a cancellation law, an explicit formula at every
 prime period, and a limit recovering the full sum from the distinct zeros
 of two integer polynomials at each step. The same statistics give an
 exact supremum. A separate formula samples only multipliers of
@@ -16,6 +17,106 @@ evaluation of the full sum in classical constants. No coverage assumption
 or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
+
+## Two fixed circles for all iterates
+
+Let $f_c(z)=z^2+c$. For $n>0$ form the polynomial
+$
+ D_n(w,c)=\operatorname{Res}_z\!\left(f_c^n(z)-z,\ w-(f_c^n)'(z)\right).
+$
+Here the superscript denotes iteration. Write $m_r$ for the average
+over $w=r e^{i\theta}$ with $0\le\theta\le 2\pi$. Set
+$
+ B_n(c)=(m_1-m_{e^{-1}})\log|D_n(w,c)|,\qquad
+ d_N(c)=\frac1N\sum_{n=1}^N B_n(c).
+$
+Both radii are fixed. The Lean namespace in this section is `LogDisk`.
+The [integral limit](MandelbrotArea/RadialSumLogDiskIntegral.lean)
+and [endpoint identities](MandelbrotArea/RadialSumLogDiskValue.lean) give
+$
+ \boxed{|H|=\lim_{N\to\infty}\int_{\mathbb C}d_N(c)\,dA(c)
+ =\sup_{N\ge1}\int_{\mathbb C}d_N(c)\,dA(c)
+ =-\tfrac12\sum_{|w|=1}R(w).}
+$
+This uses only the universal resultant, logarithms and integrals at
+each finite cutoff. It still involves a limit. The same supremum
+is the limit of $2L(x)-4L(x^2)$ as $x\to1^-$.
+Its difference from $|M|$ in the order $|M|-|H|$ is exactly $|E|$.
+
+**Why it works.** The [product](MandelbrotArea/RadialSumLogDiskDeterminant.lean)
+runs over fixed points of $f_c^n$ with algebraic multiplicities.
+[Jensen's formula](MandelbrotArea/RadialSumLogDiskJensen.lean)
+assigns a point with multiplier of modulus $x$ the weight
+$
+ b(x)=\log\max(1,x)-\log\max(e^{-1},x).
+$
+This lies in $[0,1]$, vanishes for $x\ge1$ and equals one for
+$x\le e^{-1}$. All roots with $x<1$ are
+[simple](MandelbrotArea/RadialSumLogDiskContrast.lean).
+Multiple roots and neutral cycles therefore require no exclusion of
+parameters.
+
+At $c\in H_p$ let $\lambda$ denote the multiplier of the attracting
+cycle of least period $p$. [The exact result](MandelbrotArea/RadialSumLogDiskCycle.lean) is
+$
+ B_n(c)=
+ \begin{cases}
+ p\,b(|\lambda|^k)&n=pk,\\
+ 0&p\nmid n.
+ \end{cases}
+$
+Outside $H$ every term vanishes. On $H_p$ the [finite mean](MandelbrotArea/RadialSumLogDiskMean.lean)
+lies between zero and $p\lfloor N/p\rfloor/N\le1$. For each such $c$
+there is a fixed $C(c)\ge0$ such that [eventually](MandelbrotArea/RadialSumLogDiskIndicator.lean)
+$
+ d_N(c)=\frac{p\lfloor N/p\rfloor-C(c)}{N}.
+$
+Indeed $b(|\lambda|^k)=1$ for all sufficiently large $k$.
+Thus $0\le d_N\le\mathbf 1_H$ and $d_N\to\mathbf 1_H$ at every
+parameter. Measurability follows from the joint polynomial and the
+angular integral. Domination gives the formula without a uniform
+bound on the onset of the displayed identity.
+
+### The parameter polynomial and its endpoint derivative
+
+There is a second expression that uses power sums with rational
+coefficients. For a finite set $I$ of positive periods define
+$Q_I(w,c)$ by [Newton reconstruction](MandelbrotArea/RadialSumLogDiskCollect.lean).
+Its degree is $\sum_{p\in I}N_p$, with $N_p$ the degree of the
+exact center polynomial, and its $j$th power sum is
+$\sum_{p\in I}\sum_{k=0}^{\lfloor2j/p\rfloor}t_{pjk}w^k$,
+where the [trace coefficients](MandelbrotArea/RadialSumMovingPower.lean)
+are rational. For $|w|\le1$ it equals
+$\prod_{p\in I}\prod_{U:\,p_U=p}(c-g_U(w))$.
+For a polynomial $P$ of the parameter define
+$
+ V(P)=\int_0^4 2m_{\sqrt t}\log|P|\,dt,\qquad
+ J_I(s)=m_{\sqrt s}\left[V(Q_I(w,\cdot))\right]-V(Q_I(0,\cdot)).
+$
+The first average is in the parameter, the second in the multiplier.
+For a monic polynomial with roots $z_j$ in $|z|\le2$, the [radial
+integral](MandelbrotArea/RadialSumLogDiskPotential.lean) gives
+[$V(P)=\sum_j(4\log4-4+|z_j|^2)$](MandelbrotArea/RadialSumLogDiskRoots.lean).
+It allows zeros at the origin and repeated roots.
+
+Write $g_U(w)=\sum_{j\ge0}b_{U,j}w^j$.
+[Parseval](MandelbrotArea/RadialSumLogDiskParseval.lean) and
+[finite additivity](MandelbrotArea/RadialSumLogDiskLevels.lean) give
+$
+ J_I(s)=\sum_{p\in I}\sum_{U:\,p_U=p}\sum_{j\ge1}|b_{U,j}|^2s^j
+ \quad (0\le s\le1).
+$
+The majorant $\sum_{U,j\ge1}j|b_{U,j}|^2=|H|/\pi$
+[is summable](MandelbrotArea/RadialSumLogDiskMass.lean). In particular
+the infinite sum has [left derivative](MandelbrotArea/RadialSumLogDiskEndpoint.lean)
+$|H|/\pi$ at one. Moreover, for any finite sets $I$ eventually
+containing each period and $s\to1^-$ at any relative speed,
+[Lean proves](MandelbrotArea/RadialSumLogDiskJoint.lean)
+$
+ \pi\,\frac{J_I(1)-J_I(s)}{1-s}\longrightarrow |H|.
+$
+The proof uses $(1-s^j)/(1-s)\le j$. Neither formula establishes
+coverage or a finite evaluation in classical constants.
 
 ## Closed evaluation of the affine contribution at every depth
 

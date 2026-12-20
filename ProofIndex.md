@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 30,384 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,095 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 30,475 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,113 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -2335,6 +2335,24 @@ These 30,384 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumLogCubicValue](MandelbrotArea/RadialSumLogCubicValue.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Cubic.`** `area` `chart_losses` `even_second` `odd_sum` `residual_nonneg` `residual_sum` `unweighted` `value.eq_1` `value_pos` `value_sum`
 * [RadialSumLogDilog](MandelbrotArea/RadialSumLogDilog.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.`** `dilog_sum` `even_dilog` `mass.eq_1` `masses` `projected` `term.eq_1`
 * [RadialSumLogDisk](MandelbrotArea/RadialSumLogDisk.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.`** `chart_ne` `disk_constraint` `not_cardioid` `theta.eq_1` `theta_bound`
+* [RadialSumLogDiskCollect](MandelbrotArea/RadialSumLogDiskCollect.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `degree.eq_1` `degree_eq` `disjoint` `family.eq_1` `parameter.eq_1` `parameter_eq` `parameter_moment` `powers_eq`
+* [RadialSumLogDiskContrast](MandelbrotArea/RadialSumLogDiskContrast.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `clip.eq_1` `clip_inside` `clip_outside` `clip_range` `contrast.eq_1` `contrast_sum` `inner_lt` `simple_sinks` `sinks.eq_1` `sinks_iff`
+* [RadialSumLogDiskCycle](MandelbrotArea/RadialSumLogDiskCycle.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `absent` `multiple` `off_layer` `sinks_orbit`
+* [RadialSumLogDiskDeterminant](MandelbrotArea/RadialSumLogDiskDeterminant.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `equation_product` `eval_multiplier` `inner_product` `map_iterate`
+* [RadialSumLogDiskEndpoint](MandelbrotArea/RadialSumLogDiskEndpoint.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `attracting_area` `endpoint` `radial_sum`
+* [RadialSumLogDiskFiber](MandelbrotArea/RadialSumLogDiskFiber.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `bound_period` `limit_period` `secant_period` `summed_periods`
+* [RadialSumLogDiskIndicator](MandelbrotArea/RadialSumLogDiskIndicator.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `exact_tail` `indicator` `layer_limit` `vanishes`
+* [RadialSumLogDiskIntegral](MandelbrotArea/RadialSumLogDiskIntegral.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `area_limit` `density_integrable` `dominated` `finite_lower` `integrable_majorant` `measurable_density` `measured` `measured_mean`
+* [RadialSumLogDiskJensen](MandelbrotArea/RadialSumLogDiskJensen.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `circle.eq_1` `circle_value` `jensen_list`
+* [RadialSumLogDiskJoint](MandelbrotArea/RadialSumLogDiskJoint.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `array` `joint`
+* [RadialSumLogDiskLevels](MandelbrotArea/RadialSumLogDiskLevels.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `collected` `finite_change` `finite_slope`
+* [RadialSumLogDiskMass](MandelbrotArea/RadialSumLogDiskMass.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `mass.eq_1` `response_total` `secant.eq_1` `secant_norm` `secant_sum` `sum_mass`
+* [RadialSumLogDiskMean](MandelbrotArea/RadialSumLogDiskMean.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `bounded` `comparison` `density.eq_1` `eventually_ideal` `ideal.eq_1` `ideal_mean`
+* [RadialSumLogDiskParseval](MandelbrotArea/RadialSumLogDiskParseval.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `analytic` `chart_series` `coefficient_eq` `inside` `mean_integrable` `mean_square`
+* [RadialSumLogDiskPotential](MandelbrotArea/RadialSumLogDiskPotential.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `offset.eq_1` `radial_log` `weight_integrable`
+* [RadialSumLogDiskResponse](MandelbrotArea/RadialSumLogDiskResponse.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `change.eq_1` `first_moment` `level` `moment` `response` `row.eq_1` `row_nonneg`
+* [RadialSumLogDiskRoots](MandelbrotArea/RadialSumLogDiskRoots.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `circle_product` `circular_log` `polynomial` `potential.eq_1`
+* [RadialSumLogDiskValue](MandelbrotArea/RadialSumLogDiskValue.lean) **`MandelbrotArea.Periods.RadialSum.LogDisk.`** `exact_gap` `value_area` `value_derivative` `value_full` `value_lambert` `value_radial`
 * [RadialSumLogDouble](MandelbrotArea/RadialSumLogDouble.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.`** `doubleRate.eq_1` `double_limit` `double_sum` `pole.eq_1` `pole_analytic` `pole_difference` `sum_double` `test_equality` `weighted_pole`
 * [RadialSumLogFirst](MandelbrotArea/RadialSumLogFirst.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.`** `factor.eq_1` `factor_step` `factor_tends` `first_error` `first_expansion` `punctured_le` `punctured_ne`
 * [RadialSumLogGapBinary](MandelbrotArea/RadialSumLogGapBinary.lean) **`MandelbrotArea.Periods.RadialSum.LogMean.Gap.`** `bits.eq_1` `full_binary` `gap` `modulus_pos` `rotate` `rotated.eq_1` `rotated_eq` `rotations` `turn_total`

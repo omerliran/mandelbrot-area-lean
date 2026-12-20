@@ -12,6 +12,24 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumLogDiskPotential
+import MandelbrotArea.RadialSumLogDiskRoots
+import MandelbrotArea.RadialSumLogDiskParseval
+import MandelbrotArea.RadialSumLogDiskResponse
+import MandelbrotArea.RadialSumLogDiskMass
+import MandelbrotArea.RadialSumLogDiskEndpoint
+import MandelbrotArea.RadialSumLogDiskCollect
+import MandelbrotArea.RadialSumLogDiskLevels
+import MandelbrotArea.RadialSumLogDiskFiber
+import MandelbrotArea.RadialSumLogDiskJoint
+import MandelbrotArea.RadialSumLogDiskDeterminant
+import MandelbrotArea.RadialSumLogDiskJensen
+import MandelbrotArea.RadialSumLogDiskContrast
+import MandelbrotArea.RadialSumLogDiskCycle
+import MandelbrotArea.RadialSumLogDiskMean
+import MandelbrotArea.RadialSumLogDiskIndicator
+import MandelbrotArea.RadialSumLogDiskIntegral
+import MandelbrotArea.RadialSumLogDiskValue
 import MandelbrotArea.SurgeryRootFloorOrbitMass
 import MandelbrotArea.SurgeryRootFloorOrbitAlong
 import MandelbrotArea.SurgeryRootFloorOrbitTotal
@@ -462,6 +480,82 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.LogDisk.weight_integrable
+#check Periods.RadialSum.LogDisk.radial_log
+#check Periods.RadialSum.LogDisk.circle_product
+#check Periods.RadialSum.LogDisk.circular_log
+#check Periods.RadialSum.LogDisk.polynomial
+#check Periods.RadialSum.LogDisk.inside
+#check Periods.RadialSum.LogDisk.mean_integrable
+#check Periods.RadialSum.LogDisk.mean_square
+#check Periods.RadialSum.LogDisk.analytic
+#check Periods.RadialSum.LogDisk.coefficient_eq
+#check Periods.RadialSum.LogDisk.chart_series
+#check Periods.RadialSum.LogDisk.moment
+#check Periods.RadialSum.LogDisk.level
+#check Periods.RadialSum.LogDisk.row_nonneg
+#check Periods.RadialSum.LogDisk.response
+#check Periods.RadialSum.LogDisk.first_moment
+#check Periods.RadialSum.LogDisk.sum_mass
+#check Periods.RadialSum.LogDisk.response_total
+#check Periods.RadialSum.LogDisk.secant_norm
+#check Periods.RadialSum.LogDisk.secant_sum
+#check Periods.RadialSum.LogDisk.endpoint
+#check Periods.RadialSum.LogDisk.attracting_area
+#check Periods.RadialSum.LogDisk.radial_sum
+#check Periods.RadialSum.LogDisk.disjoint
+#check Periods.RadialSum.LogDisk.degree_eq
+#check Periods.RadialSum.LogDisk.powers_eq
+#check Periods.RadialSum.LogDisk.parameter_eq
+#check Periods.RadialSum.LogDisk.parameter_moment
+#check Periods.RadialSum.LogDisk.collected
+#check Periods.RadialSum.LogDisk.finite_change
+#check Periods.RadialSum.LogDisk.finite_slope
+#check Periods.RadialSum.LogDisk.secant_period
+#check Periods.RadialSum.LogDisk.bound_period
+#check Periods.RadialSum.LogDisk.limit_period
+#check Periods.RadialSum.LogDisk.summed_periods
+#check Periods.RadialSum.LogDisk.array
+#check Periods.RadialSum.LogDisk.joint
+#check Periods.RadialSum.LogDisk.map_iterate
+#check Periods.RadialSum.LogDisk.eval_multiplier
+#check Periods.RadialSum.LogDisk.inner_product
+#check Periods.RadialSum.LogDisk.equation_product
+#check Periods.RadialSum.LogDisk.jensen_list
+#check Periods.RadialSum.LogDisk.circle_value
+#check Periods.RadialSum.LogDisk.inner_lt
+#check Periods.RadialSum.LogDisk.clip_outside
+#check Periods.RadialSum.LogDisk.clip_inside
+#check Periods.RadialSum.LogDisk.clip_range
+#check Periods.RadialSum.LogDisk.simple_sinks
+#check Periods.RadialSum.LogDisk.sinks_iff
+#check Periods.RadialSum.LogDisk.contrast_sum
+#check Periods.RadialSum.LogDisk.sinks_orbit
+#check Periods.RadialSum.LogDisk.multiple
+#check Periods.RadialSum.LogDisk.absent
+#check Periods.RadialSum.LogDisk.off_layer
+#check Periods.RadialSum.LogDisk.ideal_mean
+#check Periods.RadialSum.LogDisk.comparison
+#check Periods.RadialSum.LogDisk.eventually_ideal
+#check Periods.RadialSum.LogDisk.bounded
+#check Periods.RadialSum.LogDisk.exact_tail
+#check Periods.RadialSum.LogDisk.layer_limit
+#check Periods.RadialSum.LogDisk.vanishes
+#check Periods.RadialSum.LogDisk.indicator
+#check Periods.RadialSum.LogDisk.measured_mean
+#check Periods.RadialSum.LogDisk.measured
+#check Periods.RadialSum.LogDisk.measurable_density
+#check Periods.RadialSum.LogDisk.integrable_majorant
+#check Periods.RadialSum.LogDisk.dominated
+#check Periods.RadialSum.LogDisk.density_integrable
+#check Periods.RadialSum.LogDisk.area_limit
+#check Periods.RadialSum.LogDisk.finite_lower
+#check Periods.RadialSum.LogDisk.value_area
+#check Periods.RadialSum.LogDisk.value_derivative
+#check Periods.RadialSum.LogDisk.value_radial
+#check Periods.RadialSum.LogDisk.value_lambert
+#check Periods.RadialSum.LogDisk.exact_gap
+#check Periods.RadialSum.LogDisk.value_full
 #check Periods.Surgery.RootFloor.from_point_pos
 #check Periods.Surgery.RootFloor.orbit_mass
 #check Periods.Surgery.RootFloor.heavy_ne
@@ -2941,6 +3035,82 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.LogDisk.weight_integrable
+#print axioms Periods.RadialSum.LogDisk.radial_log
+#print axioms Periods.RadialSum.LogDisk.circle_product
+#print axioms Periods.RadialSum.LogDisk.circular_log
+#print axioms Periods.RadialSum.LogDisk.polynomial
+#print axioms Periods.RadialSum.LogDisk.inside
+#print axioms Periods.RadialSum.LogDisk.mean_integrable
+#print axioms Periods.RadialSum.LogDisk.mean_square
+#print axioms Periods.RadialSum.LogDisk.analytic
+#print axioms Periods.RadialSum.LogDisk.coefficient_eq
+#print axioms Periods.RadialSum.LogDisk.chart_series
+#print axioms Periods.RadialSum.LogDisk.moment
+#print axioms Periods.RadialSum.LogDisk.level
+#print axioms Periods.RadialSum.LogDisk.row_nonneg
+#print axioms Periods.RadialSum.LogDisk.response
+#print axioms Periods.RadialSum.LogDisk.first_moment
+#print axioms Periods.RadialSum.LogDisk.sum_mass
+#print axioms Periods.RadialSum.LogDisk.response_total
+#print axioms Periods.RadialSum.LogDisk.secant_norm
+#print axioms Periods.RadialSum.LogDisk.secant_sum
+#print axioms Periods.RadialSum.LogDisk.endpoint
+#print axioms Periods.RadialSum.LogDisk.attracting_area
+#print axioms Periods.RadialSum.LogDisk.radial_sum
+#print axioms Periods.RadialSum.LogDisk.disjoint
+#print axioms Periods.RadialSum.LogDisk.degree_eq
+#print axioms Periods.RadialSum.LogDisk.powers_eq
+#print axioms Periods.RadialSum.LogDisk.parameter_eq
+#print axioms Periods.RadialSum.LogDisk.parameter_moment
+#print axioms Periods.RadialSum.LogDisk.collected
+#print axioms Periods.RadialSum.LogDisk.finite_change
+#print axioms Periods.RadialSum.LogDisk.finite_slope
+#print axioms Periods.RadialSum.LogDisk.secant_period
+#print axioms Periods.RadialSum.LogDisk.bound_period
+#print axioms Periods.RadialSum.LogDisk.limit_period
+#print axioms Periods.RadialSum.LogDisk.summed_periods
+#print axioms Periods.RadialSum.LogDisk.array
+#print axioms Periods.RadialSum.LogDisk.joint
+#print axioms Periods.RadialSum.LogDisk.map_iterate
+#print axioms Periods.RadialSum.LogDisk.eval_multiplier
+#print axioms Periods.RadialSum.LogDisk.inner_product
+#print axioms Periods.RadialSum.LogDisk.equation_product
+#print axioms Periods.RadialSum.LogDisk.jensen_list
+#print axioms Periods.RadialSum.LogDisk.circle_value
+#print axioms Periods.RadialSum.LogDisk.inner_lt
+#print axioms Periods.RadialSum.LogDisk.clip_outside
+#print axioms Periods.RadialSum.LogDisk.clip_inside
+#print axioms Periods.RadialSum.LogDisk.clip_range
+#print axioms Periods.RadialSum.LogDisk.simple_sinks
+#print axioms Periods.RadialSum.LogDisk.sinks_iff
+#print axioms Periods.RadialSum.LogDisk.contrast_sum
+#print axioms Periods.RadialSum.LogDisk.sinks_orbit
+#print axioms Periods.RadialSum.LogDisk.multiple
+#print axioms Periods.RadialSum.LogDisk.absent
+#print axioms Periods.RadialSum.LogDisk.off_layer
+#print axioms Periods.RadialSum.LogDisk.ideal_mean
+#print axioms Periods.RadialSum.LogDisk.comparison
+#print axioms Periods.RadialSum.LogDisk.eventually_ideal
+#print axioms Periods.RadialSum.LogDisk.bounded
+#print axioms Periods.RadialSum.LogDisk.exact_tail
+#print axioms Periods.RadialSum.LogDisk.layer_limit
+#print axioms Periods.RadialSum.LogDisk.vanishes
+#print axioms Periods.RadialSum.LogDisk.indicator
+#print axioms Periods.RadialSum.LogDisk.measured_mean
+#print axioms Periods.RadialSum.LogDisk.measured
+#print axioms Periods.RadialSum.LogDisk.measurable_density
+#print axioms Periods.RadialSum.LogDisk.integrable_majorant
+#print axioms Periods.RadialSum.LogDisk.dominated
+#print axioms Periods.RadialSum.LogDisk.density_integrable
+#print axioms Periods.RadialSum.LogDisk.area_limit
+#print axioms Periods.RadialSum.LogDisk.finite_lower
+#print axioms Periods.RadialSum.LogDisk.value_area
+#print axioms Periods.RadialSum.LogDisk.value_derivative
+#print axioms Periods.RadialSum.LogDisk.value_radial
+#print axioms Periods.RadialSum.LogDisk.value_lambert
+#print axioms Periods.RadialSum.LogDisk.exact_gap
+#print axioms Periods.RadialSum.LogDisk.value_full
 #print axioms Periods.Surgery.RootFloor.from_point_pos
 #print axioms Periods.Surgery.RootFloor.orbit_mass
 #print axioms Periods.Surgery.RootFloor.heavy_ne
