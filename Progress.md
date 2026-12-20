@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Quadratic terms at every satellite depth](RadialSum.md#quadratic-terms-at-every-satellite-depth). Lean sums a quadratic model over all finite paths in six zeta values, corrects the period-two disk exactly, and bounds the real part of a second derivative term at satellite contacts. An absolutely convergent correction from periods three and higher remains open.
+
 [Coverage from an initial fraction of the orbit](Surgery.md#coverage-from-an-initial-fraction-of-the-orbit). Lean proves a component exists when a return with bounded exit derivative is sufficiently small compared with every visit in a fixed initial fraction. At half the orbit one can retain the exact period and allow derivative growth. The existence of enough qualifying returns at every infinitely renormalizable parameter remains open.
 
 [Two fixed circles for all iterates](RadialSum.md#two-fixed-circles-for-all-iterates). Lean recovers the entire attracting area and the unweighted radial sum by averaging log integrals of the multiplier resultant at radii $1$ and $e^{-1}$. A second formula uses rational trace polynomials, with no rate condition linking the period cutoff to the radius. Both retain a limit. The finite evaluation and the exceptional area remain open.

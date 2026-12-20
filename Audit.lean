@@ -41,6 +41,7 @@ import MandelbrotArea.RadialSumCandidateTableRemainder
 import MandelbrotArea.RadialSumCutWholeJacobian
 import MandelbrotArea.RadialSumInventoryExtended
 import MandelbrotArea.RadialSumLogDiskValue
+import MandelbrotArea.RadialSumQuadraticGrammar
 import MandelbrotArea.RadialSumWeightedBandDescendants
 import MandelbrotArea.RadialSumWeightedBandExpanded
 import MandelbrotArea.RadialSumWeightedBandExtended
@@ -127,5 +128,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 6133 do throwError "Expected 6133 project modules, checked {found}"
+  unless found == 6166 do throwError "Expected 6166 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

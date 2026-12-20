@@ -18,6 +18,114 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Quadratic terms at every satellite depth
+
+For a component $U$ let $g_U$ be its inverse multiplier map,
+$u_U=(a,b)=(g'_U(0),g''_U(0))$ and
+$Q(a,b)=|a|^2+|b|^2/2$. The first two terms of its area are
+$\pi Q(u_U)$. Lean proves an exact decomposition
+$$
+ -\frac12\sum_{|w|=1} R(w)=|H|
+  =\frac{\pi}{1024}(239\alpha-494\beta+255\gamma)
+    +\sum_{p(V)\ge3} C(V).
+$$
+The [constant](MandelbrotArea/RadialSumQuadraticGrammar.lean)
+uses just $\pi$, rational arithmetic and zeta values at integers
+from 3 through 8. It includes every depth of a quadratic model
+and the signed correction for the period-two disk. The
+[remaining sum](MandelbrotArea/RadialSumQuadraticExactStart.lean)
+converges absolutely. Its closed form is open.
+
+### Summing all finite paths
+
+At a satellite $V$ attached to $U$ with multiplier $w$ of
+order $q>1$, write $t=q^{-2}$. If $r(z)$ is the continued
+parent multiplier in child coordinates, then near $1$ we have
+$g_V=g_U\circ r$, $r(1)=w$ and $r'(1)=-tw$. Compose the quadratic
+part of $g_U$ with the tangent $w(1+t(1-z))$. The new pair is
+$$
+ M_w(a,b)=(-tw a-(t+t^2)w^2 b,\ t^2 w^2 b).
+$$
+For any pair define $P(a,b)=\alpha|a|^2+
+2\beta\operatorname{Re}(b\bar a)+\gamma|b|^2$. Put
+$$
+ \kappa_j=\zeta(j-1)/\zeta(j)-1,\qquad
+ \phi_j=1/\zeta(j)-1.
+$$
+[Filtering by exact order](MandelbrotArea/RadialSumQuadraticMoments.lean)
+gives $\sum_w q^{-j}=\kappa_j$ and
+$\sum_w q^{-j}\operatorname{Re}(wc)=\phi_j\operatorname{Re}(c)$,
+over all roots of unity except 1. The
+[three coefficient equations](MandelbrotArea/RadialSumQuadraticValue.lean)
+give
+$$
+ \alpha=\frac1{1-\kappa_4},\quad
+ \beta=\frac{\alpha(\phi_4+\phi_6)}{1+\phi_6},\quad
+ \gamma=\frac{\frac12+\alpha(\kappa_4+2\kappa_6+\kappa_8)
+          -2\beta(\kappa_6+\kappa_8)}{1-\kappa_8}.
+$$
+Then $\sum_w P(M_w u)=P(u)-Q(u)$.
+Since [$Q\le P\le BQ$](MandelbrotArea/RadialSumQuadraticBounds.lean)
+with $B=5+2\gamma$, the total omitted at depths $n$ and above
+is [at most](MandelbrotArea/RadialSumQuadraticDecay.lean)
+$(1-1/B)^n P(u)$. Thus
+[$P(u)$ is the sum of $Q$](MandelbrotArea/RadialSumQuadraticTree.lean)
+over all finite paths starting at $u$, including the empty path.
+The main cardioid has $u=(1/2,-1/2)$.
+
+### Correcting the model
+
+For each component except the cardioid let $v=M_w u_U$ at a
+satellite attachment and $v=0$ otherwise. Define
+$$
+ C(V)=\bigl(|V|-\pi Q(u_V)\bigr)+\pi\bigl(P(u_V)-P(v)\bigr).
+$$
+The first difference is the sum of the [higher Taylor terms](MandelbrotArea/RadialSumQuadraticCharts.lean)
+$\pi |[z^i] g'_V|^2/(i+1)$ for $i\ge2$. The second records
+the change to the entire propagated sum. All three families
+$|V|,\pi P(u_V),\pi P(v)$ are [summable](MandelbrotArea/RadialSumQuadraticTotal.lean).
+Each attachment is counted once, so the sum of the corrections
+is [exactly](MandelbrotArea/RadialSumQuadraticGlobal.lean)
+$|H|-\pi P(1/2,-1/2)$. In the
+[period-two disk](MandelbrotArea/RadialSumQuadraticDisk.lean),
+$u_V=(1/4,0)$ while $v=(9/32,-1/32)$. This gives
+$C(V)=\pi(-17\alpha+18\beta-\gamma)/1024<0$.
+
+### The second derivative at contact
+
+Let $h_U(z)=g'_U(z)-a-bz$ and put
+$$
+ F(z)=t\frac{r(z)+w}{r(z)-w}-\frac{1+z}{1-z}.
+$$
+The singularity at 1 is [removable](MandelbrotArea/RadialSumQuadraticRemainder.lean).
+For $u_V-v=(e_1-e_2,e_2)$ the
+[exact discrepancies](MandelbrotArea/RadialSumQuadraticAdjustment.lean)
+at a satellite are
+$$
+ e_1=-tw h_U(w)-h_V(1),\qquad
+ e_2=t^2 w^2 h'_U(w)-h'_V(1)+g'_U(w)\,tw(1+t-F(1)).
+$$
+In particular the term multiplying $g'_U(w)$ is $r''(1)$.
+With $d_U(z)=zg'_U(z)$ and
+$B_U(z)=\operatorname{Re}(z d'_U(z)\overline{d_U(z)})$,
+[the chain rule gives](MandelbrotArea/RadialSumQuadraticAcceleration.lean)
+$$
+ B_V(1)+t^3 B_U(w)=|d_V(1)|^2\operatorname{Re}F(1),\qquad
+ 0\le n\operatorname{Re} F(1)\le 2^n,\quad n=p(V).
+$$
+[Julia's inequality](MandelbrotArea/RadialSumQuadraticHalfPlane.lean)
+gives the lower bound by passage from the disk. For the upper bound
+let $K(x)=\operatorname{Re}((x+1)/(x-1))$.
+Inside $V$, the [sum of $K$](MandelbrotArea/RadialSumQuadraticKernel.lean)
+over multipliers at all fixed points of the $n$th iterate is $2^n$.
+Near the contact we can [retain the parent and child cycles](MandelbrotArea/RadialSumQuadraticAdjacent.lean)
+since the other terms are nonnegative. Hence
+$p(U)K(r(z)^q)+n K(z)\le2^n$.
+Using [$K(r(z)/w)\le q K(r(z)^q)$](MandelbrotArea/RadialSumQuadraticPower.lean)
+gives the [upper bound](MandelbrotArea/RadialSumQuadraticCap.lean)
+at 1 by continuity. This controls the real part of one contact
+term. It does not evaluate the correction series.
+
 ## Two fixed circles for all iterates
 
 Let $f_c(z)=z^2+c$. For $n>0$ form the polynomial
