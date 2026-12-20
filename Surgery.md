@@ -5449,6 +5449,97 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Early progressions without derivative assumptions
+
+Write $P_l(a)=f_a^l(a)$, $P_l=P_l(c)$, $E_l=|(f_c^{l+1})'(c)|$,
+and let $d_l$ be the distance from $c$ to the nearest center of
+period at most $l+1$. The prime denotes the dynamical derivative.
+Assume `InfiniteReturns c`. Fix $B,T\ge1$, $\delta,\varepsilon>0$,
+$L\ge0$ and $N\ge2$, with $L,N$ integers.
+
+[The coverage test](MandelbrotArea/RimReturnPlaneSeparatorSparseCoverage.lean)
+uses a shielded time $k$, meaning that $r=|P_k|$ satisfies
+$r^2\le B|x-c|$ for every $f_c^h(x)=0$ with $0\le h\le k$.
+Look for visits and a drop satisfying
+$$
+ i<j\le k,\qquad |P_i|,|P_j|\le Tr,\qquad
+ n\le k+L(k+1-i),\qquad (1+\delta)d_n\le d_j.
+$$
+Suppose one can do this with $|P_i-P_j|/r$ arbitrarily small while
+**excluding** the following configuration at each such example.
+There are indices $p<q<i$ and a common sign $\sigma=\pm1$ with
+$$
+ (N+1)(q+1)\le i+1,\qquad N(q-p)<n-j,\qquad
+ |\sigma P_p-P_j|,|\sigma P_q-P_j|\le\varepsilon |P_j|.
+$$
+Then `Ample c` holds. No derivative floor or measurements at
+perturbed parameters enter this sufficient condition.
+
+### The progression forced by failure
+
+There is a stronger conclusion when `Ample c` fails.
+Choose $A\ge1$, $\eta>0$ and an integer $J$ before
+$\delta,\varepsilon,L,N$ and the disk fraction $0<\beta<1$.
+The list of periods $Q=m+1$ with
+$$
+ m\le k,\qquad |P_m|\le Ar,\qquad E_m\ge\eta
+$$
+has at most $J$ entries. For sufficiently small $|P_i-P_j|/r$,
+[one of these periods](MandelbrotArea/RimReturnPlaneSeparatorEarlierDrop.lean)
+satisfies $NQ<n-j$. There is a time $b$ with
+$$
+ b+NQ<i,\qquad (N+1)(b+NQ+1)\le i+1,\qquad
+ E_b\le\varepsilon,\qquad |P_b-P_j|\le\varepsilon|P_j|.
+$$
+A single sign $\sigma$ works for every $1\le l\le N$ and every
+$|a-c|\le\beta d_j$ in the estimates
+$$
+ E_{b+lQ}\le\varepsilon,\qquad
+ \left|\sigma\,\frac{P_{b+lQ}(a)}{P_j(a)}-1\right|\le\varepsilon.
+$$
+Taking $l=1,2$ gives the excluded pair.
+
+* With a [lower bound on the first derivative](MandelbrotArea/RimReturnPlaneSeparatorFirstClearance.lean)
+  and sufficiently close visits, $d_{k+L(k+1-i)}\ge\gamma d_j$ for
+  any fixed $0<\gamma<1$. Choosing $\gamma(1+\delta)>1$ forces
+  $E_i$ small in the situation above. A weak visit has an
+  [arbitrarily early weak copy](MandelbrotArea/RimReturnPlaneSeparatorBeforeDrop.lean)
+  near $P_j$. Use the [common period](MandelbrotArea/RimReturnPlaneSeparatorLastNear.lean)
+  at the copy and $j$. Clearance at $j$ gives $NQ<n-j$.
+* The [signed repetition estimate](MandelbrotArea/RimReturnPlaneSeparatorMatchedPasses.lean)
+  and [change of reference](MandelbrotArea/RimReturnPlaneSeparatorProgression.lean)
+  give the disk estimate. Near neutrality at the copy gives a small
+  derivative at $b+Q$. The [remaining time estimate](MandelbrotArea/RimReturnPlaneSeparatorRemainingTime.lean)
+  transfers this [to every early term](MandelbrotArea/RimReturnPlaneSeparatorEarlyWeak.lean).
+* If either $E_i$ or $E_j$ has a fixed positive lower bound,
+  [the interval up to $k+L(k+1-j)$](MandelbrotArea/RimReturnPlaneSeparatorEitherClearance.lean)
+  is free of such drops. In the case of a strong second visit and a
+  weak first visit, [lift a nearby zero through the second visit](MandelbrotArea/RimReturnPlaneSeparatorTerminalLift.lean).
+  Its depth exceeds $k$ by shielding. The [additional passes](MandelbrotArea/RimReturnPlaneSeparatorLaterClearance.lean)
+  then give the claimed time interval.
+
+### Allowing more repetitions
+
+At each $u=b,j$ the same $Q$ also gives the
+[quiet period estimates](#the-estimates-for-the-same-period) with
+normalization $d_j$. The following [further test](MandelbrotArea/RimReturnPlaneSeparatorRepeated.lean)
+has a constant $\theta>0$ independent of the visits and the drop.
+There is a sign $\omega$ for each $u$. Fix a parameter $a$ in
+the same disk and put $D=|\omega P_{u+Q}(a)/P_u(a)-1|$.
+For **any** integer $M\ge1$ for which
+$$
+ M^2D\le\theta,\qquad |(f_a^Q)'(P_u(a))|\le1+\frac1{4M},
+$$
+the error with $lQ$ in place of $Q$ is at most $2lD$ for
+$1\le l\le M$, and $P_t(a)\ne0$ for every $t\le u+(M+1)Q$.
+The proof bounds the [growth of the errors](MandelbrotArea/RimReturnPlaneSeparatorPassBound.lean)
+and [excludes zeros at intermediate times](MandelbrotArea/RimReturnPlaneSeparatorExcludeBlocks.lean).
+If these hypotheses hold throughout the disk with one $M$,
+then $d_{u+(M+1)Q}\ge\beta d_j$.
+
+The argument does not yet force the required drops or exclude all
+early progressions for infinitely renormalizable parameters.
+
 ## A common short period at a distance drop
 
 Assume `InfiniteReturns c` and use $P_i,E_i,r,B,T$ as in

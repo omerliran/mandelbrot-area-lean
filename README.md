@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Early progressions without derivative assumptions](Surgery.md#early-progressions-without-derivative-assumptions). A sufficiently quick drop in nearest-center distance after close visits forces an early arithmetic progression if coverage fails. The [coverage test](MandelbrotArea/RimReturnPlaneSeparatorSparseCoverage.lean) uses only positions and times to exclude a pair in that progression. The existence of the required configurations remains open.
+
 [A common short period at a distance drop](Surgery.md#a-common-short-period-at-a-distance-drop). If coverage fails, a drop across comparable visits forces one of a bounded list of periods to give the same nearly neutral return at an endpoint and an early weak visit. The [derivative comparison](Surgery.md#comparing-derivatives-between-visits) holds without a coverage hypothesis.
 
 [How a small derivative delays a change of scale](Surgery.md#how-a-small-derivative-delays-a-change-of-scale). A drop in nearest-center distance near a weak visit forces a preimage of zero near that visit whose derivative grows at an explicit rate. This gives a longer window in which the distance stays nearly constant if coverage fails.
@@ -32,7 +34,7 @@ The [swarm proof directory](swarm/README.md) contains the checker version, twelv
 
 [Moving preimages at expanding returns](Surgery.md#moving-preimages-at-expanding-returns). A strong revisit preserves a fixed fraction of the distance to earlier centers for any fixed number of further return intervals. Under uniform expansion, Lean constructs a nearby preimage of zero moving with bounded landing derivative. Neither result requires a parameter velocity bound. The intersection argument above uses these preimages.
 
-[Attracting area calculation](numerics/README.md). The search through `inventory` gives $|H|>1.50659007833544513748$ from 1,086,049,274 components. [Lean counts](MandelbrotArea/RadialSumInventoryExtended.lean) all 16,772,858 components through period 24. The area checks run outside Lean. [The direct correction test](RadialSum.md#testing-the-class-four-modulo-eight-directly) leaves both candidates open.
+[Attracting area calculation](numerics/README.md). The search through `inventory` gives $|H|>1.50659031221156361642$ from 1,236,503,819 components. [Lean counts](MandelbrotArea/RadialSumInventoryExtended.lean) all 16,772,858 components through period 24. The area checks run outside Lean. [The direct correction test](RadialSum.md#testing-the-class-four-modulo-eight-directly) leaves both candidates open.
 
 [A single point of positive frequency](Surgery.md#a-single-point-of-positive-frequency). Lean removes the countable exceptional set in the two-disk test. One point of positive relative frequency per continuum with repeated visits now suffices under the same slow trials. General existence of the trials and the frequency condition remain open.
 

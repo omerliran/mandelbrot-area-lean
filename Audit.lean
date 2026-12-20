@@ -43,6 +43,7 @@ import MandelbrotArea.RadialSumInventoryExtended
 import MandelbrotArea.RadialSumWeightedBandDescendants
 import MandelbrotArea.RadialSumWeightedBandExtended
 import MandelbrotArea.RadialSumWeightedBandInventory
+import MandelbrotArea.RadialSumWeightedBandNearby
 import MandelbrotArea.RadialSumWeightedBandTest
 import MandelbrotArea.RadialSumWeightedUnique
 import MandelbrotArea.RadialSumWeightedZeroCandidates
@@ -67,7 +68,7 @@ import MandelbrotArea.RimReturnPlaneContinuationDensity
 import MandelbrotArea.RimReturnPlaneDuoImpossible
 import MandelbrotArea.RimReturnPlaneOrderedEverywhere
 import MandelbrotArea.RimReturnPlaneSeparatorCoverage
-import MandelbrotArea.RimReturnPlaneSeparatorListDrop
+import MandelbrotArea.RimReturnPlaneSeparatorSparseCoverage
 import MandelbrotArea.RimReturnPlaneSeparatorStable
 import MandelbrotArea.RimReturnPlaneSeparatorWindowCoverage
 import MandelbrotArea.RimReturnStop
@@ -110,5 +111,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 5854 do throwError "Expected 5854 project modules, checked {found}"
+  unless found == 5878 do throwError "Expected 5878 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

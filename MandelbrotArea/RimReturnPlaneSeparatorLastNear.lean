@@ -110,16 +110,17 @@ variable {y₀ : ℕ × ℂ} {y₁ : ι → ℕ × ℂ}
 
 /-- A close earlier weak visit and the final visit have the same
 period and the same nearby periodic point. The final derivative is unrestricted. -/
-public theorem last_near (s : InfiniteReturns c) (f : ¬Ample c) (b : 1 ≤ B) :
+public theorem last_near_base (s : InfiniteReturns c) (f : ¬Ample c) (b : 1 ≤ B) :
     ∃ α κ : ℝ, 0 < α ∧ α ≤ 1 ∧ 0 < κ ∧ κ < 1 ∧
+      (∀ k, Shielded c k B → Base c k (α*‖critical k c‖)) ∧
       ∀ {β ε : ℝ}, 0 < β → β < 1 → 0 < ε → ∀ N : ℕ,
       ∃ θ : ℝ, 0 < θ ∧ ∀ {k i : ℕ}, Shielded c k B → i ≤ k →
         ‖dyn c (i+1)‖ ≤ θ → dist (critical i c) (critical k c) ≤ θ*‖critical k c‖ →
           ∃ Q ∈ periods c k (α*‖critical k c‖) κ, ∃ z, ∀ j, j = i ∨ j = k →
             Sweep.NearlyNeutral.Match c k N (α*‖critical k c‖) κ 1 ε j (Q,z) ∧
-            Quiet c k j Q N β ε := by
-  obtain ⟨α,κ,_,o,d,e,v,_,W⟩ := all_near s b (by norm_num : (1:ℝ) ≤ 2)
-  refine ⟨α,κ,o,d,e,v,?_⟩
+            Repeated c k j Q N β ε θ := by
+  obtain ⟨α,κ,_,o,d,e,v,V₀,_,W⟩ := all_near_base s b (by norm_num : (1:ℝ) ≤ 2)
+  refine ⟨α,κ,o,d,e,v,V₀,?_⟩
   intro β ε p q u N
   obtain ⟨θ,r,F⟩ := W (Nat.zero_lt_one) p q u N
   obtain ⟨n,G⟩ := eventually_atTop.1 F
@@ -138,9 +139,28 @@ public theorem last_near (s : InfiniteReturns c) (f : ¬Ample c) (b : 1 ≤ B) :
   obtain ⟨Q,m,z,D⟩ := G k K y i I Y (X.trans a)
   refine ⟨Q,m,z,?_⟩
   rintro j (rfl|rfl)
-  · exact D _ le_rfl I Y (by rw [dist_self];exact mul_nonneg r.le R) (Or.inl f)
-  exact D _ I le_rfl (by linarith only [R]) U (Or.inl f)
+  · have L := D _ le_rfl I Y (by rw [dist_self];exact mul_nonneg r.le R) (Or.inl f)
+    exact ⟨L.1,L.2.reduce a⟩
+  have L := D _ I le_rfl (by linarith only [R]) U (Or.inl f)
+  exact ⟨L.1,L.2.reduce a⟩
 
+
+public theorem last_near (s : InfiniteReturns c) (f : ¬Ample c) (b : 1 ≤ B) :
+    ∃ α κ : ℝ, 0 < α ∧ α ≤ 1 ∧ 0 < κ ∧ κ < 1 ∧
+      ∀ {β ε : ℝ}, 0 < β → β < 1 → 0 < ε → ∀ N : ℕ,
+      ∃ θ : ℝ, 0 < θ ∧ ∀ {k i : ℕ}, Shielded c k B → i ≤ k →
+        ‖dyn c (i+1)‖ ≤ θ → dist (critical i c) (critical k c) ≤ θ*‖critical k c‖ →
+          ∃ Q ∈ periods c k (α*‖critical k c‖) κ, ∃ z, ∀ j, j = i ∨ j = k →
+            Sweep.NearlyNeutral.Match c k N (α*‖critical k c‖) κ 1 ε j (Q,z) ∧
+            Quiet c k j Q N β ε := by
+  obtain ⟨α,κ,o,d,e,v,_,W⟩ := last_near_base s f b
+  refine ⟨α,κ,o,d,e,v,?_⟩
+  intro β ε p q u N
+  obtain ⟨θ,r,F⟩ := W p q u N
+  refine ⟨θ,r,?_⟩
+  intro k i K I X G
+  obtain ⟨Q,U,x,D⟩ := F K I X G
+  exact ⟨Q,U,x,fun j h ↦ ⟨(D j h).1,(D j h).2.toQuiet⟩⟩
 
 end WeakReturn
 

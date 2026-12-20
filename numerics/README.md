@@ -2,8 +2,8 @@
 
 The largest run in this directory gives
 $$
- |H|\ge \frac{637447922475549750858938104958136696}{2^{120}}\pi
-     > 1.50659007833544513748950791 .
+ |H|\ge \frac{637448021430035104804937353678554477}{2^{120}}\pi
+     > 1.50659031221156361642845359 .
 $$
 Here $H$ is the union of all attracting components. Each such component
 lies in the Mandelbrot set. The computation uses C++ integer arithmetic
@@ -44,7 +44,7 @@ python3 -B bands.py results/periods.txt
 
 Use local include and library paths for GMP when installed outside the
 compiler's search path. Each run needs an unused output directory.
-Allow at least 155 GB of free disk space for the longest run. Its search
+Allow at least 180 GB of free disk space for the longest run. Its search
 and verification can take many hours. The merge holds all proposals in
 memory before sorting by period. Use at least 48 GB of RAM for `inventory`.
 `--through base` checks only the original seeds. `--prepare-only`
@@ -73,9 +73,11 @@ All generation and verification after obtaining the input are offline.
 | `grandchildren` | 687,276,720 | 1.50658955112966983328431211 |
 | `meshbuds` | 979,390,398 | 1.50659001833511308869715196 |
 | `inner` | 1,069,449,404 | 1.50659007761821050368570817 |
-| `inventory` | 1,086,049,274 | 1.50659007833544513748950791 |
+| `affiliates` | 1,127,431,531 | 1.50659010157182639216132971 |
+| `pico` | 1,219,960,451 | 1.50659031150891136014815279 |
+| `inventory` | 1,236,503,819 | 1.50659031221156361642845359 |
 
-The last row retained 543,393,932 representatives and dropped 95,735,181
+The last row retained 618,621,979 representatives and dropped 160,413,695
 proposals, including the lists superseded by the inventory. The maximum
 period retained was 10,672. The last line of `periods.txt` contains the
 totals. Different floating-point implementations can give different
@@ -121,7 +123,7 @@ copied unchanged. There is no completeness claim above period 24.
 [The rational check](bands.py) groups the contributions by the
 highest power of two dividing each period. It uses the exact cardioid
 area in place of its lower bound. It checks the period totals against
-the summary row. Numerical inputs to Lean's [four-band test](../MandelbrotArea/RadialSumWeightedBandExtended.lean)
+the summary row. Numerical inputs to Lean's [four-band test](../MandelbrotArea/RadialSumWeightedBandNearby.lean)
 are rounded **down** to 20 places. These four inputs remain explicit
 hypotheses in Lean.
 
@@ -170,7 +172,11 @@ were 6,840,930 in `grandchildren`, 107,528,790 in `ancestry` and
 proposals required a high precision retry. The `ribs` and `inner` stages use the same size range on
 `grid` and `mesh` parents and on the original parents of small period,
 respectively. The 43,856,392 and 1,413,618 proposals required 3,660
-and 46 retries. All `--through` options operate cumulatively.
+and 46 retries. The `affiliates` stage applies the same size range to
+seven earlier satellite lists, giving 83,608,382 proposals with 7,937
+retries. The `pico` stage searches a finer mesh in four residue classes,
+with 56,298,179 proposals and 15,406 retries. Every retry passed.
+All `--through` options operate cumulatively.
 
 The [input reader](proposal.hpp) accepts finite subnormal coordinates.
 Even a coordinate rounded to zero must pass the same integer disk

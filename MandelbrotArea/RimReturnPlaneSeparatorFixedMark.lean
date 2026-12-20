@@ -1,6 +1,7 @@
 module
 
 public import MandelbrotArea.RimReturnPlaneSeparatorSelected
+public import MandelbrotArea.RimReturnPlaneSeparatorMatchedPasses
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -108,13 +109,13 @@ variable {Q h j₀ : ℕ} {W₁ : ι → ℂ} {κ₁ : ℝ}
 open Extension
 variable {y₀ : ℕ × ℂ} {y₁ : ι → ℕ × ℂ}
 
-public theorem fixed_near (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T)
+public theorem fixed_repeated (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T)
     (o : 0 < α) (d : α ≤ 1) {A : ℕ} (a : 0 < A)
     (p : 0 < β) (q : β < 1) (u : 0 < ε) (N m : ℕ) (κ₁ : ℝ) :
     ∃ n : ℕ, ∃ θ : ℝ, 0 < θ ∧ ∀ k ≥ n, ∀ i y, 0 < m →
       Selected c k i A m y B T α κ₁ → NearWeak c k i θ →
       Sweep.NearlyNeutral.Match c k n (α*‖critical k c‖) κ₁ 1 θ i y →
-      Quiet c k i y.1 N β ε := by
+      Repeated c k i y.1 N β ε θ := by
   by_contra! h
   let r := fun n : ℕ ↦ 1/((n:ℝ)+1)
   have r₀ (n : ℕ) : 0 < r n := by unfold r;positivity
@@ -130,8 +131,20 @@ public theorem fixed_near (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T)
     obtain ⟨_,_,F,G,_⟩ := H v
     exact ⟨F.mono (le_of_lt J),loosen G E (le_of_lt J)⟩
   have W := V.available a (Eventually.of_forall (fun v ↦ (H v).2.1.place))
-  obtain ⟨v,g⟩ := (V.quiet W p q u N).exists
-  exact (H v).2.2.2.2 g
+  obtain ⟨γ,γ₀,B₁⟩ := V.repeated W p q
+  have X : Tendsto r atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+  obtain ⟨v,g,h₀⟩ := ((B₁ u N).and (X.eventually (gt_mem_nhds γ₀))).exists
+  exact (H v).2.2.2.2 (g.reduce (le_of_lt h₀))
+
+public theorem fixed_near (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T)
+    (o : 0 < α) (d : α ≤ 1) {A : ℕ} (a : 0 < A)
+    (p : 0 < β) (q : β < 1) (u : 0 < ε) (N m : ℕ) (κ₁ : ℝ) :
+    ∃ n : ℕ, ∃ θ : ℝ, 0 < θ ∧ ∀ k ≥ n, ∀ i y, 0 < m →
+      Selected c k i A m y B T α κ₁ → NearWeak c k i θ →
+      Sweep.NearlyNeutral.Match c k n (α*‖critical k c‖) κ₁ 1 θ i y →
+      Quiet c k i y.1 N β ε := by
+  obtain ⟨n,θ,h,F⟩ := fixed_repeated s b t o d a p q u N m κ₁
+  exact ⟨n,θ,h,fun k K i y R V W U ↦ (F k K i y R V W U).toQuiet⟩
 
 public theorem fixed_mark (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T)
     (o : 0 < α) (d : α ≤ 1) {A : ℕ} (a : 0 < A)

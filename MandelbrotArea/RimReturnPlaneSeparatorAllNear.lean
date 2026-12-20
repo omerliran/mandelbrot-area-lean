@@ -110,8 +110,9 @@ variable {y₀ : ℕ × ℂ} {y₁ : ι → ℕ × ℂ}
 
 /-- Choose one period at a weak visit and follow that same period
 at every later visit in its neighborhood. -/
-public theorem all_near (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T) :
+public theorem all_near_base (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T) :
     ∃ α κ : ℝ, ∃ J : ℕ, 0 < α ∧ α ≤ 1 ∧ 0 < κ ∧ κ < 1 ∧
+      (∀ k, Shielded c k B → Base c k (α*‖critical k c‖)) ∧
       (∀ k, Shielded c k B → (periods c k (α*‖critical k c‖) κ).card < J) ∧
       ∀ {A : ℕ}, 0 < A → ∀ {β ε : ℝ}, 0 < β → β < 1 → 0 < ε → ∀ N : ℕ,
       ∃ θ : ℝ, 0 < θ ∧ ∀ᶠ k : ℕ in atTop, Shielded c k B →
@@ -120,9 +121,9 @@ public theorem all_near (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T) :
             ‖critical j c‖ ≤ T*‖critical k c‖ →
             dist (critical i c) (critical j c) ≤ θ*‖critical k c‖ → Available c A k j →
             Sweep.NearlyNeutral.Match c k N (α*‖critical k c‖) κ 1 ε j (Q,z) ∧
-            Quiet c k j Q N β ε := by
-  obtain ⟨α,κ,J,o,d,e,v,H,Y⟩ := weighted_near s b t
-  refine ⟨α,κ,J,o,d,e,v,H,?_⟩
+            Repeated c k j Q N β ε θ := by
+  obtain ⟨α,κ,J,o,d,e,v,V₀,H,Y⟩ := weighted_near_base s b t
+  refine ⟨α,κ,J,o,d,e,v,V₀,H,?_⟩
   intro A a β ε p q u N
   obtain ⟨_,θ,r,G⟩ := Y a p q u N
   refine ⟨θ,r,?_⟩
@@ -136,6 +137,29 @@ public theorem all_near (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T) :
   exact ⟨y.1,w,y.2,D _ j₁⟩
 
 
+
+public theorem all_near (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T) :
+    ∃ α κ : ℝ, ∃ J : ℕ, 0 < α ∧ α ≤ 1 ∧ 0 < κ ∧ κ < 1 ∧
+      (∀ k, Shielded c k B → (periods c k (α*‖critical k c‖) κ).card < J) ∧
+      ∀ {A : ℕ}, 0 < A → ∀ {β ε : ℝ}, 0 < β → β < 1 → 0 < ε → ∀ N : ℕ,
+      ∃ θ : ℝ, 0 < θ ∧ ∀ᶠ k : ℕ in atTop, Shielded c k B →
+        ∀ i ≤ k, ‖critical i c‖ ≤ T*‖critical k c‖ → ‖dyn c (i+1)‖ ≤ θ →
+          ∃ Q ∈ periods c k (α*‖critical k c‖) κ, ∃ z, ∀ j, i ≤ j → j ≤ k →
+            ‖critical j c‖ ≤ T*‖critical k c‖ →
+            dist (critical i c) (critical j c) ≤ θ*‖critical k c‖ → Available c A k j →
+            Sweep.NearlyNeutral.Match c k N (α*‖critical k c‖) κ 1 ε j (Q,z) ∧
+            Quiet c k j Q N β ε := by
+  obtain ⟨α,κ,J,o,d,e,v,_,H,Y⟩ := all_near_base s b t
+  refine ⟨α,κ,J,o,d,e,v,H,?_⟩
+  intro A z β ε p q u N
+  obtain ⟨θ,r,F⟩ := Y z p q u N
+  refine ⟨θ,r,?_⟩
+  filter_upwards [F] with k L K i U X G
+  obtain ⟨Q,W,x,D⟩ := L K i U X G
+  refine ⟨Q,W,x,?_⟩
+  intro j l m t₀ H₁ P₁
+  have h := D j l m t₀ H₁ P₁
+  exact ⟨h.1,h.2.toQuiet⟩
 
 end WeakReturn
 

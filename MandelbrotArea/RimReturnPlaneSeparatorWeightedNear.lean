@@ -111,8 +111,9 @@ variable {y₀ : ℕ × ℂ} {y₁ : ι → ℕ × ℂ}
 
 /-- A single period and a single periodic point work simultaneously at all
 later visits close to any of the selected weak visits. -/
-public theorem weighted_near (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T) :
+public theorem weighted_near_base (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T) :
     ∃ α κ : ℝ, ∃ J : ℕ, 0 < α ∧ α ≤ 1 ∧ 0 < κ ∧ κ < 1 ∧
+      (∀ k, Shielded c k B → Base c k (α*‖critical k c‖)) ∧
       (∀ k, Shielded c k B → (periods c k (α*‖critical k c‖) κ).card < J) ∧
       ∀ {A : ℕ}, 0 < A → ∀ {β ε : ℝ}, 0 < β → β < 1 → 0 < ε → ∀ N : ℕ,
       ∃ M : ℕ, ∃ θ : ℝ, 0 < θ ∧ ∀ᶠ k : ℕ in atTop, Shielded c k B →
@@ -125,13 +126,14 @@ public theorem weighted_near (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T)
               ∀ i ∈ V, ∀ j, i ≤ j → j ≤ k → ‖critical j c‖ ≤ T*‖critical k c‖ →
                 dist (critical i c) (critical j c) ≤ θ*‖critical k c‖ → Available c A k j →
                 Sweep.NearlyNeutral.Match c k N (α*‖critical k c‖) κ 1 ε j y ∧
-                  Quiet c k j y.1 N β ε := by
+                  Repeated c k j y.1 N β ε θ := by
   obtain ⟨α,κ,o,d,κ₀,κ₂,H,E⟩ := marked_weighted b t
   obtain ⟨J,P⟩ := Extension.Base.label_ceiling κ₀ κ₂
-  refine ⟨α,κ,J,o,d,κ₀,κ₂,fun _ v ↦ P (H s.exceptional_mem.2 v) s
+  refine ⟨α,κ,J,o,d,κ₀,κ₂,fun _ v ↦ H s.exceptional_mem.2 v,
+    fun _ v ↦ P (H s.exceptional_mem.2 v) s
     (fun _ z ↦ mem_periods.mp z),?_⟩
   intro A a β ε p q u N
-  choose n e y F using fun m ↦ fixed_near s b t o d a p q u N m κ
+  choose n e y F using fun m ↦ fixed_repeated s b t o d a p q u N m κ
   let r := fun m ↦ min ε (e m)
   have D (m : ℕ) : 0 < r m := lt_min u (y m)
   obtain ⟨M,W⟩ := E (fun m ↦ r m/2) (fun m ↦ half_pos (D m))
@@ -161,10 +163,37 @@ public theorem weighted_near (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T)
   have A₂ := move_match (le_refl (r m/2)) (A₁ i w) l₀
     (V₁.trans (mul_le_mul_of_nonneg_right (by linarith only [B₂]) (sq_nonneg _))) (D m)
   refine ⟨loosen A₂ (le_max_left ..) (min_le_left ..),?_⟩
-  exact F m k ((L _ V₀).trans z) l x c₀
+  exact (F m k ((L _ V₀).trans z) l x c₀
     ⟨K,H s.exceptional_mem.2 K,l₁,z₀,C,P₀⟩
     ((show NearWeak c k l ρ from ⟨i,I₀,X₀,y₀⟩).mono Y₀)
-    (loosen A₂ ((L _ V₀).trans (le_max_right ..)) (min_le_right ..))
+    (loosen A₂ ((L _ V₀).trans (le_max_right ..)) (min_le_right ..))).reduce Y₀
+
+public theorem weighted_near (s : InfiniteReturns c) (b : 1 ≤ B) (t : 1 ≤ T) :
+    ∃ α κ : ℝ, ∃ J : ℕ, 0 < α ∧ α ≤ 1 ∧ 0 < κ ∧ κ < 1 ∧
+      (∀ k, Shielded c k B → (periods c k (α*‖critical k c‖) κ).card < J) ∧
+      ∀ {A : ℕ}, 0 < A → ∀ {β ε : ℝ}, 0 < β → β < 1 → 0 < ε → ∀ N : ℕ,
+      ∃ M : ℕ, ∃ θ : ℝ, 0 < θ ∧ ∀ᶠ k : ℕ in atTop, Shielded c k B →
+        ∀ (I : Finset ℕ) (g : ℕ → ℝ), (∀ i ∈ I, i ≤ k ∧
+            ‖critical i c‖ ≤ T*‖critical k c‖ ∧ ‖dyn c (i+1)‖ ≤ θ) →
+          (∀ i ∈ I, 0 ≤ g i) → 0 < ∑ i ∈ I, g i →
+          ∃ y : ℕ × ℂ, y.1 ∈ periods c k (α*‖critical k c‖) κ ∧
+            ∃ V : Finset ℕ, V ⊆ I ∧ V.Nonempty ∧
+              (∑ i ∈ I, g i) ≤ (M:ℝ)*(∑ i ∈ V, g i) ∧
+              ∀ i ∈ V, ∀ j, i ≤ j → j ≤ k → ‖critical j c‖ ≤ T*‖critical k c‖ →
+                dist (critical i c) (critical j c) ≤ θ*‖critical k c‖ → Available c A k j →
+                Sweep.NearlyNeutral.Match c k N (α*‖critical k c‖) κ 1 ε j y ∧
+                  Quiet c k j y.1 N β ε := by
+  obtain ⟨α,κ,J,o,d,e,v,_,H,Y⟩ := weighted_near_base s b t
+  refine ⟨α,κ,J,o,d,e,v,H,?_⟩
+  intro A z β ε p q u N
+  obtain ⟨M,θ,r,F⟩ := Y z p q u N
+  refine ⟨M,θ,r,?_⟩
+  filter_upwards [F] with k L K I g U X G
+  obtain ⟨y,W,V,R,S,C,D⟩ := L K I g U X G
+  refine ⟨y,W,V,R,S,C,?_⟩
+  intro i Z j l m t₀ H₁ P₁
+  have h := D i Z j l m t₀ H₁ P₁
+  exact ⟨h.1,h.2.toQuiet⟩
 
 end WeakReturn
 

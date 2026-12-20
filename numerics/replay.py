@@ -98,6 +98,18 @@ EXTRA = [
     ),
     ("ribs", "satellites", ("grid", "mesh"), ("1e-19", "1e-18", "1", "32000")),
     ("inner", "satellites", ("atoms",), ("1e-19", "1e-18", "1", "512")),
+    (
+        "affiliates",
+        "offspring",
+        ("minor", "low", "buds", "branches", "smallbuds", "sprouts", "nanosat"),
+        ("1e-19", "1e-18", "1", "32000"),
+    ),
+    (
+        "pico",
+        "grid4",
+        ("atoms", "grid", "mesh", "wide", "nano"),
+        ("11", "1280", "8e-17", "14"),
+    ),
 ]
 
 
