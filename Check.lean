@@ -12,6 +12,41 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryRootFloorPassage
+import MandelbrotArea.SurgeryRootFloorNoIdentity
+import MandelbrotArea.SurgeryRootFloorNoReturn
+import MandelbrotArea.SurgeryRootFloorPassageTotal
+import MandelbrotArea.SurgeryRootFloorPassageSelect
+import MandelbrotArea.SurgeryRootFloorPassageLink
+import MandelbrotArea.SurgeryRootFloorOuterMark
+import MandelbrotArea.SurgeryRootFloorOuterUniform
+import MandelbrotArea.SurgeryRootFloorPassageReflect
+import MandelbrotArea.SurgeryRootFloorPassagePieces
+import MandelbrotArea.SurgeryRootFloorPassageSplit
+import MandelbrotArea.SurgeryRootFloorPassagePull
+import MandelbrotArea.SurgeryRootFloorPassageExit
+import MandelbrotArea.SurgeryRootFloorPassageChoice
+import MandelbrotArea.SurgeryRootFloorStraightPassage
+import MandelbrotArea.SurgeryRootFloorAccess
+import MandelbrotArea.SurgeryRootFloorLevelAccess
+import MandelbrotArea.SurgeryRootFloorTimedClearance
+import MandelbrotArea.SurgeryRootFloorRecordRepeat
+import MandelbrotArea.SurgeryRootFloorBlocked
+import MandelbrotArea.SurgeryRootFloorUnshieldedRepeat
+import MandelbrotArea.SurgeryRootFloorBranchSelection
+import MandelbrotArea.SurgeryRootFloorRadialNoReturn
+import MandelbrotArea.SurgeryRootFloorProtected
+import MandelbrotArea.SurgeryRootFloorProtectedSegments
+import MandelbrotArea.SurgeryRootFloorSegmentWindow
+import MandelbrotArea.SurgeryRootFloorSegmentPacking
+import MandelbrotArea.SurgeryRootFloorSegmentTotal
+import MandelbrotArea.SurgeryRootFloorBlockExtension
+import MandelbrotArea.SurgeryRootFloorProtectedDouble
+import MandelbrotArea.SurgeryRootFloorUnprotected
+import MandelbrotArea.SurgeryRootFloorUnprotectedChain
+import MandelbrotArea.SurgeryRootFloorManyMisses
+import MandelbrotArea.SurgeryRootFloorApproximateRecord
+import MandelbrotArea.SurgeryRootFloorFewFailures
 import MandelbrotArea.RadialSumQuadraticCentered
 import MandelbrotArea.RadialSumQuadraticStrip
 import MandelbrotArea.RadialSumQuadraticAnnulus
@@ -601,6 +636,59 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.RootFloor.Passage.size
+#check Periods.Surgery.RootFloor.Passage.shift
+#check Periods.Surgery.RootFloor.point_avoiding
+#check Periods.Surgery.RootFloor.no_identity
+#check Periods.Surgery.RootFloor.no_return
+#check Periods.Surgery.RootFloor.passage_total
+#check Periods.Surgery.RootFloor.passage_select
+#check Periods.Surgery.RootFloor.passage_link
+#check Periods.Surgery.RootFloor.outer_mark
+#check Periods.Surgery.RootFloor.outer_uniform
+#check Periods.Surgery.RootFloor.passage_reflect
+#check Periods.Surgery.RootFloor.passage_last
+#check Periods.Surgery.RootFloor.passage_whole
+#check Periods.Surgery.RootFloor.passage_split
+#check Periods.Surgery.RootFloor.passage_pull
+#check Periods.Surgery.RootFloor.passage_inverse
+#check Periods.Surgery.RootFloor.passage_exit
+#check Periods.Surgery.RootFloor.passage_floor
+#check Periods.Surgery.RootFloor.passage_choice
+#check Periods.Surgery.RootFloor.straight_passage
+#check Periods.Surgery.RootFloor.access_choice
+#check Periods.Surgery.RootFloor.access_eventual
+#check Periods.Surgery.RootFloor.level_access
+#check Periods.Surgery.RootFloor.record_inverse
+#check Periods.Surgery.RootFloor.timed_clearance
+#check Periods.Surgery.RootFloor.record_repeat
+#check Periods.Surgery.RootFloor.blocked_of_no_access
+#check Periods.Surgery.RootFloor.access_shield
+#check Periods.Surgery.RootFloor.unshielded_blocked
+#check Periods.Surgery.RootFloor.unshielded_repeat
+#check Periods.Surgery.RootFloor.select_from_mass
+#check Periods.Surgery.RootFloor.link_inverse
+#check Periods.Surgery.RootFloor.radial_no_return
+#check Periods.Surgery.RootFloor.inverse_reduce
+#check Periods.Surgery.RootFloor.Protected.mono
+#check Periods.Surgery.RootFloor.Segments.back
+#check Periods.Surgery.RootFloor.ContactFree.segments
+#check Periods.Surgery.RootFloor.protected_free
+#check Periods.Surgery.RootFloor.Segments.window
+#check Periods.Surgery.RootFloor.Segments.slope
+#check Periods.Surgery.RootFloor.segment_packing
+#check Periods.Surgery.RootFloor.segment_total
+#check Periods.Surgery.RootFloor.block_extension
+#check Periods.Surgery.RootFloor.protected_double
+#check Periods.Surgery.RootFloor.protected_reach
+#check Periods.Surgery.RootFloor.Unprotected.mono
+#check Periods.Surgery.RootFloor.unprotected_earlier
+#check Periods.Surgery.RootFloor.Unprotected.positive
+#check Periods.Surgery.RootFloor.unprotected_chain
+#check Periods.Surgery.RootFloor.many_misses
+#check Periods.Surgery.RootFloor.approximate_record
+#check Periods.Surgery.RootFloor.few_failures
+#check Periods.Surgery.RootFloor.crowded_record
 #check Periods.RadialSum.Affine.Quadratic.centered_half_plane
 #check Periods.RadialSum.Affine.Quadratic.centered_strip
 #check Periods.RadialSum.Affine.Quadratic.annulus
@@ -3496,6 +3584,59 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.RootFloor.Passage.size
+#print axioms Periods.Surgery.RootFloor.Passage.shift
+#print axioms Periods.Surgery.RootFloor.point_avoiding
+#print axioms Periods.Surgery.RootFloor.no_identity
+#print axioms Periods.Surgery.RootFloor.no_return
+#print axioms Periods.Surgery.RootFloor.passage_total
+#print axioms Periods.Surgery.RootFloor.passage_select
+#print axioms Periods.Surgery.RootFloor.passage_link
+#print axioms Periods.Surgery.RootFloor.outer_mark
+#print axioms Periods.Surgery.RootFloor.outer_uniform
+#print axioms Periods.Surgery.RootFloor.passage_reflect
+#print axioms Periods.Surgery.RootFloor.passage_last
+#print axioms Periods.Surgery.RootFloor.passage_whole
+#print axioms Periods.Surgery.RootFloor.passage_split
+#print axioms Periods.Surgery.RootFloor.passage_pull
+#print axioms Periods.Surgery.RootFloor.passage_inverse
+#print axioms Periods.Surgery.RootFloor.passage_exit
+#print axioms Periods.Surgery.RootFloor.passage_floor
+#print axioms Periods.Surgery.RootFloor.passage_choice
+#print axioms Periods.Surgery.RootFloor.straight_passage
+#print axioms Periods.Surgery.RootFloor.access_choice
+#print axioms Periods.Surgery.RootFloor.access_eventual
+#print axioms Periods.Surgery.RootFloor.level_access
+#print axioms Periods.Surgery.RootFloor.record_inverse
+#print axioms Periods.Surgery.RootFloor.timed_clearance
+#print axioms Periods.Surgery.RootFloor.record_repeat
+#print axioms Periods.Surgery.RootFloor.blocked_of_no_access
+#print axioms Periods.Surgery.RootFloor.access_shield
+#print axioms Periods.Surgery.RootFloor.unshielded_blocked
+#print axioms Periods.Surgery.RootFloor.unshielded_repeat
+#print axioms Periods.Surgery.RootFloor.select_from_mass
+#print axioms Periods.Surgery.RootFloor.link_inverse
+#print axioms Periods.Surgery.RootFloor.radial_no_return
+#print axioms Periods.Surgery.RootFloor.inverse_reduce
+#print axioms Periods.Surgery.RootFloor.Protected.mono
+#print axioms Periods.Surgery.RootFloor.Segments.back
+#print axioms Periods.Surgery.RootFloor.ContactFree.segments
+#print axioms Periods.Surgery.RootFloor.protected_free
+#print axioms Periods.Surgery.RootFloor.Segments.window
+#print axioms Periods.Surgery.RootFloor.Segments.slope
+#print axioms Periods.Surgery.RootFloor.segment_packing
+#print axioms Periods.Surgery.RootFloor.segment_total
+#print axioms Periods.Surgery.RootFloor.block_extension
+#print axioms Periods.Surgery.RootFloor.protected_double
+#print axioms Periods.Surgery.RootFloor.protected_reach
+#print axioms Periods.Surgery.RootFloor.Unprotected.mono
+#print axioms Periods.Surgery.RootFloor.unprotected_earlier
+#print axioms Periods.Surgery.RootFloor.Unprotected.positive
+#print axioms Periods.Surgery.RootFloor.unprotected_chain
+#print axioms Periods.Surgery.RootFloor.many_misses
+#print axioms Periods.Surgery.RootFloor.approximate_record
+#print axioms Periods.Surgery.RootFloor.few_failures
+#print axioms Periods.Surgery.RootFloor.crowded_record
 #print axioms Periods.RadialSum.Affine.Quadratic.centered_half_plane
 #print axioms Periods.RadialSum.Affine.Quadratic.centered_strip
 #print axioms Periods.RadialSum.Affine.Quadratic.annulus

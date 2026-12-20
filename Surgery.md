@@ -5449,6 +5449,130 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Failed inverse disks at separated times
+
+Let $P_i=f_c^i(c)$, $A_i=|P_i|$, $D_i=|(f_c^i)'(c)|$ and
+$E_i=2A_iD_i=D_{i+1}$. Suppose $c$ has no attracting cycle.
+Call a visit $i$ bad at scale $\eta$ if the inverse of $f_c^i$
+through $c$ does not extend univalently over $B(P_i,\eta A_i)$.
+
+### A finite number of bad visits is allowed
+
+Fix $k,m\in\mathbb N$ and $\eta>0$.
+[Lean proves](MandelbrotArea/SurgeryRootFloorFewFailures.lean)
+that there exists $0<\gamma\le1/4$ with the following property.
+Suppose
+$$
+  t\le n<2^m t,\qquad A_i\ge(1-\gamma)A_n\quad(0\le i<n).
+$$
+Among $i<t$ with $|P_i-P_n|<\eta A_n$, allow up to $k$ bad
+visits at scale $\eta$. There is **no limit** on the number of
+other visits. Then there is a univalent inverse through $c$ on
+$B(P_n,\gamma A_n)$. In particular
+$$
+   \gamma\le 2 S E_n,\qquad
+   f_c^j(x)=0,\quad j\le n
+      \quad\Longrightarrow\quad
+       \gamma A_n^2\le 2 E_n |x-c|,
+$$
+where $S$ is the absolute constant `scaleCost`.
+No derivative hypothesis is used. When $E_n\le K$, the last
+inequality gives shielding with constant $2K/\gamma$.
+
+There is a stronger [time separation conclusion](MandelbrotArea/SurgeryRootFloorUnprotectedChain.lean)
+at an exact minimum. For any $k,m\in\mathbb N$ and $0<\delta\le1$
+there is $\gamma>0$ such that failure at scale $\gamma$ at
+$n$ with $A_i\ge A_n$ for all $i<n$ forces
+$$
+ n=i_0,\qquad 2^m i_{j+1}\le i_j,\qquad
+ |P_{i_j}-P_n|<\delta A_n\quad(0\le j\le k).
+$$
+All $i_j$ are positive. Each lacks an inverse of radius $\delta A_n$.
+Take $m\ge1$ to force distinct times. Thus failure at arbitrarily
+small scales requires arbitrarily long lists of failures at
+widely separated times.
+
+### How to double the protected time interval
+
+Fix a target $y$ with $r=|y|>0$ and $A_i\ge r$ for $i<n$.
+An interval $[0,t)$ is protected at radius $R$ if each $i<t$
+with $|P_i-y|<R$ has an inverse through $c$ of radius $R$.
+
+1. Assume protection with $R=\delta r$ and $0<\delta\le1$.
+   For some $0<\alpha\le\delta$,
+   [all segments of length at most t](MandelbrotArea/SurgeryRootFloorProtectedSegments.lean)
+   ending at $P_j\in\overline B(y,\alpha r)$, $j\le n$, have
+   inverse branches of radius $\alpha r$. Otherwise a first contact
+   of order $i<t$ reaches $c$, with $|P_i-y|<\delta r$.
+   Apply the [reflection estimate](MandelbrotArea/SurgeryRootFloorReflectedSmall.lean)
+   to the available inverse at $i$ to deduce $A_{j-i-1}<r$,
+   a contradiction. This argument excludes every such contact.
+2. If $t\le n$, a positive iterate of length at most $t$ cannot
+   be uniformly too close to the identity on the disk of radius
+   $\alpha r/10^8$ at $y$. To see this even when many early values
+   approach $y$, [shift the center inward](MandelbrotArea/SurgeryRootFloorRadialNoReturn.lean)
+   to $(1-4\alpha/10^9)y$. Now the segment to zero has clearance
+   from the whole prefix. Near identity propagates to zero, where
+   it contradicts evenness on a pair of opposite points.
+3. Assume $t\le n\le2t$. For sufficiently small $R'$ proportional
+   to $\alpha r$ and $|P_n-y|\le R'$, consider $i\le n$ with
+   $n-i\le t$ and $|P_i-P_n|\le R'$. Step 1 bounds $D_i\le8D_n$
+   by the absence of attraction. Within a factor of 16 in derivative,
+   [packing the branches](MandelbrotArea/SurgeryRootFloorSegmentPacking.lean)
+   bounds their number. Too many would produce the near identity
+   forbidden in step 2. Summing geometric bands gives
+   [$\sum D_i\le C D_n$](MandelbrotArea/SurgeryRootFloorSegmentTotal.lean).
+4. [Select a visit](MandelbrotArea/SurgeryRootFloorBranchSelection.lean)
+   $l$ in this block and $d=R'D_l/(C D_n)$ with
+   $|P_l-P_n|+d\le R'$ and no $P_i$ for $i<l$, $n-i\le t$ inside
+   $B(P_l,d)$. A failed inverse there would have contact order $i$
+   with $n-i>t$, hence $i<t$, contradicting step 1. Composing at $l$
+   [gives the inverse at n](MandelbrotArea/SurgeryRootFloorBlockExtension.lean)
+   with radius $R'/(4C)$.
+5. [Iterate this doubling](MandelbrotArea/SurgeryRootFloorProtectedDouble.lean)
+   any fixed number of times. The contrapositive passes a failure
+   back by an arbitrary fixed time factor. Apply it repeatedly.
+   For the [approximate minimum](MandelbrotArea/SurgeryRootFloorApproximateRecord.lean)
+   use $y=(1-\gamma)P_n$ and count the distinct positive indices
+   in the requested prefix.
+
+### Connected access for general returns
+
+Without a radial minimum, a [passage](MandelbrotArea/SurgeryRootFloorPassage.lean)
+of width $r$ is a connected set from $P_n$ to zero in
+$\overline B(0,B r)$ such that every point of the set has at most
+one distinct early value $P_i$, $i<t$, in its open $r$-disk.
+Both endpoints must be at least $4r$ from every early value.
+The exceptional value can vary with the point. When $n+1\le bt$,
+the [connected pullback estimate](MandelbrotArea/SurgeryRootFloorPassagePull.lean)
+below still holds with this hypothesis. The key change is
+[propagation of near identity](MandelbrotArea/SurgeryRootFloorNoReturn.lean)
+along the passage with one local exception at a time.
+
+Take $r=\epsilon A_n$, $B=1/\epsilon$, $0<\epsilon\le1$. If
+$E_n\le K$, [the alternative](MandelbrotArea/SurgeryRootFloorAccess.lean)
+is a bounded score component of period in $(t,n+1]$ or an inverse
+of radius $\delta A_n$, with uniform constants for each $b,K,\epsilon$.
+[The line segment suffices](MandelbrotArea/SurgeryRootFloorStraightPassage.lean)
+if the endpoints are clear and distinct early values with
+$A_i+2r<A_n$ are separated in pairs by at least $2r$.
+
+Consequently, if coverage fails, for each fixed $m,K,\eta>0$
+there are $\epsilon>0$ and a shielding constant such that at late
+unshielded visits with $E_n\le K$, either some $2^m i\le n$
+has $A_i<(1-2\epsilon)A_n$, or [one finds](MandelbrotArea/SurgeryRootFloorUnshieldedRepeat.lean)
+$$
+  2^m i\le n,\qquad |P_i-P_n|<\eta A_n,\qquad
+  (i+1)D_i\le36^m(n+1)D_n .
+$$
+Here $m$ is an integer and $K\ge1$. At a full radial minimum,
+[the same timed visit](MandelbrotArea/SurgeryRootFloorRecordRepeat.lean)
+follows from a sufficiently small failed disk alone.
+
+The inverse disk is a dynamical conclusion. It remains to obtain
+parameter components in the shielded case, or rule out this case,
+and to handle unboundedly many earlier failures.
+
 ## Connected pullbacks and the middle of the orbit
 
 Use $P_j=f_c^j(c)$, $A_j=|P_j|$, $D_j=|(f_c^j)'(c)|$ and

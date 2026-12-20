@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Failed inverse disks at separated times](Surgery.md#failed-inverse-disks-at-separated-times). At an approximate minimum, Lean allows a fixed number of earlier failed visits and arbitrarily many visits with available inverses. Failure at a sufficiently small scale at a minimum forces many earlier failures near the same point at widely separated times. A connected passage gives an alternative for general returns.
+
 [Cancellation of the second derivative at satellite contacts](RadialSum.md#cancellation-of-the-second-derivative-at-satellite-contacts). For every fixed parent Lean proves an unconditional error of order $o(1/Q)$ after pairing two derivative terms. It evaluates two related sums over actual children of the cardioid and period-two disk. Separate absolute convergence uses external multiplier estimates.
 
 [Connected pullbacks and the middle of the orbit](Surgery.md#connected-pullbacks-and-the-middle-of-the-orbit). Lean removes the middle-visit condition from the component or shielding alternative. A comparison at twice the final radius on any fixed initial fraction suffices at bounded exit derivative. A separate connected pullback estimate has no derivative cap.
