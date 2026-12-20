@@ -12,6 +12,38 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryRootFloorWideSpeed
+import MandelbrotArea.SurgeryRootFloorWideProducts
+import MandelbrotArea.SurgeryRootFloorWideSeparation
+import MandelbrotArea.SurgeryRootFloorClosestDrop
+import MandelbrotArea.SurgeryRootFloorIsolatedDrop
+import MandelbrotArea.SurgeryRootFloorDropDisk
+import MandelbrotArea.SurgeryRootFloorDropReturn
+import MandelbrotArea.SurgeryRootFloorDropObstruction
+import MandelbrotArea.RadialSumWeightedBandRefinement
+import MandelbrotArea.SurgeryRootFloorCubicChain
+import MandelbrotArea.SurgeryRootFloorRecordDisk
+import MandelbrotArea.SurgeryRootFloorRecordDrop
+import MandelbrotArea.SurgeryRootFloorRecordSlope
+import MandelbrotArea.SurgeryRootFloorRecordComponent
+import MandelbrotArea.SurgeryRootFloorSublevelBound
+import MandelbrotArea.SurgeryRootFloorMovingDisk
+import MandelbrotArea.SurgeryRootFloorDiskSpeed
+import MandelbrotArea.SurgeryRootFloorLogarithmicGain
+import MandelbrotArea.SurgeryRootFloorDropTransfer
+import MandelbrotArea.SurgeryRootFloorDropCoverage
+import MandelbrotArea.SurgeryRootFloorShortenMass
+import MandelbrotArea.SurgeryRootFloorSecondMass
+import MandelbrotArea.SurgeryRootFloorEitherMass
+import MandelbrotArea.SurgeryRootFloorMovingSum
+import MandelbrotArea.SurgeryRootFloorSublevelZero
+import MandelbrotArea.SurgeryRootFloorSpatialSum
+import MandelbrotArea.SurgeryRootFloorMovingError
+import MandelbrotArea.SurgeryRootFloorInverseScale
+import MandelbrotArea.SurgeryRootFloorFindCenter
+import MandelbrotArea.SurgeryRootFloorClearGain
+import MandelbrotArea.SurgeryRootFloorEarlierRoot
+import MandelbrotArea.SurgeryRootFloorSpatialCoverage
 import MandelbrotArea.SurgeryRootFloorEntryMass
 import MandelbrotArea.SurgeryRootFloorEntryPrice
 import MandelbrotArea.SurgeryRootFloorScaledDerivative
@@ -354,6 +386,50 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.RootFloor.wide_speed
+#check Periods.Surgery.RootFloor.wide_products
+#check Periods.Surgery.RootFloor.wide_failure
+#check Periods.Surgery.RootFloor.wide_separation
+#check Periods.Surgery.RootFloor.closest_drop
+#check Periods.Surgery.RootFloor.root_input
+#check Periods.Surgery.RootFloor.isolated_drop
+#check Periods.Surgery.RootFloor.drop_disk
+#check Periods.Surgery.RootFloor.drop_return
+#check Periods.Surgery.RootFloor.power_drop
+#check Periods.Surgery.RootFloor.drop_obstruction
+#check Periods.RadialSum.Weighted.Band.refinement_test
+#check Periods.RadialSum.Weighted.Band.refinement_candidates
+#check Periods.Surgery.RootFloor.cubic_chain
+#check Periods.Surgery.RootFloor.record_disk
+#check Periods.Surgery.RootFloor.record_drop
+#check Periods.Surgery.RootFloor.record_slope
+#check Periods.Surgery.RootFloor.record_component
+#check Periods.Surgery.RootFloor.record_coverage
+#check Periods.Surgery.RootFloor.low_drop_coverage
+#check Periods.Surgery.RootFloor.sublevel_bound
+#check Periods.Surgery.RootFloor.moving_disk
+#check Periods.Surgery.RootFloor.disk_speed
+#check Periods.Surgery.RootFloor.disk_inside
+#check Periods.Surgery.RootFloor.slope_combine
+#check Periods.Surgery.RootFloor.logarithmic_gain
+#check Periods.Surgery.RootFloor.drop_transfer
+#check Periods.Surgery.RootFloor.drop_coverage
+#check Periods.Surgery.RootFloor.drop_limit
+#check Periods.Surgery.RootFloor.shorten_mass
+#check Periods.Surgery.RootFloor.second_mass
+#check Periods.Surgery.RootFloor.either_mass
+#check Periods.Surgery.RootFloor.first_mass
+#check Periods.Surgery.RootFloor.moving_sum
+#check Periods.Surgery.RootFloor.sublevel_zero
+#check Periods.Surgery.RootFloor.spatial_sum
+#check Periods.Surgery.RootFloor.moving_error
+#check Periods.Surgery.RootFloor.inverse_scale
+#check Periods.Surgery.RootFloor.find_center
+#check Periods.Surgery.RootFloor.center_gain
+#check Periods.Surgery.RootFloor.clear_gain
+#check Periods.Surgery.RootFloor.earlier_root
+#check Periods.Surgery.RootFloor.spatial_coverage
+#check Periods.Surgery.RootFloor.spatial_limit
 #check Periods.Surgery.RootFloor.entry_mass
 #check Periods.Surgery.RootFloor.entry_price
 #check Periods.Surgery.RootFloor.entry_count
@@ -2586,6 +2662,50 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.RootFloor.wide_speed
+#print axioms Periods.Surgery.RootFloor.wide_products
+#print axioms Periods.Surgery.RootFloor.wide_failure
+#print axioms Periods.Surgery.RootFloor.wide_separation
+#print axioms Periods.Surgery.RootFloor.closest_drop
+#print axioms Periods.Surgery.RootFloor.root_input
+#print axioms Periods.Surgery.RootFloor.isolated_drop
+#print axioms Periods.Surgery.RootFloor.drop_disk
+#print axioms Periods.Surgery.RootFloor.drop_return
+#print axioms Periods.Surgery.RootFloor.power_drop
+#print axioms Periods.Surgery.RootFloor.drop_obstruction
+#print axioms Periods.RadialSum.Weighted.Band.refinement_test
+#print axioms Periods.RadialSum.Weighted.Band.refinement_candidates
+#print axioms Periods.Surgery.RootFloor.cubic_chain
+#print axioms Periods.Surgery.RootFloor.record_disk
+#print axioms Periods.Surgery.RootFloor.record_drop
+#print axioms Periods.Surgery.RootFloor.record_slope
+#print axioms Periods.Surgery.RootFloor.record_component
+#print axioms Periods.Surgery.RootFloor.record_coverage
+#print axioms Periods.Surgery.RootFloor.low_drop_coverage
+#print axioms Periods.Surgery.RootFloor.sublevel_bound
+#print axioms Periods.Surgery.RootFloor.moving_disk
+#print axioms Periods.Surgery.RootFloor.disk_speed
+#print axioms Periods.Surgery.RootFloor.disk_inside
+#print axioms Periods.Surgery.RootFloor.slope_combine
+#print axioms Periods.Surgery.RootFloor.logarithmic_gain
+#print axioms Periods.Surgery.RootFloor.drop_transfer
+#print axioms Periods.Surgery.RootFloor.drop_coverage
+#print axioms Periods.Surgery.RootFloor.drop_limit
+#print axioms Periods.Surgery.RootFloor.shorten_mass
+#print axioms Periods.Surgery.RootFloor.second_mass
+#print axioms Periods.Surgery.RootFloor.either_mass
+#print axioms Periods.Surgery.RootFloor.first_mass
+#print axioms Periods.Surgery.RootFloor.moving_sum
+#print axioms Periods.Surgery.RootFloor.sublevel_zero
+#print axioms Periods.Surgery.RootFloor.spatial_sum
+#print axioms Periods.Surgery.RootFloor.moving_error
+#print axioms Periods.Surgery.RootFloor.inverse_scale
+#print axioms Periods.Surgery.RootFloor.find_center
+#print axioms Periods.Surgery.RootFloor.center_gain
+#print axioms Periods.Surgery.RootFloor.clear_gain
+#print axioms Periods.Surgery.RootFloor.earlier_root
+#print axioms Periods.Surgery.RootFloor.spatial_coverage
+#print axioms Periods.Surgery.RootFloor.spatial_limit
 #print axioms Periods.Surgery.RootFloor.entry_mass
 #print axioms Periods.Surgery.RootFloor.entry_price
 #print axioms Periods.Surgery.RootFloor.entry_count

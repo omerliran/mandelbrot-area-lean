@@ -663,29 +663,29 @@ gives the highest.
 
 | Part | Distinct components checked | Lower bound |
 | --- | ---: | ---: |
-| $X_0$ | 221,239,179 | 0.08350901615901535294 |
-| $X_1$ | 276,446,763 | 0.21150623658745408374 |
-| $X_2$ | 262,289,074 | 0.02682965274926318982 |
-| $Q$ | 593,699,203 | 0.00664825470940848466 |
+| $X_0$ | 221,239,179 | 0.08350901630914691995 |
+| $X_1$ | 276,446,763 | 0.21150623672641067211 |
+| $X_2$ | 262,289,074 | 0.02682965287056400345 |
+| $Q$ | 593,699,203 | 0.00664825490051663639 |
 
 These are [external integer checks](numerics/README.md#testing-the-two-proposed-attracting-areas)
-rounded down. Including the main cardioid gives $|H|>1.50659040530131357560$.
+rounded down. Including the main cardioid gives $|H|>1.50659040590281069635$.
 The [component count](MandelbrotArea/RadialSumInventoryExtended.lean) through
 period 24 is 16,772,858. Lean proves the exact count period by period.
 The integer checks found that many distinct centers over these periods.
 For larger periods the search is partial. The four lower bounds are
 explicit hypotheses of
-[`expanded_candidates`](MandelbrotArea/RadialSumWeightedBandExpanded.lean).
+[`refinement_candidates`](MandelbrotArea/RadialSumWeightedBandRefinement.lean).
 Lean proves that under those hypotheses either proposed value
 of the unweighted sum requires
 
 $$
--0.001251850386888791<C_2<-0.001250325346140276.
+-0.001251850241275148<C_2<-0.001250325818987044.
 $$
 
 Evaluating the two ceilings separately with [rational intervals](numerics/bands.py)
 still gives overlapping ranges. The gap from the lower bound to
-the smaller proposed attracting area is about $1.4830\cdot10^{-6}$.
+the smaller proposed attracting area is about $1.4824\cdot10^{-6}$.
 The two proposed areas differ by about $1.722\cdot10^{-10}$.
 Neither is excluded. No estimate for the nonattracting part of the
 Mandelbrot set is used here.

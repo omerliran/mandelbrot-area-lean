@@ -112,6 +112,7 @@ EXTRA = [
     ),
     ("halo", "satellites", ("atoms",), ("5e-20", "1e-19", "512", "48000")),
     ("spray", "offspring", ("pico",), ("1e-19", "1", "1", "32000")),
+    ("picofull", "refine", ("pico",), (1e-12, 3, True)),
 ]
 
 

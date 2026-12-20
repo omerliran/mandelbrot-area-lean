@@ -2,8 +2,8 @@
 
 The largest run in this directory gives
 $$
- |H|\ge \frac{637448060816905208718472767865335653}{2^{120}}\pi
-     > 1.50659040530131357560125654 .
+ |H|\ge \frac{637448061071402497337446925381770915}{2^{120}}\pi
+     > 1.50659040590281069635048201 .
 $$
 Here $H$ is the union of all attracting components. Each such component
 lies in the Mandelbrot set. The computation uses C++ integer arithmetic
@@ -78,10 +78,11 @@ All generation and verification after obtaining the input are offline.
 | `affiliates` | 1,127,431,531 | 1.50659010157182639216132971 |
 | `pico` | 1,219,960,451 | 1.50659031150891136014815279 |
 | `spray` | 1,337,130,852 | 1.50659040459866131932095575 |
-| `inventory` | 1,353,674,220 | 1.50659040530131357560125654 |
+| `picofull` | 1,337,130,852 | 1.50659040520015844007018122 |
+| `inventory` | 1,353,674,220 | 1.50659040590281069635048201 |
 
-Only the last two rows use `--tight`.
-The last row retained 677,207,431 representatives and dropped 213,630,225
+Only the last three rows use `--tight`.
+The last row retained 677,207,431 representatives and dropped 215,261,655
 proposals, including the lists superseded by the inventory. The maximum
 period retained was 10,944. The last line of `periods.txt` contains the
 totals. Different floating-point implementations can give different
@@ -127,7 +128,7 @@ copied unchanged. There is no completeness claim above period 24.
 [The rational check](bands.py) groups the contributions by the
 highest power of two dividing each period. It uses the exact cardioid
 area in place of its lower bound. It checks the period totals against
-the summary row. Numerical inputs to Lean's [four-band test](../MandelbrotArea/RadialSumWeightedBandExpanded.lean)
+the summary row. Numerical inputs to Lean's [four-band test](../MandelbrotArea/RadialSumWeightedBandRefinement.lean)
 are rounded **down** to 20 places. These four inputs remain explicit
 hypotheses in Lean.
 
@@ -182,7 +183,11 @@ retries. The `pico` stage searches a finer mesh in four residue classes,
 with 56,298,179 proposals and 15,406 retries. The `halo` stage checks
 53,496,490 satellite proposals from the original parents, including
 30,404 retries. The `spray` stage checks 58,305,492 from the `pico`
-parents, including 8,445 retries. Every retry passed.
+parents, including 8,445 retries. Every retry passed. The `picofull`
+stage recomputes 1,631,430 of those original mesh proposals with
+longer series and GMP. After taking the maximum at each component
+and applying the inventory, the bound increased in 601 periods.
+No component count changed.
 All `--through` options operate cumulatively.
 
 The [input reader](proposal.hpp) accepts finite subnormal coordinates.

@@ -5449,6 +5449,130 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## A drop in distance to preimages
+
+Take $c$ outside the attracting locus, $f(z)=z^2+c$, $P_i=f^i(c)$,
+$D_i=(f^i)'(c)$, $E_i=|D_{i+1}|$, $W_n=\sum_{j=0}^n1/|D_j|$ and
+$\sigma_n=\sum_{j=0}^n1/D_j$. Put
+$$
+ \rho_n=\min\{|x-c|:f^i(x)=0,\ 0\le i\le n\},\qquad
+ R_n=\rho_{n-1}/\rho_n \quad (n>0).
+$$
+The corresponding parameter distance $d_n$ is the distance to centers
+of period at most $n+1$. Write $G_n=d_{n-1}/d_n$.
+
+### Unconditional return estimate
+
+There is a universal $A>1$. For $T\ge1$ and $E\ge\max(1,E_n)$, if
+$R_n\ge A T^2 E^2$, then
+$$
+ E_n>1/64,\qquad |P_n|^2\le E_n\rho_n,\qquad
+ |P_i|\ge T\sqrt E\,|P_n|\quad(i<n).
+$$
+[Lean proves this](MandelbrotArea/SurgeryRootFloorDropReturn.lean)
+without any bound on the earlier derivatives or the parameter distance.
+In fact the [nearest root](MandelbrotArea/SurgeryRootFloorIsolatedDrop.lean)
+is unique, including among roots of the same depth. The iterate
+$f^n$ is [injective](MandelbrotArea/SurgeryRootFloorDropDisk.lean)
+on $B(c,16T\rho_n)$.
+
+The main step rules out two nearby terminal roots. Suppose all earlier
+roots lie outside the disk of radius $\mathrm{width}\,(Qr)^2$ with
+$Q\ge1$. For universal $B,\eta>0$, assume
+$Br|D_n|\le Q$ and $B E_n\le Q$. Then any root of $f^n$ within $32r^2$
+of $c$ has [separation](MandelbrotArea/SurgeryRootFloorWideSeparation.lean)
+at least $\eta r^2$ from all other roots of $f^n$. Otherwise a close
+pair gives a peak of the logarithmic derivative at an earlier step $j$.
+Applying the logarithmic bound to $f^j/Q$ keeps the peak threshold
+independent of $Q$ and gives
+[$r|D_j|>Q$](MandelbrotArea/SurgeryRootFloorWideSpeed.lean).
+Dividing by the factor at this step gives both bounds needed to
+[shorten the orbit](MandelbrotArea/SurgeryRootFloorWideProducts.lean)
+and contradict the [last-iterate estimate](MandelbrotArea/SurgeryLastDiskExclude.lean).
+
+Take $r^2$ proportional to $T\rho_n$ and $Q$ proportional to
+$E\sqrt T$. The [input estimate](MandelbrotArea/SurgeryRootFloorClosestDrop.lean)
+uses $\rho_n\le\mathrm{scaleCost}\,|P_n|^2$. The separation now gives
+a disk with just one terminal root and no earlier roots. The growth
+estimate on the resulting univalent disk gives
+$|P_n|\le2\rho_n|D_n|$. Multiplication by $|P_n|$ gives the stated
+bound. Applying the same first-root inequality at all earlier depths
+proves the last assertion after increasing $A$.
+
+### Three tests for coverage
+
+1. Fix $K\ge1$. Call $n$ a weighted record if $E_n\le K$ and
+   $|P_n|^2E_n\le K\max(|P_n|^2,|P_i|^2)E_i$ for all $i<n$.
+   There are $T,D$ depending only on $K$ such that at each weighted
+   record with $R_n\ge T$, Lean gives an attracting component of
+   **exact period $n+1$** with score at most $D$. Thus
+   [arbitrarily late such records suffice](MandelbrotArea/SurgeryRootFloorRecordComponent.lean)
+   for coverage. This includes ordinary derivative records.
+   In fact any fixed drop $R_n\ge1+\eta$ at a weighted record gives
+   [$|P_n|^2\le C E_n\rho_n$ and $E_n\ge c_0>0$](MandelbrotArea/SurgeryRootFloorRecordDrop.lean),
+   with constants depending on $K,\eta$. It follows by
+   [propagating control](MandelbrotArea/SurgeryRootFloorRecordDisk.lean)
+   up to the nearest root. For a deep return the derivative floor gives
+   a [quadratic bound](MandelbrotArea/SurgeryRootFloorRecordSlope.lean)
+   on earlier inverse derivatives in terms of the orbit ratio.
+
+2. Fix $K\ge1$ and any nonnegative integer $N$. At an infinitely
+   renormalizable parameter where coverage fails, there is a threshold
+   $T=T(K,N)$ such that for all sufficiently large $n$ with $E_n\le K$
+   and $R_n\ge T$, some $i<n$ must satisfy
+   $$
+    |P_i|^N E_i<|P_n|^N .
+   $$
+   This [obstruction](MandelbrotArea/SurgeryRootFloorDropObstruction.lean)
+   follows by applying terminal packing to the deep return. Excluding
+   such a small derivative for one fixed power at arbitrarily large
+   drops would suffice.
+
+3. For a universal $C$ and $1\le T<R_n$, Lean proves the
+   [transfer estimate](MandelbrotArea/SurgeryRootFloorDropTransfer.lean)
+   $$
+     T|\sigma_n| \le C W_n G_n(1+\log T).
+   $$
+   For a parameter in the exceptional set, if $E_n$ stays bounded
+   along an infinite subsequence with
+   $T|\sigma_n|>2C W_n(1+\log T)$ for some such $T$ at each index,
+   [coverage follows](MandelbrotArea/SurgeryRootFloorDropCoverage.lean).
+   The cancellation ratio $|\sigma_n|/W_n$ may tend to zero.
+   This test has no earlier derivative envelope assumption.
+
+For the third test move the nearest preimage $y$ holomorphically
+and let $F(a)=a-y(a)$. The [derivative of $F$](MandelbrotArea/SurgeryRootFloorMovingSum.lean)
+is the sum of reciprocal derivatives based at $y(a)$ through time $n$.
+Control of its [spatial variation](MandelbrotArea/SurgeryRootFloorSpatialSum.lean)
+and [change with parameter](MandelbrotArea/SurgeryRootFloorMovingError.lean)
+gives two estimates. A [direct inverse step](MandelbrotArea/SurgeryRootFloorFindCenter.lean)
+leads to $(|\sigma_n|/W_n)^2R_n\le C'G_n$.
+The [sharper estimate](MandelbrotArea/SurgeryRootFloorLogarithmicGain.lean)
+uses a [uniform bound](MandelbrotArea/SurgeryRootFloorMovingDisk.lean)
+on the displacement over a disk of radius proportional to
+$T\rho_n/W_n$. Shrinking this disk by $G_n$ excludes zeros of $F$,
+so a logarithmic derivative estimate applies.
+
+### Two close visits
+
+For a separate estimate assume $c$ is infinitely renormalizable and
+$k$ is shielded with constant $B$. Put $r=|P_k|$. Fix $T\ge1$ and
+$\eta>0$. If $i<j\le k$, $|P_i|,|P_j|\le Tr$,
+$|P_j-P_i|\le\delta r$ and **either** $E_i\ge\eta$ or $E_j\ge\eta$,
+then
+$$
+ W_k-W_i\le C(W_j-W_i),\qquad W_j\ge W_k/C .
+$$
+Here $\delta>0$ and $C\ge1$ depend only on $B,T,\eta$.
+The [proof](MandelbrotArea/SurgeryRootFloorEitherMass.lean) uses
+the comparison of matched sums and the spacing of strong visits.
+It does not assume failure of coverage.
+
+The proofs leave open how to force a test for every infinitely
+renormalizable parameter. In particular the mere existence of
+arbitrarily late derivative records gives no lower bound on $R_n$
+beyond one.
+
 ## Locating a large partial sum after a return
 
 Use $P_i=f_c^i(c)$, $D_i=(f_c^i)'(c)$, $E_i=|D_{i+1}|$,
