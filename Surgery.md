@@ -5449,6 +5449,104 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## A short neutral period at every weak visit
+
+Let $P_i(a)=f_a^i(a)$, $E_i(a)=(f_a^{i+1})'(a)$, where this prime
+means differentiation in the dynamical plane. Write
+$L_i=E_i'(c)/E_i(c)$ with the prime here meaning differentiation in
+the **parameter**. Put $d_k$ equal to the distance from $c$ to the
+nearest center of period at most $k+1$.
+
+Fix `InfiniteReturns c` and $B,T\ge1$. At a shielded time $k$ put
+$r=|P_k(c)|$, so that $r^2\le B|x-c|$ for every $f_c^h(x)=0$ with
+$0\le h\le k$. Then [`all_quiet`](MandelbrotArea/RimReturnPlaneSeparatorAllQuiet.lean)
+gives a bounded list of positive periods for each such $k$.
+Its cardinality bound is independent of $k$ and of all the choices below.
+
+Choose a positive integer $A$, a number $0<\beta<1$, an accuracy
+$\varepsilon>0$ and an integer $N\ge1$. There is a threshold
+$\theta>0$ such that at all sufficiently late shielded $k$, every
+$i\le k$ with
+$$
+ |P_i(c)|\le Tr,\qquad |E_i(c)|\le\theta
+$$
+has a period $q$ from the list satisfying the conclusions below,
+provided at least one of these conditions holds.
+
+* $i+1\le A(k-i)$. This case holds unconditionally.
+* Coverage fails at $c$. In this case **even $i=k$ is allowed**.
+
+### The estimates for the same period
+
+Set $j=i+q$. The conclusion [`Quiet`](MandelbrotArea/RimReturnPlaneSeparatorQuiet.lean)
+includes $q\le i$, $Nq\le i+1$, no centers of period at most
+$i+Nq+1$ in the open disk $B(c,\beta d_k)$, and
+$$
+ \left|\left|E_j(c)/E_i(c)\right|-1\right|<\varepsilon,\qquad
+ d_k|L_j-L_i|<\varepsilon .
+$$
+There is one sign $\sigma\in\{1,-1\}$ such that for **every**
+$|a-c|\le\beta d_k$,
+$$
+ \left|\sigma P_j(a)/P_i(a)-1\right|\le\varepsilon,\qquad
+ \left|E_j(a)/E_i(a)-E_j(c)/E_i(c)\right|<\varepsilon.
+$$
+
+The [period bounds](MandelbrotArea/RimReturnGapNearLabels.lean)
+also give $|P_{q-1}(c)|\le Kr$ and
+$\eta\le|E_{q-1}(c)|\le K$ with $K,\eta>0$ fixed before
+$A,\beta,\varepsilon,N$. There is a point $z$ fixed by $f_c^q$
+within $\varepsilon r^2$ of $P_{i+1}(c)$ with
+$1<|(f_c^q)'(z)|<1+\varepsilon$. Its least period may divide $q$.
+With arbitrary nonnegative weights on such a finite collection of
+visits of positive total weight,
+[`weighted_quiet`](MandelbrotArea/RimReturnPlaneSeparatorWeightedQuiet.lean)
+gives a fixed positive fraction of the weight with the **same**
+$q,z$. The fraction can depend on the test choices.
+
+### Proof
+
+1. Use the [weighted selection of periodic points](MandelbrotArea/RimReturnGapNearWeighted.lean).
+   The integer $m$ controlling weight loss also gives a disk of
+   radius $\ell^2/(2m)$ around $z$ on which the displacement of
+   $f_c^q$ is bounded by $4\ell^2$, where $\ell=\alpha r$
+   for a fixed $0<\alpha\le1$. At fixed $m$, [Cauchy estimates](MandelbrotArea/RimReturnPlaneSeparatorMarkedDisk.lean)
+   control the return on a smaller disk independent of the accuracy.
+2. For a [sequence of improving matches](MandelbrotArea/RimReturnPlaneSeparatorMatching.lean)
+   at this fixed $m$, every fixed number of passes keeps the roots
+   of zero [separated](MandelbrotArea/RimReturnPlaneSeparatorMatchedSafe.lean)
+   from $P_i(c)$ in units of $|P_i(c)|$. At the same time one can
+   get [as close as desired](MandelbrotArea/RimReturnPlaneSeparatorMatchedRoots.lean)
+   by allowing more passes, still bounded in number for each accuracy.
+   [Clearance](MandelbrotArea/RimReturnPlaneSeparatorMatchedRoom.lean)
+   follows from the original time window or, under failure of coverage,
+   by tracing a hypothetical new center back to a forbidden root.
+3. [Move a common root](MandelbrotArea/RimReturnPlaneSeparatorShared.lean)
+   close to both visits, reflecting it if needed. This gives the
+   signed ratio and a [uniform bound](MandelbrotArea/RimReturnPlaneSeparatorLagFlat.lean)
+   on the normalized return near one. A [contracting limit](MandelbrotArea/RimReturnPlaneSeparatorLagTrap.lean)
+   would trap the root away from zero. Evenness makes the sign harmless
+   for the iterate that reaches zero.
+4. The [shifted slope at the orbit point](MandelbrotArea/RimReturnPlaneSeparatorMatchedSlope.lean)
+   has norm tending to one. Each fixed power of the inverse
+   derivative quotient is [eventually bounded by two](MandelbrotArea/RimReturnPlaneSeparatorLagPower.lean).
+   [Differentiating the powers](MandelbrotArea/RimReturnPlaneSeparatorLagRate.lean)
+   gives the logarithmic derivative conclusion. [Schwarz–Pick](MandelbrotArea/RimReturnPlaneSeparatorLagVariation.lean)
+   gives [uniform constancy](MandelbrotArea/RimReturnPlaneSeparatorLagPhase.lean)
+   on every smaller disk without choosing a limiting angle.
+5. [Contradiction by sequences](MandelbrotArea/RimReturnPlaneSeparatorFixedMark.lean)
+   gives a tolerance for each $m$. The weighted selection accepts
+   this entire sequence of tolerances and returns a finite upper
+   bound on $m$. Taking extrema over that finite range gives one
+   threshold. A singleton yields the result for each visit.
+
+[`quiet_coverage`](MandelbrotArea/RimReturnPlaneSeparatorQuietCoverage.lean)
+takes the contrapositive at $i=k$. For fixed $\beta,\varepsilon,N$,
+it suffices to find arbitrarily weak shielded returns where **every**
+eligible short strong period fails at least one test, for any fixed
+bounds $K,\eta$. Neither the existence of such returns nor the exclusion
+of this simultaneous rigidity has been proved.
+
 ## Exceptional scales for changes in center distance
 
 Let $P_i=f_c^i(c)$, $D_i=|(f_c^i)'(c)|$, and $d_i$ be the distance

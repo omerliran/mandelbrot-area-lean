@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[A short neutral period at every weak visit](Surgery.md#a-short-neutral-period-at-every-weak-visit). A single period from a bounded list controls the orbit ratio up to sign, the dynamical derivative ratio and its logarithmic derivative. The result holds unconditionally with a fixed fraction of time remaining and at every visit if coverage fails. The simultaneous rigidity has yet to be excluded.
+
 [Exceptional scales for changes in center distance](Surgery.md#exceptional-scales-for-changes-in-center-distance). If coverage fails, among the dyadic band indices through $2^n$ only $o(n)$ bands admit a fixed relative change of nearest-center distance within logarithmic time of a shielded return. Each late exception requires exponential growth at an isolated record of the phase logarithmic derivative.
 
 [Spacing of visits and forward control](Surgery.md#spacing-of-visits-and-forward-control). At a shielded return, any two visits on its scale force an earlier strong visit of period at most their time gap. Under failure of coverage, the nearest-center distance changes by a vanishing fraction both before and after the return whenever $4^{|n-k|}|P_k|$ stays bounded.
