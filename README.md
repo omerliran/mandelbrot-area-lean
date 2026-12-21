@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Short intervals in the middle of the orbit](Surgery.md#short-intervals-in-the-middle-of-the-orbit). For nearby centers a failed test forces intervals away from both ends on which the signed sum stays large and changes arbitrarily little. The required disk radius grows explicitly with the precision.
+
 [Injectivity only where the signed sum stays large](Surgery.md#injectivity-only-where-the-signed-sum-stays-large). The shielded coverage test uses no temporal square sum or second derivative bound. A failed interval forces an inverse branch to meet the critical value at every later time.
 
 [Finite tests for the exceptional area](RadialSum.md#finite-tests-for-the-exceptional-area). A finite selection of algebraic chart coefficients gives a one-sided area bound. The test allows the polynomial and its degree to change. Passing it at arbitrarily small scales remains open.

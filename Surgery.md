@@ -5449,6 +5449,93 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Short intervals in the middle of the orbit
+
+Let $c$ satisfy `InfiniteReturns`. Put $P_i=f_c^i(c)$, $D_i=(f_c^i)'(c)$,
+$E_i=|D_{i+1}|$, $\sigma_i=\sum_{l\le i}1/D_l$, $W_i=\sum_{l\le i}1/|D_l|$
+and let $d_n$ be the distance to centers of period at most $n+1$.
+Fix $B\ge1$ and $M>0$. Use $B$-shielded $n$ with $r=|P_n|$.
+
+### Where the injectivity test can fail
+
+Suppose coverage fails. There is $\theta>0$ depending only on $B,M$.
+Choose any $C\ge1$ and positive integer $N$. For fixed $T\ge1$ and
+$\eta,\varepsilon>0$ supplied by the theorem, take any sufficiently
+large $n$ as above with $r$ sufficiently small and $d_n W_n\le Mr^2$.
+
+There is [one pair of times](MandelbrotArea/RimReturnPlaneEchoHorizon.lean)
+$m+h+1=n$ with
+$$
+ Cr<|P_m|,|P_h|\le Tr,\qquad E_m\ge\eta,\qquad
+ \eta E_n\le E_h,\qquad \eta E_h\le E_n.
+$$
+For **every** integer $q\ge0$ there is an interval $[i,j)$ with
+$$
+ \begin{gathered}
+ N(m+1)\le i<j\le n-N(m+1),\\
+ |\sigma_l|\ge\theta W_n\quad(i\le l<j),\qquad
+ W_{j-1}-W_i\le 2^{-q} W_n,
+ \end{gathered}
+$$
+on which $f_c^{j-i}$ fails to be injective on
+$B(P_i,64\cdot8^q r^2 |D_i|/\theta)$.
+In particular $|\sigma_l-\sigma_i|\le 2^{-q}W_n$ throughout.
+The test concerns the weight of the interval. Its length in time
+can be large. The disk grows as the allowed weight decreases.
+
+* If $E_n\le\varepsilon\theta/2$, then $W_i-W_m\ge\theta W_n/2$.
+* In the presence of a sufficiently close expanding collision in a
+  fixed band, [$W_i-W_m>\theta W_n/4$](MandelbrotArea/RimReturnPlaneEchoSeparate.lean)
+  for any $E_n$. For $E_n$ bounded below one also has
+  $W_h-W_{j-1}>\theta W_n/4$, with the tolerance allowed to depend
+  on that lower bound. The condition on the collision is the one in
+  [cancellation at strong visits](#cancellation-at-strong-visits).
+
+The [contrapositive coverage test](MandelbrotArea/RimReturnPlaneEchoTest.lean)
+allows a different $q$ for each pair and requires just the **initial**
+sum $|\sigma_i|\ge\theta W_n$ in the test. It remains open to
+supply the required close centers and prove injectivity for all the
+remaining intervals or derive another contradiction.
+
+### A weight comparison at every cut
+
+Take a disk about $P_n$ with a branch $g$ of $f_c^{-m}$ taking
+$P_n$ to $P_{h+1}$ and an interior point to $c$. In unit disk
+coordinates suppose that point has modulus at most $1-\delta$.
+Evaluating the shortened inverse at both points gives
+[derivative comparisons](MandelbrotArea/RimReturnPlaneEchoDeriv.lean)
+simultaneously for every $0\le l\le m$.
+Writing $w_j=1/|D_j|$, [Lean verifies](MandelbrotArea/RimReturnPlaneEchoWeight.lean)
+for every subset $I\subseteq\{0,\ldots,m\}$
+$$
+ \frac{\delta}{8}|D_m|\sum_{l\in I}w_l
+ \le |D_n|\sum_{l\in I}w_{h+1+l}
+ \le \frac{2}{\delta^3}|D_m|\sum_{l\in I}w_l .
+$$
+This estimate is independent of coverage. With the pair selected
+above, [normalizing at the endpoint](MandelbrotArea/RimReturnPlaneEchoScale.lean)
+gives the following bounds at **every** $0\le l\le m$.
+$$
+ \varepsilon W_l\le E_n(W_{h+1+l}-W_h)\le W_l/\varepsilon.
+$$
+
+### Cutting off both ends
+
+The [choice of branch](MandelbrotArea/RimReturnPlaneEchoCut.lean)
+uses a circle separated from all critical values through time $n$.
+The chosen $m$ precedes or equals every earlier visit to a prescribed
+band. This makes it possible to arrange [wide disks at both ends](MandelbrotArea/RimReturnPlaneEchoFrame.lean).
+At the initial end use the estimates through a multiple of the first
+entry time. At the final end restrict the inverse branch.
+
+[Cutting a failed interval](MandelbrotArea/RimReturnPlaneEchoBisect.lean)
+at any time leaves a failure on one side at eight times the radius.
+Two cuts therefore confine failure to the middle. A second pair in
+a larger band makes the removed portions longer than the required
+multiple of $m+1$ on both sides. [Bisection in weight](MandelbrotArea/RimReturnPlaneEchoNarrow.lean)
+then works even if the middle weight is attained by a single large
+jump. The jump across the cut is excluded in both subintervals.
+
 ## Injectivity only where the signed sum stays large
 
 Suppose $c$ satisfies `InfiniteReturns`. Write $P_i=f_c^i(c)$,
