@@ -46,10 +46,10 @@ public lemma gap_size (b : 4 ≤ H) (a : 0 < r)
     linarith only [p,mul_le_mul_of_nonneg_right u a.le]
   linarith only [mul_le_mul_of_nonneg_right e a.le]
 
-public lemma return_trap (b : 4 ≤ H) (k : ‖c‖ ≤ (H/2)^2-H/2)
+public lemma return_map (b : 4 ≤ H) (k : ‖c‖ ≤ (H/2)^2-H/2)
     (a : 0 < r) (u : r ≤ 1/2) (p : H^n*(20*r^2) ≤ 5*r/8)
-    (x' : ‖x‖ ≤ 2*r) (y : ‖(quad c)^[n+1] x‖ ≤ 2*r) : c ∈ test (n+1) := by
-  refine disk_attracts (z := 0) (r := 3*r) (R := 4*r) (by positivity) (by linarith) ?_
+    (x' : ‖x‖ ≤ 2*r) (y : ‖(quad c)^[n+1] x‖ ≤ 2*r) :
+    MapsTo ((quad c)^[n+1]) (ball 0 (4*r)) (closedBall 0 (3*r)) := by
   intro z hz
   have d : dist (quad c z) (quad c x) ≤ 20*r^2 := by
     rw [dist_eq_norm,quad,quad,add_sub_add_right_eq_sub]
@@ -69,6 +69,12 @@ public lemma return_trap (b : 4 ≤ H) (k : ‖c‖ ≤ (H/2)^2-H/2)
   have q := dist_triangle ((quad c)^[n] (quad c z)) ((quad c)^[n] (quad c x)) 0
   rw [dist_zero_right ((quad c)^[n] (quad c x))] at q
   linarith only [q,y,t]
+
+public lemma return_trap (b : 4 ≤ H) (k : ‖c‖ ≤ (H/2)^2-H/2)
+    (a : 0 < r) (u : r ≤ 1/2) (p : H^n*(20*r^2) ≤ 5*r/8)
+    (x' : ‖x‖ ≤ 2*r) (y : ‖(quad c)^[n+1] x‖ ≤ 2*r) : c ∈ test (n+1) := by
+  refine disk_attracts (z := 0) (r := 3*r) (R := 4*r) (by positivity) (by linarith) ?_
+  exact return_map b k a u p x' y
 
 public theorem quiet (s : NoShort c n) (b : 4 ≤ H) (k : ‖c‖ ≤ (H/2)^2-H/2)
     (a : 0 < r) (p : 2*H^T*r ≤ 1) : Quiet c n T r := by

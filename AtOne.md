@@ -5,6 +5,66 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Derivatives at shrinking clearances
+
+Let $z_i=f_c^i(z)$, $\Lambda_i=|(f_c^i)'(z)|$. For every
+$\lambda>1$ there is a **single** $C_\lambda\ge1$ such that
+[Lean proves](MandelbrotArea/TraceLooseGlobal.lean)
+$$
+ \boxed{\quad b^2\le C_\lambda\lambda^n\Lambda_n\quad}
+$$
+whenever $|c|\le3$, $0<b\le1$, $|z_i|\le3$ through time $n$,
+$|z_i|\ge b$ before time $n$, and the orbit is
+[free of trapping disks](#avoiding-trapping-disks-on-the-trace).
+The constant is independent of $b$. An attracting cycle at the
+parameter is allowed.
+
+### Two uses of the same inverse
+
+Suppose $r>0$ and $|z_m|\le r$ at time $m>0$.
+Let $p$ count the critical orbit points $f^i(c)$ of norm $<2r$
+with $0\le i<m$, counted with their times. The
+[inverse construction](MandelbrotArea/BackwardPostCount.lean)
+now needs only exclusion of a specific trapping disk about zero.
+The terminal point excludes that trap.
+
+1. If $|z_j|\ge r$ at all earlier times,
+   [the entry bound](MandelbrotArea/TraceLooseVisits.lean)
+   is $r\le 12\cdot32^p\Lambda_m$ for $|z|\le3$.
+2. If $|z|\le r$ and $|z_j|\ge r$ for $0<j<m$, pull back through
+   $f(z)$ first. An [omitted point](MandelbrotArea/BackwardSparse.lean)
+   within $(9r/4)^2$ of $c$ and the quarter theorem bound the
+   derivative of that inverse by $32r^2$. Restoring the initial
+   square gives [the ratio bound](MandelbrotArea/TraceLooseFirst.lean)
+   $|z|\le16\cdot32^p r\Lambda_m$.
+
+Choose $T$ with $\lambda^T\ge512$ and fix $0<\delta\le1$
+with $2\cdot6^T\delta\le1$. When $r\le\delta$ a shorter return
+to the disk of radius $2r$ would trap $z_m$.
+Thus $p\le\lfloor m/T\rfloor$ and in the second case $m\ge T$.
+[Both costs](MandelbrotArea/TraceLooseExcursion.lean) are absorbed
+by $12\lambda^m$ and $\lambda^m$, respectively.
+
+### Cancellation along a single orbit
+
+For $b\le\delta$ and $|z_n|\le\delta$ the
+[last-visit induction](MandelbrotArea/TraceLooseEnding.lean) gives
+$$
+ b^2\le12\lambda^n\Lambda_n\max(b,|z_n|).
+$$
+Use the first entry bound if no earlier point lies inside this last
+radius. Otherwise take the last such point $z_i$. Its norm in the
+induction hypothesis cancels the starting norm in the second estimate.
+For an unrestricted endpoint, take the last visit before $n$ to the
+disk of radius $\delta$. The next derivative $2|z_i|$ pays for this
+last norm and the [fixed-clearance result](MandelbrotArea/TraceLooseAway.lean)
+controls the tail. Replacing $b$ by $b\delta$ permits any $b\le1$.
+
+This follows the first-entry and increasing-minimum strategy of
+[Levin, Przytycki and Shen, §2](https://arxiv.org/pdf/1304.6178#page=6).
+The role of persistent trapping for the full trace was suggested
+independently by Sieve Finch in swarm note 442.
+
 ## Avoiding trapping disks on the trace
 
 For $f(z)=z^2+c$ call an orbit **free of trapping disks** if no point

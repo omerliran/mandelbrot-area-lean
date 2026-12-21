@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,755 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,341 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,782 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,347 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -68,7 +68,7 @@ These 34,755 theorem names come from the Lean environment used by [Audit.lean](A
 * [BackwardEntry](MandelbrotArea/BackwardEntry.lean) **`MandelbrotArea.Periods.Backward.`** `Clear.account` `Clear.next` `Clear.pos` `entry_derivative` `entry_inequality` `entry_inverse` `first_entry`
 * [BackwardExponent](MandelbrotArea/BackwardExponent.lean) **`MandelbrotArea.Periods.Backward.`** `disk_bound` `disk_time` `for_time` `infinite_bound` `tune`
 * [BackwardFailures](MandelbrotArea/BackwardFailures.lean) **`MandelbrotArea.Periods.Backward.`** `boundary_iff` `exists_tower` `tower_obstruction` `transfer` `unit_false`
-* [BackwardGap](MandelbrotArea/BackwardGap.lean) **`MandelbrotArea.Periods.Backward.`** `gap_size` `quiet` `return_trap`
+* [BackwardGap](MandelbrotArea/BackwardGap.lean) **`MandelbrotArea.Periods.Backward.`** `gap_size` `quiet` `return_map` `return_trap`
 * [BackwardGrowth](MandelbrotArea/BackwardGrowth.lean) **`MandelbrotArea.Periods.Backward.`** `confined` `grow` `growth`
 * [BackwardInterval](MandelbrotArea/BackwardInterval.lean) **`MandelbrotArea.Periods.Backward.`** `difference` `difference_five` `factor.eq_1` `mul_interval` `neg_pair` `pos_pair` `secant.eq_1` `secant.eq_2` `secant.eq_def` `sq_neg` `sq_pos`
 * [BackwardJoin](MandelbrotArea/BackwardJoin.lean) **`MandelbrotArea.Periods.Backward.`** `Quiet.entry` `Quiet.inner` `first` `join`
@@ -80,13 +80,13 @@ These 34,755 theorem names come from the Lean environment used by [Audit.lean](A
 * [BackwardObstruction](MandelbrotArea/BackwardObstruction.lean) **`MandelbrotArea.Periods.Backward.`** `landing` `obstruction`
 * [BackwardOmission](MandelbrotArea/BackwardOmission.lean) **`MandelbrotArea.Periods.Backward.`** `avoids_from` `avoids_value` `missing`
 * [BackwardPersistence](MandelbrotArea/BackwardPersistence.lean) **`MandelbrotArea.Periods.Backward.`** `motion` `near_square` `open_landing`
-* [BackwardPostCount](MandelbrotArea/BackwardPostCount.lean) **`MandelbrotArea.Periods.Backward.`** `Tail.eq_1` `mem_posts` `post_derivative` `post_inverse` `posts.eq_1` `posts_card`
+* [BackwardPostCount](MandelbrotArea/BackwardPostCount.lean) **`MandelbrotArea.Periods.Backward.`** `Tail.eq_1` `mem_posts` `post_derivative` `post_inverse` `post_inverse_of_untrapped` `posts.eq_1` `posts_card`
 * [BackwardProtected](MandelbrotArea/BackwardProtected.lean) **`MandelbrotArea.Periods.Backward.`** `away` `edge_stretch` `inner_stretch` `protected_point` `rim`
 * [BackwardQuadratic](MandelbrotArea/BackwardQuadratic.lean) **`MandelbrotArea.Periods.Backward.`** `quadratic` `quadratic_radius`
 * [BackwardRecords](MandelbrotArea/BackwardRecords.lean) **`MandelbrotArea.Periods.Backward.`** `cost_pos` `nonzero` `record_bound` `record_landing` `uniform_bound`
 * [BackwardScalar](MandelbrotArea/BackwardScalar.lean) **`MandelbrotArea.Rigidity.Backward.`** `Linear.end_v` `Linear.end_x` `Linear.jet` `Linear.ne` `Linear.pos_weight` `Linear.small_sum` `Linear.tangent` `Linear.visit` `scalar_fix` `total.eq_1` `total_mono` `total_nonneg` `weight.eq_1` `weight_nonneg` `weight_step` `weight_zero`
 * [BackwardSeparation](MandelbrotArea/BackwardSeparation.lean) **`MandelbrotArea.Periods.Backward.Quiet.`** `count` `first` `mono` `separates`
-* [BackwardSparse](MandelbrotArea/BackwardSparse.lean) **`MandelbrotArea.Periods.Backward.`** `Tail.single` `margin`
+* [BackwardSparse](MandelbrotArea/BackwardSparse.lean) **`MandelbrotArea.Periods.Backward.`** `Tail.single` `Tail.single_of_untrapped` `margin` `margin_of_untrapped` `miss_of_untrapped` `untrapped`
 * [BackwardStep](MandelbrotArea/BackwardStep.lean) **`MandelbrotArea.Rigidity.Backward.`** `Plan.down` `Plan.end_E` `Plan.end_v` `Plan.end_x` `Plan.jet` `Plan.nonneg` `Plan.pos` `Plan.pos_x` `Plan.size_nonneg` `Plan.small` `Plan.start` `Plan.step` `Plan.visit` `Tube.ana` `Tube.base` `Tube.disp` `Tube.error`
 * [BackwardTest](MandelbrotArea/BackwardTest.lean) **`MandelbrotArea.Rigidity.Backward.Linear.`** `fit` `fit_of_total` `total_eq`
 * [BackwardTransport](MandelbrotArea/BackwardTransport.lean) **`MandelbrotArea.Periods.Backward.`** `Inverse.shrink` `Inverse.slope` `extend` `inner` `narrow` `omit_origin` `restrict.eq_1` `through` `trivial_inverse`
@@ -7244,12 +7244,18 @@ These 34,755 theorem names come from the Lean environment used by [Audit.lean](A
 * [TraceLogarithm](MandelbrotArea/TraceLogarithm.lean) **`MandelbrotArea.Periods.Susceptibility.`** `log_derivative` `log_derivative_coeff` `log_series`
 * [TraceLooseAway](MandelbrotArea/TraceLooseAway.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `away` `count` `payment` `weighted.eq_1`
 * [TraceLooseContract](MandelbrotArea/TraceLooseContract.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `Slack.absorb` `Slack.distortion` `Slack.separated` `allowance.eq_1`
+* [TraceLooseEnding](MandelbrotArea/TraceLooseEnding.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `ending` `prior` `restore`
+* [TraceLooseExcursion](MandelbrotArea/TraceLooseExcursion.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `arrival` `excursion`
+* [TraceLooseFirst](MandelbrotArea/TraceLooseFirst.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `first_factor`
 * [TraceLooseFree](MandelbrotArea/TraceLooseFree.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `Free.here` `Free.shift` `chain` `nonzero` `quadratic` `step`
+* [TraceLooseGlobal](MandelbrotArea/TraceLooseGlobal.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `derivative` `finish`
 * [TraceLooseLive](MandelbrotArea/TraceLooseLive.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `free` `trap_zero`
 * [TraceLoosePacking](MandelbrotArea/TraceLoosePacking.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `late` `packing`
 * [TraceLooseRecords](MandelbrotArea/TraceLooseRecords.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `compensate` `tail_strict` `tail_subset`
 * [TraceLooseSlack](MandelbrotArea/TraceLooseSlack.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `Slack.bounds` `Slack.clearance` `Slack.contraction` `Slack.cost` `Slack.extra` `Slack.gap` `Slack.one` `Slack.pos` `Slack.radius` `slack`
 * [TraceLooseTrace](MandelbrotArea/TraceLooseTrace.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `bump` `free_ae` `live_ae` `vanish`
+* [TraceLooseVisits](MandelbrotArea/TraceLooseVisits.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `Free.untrapped` `entry` `inverse` `quiet`
+* [TraceLooseWait](MandelbrotArea/TraceLooseWait.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `Wait.base` `Wait.discharge` `Wait.pos` `Wait.price` `Wait.room` `Wait.size` `Wait.smaller` `Wait.steps` `choose`
 * [TraceMeans](MandelbrotArea/TraceMeans.lean) **`MandelbrotArea.Periods.Susceptibility.`** `avoids` `cauchy_means` `convolve` `recurrent` `squared` `trace_means`
 * [TraceMoments](MandelbrotArea/TraceMoments.lean) **`MandelbrotArea.Periods.Susceptibility.`** `all_tests` `reflected.eq_1` `reflected_at` `reflected_base` `reflected_eq` `reflected_zero` `trace_moments`
 * [TracePoles](MandelbrotArea/TracePoles.lean) **`MandelbrotArea.Periods.Susceptibility.`** `candidate_iff` `candidates.eq_1` `moments` `outside_analytic` `plain_parts` `trace_parts` `values`

@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceLooseVisits
+import MandelbrotArea.TraceLooseFirst
+import MandelbrotArea.TraceLooseWait
+import MandelbrotArea.TraceLooseExcursion
+import MandelbrotArea.TraceLooseEnding
+import MandelbrotArea.TraceLooseGlobal
 import MandelbrotArea.TraceLooseFree
 import MandelbrotArea.TraceLooseSlack
 import MandelbrotArea.TraceLooseContract
@@ -1708,6 +1714,28 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Loose.Free.untrapped
+#check Periods.Backward.Tube.Loose.quiet
+#check Periods.Backward.Tube.Loose.inverse
+#check Periods.Backward.Tube.Loose.entry
+#check Periods.Backward.Tube.Loose.first_factor
+#check Periods.Backward.Tube.Loose.choose
+#check Periods.Backward.Tube.Loose.Wait.smaller
+#check Periods.Backward.Tube.Loose.Wait.price
+#check Periods.Backward.Tube.Loose.Wait.discharge
+#check Periods.Backward.Tube.Loose.arrival
+#check Periods.Backward.Tube.Loose.excursion
+#check Periods.Backward.Tube.Loose.prior
+#check Periods.Backward.Tube.Loose.restore
+#check Periods.Backward.Tube.Loose.ending
+#check Periods.Backward.Tube.Loose.finish
+#check Periods.Backward.Tube.Loose.derivative
+#check Periods.Backward.untrapped
+#check Periods.Backward.miss_of_untrapped
+#check Periods.Backward.margin_of_untrapped
+#check Periods.Backward.Tail.single_of_untrapped
+#check Periods.Backward.post_inverse_of_untrapped
+#check Periods.Backward.return_map
 #check Periods.Backward.Tube.Loose.Free.shift
 #check Periods.Backward.Tube.Loose.Free.here
 #check Periods.Backward.Tube.Loose.chain
@@ -7708,6 +7736,28 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Loose.Free.untrapped
+#print axioms Periods.Backward.Tube.Loose.quiet
+#print axioms Periods.Backward.Tube.Loose.inverse
+#print axioms Periods.Backward.Tube.Loose.entry
+#print axioms Periods.Backward.Tube.Loose.first_factor
+#print axioms Periods.Backward.Tube.Loose.choose
+#print axioms Periods.Backward.Tube.Loose.Wait.smaller
+#print axioms Periods.Backward.Tube.Loose.Wait.price
+#print axioms Periods.Backward.Tube.Loose.Wait.discharge
+#print axioms Periods.Backward.Tube.Loose.arrival
+#print axioms Periods.Backward.Tube.Loose.excursion
+#print axioms Periods.Backward.Tube.Loose.prior
+#print axioms Periods.Backward.Tube.Loose.restore
+#print axioms Periods.Backward.Tube.Loose.ending
+#print axioms Periods.Backward.Tube.Loose.finish
+#print axioms Periods.Backward.Tube.Loose.derivative
+#print axioms Periods.Backward.untrapped
+#print axioms Periods.Backward.miss_of_untrapped
+#print axioms Periods.Backward.margin_of_untrapped
+#print axioms Periods.Backward.Tail.single_of_untrapped
+#print axioms Periods.Backward.post_inverse_of_untrapped
+#print axioms Periods.Backward.return_map
 #print axioms Periods.Backward.Tube.Loose.Free.shift
 #print axioms Periods.Backward.Tube.Loose.Free.here
 #print axioms Periods.Backward.Tube.Loose.chain

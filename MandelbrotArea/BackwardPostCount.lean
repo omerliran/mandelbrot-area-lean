@@ -47,8 +47,8 @@ public lemma posts_card (c : ℂ) (r : ℝ) (n : ℕ) :
   · exact Finset.card_insert_of_notMem b
   rfl
 
-public theorem post_inverse (h : Clear c z n r) (a : 0 < r)
-    (t : ‖(quad c)^[n] z‖ ≤ r) (s : NoShort c n) :
+public theorem post_inverse_of_untrapped (h : Clear c z n r) (a : 0 < r)
+    (t : ‖(quad c)^[n] z‖ ≤ r) (s : ∀ i < n, Untrapped c r i) :
     Inverse c ((quad c)^[n] z) z n (r/32^(posts c r n).card) := by
   let w := (quad c)^[n] z
   have b (i : ℕ) (p : i ≤ n) : Tail c w z n i (r/32^(posts c r i).card) := by
@@ -63,7 +63,7 @@ public theorem post_inverse (h : Clear c z n r) (a : 0 < r)
       split
       · rw [pow_succ,div_mul_eq_div_div,show (r/32^(posts c r i).card)/32 =
           r/32^(posts c r i).card*(1/32) by ring]
-        exact k.single p l t s h
+        exact k.single_of_untrapped p l t (s i p) h
       · rename_i e
         rw [Nat.add_zero]
         refine k.next (Nat.le_succ i) p ?_
@@ -75,6 +75,11 @@ public theorem post_inverse (h : Clear c z n r) (a : 0 < r)
         change ‖w‖ ≤ r at t
         linarith only [e,t,d,l]
   simpa [Tail] using b n le_rfl
+
+public theorem post_inverse (h : Clear c z n r) (a : 0 < r)
+    (t : ‖(quad c)^[n] z‖ ≤ r) (s : NoShort c n) :
+    Inverse c ((quad c)^[n] z) z n (r/32^(posts c r n).card) := by
+  exact post_inverse_of_untrapped h a t (fun i l ↦ untrapped (s _ l) a)
 
 public theorem post_derivative (h : Clear c z n r) (a : 0 < r) (l : 0 < n)
     (t : ‖(quad c)^[n] z‖ ≤ r) (s : NoShort c n) :
