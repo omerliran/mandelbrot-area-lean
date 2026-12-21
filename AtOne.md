@@ -5,6 +5,49 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Uniform return area and repeated inverse disks
+
+Under the summability condition below, let $K$ denote the filled Julia
+set. The [uniform estimate](MandelbrotArea/FaberPullAreaInduct.lean)
+gives a constant $C$ depending on $c$ with
+$$
+ V_n(r)=|\{x\in K: |f^n(x)|\le r\}|\le Cr
+ \qquad(n\ge0,\ r>0).
+$$
+Consequently for area-almost every $x\in K$ there is a radius $R>0$
+such that [arbitrarily large](MandelbrotArea/FaberPullAreaOften.lean)
+$n$ admit an analytic inverse branch on $B(f^n(x),R)$ taking
+$f^n(x)$ to $x$. The hypotheses hold for almost every landing angle.
+
+### Packing the branches
+
+For small $R$ take $r=R^2$. If a full inverse branch exists and
+$|f^n(x)|\le r$, restrict that inverse to $B(0,R/2)$. Write $z$ for
+the preimage of zero and $d_z=R/(16|(f^n)'(z)|)$.
+Koebe's quarter theorem shows that $B(z,2d_z)$ contains no other
+preimage of zero. Thus the [half-sized disks](MandelbrotArea/FaberPullAreaRoots.lean)
+are disjoint, and all lie in $B(0,4)$. The growth theorem places
+$x$ in $B(z,80R d_z)$. The total [area bound](MandelbrotArea/FaberPullAreaCloud.lean)
+for these enlarged disks is $102400\pi R^2$.
+
+### Paying for the remaining branches
+
+For the remaining points, the first obstruction forces an earlier
+visit within $r_j=9\sqrt R R^2 W_j$ of zero. Since
+$\sum_j r_j\le R^2/4$, the [cover](MandelbrotArea/FaberPullAreaRegion.lean)
+gives
+$$
+ V_n(R^2)\le 102400\pi R^2+\sum_{j<n} V_{n-j-1}(r_j).
+$$
+Induct on $n$ with $C\ge204800\pi$, taking it large enough to
+cover all larger radii by $|K|\le16\pi$.
+
+For an arbitrary terminal point, failure to have a full inverse
+branch now costs at most $C\sqrt R\sum_j A_j$ in area.
+[The same bound](MandelbrotArea/FaberPullAreaTail.lean)
+holds for eventual failure at radius $R$. Let $R$ decrease to zero.
+The inverse-disk conclusion alone still allows open subsets of $K$.
+
 ## Inverse disks at closest returns
 
 Let $f(z)=z^2+c$, $P_j=f^j(c)$, $D_j=(f^j)'(c)$, and

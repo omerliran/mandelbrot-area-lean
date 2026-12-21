@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberPullAreaEscape
+import MandelbrotArea.FaberPullAreaRoots
+import MandelbrotArea.FaberPullAreaCloud
+import MandelbrotArea.FaberPullAreaRegion
+import MandelbrotArea.FaberPullAreaInduct
+import MandelbrotArea.FaberPullAreaTail
+import MandelbrotArea.FaberPullAreaOften
 import MandelbrotArea.FaberPullGrowth
 import MandelbrotArea.FaberPullStretch
 import MandelbrotArea.FaberPullBranch
@@ -1594,6 +1601,36 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Pull.before
+#check Faber.Pull.Branch.bound
+#check Faber.Pull.Branch.deriv_upper
+#check Faber.Pull.root_iff
+#check Faber.Pull.rad_nonneg
+#check Faber.Pull.rad_eq
+#check Faber.Pull.root_cover
+#check Faber.Pull.separation
+#check Faber.Pull.packed
+#check Faber.Pull.root_union
+#check Faber.Pull.cloud_finite
+#check Faber.Pull.good_image
+#check Faber.Pull.cloud_bound
+#check Faber.Pull.body_ball
+#check Faber.Pull.body_finite
+#check Faber.Pull.body_bound
+#check Faber.Pull.visitors_small
+#check Faber.Pull.past_subset
+#check Faber.Pull.past_finite
+#check Faber.Pull.past_mem
+#check Faber.Pull.covered
+#check Faber.Pull.past_area
+#check Faber.Pull.area_step
+#check Faber.Pull.uniform_area
+#check Faber.Pull.tail_mono
+#check Faber.Pull.tail_subset
+#check Faber.Pull.tail_bound
+#check Faber.Pull.no_disk
+#check Faber.Pull.frequent
+#check Faber.Pull.typical_frequent
 #check Faber.Pull.reverse_unit
 #check Faber.Pull.frame_maps
 #check Faber.Pull.frame_inj
@@ -7220,6 +7257,36 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Pull.before
+#print axioms Faber.Pull.Branch.bound
+#print axioms Faber.Pull.Branch.deriv_upper
+#print axioms Faber.Pull.root_iff
+#print axioms Faber.Pull.rad_nonneg
+#print axioms Faber.Pull.rad_eq
+#print axioms Faber.Pull.root_cover
+#print axioms Faber.Pull.separation
+#print axioms Faber.Pull.packed
+#print axioms Faber.Pull.root_union
+#print axioms Faber.Pull.cloud_finite
+#print axioms Faber.Pull.good_image
+#print axioms Faber.Pull.cloud_bound
+#print axioms Faber.Pull.body_ball
+#print axioms Faber.Pull.body_finite
+#print axioms Faber.Pull.body_bound
+#print axioms Faber.Pull.visitors_small
+#print axioms Faber.Pull.past_subset
+#print axioms Faber.Pull.past_finite
+#print axioms Faber.Pull.past_mem
+#print axioms Faber.Pull.covered
+#print axioms Faber.Pull.past_area
+#print axioms Faber.Pull.area_step
+#print axioms Faber.Pull.uniform_area
+#print axioms Faber.Pull.tail_mono
+#print axioms Faber.Pull.tail_subset
+#print axioms Faber.Pull.tail_bound
+#print axioms Faber.Pull.no_disk
+#print axioms Faber.Pull.frequent
+#print axioms Faber.Pull.typical_frequent
 #print axioms Faber.Pull.reverse_unit
 #print axioms Faber.Pull.frame_maps
 #print axioms Faber.Pull.frame_inj

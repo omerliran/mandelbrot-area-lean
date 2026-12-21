@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,293 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,227 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,325 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,234 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -689,6 +689,13 @@ These 34,293 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberProfileTotal](MandelbrotArea/FaberProfileTotal.lean) **`MandelbrotArea.Faber.Profile.`** `field.eq_1` `field_hasSum` `field_integrable` `orbitCost.eq_1` `response_integral` `split_bound` `split_sum` `sum_norm` `sum_orbit` `totalNorm.eq_1` `totalOrbit.eq_1`
 * [FaberProfileTypical](MandelbrotArea/FaberProfileTypical.lean) **`MandelbrotArea.Faber.Profile.`** `field_continuous` `response_bound` `typical`
 * [FaberPullAlternative](MandelbrotArea/FaberPullAlternative.lean) **`MandelbrotArea.Faber.Pull.`** `alternative` `proceed`
+* [FaberPullAreaCloud](MandelbrotArea/FaberPullAreaCloud.lean) **`MandelbrotArea.Faber.Pull.`** `cloud_bound` `cloud_finite` `good_image`
+* [FaberPullAreaEscape](MandelbrotArea/FaberPullAreaEscape.lean) **`MandelbrotArea.Faber.Pull.`** `Branch.bound` `Branch.deriv_upper` `before`
+* [FaberPullAreaInduct](MandelbrotArea/FaberPullAreaInduct.lean) **`MandelbrotArea.Faber.Pull.`** `area_step` `past_area` `uniform_area`
+* [FaberPullAreaOften](MandelbrotArea/FaberPullAreaOften.lean) **`MandelbrotArea.Faber.Pull.`** `frequent` `typical_frequent`
+* [FaberPullAreaRegion](MandelbrotArea/FaberPullAreaRegion.lean) **`MandelbrotArea.Faber.Pull.`** `body_ball` `body_bound` `body_finite` `covered` `past_finite` `past_mem` `past_subset` `visitors_small`
+* [FaberPullAreaRoots](MandelbrotArea/FaberPullAreaRoots.lean) **`MandelbrotArea.Faber.Pull.`** `packed` `rad.eq_1` `rad_eq` `rad_nonneg` `root_cover` `root_iff` `root_union` `roots.eq_1` `separation`
+* [FaberPullAreaTail](MandelbrotArea/FaberPullAreaTail.lean) **`MandelbrotArea.Faber.Pull.`** `no_disk` `tail_bound` `tail_mono` `tail_subset`
 * [FaberPullBranch](MandelbrotArea/FaberPullBranch.lean) **`MandelbrotArea.Faber.Pull.`** `Branch.analytic` `Branch.at_critical` `Branch.cover` `Branch.inj` `Branch.inverse` `Branch.positive` `Branch.right` `Branch.trim` `Good.mono`
 * [FaberPullClean](MandelbrotArea/FaberPullClean.lean) **`MandelbrotArea.Faber.Pull.`** `clear` `clear_at_zero` `clear_radius` `record`
 * [FaberPullCollision](MandelbrotArea/FaberPullCollision.lean) **`MandelbrotArea.Faber.Pull.`** `Branch.collision` `cost.eq_1` `cost_nonneg` `cost_pos` `cost_sq`
