@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,604 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,313 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,652 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,322 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7220,6 +7220,15 @@ These 34,604 theorem names come from the Lean environment used by [Audit.lean](A
 * [TraceDifference](MandelbrotArea/TraceDifference.lean) **`MandelbrotArea.Periods.Susceptibility.`** `Small.eq_1` `keep_mass` `perturbed` `small_of_tendsto` `split_total`
 * [TraceEndpoints](MandelbrotArea/TraceEndpoints.lean) **`MandelbrotArea.Periods.Susceptibility.`** `atInfinity.eq_1` `atInfinity_analytic` `atInfinity_eq` `atInfinity_zero` `hPartial.eq_1` `hPartial_one` `hPartial_two` `logarithmic` `offset`
 * [TraceEnergy](MandelbrotArea/TraceEnergy.lean) **`MandelbrotArea.Periods.Susceptibility.`** `address.eq_1` `address_injective` `cycle` `has_center` `mass.eq_1` `multiple_mass` `outside` `row_sum` `supported` `total_mass`
+* [TraceGreenDirection](MandelbrotArea/TraceGreenDirection.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `evaluate` `expression.eq_1` `first` `regular` `second.eq_1`
+* [TraceGreenLaplacian](MandelbrotArea/TraceGreenLaplacian.lean) **`MandelbrotArea.Periods.Backward.Tube.`** `Green.continuous_lap` `Green.direction.eq_1` `Green.lap.eq_1` `Green.laplacian` `Green.once` `Green.poly.eq_1` `Green.scalar` `Green.smooth_approx` `Green.twice` `Weak.density.eq_1`
+* [TraceGreenLimit](MandelbrotArea/TraceGreenLimit.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `pairing_limit` `trace` `trace_witness`
+* [TraceGreenPair](MandelbrotArea/TraceGreenPair.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `cancel` `left` `pair.eq_1` `pair_radial` `polynomial` `right`
+* [TraceGreenParts](MandelbrotArea/TraceGreenParts.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `compact_pair` `compact_second` `continuous_pair` `integrable_mul` `move_lap` `move_pair` `move_two`
+* [TraceGreenProfile](MandelbrotArea/TraceGreenProfile.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `smooth` `weight_eq`
+* [TraceGreenSplice](MandelbrotArea/TraceGreenSplice.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `curvature_at` `join` `slope_at`
+* [TraceGreenTest](MandelbrotArea/TraceGreenTest.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `compact` `finite_test` `lap_zero` `second_support` `test_density` `weakly`
+* [TraceGreenUniform](MandelbrotArea/TraceGreenUniform.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `approxGreen.eq_1` `large_profile` `profile.eq_1` `radial.eq_1` `uniform` `uniform_profile`
 * [TraceInfinity](MandelbrotArea/TraceInfinity.lean) **`MandelbrotArea.Periods.Susceptibility.`** `decays` `degreeOffset.eq_1` `degreeOffset.eq_2` `degreeOffset.eq_def` `leading.eq_1` `leading_zero` `reverseOrbit.eq_1` `reverseOrbit.eq_2` `reverseOrbit.eq_def` `reverse_analytic` `reverse_eq` `reverse_zero` `reversed.eq_1` `reversed.eq_2` `reversed.eq_def` `reversed_at` `reversed_eq` `trace_limit`
 * [TraceLogarithm](MandelbrotArea/TraceLogarithm.lean) **`MandelbrotArea.Periods.Susceptibility.`** `log_derivative` `log_derivative_coeff` `log_series`
 * [TraceMeans](MandelbrotArea/TraceMeans.lean) **`MandelbrotArea.Periods.Susceptibility.`** `avoids` `cauchy_means` `convolve` `recurrent` `squared` `trace_means`

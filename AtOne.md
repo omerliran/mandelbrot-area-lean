@@ -5,6 +5,49 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Identification of the trace measure
+
+For the [same measures and escape rate](#vanishing-exterior-logarithmic-error),
+[Lean proves](MandelbrotArea/TraceGreenLimit.lean) that every weak cluster
+point $\mu$ satisfies
+$$
+ \boxed{\displaystyle
+   4\int\phi\,d\mu=\int_{\mathbb C^2}G(c,z)\,\Delta\phi(c,z)\,dA(z)dA(c)}
+$$
+for every real $C^2$ function $\phi$ supported in $Q$.
+Here $\Delta$ is the sum of the four real coordinate second derivatives.
+The theorem `trace_witness` gives a **single** measure with this
+identity and the absolute exterior limit. Thus the trace
+$DG\wedge D(|c|^2+|z|^2)$ in the convention
+$D=(i/\pi)\partial\bar\partial$ has the scalar normalization
+$4\mu/\pi^2$ in the open box.
+
+Take
+$$
+ U(s)=\begin{cases}
+ s-s^2/4-3/4,&s\le 1,\\
+ (\log s)/2,&s>1,
+ \end{cases}
+ \qquad G_k(c,z)=2^{-k}U(|F_k(c,z)|^2).
+$$
+The [two derivatives agree](MandelbrotArea/TraceGreenSplice.lean) at one.
+In any complex direction $e$,
+[adding the real second derivatives](MandelbrotArea/TraceGreenPair.lean)
+in directions $e$ and $ie$ cancels the second derivative of $F_k$,
+leaving
+$$
+ 4\cdot 2^{-k}(1-|F_k|^2)_+\,|dF_k(e)|^2 .
+$$
+For the two coordinate directions their sum is
+[four times the density](MandelbrotArea/TraceGreenLaplacian.lean) on $Q$.
+[Two integrations by parts](MandelbrotArea/TraceGreenParts.lean)
+move the derivatives to $\phi$ on the whole space. There is no
+differentiation of the box indicator. Finally,
+$|G_k-G|\le C2^{-k}$ on $Q$ by the [uniform bound](MandelbrotArea/TraceGreenUniform.lean)
+for $|U(|y|^2)-G(c,y)|$ over $|c|\le4$ and all $y$.
+This identifies the scalar measure without taking derivatives of $G$
+pointwise. It does not assert the graph or coefficient identities.
+
 ## Vanishing exterior logarithmic error
 
 Use $P_n(c)=f_c^n(c)$ and write $G(c,z)$ for the escape rate,

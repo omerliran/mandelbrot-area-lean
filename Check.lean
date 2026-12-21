@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceGreenSplice
+import MandelbrotArea.TraceGreenProfile
+import MandelbrotArea.TraceGreenDirection
+import MandelbrotArea.TraceGreenPair
+import MandelbrotArea.TraceGreenLaplacian
+import MandelbrotArea.TraceGreenParts
+import MandelbrotArea.TraceGreenTest
+import MandelbrotArea.TraceGreenUniform
+import MandelbrotArea.TraceGreenLimit
 import MandelbrotArea.TraceWeakBox
 import MandelbrotArea.TraceWeakApprox
 import MandelbrotArea.TraceWeakLimit
@@ -1680,6 +1689,44 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Green.join
+#check Periods.Backward.Tube.Green.slope_at
+#check Periods.Backward.Tube.Green.curvature_at
+#check Periods.Backward.Tube.Green.smooth
+#check Periods.Backward.Tube.Green.weight_eq
+#check Periods.Backward.Tube.Green.regular
+#check Periods.Backward.Tube.Green.first
+#check Periods.Backward.Tube.Green.evaluate
+#check Periods.Backward.Tube.Green.cancel
+#check Periods.Backward.Tube.Green.pair_radial
+#check Periods.Backward.Tube.Green.polynomial
+#check Periods.Backward.Tube.Green.left
+#check Periods.Backward.Tube.Green.right
+#check Periods.Backward.Tube.Green.once
+#check Periods.Backward.Tube.Green.twice
+#check Periods.Backward.Tube.Green.continuous_lap
+#check Periods.Backward.Tube.Green.scalar
+#check Periods.Backward.Tube.Green.smooth_approx
+#check Periods.Backward.Tube.Green.laplacian
+#check Periods.Backward.Tube.Green.integrable_mul
+#check Periods.Backward.Tube.Green.move_two
+#check Periods.Backward.Tube.Green.compact_second
+#check Periods.Backward.Tube.Green.compact_pair
+#check Periods.Backward.Tube.Green.continuous_pair
+#check Periods.Backward.Tube.Green.move_pair
+#check Periods.Backward.Tube.Green.move_lap
+#check Periods.Backward.Tube.Green.compact
+#check Periods.Backward.Tube.Green.second_support
+#check Periods.Backward.Tube.Green.lap_zero
+#check Periods.Backward.Tube.Green.test_density
+#check Periods.Backward.Tube.Green.finite_test
+#check Periods.Backward.Tube.Green.weakly
+#check Periods.Backward.Tube.Green.large_profile
+#check Periods.Backward.Tube.Green.uniform_profile
+#check Periods.Backward.Tube.Green.uniform
+#check Periods.Backward.Tube.Green.pairing_limit
+#check Periods.Backward.Tube.Green.trace
+#check Periods.Backward.Tube.Green.trace_witness
 #check Periods.Backward.Tube.Weak.compact_box
 #check Periods.Backward.Tube.Weak.plane
 #check Periods.Backward.Tube.Weak.box_bound
@@ -7570,6 +7617,44 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Green.join
+#print axioms Periods.Backward.Tube.Green.slope_at
+#print axioms Periods.Backward.Tube.Green.curvature_at
+#print axioms Periods.Backward.Tube.Green.smooth
+#print axioms Periods.Backward.Tube.Green.weight_eq
+#print axioms Periods.Backward.Tube.Green.regular
+#print axioms Periods.Backward.Tube.Green.first
+#print axioms Periods.Backward.Tube.Green.evaluate
+#print axioms Periods.Backward.Tube.Green.cancel
+#print axioms Periods.Backward.Tube.Green.pair_radial
+#print axioms Periods.Backward.Tube.Green.polynomial
+#print axioms Periods.Backward.Tube.Green.left
+#print axioms Periods.Backward.Tube.Green.right
+#print axioms Periods.Backward.Tube.Green.once
+#print axioms Periods.Backward.Tube.Green.twice
+#print axioms Periods.Backward.Tube.Green.continuous_lap
+#print axioms Periods.Backward.Tube.Green.scalar
+#print axioms Periods.Backward.Tube.Green.smooth_approx
+#print axioms Periods.Backward.Tube.Green.laplacian
+#print axioms Periods.Backward.Tube.Green.integrable_mul
+#print axioms Periods.Backward.Tube.Green.move_two
+#print axioms Periods.Backward.Tube.Green.compact_second
+#print axioms Periods.Backward.Tube.Green.compact_pair
+#print axioms Periods.Backward.Tube.Green.continuous_pair
+#print axioms Periods.Backward.Tube.Green.move_pair
+#print axioms Periods.Backward.Tube.Green.move_lap
+#print axioms Periods.Backward.Tube.Green.compact
+#print axioms Periods.Backward.Tube.Green.second_support
+#print axioms Periods.Backward.Tube.Green.lap_zero
+#print axioms Periods.Backward.Tube.Green.test_density
+#print axioms Periods.Backward.Tube.Green.finite_test
+#print axioms Periods.Backward.Tube.Green.weakly
+#print axioms Periods.Backward.Tube.Green.large_profile
+#print axioms Periods.Backward.Tube.Green.uniform_profile
+#print axioms Periods.Backward.Tube.Green.uniform
+#print axioms Periods.Backward.Tube.Green.pairing_limit
+#print axioms Periods.Backward.Tube.Green.trace
+#print axioms Periods.Backward.Tube.Green.trace_witness
 #print axioms Periods.Backward.Tube.Weak.compact_box
 #print axioms Periods.Backward.Tube.Weak.plane
 #print axioms Periods.Backward.Tube.Weak.box_bound
