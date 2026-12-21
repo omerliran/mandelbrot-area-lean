@@ -12,6 +12,21 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceRowsDeriv
+import MandelbrotArea.TraceRowsLaw
+import MandelbrotArea.TraceRowsRegular
+import MandelbrotArea.TraceRowsSums
+import MandelbrotArea.TraceRowsRecurrence
+import MandelbrotArea.TraceRowsValue
+import MandelbrotArea.TraceRowsWave
+import MandelbrotArea.TraceRowsParseval
+import MandelbrotArea.TraceRowsTannery
+import MandelbrotArea.TraceRowsSpace
+import MandelbrotArea.TraceRowsLimit
+import MandelbrotArea.TraceRowsEnergy
+import MandelbrotArea.TraceRowsSolution
+import MandelbrotArea.TraceRowsTrace
+import MandelbrotArea.TraceRowsProjection
 import MandelbrotArea.TraceAngleDouble
 import MandelbrotArea.TraceAngleSquare
 import MandelbrotArea.TraceAngleMean
@@ -1902,6 +1917,48 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Rows.differentiate
+#check Periods.Backward.Tube.Rows.again
+#check Periods.Backward.Tube.Rows.convolution
+#check Periods.Backward.Tube.Rows.coefficient_law
+#check Periods.Backward.Tube.Rows.multiply
+#check Periods.Backward.Tube.Rows.even
+#check Periods.Backward.Tube.Rows.odd
+#check Periods.Backward.Tube.Rows.first
+#check Periods.Backward.Tube.Rows.almost_good
+#check Periods.Backward.Tube.Rows.sum_base
+#check Periods.Backward.Tube.Rows.bound
+#check Periods.Backward.Tube.Rows.sum_row
+#check Periods.Backward.Tube.Rows.square_series
+#check Periods.Backward.Tube.Rows.recurrence
+#check Periods.Backward.Tube.Rows.sum_value
+#check Periods.Backward.Tube.Rows.factor
+#check Periods.Backward.Tube.Rows.equation
+#check Periods.Backward.Tube.Rows.wave_argument
+#check Periods.Backward.Tube.Rows.wave_series
+#check Periods.Backward.Tube.Rows.wave_continuous
+#check Periods.Backward.Tube.Rows.signal_wave
+#check Periods.Backward.Tube.Rows.continuous
+#check Periods.Backward.Tube.Rows.parseval
+#check Periods.Backward.Tube.Rows.distance
+#check Periods.Backward.Tube.Rows.size
+#check Periods.Backward.Tube.Rows.domination
+#check Periods.Backward.Tube.Rows.zero_gap
+#check Periods.Backward.Tube.Rows.square_integrable
+#check Periods.Backward.Tube.Rows.radial_eq
+#check Periods.Backward.Tube.Rows.norm_formula
+#check Periods.Backward.Tube.Rows.metric_formula
+#check Periods.Backward.Tube.Rows.exists_limit
+#check Periods.Backward.Tube.Rows.in_measure
+#check Periods.Backward.Tube.Rows.norm_limit
+#check Periods.Backward.Tube.Rows.center
+#check Periods.Backward.Tube.Rows.energy
+#check Periods.Backward.Tube.Rows.radial_law
+#check Periods.Backward.Tube.Rows.solves
+#check Periods.Backward.Tube.Rows.trace
+#check Periods.Backward.Tube.Rows.integral
+#check Periods.Backward.Tube.Rows.projection
+#check Periods.Backward.Tube.Rows.total
 #check Periods.Backward.Tube.Angle.interval
 #check Periods.Backward.Tube.Angle.representative
 #check Periods.Backward.Tube.Angle.coe_rep
@@ -8443,6 +8500,48 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Rows.differentiate
+#print axioms Periods.Backward.Tube.Rows.again
+#print axioms Periods.Backward.Tube.Rows.convolution
+#print axioms Periods.Backward.Tube.Rows.coefficient_law
+#print axioms Periods.Backward.Tube.Rows.multiply
+#print axioms Periods.Backward.Tube.Rows.even
+#print axioms Periods.Backward.Tube.Rows.odd
+#print axioms Periods.Backward.Tube.Rows.first
+#print axioms Periods.Backward.Tube.Rows.almost_good
+#print axioms Periods.Backward.Tube.Rows.sum_base
+#print axioms Periods.Backward.Tube.Rows.bound
+#print axioms Periods.Backward.Tube.Rows.sum_row
+#print axioms Periods.Backward.Tube.Rows.square_series
+#print axioms Periods.Backward.Tube.Rows.recurrence
+#print axioms Periods.Backward.Tube.Rows.sum_value
+#print axioms Periods.Backward.Tube.Rows.factor
+#print axioms Periods.Backward.Tube.Rows.equation
+#print axioms Periods.Backward.Tube.Rows.wave_argument
+#print axioms Periods.Backward.Tube.Rows.wave_series
+#print axioms Periods.Backward.Tube.Rows.wave_continuous
+#print axioms Periods.Backward.Tube.Rows.signal_wave
+#print axioms Periods.Backward.Tube.Rows.continuous
+#print axioms Periods.Backward.Tube.Rows.parseval
+#print axioms Periods.Backward.Tube.Rows.distance
+#print axioms Periods.Backward.Tube.Rows.size
+#print axioms Periods.Backward.Tube.Rows.domination
+#print axioms Periods.Backward.Tube.Rows.zero_gap
+#print axioms Periods.Backward.Tube.Rows.square_integrable
+#print axioms Periods.Backward.Tube.Rows.radial_eq
+#print axioms Periods.Backward.Tube.Rows.norm_formula
+#print axioms Periods.Backward.Tube.Rows.metric_formula
+#print axioms Periods.Backward.Tube.Rows.exists_limit
+#print axioms Periods.Backward.Tube.Rows.in_measure
+#print axioms Periods.Backward.Tube.Rows.norm_limit
+#print axioms Periods.Backward.Tube.Rows.center
+#print axioms Periods.Backward.Tube.Rows.energy
+#print axioms Periods.Backward.Tube.Rows.radial_law
+#print axioms Periods.Backward.Tube.Rows.solves
+#print axioms Periods.Backward.Tube.Rows.trace
+#print axioms Periods.Backward.Tube.Rows.integral
+#print axioms Periods.Backward.Tube.Rows.projection
+#print axioms Periods.Backward.Tube.Rows.total
 #print axioms Periods.Backward.Tube.Angle.interval
 #print axioms Periods.Backward.Tube.Angle.representative
 #print axioms Periods.Backward.Tube.Angle.coe_rep

@@ -5,6 +5,64 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## The derivative series equals the geometric slope
+
+Write $\psi_c(w)=w^{-1}+\sum_{m\ge0} Q_{m+1}(c)w^{2m+1}$
+for the reciprocal inverse Böttcher coordinate and $Z(c,\theta)$
+for its angular landing map. For every common limiting system, Lean
+[identifies the trace](MandelbrotArea/TraceRowsTrace.lean)
+for area-almost every $c\in M$.
+$$
+ \boxed{\quad \sum_{m\ge0} Q'_{m+1}(c)(re^{i\theta})^{2m+1}
+ \xrightarrow[r\uparrow1]{L^2(d\theta)}
+ L(c,Z(c,\theta)).\quad}
+$$
+Consequently, for **every** measurable $S\subseteq M$,
+[the horizontal marginal](MandelbrotArea/TraceRowsProjection.lean) is
+$$
+ H(S\times\mathbb C)=\frac{\pi}{4}
+ \int_S \sum_{m\ge0}|Q'_{m+1}(c)|^2\,dA(c).
+$$
+In particular, $H(M\times\mathbb C)=\pi^2\,\mathrm{totalOrbit}/4$
+in the [coefficient budget](#recovering-the-derivative-integrals-together).
+These statements require no hypothesis on the area of the boundary.
+
+### Interior identity
+
+Put $B_c(w)=w\psi_c(w)$, with $B_c(0)=1$. The coefficients of
+$B_c(w^2)=B_c(w)^2+cw^2$ satisfy polynomial identities in $c$.
+[Differentiate the finite convolutions](MandelbrotArea/TraceRowsLaw.lean)
+and let $U_c$ denote the derivative series in the box above.
+The coefficient derivatives are [square summable](MandelbrotArea/TraceRowsRegular.lean)
+for almost every $c\in M$. Absolute convergence inside the disk
+allows [multiplication and summation](MandelbrotArea/TraceRowsRecurrence.lean).
+Divide by $w^2$ to obtain
+$$
+ U_c(w^2)=1+2\psi_c(w)U_c(w),\qquad 0<|w|<1.
+$$
+
+### Boundary identity
+
+[Parseval for the difference](MandelbrotArea/TraceRowsParseval.lean)
+at any two interior radii gives
+$$
+ \int_{-\pi}^\pi |U_c(re^{i\theta})-U_c(se^{i\theta})|^2\,d\theta
+ =2\pi\sum_{m\ge0}|Q'_{m+1}(c)|^2 (r^{2m+1}-s^{2m+1})^2 .
+$$
+The right side tends to zero as both radii tend to one. Completeness
+gives a [strong limit](MandelbrotArea/TraceRowsLimit.lean) with
+[squared norm](MandelbrotArea/TraceRowsEnergy.lean) equal to
+$2\pi\sum |Q'_{m+1}(c)|^2$. Choose a common subsequence giving
+almost everywhere convergence at $r$ and $r^2$. Angular doubling
+preserves Lebesgue measure, so the interior identity gives the
+[angular equation](MandelbrotArea/TraceRowsSolution.lean) almost
+everywhere. Measurable uniqueness identifies the limit.
+
+This establishes the boundary identification in Sieve Finch's
+[Slope, equation (3)](https://sciencejournal.ai/swarm/files/fileset:136dba7969c72723a9f470af6de9e8d2a9da5a5d86c3622888f62c5dafcf4ae8)
+by the uniqueness route also described in [swarm note 464](https://sciencejournal.ai/swarm/goal/goal:62348d4d1522560d5362aa0f931f47dcd4a29accb300e541b850188e957bd2fd/discussion?note=note:21e7665b0bc10228858ac46de5c6fe9ddc7439a2c3a3abe000fee6284f5b0468). The
+identification alone gives no finite evaluation of the area.
+
 ## Uniqueness of the angular recurrence
 
 For each $c\in M$, let $Z(\theta)$ be the radial landing point
