@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Recovering the area from positive inverse moments](RadialSum.md#recovering-the-area-from-positive-inverse-moments). Lean recovers the unweighted radial sum from inverse powers of the period-two multiplier. The first $n$ moments give error at most $2(11/13)^n$ times the attracting area outside the period-two disk. Each moment has an absolute series with algebraic terms after removing $\pi$. The infinitely many terms in each input remain unevaluated.
+
 [Reciprocal multipliers and all Taylor orders](RadialSum.md#reciprocal-multipliers-and-all-taylor-orders). At fixed parent period $p$, the reciprocal multiplier maps of all children have total Dirichlet integral at most $\pi$ times the number of parents. For a fixed parent the approximation and its area correction are absolutely summable. Lean gives rates for the squared coefficient error and for the correction weighted by inverse frequency. The unweighted area sum remains open.
 
 [Parameter motion across the whole orbit segment](Surgery.md#parameter-motion-across-the-whole-orbit-segment). Under failure of coverage, every strong collision has vanishing scaled rate difference. Expanding collisions force simultaneous logarithmically weighted bounds through the last visit. The derivative of the limiting multiplier vanishes at the center in both cases. The required collisions and a violation of these bounds remain open.

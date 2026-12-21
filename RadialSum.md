@@ -18,6 +18,100 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Recovering the area from positive inverse moments
+
+Write $H$ for the attracting locus and $D$ for its period-two disk.
+Put $s(c)=4(c+1)$ and $x(c)=|s(c)|^{-2}$. The two-cycle has
+multiplier $s$. On $H\setminus D$,
+[Lean proves](MandelbrotArea/RadialSumAnnulusDomain.lean)
+$1/144\le x\le1$ using the affine period-two chart, disjointness of
+components and $|c|\le2$. No limb size estimate enters.
+
+Let
+$$
+ M_k=\int_{H\setminus D} x(c)^k\,dA(c),\qquad |H|=\pi/16+M_0 .
+$$
+Only $M_1,\ldots,M_n$ enter the following approximation.
+Define $a_0=0$, $a_k=M_k$ for $k>0$ and set
+$$
+ C_{0,k}=a_k,\qquad C_{1,k}=\frac{145a_k-288a_{k+1}}{143},\qquad
+ C_{j+2,k}=2\frac{145 C_{j+1,k}-288 C_{j+1,k+1}}{143}-C_{j,k}.
+$$
+For $B_n=((13/11)^n+(11/13)^n)/2$ define $A_n=\pi/16-C_{n,0}/B_n$.
+The [endpoint theorem](MandelbrotArea/RadialSumAnnulusEndpoint.lean) gives
+$$
+ \big|\,|H|-A_n\,\big|
+ \le 2(11/13)^n (|H|-\pi/16),\qquad
+ -2A_n\longrightarrow\sum_{|w|=1}R(w).
+$$
+Here $R(w)$ is the scaled radial limit. In particular the sum on the
+right has no order weights. Each $M_k$ is itself an infinite sum.
+A finite evaluation of these inputs or of the endpoint remains open.
+
+* The [shifted Chebyshev functions](MandelbrotArea/RadialSumAnnulusCosine.lean)
+  $W_n(x)=T_n((145-288x)/143)$ satisfy $W_n(0)=B_n$ and
+  $|W_n(x)|\le1$ throughout the weight interval.
+  If one restores $a_0=M_0$, the [recurrence](MandelbrotArea/RadialSumAnnulusRecurrence.lean)
+  adds $B_n M_0$ to $C_{n,0}$. The resulting entry is
+  [exactly](MandelbrotArea/RadialSumAnnulusTest.lean)
+  $\int_{H\setminus D} W_n(x(c))\,dA(c)$.
+* Integrating over the whole annulus instead gives the bounds
+  [$M_1\le\pi\log(12)/8$](MandelbrotArea/RadialSumAnnulusAnnular.lean)
+  and [$M_{k+1}\le\pi(1-12^{-2k})/(16k)$](MandelbrotArea/RadialSumAnnulusHigher.lean)
+  for $k\ge1$.
+
+### The input series
+
+For a component $U\ne D$ with inverse multiplier $g_U$, let $b_{k,j}$
+denote the coefficient of $z^j$ in
+$g'_U(z)/s(g_U(z))^k$. Then
+[with absolute convergence](MandelbrotArea/RadialSumAnnulusRows.lean)
+$$
+ M_k=\pi\sum_{U\ne D}\sum_{j\ge0}\frac{|b_{k,j}|^2}{j+1}.
+$$
+Each term after removing $\pi$ is
+[algebraic](MandelbrotArea/RadialSumAnnulusAlgebraic.lean). To obtain it
+[from the center and period](MandelbrotArea/RadialSumAnnulusCenter.lean)
+take the Taylor coefficients $u_j$ of $g_U$ by the existing inverse
+recurrence, put $d_j=4(u_j+\mathbf 1_{j=0})$, and use
+$$
+ b_{0,j}=(j+1)u_{j+1},\qquad
+ b_{k+1,j}=\frac{b_{k,j}-\sum_{h<j}b_{k+1,h}d_{j-h}}{d_0}.
+$$
+The denominator is nonzero. There is no need to evaluate a logarithm
+or choose a limb to calculate these rows.
+
+### A joint logarithmic estimate at any parent period
+
+The [centered log approach in the swarm](https://sciencejournal.ai/swarm/files/fileset:e4545793b9ffad17f845956a42850e9ec32d1ed2747f7c9c9dd72ac1adf74d8d)
+uses a fixed-point multiplier for the other components. For the
+following result use instead each child's parent multiplier $R$,
+which may have any period $p$. Write $R(1)=w$, let $q$ be the order
+of $w$, and let $L=\log R-\log R(1)$ with analytic continuation from the
+attachment. This section uses $L$ for the single logarithm.
+
+* [Continuing the resultant](MandelbrotArea/RadialSumAnnulusJoint.lean)
+  shows that the repelling multiplier comes from a periodic point.
+  Thus $1<|R|\le4^p$ throughout each child disk.
+  [The logarithms glue](MandelbrotArea/RadialSumAnnulusLift.lean)
+  and $L(1)=0$, $L'(1)=-1/q^2$.
+* The joint degree bound in the next section also applies to $R$.
+  Pull back the [common density](MandelbrotArea/RadialSumAnnulusMeasure.lean)
+  $|\lambda|^{-2}$ on this annulus, whose integral is $2\pi p\log 4$.
+  If $d(p)$ counts the parents, then
+  [without truncating the Taylor sum](MandelbrotArea/RadialSumAnnulusLogSum.lean)
+  $$
+     \sum_{U:\,\operatorname{per}U=p}\ \sum_w\ \sum_{j\ge1}
+        j|[z^j]L_{U,w}|^2\le 2p\log(4)\,d(p).
+  $$
+* Applying Julia's inequality to $1+L/m^2$ with order $qm$ and
+  passing to the limit gives [the single-branch estimate](MandelbrotArea/RadialSumAnnulusJulia.lean)
+  $$
+     (1-|z|^2)q^2 |L(z)|^2\le 2\operatorname{Re} L(z)|1-z|^2 .
+  $$
+  In particular $|L(0)|\le 2/q^2$ and $|[z^j]L|\le4/q^2$ for $j\ge1$.
+  The joint bound still grows with $p$ and does not give a sum over all periods.
+
 ## Reciprocal multipliers and all Taylor orders
 
 For each parent $U$ and nontrivial root of unity $w$ of order $q$,
