@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Avoiding trapping disks on the trace](AtOne.md#avoiding-trapping-disks-on-the-trace). Lean rules out strict trapping disks almost everywhere on the trace and proves an arbitrarily small exponential derivative loss away from zero. The parameter may have attracting cycles elsewhere.
+
 [Vanishing of the polarized exterior term](AtOne.md#vanishing-of-the-polarized-exterior-term). Lean constructs positive measures for the directional derivatives along one limiting filter and verifies the signed exterior limit, including the transition of an explicit squared-modulus cutoff.
 
 [Identification of the trace measure](AtOne.md#identification-of-the-trace-measure). Lean proves the distributional Laplacian identity for every weak cluster point of the polynomial measures. The same measure satisfies the exterior estimate without degree normalization.

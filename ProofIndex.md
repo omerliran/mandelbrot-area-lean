@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,720 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,333 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,755 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,341 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7242,6 +7242,14 @@ These 34,720 theorem names come from the Lean environment used by [Audit.lean](A
 * [TraceGreenUniform](MandelbrotArea/TraceGreenUniform.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `approxGreen.eq_1` `large_profile` `profile.eq_1` `radial.eq_1` `uniform` `uniform_profile`
 * [TraceInfinity](MandelbrotArea/TraceInfinity.lean) **`MandelbrotArea.Periods.Susceptibility.`** `decays` `degreeOffset.eq_1` `degreeOffset.eq_2` `degreeOffset.eq_def` `leading.eq_1` `leading_zero` `reverseOrbit.eq_1` `reverseOrbit.eq_2` `reverseOrbit.eq_def` `reverse_analytic` `reverse_eq` `reverse_zero` `reversed.eq_1` `reversed.eq_2` `reversed.eq_def` `reversed_at` `reversed_eq` `trace_limit`
 * [TraceLogarithm](MandelbrotArea/TraceLogarithm.lean) **`MandelbrotArea.Periods.Susceptibility.`** `log_derivative` `log_derivative_coeff` `log_series`
+* [TraceLooseAway](MandelbrotArea/TraceLooseAway.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `away` `count` `payment` `weighted.eq_1`
+* [TraceLooseContract](MandelbrotArea/TraceLooseContract.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `Slack.absorb` `Slack.distortion` `Slack.separated` `allowance.eq_1`
+* [TraceLooseFree](MandelbrotArea/TraceLooseFree.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `Free.here` `Free.shift` `chain` `nonzero` `quadratic` `step`
+* [TraceLooseLive](MandelbrotArea/TraceLooseLive.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `free` `trap_zero`
+* [TraceLoosePacking](MandelbrotArea/TraceLoosePacking.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `late` `packing`
+* [TraceLooseRecords](MandelbrotArea/TraceLooseRecords.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `compensate` `tail_strict` `tail_subset`
+* [TraceLooseSlack](MandelbrotArea/TraceLooseSlack.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `Slack.bounds` `Slack.clearance` `Slack.contraction` `Slack.cost` `Slack.extra` `Slack.gap` `Slack.one` `Slack.pos` `Slack.radius` `slack`
+* [TraceLooseTrace](MandelbrotArea/TraceLooseTrace.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `bump` `free_ae` `live_ae` `vanish`
 * [TraceMeans](MandelbrotArea/TraceMeans.lean) **`MandelbrotArea.Periods.Susceptibility.`** `avoids` `cauchy_means` `convolve` `recurrent` `squared` `trace_means`
 * [TraceMoments](MandelbrotArea/TraceMoments.lean) **`MandelbrotArea.Periods.Susceptibility.`** `all_tests` `reflected.eq_1` `reflected_at` `reflected_base` `reflected_eq` `reflected_zero` `trace_moments`
 * [TracePoles](MandelbrotArea/TracePoles.lean) **`MandelbrotArea.Periods.Susceptibility.`** `candidate_iff` `candidates.eq_1` `moments` `outside_analytic` `plain_parts` `trace_parts` `values`

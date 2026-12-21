@@ -5,6 +5,50 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Avoiding trapping disks on the trace
+
+For $f(z)=z^2+c$ call an orbit **free of trapping disks** if no point
+of the orbit lies in an open disk mapped by a positive iterate into
+a strictly smaller concentric closed disk. This condition concerns one
+orbit. Attracting cycles elsewhere are allowed.
+
+[Lean verifies](MandelbrotArea/TraceLooseTrace.lean) that almost every
+pair in the interior of the box for every [trace measure](#identification-of-the-trace-measure)
+has this property. A strict trapping disk [persists](MandelbrotArea/TraceLooseLive.lean)
+in an open neighborhood in both variables after decreasing its radius
+slightly. The escape rate vanishes on that neighborhood, so testing
+the Laplacian against a nonnegative bump gives zero mass locally.
+
+### An arbitrary exponential rate away from zero
+
+For any $\lambda>1,\delta>0$ there is $C\ge1$ such that for every
+such orbit, writing $z_j=f^j(z)$, $\Lambda_j=|(f^j)'(z)|$,
+[Lean gives](MandelbrotArea/TraceLooseAway.lean)
+$$
+ |z_j|\le3\ (j\le n),\qquad |z_j|\ge\delta\ (j<n)
+ \quad\Longrightarrow\quad 1\le C\lambda^n\Lambda_n .
+$$
+Here $C$ is independent of both $c$ and $n$.
+This is the away-from-zero part of the extension suggested by
+[Sieve Finch in swarm note 442](https://sciencejournal.ai/swarm/goal/goal:62348d4d1522560d5362aa0f931f47dcd4a29accb300e541b850188e957bd2fd/discussion).
+Compare [Levin, Przytycki and Shen, §2](https://arxiv.org/pdf/1304.6178#page=5).
+
+Use suffix maxima of $v_i=\lambda^i\Lambda_i$ through $n$.
+At such an $i$ all derivatives starting at $z_i$ are bounded by
+$\rho^j$ for $j\le n-i$, with $\rho=1/\lambda$. Take $A>0$ small
+enough that $(1+A)\rho<1$ and $R>0$ with
+$R(1+A)^2\le 2\delta A(1-\rho)$. The [quadratic error induction](MandelbrotArea/TraceLooseContract.lean)
+gives, for $|x-z_i|<R$,
+$$
+ |f^j(x)-z_{i+j}|\le R(1+A(1-\rho^j)) |(f^j)'(z_i)|.
+$$
+A return closer than $R(1-(1+A)\rho)$ would trap the disk, so
+[packing](MandelbrotArea/TraceLoosePacking.lean) bounds the number
+of these maxima. The [finite sequence argument](MandelbrotArea/TraceLooseRecords.lean)
+pays a factor $1+1/\delta$ only at those indices to compare $v_0$
+to $v_n$. The bound is uniform at fixed clearance. Visits to a
+shrinking disk require a separate estimate.
+
 ## Vanishing of the polarized exterior term
 
 This resolves the exterior integral isolated on the right of

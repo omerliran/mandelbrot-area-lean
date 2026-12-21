@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceLooseFree
+import MandelbrotArea.TraceLooseSlack
+import MandelbrotArea.TraceLooseContract
+import MandelbrotArea.TraceLooseRecords
+import MandelbrotArea.TraceLoosePacking
+import MandelbrotArea.TraceLooseAway
+import MandelbrotArea.TraceLooseLive
+import MandelbrotArea.TraceLooseTrace
 import MandelbrotArea.TraceDirectionalMinor
 import MandelbrotArea.TraceDirectionalDensity
 import MandelbrotArea.TraceDirectionalTest
@@ -1700,6 +1708,32 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Loose.Free.shift
+#check Periods.Backward.Tube.Loose.Free.here
+#check Periods.Backward.Tube.Loose.chain
+#check Periods.Backward.Tube.Loose.step
+#check Periods.Backward.Tube.Loose.nonzero
+#check Periods.Backward.Tube.Loose.quadratic
+#check Periods.Backward.Tube.Loose.slack
+#check Periods.Backward.Tube.Loose.Slack.bounds
+#check Periods.Backward.Tube.Loose.Slack.gap
+#check Periods.Backward.Tube.Loose.Slack.absorb
+#check Periods.Backward.Tube.Loose.Slack.distortion
+#check Periods.Backward.Tube.Loose.Slack.separated
+#check Periods.Backward.Tube.Loose.tail_subset
+#check Periods.Backward.Tube.Loose.tail_strict
+#check Periods.Backward.Tube.Loose.compensate
+#check Periods.Backward.Tube.Loose.packing
+#check Periods.Backward.Tube.Loose.late
+#check Periods.Backward.Tube.Loose.count
+#check Periods.Backward.Tube.Loose.payment
+#check Periods.Backward.Tube.Loose.away
+#check Periods.Backward.Tube.Loose.trap_zero
+#check Periods.Backward.Tube.Loose.free
+#check Periods.Backward.Tube.Loose.bump
+#check Periods.Backward.Tube.Loose.vanish
+#check Periods.Backward.Tube.Loose.live_ae
+#check Periods.Backward.Tube.Loose.free_ae
 #check Periods.Backward.Tube.Directional.minor_compact
 #check Periods.Backward.Tube.Directional.minor_limit
 #check Periods.Backward.Tube.Directional.expand
@@ -7674,6 +7708,32 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Loose.Free.shift
+#print axioms Periods.Backward.Tube.Loose.Free.here
+#print axioms Periods.Backward.Tube.Loose.chain
+#print axioms Periods.Backward.Tube.Loose.step
+#print axioms Periods.Backward.Tube.Loose.nonzero
+#print axioms Periods.Backward.Tube.Loose.quadratic
+#print axioms Periods.Backward.Tube.Loose.slack
+#print axioms Periods.Backward.Tube.Loose.Slack.bounds
+#print axioms Periods.Backward.Tube.Loose.Slack.gap
+#print axioms Periods.Backward.Tube.Loose.Slack.absorb
+#print axioms Periods.Backward.Tube.Loose.Slack.distortion
+#print axioms Periods.Backward.Tube.Loose.Slack.separated
+#print axioms Periods.Backward.Tube.Loose.tail_subset
+#print axioms Periods.Backward.Tube.Loose.tail_strict
+#print axioms Periods.Backward.Tube.Loose.compensate
+#print axioms Periods.Backward.Tube.Loose.packing
+#print axioms Periods.Backward.Tube.Loose.late
+#print axioms Periods.Backward.Tube.Loose.count
+#print axioms Periods.Backward.Tube.Loose.payment
+#print axioms Periods.Backward.Tube.Loose.away
+#print axioms Periods.Backward.Tube.Loose.trap_zero
+#print axioms Periods.Backward.Tube.Loose.free
+#print axioms Periods.Backward.Tube.Loose.bump
+#print axioms Periods.Backward.Tube.Loose.vanish
+#print axioms Periods.Backward.Tube.Loose.live_ae
+#print axioms Periods.Backward.Tube.Loose.free_ae
 #print axioms Periods.Backward.Tube.Directional.minor_compact
 #print axioms Periods.Backward.Tube.Directional.minor_limit
 #print axioms Periods.Backward.Tube.Directional.expand
