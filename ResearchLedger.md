@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [A distribution on the failed interval](Surgery.md#a-distribution-on-the-failed-interval). Failure forces a large relative derivative or consecutive blocks with ordered earlier visits. The number of visits enters cubically in the bound on each block.
 * [A common starting time for every endpoint](Surgery.md#a-common-starting-time-for-every-endpoint). A failed return test forces an earlier orbit point near every later endpoint from one fixed start. The disk enlargement for short intervals is now linear, with time and reciprocal weight controlled together.
 * [Two consecutive degrees control the exceptional area](AtOne.md#two-consecutive-degrees-control-the-exceptional-area). For any finite selection of exterior and component coefficients, two consecutive gaps bound the exceptional area with a constant independent of the degree. The normalized tests are algebraic.
 * [Area from consecutive high degrees](AtOne.md#area-from-consecutive-high-degrees). The first block in every dyadic row contains an exact copy of the exterior coefficients. Two successive blocks recover the area, with a proven lower bound on the error.

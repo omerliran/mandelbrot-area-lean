@@ -5449,6 +5449,74 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## A distribution on the failed interval
+
+Use the [same hypotheses and notation](#a-common-starting-time-for-every-endpoint)
+as in the preceding return test, with $R=64r^2/\theta$.
+Failure of coverage gives a [probability distribution](MandelbrotArea/RimReturnPlaneLoadBuild.lean)
+$\mu$ on some $[i,j)$ with
+$$
+ N(m+1)\le i<j\le n-N(m+1),\qquad
+ |\sigma_l|\ge\theta W_n\quad(i\le l<j).
+$$
+For **all** $i\le k<t$, including $t>n$, injectivity of
+$f_c^{t-k}$ on $B(P_k,s|D_k|)$ implies
+$$
+ s\mu[k,t)\le 2R.
+$$
+In particular $\mu\{k\}|P_k|\le 2R|D_k|$. For every $b\ge t$
+[some](MandelbrotArea/RimReturnPlaneLoadFuture.lean) $a<b-k$ satisfies
+$\mu[k,t)|P_a-P_b|\le 8R|D_b|$.
+
+### A large derivative or many ordered contacts
+
+Take any integers $q\ge1$ and $J\ge2$. Either some $k\in[i,j)$ has
+$$
+ |P_k|\le320qJ^2R|D_k|,
+$$
+or there are [$q$ consecutive nonempty blocks](MandelbrotArea/RimReturnPlaneLoadPattern.lean)
+inside $[i,j)$ with all the following properties. Write $[k,t)$
+for one such block and $L=20qR$.
+
+* For **every** $b\ge t$ some $a<b-k$ satisfies
+  $|P_a-P_b|\le16qR|D_b|$.
+* Put $L_l=(1+l/J)L$ for $0\le l<J$. There are
+  [strictly decreasing times](MandelbrotArea/RimReturnPlaneLoadLadder.lean)
+  $a_l<t-k$ with
+  $$
+  (1-1/(2J))L_l|D_t|<|P_{a_l}-P_t|<L_l|D_t|.
+  $$
+  Each contact lies on the inverse branch through $P_{t-a_l}$.
+* For **every** $\rho>0$ such that $f_c^{t-k-1}$ is injective on
+  $B(c,\rho)$ the [cost](MandelbrotArea/RimReturnPlaneLoadCost.lean) satisfies
+  $$
+  J^3\rho^2\le (512L|D_t|W_{t-k-1})^2.
+  $$
+
+For any nondecreasing $X$ one block satisfies
+[$q(X_t-X_k)\le X_j-X_i$](MandelbrotArea/RimReturnPlaneLoadShort.lean).
+The [coverage theorem](MandelbrotArea/RimReturnPlaneLoadCoverage.lean)
+lets the test choose $q,J,X$ separately on every eligible interval.
+Supplying the nearby centers and ruling out both alternatives at
+suitable returns remain open.
+
+### How the distribution and cubic bound arise
+
+At each $k$ take the supremum of $0$ and all $x\in(0,1]$ for
+which $[k,j)$ fails at radius $R/x$. The running minimum falls
+from $1$ to $0$. Its decrements give $\mu$. The linear growth
+estimate bounds the [drop over each injective segment](MandelbrotArea/RimReturnPlaneLoadPotential.lean).
+A large atom gives the derivative alternative. Otherwise cutting
+at quantiles gives $q$ blocks of mass at least $1/(2q)$.
+
+The [growth estimate on the inverse branch](MandelbrotArea/RimReturnPlaneLoadRadial.lean)
+places the contacts near the outer edges of their disks in the absence
+of a large derivative. Their order follows from inverse branch uniqueness.
+[Separation](MandelbrotArea/RimReturnPlaneLoadRealize.lean) at the
+initial scale $\rho$ gives a square packing bound on $\rho|D_{a_l}|$.
+The [inverse moment inequality](MandelbrotArea/RimReturnPlaneLoadCubic.lean)
+$J^3\le(\sum_l|D_{a_l}|^{-1})^2\sum_l|D_{a_l}|^2$ completes the estimate.
+
 ## A common starting time for every endpoint
 
 Use the [return notation and hypotheses](#short-intervals-in-the-middle-of-the-orbit)
