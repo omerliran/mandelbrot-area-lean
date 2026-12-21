@@ -5449,6 +5449,124 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Strong visits before preimages and folds
+
+Write $f(z)=z^2+c$, $P_n=f^n(c)$, $D_n=(f^n)'(c)$, $E_n=|D_{n+1}|$,
+$W_n=\sum_{j=0}^n1/|D_j|$ and $\sigma_n=\sum_{j=0}^n1/D_j$.
+Let $d_n$ be the distance to a center of period at most $n+1$.
+Here $c$ satisfies `InfiniteReturns`. Fix $B\ge1$. A time $k$ is
+shielded if $r^2\le B|x-c|$ for every $x$ with $f^l(x)=0$, $l\le k$,
+where $r=|P_k|$.
+
+### A coverage test without any collision
+
+Fix $T\ge1$, $L>0$ and a positive integer $N$. Suppose coverage fails.
+There are $A\ge1$, $\eta,d>0$ such that the following holds
+whenever $k$ is shielded and $r<d$. If
+$$
+ 0\le j<h,\quad E_j\ge\eta \quad\Longrightarrow\quad |P_j|>Ar,
+$$
+then **every** $n\le N(h+1)$ satisfies all three conclusions.
+
+1. [The iterate $f^n$ is injective](MandelbrotArea/RimReturnPlaneClearThrough.lean)
+   on $B(c,Tr^2)$.
+2. [The closed disk](MandelbrotArea/RimReturnPlaneClearAbsent.lean)
+   contains no point reaching zero by time $n$.
+3. [Parameter centers](MandelbrotArea/RimReturnPlaneClearCenters.lean) satisfy
+   $$
+     W_n d_n > L (1+\log(W_n/S_n))r^2,\qquad
+     S_n=\max_{i\le n}|\sigma_i|.
+   $$
+   In particular $W_n d_n>Lr^2$.
+
+Thus [any one failure](MandelbrotArea/RimReturnPlaneClearCoverage.lean)
+of the first two conclusions or of $W_n d_n>Lr^2$ for arbitrarily
+large $A$, small $\eta$ and small $r$ gives coverage, keeping
+$B,T,L,N$ fixed. The index $n$ need not be at most $k$.
+This removes the expanding collision hypothesis from the second
+[earlier test](#a-necessary-gap-before-a-nearby-center). The new test
+only needs $W_n$, even if $n$ is much earlier than $k$.
+It remains open whether one can always find such failures or
+handle parameters with strong visits throughout the tested prefixes.
+
+### How a preimage forces a strong visit
+
+* Fix $C\ge1$. Take a record minimum $h<k$ with $|P_h|>Ar$ for a
+  sufficiently large $A=A(B,C)$. For an earlier zero $f^i(x)=0$,
+  $i<h$, $0<|x-c|\le 2Cr^2$, [insulation](MandelbrotArea/RimReturnPlaneMassInsulation.lean)
+  rules out any zero of $f^h$ within distance $2|x-c|$ of $x$.
+  The [circle estimate](MandelbrotArea/RimReturnPlaneMassRing.lean)
+  bounds $|f^h|$ on $B(x,|x-c|)$ by a constant times $|P_h|$.
+  [Two omissions](MandelbrotArea/RimReturnPlaneClearEarlier.lean)
+  therefore give $|x-c|\,|(f^i)'(x)|\le K|P_h|$.
+* If $f^n(y)=0$ with $|y-c|\le Cr^2$, then
+  [$\min_{j\le n}|P_j|\le K'|P_h|$](MandelbrotArea/RimReturnPlaneClearBranch.lean).
+  Otherwise $n<h$, and early clustering supplies an isolated zero
+  $x$ of depth $i\le n$ with a univalent branch on a large disk.
+  Koebe growth from $x$ to $c$ gives
+  $|P_i|\le2|x-c|\,|(f^i)'(x)|$, contradicting the preceding bound.
+  This comparison itself needs no failure of coverage.
+* Failure of coverage [supplies the record](MandelbrotArea/RimReturnPlaneMassLevel.lean)
+  with $Ar<|P_h|\le A'r$ when $r$ is small.
+  [Retaining a strong visit](MandelbrotArea/RimReturnPlaneClearPrior.lean)
+  gives $j\le n$, $|P_j|\le A''r$, $E_j\ge\eta$.
+  The [fraction theorem](MandelbrotArea/RimReturnPlaneClearFraction.lean)
+  allows $M(j+1)\le\min(n+1,k+1)$ for any prescribed integer $M\ge1$
+  after adjusting the constants. Apply this with $M=N+2$.
+* At a record $m$, [absence of all roots through depth $m$](MandelbrotArea/RimReturnPlaneClearUnivalent.lean)
+  on a disk implies injectivity of $f^m$ on a fixed fraction of it.
+  Each $f^i$ for $i<m$ omits zero and a point of size comparable to
+  $|P_i|$ by the [ordering lemma](MandelbrotArea/RimReturnGapTubeOrder.lean).
+  Schottky's estimate bounds the logarithmic derivatives, so a smaller
+  disk cannot contain a pair mapping to opposite values.
+  Apply this at the [first entry to a larger band](MandelbrotArea/RimReturnPlaneClearEntry.lean).
+  Choosing the band again makes all tested times precede that entry.
+  The logarithmic saving follows from the
+  [earlier center comparison](MandelbrotArea/SurgeryRootFloorLogarithm.lean).
+
+## Signed sums at close pairs
+
+Use the notation of the preceding section. Fix $T\ge1$, $\eta>0$
+and a shielded $k$. Consider $i<j\le k$ with $|P_i|,|P_j|\le Tr$,
+$E_i\ge\eta$ and $|P_j-P_i|/r$ sufficiently small.
+No assumption on $D_j/D_i$ is needed.
+
+* [Independently of coverage](MandelbrotArea/RimReturnPlaneMassCost.lean),
+  if $W_k-W_i\ge\varepsilon W_k$, then
+  $W_j-W_i\ge\delta W_k$ for some fixed $\delta>0$.
+  In particular $W_j/W_k$ stays bounded below.
+* If coverage fails, [both endpoints](MandelbrotArea/RimReturnPlaneMassEnds.lean)
+  satisfy $|\sigma_i|,|\sigma_j|\le\varepsilon W_k$.
+  For some $\gamma>0$ and [every $j\le l\le k$](MandelbrotArea/RimReturnPlaneMassFold.lean),
+  $$
+    |\sigma_l|\ge\varepsilon W_k
+    \quad\Longrightarrow\quad
+    |\sigma_{l-j+i}|\ge (1+\gamma)|\sigma_l|.
+  $$
+  The [bound for all later sums](MandelbrotArea/RimReturnPlaneMassOscillation.lean) is
+  $$
+    \max_{i\le l\le k}|\sigma_l|
+    \le (W_j-W_i)/2 +\varepsilon W_k.
+  $$
+  The tolerance on $|P_j-P_i|/r$ may depend on $\varepsilon>0$.
+
+Indeed, both a positive mass fraction after $i$ and, if coverage
+fails, a large partial sum from $i$ onward give a [local count
+and hence expansion](MandelbrotArea/RimReturnPlaneMassWindows.lean).
+This recovers a fixed expansion factor for $E_j/E_i$ as well.
+[Transport](MandelbrotArea/SurgeryRootFloorTransported.lean) then
+gives the backward inequality. A large maximum on an interval
+starting no later than $i$ must precede $j$. Use both endpoint
+bounds and $|\sigma_l-\sigma_i|\le|W_l-W_i|$ to get the factor $1/2$.
+
+In particular [one maximum](MandelbrotArea/RimReturnPlaneMassBefore.lean)
+forced by a nearby center precedes the end of **every** such pair
+starting in the interval. A [coverage test](MandelbrotArea/RimReturnPlaneMassTest.lean)
+checks proximity in cumulative mass to strong visits only at times
+strictly between $i$ and $j$, through the cutoff for the center.
+It requires a separate upper bound on the mass accumulated from a
+cleared prefix to $i$.
+
 ## Cancellation at strong visits
 
 Suppose $c$ satisfies `InfiniteReturns`. Let $f(z)=z^2+c$,

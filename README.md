@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Strong visits before preimages and folds](Surgery.md#strong-visits-before-preimages-and-folds). Lean removes the collision hypothesis from the early center test. If coverage fails, an initial segment without a strong visit gives injectivity on an enlarged disk, clearance of all preimages of zero and exclusion of nearby centers through any fixed multiple of its length. The [signed sums at close pairs](Surgery.md#signed-sums-at-close-pairs) now obey cancellation at both visits without an expansion assumption.
+
 [Cancellation at strong visits](Surgery.md#cancellation-at-strong-visits). At an expanding collision, failure of coverage forces the complex reciprocal sum at every strong visit to be small relative to the absolute sum. Lean also proves that all nearby centers must follow a gap of fixed relative size in the cumulative masses at strong visits. The existence of suitable collisions and the exclusion of these gaps remain open.
 
 [Area error for high satellite orders](RadialSum.md#area-error-for-high-satellite-orders). For every fixed parent $U$, the sum over direct children of order $q\ge Q$ of the absolute errors in the reciprocal model is $O_U(Q^{-2})$. The weighted squared coefficient error is $O_U(Q^{-3})$. Both Lean estimates cover all Taylor orders at once.
