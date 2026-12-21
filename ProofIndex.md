@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,396 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,260 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,433 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,275 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -347,6 +347,21 @@ These 34,396 theorem names come from the Lean environment used by [Audit.lean](A
 * [CubicDeflation](MandelbrotArea/CubicDeflation.lean) **`MandelbrotArea.Periods.Renorm.Visits.SeparatedAt.`** `bound` `raw`
 * [CubicDepth](MandelbrotArea/CubicDepth.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `DeepPoint.chart` `DeepPoint.locate` `center_distance` `depth` `stretch_cost`
 * [CubicFactor](MandelbrotArea/CubicFactor.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `center_identity` `chart_ne` `chart_order` `dyn_analytic` `on_chart` `rim_mem` `rim_noShort`
+* [CubicGuardBand](MandelbrotArea/CubicGuardBand.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `quiet`
+* [CubicGuardChart](MandelbrotArea/CubicGuardChart.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `chart_data`
+* [CubicGuardClose](MandelbrotArea/CubicGuardClose.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `annulus` `squeeze`
+* [CubicGuardCoverage](MandelbrotArea/CubicGuardCoverage.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `alternative` `coverage`
+* [CubicGuardEnergy](MandelbrotArea/CubicGuardEnergy.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `Regular.lower` `Regular.shield` `Regular.slope` `Regular.upper` `frequent` `moments`
+* [CubicGuardInverses](MandelbrotArea/CubicGuardInverses.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `inverses`
+* [CubicGuardLocal](MandelbrotArea/CubicGuardLocal.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `floor` `reciprocal`
+* [CubicGuardMark](MandelbrotArea/CubicGuardMark.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `mark` `observed`
+* [CubicGuardOften](MandelbrotArea/CubicGuardOften.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `cost.eq_1` `records` `slow` `small`
+* [CubicGuardPower](MandelbrotArea/CubicGuardPower.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `shielded` `transfer`
+* [CubicGuardPrefix](MandelbrotArea/CubicGuardPrefix.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `LocalCubic.Shield.final_floor` `LocalCubic.Shield.prefix_bounds` `QuadTransfer.Bands.Test.High.energy.eq_1`
+* [CubicGuardRecord](MandelbrotArea/CubicGuardRecord.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `bounded` `low` `protection`
+* [CubicGuardSelect](MandelbrotArea/CubicGuardSelect.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `Chosen.exit` `Chosen.least` `choose` `chosen_share`
+* [CubicGuardSeparation](MandelbrotArea/CubicGuardSeparation.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `crowd` `separation`
+* [CubicGuardWidth](MandelbrotArea/CubicGuardWidth.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shield.`** `narrow` `weight`
 * [CubicHarnack](MandelbrotArea/CubicHarnack.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `compare_modulus` `from_real`
 * [CubicHorn](MandelbrotArea/CubicHorn.lean) **`MandelbrotArea.`** `Horn.term.eq_1` `Three.ProductSeries.bottom.eq_1` `Three.ProductSeries.cone_term` `Three.ProductSeries.cone_value` `Three.ProductSeries.factorial_choose` `Three.ProductSeries.term_fac` `Three.ProductSeries.top.eq_1`
 * [CubicInside](MandelbrotArea/CubicInside.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `bounded_unit` `cubic_chart` `cubic_interior` `disk_unit` `max_on_disk`

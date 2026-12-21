@@ -12,6 +12,21 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CubicGuardWidth
+import MandelbrotArea.CubicGuardMark
+import MandelbrotArea.CubicGuardChart
+import MandelbrotArea.CubicGuardRecord
+import MandelbrotArea.CubicGuardSelect
+import MandelbrotArea.CubicGuardLocal
+import MandelbrotArea.CubicGuardPower
+import MandelbrotArea.CubicGuardOften
+import MandelbrotArea.CubicGuardEnergy
+import MandelbrotArea.CubicGuardClose
+import MandelbrotArea.CubicGuardSeparation
+import MandelbrotArea.CubicGuardPrefix
+import MandelbrotArea.CubicGuardBand
+import MandelbrotArea.CubicGuardInverses
+import MandelbrotArea.CubicGuardCoverage
 import MandelbrotArea.CubicCarveWalk
 import MandelbrotArea.CubicCarveNear
 import MandelbrotArea.CubicCarveDetect
@@ -1627,6 +1642,35 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.LocalCubic.Shield.narrow
+#check Periods.Renorm.Visits.LocalCubic.Shield.weight
+#check Periods.Renorm.Visits.LocalCubic.Shield.mark
+#check Periods.Renorm.Visits.LocalCubic.Shield.observed
+#check Periods.Renorm.Visits.LocalCubic.Shield.chart_data
+#check Periods.Renorm.Visits.LocalCubic.Shield.low
+#check Periods.Renorm.Visits.LocalCubic.Shield.protection
+#check Periods.Renorm.Visits.LocalCubic.Shield.bounded
+#check Periods.Renorm.Visits.LocalCubic.Shield.choose
+#check Periods.Renorm.Visits.LocalCubic.Shield.chosen_share
+#check Periods.Renorm.Visits.LocalCubic.Shield.reciprocal
+#check Periods.Renorm.Visits.LocalCubic.Shield.floor
+#check Periods.Renorm.Visits.LocalCubic.Shield.transfer
+#check Periods.Renorm.Visits.LocalCubic.Shield.shielded
+#check Periods.Renorm.Visits.LocalCubic.Shield.small
+#check Periods.Renorm.Visits.LocalCubic.Shield.records
+#check Periods.Renorm.Visits.LocalCubic.Shield.slow
+#check Periods.Renorm.Visits.LocalCubic.Shield.frequent
+#check Periods.Renorm.Visits.LocalCubic.Shield.moments
+#check Periods.Renorm.Visits.LocalCubic.Shield.squeeze
+#check Periods.Renorm.Visits.LocalCubic.Shield.annulus
+#check Periods.Renorm.Visits.LocalCubic.Shield.crowd
+#check Periods.Renorm.Visits.LocalCubic.Shield.separation
+#check Periods.Renorm.Visits.LocalCubic.Shield.final_floor
+#check Periods.Renorm.Visits.LocalCubic.Shield.prefix_bounds
+#check Periods.Renorm.Visits.LocalCubic.Shield.quiet
+#check Periods.Renorm.Visits.LocalCubic.Shield.inverses
+#check Periods.Renorm.Visits.LocalCubic.Shield.alternative
+#check Periods.Renorm.Visits.LocalCubic.Shield.coverage
 #check Periods.Renorm.Visits.LocalCubic.Trimmed.walking
 #check Periods.Renorm.Visits.LocalCubic.Trimmed.distortion
 #check Periods.Renorm.Visits.LocalCubic.Trimmed.close
@@ -7351,6 +7395,35 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.narrow
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.weight
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.mark
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.observed
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.chart_data
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.low
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.protection
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.bounded
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.choose
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.chosen_share
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.reciprocal
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.floor
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.transfer
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.shielded
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.small
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.records
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.slow
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.frequent
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.moments
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.squeeze
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.annulus
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.crowd
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.separation
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.final_floor
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.prefix_bounds
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.quiet
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.inverses
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.alternative
+#print axioms Periods.Renorm.Visits.LocalCubic.Shield.coverage
 #print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.walking
 #print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.distortion
 #print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.close

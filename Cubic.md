@@ -14,6 +14,98 @@ This is uniform in the parameter, including parameters outside $M$.
 For every infinitely renormalizable parameter it holds for **every** $n$.
 For context, see [Levin, Przytycki and Shen on lower Lyapunov exponents](https://arxiv.org/abs/1304.6178).
 
+## From return speed to inverse disks
+
+Let $c$ satisfy `InfiniteReturns`, $E_i=|D_{i+1}|$ and $r=|P_k|$. Write
+$d_n$ for the distance from $c$ to the nearest attracting center of
+period at most $n+1$, and $L_n=D_{n+1}'(c)/D_{n+1}(c)$, where the
+prime here is the parameter derivative. Say $k$ is shielded with
+constant $B$ if $r^2\le B|z-c|$ whenever $f_c^i(z)=0$ for $i\le k$.
+
+### A sequence with controlled inverse derivatives
+
+Suppose there are a positive integer $q$ and constants $K,H$ such
+that infinitely many $n$ satisfy
+$$
+ E_n\le K,\qquad (n+1)|P_n|^q\le H .
+$$
+There are **fixed** $B,A,L,\delta>0$ and arbitrarily late shielded
+times $k$ with $r$ arbitrarily small and
+$$
+ \delta\le E_k\le L,\qquad
+ E_j^{-1}\le A (|P_j|/r)^\omega \quad (j<k), \qquad
+ \omega=(q+1)\log_2(27/4).
+$$
+[Lean also proves](MandelbrotArea/CubicGuardEnergy.lean) that along
+the same times, for each integer $m>4+3\omega$,
+$$
+ W_m(k)=\sum_{j<k} (r/|P_j|)^m E_j^{-1}
+$$
+is uniformly bounded. Only the return speed and derivative at $n$
+are hypotheses. Shielding, the lower derivative bound and the
+power law are conclusions at the selected $k$.
+
+* Increase $K$ past the absolute threshold in the
+  [first return theorem](#the-first-return-with-bounded-exit-derivative).
+  [Take records](MandelbrotArea/CubicGuardOften.lean) of
+  $(n+1)|P_n|^{q+1}$ among indices with $E_n\le K$.
+  These record values approach zero.
+* For $i\le n$ with $E_i\le K$ take the first $j\le i$ with
+  $|P_j|<16384|P_i|$ and $E_j\le K$. Then
+  $((j+1)/(i+1))^\nu\le256 E_i$ with $\nu=\log_2(27/4)$.
+  The [record inequality](MandelbrotArea/CubicGuardLocal.lean)
+  gives $E_i^{-1}\le256(16384T)^\omega$ for $|P_i|\le T|P_n|$,
+  $T\ge1$. This holds trivially for $E_i>K$.
+* The [chart construction](MandelbrotArea/CubicGuardChart.lean) only
+  compares $E_n$ with $E_j$ for $|P_j|\le|P_n|$. With target radius
+  $R=2|P_n|$, a source chart $g$ with no mark at distance at least
+  $\tau R^2$ from $c$ on the disk of radius $1/64$ would have
+  [derivative at most](MandelbrotArea/CubicGuardWidth.lean)
+  $128\tau R^2$ at zero. The [chain rule and distortion](MandelbrotArea/CubicGuardMark.lean)
+  then contradict the comparison when $\tau$ is sufficiently small.
+  This supplies the marks for the [inverse disk construction](Joint.md).
+* Only a floor on $E_j$ for $|P_j|\le2048|P_n|$, $j\le n$, is
+  needed to [obtain shielding](MandelbrotArea/CubicGuardRecord.lean)
+  at a $k\le n$ with $r<2048|P_n|$ and $r$ comparable to $|P_n|$.
+  Shielding gives $|P_j|\ge\alpha r$ for $j\le k$ with fixed
+  $\alpha>0$, so [transferring the power law](MandelbrotArea/CubicGuardPower.lean)
+  preserves its exponent. Terminal packing yields the moment bound.
+
+### An obstruction from a single collision
+
+Assume coverage fails. Fix $T,B,K\ge1$, a positive integer $m$ and
+$\eta>0$. [There is an $\varepsilon>0$](MandelbrotArea/CubicGuardBand.lean)
+such that at **any** shielded $k$ with $r<\varepsilon$ and $W_m(k)\le K$,
+$$
+ \boxed{\quad i<j\le n\le k,\quad |P_i|,|P_n|\le Tr,\quad
+ |P_i-P_j|\le\varepsilon r
+ \quad\Longrightarrow\quad d_n |L_n|<\eta .\quad}
+$$
+In particular, at any $n$ in this disk with $d_n|L_n|\ge\eta$,
+**every** visit through $n$ in the disk admits [inverse branches](MandelbrotArea/CubicGuardInverses.lean)
+of all preceding lengths on a disk of uniform radius in units of $r$.
+There is no bound on the total parameter speed.
+
+For $n=k$, the [cluster theorem](Surgery.md#coverage-from-slow-relative-motion-in-a-cluster)
+would give a pair with velocity difference at least $\theta |L_k|$
+in each fixed neighborhood of a sufficiently close pair. But
+[uniform continuity in center distance units](Surgery.md#rigidity-for-all-close-visits)
+precludes that in a sufficiently small subdisk. Thus a
+[nonempty annulus](MandelbrotArea/CubicGuardClose.lean) separates
+the two scales. Iteration would violate the
+[uniform visit count](MandelbrotArea/CubicGuardSeparation.lean).
+A [strict-prefix moment](MandelbrotArea/CubicGuardPrefix.lean) bounds
+the terminal derivative away from zero by the weak return theorem.
+It passes to every eligible $n$ with loss at most $T^m$, while the
+shielding constant increases by at most $T^2$.
+
+The [resulting alternative](MandelbrotArea/CubicGuardCoverage.lean)
+leaves two issues if coverage fails. Bounded-derivative returns may
+approach zero more slowly than every power of the inverse time.
+Even when the controlled sequence exists, it may have no close pairs,
+or every such pair may have the small subsequent derivatives above.
+Neither possibility has been excluded in general.
+
 ## The first return with bounded exit derivative
 
 Write $X_j=f_c^j(0)$ and $D_j=(f_c^j)'(c)$, where $f_c(z)=z^2+c$.
