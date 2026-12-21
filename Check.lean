@@ -12,6 +12,20 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberLacunaryLog
+import MandelbrotArea.FaberLacunaryMoment
+import MandelbrotArea.FaberLacunaryForm
+import MandelbrotArea.FaberLacunaryCentral
+import MandelbrotArea.FaberLacunaryLayers
+import MandelbrotArea.FaberLacunaryRecover
+import MandelbrotArea.FaberLacunaryOdd
+import MandelbrotArea.FaberLacunaryRadical
+import MandelbrotArea.FaberLacunaryBinomial
+import MandelbrotArea.FaberLacunarySample
+import MandelbrotArea.FaberLacunaryOde
+import MandelbrotArea.FaberLacunaryCoefficient
+import MandelbrotArea.FaberLacunaryCompare
+import MandelbrotArea.FaberLacunaryEdge
 import MandelbrotArea.FaberSymbolFirst
 import MandelbrotArea.FaberSymbolLower
 import MandelbrotArea.FaberSymbolBergman
@@ -2044,6 +2058,46 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Lacunary.speed_coeff
+#check Faber.Lacunary.originC
+#check Faber.Lacunary.speed_law
+#check Faber.Lacunary.speed_power
+#check Faber.Lacunary.central
+#check Faber.Lacunary.Form.mul
+#check Faber.Lacunary.Form.sum
+#check Faber.Lacunary.Form.pow
+#check Faber.Lacunary.Form.central_mul
+#check Faber.Lacunary.form_A
+#check Faber.Lacunary.form_X
+#check Faber.Lacunary.cascade_factor
+#check Faber.Lacunary.form_layer
+#check Faber.Lacunary.cascade_form
+#check Faber.Lacunary.moment
+#check Faber.Lacunary.precision
+#check Faber.Lacunary.extract
+#check Faber.Lacunary.window
+#check Faber.Lacunary.offset
+#check Faber.Lacunary.odd_moment
+#check Faber.Lacunary.slope_zero
+#check Faber.Lacunary.radical_coeff
+#check Faber.Lacunary.radical_zero
+#check Faber.Lacunary.cascade_zero_coeff
+#check Faber.Lacunary.radical_square
+#check Faber.Lacunary.binomial_silent
+#check Faber.Lacunary.vacant
+#check Faber.Lacunary.binomial_step
+#check Faber.Lacunary.sample_step
+#check Faber.Lacunary.sample_odd
+#check Faber.Lacunary.sample_base
+#check Faber.Lacunary.radical_cancel
+#check Faber.Lacunary.radical_ode
+#check Faber.Lacunary.radical_recurrence
+#check Faber.Lacunary.radical_binom
+#check Faber.Lacunary.difference_step
+#check Faber.Lacunary.match_edge
+#check Faber.Lacunary.edge
+#check Faber.Lacunary.first_active
+#check Faber.Lacunary.first_ne_zero
 #check Faber.Symbol.pray_at
 #check Faber.Symbol.first
 #check Faber.Symbol.first_value
@@ -8905,6 +8959,46 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Lacunary.speed_coeff
+#print axioms Faber.Lacunary.originC
+#print axioms Faber.Lacunary.speed_law
+#print axioms Faber.Lacunary.speed_power
+#print axioms Faber.Lacunary.central
+#print axioms Faber.Lacunary.Form.mul
+#print axioms Faber.Lacunary.Form.sum
+#print axioms Faber.Lacunary.Form.pow
+#print axioms Faber.Lacunary.Form.central_mul
+#print axioms Faber.Lacunary.form_A
+#print axioms Faber.Lacunary.form_X
+#print axioms Faber.Lacunary.cascade_factor
+#print axioms Faber.Lacunary.form_layer
+#print axioms Faber.Lacunary.cascade_form
+#print axioms Faber.Lacunary.moment
+#print axioms Faber.Lacunary.precision
+#print axioms Faber.Lacunary.extract
+#print axioms Faber.Lacunary.window
+#print axioms Faber.Lacunary.offset
+#print axioms Faber.Lacunary.odd_moment
+#print axioms Faber.Lacunary.slope_zero
+#print axioms Faber.Lacunary.radical_coeff
+#print axioms Faber.Lacunary.radical_zero
+#print axioms Faber.Lacunary.cascade_zero_coeff
+#print axioms Faber.Lacunary.radical_square
+#print axioms Faber.Lacunary.binomial_silent
+#print axioms Faber.Lacunary.vacant
+#print axioms Faber.Lacunary.binomial_step
+#print axioms Faber.Lacunary.sample_step
+#print axioms Faber.Lacunary.sample_odd
+#print axioms Faber.Lacunary.sample_base
+#print axioms Faber.Lacunary.radical_cancel
+#print axioms Faber.Lacunary.radical_ode
+#print axioms Faber.Lacunary.radical_recurrence
+#print axioms Faber.Lacunary.radical_binom
+#print axioms Faber.Lacunary.difference_step
+#print axioms Faber.Lacunary.match_edge
+#print axioms Faber.Lacunary.edge
+#print axioms Faber.Lacunary.first_active
+#print axioms Faber.Lacunary.first_ne_zero
 #print axioms Faber.Symbol.pray_at
 #print axioms Faber.Symbol.first
 #print axioms Faber.Symbol.first_value

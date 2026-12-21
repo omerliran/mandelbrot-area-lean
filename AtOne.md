@@ -5,6 +5,54 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Gaps and their first nonzero terms
+
+For the coefficients $s_k$ in the [area identity](#area-from-the-higher-correlations),
+put $d=2^n$. Lean proves
+[exact cancellation](MandelbrotArea/FaberLacunaryOdd.lean) and identifies
+the [first nonzero term](MandelbrotArea/FaberLacunaryEdge.lean)
+on each class of odd multiples of $d$.
+$$
+ \boxed{\displaystyle s_{d(2j+1)}=0\quad(j+1<d),\qquad
+ s_{d(2d-1)}=4^{-d}\binom{2d}{d}.}
+$$
+These results hold for every $n\ge0$. In particular the area pairing
+has infinitely many nonzero coefficients $s_k$. This does not decide
+which products $s_k\overline{H_k}$ vanish, or evaluate their sum.
+
+### Formal proof
+
+Write $S=1-z C'/C$, $P_n=f_c^n(c)$,
+$A_n=z^d P_n(C/z)$ and $a=2d-1$.
+For every homogeneous polynomial $U$ of degree $m$ in $C,z$,
+$$
+ [z^{dt+m}]S U A_n^t=0\qquad(t>0).
+$$
+Indeed, [every positive power](MandelbrotArea/FaberLacunaryMoment.lean)
+$C^p$ satisfies $[z^p]S C^p=0$ by formal differentiation, and $A_n$
+[has a factor $C$](MandelbrotArea/FaberLacunaryCentral.lean).
+
+Expand $A_n=\sum_{i\ge0}z^{ai}B_i$ by the [block formula](#all-coefficient-blocks-in-a-dyadic-row).
+At index $d(2j+1)+m$ with $m+j+1<d$, only $i\le j$ can contribute.
+Each positive $i$ replaces $(j,m,U)$ with $(j-i,m+i,U B_i)$.
+Induction on $j$ gives zero for all those terms, so the coefficient
+of $S U A_n^t$ is independent of $t$. Set $t=2j+1$.
+
+### The endpoint
+
+Let $r+m=d$, put $D(x)=\sum_i B_i(0)x^i$, and note
+[$D^2=1-x$](MandelbrotArea/FaberLacunaryRadical.lean), $D(0)=1$.
+The [comparison theorem](MandelbrotArea/FaberLacunaryCompare.lean) gives
+$$
+ [z^{ra}]S U A_n^t=U(0)[x^r]D^{t-1}.
+$$
+For $r=0$ this is the constant term. Otherwise, expand one factor
+$A_n$ on the left and one factor $D$ on the right. By induction on $r$
+the difference is independent of $t$. Both sides vanish at $t=2r-1$,
+since $ra=d(2r-1)+m$ and $D^{2r-2}=(1-x)^{r-1}$.
+Set $r=d,U=1,t=0$ and use
+[the coefficients of the inverse square root](MandelbrotArea/FaberLacunaryCoefficient.lean).
+
 ## Area from the higher correlations
 
 Write $C(z)=z\Psi(z)$, where $\Psi$ maps the punctured unit disk

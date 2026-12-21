@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,839 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,677 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,885 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,691 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -688,6 +688,20 @@ These 35,839 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberHarmonicSaturation](MandelbrotArea/FaberHarmonicSaturation.lean) **`MandelbrotArea.Faber.Harmonic.`** `filled.eq_1` `identity` `saturation` `small_orbit`
 * [FaberHarmonicSpokes](MandelbrotArea/FaberHarmonicSpokes.lean) **`MandelbrotArea.Faber.Harmonic.`** `finite` `radial_energy` `radius_pos` `speed.eq_1` `speed_measurable` `sub`
 * [FaberHarmonicTrace](MandelbrotArea/FaberHarmonicTrace.lean) **`MandelbrotArea.Faber.Harmonic.`** `term_le` `trace_bounds` `trace_le` `trace_limit` `trace_measurable` `trace_nonneg` `trace_series`
+* [FaberLacunaryBinomial](MandelbrotArea/FaberLacunaryBinomial.lean) **`MandelbrotArea.Faber.Lacunary.`** `binomial_silent` `binomial_step` `vacant`
+* [FaberLacunaryCentral](MandelbrotArea/FaberLacunaryCentral.lean) **`MandelbrotArea.Faber.Lacunary.`** `Form.central_mul` `cascade_factor` `form_A` `form_X`
+* [FaberLacunaryCoefficient](MandelbrotArea/FaberLacunaryCoefficient.lean) **`MandelbrotArea.Faber.Lacunary.`** `radical_binom`
+* [FaberLacunaryCompare](MandelbrotArea/FaberLacunaryCompare.lean) **`MandelbrotArea.Faber.Lacunary.`** `difference.eq_1` `difference_step` `match_edge`
+* [FaberLacunaryEdge](MandelbrotArea/FaberLacunaryEdge.lean) **`MandelbrotArea.Faber.Lacunary.`** `edge` `first_active` `first_ne_zero`
+* [FaberLacunaryForm](MandelbrotArea/FaberLacunaryForm.lean) **`MandelbrotArea.Faber.Lacunary.Form.`** `brecOn` `mul` `pow` `sum`
+* [FaberLacunaryLayers](MandelbrotArea/FaberLacunaryLayers.lean) **`MandelbrotArea.Faber.Lacunary.`** `cascade_form` `form_layer` `moment`
+* [FaberLacunaryLog](MandelbrotArea/FaberLacunaryLog.lean) **`MandelbrotArea.Faber.Lacunary.`** `originC` `speed.eq_1` `speed_coeff` `speed_law`
+* [FaberLacunaryMoment](MandelbrotArea/FaberLacunaryMoment.lean) **`MandelbrotArea.Faber.Lacunary.`** `central` `speed_power`
+* [FaberLacunaryOdd](MandelbrotArea/FaberLacunaryOdd.lean) **`MandelbrotArea.Faber.Lacunary.`** `odd_moment` `slope_zero`
+* [FaberLacunaryOde](MandelbrotArea/FaberLacunaryOde.lean) **`MandelbrotArea.Faber.Lacunary.`** `radical_cancel` `radical_ode` `radical_recurrence`
+* [FaberLacunaryRadical](MandelbrotArea/FaberLacunaryRadical.lean) **`MandelbrotArea.Faber.`** `Lacunary.cascade_zero_coeff` `Lacunary.radical.eq_1` `Lacunary.radical_coeff` `Lacunary.radical_square` `Lacunary.radical_zero` `Layers.half.eq_1`
+* [FaberLacunaryRecover](MandelbrotArea/FaberLacunaryRecover.lean) **`MandelbrotArea.Faber.Lacunary.`** `extract` `offset` `precision` `window`
+* [FaberLacunarySample](MandelbrotArea/FaberLacunarySample.lean) **`MandelbrotArea.Faber.Lacunary.`** `sample.eq_1` `sample_base` `sample_odd` `sample_step`
 * [FaberLayersApproximation](MandelbrotArea/FaberLayersApproximation.lean) **`MandelbrotArea.Faber.Layers.`** `double` `dyadic_precision` `recover` `tail_piece`
 * [FaberLayersCascade](MandelbrotArea/FaberLayersCascade.lean) **`MandelbrotArea.Faber.Layers.`** `base` `part.eq_1` `series_coeff` `series_step` `series_unit`
 * [FaberLayersCharge](MandelbrotArea/FaberLayersCharge.lean) **`MandelbrotArea.Faber.Layers.`** `charge.eq_1` `degree_pos` `distinct` `frequency` `limit_bound` `row_bound`

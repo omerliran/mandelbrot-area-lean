@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Gaps and their first nonzero terms](AtOne.md#gaps-and-their-first-nonzero-terms). Lean locates the first nonzero logarithmic velocity coefficient on each class of odd multiples of a power of two. The values are scaled central binomial coefficients.
+
 [Area from the higher correlations](AtOne.md#area-from-the-higher-correlations). Lean proves an absolutely convergent formula pairing the higher rows with the logarithmic derivative of the exterior map. The identity includes a truncation bound for any finite set of modes. A finite closed form remains open.
 
 [Orthogonality of all shifts of the coefficient table](AtOne.md#orthogonality-of-all-shifts-of-the-coefficient-table). Lean evaluates every shifted weighted correlation. Each positive shift gives zero, so the higher rows determine the autocorrelation of the exterior map. The exact area is still open.
