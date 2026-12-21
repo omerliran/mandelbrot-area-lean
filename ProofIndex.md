@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,227 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,216 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,293 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,227 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -688,6 +688,17 @@ These 34,227 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberProfileSigned](MandelbrotArea/FaberProfileSigned.lean) **`MandelbrotArea.Faber.Profile.`** `all_orbits` `allowed` `signedWeight.eq_1` `signed_limit` `signed_row`
 * [FaberProfileTotal](MandelbrotArea/FaberProfileTotal.lean) **`MandelbrotArea.Faber.Profile.`** `field.eq_1` `field_hasSum` `field_integrable` `orbitCost.eq_1` `response_integral` `split_bound` `split_sum` `sum_norm` `sum_orbit` `totalNorm.eq_1` `totalOrbit.eq_1`
 * [FaberProfileTypical](MandelbrotArea/FaberProfileTypical.lean) **`MandelbrotArea.Faber.Profile.`** `field_continuous` `response_bound` `typical`
+* [FaberPullAlternative](MandelbrotArea/FaberPullAlternative.lean) **`MandelbrotArea.Faber.Pull.`** `alternative` `proceed`
+* [FaberPullBranch](MandelbrotArea/FaberPullBranch.lean) **`MandelbrotArea.Faber.Pull.`** `Branch.analytic` `Branch.at_critical` `Branch.cover` `Branch.inj` `Branch.inverse` `Branch.positive` `Branch.right` `Branch.trim` `Good.mono`
+* [FaberPullClean](MandelbrotArea/FaberPullClean.lean) **`MandelbrotArea.Faber.Pull.`** `clear` `clear_at_zero` `clear_radius` `record`
+* [FaberPullCollision](MandelbrotArea/FaberPullCollision.lean) **`MandelbrotArea.Faber.Pull.`** `Branch.collision` `cost.eq_1` `cost_nonneg` `cost_pos` `cost_sq`
+* [FaberPullGrowth](MandelbrotArea/FaberPullGrowth.lean) **`MandelbrotArea.Faber.Pull.`** `frame.eq_1` `frame_deriv` `frame_inj` `frame_maps` `frame_norm` `framed` `reverse_unit`
+* [FaberPullLift](MandelbrotArea/FaberPullLift.lean) **`MandelbrotArea.Faber.Pull.`** `Branch.lift` `Branch.ne_zero` `analytic_square`
+* [FaberPullNarrow](MandelbrotArea/FaberPullNarrow.lean) **`MandelbrotArea.Faber.Pull.`** `Regular.charge_pos` `Regular.charge_sum` `Regular.small` `Small.budget` `Small.control` `Small.mass` `Small.pos` `Small.size` `charge.eq_1` `narrow`
+* [FaberPullRadii](MandelbrotArea/FaberPullRadii.lean) **`MandelbrotArea.Faber.Pull.`** `radius.eq_1` `radius_gap` `radius_ge` `radius_le` `radius_pos` `radius_step` `stretch`
+* [FaberPullRegular](MandelbrotArea/FaberPullRegular.lean) **`MandelbrotArea.Faber.Pull.`** `Regular.cost_eq` `Regular.cost_le` `Regular.cost_sum` `Regular.free` `Regular.le_total` `Regular.mem` `Regular.ne` `Regular.pos` `Regular.sum` `Regular.total_pos` `Regular.weight_pos` `typical`
+* [FaberPullStretch](MandelbrotArea/FaberPullStretch.lean) **`MandelbrotArea.Faber.Pull.`** `forward_growth` `from_frame` `reverse_growth`
+* [FaberPullWeight](MandelbrotArea/FaberPullWeight.lean) **`MandelbrotArea.Faber.Pull.`** `geometric_upper` `weight.eq_1` `weight_nonneg` `weight_sum`
 * [FaberReturnArc](MandelbrotArea/FaberReturnArc.lean) **`MandelbrotArea.Faber.Return.`** `arc.eq_1` `arc_average` `arc_measure` `clip.eq_1` `integrable_const` `kernel.eq_1` `kernel_integrable` `kernel_integral` `kernel_norm_bound`
 * [FaberReturnBound](MandelbrotArea/FaberReturnBound.lean) **`MandelbrotArea.Faber.Return.`** `green_sum` `on_circle` `single.eq_1` `single_bound` `single_integrable`
 * [FaberReturnBoundary](MandelbrotArea/FaberReturnBoundary.lean) **`MandelbrotArea.Faber.Return.`** `along_continuous` `along_integrable` `along_limit` `boundary_limit` `compact` `safe_approach` `safe_critical` `safe_exterior` `safe_land`

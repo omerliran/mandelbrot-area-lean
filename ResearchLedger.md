@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Inverse disks at closest returns](AtOne.md#inverse-disks-at-closest-returns). For almost every landing angle, a closest approach to zero at distance $t>0$ sufficiently small permits a full inverse branch of radius $\sqrt t$. All possible obstruction radii near zero satisfy a summable bound.
 * [The Lyapunov exponent for almost every landing angle](AtOne.md#the-lyapunov-exponent-for-almost-every-landing-angle). Both dynamical and parameter derivatives along the critical orbit have exponent $\log 2$ almost surely in angle. The proof uses the second moment of cut logarithms and interpolation between sixth powers.
 * [An upper bound for products at separated times](AtOne.md#an-upper-bound-for-products-at-separated-times). Cutting the logarithm off below at $-k\log 4$ gives an exponentially decreasing upper bound on the angular mean of two factors separated by at least $10k$ iterates.
 * [Uniform harmonic measure of critical returns](AtOne.md#uniform-harmonic-measure-of-critical-returns). The fraction of angles with $|P_n(c(\theta))|\le r^2$ is at most $8r$ for every $n$. Almost every angle eventually satisfies $|P_n(c(\theta))|>(n+1)^{-4}$.

@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberPullGrowth
+import MandelbrotArea.FaberPullStretch
+import MandelbrotArea.FaberPullBranch
+import MandelbrotArea.FaberPullLift
+import MandelbrotArea.FaberPullRadii
+import MandelbrotArea.FaberPullCollision
+import MandelbrotArea.FaberPullAlternative
+import MandelbrotArea.FaberPullWeight
+import MandelbrotArea.FaberPullRegular
+import MandelbrotArea.FaberPullNarrow
+import MandelbrotArea.FaberPullClean
 import MandelbrotArea.FaberTypicalCount
 import MandelbrotArea.FaberTypicalSecond
 import MandelbrotArea.FaberTypicalVanishing
@@ -1583,6 +1594,59 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Pull.reverse_unit
+#check Faber.Pull.frame_maps
+#check Faber.Pull.frame_inj
+#check Faber.Pull.frame_deriv
+#check Faber.Pull.framed
+#check Faber.Pull.frame_norm
+#check Faber.Pull.from_frame
+#check Faber.Pull.reverse_growth
+#check Faber.Pull.forward_growth
+#check Faber.Pull.Branch.inj
+#check Faber.Pull.Branch.trim
+#check Faber.Pull.Good.mono
+#check Faber.Pull.Branch.inverse
+#check Faber.Pull.Branch.positive
+#check Faber.Pull.Branch.at_critical
+#check Faber.Pull.Branch.cover
+#check Faber.Pull.analytic_square
+#check Faber.Pull.Branch.lift
+#check Faber.Pull.Branch.ne_zero
+#check Faber.Pull.radius_ge
+#check Faber.Pull.radius_pos
+#check Faber.Pull.radius_le
+#check Faber.Pull.radius_step
+#check Faber.Pull.radius_gap
+#check Faber.Pull.stretch
+#check Faber.Pull.cost_nonneg
+#check Faber.Pull.cost_sq
+#check Faber.Pull.cost_pos
+#check Faber.Pull.Branch.collision
+#check Faber.Pull.proceed
+#check Faber.Pull.alternative
+#check Faber.Pull.weight_nonneg
+#check Faber.Pull.geometric_upper
+#check Faber.Pull.weight_sum
+#check Faber.Pull.typical
+#check Faber.Pull.Regular.ne
+#check Faber.Pull.Regular.pos
+#check Faber.Pull.Regular.weight_pos
+#check Faber.Pull.Regular.cost_eq
+#check Faber.Pull.Regular.cost_le
+#check Faber.Pull.Regular.cost_sum
+#check Faber.Pull.Regular.le_total
+#check Faber.Pull.Regular.total_pos
+#check Faber.Pull.Regular.charge_pos
+#check Faber.Pull.Regular.charge_sum
+#check Faber.Pull.narrow
+#check Faber.Pull.Regular.small
+#check Faber.Pull.Small.budget
+#check Faber.Pull.Small.control
+#check Faber.Pull.clear_at_zero
+#check Faber.Pull.record
+#check Faber.Pull.clear
+#check Faber.Pull.clear_radius
 #check Faber.Typical.count
 #check Faber.Typical.diagonal_nonneg
 #check Faber.Typical.far_nonneg
@@ -7156,6 +7220,59 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Pull.reverse_unit
+#print axioms Faber.Pull.frame_maps
+#print axioms Faber.Pull.frame_inj
+#print axioms Faber.Pull.frame_deriv
+#print axioms Faber.Pull.framed
+#print axioms Faber.Pull.frame_norm
+#print axioms Faber.Pull.from_frame
+#print axioms Faber.Pull.reverse_growth
+#print axioms Faber.Pull.forward_growth
+#print axioms Faber.Pull.Branch.inj
+#print axioms Faber.Pull.Branch.trim
+#print axioms Faber.Pull.Good.mono
+#print axioms Faber.Pull.Branch.inverse
+#print axioms Faber.Pull.Branch.positive
+#print axioms Faber.Pull.Branch.at_critical
+#print axioms Faber.Pull.Branch.cover
+#print axioms Faber.Pull.analytic_square
+#print axioms Faber.Pull.Branch.lift
+#print axioms Faber.Pull.Branch.ne_zero
+#print axioms Faber.Pull.radius_ge
+#print axioms Faber.Pull.radius_pos
+#print axioms Faber.Pull.radius_le
+#print axioms Faber.Pull.radius_step
+#print axioms Faber.Pull.radius_gap
+#print axioms Faber.Pull.stretch
+#print axioms Faber.Pull.cost_nonneg
+#print axioms Faber.Pull.cost_sq
+#print axioms Faber.Pull.cost_pos
+#print axioms Faber.Pull.Branch.collision
+#print axioms Faber.Pull.proceed
+#print axioms Faber.Pull.alternative
+#print axioms Faber.Pull.weight_nonneg
+#print axioms Faber.Pull.geometric_upper
+#print axioms Faber.Pull.weight_sum
+#print axioms Faber.Pull.typical
+#print axioms Faber.Pull.Regular.ne
+#print axioms Faber.Pull.Regular.pos
+#print axioms Faber.Pull.Regular.weight_pos
+#print axioms Faber.Pull.Regular.cost_eq
+#print axioms Faber.Pull.Regular.cost_le
+#print axioms Faber.Pull.Regular.cost_sum
+#print axioms Faber.Pull.Regular.le_total
+#print axioms Faber.Pull.Regular.total_pos
+#print axioms Faber.Pull.Regular.charge_pos
+#print axioms Faber.Pull.Regular.charge_sum
+#print axioms Faber.Pull.narrow
+#print axioms Faber.Pull.Regular.small
+#print axioms Faber.Pull.Small.budget
+#print axioms Faber.Pull.Small.control
+#print axioms Faber.Pull.clear_at_zero
+#print axioms Faber.Pull.record
+#print axioms Faber.Pull.clear
+#print axioms Faber.Pull.clear_radius
 #print axioms Faber.Typical.count
 #print axioms Faber.Typical.diagonal_nonneg
 #print axioms Faber.Typical.far_nonneg

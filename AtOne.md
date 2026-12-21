@@ -5,6 +5,48 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Inverse disks at closest returns
+
+Let $f(z)=z^2+c$, $P_j=f^j(c)$, $D_j=(f^j)'(c)$, and
+$$
+ A_j=2(j+2)^2 |D_j|^{-1/2},\qquad W_j=A_j/|P_j|^2.
+$$
+The [condition on one orbit](MandelbrotArea/FaberPullRegular.lean)
+is $c\in M$, $P_j\ne0$ for all $j$ and $\sum W_j<\infty$.
+It holds at almost every landing angle by the
+[exponential and recurrence estimates](MandelbrotArea/FaberPullWeight.lean)
+below. In particular $\sum A_j\le4\sum W_j$.
+
+### An obstruction at a specified time
+
+Choose $R>0$, $x\in\mathbb C$ and $y=f^n(x)$. The following
+[alternative](MandelbrotArea/FaberPullAlternative.lean) applies.
+
+* There is an analytic inverse branch of $f^n$ on $B(y,R)$ taking $y$ to $x$.
+* For some $i+1+j=n$, $|P_j-y|<2R$ and $|f^i(x)|\le\sqrt R A_j$.
+
+Pull back disks of radii $R_j=R(1+1/(j+1))$. An inverse branch
+$g$ of $f^j$ [extends one step](MandelbrotArea/FaberPullLift.lean)
+by a square root unless it takes the value $c$ on $B(y,R_{j+1})$.
+That value must occur at $P_j$, where $g'(P_j)=1/D_j$.
+The [gap](MandelbrotArea/FaberPullRadii.lean) is
+$1-R_{j+1}/R_j=1/(j+2)^2$. Koebe growth measured from $P_j$
+gives $|f^i(x)|^2=|g(y)-c|\le4R(j+2)^4/|D_j|$.
+
+### When the terminal point is small
+
+If $|y|\le R$, the second case requires $|P_j|<3R$. The
+[corresponding radii](MandelbrotArea/FaberPullNarrow.lean)
+$9\sqrt R\,R^2 W_j$ sum to at most $R^2/4$ for all sufficiently small $R$.
+In particular, if $0<t=|y|\le|f^i(x)|$ for every $i<n$ and $t$ is
+small enough, the [full inverse disk](MandelbrotArea/FaberPullClean.lean)
+exists at radius $\sqrt t$. Also, for each $\varepsilon>0$ there is a
+fixed positive radius whenever all earlier points have modulus at least
+$\varepsilon$.
+
+These are bounds on inverse branches in the dynamical plane.
+The area of the union of relevant preimages still has to be controlled.
+
 ## The Lyapunov exponent for almost every landing angle
 
 For Lebesgue almost every $\theta\in(-\pi,\pi)$, set $c=c(\theta)$ and
