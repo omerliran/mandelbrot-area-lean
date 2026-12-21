@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 33,933 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,167 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 33,978 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,175 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -617,6 +617,14 @@ These 33,933 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberField](MandelbrotArea/FaberField.lean) **`MandelbrotArea.Faber.`** `coord` `field`
 * [FaberFinite](MandelbrotArea/FaberFinite.lean) **`MandelbrotArea.Faber.`** `Row.finite` `density.eq_1` `density_cont` `norm_self` `pair_self` `pairing.eq_1`
 * [FaberGreen](MandelbrotArea/FaberGreen.lean) **`MandelbrotArea.Faber.`** `angular.eq_1` `bar_cont` `ends` `flux` `green` `radial.eq_1`
+* [FaberHarmonicBoundary](MandelbrotArea/FaberHarmonicBoundary.lean) **`MandelbrotArea.Faber.Harmonic.`** `boundary` `land_frontier` `land_mem` `membership` `potential_ray`
+* [FaberHarmonicExchange](MandelbrotArea/FaberHarmonicExchange.lean) **`MandelbrotArea.Faber.Harmonic.`** `angular_identity` `angular_total` `difference` `filled_integrable` `filled_mass` `integrals`
+* [FaberHarmonicLanding](MandelbrotArea/FaberHarmonicLanding.lean) **`MandelbrotArea.Faber.Harmonic.`** `landing` `near_edge` `recovery`
+* [FaberHarmonicLength](MandelbrotArea/FaberHarmonicLength.lean) **`MandelbrotArea.Faber.Harmonic.`** `cost` `direction` `length` `move` `radii.eq_1` `spoke` `velocity.eq_1` `velocity_measurable`
+* [FaberHarmonicMean](MandelbrotArea/FaberHarmonicMean.lean) **`MandelbrotArea.Faber.Harmonic.`** `angles.eq_1` `angular_integral` `angular_limit` `one_integrable` `sum_integrable` `trace_integrable`
+* [FaberHarmonicSaturation](MandelbrotArea/FaberHarmonicSaturation.lean) **`MandelbrotArea.Faber.Harmonic.`** `filled.eq_1` `identity` `saturation` `small_orbit`
+* [FaberHarmonicSpokes](MandelbrotArea/FaberHarmonicSpokes.lean) **`MandelbrotArea.Faber.Harmonic.`** `finite` `radial_energy` `radius_pos` `speed.eq_1` `speed_measurable` `sub`
+* [FaberHarmonicTrace](MandelbrotArea/FaberHarmonicTrace.lean) **`MandelbrotArea.Faber.Harmonic.`** `term_le` `trace_bounds` `trace_le` `trace_limit` `trace_measurable` `trace_nonneg` `trace_series`
 * [FaberLayersApproximation](MandelbrotArea/FaberLayersApproximation.lean) **`MandelbrotArea.Faber.Layers.`** `double` `dyadic_precision` `recover` `tail_piece`
 * [FaberLayersCascade](MandelbrotArea/FaberLayersCascade.lean) **`MandelbrotArea.Faber.Layers.`** `base` `part.eq_1` `series_coeff` `series_step` `series_unit`
 * [FaberLayersCharge](MandelbrotArea/FaberLayersCharge.lean) **`MandelbrotArea.Faber.Layers.`** `charge.eq_1` `degree_pos` `distinct` `frequency` `limit_bound` `row_bound`

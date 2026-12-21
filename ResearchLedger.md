@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [The mean filled Julia area at landing parameters](AtOne.md#the-mean-filled-julia-area-at-landing-parameters). Almost every parameter ray lands on the boundary of $M$. The missing weight $1-T$ is exactly the average of the normalized filled Julia area at the landing points.
 * [The missing weight as a mean area](AtOne.md#the-missing-weight-as-a-mean-area). The dynamical Taylor coefficients give the area of each filled Julia set in the connected case. Their parameter expansions give the exact radial mean of the area inside the critical equipotential in the exterior.
 * [Recovering the derivative integrals together](AtOne.md#recovering-the-derivative-integrals-together). The parameter derivatives of the dynamical coefficients are square summable almost everywhere on $M$. A growing square in each dyadic row recovers all their integrated squared norms with any bounded real weights.
 * [All coefficient blocks in a dyadic row](AtOne.md#all-coefficient-blocks-in-a-dyadic-row). Lean reconstructs every block from a single table of formal series. The unweighted row sum has a limit with a uniform tail estimate. The weighted table bounds the normalized derivative moment.

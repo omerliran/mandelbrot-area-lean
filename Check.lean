@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberHarmonicSpokes
+import MandelbrotArea.FaberHarmonicLength
+import MandelbrotArea.FaberHarmonicLanding
+import MandelbrotArea.FaberHarmonicBoundary
+import MandelbrotArea.FaberHarmonicTrace
+import MandelbrotArea.FaberHarmonicMean
+import MandelbrotArea.FaberHarmonicExchange
+import MandelbrotArea.FaberHarmonicSaturation
 import MandelbrotArea.FaberDynamicalPole
 import MandelbrotArea.FaberDynamicalLaw
 import MandelbrotArea.FaberDynamicalSub
@@ -1534,6 +1542,46 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Harmonic.radius_pos
+#check Faber.Harmonic.sub
+#check Faber.Harmonic.speed_measurable
+#check Faber.Harmonic.finite
+#check Faber.Harmonic.radial_energy
+#check Faber.Harmonic.spoke
+#check Faber.Harmonic.direction
+#check Faber.Harmonic.move
+#check Faber.Harmonic.cost
+#check Faber.Harmonic.velocity_measurable
+#check Faber.Harmonic.length
+#check Faber.Harmonic.near_edge
+#check Faber.Harmonic.recovery
+#check Faber.Harmonic.landing
+#check Faber.Harmonic.potential_ray
+#check Faber.Harmonic.land_mem
+#check Faber.Harmonic.land_frontier
+#check Faber.Harmonic.boundary
+#check Faber.Harmonic.membership
+#check Faber.Harmonic.trace_nonneg
+#check Faber.Harmonic.trace_series
+#check Faber.Harmonic.trace_bounds
+#check Faber.Harmonic.trace_le
+#check Faber.Harmonic.term_le
+#check Faber.Harmonic.trace_limit
+#check Faber.Harmonic.trace_measurable
+#check Faber.Harmonic.angular_integral
+#check Faber.Harmonic.one_integrable
+#check Faber.Harmonic.trace_integrable
+#check Faber.Harmonic.sum_integrable
+#check Faber.Harmonic.angular_limit
+#check Faber.Harmonic.angular_identity
+#check Faber.Harmonic.integrals
+#check Faber.Harmonic.angular_total
+#check Faber.Harmonic.difference
+#check Faber.Harmonic.filled_integrable
+#check Faber.Harmonic.filled_mass
+#check Faber.Harmonic.identity
+#check Faber.Harmonic.saturation
+#check Faber.Harmonic.small_orbit
 #check Faber.Dynamical.height_pos
 #check Faber.Dynamical.height_bound
 #check Faber.Dynamical.pole
@@ -6864,6 +6912,46 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Harmonic.radius_pos
+#print axioms Faber.Harmonic.sub
+#print axioms Faber.Harmonic.speed_measurable
+#print axioms Faber.Harmonic.finite
+#print axioms Faber.Harmonic.radial_energy
+#print axioms Faber.Harmonic.spoke
+#print axioms Faber.Harmonic.direction
+#print axioms Faber.Harmonic.move
+#print axioms Faber.Harmonic.cost
+#print axioms Faber.Harmonic.velocity_measurable
+#print axioms Faber.Harmonic.length
+#print axioms Faber.Harmonic.near_edge
+#print axioms Faber.Harmonic.recovery
+#print axioms Faber.Harmonic.landing
+#print axioms Faber.Harmonic.potential_ray
+#print axioms Faber.Harmonic.land_mem
+#print axioms Faber.Harmonic.land_frontier
+#print axioms Faber.Harmonic.boundary
+#print axioms Faber.Harmonic.membership
+#print axioms Faber.Harmonic.trace_nonneg
+#print axioms Faber.Harmonic.trace_series
+#print axioms Faber.Harmonic.trace_bounds
+#print axioms Faber.Harmonic.trace_le
+#print axioms Faber.Harmonic.term_le
+#print axioms Faber.Harmonic.trace_limit
+#print axioms Faber.Harmonic.trace_measurable
+#print axioms Faber.Harmonic.angular_integral
+#print axioms Faber.Harmonic.one_integrable
+#print axioms Faber.Harmonic.trace_integrable
+#print axioms Faber.Harmonic.sum_integrable
+#print axioms Faber.Harmonic.angular_limit
+#print axioms Faber.Harmonic.angular_identity
+#print axioms Faber.Harmonic.integrals
+#print axioms Faber.Harmonic.angular_total
+#print axioms Faber.Harmonic.difference
+#print axioms Faber.Harmonic.filled_integrable
+#print axioms Faber.Harmonic.filled_mass
+#print axioms Faber.Harmonic.identity
+#print axioms Faber.Harmonic.saturation
+#print axioms Faber.Harmonic.small_orbit
 #print axioms Faber.Dynamical.height_pos
 #print axioms Faber.Dynamical.height_bound
 #print axioms Faber.Dynamical.pole

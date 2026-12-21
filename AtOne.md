@@ -5,6 +5,38 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## The mean filled Julia area at landing parameters
+
+For almost every $\theta\in(-\pi,\pi)$ the radial limit
+$c(\theta)=\lim_{r\uparrow1}\Psi(re^{i\theta})$ exists and belongs to
+$\partial M$. We use reciprocal coordinates, so the usual exterior angle
+has the opposite sign. Lean proves the [exact identity](MandelbrotArea/FaberHarmonicSaturation.lean)
+$$
+ 1-T=\frac{1}{2\pi^2}\int_{-\pi}^{\pi}|K_{c(\theta)}|\,d\theta .
+$$
+In particular $T=1$ if and only if almost every such filled Julia set
+has area zero. That vanishing is not assumed in the identity.
+
+* On the outer half of the punctured disk, $\Psi$ is injective with bounded
+  image. Change of variables gives [finite derivative energy](MandelbrotArea/FaberHarmonicSpokes.lean).
+  Polar coordinates and Fubini give [integrable radial speed](MandelbrotArea/FaberHarmonicLength.lean)
+  on almost every ray. The fundamental theorem of calculus gives
+  [landing](MandelbrotArea/FaberHarmonicLanding.lean). Continuity of the
+  potential puts the endpoint [on the boundary](MandelbrotArea/FaberHarmonicBoundary.lean).
+* For each fixed $m$, the weighted square $(2m+1)|B_{m+1}|^2$ is bounded
+  by one. Its [angular boundary value](MandelbrotArea/FaberHarmonicTrace.lean)
+  equals $(2m+1)|Q_{m+1}(c(\theta))|^2$ almost everywhere.
+  [Dominated convergence](MandelbrotArea/FaberHarmonicMean.lean) and
+  [Parseval and summation](MandelbrotArea/FaberHarmonicExchange.lean)
+  identify the average of their sum with $T$.
+  The filled Julia formula below identifies the very same sum pointwise.
+
+This proof does not interchange a moving infinite sum with an angular
+boundary limit. It takes the limit for each fixed coefficient first.
+The zero-area condition concerns harmonic measure. Coverage of the
+infinitely renormalizable parameters and the finite evaluation of
+$F(1)$ remain separate questions.
+
 ## The missing weight as a mean area
 
 Let $h(c)$ be the reciprocal Böttcher radius at the critical point,
