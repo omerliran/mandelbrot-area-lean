@@ -5,6 +5,64 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Recovering high indices from lower degrees
+
+Keep the [gap notation](#gaps-and-their-first-nonzero-terms), put
+$N=d(2j+1)$ and use $a=2d-1$. When $i=j+1-d\ge0$, the new
+[reduction for the logarithmic coefficient](MandelbrotArea/FaberReverseSlope.lean)
+in the first range $0\le i<a$ is
+$$
+ s_N=-(2j+1)[z^i]\, S B_{j+1}.
+$$
+For **all** $i\ge0$, let $q=\lfloor i/a\rfloor$. The formulas below
+use Taylor coefficients in $z$ only through degree $i<N$.
+The layer index is a separate variable.
+
+### Finite triangular construction
+
+Write $W(y)=\sum_{\ell\ge0} B_\ell(z)y^\ell$ and
+$T_q(y)=(W-2y\,\partial_y W)W^{2q}$.
+Construct $D_{n,q}$ in the span of $y^b T_{q-b}$ for $0\le b\le q$
+with coefficients in $\mathbb C[[z]]$, by matching
+$$
+ [y^b]D_{n,q}=z^{(q-b)a}\qquad (0\le b\le q).
+$$
+[The construction](MandelbrotArea/FaberReverseFit.lean) is triangular
+since $T_k(0)=1$. For $q=0$, $[y^\ell]D_{n,0}=(1-2\ell)B_\ell$.
+All basis elements satisfy the same [vanishing condition](MandelbrotArea/FaberReverseBasis.lean)
+$$
+ [y^{r+q}]D_{n,q} W^{2r-1}=0\qquad(r\ge1),
+$$
+by differentiating $W^{2(r+q-b)}$ for the term with index $b$.
+
+### Every positive index
+
+Use $U$ homogeneous of degree $m$ in $z,C$, $i=m+j+1-d\ge0$,
+$q=\lfloor i/a\rfloor$. The
+[general identity](MandelbrotArea/FaberReverseReconstruction.lean) is
+$$
+ [z^{N+m}]S U
+ = [z^i] S U [y^{j+1+q}]D_{n,q}.
+$$
+Setting $U=1$ gives $s_N$. For $U=C$ the left side is
+$-N b_N$, $b_N=[z^{N+1}]C$. Thus the
+[exterior area coefficients](MandelbrotArea/FaberReverseExterior.lean)
+have a related formula with $i=j+2-d$. They vanish for $j+2<d$.
+At $j+2=d$ one gets $-N b_N=4^{-j-1}\binom{2j+2}{j+1}$.
+
+To prove the identity, put $i=qa+v$, $0\le v<a$.
+For $m+R=d(2q+1)+v$ [Lean proves](MandelbrotArea/FaberReverseCompress.lean)
+$$
+ [z^{Ra+v}] S U A_n^t =
+ [z^{qa+v}] S U [y^R] D_{n,q} W^t .
+$$
+Induct on $R$. As in the gap proof, expanding one factor on each side
+shows the difference is independent of $t$. If $R\le q$, take $t=0$
+and use the prescribed coefficients. For $R>q$, take $t=2(R-q)-1$.
+Both sides vanish by the respective central moment conditions.
+Finally take $R=j+1+q$ and $t=0$.
+This reduces individual degrees, leaving the infinite sum in the area formula open.
+
 ## Gaps and their first nonzero terms
 
 For the coefficients $s_k$ in the [area identity](#area-from-the-higher-correlations),

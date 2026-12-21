@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,885 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,691 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,922 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,700 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -814,6 +814,15 @@ These 35,885 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberReturnSmall](MandelbrotArea/FaberReturnSmall.lean) **`MandelbrotArea.Faber.Return.`** `clippedDepth.eq_1` `close_measure` `drop.eq_1` `drop_eq` `drop_le` `drop_nonneg` `monotone`
 * [FaberReturnStay](MandelbrotArea/FaberReturnStay.lean) **`MandelbrotArea.Faber.Return.`** `comparison` `escape` `forward` `near` `next` `positive` `small`
 * [FaberReturnUniform](MandelbrotArea/FaberReturnUniform.lean) **`MandelbrotArea.Faber.Return.`** `angle_volume` `angular_finite` `bracket` `log_four` `near_return` `ν.eq_1`
+* [FaberReverseBasis](MandelbrotArea/FaberReverseBasis.lean) **`MandelbrotArea.Faber.Reverse.`** `basis.eq_1` `basis_gap` `basis_zero` `flux_gap`
+* [FaberReverseCompress](MandelbrotArea/FaberReverseCompress.lean) **`MandelbrotArea.Faber.Reverse.`** `compress` `discrepancy.eq_1`
+* [FaberReverseExterior](MandelbrotArea/FaberReverseExterior.lean) **`MandelbrotArea.Faber.Reverse.`** `b_first` `b_formula` `b_gap` `speed_first`
+* [FaberReverseFit](MandelbrotArea/FaberReverseFit.lean) **`MandelbrotArea.Faber.Reverse.`** `fit.eq_1` `fit.eq_2` `fit.eq_def` `fit_gap` `fit_low` `fit_zero`
+* [FaberReverseKernel](MandelbrotArea/FaberReverseKernel.lean) **`MandelbrotArea.Faber.Reverse.`** `flux.eq_1` `flux_coeff` `flux_derivative` `flux_zero` `row_coeff` `row_zero`
+* [FaberReverseLocal](MandelbrotArea/FaberReverseLocal.lean) **`MandelbrotArea.Faber.Reverse.`** `actual.eq_1` `actual_gap` `actual_step`
+* [FaberReverseModel](MandelbrotArea/FaberReverseModel.lean) **`MandelbrotArea.Faber.Reverse.`** `matrix.eq_1` `model.eq_1` `model_gap` `model_low` `model_step`
+* [FaberReverseReconstruction](MandelbrotArea/FaberReverseReconstruction.lean) **`MandelbrotArea.Faber.Reverse.`** `degree_id` `index_id` `reconstruction` `remainder`
+* [FaberReverseSlope](MandelbrotArea/FaberReverseSlope.lean) **`MandelbrotArea.Faber.Reverse.`** `first_band` `log_coefficient` `lower_index`
 * [FaberRotation](MandelbrotArea/FaberRotation.lean) **`MandelbrotArea.Faber.`** `rotation` `scaled_rotation`
 * [FaberSelf](MandelbrotArea/FaberSelf.lean) **`MandelbrotArea.Faber.`** `Dirichlet.analytic` `Dirichlet.diagonal` `Dirichlet.finite` `Dirichlet.real_sum` `Row.dirichlet` `entry.eq_1`
 * [FaberShiftAll](MandelbrotArea/FaberShiftAll.lean) **`MandelbrotArea.Faber.Shifts.`** `autocorrelation` `finite_estimate` `lag_zero`

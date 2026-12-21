@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Recovering high indices from lower degrees](AtOne.md#recovering-high-indices-from-lower-degrees). Lean proves a common coefficient identity for every odd multiple of a power of two. A finite triangular construction gives both the logarithmic velocity and the exterior area coefficients.
+
 [Gaps and their first nonzero terms](AtOne.md#gaps-and-their-first-nonzero-terms). Lean locates the first nonzero logarithmic velocity coefficient on each class of odd multiples of a power of two. The values are scaled central binomial coefficients.
 
 [Area from the higher correlations](AtOne.md#area-from-the-higher-correlations). Lean proves an absolutely convergent formula pairing the higher rows with the logarithmic derivative of the exterior map. The identity includes a truncation bound for any finite set of modes. A finite closed form remains open.

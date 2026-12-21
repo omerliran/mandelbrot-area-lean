@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberReverseKernel
+import MandelbrotArea.FaberReverseBasis
+import MandelbrotArea.FaberReverseFit
+import MandelbrotArea.FaberReverseLocal
+import MandelbrotArea.FaberReverseModel
+import MandelbrotArea.FaberReverseCompress
+import MandelbrotArea.FaberReverseReconstruction
+import MandelbrotArea.FaberReverseSlope
+import MandelbrotArea.FaberReverseExterior
 import MandelbrotArea.FaberLacunaryLog
 import MandelbrotArea.FaberLacunaryMoment
 import MandelbrotArea.FaberLacunaryForm
@@ -2058,6 +2067,34 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Reverse.row_coeff
+#check Faber.Reverse.row_zero
+#check Faber.Reverse.flux_zero
+#check Faber.Reverse.flux_coeff
+#check Faber.Reverse.flux_derivative
+#check Faber.Reverse.flux_gap
+#check Faber.Reverse.basis_zero
+#check Faber.Reverse.basis_gap
+#check Faber.Reverse.fit_zero
+#check Faber.Reverse.fit_low
+#check Faber.Reverse.fit_gap
+#check Faber.Reverse.actual_step
+#check Faber.Reverse.actual_gap
+#check Faber.Reverse.model_low
+#check Faber.Reverse.model_gap
+#check Faber.Reverse.model_step
+#check Faber.Reverse.compress
+#check Faber.Reverse.degree_id
+#check Faber.Reverse.index_id
+#check Faber.Reverse.remainder
+#check Faber.Reverse.reconstruction
+#check Faber.Reverse.log_coefficient
+#check Faber.Reverse.first_band
+#check Faber.Reverse.lower_index
+#check Faber.Reverse.speed_first
+#check Faber.Reverse.b_gap
+#check Faber.Reverse.b_formula
+#check Faber.Reverse.b_first
 #check Faber.Lacunary.speed_coeff
 #check Faber.Lacunary.originC
 #check Faber.Lacunary.speed_law
@@ -8959,6 +8996,34 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Reverse.row_coeff
+#print axioms Faber.Reverse.row_zero
+#print axioms Faber.Reverse.flux_zero
+#print axioms Faber.Reverse.flux_coeff
+#print axioms Faber.Reverse.flux_derivative
+#print axioms Faber.Reverse.flux_gap
+#print axioms Faber.Reverse.basis_zero
+#print axioms Faber.Reverse.basis_gap
+#print axioms Faber.Reverse.fit_zero
+#print axioms Faber.Reverse.fit_low
+#print axioms Faber.Reverse.fit_gap
+#print axioms Faber.Reverse.actual_step
+#print axioms Faber.Reverse.actual_gap
+#print axioms Faber.Reverse.model_low
+#print axioms Faber.Reverse.model_gap
+#print axioms Faber.Reverse.model_step
+#print axioms Faber.Reverse.compress
+#print axioms Faber.Reverse.degree_id
+#print axioms Faber.Reverse.index_id
+#print axioms Faber.Reverse.remainder
+#print axioms Faber.Reverse.reconstruction
+#print axioms Faber.Reverse.log_coefficient
+#print axioms Faber.Reverse.first_band
+#print axioms Faber.Reverse.lower_index
+#print axioms Faber.Reverse.speed_first
+#print axioms Faber.Reverse.b_gap
+#print axioms Faber.Reverse.b_formula
+#print axioms Faber.Reverse.b_first
 #print axioms Faber.Lacunary.speed_coeff
 #print axioms Faber.Lacunary.originC
 #print axioms Faber.Lacunary.speed_law
