@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 33,767 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,135 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 33,864 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,154 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -630,6 +630,25 @@ These 33,767 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberPolarize](MandelbrotArea/FaberPolarize.lean) **`MandelbrotArea.Faber.`** `Dirichlet.polarize_coeff` `integrate_polarize` `polarize.eq_1` `recover`
 * [FaberPole](MandelbrotArea/FaberPole.lean) **`MandelbrotArea.Faber.`** `boundary_power` `singular_deriv`
 * [FaberPotential](MandelbrotArea/FaberPotential.lean) **`MandelbrotArea.Faber.`** `conjugate` `form.eq_1` `form_bar` `form_cont` `form_sq` `pull.eq_1` `pull_form`
+* [FaberProfileAbel](MandelbrotArea/FaberProfileAbel.lean) **`MandelbrotArea.Faber.Profile.`** `abel` `abel_nonneg`
+* [FaberProfileBudget](MandelbrotArea/FaberProfileBudget.lean) **`MandelbrotArea.Faber.`** `Layers.squareNorm.eq_1` `Profile.box.eq_1` `Profile.box_top` `Profile.mem_box` `Profile.prior_nonneg` `Profile.target.eq_1` `Profile.target_nonneg` `Profile.target_row` `Profile.target_summable` `Profile.weight.eq_1` `Profile.weight_nonneg`
+* [FaberProfileControl](MandelbrotArea/FaberProfileControl.lean) **`MandelbrotArea.Faber.Profile.`** `cost.eq_1` `err_point` `error.eq_1` `error_nonneg` `error_total` `prior.eq_1`
+* [FaberProfileData](MandelbrotArea/FaberProfileData.lean) **`MandelbrotArea.Faber.Profile.`** `Expansion.entire` `Expansion.euler` `Expansion.regular` `Expansion.relates` `Expansion.rim` `velocity.eq_1`
+* [FaberProfileFourier](MandelbrotArea/FaberProfileFourier.lean) **`MandelbrotArea.Faber.Profile.`** `Expansion.radial` `coefficient_product` `fourier` `signal.eq_1` `work.eq_1`
+* [FaberProfileGrowing](MandelbrotArea/FaberProfileGrowing.lean) **`MandelbrotArea.Faber.Profile.`** `error_limit` `side_bound` `side_top`
+* [FaberProfileHom](MandelbrotArea/FaberProfileHom.lean) **`MandelbrotArea.Faber.Profile.`** `taylor_const` `taylor_id`
+* [FaberProfileIdentity](MandelbrotArea/FaberProfileIdentity.lean) **`MandelbrotArea.Faber.Profile.`** `Expansion.identity` `Expansion.signal_limit` `mass.eq_1`
+* [FaberProfileIndividual](MandelbrotArea/FaberProfileIndividual.lean) **`MandelbrotArea.Faber.Profile.`** `area` `extract.eq_1` `extract_limit` `first_field` `first_mass` `single_sample`
+* [FaberProfileIntegral](MandelbrotArea/FaberProfileIntegral.lean) **`MandelbrotArea.Faber.`** `Layers.size.eq_1` `Profile.account` `Profile.cost_sum` `Profile.expense.eq_1` `Profile.expense_nonneg` `Profile.group_sum` `Profile.normCost.eq_1` `Profile.norm_nonneg` `Profile.orbit_nonneg`
+* [FaberProfileLift](MandelbrotArea/FaberProfileLift.lean) **`MandelbrotArea.Faber.Profile.`** `eval_level` `level_analytic` `level_lift` `level_taylor`
+* [FaberProfileObserve](MandelbrotArea/FaberProfileObserve.lean) **`MandelbrotArea.Faber.Profile.`** `observe` `observe_summable` `sample.eq_1` `sample_error`
+* [FaberProfileOverlap](MandelbrotArea/FaberProfileOverlap.lean) **`MandelbrotArea.Faber.Profile.`** `far` `outside` `past.eq_1` `past_mem` `separates` `source.eq_1`
+* [FaberProfilePast](MandelbrotArea/FaberProfilePast.lean) **`MandelbrotArea.Faber.Profile.`** `prior_bound` `prior_total` `small_bound`
+* [FaberProfilePolynomial](MandelbrotArea/FaberProfilePolynomial.lean) **`MandelbrotArea.Faber.Profile.`** `expansion` `polynomial_analytic` `taylor_coeff` `taylor_value`
+* [FaberProfileScale](MandelbrotArea/FaberProfileScale.lean) **`MandelbrotArea.Faber.Profile.`** `dilate` `disk_series` `velocity_analytic` `velocity_coeff`
+* [FaberProfileSigned](MandelbrotArea/FaberProfileSigned.lean) **`MandelbrotArea.Faber.Profile.`** `all_orbits` `allowed` `signedWeight.eq_1` `signed_limit` `signed_row`
+* [FaberProfileTotal](MandelbrotArea/FaberProfileTotal.lean) **`MandelbrotArea.Faber.Profile.`** `field.eq_1` `field_hasSum` `field_integrable` `orbitCost.eq_1` `response_integral` `split_bound` `split_sum` `sum_norm` `sum_orbit` `totalNorm.eq_1` `totalOrbit.eq_1`
+* [FaberProfileTypical](MandelbrotArea/FaberProfileTypical.lean) **`MandelbrotArea.Faber.Profile.`** `field_continuous` `response_bound` `typical`
 * [FaberRotation](MandelbrotArea/FaberRotation.lean) **`MandelbrotArea.Faber.`** `rotation` `scaled_rotation`
 * [FaberSelf](MandelbrotArea/FaberSelf.lean) **`MandelbrotArea.Faber.`** `Dirichlet.analytic` `Dirichlet.diagonal` `Dirichlet.finite` `Dirichlet.real_sum` `Row.dirichlet` `entry.eq_1`
 * [FaberTail](MandelbrotArea/FaberTail.lean) **`MandelbrotArea.Faber.`** `tail.eq_1` `tail.eq_2` `tail.eq_def` `tail_analytic` `tail_coeff` `tail_recover`

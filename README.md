@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Recovering the derivative integrals together](AtOne.md#recovering-the-derivative-integrals-together). The parameter derivatives of the dynamical coefficients are square summable almost everywhere on $M$. A growing square in each dyadic row recovers all their integrated squared norms with any bounded real weights.
+
 [All coefficient blocks in a dyadic row](AtOne.md#all-coefficient-blocks-in-a-dyadic-row). Lean reconstructs every block from a single table of formal series. The unweighted row sum has a limit with a uniform tail estimate. The weighted table bounds the normalized derivative moment.
 
 [A partition test on one orbit](Surgery.md#a-partition-test-on-one-orbit). Three signed sums are ratios of second derivatives. Lean supplies the terminal conditions at arbitrarily late times. Bounded variation of order below two and small normalized curvature would suffice for coverage.

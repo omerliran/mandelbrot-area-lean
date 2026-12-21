@@ -5,6 +5,71 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Recovering the derivative integrals together
+
+Use the [block table](#all-coefficient-blocks-in-a-dyadic-row)
+with $b_{m,j}=[z^j]B_{m+1}$, $S_m=\sum_j|b_{m,j}|^2$.
+The polynomials $Q_\ell(c)$ are the coefficients of the formal series
+$G_c(v)=1+\sum_{\ell\ge1} Q_\ell(c)v^\ell$ with
+$G_c(v)^2+cv=G_c(v^2)$. The first is $Q_1(c)=-c/2$.
+
+### A finite total including all degrees
+
+For planar area $dA$ put
+$$
+ I_m=\frac1\pi\int_M |Q_{m+1}'(c)|^2\,dA(c),\qquad
+ V_m=\sum_{j\ge0} j|b_{m,j}|^2.
+$$
+[Lean gives](MandelbrotArea/FaberProfileIntegral.lean)
+$I_m+V_m=(m+1)S_m$. In particular
+$$
+ \frac1\pi\int_M\sum_{m\ge0}|Q_{m+1}'(c)|^2\,dA(c)+\sum_m V_m
+   =\tfrac12\left(T+\sum_m S_m\right)\le 1 .
+$$
+Here $T=\sum_m(2m+1)S_m$.
+The [interchange and identity](MandelbrotArea/FaberProfileTotal.lean)
+are unconditional. The derivatives $Q_\ell'(c)$ are
+[square summable for almost every $c$ in $M$](MandelbrotArea/FaberProfileTypical.lean),
+with no exclusion of the boundary.
+
+For a general expansion $B(z)=z^dP(\Psi(z))$ regular through $z=0$,
+the [Laurent identity](MandelbrotArea/FaberProfileIdentity.lean) reads
+$$
+ \sum_{j\ge0}(j-d)|[z^j]B|^2=-\frac1\pi\int_M |P'|^2\,dA .
+$$
+On $|z|=r$ the [boundary calculation](MandelbrotArea/FaberProfileFourier.lean)
+uses $(zB'-dB)\overline B$. Only finitely many terms have negative sign,
+so [radial convergence](MandelbrotArea/FaberProfileAbel.lean) gives ordinary
+absolute convergence. The [specialization](MandelbrotArea/FaberProfilePolynomial.lean)
+to $Q_\ell$ identifies its regularized exterior series with $B_\ell$.
+
+### One finite selection in each row
+
+Let $s=2^{n+1}-1$ and $t_{n,m}=2^n-1+ms$.
+Choose $K_n\to\infty$ with $K_n^2\le s$, for example $\lfloor\sqrt{s}\rfloor$.
+For **every** real sequence $|y_m|\le1$ the
+[signed recovery formula](MandelbrotArea/FaberProfileSigned.lean) is
+$$
+ \lim_{n\to\infty}\sum_{m,j<K_n}
+ y_m(m+1-j)|u_{n,t_{n,m}+j}|^2=\sum_m y_m I_m .
+$$
+Taking $y_m=1$ recovers the integral in the total above, divided by $\pi$.
+Taking $y_m=\mathbf1_{m=0}$ gives $I_0=|M|/(4\pi)$ by
+[direct differentiation](MandelbrotArea/FaberProfileIndividual.lean).
+
+The [stronger estimate](MandelbrotArea/FaberProfileGrowing.lean) gives
+$$
+ \lim_{n\to\infty}\sum_{m,j<K_n}(m+1+j)
+ \left|\,|u_{n,t_{n,m}+j}|^2-|b_{m,j}|^2\,\right|=0.
+$$
+Each contribution from an earlier block uses a
+[different entry](MandelbrotArea/FaberProfileOverlap.lean)
+outside the square. The two factors of $K_n$ in the
+[error bound](MandelbrotArea/FaberProfilePast.lean) come from the weight
+and Cauchy–Schwarz. They are absorbed by the index of that earlier entry.
+This proves a limit for growing selections. A finite evaluation of
+$I_0$ and the area of the exceptional region remain open.
+
 ## All coefficient blocks in a dyadic row
 
 Write $d=2^n$, $s=2d-1$ and $C(z)=\sum_{j\ge0}a_{0,j}z^j$.

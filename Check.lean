@@ -12,6 +12,25 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberProfileData
+import MandelbrotArea.FaberProfileScale
+import MandelbrotArea.FaberProfileFourier
+import MandelbrotArea.FaberProfileAbel
+import MandelbrotArea.FaberProfileIdentity
+import MandelbrotArea.FaberProfileHom
+import MandelbrotArea.FaberProfileLift
+import MandelbrotArea.FaberProfilePolynomial
+import MandelbrotArea.FaberProfileIntegral
+import MandelbrotArea.FaberProfileTotal
+import MandelbrotArea.FaberProfileTypical
+import MandelbrotArea.FaberProfileBudget
+import MandelbrotArea.FaberProfileOverlap
+import MandelbrotArea.FaberProfilePast
+import MandelbrotArea.FaberProfileControl
+import MandelbrotArea.FaberProfileGrowing
+import MandelbrotArea.FaberProfileObserve
+import MandelbrotArea.FaberProfileSigned
+import MandelbrotArea.FaberProfileIndividual
 import MandelbrotArea.FaberLayersLaw
 import MandelbrotArea.FaberLayersSquare
 import MandelbrotArea.FaberLayersTable
@@ -1502,6 +1521,77 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Profile.Expansion.euler
+#check Faber.Profile.Expansion.rim
+#check Faber.Profile.dilate
+#check Faber.Profile.disk_series
+#check Faber.Profile.velocity_analytic
+#check Faber.Profile.velocity_coeff
+#check Faber.Profile.coefficient_product
+#check Faber.Profile.fourier
+#check Faber.Profile.Expansion.radial
+#check Faber.Profile.abel_nonneg
+#check Faber.Profile.abel
+#check Faber.Profile.Expansion.signal_limit
+#check Faber.Profile.Expansion.identity
+#check Faber.Profile.taylor_const
+#check Faber.Profile.taylor_id
+#check Faber.Profile.eval_level
+#check Faber.Profile.level_lift
+#check Faber.Profile.level_analytic
+#check Faber.Profile.level_taylor
+#check Faber.Profile.polynomial_analytic
+#check Faber.Profile.expansion
+#check Faber.Profile.taylor_coeff
+#check Faber.Profile.taylor_value
+#check Faber.Profile.orbit_nonneg
+#check Faber.Profile.expense_nonneg
+#check Faber.Profile.cost_sum
+#check Faber.Profile.norm_nonneg
+#check Faber.Profile.account
+#check Faber.Profile.group_sum
+#check Faber.Profile.sum_norm
+#check Faber.Profile.sum_orbit
+#check Faber.Profile.split_sum
+#check Faber.Profile.split_bound
+#check Faber.Profile.field_hasSum
+#check Faber.Profile.field_integrable
+#check Faber.Profile.response_integral
+#check Faber.Profile.field_continuous
+#check Faber.Profile.typical
+#check Faber.Profile.response_bound
+#check Faber.Profile.weight_nonneg
+#check Faber.Profile.target_nonneg
+#check Faber.Profile.prior_nonneg
+#check Faber.Profile.target_row
+#check Faber.Profile.target_summable
+#check Faber.Profile.mem_box
+#check Faber.Profile.box_top
+#check Faber.Profile.past_mem
+#check Faber.Profile.far
+#check Faber.Profile.separates
+#check Faber.Profile.outside
+#check Faber.Profile.small_bound
+#check Faber.Profile.prior_bound
+#check Faber.Profile.prior_total
+#check Faber.Profile.error_nonneg
+#check Faber.Profile.err_point
+#check Faber.Profile.error_total
+#check Faber.Profile.side_top
+#check Faber.Profile.side_bound
+#check Faber.Profile.error_limit
+#check Faber.Profile.observe_summable
+#check Faber.Profile.sample_error
+#check Faber.Profile.observe
+#check Faber.Profile.allowed
+#check Faber.Profile.signed_row
+#check Faber.Profile.signed_limit
+#check Faber.Profile.all_orbits
+#check Faber.Profile.single_sample
+#check Faber.Profile.extract_limit
+#check Faber.Profile.first_field
+#check Faber.Profile.first_mass
+#check Faber.Profile.area
 #check Faber.Layers.step
 #check Faber.Layers.level_map
 #check Faber.Layers.level_one
@@ -6708,6 +6798,77 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Profile.Expansion.euler
+#print axioms Faber.Profile.Expansion.rim
+#print axioms Faber.Profile.dilate
+#print axioms Faber.Profile.disk_series
+#print axioms Faber.Profile.velocity_analytic
+#print axioms Faber.Profile.velocity_coeff
+#print axioms Faber.Profile.coefficient_product
+#print axioms Faber.Profile.fourier
+#print axioms Faber.Profile.Expansion.radial
+#print axioms Faber.Profile.abel_nonneg
+#print axioms Faber.Profile.abel
+#print axioms Faber.Profile.Expansion.signal_limit
+#print axioms Faber.Profile.Expansion.identity
+#print axioms Faber.Profile.taylor_const
+#print axioms Faber.Profile.taylor_id
+#print axioms Faber.Profile.eval_level
+#print axioms Faber.Profile.level_lift
+#print axioms Faber.Profile.level_analytic
+#print axioms Faber.Profile.level_taylor
+#print axioms Faber.Profile.polynomial_analytic
+#print axioms Faber.Profile.expansion
+#print axioms Faber.Profile.taylor_coeff
+#print axioms Faber.Profile.taylor_value
+#print axioms Faber.Profile.orbit_nonneg
+#print axioms Faber.Profile.expense_nonneg
+#print axioms Faber.Profile.cost_sum
+#print axioms Faber.Profile.norm_nonneg
+#print axioms Faber.Profile.account
+#print axioms Faber.Profile.group_sum
+#print axioms Faber.Profile.sum_norm
+#print axioms Faber.Profile.sum_orbit
+#print axioms Faber.Profile.split_sum
+#print axioms Faber.Profile.split_bound
+#print axioms Faber.Profile.field_hasSum
+#print axioms Faber.Profile.field_integrable
+#print axioms Faber.Profile.response_integral
+#print axioms Faber.Profile.field_continuous
+#print axioms Faber.Profile.typical
+#print axioms Faber.Profile.response_bound
+#print axioms Faber.Profile.weight_nonneg
+#print axioms Faber.Profile.target_nonneg
+#print axioms Faber.Profile.prior_nonneg
+#print axioms Faber.Profile.target_row
+#print axioms Faber.Profile.target_summable
+#print axioms Faber.Profile.mem_box
+#print axioms Faber.Profile.box_top
+#print axioms Faber.Profile.past_mem
+#print axioms Faber.Profile.far
+#print axioms Faber.Profile.separates
+#print axioms Faber.Profile.outside
+#print axioms Faber.Profile.small_bound
+#print axioms Faber.Profile.prior_bound
+#print axioms Faber.Profile.prior_total
+#print axioms Faber.Profile.error_nonneg
+#print axioms Faber.Profile.err_point
+#print axioms Faber.Profile.error_total
+#print axioms Faber.Profile.side_top
+#print axioms Faber.Profile.side_bound
+#print axioms Faber.Profile.error_limit
+#print axioms Faber.Profile.observe_summable
+#print axioms Faber.Profile.sample_error
+#print axioms Faber.Profile.observe
+#print axioms Faber.Profile.allowed
+#print axioms Faber.Profile.signed_row
+#print axioms Faber.Profile.signed_limit
+#print axioms Faber.Profile.all_orbits
+#print axioms Faber.Profile.single_sample
+#print axioms Faber.Profile.extract_limit
+#print axioms Faber.Profile.first_field
+#print axioms Faber.Profile.first_mass
+#print axioms Faber.Profile.area
 #print axioms Faber.Layers.step
 #print axioms Faber.Layers.level_map
 #print axioms Faber.Layers.level_one
