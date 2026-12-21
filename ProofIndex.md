@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 31,580 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,517 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 31,638 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,536 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1693,6 +1693,25 @@ These 31,580 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialResolvent](MandelbrotArea/RadialResolvent.lean) **`MandelbrotArea.Periods.Resolvent.`** `components_area` `exceptional_difference` `first` `frequency` `mass_exact` `mass_gap` `radial_sum` `sequence.eq_1` `signal` `table.eq_1` `table_correct` `table_one` `total.eq_1` `total_pos` `total_sum`
 * [RadialSheet](MandelbrotArea/RadialSheet.lean) **`MandelbrotArea.Univalent.`** `Sheet.falling` `Sheet.forward` `Sheet.motion` `Sheet.normalize` `avoid_mark` `load.eq_1` `load_nn` `load_zero` `moved.eq_1` `moved_clock` `moved_omit` `moved_zero` `spun`
 * [RadialSumAbsolute](MandelbrotArea/RadialSumAbsolute.lean) **`MandelbrotArea.Periods.RadialSum.Affine.`** `cost.eq_1` `cost_nonneg` `costs` `defect_abs` `diag_drop` `diag_range` `entry_le` `incoming_abs` `outgoing_abs`
+* [RadialSumAccessAnalytic](MandelbrotArea/RadialSumAccessAnalytic.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `external_analytic` `slice_analytic` `slice_inj` `slice_value`
+* [RadialSumAccessBound](MandelbrotArea/RadialSumAccessBound.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `avoid` `uniform_bound`
+* [RadialSumAccessCommon](MandelbrotArea/RadialSumAccessCommon.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `common_logs`
+* [RadialSumAccessComponent](MandelbrotArea/RadialSumAccessComponent.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `connected_access`
+* [RadialSumAccessCycle](MandelbrotArea/RadialSumAccessCycle.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `Family.rays` `Rays.at_point` `Rays.land` `Rays.toAngles` `satellite_rays`
+* [RadialSumAccessDisk](MandelbrotArea/RadialSumAccessDisk.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `disk_point` `uniform_disk`
+* [RadialSumAccessFamily](MandelbrotArea/RadialSumAccessFamily.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `Family.analytic` `Family.body_mem` `Family.connected` `Family.cycle` `Family.marked` `Family.multiplier` `Family.parameter` `Family.pos` `Family.repels` `from_attachment`
+* [RadialSumAccessLanding](MandelbrotArea/RadialSumAccessLanding.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `landing` `periodic_body`
+* [RadialSumAccessLifts](MandelbrotArea/RadialSumAccessLifts.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `fixed_power` `local_logs` `power_unique`
+* [RadialSumAccessMarking](MandelbrotArea/RadialSumAccessMarking.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `marking`
+* [RadialSumAccessMotion](MandelbrotArea/RadialSumAccessMotion.lean) **`MandelbrotArea.Periods.Renorm.Access.Family.`** `motion` `path_analytic` `path_ne`
+* [RadialSumAccessOrbit](MandelbrotArea/RadialSumAccessOrbit.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `Angles.distinct` `Angles.last` `Angles.pos` `Angles.step` `Angles.unit` `angle_power` `forward_ray` `orbit`
+* [RadialSumAccessSample](MandelbrotArea/RadialSumAccessSample.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `arrive` `inverse_limit`
+* [RadialSumAccessSpiral](MandelbrotArea/RadialSumAccessSpiral.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `power_real` `spiral`
+* [RadialSumAccessSpread](MandelbrotArea/RadialSumAccessSpread.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `spread`
+* [RadialSumAccessSteps](MandelbrotArea/RadialSumAccessSteps.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `coord_law` `coord_step` `escape_inverse` `steps`
+* [RadialSumAccessStraight](MandelbrotArea/RadialSumAccessStraight.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `rescale` `straight`
+* [RadialSumAccessTimes](MandelbrotArea/RadialSumAccessTimes.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `sample_bound` `sample_valid` `time_bounds`
+* [RadialSumAccessUniform](MandelbrotArea/RadialSumAccessUniform.lean) **`MandelbrotArea.Periods.Renorm.Access.`** `any_time` `uniform_times`
 * [RadialSumAccumulation](MandelbrotArea/RadialSumAccumulation.lean) **`MandelbrotArea.Periods.RadialSum.Spectrum.`** `Attained.limit` `value.eq_1` `value_lt` `value_pos` `vary_prime`
 * [RadialSumAlgebraic](MandelbrotArea/RadialSumAlgebraic.lean) **`MandelbrotArea.Periods.RadialSum.`** `alg_cycle` `alg_entrances` `alg_exits` `alg_orbit` `alg_outgoing` `alg_parameter` `alg_rate` `alg_raw` `alg_root` `alg_tangent` `alg_trace` `two_alg`
 * [RadialSumAliasing](MandelbrotArea/RadialSumAliasing.lean) **`MandelbrotArea.Periods.RadialSum.Spectrum.`** `four` `loss.eq_1` `loss_limit` `mesh_error` `patch_bound` `smoothed.eq_1` `tail_weight`

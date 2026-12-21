@@ -12,6 +12,25 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumAccessComponent
+import MandelbrotArea.RadialSumAccessLifts
+import MandelbrotArea.RadialSumAccessCommon
+import MandelbrotArea.RadialSumAccessSteps
+import MandelbrotArea.RadialSumAccessSpiral
+import MandelbrotArea.RadialSumAccessSample
+import MandelbrotArea.RadialSumAccessAnalytic
+import MandelbrotArea.RadialSumAccessBound
+import MandelbrotArea.RadialSumAccessDisk
+import MandelbrotArea.RadialSumAccessSpread
+import MandelbrotArea.RadialSumAccessTimes
+import MandelbrotArea.RadialSumAccessUniform
+import MandelbrotArea.RadialSumAccessStraight
+import MandelbrotArea.RadialSumAccessLanding
+import MandelbrotArea.RadialSumAccessOrbit
+import MandelbrotArea.RadialSumAccessFamily
+import MandelbrotArea.RadialSumAccessMarking
+import MandelbrotArea.RadialSumAccessMotion
+import MandelbrotArea.RadialSumAccessCycle
 import MandelbrotArea.RimReturnPlaneRootNear
 import MandelbrotArea.RimReturnPlaneRootChange
 import MandelbrotArea.RimReturnPlaneRootTrack
@@ -884,6 +903,50 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Access.connected_access
+#check Periods.Renorm.Access.fixed_power
+#check Periods.Renorm.Access.power_unique
+#check Periods.Renorm.Access.local_logs
+#check Periods.Renorm.Access.common_logs
+#check Periods.Renorm.Access.coord_step
+#check Periods.Renorm.Access.coord_law
+#check Periods.Renorm.Access.escape_inverse
+#check Periods.Renorm.Access.steps
+#check Periods.Renorm.Access.power_real
+#check Periods.Renorm.Access.spiral
+#check Periods.Renorm.Access.inverse_limit
+#check Periods.Renorm.Access.arrive
+#check Periods.Renorm.Access.external_analytic
+#check Periods.Renorm.Access.slice_analytic
+#check Periods.Renorm.Access.slice_inj
+#check Periods.Renorm.Access.slice_value
+#check Periods.Renorm.Access.uniform_bound
+#check Periods.Renorm.Access.avoid
+#check Periods.Renorm.Access.uniform_disk
+#check Periods.Renorm.Access.disk_point
+#check Periods.Renorm.Access.spread
+#check Periods.Renorm.Access.time_bounds
+#check Periods.Renorm.Access.sample_valid
+#check Periods.Renorm.Access.sample_bound
+#check Periods.Renorm.Access.any_time
+#check Periods.Renorm.Access.uniform_times
+#check Periods.Renorm.Access.rescale
+#check Periods.Renorm.Access.straight
+#check Periods.Renorm.Access.periodic_body
+#check Periods.Renorm.Access.landing
+#check Periods.Renorm.Access.angle_power
+#check Periods.Renorm.Access.forward_ray
+#check Periods.Renorm.Access.orbit
+#check Periods.Renorm.Access.Family.body_mem
+#check Periods.Renorm.Access.Family.analytic
+#check Periods.Renorm.Access.from_attachment
+#check Periods.Renorm.Access.marking
+#check Periods.Renorm.Access.Family.path_analytic
+#check Periods.Renorm.Access.Family.path_ne
+#check Periods.Renorm.Access.Family.motion
+#check Periods.Renorm.Access.Family.rays
+#check Periods.Renorm.Access.Rays.at_point
+#check Periods.Renorm.Access.satellite_rays
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.near_root
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.section_control
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.root_track
@@ -4390,6 +4453,50 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Access.connected_access
+#print axioms Periods.Renorm.Access.fixed_power
+#print axioms Periods.Renorm.Access.power_unique
+#print axioms Periods.Renorm.Access.local_logs
+#print axioms Periods.Renorm.Access.common_logs
+#print axioms Periods.Renorm.Access.coord_step
+#print axioms Periods.Renorm.Access.coord_law
+#print axioms Periods.Renorm.Access.escape_inverse
+#print axioms Periods.Renorm.Access.steps
+#print axioms Periods.Renorm.Access.power_real
+#print axioms Periods.Renorm.Access.spiral
+#print axioms Periods.Renorm.Access.inverse_limit
+#print axioms Periods.Renorm.Access.arrive
+#print axioms Periods.Renorm.Access.external_analytic
+#print axioms Periods.Renorm.Access.slice_analytic
+#print axioms Periods.Renorm.Access.slice_inj
+#print axioms Periods.Renorm.Access.slice_value
+#print axioms Periods.Renorm.Access.uniform_bound
+#print axioms Periods.Renorm.Access.avoid
+#print axioms Periods.Renorm.Access.uniform_disk
+#print axioms Periods.Renorm.Access.disk_point
+#print axioms Periods.Renorm.Access.spread
+#print axioms Periods.Renorm.Access.time_bounds
+#print axioms Periods.Renorm.Access.sample_valid
+#print axioms Periods.Renorm.Access.sample_bound
+#print axioms Periods.Renorm.Access.any_time
+#print axioms Periods.Renorm.Access.uniform_times
+#print axioms Periods.Renorm.Access.rescale
+#print axioms Periods.Renorm.Access.straight
+#print axioms Periods.Renorm.Access.periodic_body
+#print axioms Periods.Renorm.Access.landing
+#print axioms Periods.Renorm.Access.angle_power
+#print axioms Periods.Renorm.Access.forward_ray
+#print axioms Periods.Renorm.Access.orbit
+#print axioms Periods.Renorm.Access.Family.body_mem
+#print axioms Periods.Renorm.Access.Family.analytic
+#print axioms Periods.Renorm.Access.from_attachment
+#print axioms Periods.Renorm.Access.marking
+#print axioms Periods.Renorm.Access.Family.path_analytic
+#print axioms Periods.Renorm.Access.Family.path_ne
+#print axioms Periods.Renorm.Access.Family.motion
+#print axioms Periods.Renorm.Access.Family.rays
+#print axioms Periods.Renorm.Access.Rays.at_point
+#print axioms Periods.Renorm.Access.satellite_rays
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.near_root
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.section_control
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.root_track

@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Periodic external rays over a satellite component](RadialSum.md#periodic-external-rays-over-a-satellite-component). Lean proves that every repelling periodic point for $c\in M$ is the landing point of a periodic ray. For a direct satellite, a fixed cycle of distinct rays lands at the marked old point throughout the child disk. The convergence is uniform on compact subdisks.
+
 [Precritical encounters and sums over all depths](Surgery.md#precritical-encounters-and-sums-over-all-depths). Near a preimage of zero with clearance $R$ and landing derivative of magnitude $L$, Lean gives inverse disks at scale $R/L$. The sum of $L^{-2}$ over all such preimages within $TR$ is at most $CT^2$. All sufficiently close encounters in one excursion predict the same time of first entry. The step to parameter coverage remains open.
 
 [Recovering the area from positive inverse moments](RadialSum.md#recovering-the-area-from-positive-inverse-moments). Lean recovers the unweighted radial sum from inverse powers of the period-two multiplier. The first $n$ moments give error at most $2(11/13)^n$ times the attracting area outside the period-two disk. Each moment has an absolute series with algebraic terms after removing $\pi$. The infinitely many terms in each input remain unevaluated.

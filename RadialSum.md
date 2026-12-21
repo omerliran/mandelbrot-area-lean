@@ -18,6 +18,54 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Periodic external rays over a satellite component
+
+For $f_c(z)=z^2+c$, take any $c\in M$ and any repelling point $p$
+fixed by $f_c^m$ with $m>0$. Lean proves
+[periodic ray landing](MandelbrotArea/RadialSumAccessLanding.lean).
+There is a unit complex number $w$ and an integer $h>0$ with
+$w^{2^{mh}}=w$ such that
+$$
+  \lim_{t\downarrow0}\operatorname{external}_c(e^{-t}w)=p.
+$$
+Here the external coordinate has modulus less than one outside the filled
+Julia set $K_c$. The proof does not assume local connectivity of $K_c$.
+
+* Choose a multiple $l$ of $m$ and a contracting inverse $g$ of $f_c^l$
+  near $p$. A bound on annular crossings gives
+  [an escaping point $x$ and an integer $k>0$](MandelbrotArea/RadialSumAccessComponent.lean)
+  for which $x$ and $g^k(x)$ belong to one connected subset of the
+  chart disk outside $K_c$.
+* Put $d=2^{lk}$ and write $Y_i(z)$ for the external coordinate of
+  $g^{ki}(z)$. Then $Y_i^{d^i}=Y_0$. A local logarithm and
+  [uniqueness of continuous lifts](MandelbrotArea/RadialSumAccessCommon.lean)
+  give a single $A\in\mathbb C$ such that
+  $Y_{i+1}(x)=Y_i(x)\exp(A/d^i)$ for all $i$.
+  Consequently [$Y_i(x)=w\exp(-B/d^i)$](MandelbrotArea/RadialSumAccessSpiral.lean)
+  where $B=dA/(d-1)$, $\Re B>0$, $|w|=1$ and $w^d=w$.
+* The functions
+  $\operatorname{external}_c(w\exp(-u/d^i))-p$
+  are analytic, locally uniformly bounded and nonzero on $\Re u>0$.
+  They tend to zero at $B$. Harnack's inequality gives
+  [uniform convergence for $1\le u\le d$](MandelbrotArea/RadialSumAccessUniform.lean).
+  Rescaling those intervals covers every sufficiently small real time.
+
+For a direct child $V$ of a component $U$ of period $m$, let $R$ be
+the transition multiplier and $g_V$ the child parameter map. Lean
+[chooses an analytic point $p(z)$](MandelbrotArea/RadialSumAccessMarking.lean)
+over the entire open disk with parameter $g_V(z)$ and multiplier $R(z)$.
+Apply landing at $z=0$ and take the shortest period of the angle under
+$w\mapsto w^{2^m}$. This gives a
+[cycle of distinct angles](MandelbrotArea/RadialSumAccessCycle.lean)
+independent of $z$. Their rays land at $p(z)$ uniformly on each compact
+subdisk. The second Harnack argument now varies the parameter and uses
+[a common bound](MandelbrotArea/RadialSumAccessBound.lean) for all $c\in M$
+on positive potential superlevel sets.
+
+The next question is how the period of this cycle controls the size of
+$R(z)-R(1)$ on the full child disk. Landing alone does not evaluate the
+area correction.
+
 ## Recovering the area from positive inverse moments
 
 Write $H$ for the attracting locus and $D$ for its period-two disk.
