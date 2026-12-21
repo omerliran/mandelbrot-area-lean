@@ -12,6 +12,21 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgerySlidingSteps
+import MandelbrotArea.SurgerySlidingCost
+import MandelbrotArea.SurgerySlidingUniform
+import MandelbrotArea.SurgerySlidingWindow
+import MandelbrotArea.SurgerySlidingCriterion
+import MandelbrotArea.SurgerySlidingTrial
+import MandelbrotArea.SurgerySlidingTrialCost
+import MandelbrotArea.SurgerySlidingOptimal
+import MandelbrotArea.SurgerySlidingPeak
+import MandelbrotArea.SurgerySlidingConvergence
+import MandelbrotArea.SurgerySlidingTrack
+import MandelbrotArea.SurgerySlidingSplice
+import MandelbrotArea.SurgerySlidingRecurrent
+import MandelbrotArea.SurgerySlidingSimultaneous
+import MandelbrotArea.SurgerySlidingFlexible
 import MandelbrotArea.SurgeryFunctionalMeans
 import MandelbrotArea.SurgeryFunctionalSpace
 import MandelbrotArea.SurgeryFunctionalAction
@@ -1983,6 +1998,47 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.transfer_add
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.shift_id
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.predicted
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.nonnegative
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.shift_cost
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.power_cost
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.block_cost
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.triangle_sub
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.upper
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.uniform
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.window
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.formula
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.coherent_of_length
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.equivalence
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.criterion
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.transfer_zero
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.transfer_scale
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.limited_steps
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.limited_trial
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.trial_id
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.trial_error
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.trial_cost
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.positive_cost
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.trivial_cost
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.optimal_le
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.optimal_range
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.arbitrarily_close
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.bound_peak
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.peak_feasible
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.peak_bound
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.convergence
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.vanishing
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.track_error
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.limited_splice
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.before
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.later
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.eventual_cost
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.recurrent
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.simultaneous
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.flexible_iff
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.clearance
 #check Periods.Susceptibility.Phase.Blocks.Obstruction.bound_mean
 #check Periods.Susceptibility.Phase.Blocks.Obstruction.admissible_of_limited
 #check Periods.Susceptibility.Phase.Blocks.Obstruction.limited_one
@@ -8695,6 +8751,47 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.transfer_add
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.shift_id
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.predicted
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.nonnegative
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.shift_cost
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.power_cost
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.block_cost
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.triangle_sub
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.upper
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.uniform
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.window
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.formula
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.coherent_of_length
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.equivalence
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.criterion
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.transfer_zero
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.transfer_scale
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.limited_steps
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.limited_trial
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.trial_id
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.trial_error
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.trial_cost
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.positive_cost
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.trivial_cost
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.optimal_le
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.optimal_range
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.arbitrarily_close
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.bound_peak
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.peak_feasible
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.peak_bound
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.convergence
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.vanishing
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.track_error
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.limited_splice
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.before
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.later
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.eventual_cost
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.recurrent
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.simultaneous
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.flexible_iff
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.clearance
 #print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.bound_mean
 #print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.admissible_of_limited
 #print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.limited_one

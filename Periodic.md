@@ -20,6 +20,67 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## An exact sliding window test
+
+Fix an infinitely renormalizable parameter $c$. Set
+$\sigma_j=\sum_{i<j}d_i$, $d_i=1/D_i$,
+$W_n=\sum_{i\le n}|d_i|$. Write
+$C_n(a)=\sum_{i\le n}|a_i|\,|d_i|$ and
+$E_n(a)=C_n(1+Ta-a)$ with
+$(Ta)_0=0,\ (Ta)_{i+1}=2P_i a_i$. The optimal uniform error is
+$$
+ b(c)=\inf_{\text{bounded }a}\sup_{n\ge0}\frac{E_n(a)}{W_n}.
+$$
+It [belongs to](MandelbrotArea/SurgerySlidingOptimal.lean) $[0,1]$.
+For every $m>0$ let
+$$
+ V_{m,n}=\sum_{i=0}^n|\sigma_{i+1}-\sigma_{\max(0,i+1-m)}|.
+$$
+The [exact formula](MandelbrotArea/SurgerySlidingConvergence.lean) is
+$$
+ \boxed{\qquad b(c)=\lim_{m\to\infty}\sup_n\frac{V_{m,n}}{m W_n}.\qquad}
+$$
+This computes an approximation error. The area is a different quantity.
+
+### Weaker hypotheses suffice
+
+* The [bounded approximation property](#from-trace-bounds-to-bounded-approximate-derivatives)
+  is equivalent to $b(c)=0$. For each $\varepsilon>0$ it suffices to
+  have **one** $m>0$ with $V_{m,n}\le m\varepsilon W_n$ for all
+  sufficiently large $n$. Then the [same type of bound](MandelbrotArea/SurgerySlidingCriterion.lean)
+  holds for all large $m$ simultaneously at every horizon.
+* Equivalently, for each $\varepsilon>0$ take any finite $B$ and,
+  for each sufficiently large $n$, look for a sequence $a$ with
+  $C_n(a)\le B W_n$ and $E_n(a)\le\varepsilon W_n$. If such a $B$
+  exists at every tolerance, [this suffices](MandelbrotArea/SurgerySlidingFlexible.lean).
+  The trial may depend on $n$ and there is no pointwise bound.
+* In fact, if $R<b(c)$ and $B$ is fixed, at
+  [arbitrarily late common horizons](MandelbrotArea/SurgerySlidingSimultaneous.lean)
+  **every** trial satisfying the mean budget has $E_n(a)>R W_n$.
+
+### Constructive estimates
+
+For $S_m=\sum_{j<m}T^j$ the
+[window identity](MandelbrotArea/SurgerySlidingWindow.lean) gives
+$C_n(S_m1)=V_{m,n}$. Use $C_n(Ta)\le C_n(a)$ and
+$S_m1=S_m(1+Ta-a)+a-T^m a$ to get
+[the upper bound](MandelbrotArea/SurgerySlidingUniform.lean)
+$V_{m,n}\le m E_n(a)+2C_n(a)$.
+The [bounded trial](MandelbrotArea/SurgerySlidingTrial.lean)
+$a^{(m)}=m^{-1}\sum_{j<m}S_j1$ has
+[exact cost](MandelbrotArea/SurgerySlidingTrialCost.lean)
+$E_n(a^{(m)})=V_{m,n}/m$.
+This gives the limit by taking the infimum.
+
+Replacing $a_i$ through $i<k$ by the exact derivative makes the
+first $k$ errors zero. At $k$ the weighted norm of the mismatch
+is bounded by the old accumulated error, so all
+[later costs do not increase](MandelbrotArea/SurgerySlidingSplice.lean).
+Consequently, for $R<b(c)$, even at one fixed length $m>0$ the ratio
+$V_{m,n}/(mW_n)$ [exceeds](MandelbrotArea/SurgerySlidingRecurrent.lean)
+$R$ arbitrarily late. The formula leaves open whether $b(c)$ vanishes
+at every infinitely renormalizable parameter.
+
 ## A dual criterion on the tail of the orbit
 
 For a complex sequence $a$ write

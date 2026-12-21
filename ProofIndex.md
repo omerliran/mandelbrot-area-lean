@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,652 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,616 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,704 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,631 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7090,6 +7090,21 @@ These 35,652 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgerySingleDeepSlope](MandelbrotArea/SurgerySingleDeepSlope.lean) **`MandelbrotArea.Periods.Surgery.SingleDeep.`** `Half.small` `fraction_le` `fraction_pos`
 * [SurgerySingleDeepTerminal](MandelbrotArea/SurgerySingleDeepTerminal.lean) **`MandelbrotArea.Periods.Surgery.SingleDeep.Simple.`** `free` `terminal`
 * [SurgerySingleDeepThin](MandelbrotArea/SurgerySingleDeepThin.lean) **`MandelbrotArea.Periods.Surgery.SingleDeep.Thin.`** `shield`
+* [SurgerySlidingConvergence](MandelbrotArea/SurgerySlidingConvergence.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `convergence` `vanishing`
+* [SurgerySlidingCost](MandelbrotArea/SurgerySlidingCost.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `block_cost` `nonnegative` `power_cost` `shift_cost`
+* [SurgerySlidingCriterion](MandelbrotArea/SurgerySlidingCriterion.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `coherent_of_length` `criterion` `equivalence`
+* [SurgerySlidingFlexible](MandelbrotArea/SurgerySlidingFlexible.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `clearance` `flexible_iff`
+* [SurgerySlidingOptimal](MandelbrotArea/SurgerySlidingOptimal.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `arbitrarily_close` `optimal_le` `optimal_range` `positive_cost` `trivial_cost`
+* [SurgerySlidingPeak](MandelbrotArea/SurgerySlidingPeak.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `bound_peak` `peak_bound` `peak_feasible`
+* [SurgerySlidingRecurrent](MandelbrotArea/SurgerySlidingRecurrent.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `eventual_cost` `recurrent`
+* [SurgerySlidingSimultaneous](MandelbrotArea/SurgerySlidingSimultaneous.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `simultaneous`
+* [SurgerySlidingSplice](MandelbrotArea/SurgerySlidingSplice.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `before` `later` `limited_splice` `splice.eq_1`
+* [SurgerySlidingSteps](MandelbrotArea/SurgerySlidingSteps.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `predicted` `shift_id` `steps.eq_1` `steps.eq_2` `steps.eq_def` `transfer_add`
+* [SurgerySlidingTrack](MandelbrotArea/SurgerySlidingTrack.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `track.eq_1` `track.eq_2` `track.eq_def` `track_error`
+* [SurgerySlidingTrial](MandelbrotArea/SurgerySlidingTrial.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `limited_steps` `limited_trial` `transfer_scale` `transfer_zero` `trialSum.eq_1` `trialSum.eq_2` `trialSum.eq_def` `trial_id`
+* [SurgerySlidingTrialCost](MandelbrotArea/SurgerySlidingTrialCost.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `trialMean.eq_1` `trial_cost` `trial_error`
+* [SurgerySlidingUniform](MandelbrotArea/SurgerySlidingUniform.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `triangle_sub` `uniform` `upper`
+* [SurgerySlidingWindow](MandelbrotArea/SurgerySlidingWindow.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.`** `formula` `window`
 * [SurgerySlopeWall](MandelbrotArea/SurgerySlopeWall.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `actual` `concentrate` `short`
 * [SurgerySparseClearance](MandelbrotArea/SurgerySparseClearance.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `actual_label` `clearance` `visit_label`
 * [SurgerySparseDisjoint](MandelbrotArea/SurgerySparseDisjoint.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `apart.disjoint` `collect` `collected`
