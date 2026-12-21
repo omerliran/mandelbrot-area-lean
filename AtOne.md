@@ -5,6 +5,41 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Uniqueness of the angular recurrence
+
+For each $c\in M$, let $Z(\theta)$ be the radial landing point
+of the inverse dynamical map and let $s\theta=2\theta\bmod 2\pi$.
+Lean proves that
+$$
+ U(s\theta)=1+2Z(\theta)U(\theta)
+$$
+has [at most one measurable solution](MandelbrotArea/TraceAngleUnique.lean)
+up to angular null sets. There is no moment or boundedness condition
+on the solution. In particular, the [lifted slope](MandelbrotArea/TraceAngleIdentify.lean)
+is independent of the limiting system almost everywhere on $M$ times
+the angle interval. Existence here is for area-almost every parameter.
+
+For two solutions, their difference $W$ obeys the homogeneous
+equation. Its zero set is forward invariant up to null sets. By
+[ergodicity](MandelbrotArea/TraceAngleDouble.lean) this set has
+zero or full measure. In the first case both $W$ and $Z$ are
+nonzero almost everywhere. Then
+$$
+ \log|W(s\theta)|-\log|W(\theta)|=\log 2+\log|Z(\theta)|.
+$$
+The [integral of the right side](MandelbrotArea/TraceAngleFatou.lean)
+is finite and at least $2\pi\log 2$. Indeed $w\psi_c(w)$ is
+holomorphic and nonzero on the unit disk, equals one at zero,
+and has modulus at most four near the rim. Apply Fatou to
+$\log 4-\log|w\psi_c(w)|$ using the harmonic mean value theorem
+on each interior circle.
+
+To [integrate the left side](MandelbrotArea/TraceAngleDifference.lean),
+first clip both logs at $\pm n$. The clipped difference has zero
+integral by invariance and is bounded in absolute value by the
+unclipped difference. Dominated convergence gives a contradiction
+even if $\log|W|$ itself fails to be integrable.
+
 ## The slope recurrence on the closed Mandelbrot set
 
 Set $T(c,z)=(c,z^2+c)$, and let $L$ be the [Borel slope](#a-single-slope-for-the-whole-trace)

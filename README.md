@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Uniqueness of the angular recurrence](AtOne.md#uniqueness-of-the-angular-recurrence). For every parameter in the set, Lean proves uniqueness among measurable angular solutions up to null sets. This makes the lifted slope independent of the choice of limiting system.
+
 [The slope recurrence on the closed Mandelbrot set](AtOne.md#the-slope-recurrence-on-the-closed-mandelbrot-set). Lean proves the differentiated quadratic recurrence for the limiting slope over the whole parameter set, including any boundary mass, without assuming pointwise convergence of derivative ratios.
 
 [The vertical trace and the angular lift](AtOne.md#the-vertical-trace-and-the-angular-lift). The vertical measure over the whole Mandelbrot set is one eighth of planar area times angle measure pushed forward by Julia landing. Lean now identifies its exact marginal and gives the directional formula on the landing space.

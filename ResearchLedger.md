@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Uniqueness of the angular recurrence](AtOne.md#uniqueness-of-the-angular-recurrence). For every parameter in the set, Lean proves uniqueness among measurable angular solutions up to null sets. This makes the lifted slope independent of the choice of limiting system.
 * [The slope recurrence on the closed Mandelbrot set](AtOne.md#the-slope-recurrence-on-the-closed-mandelbrot-set). Lean proves the differentiated quadratic recurrence for the limiting slope over the whole parameter set, including any boundary mass, without assuming pointwise convergence of derivative ratios.
 * [The vertical trace and the angular lift](AtOne.md#the-vertical-trace-and-the-angular-lift). The vertical measure over the whole Mandelbrot set is one eighth of planar area times angle measure pushed forward by Julia landing. Lean now identifies its exact marginal and gives the directional formula on the landing space.
 * [Landing and the Green measure on every connected fiber](AtOne.md#landing-and-the-green-measure-on-every-connected-fiber). Lean constructs a jointly measurable landing map, proves almost everywhere landing for each parameter in the Mandelbrot set and identifies the Green Laplacian with angle measure of mass $2\pi$.

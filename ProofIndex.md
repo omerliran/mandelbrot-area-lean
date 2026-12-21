@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,402 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,525 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,446 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,535 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7273,6 +7273,16 @@ These 35,402 theorem names come from the Lean environment used by [Audit.lean](A
 * [TipRadii](MandelbrotArea/TipRadii.lean) **`MandelbrotArea.Periods.Renorm.Tip.`** `backward` `critical_two` `radius` `rim` `shrink`
 * [TipSigns](MandelbrotArea/TipSigns.lean) **`MandelbrotArea.Periods.Renorm.Tip.`** `Narrow.flip` `Narrow.near` `Narrow.outer_zone` `Narrow.separate` `Narrow.strip` `Narrow.unique` `narrow` `open_side` `open_zone` `outer.eq_1` `outer.eq_2` `outside` `unique_outer`
 * [Towers](MandelbrotArea/Towers.lean) **`MandelbrotArea.Periods.`** `Neighborhoods.gap_survivors` `Neighborhoods.gap_zero_of_cover` `Neighborhoods.linear_null` `Neighborhoods.no_linear_cover` `Neighborhoods.survivor_area` `Neighborhoods.thin_ae` `Neighborhoods.weight.eq_1` `gap_converges` `gap_zero_iff`
+* [TraceAngleAlternatives](MandelbrotArea/TraceAngleAlternatives.lean) **`MandelbrotArea.Periods.Backward.Tube.Angle.`** `alternatives` `nonvanishing`
+* [TraceAngleClip](MandelbrotArea/TraceAngleClip.lean) **`MandelbrotArea.Periods.Backward.Tube.Angle.`** `bounded_difference` `clip.eq_1` `clip_bound` `clip_diff` `eventually_clip` `lipschitz`
+* [TraceAngleDifference](MandelbrotArea/TraceAngleDifference.lean) **`MandelbrotArea.Periods.Backward.Tube.Angle.`** `zero_mean`
+* [TraceAngleDouble](MandelbrotArea/TraceAngleDouble.lean) **`MandelbrotArea.Periods.Backward.Tube.Angle.`** `coe_rep` `doubling` `ergodic` `interval` `period` `representative` `twice.eq_1` `twice_borel`
+* [TraceAngleFatou](MandelbrotArea/TraceAngleFatou.lean) **`MandelbrotArea.Periods.Backward.Tube.Angle.`** `finite_angles` `lower`
+* [TraceAngleIdentify](MandelbrotArea/TraceAngleIdentify.lean) **`MandelbrotArea.Periods.Backward.Tube.Angle.`** `identify` `independent` `measurable_section` `solves_ae`
+* [TraceAngleMean](MandelbrotArea/TraceAngleMean.lean) **`MandelbrotArea.Periods.Backward.Tube.Angle.`** `harmonic` `height_one` `mean_zero` `nonzero` `regular` `σ.eq_1`
+* [TraceAngleSquare](MandelbrotArea/TraceAngleSquare.lean) **`MandelbrotArea.Periods.Backward.Tube.Angle.`** `conjugacy` `equation` `periodic` `square` `squares` `twice_turn`
+* [TraceAngleUnique](MandelbrotArea/TraceAngleUnique.lean) **`MandelbrotArea.Periods.Backward.Tube.Angle.`** `full` `trivial` `unique`
+* [TraceAngleValues](MandelbrotArea/TraceAngleValues.lean) **`MandelbrotArea.Periods.Backward.Tube.Angle.`** `edge_limit` `edge_measurable` `finite` `phase.eq_1` `phase_norm` `sample`
 * [TraceAssembly](MandelbrotArea/TraceAssembly.lean) **`MandelbrotArea.Periods.Susceptibility.`** `assemble` `cauchy_trace` `kernel.eq_1` `power_kernel` `power_trace` `powers`
 * [TraceCollars](MandelbrotArea/TraceCollars.lean) **`MandelbrotArea.Periods.Susceptibility.`** `cauchy_analytic` `coeff_sum` `kernel_vanish` `restrict_center`
 * [TraceCompareArea](MandelbrotArea/TraceCompareArea.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `area_law` `project` `project_lt`

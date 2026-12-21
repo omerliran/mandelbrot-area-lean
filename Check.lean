@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceAngleDouble
+import MandelbrotArea.TraceAngleSquare
+import MandelbrotArea.TraceAngleMean
+import MandelbrotArea.TraceAngleValues
+import MandelbrotArea.TraceAngleFatou
+import MandelbrotArea.TraceAngleClip
+import MandelbrotArea.TraceAngleDifference
+import MandelbrotArea.TraceAngleAlternatives
+import MandelbrotArea.TraceAngleUnique
+import MandelbrotArea.TraceAngleIdentify
 import MandelbrotArea.TraceFieldStages
 import MandelbrotArea.TraceFieldFixed
 import MandelbrotArea.TraceFieldCombine
@@ -1892,6 +1902,45 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Angle.interval
+#check Periods.Backward.Tube.Angle.representative
+#check Periods.Backward.Tube.Angle.coe_rep
+#check Periods.Backward.Tube.Angle.twice_borel
+#check Periods.Backward.Tube.Angle.ergodic
+#check Periods.Backward.Tube.Angle.doubling
+#check Periods.Backward.Tube.Angle.periodic
+#check Periods.Backward.Tube.Angle.twice_turn
+#check Periods.Backward.Tube.Angle.square
+#check Periods.Backward.Tube.Angle.equation
+#check Periods.Backward.Tube.Angle.squares
+#check Periods.Backward.Tube.Angle.conjugacy
+#check Periods.Backward.Tube.Angle.height_one
+#check Periods.Backward.Tube.Angle.nonzero
+#check Periods.Backward.Tube.Angle.harmonic
+#check Periods.Backward.Tube.Angle.mean_zero
+#check Periods.Backward.Tube.Angle.regular
+#check Periods.Backward.Tube.Angle.sample
+#check Periods.Backward.Tube.Angle.phase_norm
+#check Periods.Backward.Tube.Angle.finite
+#check Periods.Backward.Tube.Angle.edge_measurable
+#check Periods.Backward.Tube.Angle.edge_limit
+#check Periods.Backward.Tube.Angle.finite_angles
+#check Periods.Backward.Tube.Angle.lower
+#check Periods.Backward.Tube.Angle.lipschitz
+#check Periods.Backward.Tube.Angle.clip_diff
+#check Periods.Backward.Tube.Angle.clip_bound
+#check Periods.Backward.Tube.Angle.eventually_clip
+#check Periods.Backward.Tube.Angle.bounded_difference
+#check Periods.Backward.Tube.Angle.zero_mean
+#check Periods.Backward.Tube.Angle.alternatives
+#check Periods.Backward.Tube.Angle.nonvanishing
+#check Periods.Backward.Tube.Angle.full
+#check Periods.Backward.Tube.Angle.trivial
+#check Periods.Backward.Tube.Angle.unique
+#check Periods.Backward.Tube.Angle.measurable_section
+#check Periods.Backward.Tube.Angle.solves_ae
+#check Periods.Backward.Tube.Angle.identify
+#check Periods.Backward.Tube.Angle.independent
 #check Periods.Backward.Tube.Field.all_stages
 #check Periods.Backward.Tube.Field.change
 #check Periods.Backward.Tube.Field.factor_cost
@@ -8394,6 +8443,45 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Angle.interval
+#print axioms Periods.Backward.Tube.Angle.representative
+#print axioms Periods.Backward.Tube.Angle.coe_rep
+#print axioms Periods.Backward.Tube.Angle.twice_borel
+#print axioms Periods.Backward.Tube.Angle.ergodic
+#print axioms Periods.Backward.Tube.Angle.doubling
+#print axioms Periods.Backward.Tube.Angle.periodic
+#print axioms Periods.Backward.Tube.Angle.twice_turn
+#print axioms Periods.Backward.Tube.Angle.square
+#print axioms Periods.Backward.Tube.Angle.equation
+#print axioms Periods.Backward.Tube.Angle.squares
+#print axioms Periods.Backward.Tube.Angle.conjugacy
+#print axioms Periods.Backward.Tube.Angle.height_one
+#print axioms Periods.Backward.Tube.Angle.nonzero
+#print axioms Periods.Backward.Tube.Angle.harmonic
+#print axioms Periods.Backward.Tube.Angle.mean_zero
+#print axioms Periods.Backward.Tube.Angle.regular
+#print axioms Periods.Backward.Tube.Angle.sample
+#print axioms Periods.Backward.Tube.Angle.phase_norm
+#print axioms Periods.Backward.Tube.Angle.finite
+#print axioms Periods.Backward.Tube.Angle.edge_measurable
+#print axioms Periods.Backward.Tube.Angle.edge_limit
+#print axioms Periods.Backward.Tube.Angle.finite_angles
+#print axioms Periods.Backward.Tube.Angle.lower
+#print axioms Periods.Backward.Tube.Angle.lipschitz
+#print axioms Periods.Backward.Tube.Angle.clip_diff
+#print axioms Periods.Backward.Tube.Angle.clip_bound
+#print axioms Periods.Backward.Tube.Angle.eventually_clip
+#print axioms Periods.Backward.Tube.Angle.bounded_difference
+#print axioms Periods.Backward.Tube.Angle.zero_mean
+#print axioms Periods.Backward.Tube.Angle.alternatives
+#print axioms Periods.Backward.Tube.Angle.nonvanishing
+#print axioms Periods.Backward.Tube.Angle.full
+#print axioms Periods.Backward.Tube.Angle.trivial
+#print axioms Periods.Backward.Tube.Angle.unique
+#print axioms Periods.Backward.Tube.Angle.measurable_section
+#print axioms Periods.Backward.Tube.Angle.solves_ae
+#print axioms Periods.Backward.Tube.Angle.identify
+#print axioms Periods.Backward.Tube.Angle.independent
 #print axioms Periods.Backward.Tube.Field.all_stages
 #print axioms Periods.Backward.Tube.Field.change
 #print axioms Periods.Backward.Tube.Field.factor_cost
