@@ -12,6 +12,21 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberReturnStay
+import MandelbrotArea.FaberReturnShadow
+import MandelbrotArea.FaberReturnFactor
+import MandelbrotArea.FaberReturnJensen
+import MandelbrotArea.FaberReturnRoots
+import MandelbrotArea.FaberReturnMany
+import MandelbrotArea.FaberReturnBound
+import MandelbrotArea.FaberReturnArc
+import MandelbrotArea.FaberReturnFubini
+import MandelbrotArea.FaberReturnClipped
+import MandelbrotArea.FaberReturnBoundary
+import MandelbrotArea.FaberReturnLog
+import MandelbrotArea.FaberReturnSmall
+import MandelbrotArea.FaberReturnUniform
+import MandelbrotArea.FaberReturnRecurrence
 import MandelbrotArea.FaberHarmonicSpokes
 import MandelbrotArea.FaberHarmonicLength
 import MandelbrotArea.FaberHarmonicLanding
@@ -1542,6 +1557,87 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Return.forward
+#check Faber.Return.near
+#check Faber.Return.escape
+#check Faber.Return.comparison
+#check Faber.Return.next
+#check Faber.Return.positive
+#check Faber.Return.small
+#check Faber.Return.close
+#check Faber.Return.bounded
+#check Faber.Return.power
+#check Faber.Return.lower
+#check Faber.Return.log_lower
+#check Faber.Return.green_bound
+#check Faber.Return.linear_at
+#check Faber.Return.linear_value
+#check Faber.Return.linear_analytic
+#check Faber.Return.zero_param
+#check Faber.Return.simple
+#check Faber.Return.potential_param
+#check Faber.Return.green_nonneg
+#check Faber.Return.green_zero
+#check Faber.Return.incl
+#check Faber.Return.linear_mean
+#check Faber.Return.shift_monic
+#check Faber.Return.shift_eval
+#check Faber.Return.count
+#check Faber.Return.root
+#check Faber.Return.factorization
+#check Faber.Return.many_cons
+#check Faber.Return.many_at
+#check Faber.Return.many_analytic
+#check Faber.Return.many_value
+#check Faber.Return.avoid
+#check Faber.Return.split
+#check Faber.Return.many_bound
+#check Faber.Return.green_sum
+#check Faber.Return.on_circle
+#check Faber.Return.single_integrable
+#check Faber.Return.single_bound
+#check Faber.Return.arc_measure
+#check Faber.Return.integrable_const
+#check Faber.Return.arc_average
+#check Faber.Return.kernel_integrable
+#check Faber.Return.kernel_integral
+#check Faber.Return.kernel_norm_bound
+#check Faber.Return.joint_integrable
+#check Faber.Return.exchange
+#check Faber.Return.continuity
+#check Faber.Return.exterior_cost
+#check Faber.Return.clipped
+#check Faber.Return.radial_estimate
+#check Faber.Return.clip_cont
+#check Faber.Return.compact
+#check Faber.Return.safe_exterior
+#check Faber.Return.safe_approach
+#check Faber.Return.safe_land
+#check Faber.Return.safe_critical
+#check Faber.Return.along_continuous
+#check Faber.Return.along_limit
+#check Faber.Return.along_integrable
+#check Faber.Return.boundary_limit
+#check Faber.Return.many_ne
+#check Faber.Return.single_exact
+#check Faber.Return.log_cont
+#check Faber.Return.depth_integrable
+#check Faber.Return.clipped_integrable
+#check Faber.Return.log_limit
+#check Faber.Return.zero_mean
+#check Faber.Return.clipped_mean
+#check Faber.Return.monotone
+#check Faber.Return.drop_nonneg
+#check Faber.Return.drop_le
+#check Faber.Return.drop_eq
+#check Faber.Return.close_measure
+#check Faber.Return.bracket
+#check Faber.Return.log_four
+#check Faber.Return.angle_volume
+#check Faber.Return.near_return
+#check Faber.Return.summable_visits
+#check Faber.Return.escape_rate
+#check Faber.Return.polynomial_recurrence
 #check Faber.Harmonic.radius_pos
 #check Faber.Harmonic.sub
 #check Faber.Harmonic.speed_measurable
@@ -6912,6 +7008,87 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Return.forward
+#print axioms Faber.Return.near
+#print axioms Faber.Return.escape
+#print axioms Faber.Return.comparison
+#print axioms Faber.Return.next
+#print axioms Faber.Return.positive
+#print axioms Faber.Return.small
+#print axioms Faber.Return.close
+#print axioms Faber.Return.bounded
+#print axioms Faber.Return.power
+#print axioms Faber.Return.lower
+#print axioms Faber.Return.log_lower
+#print axioms Faber.Return.green_bound
+#print axioms Faber.Return.linear_at
+#print axioms Faber.Return.linear_value
+#print axioms Faber.Return.linear_analytic
+#print axioms Faber.Return.zero_param
+#print axioms Faber.Return.simple
+#print axioms Faber.Return.potential_param
+#print axioms Faber.Return.green_nonneg
+#print axioms Faber.Return.green_zero
+#print axioms Faber.Return.incl
+#print axioms Faber.Return.linear_mean
+#print axioms Faber.Return.shift_monic
+#print axioms Faber.Return.shift_eval
+#print axioms Faber.Return.count
+#print axioms Faber.Return.root
+#print axioms Faber.Return.factorization
+#print axioms Faber.Return.many_cons
+#print axioms Faber.Return.many_at
+#print axioms Faber.Return.many_analytic
+#print axioms Faber.Return.many_value
+#print axioms Faber.Return.avoid
+#print axioms Faber.Return.split
+#print axioms Faber.Return.many_bound
+#print axioms Faber.Return.green_sum
+#print axioms Faber.Return.on_circle
+#print axioms Faber.Return.single_integrable
+#print axioms Faber.Return.single_bound
+#print axioms Faber.Return.arc_measure
+#print axioms Faber.Return.integrable_const
+#print axioms Faber.Return.arc_average
+#print axioms Faber.Return.kernel_integrable
+#print axioms Faber.Return.kernel_integral
+#print axioms Faber.Return.kernel_norm_bound
+#print axioms Faber.Return.joint_integrable
+#print axioms Faber.Return.exchange
+#print axioms Faber.Return.continuity
+#print axioms Faber.Return.exterior_cost
+#print axioms Faber.Return.clipped
+#print axioms Faber.Return.radial_estimate
+#print axioms Faber.Return.clip_cont
+#print axioms Faber.Return.compact
+#print axioms Faber.Return.safe_exterior
+#print axioms Faber.Return.safe_approach
+#print axioms Faber.Return.safe_land
+#print axioms Faber.Return.safe_critical
+#print axioms Faber.Return.along_continuous
+#print axioms Faber.Return.along_limit
+#print axioms Faber.Return.along_integrable
+#print axioms Faber.Return.boundary_limit
+#print axioms Faber.Return.many_ne
+#print axioms Faber.Return.single_exact
+#print axioms Faber.Return.log_cont
+#print axioms Faber.Return.depth_integrable
+#print axioms Faber.Return.clipped_integrable
+#print axioms Faber.Return.log_limit
+#print axioms Faber.Return.zero_mean
+#print axioms Faber.Return.clipped_mean
+#print axioms Faber.Return.monotone
+#print axioms Faber.Return.drop_nonneg
+#print axioms Faber.Return.drop_le
+#print axioms Faber.Return.drop_eq
+#print axioms Faber.Return.close_measure
+#print axioms Faber.Return.bracket
+#print axioms Faber.Return.log_four
+#print axioms Faber.Return.angle_volume
+#print axioms Faber.Return.near_return
+#print axioms Faber.Return.summable_visits
+#print axioms Faber.Return.escape_rate
+#print axioms Faber.Return.polynomial_recurrence
 #print axioms Faber.Harmonic.radius_pos
 #print axioms Faber.Harmonic.sub
 #print axioms Faber.Harmonic.speed_measurable

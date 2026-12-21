@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 33,978 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,175 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,078 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,190 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -670,6 +670,21 @@ These 33,978 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberProfileSigned](MandelbrotArea/FaberProfileSigned.lean) **`MandelbrotArea.Faber.Profile.`** `all_orbits` `allowed` `signedWeight.eq_1` `signed_limit` `signed_row`
 * [FaberProfileTotal](MandelbrotArea/FaberProfileTotal.lean) **`MandelbrotArea.Faber.Profile.`** `field.eq_1` `field_hasSum` `field_integrable` `orbitCost.eq_1` `response_integral` `split_bound` `split_sum` `sum_norm` `sum_orbit` `totalNorm.eq_1` `totalOrbit.eq_1`
 * [FaberProfileTypical](MandelbrotArea/FaberProfileTypical.lean) **`MandelbrotArea.Faber.Profile.`** `field_continuous` `response_bound` `typical`
+* [FaberReturnArc](MandelbrotArea/FaberReturnArc.lean) **`MandelbrotArea.Faber.Return.`** `arc.eq_1` `arc_average` `arc_measure` `clip.eq_1` `integrable_const` `kernel.eq_1` `kernel_integrable` `kernel_integral` `kernel_norm_bound`
+* [FaberReturnBound](MandelbrotArea/FaberReturnBound.lean) **`MandelbrotArea.Faber.Return.`** `green_sum` `on_circle` `single.eq_1` `single_bound` `single_integrable`
+* [FaberReturnBoundary](MandelbrotArea/FaberReturnBoundary.lean) **`MandelbrotArea.Faber.Return.`** `along_continuous` `along_integrable` `along_limit` `boundary_limit` `compact` `safe_approach` `safe_critical` `safe_exterior` `safe_land`
+* [FaberReturnClipped](MandelbrotArea/FaberReturnClipped.lean) **`MandelbrotArea.Faber.Return.`** `clip_cont` `clipped` `continuity` `exterior_cost` `radial_estimate`
+* [FaberReturnFactor](MandelbrotArea/FaberReturnFactor.lean) **`MandelbrotArea.Faber.Return.`** `green_nonneg` `green_zero` `linear.eq_1` `linear_analytic` `linear_at` `linear_value` `potential_param` `simple` `zero_param`
+* [FaberReturnFubini](MandelbrotArea/FaberReturnFubini.lean) **`MandelbrotArea.Faber.Return.`** `exchange` `finite_measure` `joint_integrable` `μ.eq_1`
+* [FaberReturnJensen](MandelbrotArea/FaberReturnJensen.lean) **`MandelbrotArea.Faber.Return.`** `incl` `linear_mean` `meanLog.eq_1`
+* [FaberReturnLog](MandelbrotArea/FaberReturnLog.lean) **`MandelbrotArea.Faber.`** `Harmonic.approach.eq_1` `Return.clipped_integrable` `Return.clipped_mean` `Return.depth_integrable` `Return.log_cont` `Return.log_limit` `Return.many_ne` `Return.single_exact` `Return.zero_mean`
+* [FaberReturnMany](MandelbrotArea/FaberReturnMany.lean) **`MandelbrotArea.Faber.Return.`** `avoid` `many.eq_1` `many_analytic` `many_at` `many_bound` `many_cons` `many_value` `split`
+* [FaberReturnRecurrence](MandelbrotArea/FaberReturnRecurrence.lean) **`MandelbrotArea.Faber.Return.`** `escape_rate` `polynomial_recurrence` `summable_visits`
+* [FaberReturnRoots](MandelbrotArea/FaberReturnRoots.lean) **`MandelbrotArea.Faber.Return.`** `count` `factorization` `root` `roots.eq_1` `shiftPoly.eq_1` `shift_eval` `shift_monic`
+* [FaberReturnShadow](MandelbrotArea/FaberReturnShadow.lean) **`MandelbrotArea.Faber.Return.`** `bounded` `close` `green.eq_1` `green_bound` `log_lower` `loss.eq_1` `lower` `power` `target.eq_1`
+* [FaberReturnSmall](MandelbrotArea/FaberReturnSmall.lean) **`MandelbrotArea.Faber.Return.`** `clippedDepth.eq_1` `close_measure` `drop.eq_1` `drop_eq` `drop_le` `drop_nonneg` `monotone`
+* [FaberReturnStay](MandelbrotArea/FaberReturnStay.lean) **`MandelbrotArea.Faber.Return.`** `comparison` `escape` `forward` `near` `next` `positive` `small`
+* [FaberReturnUniform](MandelbrotArea/FaberReturnUniform.lean) **`MandelbrotArea.Faber.Return.`** `angle_volume` `angular_finite` `bracket` `log_four` `near_return` `ν.eq_1`
 * [FaberRotation](MandelbrotArea/FaberRotation.lean) **`MandelbrotArea.Faber.`** `rotation` `scaled_rotation`
 * [FaberSelf](MandelbrotArea/FaberSelf.lean) **`MandelbrotArea.Faber.`** `Dirichlet.analytic` `Dirichlet.diagonal` `Dirichlet.finite` `Dirichlet.real_sum` `Row.dirichlet` `entry.eq_1`
 * [FaberTail](MandelbrotArea/FaberTail.lean) **`MandelbrotArea.Faber.`** `tail.eq_1` `tail.eq_2` `tail.eq_def` `tail_analytic` `tail_coeff` `tail_recover`

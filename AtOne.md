@@ -5,6 +5,64 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Uniform harmonic measure of critical returns
+
+Take the [landing map](MandelbrotArea/FaberHarmonicLanding.lean) below
+and normalized angular measure $d\sigma=d\theta/(2\pi)$.
+Write $P_n(c)=f_c^n(c)$ and $g(c)=-\log V_c(c)$.
+For every $n\ge0$ and $r>0$ we have the
+[uniform estimate](MandelbrotArea/FaberReturnUniform.lean)
+$$
+ \sigma\{\theta:|P_n(c(\theta))|\le r^2\}\le 8r .
+$$
+For any **positive summable** sequence $r_n$ this gives
+$|P_n(c(\theta))|>r_n^2$ eventually for almost every angle by
+[Borel–Cantelli](MandelbrotArea/FaberReturnRecurrence.lean).
+One choice yields the lower bound $(n+1)^{-4}$.
+This controls single visits to the critical point. It leaves the
+dependence between successive times to be studied.
+
+### Cancellation of the degree
+
+Suppose $|P_n(a)|\le4^{-k}$. The orbit [comparison](MandelbrotArea/FaberReturnStay.lean)
+starts with $|P_{n+1}(a)-a|\le16^{-k}$. For $0\le j\le k$,
+$$
+ |P_{n+1+j}(a)-P_j(a)|\le16^{j-k},\qquad |P_{n+1+j}(a)|\le4 .
+$$
+Indeed $|a|\le2$, and once $|P_j(a)|>3$, every later norm
+exceeds it by at least two. On the bounded part of the orbit the
+quadratic recurrence propagates the difference estimate.
+The potential equation and a lower bound on $V$ in the disk give
+[$2^n g(a)\le 2^{1-k}$](MandelbrotArea/FaberReturnShadow.lean).
+
+When $|w|\le4^{-k}$, apply this at all $2^n$ [roots with multiplicity](MandelbrotArea/FaberReturnRoots.lean)
+of $P_n(a)=w$. Their Green values sum to at most $2^{1-k}$.
+A factor $z(\Psi(z)-a)$ has at most one simple zero in the unit disk,
+so its [mean log modulus](MandelbrotArea/FaberReturnJensen.lean) on any
+smaller concentric circle is at most $g(a)$. At radius $t$ the
+[product estimate](MandelbrotArea/FaberReturnBound.lean) becomes
+$$
+ \int\log|P_n(\Psi(te^{i\theta}))-w|\,d\sigma
+ \le 2^{1-k}-2^n\log t .
+$$
+
+### A uniform logarithmic tail
+
+Average over $|w|=4^{-k}$. A [uniform integral bound](MandelbrotArea/FaberReturnArc.lean)
+for the logarithmic kernel justifies [Fubini](MandelbrotArea/FaberReturnFubini.lean).
+The parameter rays near the circle lie in a compact set disjoint from the
+attracting locus, which contains the zeros of every $P_n$.
+[Pass to the boundary](MandelbrotArea/FaberReturnBoundary.lean) for fixed $n$.
+Writing $X_n=|P_n(c(\theta))|$ gives
+[the two estimates](MandelbrotArea/FaberReturnLog.lean)
+$$
+ \int\log X_n\,d\sigma=0,\qquad
+ \int\log\max(4^{-k},X_n)\,d\sigma\le 2^{1-k}.
+$$
+Subtracting consecutive truncations gives
+[the discrete tail bound](MandelbrotArea/FaberReturnSmall.lean).
+No independence of orbit visits is used.
+
 ## The mean filled Julia area at landing parameters
 
 For almost every $\theta\in(-\pi,\pi)$ the radial limit
