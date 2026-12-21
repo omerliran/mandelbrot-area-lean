@@ -12,6 +12,22 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryTurnLoss
+import MandelbrotArea.SurgeryTurnRay
+import MandelbrotArea.SurgeryTurnOrder
+import MandelbrotArea.SurgeryTurnMonotone
+import MandelbrotArea.SurgeryTurnNoRays
+import MandelbrotArea.SurgeryTurnPattern
+import MandelbrotArea.SurgeryTurnUniform
+import MandelbrotArea.SurgeryTurnCharge
+import MandelbrotArea.SurgeryTurnTotal
+import MandelbrotArea.SurgeryTurnDensity
+import MandelbrotArea.SurgeryTurnPhase
+import MandelbrotArea.SurgeryTurnIdentity
+import MandelbrotArea.SurgeryTurnStrict
+import MandelbrotArea.SurgeryTurnValues
+import MandelbrotArea.SurgeryTurnVariation
+import MandelbrotArea.SurgeryTurnResponse
 import MandelbrotArea.SurgerySharpGrid
 import MandelbrotArea.SurgerySharpBudget
 import MandelbrotArea.SurgerySharpSelect
@@ -2008,6 +2024,40 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.loss_nonneg
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.loss_zero
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.loss_cont
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.polar
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.ray
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.transitive
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.ray_order
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.twice
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.shifted_order
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.even_order
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.no_rays
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.shifted_pattern
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.pattern_compact
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.aligned
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.uniform_loss
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.charge_nonneg
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.propagate
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.charge_one
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.column
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.total
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.density
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.step_pattern
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.triangle_gap
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.identity
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.improves
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.functional
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.strict
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.value_periodic
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.correction_unit
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.correct
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.variation_strict
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.geometric
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.mod_power
+#check Periods.Susceptibility.Phase.Blocks.TurningGap.response_strict
 #check Periods.Susceptibility.Phase.Blocks.Sharp.separated
 #check Periods.Susceptibility.Phase.Blocks.Sharp.grid_sum
 #check Periods.Susceptibility.Phase.Blocks.Sharp.left_ends
@@ -8783,6 +8833,40 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.loss_nonneg
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.loss_zero
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.loss_cont
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.polar
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.ray
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.transitive
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.ray_order
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.twice
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.shifted_order
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.even_order
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.no_rays
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.shifted_pattern
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.pattern_compact
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.aligned
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.uniform_loss
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.charge_nonneg
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.propagate
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.charge_one
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.column
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.total
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.density
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.step_pattern
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.triangle_gap
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.identity
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.improves
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.functional
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.strict
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.value_periodic
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.correction_unit
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.correct
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.variation_strict
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.geometric
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.mod_power
+#print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.response_strict
 #print axioms Periods.Susceptibility.Phase.Blocks.Sharp.separated
 #print axioms Periods.Susceptibility.Phase.Blocks.Sharp.grid_sum
 #print axioms Periods.Susceptibility.Phase.Blocks.Sharp.left_ends

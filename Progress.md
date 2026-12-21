@@ -22,6 +22,8 @@ two independent ways to recover the exact sum.
 
 [No common lower measure in all directions](AtOne.md#no-common-lower-measure-in-all-directions). Lean combines local slope comparisons across arbitrary open covers and proves that no nonzero positive measure on the parameter disk lies below every directional limit with first coordinate one.
 
+[Strict cancellation on periodic rays](Periodic.md#strict-cancellation-on-periodic-rays). Lean proves that the optimal normalized error is strictly below one for every infinitely renormalizable parameter. The same argument gives a uniform gap for single rotation responses after multiplying by that error. Vanishing remains open.
+
 [Sharp bounds from regular interval families](Periodic.md#sharp-bounds-from-regular-interval-families). The optimal error, when positive, is attained as the largest dual constant. It gives an unconditional upper bound on products of this error with the Fourier variation, the disk discrepancy, and every rotation response.
 
 [An exact sliding window test](Periodic.md#an-exact-sliding-window-test). A limit of sliding sums of reciprocal derivatives equals the optimal uniform approximation error. The trials may depend on the horizon and only need a uniform weighted mean budget. Whether the error vanishes unconditionally remains open.

@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,732 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,641 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,774 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,657 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7168,6 +7168,22 @@ These 35,732 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryTransport](MandelbrotArea/SurgeryTransport.lean) **`MandelbrotArea.Periods.Surgery.`** `diskAt.final_speed` `diskAt.speed` `phase_analytic` `phase_step` `push_step`
 * [SurgeryTubeWalls](MandelbrotArea/SurgeryTubeWalls.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `allWalls.tubes` `tubes`
 * [SurgeryTuned](MandelbrotArea/SurgeryTuned.lean) **`MandelbrotArea.Periods.Surgery.Detector.`** `Control.sensitive` `flexible_bound` `signal.sensitive`
+* [SurgeryTurnCharge](MandelbrotArea/SurgeryTurnCharge.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `charge.eq_1` `charge_nonneg` `charge_one` `propagate`
+* [SurgeryTurnDensity](MandelbrotArea/SurgeryTurnDensity.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `density`
+* [SurgeryTurnIdentity](MandelbrotArea/SurgeryTurnIdentity.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `identity` `improves`
+* [SurgeryTurnLoss](MandelbrotArea/SurgeryTurnLoss.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `loss.eq_1` `loss_cont` `loss_nonneg` `loss_zero`
+* [SurgeryTurnMonotone](MandelbrotArea/SurgeryTurnMonotone.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `even_order` `shifted_order`
+* [SurgeryTurnNoRays](MandelbrotArea/SurgeryTurnNoRays.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `no_rays`
+* [SurgeryTurnOrder](MandelbrotArea/SurgeryTurnOrder.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `ray_order` `transitive` `twice`
+* [SurgeryTurnPattern](MandelbrotArea/SurgeryTurnPattern.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `Pattern.repeats` `Pattern.unit` `aligned` `pattern_compact` `shifted_pattern`
+* [SurgeryTurnPhase](MandelbrotArea/SurgeryTurnPhase.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `increment.eq_1` `step_pattern` `triangle_gap`
+* [SurgeryTurnRay](MandelbrotArea/SurgeryTurnRay.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `polar` `ray` `rayStep.eq_1`
+* [SurgeryTurnResponse](MandelbrotArea/SurgeryTurnResponse.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `mod_power` `response_strict`
+* [SurgeryTurnStrict](MandelbrotArea/SurgeryTurnStrict.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `functional` `strict`
+* [SurgeryTurnTotal](MandelbrotArea/SurgeryTurnTotal.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `column` `spent.eq_1` `total`
+* [SurgeryTurnUniform](MandelbrotArea/SurgeryTurnUniform.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `uniform_loss`
+* [SurgeryTurnValues](MandelbrotArea/SurgeryTurnValues.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `correct` `correction.eq_1` `correction_unit` `value_periodic`
+* [SurgeryTurnVariation](MandelbrotArea/SurgeryTurnVariation.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TurningGap.`** `geometric` `variation_strict`
 * [SurgeryTwiceCoverage](MandelbrotArea/SurgeryTwiceCoverage.lean) **`MandelbrotArea.Periods.Surgery.Twice.`** `coverage` `old`
 * [SurgeryTwiceDifference](MandelbrotArea/SurgeryTwiceDifference.lean) **`MandelbrotArea.Periods.Surgery.Twice.`** `difference`
 * [SurgeryTwiceEstimate](MandelbrotArea/SurgeryTwiceEstimate.lean) **`MandelbrotArea.Periods.Surgery.Twice.`** `estimate` `obstruction`

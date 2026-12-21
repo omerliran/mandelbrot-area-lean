@@ -20,6 +20,66 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## Strict cancellation on periodic rays
+
+For every infinitely renormalizable $c$ the
+[optimal error](#an-exact-sliding-window-test)
+[satisfies](MandelbrotArea/SurgeryTurnStrict.lean)
+$$
+ \boxed{0\le b(c)<1.}
+$$
+For each $q>0$ there is $0<R(c,q)<1$ such that for any level of
+period $q$, the [Fourier masses](#return-classes-and-the-first-moment)
+[satisfy](MandelbrotArea/SurgeryTurnVariation.lean)
+$b(c)\sum_{j<q}|A_j|\le R(c,q)$. For individual rotation
+responses the [gap is uniform over all periods](MandelbrotArea/SurgeryTurnResponse.lean).
+There is $R(c)<1$ such that
+$$
+ b(c)|M(t)|\le R(c) \qquad(t^q=1,\ q\text{ a level period}).
+$$
+Here a response means $M_t(1)$. There is no claimed gap independent
+of $c$, nor one independent of $q$ for the full variation.
+
+### A trajectory cannot follow periodic rays
+
+If $x$ is in the closed critical orbit, no sequence of unit
+directions $u_i$ of period $q$ can have
+$f^i(x)=u_i |f^i(x)|$ for all $i$.
+Indeed the radii then satisfy a [real recurrence](MandelbrotArea/SurgeryTurnRay.lean)
+$r_{i+1}=\operatorname{Re}(\bar u_{i+1}u_i^2)r_i^2+\operatorname{Re}(\bar u_{i+1}c)$.
+Each step is monotone in one direction on the nonnegative half-line.
+The $q$-step comparison of any two radii with the same starting label
+therefore preserves order or reverses it. After two periods
+[it preserves order](MandelbrotArea/SurgeryTurnMonotone.lean).
+The points $f^{2qn}(x)$ converge on their ray. Their
+[limit would be periodic](MandelbrotArea/SurgeryTurnNoRays.lean),
+contradicting the [postcritical partition](MandelbrotArea/PostcriticalPartition.lean).
+
+### Weighted loss
+
+Let $a_i$ be unit complex numbers and suppose only that the
+increments $u_i=\bar a_i a_{i+1}$ are $q$-periodic.
+For $G(z)=1+2|z|-|1+2z|$ equality $G(z)=0$ forces
+$z$ to be nonnegative real. By compactness, for some $m,\eta>0$
+[every run](MandelbrotArea/SurgeryTurnUniform.lean) of $m$ terms
+of $G(P_i\bar u_i)$ contains a value at least $\eta$, uniformly in
+the prescribed directions. Using $w_i=|d_i|\le4w_{i+1}$,
+[double counting](MandelbrotArea/SurgeryTurnTotal.lean), and
+$W_{n+m}/W_n\to1$, one obtains
+[for all sufficiently large horizons](MandelbrotArea/SurgeryTurnDensity.lean)
+$$
+ \sum_{i<n}w_{i+1} G(P_i\bar u_i)\ge \tau W_n,\qquad \tau=\tau(c,q)>0.
+$$
+The left side is [exactly](MandelbrotArea/SurgeryTurnIdentity.lean)
+$C_n(a)+C_n(Ta)-C_n(a+Ta)$.
+Thus the optimal invariant functional, when $b(c)>0$, gives
+$b(c)|L(a)|\le1-\tau/2$. Use $a=1$, the class phases correcting
+the $A_j$, or $a_i=t^i$ respectively. In the last case the
+increments are constant.
+
+This argument forces a strict improvement over the trivial error.
+It does not yet force $b(c)=0$ or give the coverage inequality.
+
 ## Sharp bounds from regular interval families
 
 Use the [optimal error](#an-exact-sliding-window-test) $b(c)$ for an
