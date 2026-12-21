@@ -5449,6 +5449,108 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Cancellation at strong visits
+
+Suppose $c$ satisfies `InfiniteReturns`. Let $f(z)=z^2+c$,
+$P_n=f^n(c)$, $D_n=(f^n)'(c)$ and $E_n=|D_{n+1}|$. Write
+$$
+ W_n=\sum_{l=0}^n 1/|D_l|,\qquad \sigma_n=\sum_{l=0}^n 1/D_l .
+$$
+Fix $B\ge1$. Put $r=|P_k|$ and suppose $k$ is shielded, meaning
+$r^2\le B|z-c|$ for every $z$ with $f^l(z)=0$ and $0\le l\le k$.
+Write $d_n$ for the distance to centers of period at most $n+1$.
+
+### Absolute motion and the complex sums
+
+Fix $T\ge1$, $\eta>0$, $A>1$. Take $i<j\le k$ with
+$|P_i|,|P_j|\le Tr$, $E_i\ge\eta$ and $|D_j|\ge A|D_i|$.
+If coverage fails, for every $\varepsilon>0$ and all sufficiently
+small $|P_i-P_j|/r$, [Lean proves](MandelbrotArea/RimReturnPlaneMassWeights.lean)
+$$
+ E_n|\sigma_n|\le\varepsilon M^2(1+\log M)W_k
+ \quad(n\le k,\ M\ge1,\ |P_n|\le Mr).
+$$
+The collision tolerance works for **all** $n,M$ at once. In
+particular the ratio $|\sigma_n|/W_k$ goes to zero at every
+bounded relative position where $E_n$ stays bounded below.
+
+For a [stronger form](MandelbrotArea/RimReturnPlaneMassSum.lean),
+choose $K\ge1$ before the collision tolerance. There are $L\ge K$
+and a single earlier record $h<k$, $Kr<|P_h|\le Lr$, such that
+the upper bound above can be replaced by
+$$
+ \varepsilon M^2\left(|\sigma_h|+(1+\log M)r^2/d_k\right).
+$$
+Here $L$ is also fixed before the collision. For the parameter velocity
+$V_n=P_n'/P_n$, [the same proof](MandelbrotArea/RimReturnPlaneMassAbsolute.lean)
+bounds $r^2|V_n|$ by this expression without $M^2$.
+The earlier [relative estimate](#parameter-motion-across-the-whole-orbit-segment)
+controlled $V_n-V_k$ and allowed a common velocity.
+
+### One large phase derivative among early records
+
+A record $h$ means $|P_h|\le|P_l|$ for $l\le h$.
+[Independent of coverage](MandelbrotArea/RimReturnPlaneMassLone.lean),
+for every $\alpha>0$ there is $C\ge1$ such that at most one
+record $h<k$ with $|P_h|>Cr$ can have
+$r^2|D_h|>\alpha|P_h|$.
+
+* If no root of $f^h$ lies within $2R$ of $c$, the estimate for
+  [near zeros](MandelbrotArea/RescaleAccurate.lean) gives
+  $|f^h|\ge |P_h|/64$ on $B(c,R)$. A derivative estimate for
+  its reciprocal gives [$R|D_h|\le256|P_h|$](MandelbrotArea/RimReturnPlaneMassDichotomy.lean).
+* Take $R$ a fixed large multiple of $r^2$. For a root $x$ at
+  depth $h$ within $2R$, put $s=|x-c|$. Shielding gives $s\ge r^2/B$.
+  When $C$ is large, [early clustering](MandelbrotArea/RimReturnPlaneSeparatorEarlyBranch.lean)
+  places all roots of depth through $h$ on this scale within
+  an arbitrarily small fraction of $s$ from $x$.
+  The circle of radius $s$ about $x$ then has a neighborhood on which
+  $|f^h|\ge |P_h|/256$. [Harnack and the maximum principle](MandelbrotArea/RimReturnPlaneMassRing.lean)
+  give $|f^h|\le C_0|P_h|$ inside, with $C_0$ absolute since the
+  circle contains $c$. At any earlier root $y$, $|f^h(y)|\ge |P_h|$.
+  Hence [Schwarz's lemma](MandelbrotArea/RimReturnPlaneMassEarlier.lean)
+  excludes such a $y$ near $x$. This gives
+  [clearance of every earlier depth](MandelbrotArea/RimReturnPlaneMassInsulation.lean)
+  on any prescribed fixed multiple of $r^2$.
+* Failure of coverage supplies [two records](MandelbrotArea/RimReturnPlaneMassMarker.lean)
+  in fixed bands above $Cr$. At least one has small phase slope.
+  Use $V_h=D_h\sigma_h/P_h$ there to bound the common velocity.
+  Separately, the [rate alternative](MandelbrotArea/RimReturnPlaneMassRecord.lean)
+  uses the same clearance to bound either $r^2|V_h|$ or
+  $r^2|V_h-L_h|$ relative to $W_k$, with $L_h=(D_hP_h)'/(D_hP_h)$.
+
+### A necessary gap before a nearby center
+
+Fix $J>0$. If coverage fails, [there exist](MandelbrotArea/RimReturnPlaneMassHole.lean)
+$\varepsilon>0$ and $C\ge1$ depending only on $c,B,J$.
+Choose the collision constants as above and test thresholds $M\ge1$,
+$\theta>0$. For sufficiently close expanding collisions, consider
+any $a$ with $P_n(a)=0$, $n\le k$ and $W_k|a-c|\le Jr^2$.
+There must be $h<l\le n$ such that
+$$
+ |P_h|\le2Cr,\quad |P_m|>Cr\ (m<h),\quad
+ W_l>W_h+\varepsilon W_k,\quad |\sigma_l|>\varepsilon W_k.
+$$
+Every $m\le k$ with $|P_m|\le Mr$ and $E_m\ge\theta$ satisfies
+$|W_l-W_m|>\varepsilon W_k$. The same $h$ works for every such center.
+The proof combines [localization](MandelbrotArea/SurgeryRootFloorLocalized.lean)
+and [delay](MandelbrotArea/RimReturnPlaneMassDelay.lean) with cancellation
+at a separated first entry and $|\sigma_l-\sigma_m|\le|W_l-W_m|$.
+
+Consequently [either test](MandelbrotArea/RimReturnPlaneMassCoverage.lean)
+suffices for coverage. One needs arbitrarily close expanding collisions
+and a center as above with a single fixed $J$.
+
+1. For every $\varepsilon>0$ one can arrange that every $W_l$ up to
+   $n$ above $\varepsilon W_k$ lies within $\varepsilon W_k$ of a
+   tested $W_m$. The fixed visit and collision bounds may depend on
+   $\varepsilon$.
+2. For every $C\ge1$ one can instead arrange $|P_m|>Cr$ for all $m<n$.
+   The fixed collision bounds may depend on $C$.
+
+Neither the required collisions nor the center and gap conditions
+have been established for every infinitely renormalizable parameter.
+
 ## Precritical encounters and sums over all depths
 
 Write $f(z)=z^2+c$, $\Lambda_i(z)=|(f^i)'(z)|$, $P_i=f^i(c)$

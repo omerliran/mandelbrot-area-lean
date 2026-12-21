@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Cancellation at strong visits](Surgery.md#cancellation-at-strong-visits). At an expanding collision, failure of coverage forces the complex reciprocal sum at every strong visit to be small relative to the absolute sum. Lean also proves that all nearby centers must follow a gap of fixed relative size in the cumulative masses at strong visits. The existence of suitable collisions and the exclusion of these gaps remain open.
+
 [Area error for high satellite orders](RadialSum.md#area-error-for-high-satellite-orders). For every fixed parent $U$, the sum over direct children of order $q\ge Q$ of the absolute errors in the reciprocal model is $O_U(Q^{-2})$. The weighted squared coefficient error is $O_U(Q^{-3})$. Both Lean estimates cover all Taylor orders at once.
 
 [A multiplier disk for every direct satellite](RadialSum.md#a-multiplier-disk-for-every-direct-satellite). For an old cycle of period $m$ over a child of relative order $q$, Lean proves $q|G(z)-G(1)|^2\le Cm\log|R(z)|$ on the full open child disk. Here $G$ is a logarithm of the old multiplier $R$. This gives a uniform $O_m(1/q)$ collar for the reciprocal multiplier.
