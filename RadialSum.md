@@ -18,6 +18,66 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Taylor errors at satellite contacts
+
+Let $U$ be an attracting component of period $m$, $w$ a primitive
+root of order $q>1$, and $V$ its direct child at $w$. Write $g_V$
+for the inverse multiplier chart and $a_j=[z^j]g_V$. The error at
+the point of attachment after cutoff $n$ is
+$$
+ D_{V,n}=\sum_{j=0}^n a_j-g_V(1).
+$$
+Lean proves [simultaneous summability](MandelbrotArea/RadialSumContactSmall.lean)
+over **every** child of $U$ and **every** cutoff,
+$$
+ \sum_w\sum_{n\ge0}|D_{V,n}|^2<\infty.
+$$
+For $q$ sufficiently large the [individual estimate](MandelbrotArea/RadialSumContactTail.lean)
+is $\sum_n|D_{V,n}|^2\le 2M^2 C m/q^3$, with $M$ a derivative bound
+on a fixed collar of $U$ and $C$ the packing constant below.
+
+Write $H$ for the old cycle's logarithmic displacement in child
+coordinates, normalized by $H(1)=0$, and $S_n(h)=\sum_{j=0}^n[z^j]h$.
+For every $q>1$ and $s>0$ the [bounds](MandelbrotArea/RadialSumContactAll.lean) are
+$$
+ \sum_{n\ge0}|S_n(H)|^2\le\frac{Cm}{2q^3},\qquad
+ \sum_{n\ge0}\left|S_n\!\left(\frac H{s+H}\right)\right|^2
+ \le\frac1{2sq^2}.
+$$
+The first bound sums over all turns to
+$\frac{Cm}{2}\frac{\zeta(2)-\zeta(3)}{\zeta(3)}$.
+The second is independent of the parent period.
+
+### A boundary derivative estimate
+
+Suppose $f,g$ are analytic on the open unit disk, $|g|^2\le\operatorname{Re}f$
+there, $f$ extends analytically to $1$ and $f(1)=0$. Then
+[Lean proves](MandelbrotArea/RadialSumContactEndpoint.lean)
+$$
+ \sum_{n\ge0}|S_n(g)|^2\le-\tfrac12\operatorname{Re} f'(1).
+$$
+For $0\le u<1$ apply the [Poisson formula](MandelbrotArea/RadialSumContactPoisson.lean)
+on $|z|=r<1$ at $ur^2$. The kernel is $(1-u^2r^2)/|1-uz|^2$.
+Hence for any finite set of indices $I$ the circle mean square gives
+$$
+ (1-u^2r^2)\sum_{n\in I}\left|[z^n]\frac{g(z)}{1-uz}\right|^2r^{2n}
+   \le\operatorname{Re} f(ur^2).
+$$
+First [send $r$ to one](MandelbrotArea/RadialSumContactCost.lean).
+Divide by $1-u^2$ and then [remove the discount](MandelbrotArea/RadialSumContactShift.lean)
+as $u$ tends to one. Only the finite sums are passed to the limit.
+
+For the logarithm use the [packing inequality](MandelbrotArea/RadialSumContactDisk.lean)
+and $H'(1)=-1/q^2$. For the detector take $f=g=H/(s+H)$.
+For the chart, analytic continuation gives
+[$|g_V(z)-g_V(1)|\le2M|H(z)|$](MandelbrotArea/RadialSumContactChart.lean)
+above the parent cutoff. The finitely many lower orders use the
+individual chart collars.
+
+This controls all errors at one point. The area $\pi\sum_j j|a_j|^2$
+involves a different quadratic form. Its sum over all components
+still needs a finite evaluation.
+
 ## Excursions independent of the parent period
 
 For each primitive root $w$ of order $q>1$, choose **any** attracting

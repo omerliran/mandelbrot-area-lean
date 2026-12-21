@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumContactPole
+import MandelbrotArea.RadialSumContactPoisson
+import MandelbrotArea.RadialSumContactCost
+import MandelbrotArea.RadialSumContactShift
+import MandelbrotArea.RadialSumContactEndpoint
+import MandelbrotArea.RadialSumContactDisk
+import MandelbrotArea.RadialSumContactAll
+import MandelbrotArea.RadialSumContactChart
+import MandelbrotArea.RadialSumContactTail
+import MandelbrotArea.RadialSumContactSmall
 import MandelbrotArea.RadialSumHeightCut
 import MandelbrotArea.RadialSumHeightIntegral
 import MandelbrotArea.RadialSumHeightOrigin
@@ -1021,6 +1031,37 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.pole_ne
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.analytic_primitive
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.pole_kernel
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.sample
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.poisson
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.weight_integrable
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.mean_le
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.inside
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.fixed
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.step
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.first
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.continuous_discount
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.undiscount
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.boundary_quotient
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.finite
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.total
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.log_disk
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.log_total
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.transfer
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.logarithm
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.gate_square
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.detector_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.log_change
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.log_motion
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.motion
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.remainder_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.remainders
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.log_family
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.elementary
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.each
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.family
 #check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.denom
 #check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.scale
 #check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.unit
@@ -4836,6 +4877,37 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.pole_ne
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.analytic_primitive
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.pole_kernel
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.sample
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.poisson
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.weight_integrable
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.mean_le
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.inside
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.fixed
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.step
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.first
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.continuous_discount
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.undiscount
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.boundary_quotient
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.finite
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.total
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.log_disk
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.log_total
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.transfer
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.logarithm
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.gate_square
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.detector_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.log_change
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.log_motion
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.motion
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.remainder_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.remainders
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.log_family
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.elementary
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.each
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.Prefix.family
 #print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.denom
 #print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.scale
 #print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.unit
