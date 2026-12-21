@@ -5449,6 +5449,66 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Isolation from a large logarithmic derivative
+
+Use the notation below. Assume `InfiniteReturns c`.
+At any $B$-shielded time $k$ let $K$ satisfy
+$$
+ \max_{h\le k}|\sigma_h|\le K,\qquad
+ r^2\sum_{h\le k}|V_h|\le K.
+$$
+A peak at $l\le k$ means
+$|P_l|\le Mr$ and $r^2|V_l|\ge\varepsilon(1+\log M)K$,
+where $M\ge1$, $\varepsilon>0$. Here $r=|P_k|$,
+$V_l=P_l'(c)/P_l$ and $\sigma_l=\sum_{h\le l}1/D_h$.
+
+**No expansion assumption is required.** If coverage fails, for
+fixed $B,M,\varepsilon$ there is a $\delta>0$ such that at each peak
+$$
+ |P_j-P_l|>\delta r \quad (j\le k,\ j\ne l).
+$$
+For each $n\le l$, $f_c^n$ has an [inverse branch](MandelbrotArea/RimReturnPlaneCouplingInverse.lean)
+on $B(P_l,\delta r)$ taking $P_l$ to $P_{l-n}$.
+Thus either a second label arbitrarily close in these units or a
+missing inverse at arbitrarily small relative radii proves coverage.
+The second label needs no derivative bound and can occur after the peak.
+
+For fixed $T\ge1,\beta>0$, the [same isolation](MandelbrotArea/RimReturnPlaneCouplingIsland.lean)
+holds at all $i\le l$ with $|P_i|\le Tr$ and $|D_{i+1}|\ge\beta$,
+using a smaller $\delta$ if needed. This version allows $M$ to vary.
+
+### Transport of the phase-sensitive sums
+
+Assume failure of coverage. If $i\le j\le k$,
+$|P_i|,|P_j|\le Tr$, $|D_{j+1}|\ge\beta$ and $|P_i-P_j|\le\delta r$,
+then for any $\alpha>0$ and sufficiently small $\delta$,
+[Lean proves](MandelbrotArea/RimReturnPlaneCouplingTransfer.lean)
+$$
+  |D_{i+1}\sigma_{h+i}-D_{j+1}\sigma_{h+j}|\le\alpha K
+  \quad(0\le h\le k-j).
+$$
+
+* [The initial discrepancy](MandelbrotArea/RimReturnPlaneCouplingBase.lean)
+  is small since $P_{i+1}'=2P_i^2 V_i+1$, nearby velocities differ
+  little in units of $1/d_k$, and $K d_k$ bounds a fixed multiple of
+  $r^2$ from above.
+* Normalize the difference of the derivatives at later times by
+  $D_{i+1}/D_{i+1+m}$. The [exact step](MandelbrotArea/RimReturnPlaneCouplingStep.lean)
+  for this normalized difference adds a term bounded by a small
+  multiple of $r^2 |D_{j+1}| |V_{j+1+m}|$. This follows from lifting
+  the pair into a common univalent disk. Sum the errors and use
+  distortion of the derivative ratio at the endpoint.
+* A large signed sum at or after $j$ now gives a derivative floor
+  for all earlier neighbors of $j$, hence a [local count](MandelbrotArea/RimReturnPlaneCouplingCount.lean).
+  This [forces expansion](MandelbrotArea/RimReturnPlaneCouplingGrowth.lean)
+  at close pairs starting at a strong visit with a substantial
+  subsequent sum. The preceding velocity estimate then
+  [excludes concentration](MandelbrotArea/RimReturnPlaneCouplingThin.lean).
+
+The estimates allow a peak with no neighbors, and allow all individual
+velocities to be small at this normalization. Neither case gives
+unconditional coverage yet.
+
 ## Center distance and logarithmic parameter derivatives
 
 Let $c$ satisfy `InfiniteReturns`, $P_i(a)=f_a^i(a)$, $P_i=P_i(c)$,
