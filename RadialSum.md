@@ -18,6 +18,85 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## A multiplier disk for every direct satellite
+
+Let $U$ have period $m$ and let $V$ be its direct child at a primitive
+root $w$ of order $q>1$. In the open multiplier disk of $V$ let $R$ be
+the multiplier of the old cycle. There is a logarithm $G$ of $R$
+analytic on the open disk and at $1$, with $G(1)=\log w$.
+Lean proves [the disk inequality](MandelbrotArea/RadialSumPackingMultiplier.lean)
+$$
+ q |G(z)-G(1)|^2 \le C m \log|R(z)| \qquad (|z|<1),
+ \qquad C=512\cdot384^2\cdot16\cdot 2/\log 2 .
+$$
+This is a version of the Pommerenke, Levin and Yoccoz multiplier
+inequality. For background see
+[Hubbard's account](https://pi.math.cornell.edu/~hubbard/Yoccoz.pdf).
+The constant here is large. The proof uses disjoint disks and an
+average over potential levels.
+
+Put $D_m=2Cm$. For the reciprocal $Y=1/R$, Lean obtains
+[the following bounds](MandelbrotArea/RadialSumPackingCollar.lean)
+on the full open disk,
+$$
+ q|1-wY|\le D_m,\qquad
+ q(1-|Y|)\le D_m,\qquad
+ q|R-w|\le 2D_m\quad\text{if } q\ge 2D_m .
+$$
+In particular there is no restriction to a compact subdisk as $q$
+increases.
+
+### Proof of the multiplier estimate
+
+Use the [cycle of landing rays](MandelbrotArea/RadialSumAccessCycle.lean)
+from the next section. Write $h$ for its length, $p$ for the landing
+point, and $P=256m$. On each ray sample at times $t_i=2^{-i/256}$.
+The return map shifts the level by $P$ and sends each angle to the
+next one. At sufficiently late levels the disks of radius $t_i/8192$
+about the external coordinates are
+[pairwise disjoint](MandelbrotArea/RadialSumPackingSeparate.lean).
+The threshold can depend on the cycle.
+
+Write $X_i$ for a sample point in the dynamical plane. Koebe's theorem
+produces disjoint disks centered at the $X_i$ of radii $\rho_i$.
+For each step along a single ray [Lean bounds](MandelbrotArea/RadialSumPackingJump.lean)
+$$
+ \left|-\log\frac{X_{i+1}-p}{X_i-p}\right|
+ \le 384\frac{\rho_i}{|X_i-p|}.
+$$
+In each dyadic annulus of distances from $p$, the sum of the squares
+of these relative radii is at most $16$. The
+[secants of the return map](MandelbrotArea/RadialSumPackingState.lean)
+converge to $R$, so their moduli are eventually at most $|R|^2$.
+This controls the number of annuli needed for any consecutive run
+of levels.
+
+Let $S_n$ sum the logarithmic steps over all $h$ rays and the levels
+$nP\le i<(n+1)P$. Cauchy–Schwarz and
+[the area bound](MandelbrotArea/RadialSumPackingRate.lean) give
+$$
+ \sum_{n=N}^{N+K-1}|S_n(z)|^2
+ \le B_{N,z}+K\,(C/2)mh\log|R(z)|
+$$
+for all large enough $N$ and all $K$. The constant $B_{N,z}$
+is independent of $K$.
+[Telescope the product](MandelbrotArea/RadialSumPackingTelescope.lean)
+to get $\exp S_n\to R^h$ locally uniformly. As $z\to1$ the linear
+coefficient on the right vanishes. Applying the estimate to
+$\min(1,|\exp S_n-1|/2)^2\le |S_n|^2$ shows that
+[$w^h=1$](MandelbrotArea/RadialSumPackingAttachment.lean), hence $q\mid h$.
+
+The ambiguity of a logarithm cancels in differences on a connected
+region. In particular
+[$S_n(z)-S_n(y)\to h(G(z)-G(y))$](MandelbrotArea/RadialSumPackingPair.lean).
+Apply the average bound at both parameters, then let $y\to1$.
+This gives the displayed inequality with $h$ in place of $q$ and
+thus also with $q$.
+
+This supplies the multiplier input to an estimate of the area error
+summed over all Taylor orders. The signed correction and the
+unweighted sum of the scaled radial limits remain unevaluated.
+
 ## Periodic external rays over a satellite component
 
 For $f_c(z)=z^2+c$, take any $c\in M$ and any repelling point $p$

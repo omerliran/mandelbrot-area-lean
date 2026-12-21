@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 31,638 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,536 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 31,751 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,565 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -2522,6 +2522,35 @@ These 31,638 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumOffsetSupport](MandelbrotArea/RadialSumOffsetSupport.lean) **`MandelbrotArea.Periods.RadialSum.TracePair.Offset.Limited.`** `mono` `mul` `one` `pow` `row` `scale` `sub` `sum` `zero`
 * [RadialSumOffsetSwitch](MandelbrotArea/RadialSumOffsetSwitch.lean) **`MandelbrotArea.Periods.RadialSum.TracePair.Offset.`** `base_row` `dual_equation` `invertible` `quotient.eq_1` `quotient.eq_def` `quotient_eq` `rowSeries.eq_1` `scaled_eq` `switch` `table_nonzero`
 * [RadialSumOrientation](MandelbrotArea/RadialSumOrientation.lean) **`MandelbrotArea.Periods.RadialSum.`** `enters` `inside` `interior` `unique` `velocity.eq_1`
+* [RadialSumPackingArea](MandelbrotArea/RadialSumPackingArea.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `area` `shell`
+* [RadialSumPackingAttachment](MandelbrotArea/RadialSumPackingAttachment.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `edge` `edge_filter` `rotation`
+* [RadialSumPackingAverage](MandelbrotArea/RadialSumPackingAverage.lean) **`MandelbrotArea.Periods.Renorm.Packing.Average.`** `add` `floor` `limit` `mono` `scale`
+* [RadialSumPackingBlock](MandelbrotArea/RadialSumPackingBlock.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `block_disjoint` `total_bound`
+* [RadialSumPackingCap](MandelbrotArea/RadialSumPackingCap.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `cap_pos` `lift_distance` `relative_disk` `relative_exp`
+* [RadialSumPackingCollar](MandelbrotArea/RadialSumPackingCollar.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `absolute_disk` `reciprocal_disk` `reciprocal_floor`
+* [RadialSumPackingContinuity](MandelbrotArea/RadialSumPackingContinuity.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `jump_cont` `log_unique` `remainder_cont`
+* [RadialSumPackingDynamics](MandelbrotArea/RadialSumPackingDynamics.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `X_limit` `X_ne` `dynamics` `dynamics_diff` `dynamics_dist`
+* [RadialSumPackingEnergy](MandelbrotArea/RadialSumPackingEnergy.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `energy` `relative`
+* [RadialSumPackingError](MandelbrotArea/RadialSumPackingError.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `joint_error` `joint_product`
+* [RadialSumPackingFloor](MandelbrotArea/RadialSumPackingFloor.lean) **`MandelbrotArea.Periods.Renorm.Packing.State.`** `base` `distance_floor` `rotate`
+* [RadialSumPackingGrid](MandelbrotArea/RadialSumPackingGrid.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `expand_time` `ratio_half` `ratio_lower` `ratio_pos` `ratio_small` `ratio_upper` `time_limit`
+* [RadialSumPackingHeights](MandelbrotArea/RadialSumPackingHeights.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `amplitude` `exp_increment` `exp_range` `node.eq_1` `node_step`
+* [RadialSumPackingJoint](MandelbrotArea/RadialSumPackingJoint.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `joint_limit` `joint_secant`
+* [RadialSumPackingJump](MandelbrotArea/RadialSumPackingJump.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `change.eq_1` `change_ne` `change_near` `jump.eq_1` `jump_bound` `path_ne` `slit`
+* [RadialSumPackingKoebe](MandelbrotArea/RadialSumPackingKoebe.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `contained` `far` `radius_pos` `shift`
+* [RadialSumPackingLift](MandelbrotArea/RadialSumPackingLift.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `local_choice` `log_differences`
+* [RadialSumPackingMultiplier](MandelbrotArea/RadialSumPackingMultiplier.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `constant_pos` `multiplier_disk`
+* [RadialSumPackingPads](MandelbrotArea/RadialSumPackingPads.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `angular_separation` `pad_room` `radial_separation` `room`
+* [RadialSumPackingPair](MandelbrotArea/RadialSumPackingPair.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `norm_square_difference` `pair` `total_difference`
+* [RadialSumPackingRadial](MandelbrotArea/RadialSumPackingRadial.lean) **`MandelbrotArea.Periods.Renorm.Packing.State.`** `angle_test` `exp_limit` `radial` `real_limit`
+* [RadialSumPackingRate](MandelbrotArea/RadialSumPackingRate.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `State.average_total` `State.average_work` `growth_rate` `rate_pos`
+* [RadialSumPackingRectangle](MandelbrotArea/RadialSumPackingRectangle.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `block_energy`
+* [RadialSumPackingRows](MandelbrotArea/RadialSumPackingRows.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `index_ends` `index_le` `index_limit` `index_next` `index_strict` `pointAt_ne` `row.eq_1` `row_mem` `width_pos`
+* [RadialSumPackingSeparate](MandelbrotArea/RadialSumPackingSeparate.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `Clear.mono` `Clear.small` `Clear.wide` `clear_late` `separated`
+* [RadialSumPackingShells](MandelbrotArea/RadialSumPackingShells.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `shells`
+* [RadialSumPackingState](MandelbrotArea/RadialSumPackingState.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `State.bounds` `State.dist_pos` `State.filled` `State.fixed` `State.limit` `State.mem` `State.positive` `State.repelling` `State.scale_pos` `State.secant_limit` `State.toAngles` `state_at`
+* [RadialSumPackingTelescope](MandelbrotArea/RadialSumPackingTelescope.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `State.cycle_product` `State.exp_term` `State.product` `State.telescope` `total.eq_1`
+* [RadialSumPackingTiles](MandelbrotArea/RadialSumPackingTiles.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `disjoint` `disjoint_tiles`
 * [RadialSumPairAverages](MandelbrotArea/RadialSumPairAverages.lean) **`MandelbrotArea.Periods.RadialSum.TracePair.Means.`** `above` `chartPower.eq_1` `midpoint` `residue_zero` `row_eq` `sum_zero`
 * [RadialSumPairBinomial](MandelbrotArea/RadialSumPairBinomial.lean) **`MandelbrotArea.Periods.RadialSum.TracePair.`** `average.eq_1` `average_mono` `average_one` `count.eq_1` `count_pos` `count_step` `joint.eq_1` `joint.eq_2` `joint.eq_def` `joint_eq` `joint_nonneg` `local_eq` `local_nonneg` `local_zero` `one_step` `powers_sum` `scaled_sums` `width.eq_1` `width_pos`
 * [RadialSumPairComplete](MandelbrotArea/RadialSumPairComplete.lean) **`MandelbrotArea.Periods.RadialSum.TracePair.Means.`** `average_le` `capped_bound` `capped_limit` `full_bound` `full_limit` `global_bound` `growth_rate` `period_error`

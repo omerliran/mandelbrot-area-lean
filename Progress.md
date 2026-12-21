@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[A multiplier disk for every direct satellite](RadialSum.md#a-multiplier-disk-for-every-direct-satellite). For an old cycle of period $m$ over a child of relative order $q$, Lean proves $q|G(z)-G(1)|^2\le Cm\log|R(z)|$ on the full open child disk. Here $G$ is a logarithm of the old multiplier $R$. This gives a uniform $O_m(1/q)$ collar for the reciprocal multiplier.
+
 [Periodic external rays over a satellite component](RadialSum.md#periodic-external-rays-over-a-satellite-component). Lean proves that every repelling periodic point for $c\in M$ is the landing point of a periodic ray. For a direct satellite, a fixed cycle of distinct rays lands at the marked old point throughout the child disk. The convergence is uniform on compact subdisks.
 
 [Precritical encounters and sums over all depths](Surgery.md#precritical-encounters-and-sums-over-all-depths). Near a preimage of zero with clearance $R$ and landing derivative of magnitude $L$, Lean gives inverse disks at scale $R/L$. The sum of $L^{-2}$ over all such preimages within $TR$ is at most $CT^2$. All sufficiently close encounters in one excursion predict the same time of first entry. The step to parameter coverage remains open.

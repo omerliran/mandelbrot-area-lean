@@ -12,6 +12,35 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumPackingGrid
+import MandelbrotArea.RadialSumPackingHeights
+import MandelbrotArea.RadialSumPackingPads
+import MandelbrotArea.RadialSumPackingSeparate
+import MandelbrotArea.RadialSumPackingKoebe
+import MandelbrotArea.RadialSumPackingTiles
+import MandelbrotArea.RadialSumPackingJump
+import MandelbrotArea.RadialSumPackingArea
+import MandelbrotArea.RadialSumPackingShells
+import MandelbrotArea.RadialSumPackingEnergy
+import MandelbrotArea.RadialSumPackingRows
+import MandelbrotArea.RadialSumPackingDynamics
+import MandelbrotArea.RadialSumPackingState
+import MandelbrotArea.RadialSumPackingFloor
+import MandelbrotArea.RadialSumPackingBlock
+import MandelbrotArea.RadialSumPackingRectangle
+import MandelbrotArea.RadialSumPackingAverage
+import MandelbrotArea.RadialSumPackingRate
+import MandelbrotArea.RadialSumPackingTelescope
+import MandelbrotArea.RadialSumPackingRadial
+import MandelbrotArea.RadialSumPackingJoint
+import MandelbrotArea.RadialSumPackingError
+import MandelbrotArea.RadialSumPackingContinuity
+import MandelbrotArea.RadialSumPackingLift
+import MandelbrotArea.RadialSumPackingPair
+import MandelbrotArea.RadialSumPackingAttachment
+import MandelbrotArea.RadialSumPackingMultiplier
+import MandelbrotArea.RadialSumPackingCap
+import MandelbrotArea.RadialSumPackingCollar
 import MandelbrotArea.RadialSumAccessComponent
 import MandelbrotArea.RadialSumAccessLifts
 import MandelbrotArea.RadialSumAccessCommon
@@ -903,6 +932,106 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Packing.ratio_pos
+#check Periods.Renorm.Packing.ratio_half
+#check Periods.Renorm.Packing.ratio_lower
+#check Periods.Renorm.Packing.ratio_upper
+#check Periods.Renorm.Packing.ratio_small
+#check Periods.Renorm.Packing.time_limit
+#check Periods.Renorm.Packing.expand_time
+#check Periods.Renorm.Packing.amplitude
+#check Periods.Renorm.Packing.exp_range
+#check Periods.Renorm.Packing.exp_increment
+#check Periods.Renorm.Packing.node_step
+#check Periods.Renorm.Packing.room
+#check Periods.Renorm.Packing.pad_room
+#check Periods.Renorm.Packing.radial_separation
+#check Periods.Renorm.Packing.angular_separation
+#check Periods.Renorm.Packing.clear_late
+#check Periods.Renorm.Packing.Clear.mono
+#check Periods.Renorm.Packing.separated
+#check Periods.Renorm.Packing.radius_pos
+#check Periods.Renorm.Packing.contained
+#check Periods.Renorm.Packing.far
+#check Periods.Renorm.Packing.shift
+#check Periods.Renorm.Packing.disjoint
+#check Periods.Renorm.Packing.disjoint_tiles
+#check Periods.Renorm.Packing.path_ne
+#check Periods.Renorm.Packing.change_ne
+#check Periods.Renorm.Packing.change_near
+#check Periods.Renorm.Packing.slit
+#check Periods.Renorm.Packing.jump_bound
+#check Periods.Renorm.Packing.area
+#check Periods.Renorm.Packing.shell
+#check Periods.Renorm.Packing.shells
+#check Periods.Renorm.Packing.relative
+#check Periods.Renorm.Packing.energy
+#check Periods.Renorm.Packing.width_pos
+#check Periods.Renorm.Packing.index_le
+#check Periods.Renorm.Packing.index_next
+#check Periods.Renorm.Packing.index_ends
+#check Periods.Renorm.Packing.index_strict
+#check Periods.Renorm.Packing.row_mem
+#check Periods.Renorm.Packing.pointAt_ne
+#check Periods.Renorm.Packing.index_limit
+#check Periods.Renorm.Packing.dynamics
+#check Periods.Renorm.Packing.dynamics_diff
+#check Periods.Renorm.Packing.dynamics_dist
+#check Periods.Renorm.Packing.X_ne
+#check Periods.Renorm.Packing.X_limit
+#check Periods.Renorm.Packing.state_at
+#check Periods.Renorm.Packing.State.filled
+#check Periods.Renorm.Packing.State.scale_pos
+#check Periods.Renorm.Packing.State.dist_pos
+#check Periods.Renorm.Packing.State.secant_limit
+#check Periods.Renorm.Packing.State.bounds
+#check Periods.Renorm.Packing.State.rotate
+#check Periods.Renorm.Packing.State.base
+#check Periods.Renorm.Packing.State.distance_floor
+#check Periods.Renorm.Packing.total_bound
+#check Periods.Renorm.Packing.block_disjoint
+#check Periods.Renorm.Packing.block_energy
+#check Periods.Renorm.Packing.Average.add
+#check Periods.Renorm.Packing.Average.scale
+#check Periods.Renorm.Packing.Average.mono
+#check Periods.Renorm.Packing.Average.floor
+#check Periods.Renorm.Packing.Average.limit
+#check Periods.Renorm.Packing.rate_pos
+#check Periods.Renorm.Packing.growth_rate
+#check Periods.Renorm.Packing.State.average_work
+#check Periods.Renorm.Packing.State.average_total
+#check Periods.Renorm.Packing.State.exp_term
+#check Periods.Renorm.Packing.State.telescope
+#check Periods.Renorm.Packing.State.cycle_product
+#check Periods.Renorm.Packing.State.product
+#check Periods.Renorm.Packing.State.exp_limit
+#check Periods.Renorm.Packing.State.real_limit
+#check Periods.Renorm.Packing.State.radial
+#check Periods.Renorm.Packing.State.angle_test
+#check Periods.Renorm.Packing.joint_limit
+#check Periods.Renorm.Packing.joint_secant
+#check Periods.Renorm.Packing.joint_product
+#check Periods.Renorm.Packing.joint_error
+#check Periods.Renorm.Packing.jump_cont
+#check Periods.Renorm.Packing.remainder_cont
+#check Periods.Renorm.Packing.log_unique
+#check Periods.Renorm.Packing.local_choice
+#check Periods.Renorm.Packing.log_differences
+#check Periods.Renorm.Packing.total_difference
+#check Periods.Renorm.Packing.norm_square_difference
+#check Periods.Renorm.Packing.pair
+#check Periods.Renorm.Packing.edge_filter
+#check Periods.Renorm.Packing.rotation
+#check Periods.Renorm.Packing.edge
+#check Periods.Renorm.Packing.constant_pos
+#check Periods.Renorm.Packing.multiplier_disk
+#check Periods.Renorm.Packing.lift_distance
+#check Periods.Renorm.Packing.relative_exp
+#check Periods.Renorm.Packing.cap_pos
+#check Periods.Renorm.Packing.relative_disk
+#check Periods.Renorm.Packing.absolute_disk
+#check Periods.Renorm.Packing.reciprocal_disk
+#check Periods.Renorm.Packing.reciprocal_floor
 #check Periods.Renorm.Access.connected_access
 #check Periods.Renorm.Access.fixed_power
 #check Periods.Renorm.Access.power_unique
@@ -4453,6 +4582,106 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Packing.ratio_pos
+#print axioms Periods.Renorm.Packing.ratio_half
+#print axioms Periods.Renorm.Packing.ratio_lower
+#print axioms Periods.Renorm.Packing.ratio_upper
+#print axioms Periods.Renorm.Packing.ratio_small
+#print axioms Periods.Renorm.Packing.time_limit
+#print axioms Periods.Renorm.Packing.expand_time
+#print axioms Periods.Renorm.Packing.amplitude
+#print axioms Periods.Renorm.Packing.exp_range
+#print axioms Periods.Renorm.Packing.exp_increment
+#print axioms Periods.Renorm.Packing.node_step
+#print axioms Periods.Renorm.Packing.room
+#print axioms Periods.Renorm.Packing.pad_room
+#print axioms Periods.Renorm.Packing.radial_separation
+#print axioms Periods.Renorm.Packing.angular_separation
+#print axioms Periods.Renorm.Packing.clear_late
+#print axioms Periods.Renorm.Packing.Clear.mono
+#print axioms Periods.Renorm.Packing.separated
+#print axioms Periods.Renorm.Packing.radius_pos
+#print axioms Periods.Renorm.Packing.contained
+#print axioms Periods.Renorm.Packing.far
+#print axioms Periods.Renorm.Packing.shift
+#print axioms Periods.Renorm.Packing.disjoint
+#print axioms Periods.Renorm.Packing.disjoint_tiles
+#print axioms Periods.Renorm.Packing.path_ne
+#print axioms Periods.Renorm.Packing.change_ne
+#print axioms Periods.Renorm.Packing.change_near
+#print axioms Periods.Renorm.Packing.slit
+#print axioms Periods.Renorm.Packing.jump_bound
+#print axioms Periods.Renorm.Packing.area
+#print axioms Periods.Renorm.Packing.shell
+#print axioms Periods.Renorm.Packing.shells
+#print axioms Periods.Renorm.Packing.relative
+#print axioms Periods.Renorm.Packing.energy
+#print axioms Periods.Renorm.Packing.width_pos
+#print axioms Periods.Renorm.Packing.index_le
+#print axioms Periods.Renorm.Packing.index_next
+#print axioms Periods.Renorm.Packing.index_ends
+#print axioms Periods.Renorm.Packing.index_strict
+#print axioms Periods.Renorm.Packing.row_mem
+#print axioms Periods.Renorm.Packing.pointAt_ne
+#print axioms Periods.Renorm.Packing.index_limit
+#print axioms Periods.Renorm.Packing.dynamics
+#print axioms Periods.Renorm.Packing.dynamics_diff
+#print axioms Periods.Renorm.Packing.dynamics_dist
+#print axioms Periods.Renorm.Packing.X_ne
+#print axioms Periods.Renorm.Packing.X_limit
+#print axioms Periods.Renorm.Packing.state_at
+#print axioms Periods.Renorm.Packing.State.filled
+#print axioms Periods.Renorm.Packing.State.scale_pos
+#print axioms Periods.Renorm.Packing.State.dist_pos
+#print axioms Periods.Renorm.Packing.State.secant_limit
+#print axioms Periods.Renorm.Packing.State.bounds
+#print axioms Periods.Renorm.Packing.State.rotate
+#print axioms Periods.Renorm.Packing.State.base
+#print axioms Periods.Renorm.Packing.State.distance_floor
+#print axioms Periods.Renorm.Packing.total_bound
+#print axioms Periods.Renorm.Packing.block_disjoint
+#print axioms Periods.Renorm.Packing.block_energy
+#print axioms Periods.Renorm.Packing.Average.add
+#print axioms Periods.Renorm.Packing.Average.scale
+#print axioms Periods.Renorm.Packing.Average.mono
+#print axioms Periods.Renorm.Packing.Average.floor
+#print axioms Periods.Renorm.Packing.Average.limit
+#print axioms Periods.Renorm.Packing.rate_pos
+#print axioms Periods.Renorm.Packing.growth_rate
+#print axioms Periods.Renorm.Packing.State.average_work
+#print axioms Periods.Renorm.Packing.State.average_total
+#print axioms Periods.Renorm.Packing.State.exp_term
+#print axioms Periods.Renorm.Packing.State.telescope
+#print axioms Periods.Renorm.Packing.State.cycle_product
+#print axioms Periods.Renorm.Packing.State.product
+#print axioms Periods.Renorm.Packing.State.exp_limit
+#print axioms Periods.Renorm.Packing.State.real_limit
+#print axioms Periods.Renorm.Packing.State.radial
+#print axioms Periods.Renorm.Packing.State.angle_test
+#print axioms Periods.Renorm.Packing.joint_limit
+#print axioms Periods.Renorm.Packing.joint_secant
+#print axioms Periods.Renorm.Packing.joint_product
+#print axioms Periods.Renorm.Packing.joint_error
+#print axioms Periods.Renorm.Packing.jump_cont
+#print axioms Periods.Renorm.Packing.remainder_cont
+#print axioms Periods.Renorm.Packing.log_unique
+#print axioms Periods.Renorm.Packing.local_choice
+#print axioms Periods.Renorm.Packing.log_differences
+#print axioms Periods.Renorm.Packing.total_difference
+#print axioms Periods.Renorm.Packing.norm_square_difference
+#print axioms Periods.Renorm.Packing.pair
+#print axioms Periods.Renorm.Packing.edge_filter
+#print axioms Periods.Renorm.Packing.rotation
+#print axioms Periods.Renorm.Packing.edge
+#print axioms Periods.Renorm.Packing.constant_pos
+#print axioms Periods.Renorm.Packing.multiplier_disk
+#print axioms Periods.Renorm.Packing.lift_distance
+#print axioms Periods.Renorm.Packing.relative_exp
+#print axioms Periods.Renorm.Packing.cap_pos
+#print axioms Periods.Renorm.Packing.relative_disk
+#print axioms Periods.Renorm.Packing.absolute_disk
+#print axioms Periods.Renorm.Packing.reciprocal_disk
+#print axioms Periods.Renorm.Packing.reciprocal_floor
 #print axioms Periods.Renorm.Access.connected_access
 #print axioms Periods.Renorm.Access.fixed_power
 #print axioms Periods.Renorm.Access.power_unique
