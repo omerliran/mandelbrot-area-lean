@@ -22,6 +22,8 @@ The [swarm proof directory](swarm/README.md) contains the checker version, twelv
 
 [No common lower measure in all directions](AtOne.md#no-common-lower-measure-in-all-directions). Lean combines local slope comparisons across arbitrary open covers and proves that no nonzero positive measure on the parameter disk lies below every directional limit with first coordinate one.
 
+[A dual criterion on the tail of the orbit](Periodic.md#a-dual-criterion-on-the-tail-of-the-orbit). For every infinitely renormalizable parameter, eventual bounds on the weighted error suffice for simultaneous approximation on all prefixes. Failure is equivalent to a linear obstruction invariant under the derivative shift, which can be chosen to realize all return class moments together.
+
 [Return classes and the first moment](Periodic.md#return-classes-and-the-first-moment). A failure of bounded approximation forces the inverse Fourier data from periodic multipliers to obey one uniform bound for every choice of disks containing the corresponding orbit classes. Each individual affine test tends uniformly to zero.
 
 [From trace bounds to bounded approximate derivatives](Periodic.md#from-trace-bounds-to-bounded-approximate-derivatives). A bounded subsequence of real off-multiple traces gives one bounded approximate solution of the parameter derivative recurrence at every tolerance, valid simultaneously on all prefixes. Failure forces decay of the mean square of the rotation responses.

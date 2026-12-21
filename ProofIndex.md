@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,604 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,602 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,652 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,616 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6319,6 +6319,20 @@ These 35,604 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryFringeStretch](MandelbrotArea/SurgeryFringeStretch.lean) **`MandelbrotArea.Periods.Surgery.Fringe.`** `circle` `circle_bound` `defect` `stretch`
 * [SurgeryFringeWidth](MandelbrotArea/SurgeryFringeWidth.lean) **`MandelbrotArea.Periods.Surgery.Fringe.`** `exponent` `satellite`
 * [SurgeryFullTube](MandelbrotArea/SurgeryFullTube.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `full_tube`
+* [SurgeryFunctionalAction](MandelbrotArea/SurgeryFunctionalAction.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `action.eq_1` `action_add` `action_bound` `action_smul`
+* [SurgeryFunctionalCompute](MandelbrotArea/SurgeryFunctionalCompute.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `Computes.brecOn` `compute`
+* [SurgeryFunctionalDuality](MandelbrotArea/SurgeryFunctionalDuality.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `duality` `early_clearance` `eventually_iff` `exclude`
+* [SurgeryFunctionalError](MandelbrotArea/SurgeryFunctionalError.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `transfer_error` `transfer_zero`
+* [SurgeryFunctionalFiber](MandelbrotArea/SurgeryFunctionalFiber.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `action_fiber` `fiber.eq_1` `fiber_limited` `masses` `positions`
+* [SurgeryFunctionalJoint](MandelbrotArea/SurgeryFunctionalJoint.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `joint` `small_tests` `sustain`
+* [SurgeryFunctionalLaw](MandelbrotArea/SurgeryFunctionalLaw.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `Invariant.dominated` `Invariant.fixed` `Invariant.one` `law` `realize`
+* [SurgeryFunctionalLimit](MandelbrotArea/SurgeryFunctionalLimit.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `action_limit`
+* [SurgeryFunctionalLinear](MandelbrotArea/SurgeryFunctionalLinear.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `linear_limit`
+* [SurgeryFunctionalMeans](MandelbrotArea/SurgeryFunctionalMeans.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `admissible_of_limited` `bound_mean` `costSum.eq_1` `limited_add` `limited_mul` `limited_one`
+* [SurgeryFunctionalPaired](MandelbrotArea/SurgeryFunctionalPaired.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `action_one` `paired` `prefixTest.eq_1` `test_gap`
+* [SurgeryFunctionalResidual](MandelbrotArea/SurgeryFunctionalResidual.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `late` `obstruction` `residualTest.eq_1` `residual_cost`
+* [SurgeryFunctionalSpace](MandelbrotArea/SurgeryFunctionalSpace.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `cost_add` `cost_smul`
+* [SurgeryFunctionalTransfer](MandelbrotArea/SurgeryFunctionalTransfer.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Obstruction.`** `cost_step` `transfer.eq_1` `transfer.eq_2` `transfer_limit` `transferred`
 * [SurgeryGainLagAnnulus](MandelbrotArea/SurgeryGainLagAnnulus.lean) **`MandelbrotArea.Periods.Surgery.GainLag.`** `propagate`
 * [SurgeryGainLagFall](MandelbrotArea/SurgeryGainLagFall.lean) **`MandelbrotArea.Periods.Surgery.GainLag.`** `fall`
 * [SurgeryGainLagRetain](MandelbrotArea/SurgeryGainLagRetain.lean) **`MandelbrotArea.Periods.Surgery.GainLag.`** `retain`

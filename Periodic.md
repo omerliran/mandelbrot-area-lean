@@ -20,6 +20,61 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## A dual criterion on the tail of the orbit
+
+For a complex sequence $a$ write
+$$
+ C_n(a)=\sum_{i\le n}|a_i|\,|d_i|,\qquad W_n=C_n(1),\qquad
+ (Ta)_0=0,\quad (Ta)_{i+1}=2P_i a_i.
+$$
+For an infinitely renormalizable parameter, to obtain
+[bounded approximation](#from-trace-bounds-to-bounded-approximate-derivatives)
+it suffices to find, for each $\varepsilon>0$, a bounded $Y$ with
+$C_n(1+TY-Y)\le\varepsilon W_n$ for **all sufficiently large** $n$.
+The cutoff may depend on $\varepsilon$ and $Y$. The
+[recovered estimate](MandelbrotArea/SurgeryFunctionalDuality.lean)
+holds at every $n$, possibly for a different bounded sequence.
+
+### Exact obstruction
+
+Failure of bounded approximation is equivalent to existence of
+$\delta>0$ and a complex linear functional $L$ on sequences such that
+$$
+ L(1)=1,\qquad L(Ta)=L(a)\quad\text{for bounded }a,
+ \qquad \delta|L(a)|\le R
+   \quad\text{if }R\ge0\text{ and eventually }C_n(a)\le R W_n.
+$$
+In one direction apply $L$ to the
+[error](MandelbrotArea/SurgeryFunctionalResidual.lean) $1+TY-Y$.
+In the other, [take](MandelbrotArea/SurgeryFunctionalLimit.lean)
+a single ultrafilter limit of the normalized masked sums from the
+[disjoint interval construction](#disjoint-intervals), testing the
+summand at $i$ against $a_i$. This works on the
+[subspace](MandelbrotArea/SurgeryFunctionalSpace.lean)
+where $C_n(a)/W_n$ is eventually bounded. The
+[linear extension](MandelbrotArea/SurgeryFunctionalLinear.lean)
+outside this subspace is arbitrary and no bounds are claimed there.
+Since $2P_i d_{i+1}=d_i$, changing $a$ to $Ta$ leaves just
+[endpoint errors](MandelbrotArea/SurgeryFunctionalError.lean) for
+bounded $a$, giving [invariance](MandelbrotArea/SurgeryFunctionalLaw.lean).
+
+### Tests at several levels and times
+
+Under failure one can choose this $L$ to give
+[all return class masses and first moments](MandelbrotArea/SurgeryFunctionalFiber.lean)
+$A_j,B_j$ below at once. Thus a finite linear combination of the
+constant sequence, class indicators and class indicators times $P_i$
+can be tested after independently applying arbitrary finite powers
+of $T$ to the terms. Even different levels may be
+[mixed](MandelbrotArea/SurgeryFunctionalCompute.lean).
+The predicted value $z$ is the same linear combination of $1,A_j,B_j$
+with the shifts omitted. For every finite list of such tests $a$
+with nonzero predictions, there are
+[arbitrarily late common horizons](MandelbrotArea/SurgeryFunctionalJoint.lean)
+with $C_n(a)>\delta |z| W_n/2$ for every test in the list.
+Indeed the estimates all hold along one ultrafilter.
+It remains to exclude this obstruction or obtain coverage by another argument.
+
 ## Return classes and the first moment
 
 Keep the notation below and write $M(u)=M_u(1)$.

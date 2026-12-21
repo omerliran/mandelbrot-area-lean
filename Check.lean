@@ -12,6 +12,20 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryFunctionalMeans
+import MandelbrotArea.SurgeryFunctionalSpace
+import MandelbrotArea.SurgeryFunctionalAction
+import MandelbrotArea.SurgeryFunctionalLimit
+import MandelbrotArea.SurgeryFunctionalLinear
+import MandelbrotArea.SurgeryFunctionalTransfer
+import MandelbrotArea.SurgeryFunctionalPaired
+import MandelbrotArea.SurgeryFunctionalError
+import MandelbrotArea.SurgeryFunctionalLaw
+import MandelbrotArea.SurgeryFunctionalResidual
+import MandelbrotArea.SurgeryFunctionalDuality
+import MandelbrotArea.SurgeryFunctionalFiber
+import MandelbrotArea.SurgeryFunctionalCompute
+import MandelbrotArea.SurgeryFunctionalJoint
 import MandelbrotArea.SurgeryFourierExtract
 import MandelbrotArea.SurgeryFourierNormalize
 import MandelbrotArea.SurgeryFourierCost
@@ -1969,6 +1983,43 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.bound_mean
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.admissible_of_limited
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.limited_one
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.limited_add
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.limited_mul
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.cost_add
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.cost_smul
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.action_add
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.action_smul
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.action_bound
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.action_limit
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.linear_limit
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.transfer_limit
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.transferred
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.cost_step
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.paired
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.action_one
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.test_gap
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.transfer_error
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.transfer_zero
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.law
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.realize
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.residual_cost
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.obstruction
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.late
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.exclude
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.duality
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.eventually_iff
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.early_clearance
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.fiber_limited
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.action_fiber
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.masses
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.positions
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.compute
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.sustain
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.joint
+#check Periods.Susceptibility.Phase.Blocks.Obstruction.small_tests
 #check Periods.Susceptibility.Phase.Blocks.Spectrum.invert
 #check Periods.Susceptibility.Phase.Blocks.Spectrum.extract_sample
 #check Periods.Susceptibility.Phase.Blocks.Spectrum.nonzero
@@ -8644,6 +8695,43 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.bound_mean
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.admissible_of_limited
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.limited_one
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.limited_add
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.limited_mul
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.cost_add
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.cost_smul
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.action_add
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.action_smul
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.action_bound
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.action_limit
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.linear_limit
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.transfer_limit
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.transferred
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.cost_step
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.paired
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.action_one
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.test_gap
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.transfer_error
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.transfer_zero
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.law
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.realize
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.residual_cost
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.obstruction
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.late
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.exclude
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.duality
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.eventually_iff
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.early_clearance
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.fiber_limited
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.action_fiber
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.masses
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.positions
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.compute
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.sustain
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.joint
+#print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.small_tests
 #print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.invert
 #print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.extract_sample
 #print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.nonzero
