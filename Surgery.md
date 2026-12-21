@@ -5449,6 +5449,77 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Bounded approximate solutions and parameter disks
+
+Write $P_i(a)=f_a^i(a)$, $P_i=P_i(c)$, $D_i=(f_c^i)'(c)$,
+$w_i=|D_i|^{-1}$ and $W_n=\sum_{i=0}^n w_i$. For a sequence
+$Y_i\in\mathbb C$ define its [weighted error](MandelbrotArea/RimReturnPlaneResponseTrial.lean)
+$$
+  H_n(Y)=|1-Y_0|+
+   \sum_{i<n}w_{i+1}|2P_iY_i+1-Y_{i+1}|.
+$$
+The exact solution $P_i'(c)$ has zero error but can be large.
+
+Fix $c$ satisfying `InfiniteReturns` and $B,L\ge1$. Take a shielded
+time $k$, so $r=|P_k|$ satisfies $r^2\le B|x-c|$ for each $x$ with
+$f_c^j(x)=0$ for some $j\le k$. **The main estimates do not assume
+failure of coverage.** They require no information about collisions
+or strong visits.
+
+### A test for every prefix
+
+For each $\varepsilon>0$ there is $\eta>0$ such that for **every**
+$M\ge1$, for all sufficiently small $r$ depending on $M$, and each
+$n\le k$, the [following implication](MandelbrotArea/RimReturnPlaneResponseApprox.lean)
+holds. If $|Y_i|\le M$ for $i\le n$ and $H_n(Y)\le\eta W_n$, then
+$$
+ W_n|a-c|\le Lr^2 \quad\Longrightarrow\quad
+ |P_i(a)-P_i|\le\varepsilon |P_i|\quad(0\le i\le n).
+$$
+In particular, if the disk contains a center of period at most $n+1$,
+then for a fixed $\eta>0$ **every** sequence bounded by $M$ on that
+prefix has $H_n(Y)>\eta W_n$.
+
+Suppose for every $\eta>0$ some $M\ge1$ works at every horizon,
+allowing different $Y$ at different horizons. This is the
+[mean approximation condition](MandelbrotArea/RimReturnPlaneResponseMean.lean).
+Then [Lean proves](MandelbrotArea/RimReturnPlaneResponseCenters.lean)
+$W_n d_n>Lr^2$ for all $n\le k$ at all sufficiently small shielded
+returns, where $d_n$ is the distance to the closest center of period
+at most $n+1$. A uniformly bounded solution with arbitrarily small
+uniform error in the recurrence suffices, with the bound allowed to
+depend on the tolerance and no requirement on the initial value.
+Indeed $W_n\to\infty$ absorbs the initial error, and the finitely
+many short prefixes can use the exact derivatives.
+
+### Controlling the nonlinear error
+
+* [Uniform shrinking](MandelbrotArea/RimReturnPlaneResponseShrink.lean)
+  gives $\max_{i\le k}r^2|D_i|\to0$. Otherwise Koebe gives a disk
+  of fixed radius around $P_i$ inside the image of a sufficiently
+  small fixed multiple of the source disk. This disk contains a
+  point whose orbit stays uniformly away from zero, contradicting
+  the size of the terminal image. Thus
+  [absolute motion](MandelbrotArea/RimReturnPlaneResponseSmall.lean)
+  tends uniformly to zero when $W_i|a-c|\le\delta r^2$ for a fixed
+  $\delta>0$ independent of the desired tolerance.
+* For any proposed displacement $Z_i$ put $t=a-c$,
+  $e_i=2P_i Z_i+Z_i^2+t-Z_{i+1}$, $C_0=|t-Z_0|$, and
+  $C_{i+1}=C_i+6w_{i+1}(|e_i|+4C_i |D_i| |Z_i|)$.
+  For a sufficiently small fixed $\theta>0$, if $C_n\le\theta r^2$
+  the [translated values](MandelbrotArea/RimReturnPlaneResponseLift.lean)
+  $P_i(a)-Z_i$ lift through $f_c^i$ to points within $C_i$ of $c$.
+  Their [relative errors](MandelbrotArea/RimReturnPlaneResponseTrack.lean)
+  can be made arbitrarily small by decreasing $\theta$.
+* Use $Z_i=tY_i$. The [two nonlinear terms](MandelbrotArea/RimReturnPlaneResponseTame.lean)
+  after factoring out $|t|$ are bounded by
+  $Lr^2 M^2+4\theta r^2|D_i| M$, uniformly small for each fixed $M$.
+  This gives the desired estimate with the order of quantifiers above.
+
+The mean condition has not been shown for all infinitely
+renormalizable parameters. Center exclusion is also distinct from
+the required [coverage inequality](MandelbrotArea/AreaDisks.lean).
+
 ## Two disjoint intervals with large signed changes
 
 Put $P_n(a)=f_a^n(a)$, $D_n(a)=(f_a^n)'(a)$, $w_n=|D_n(c)|^{-1}$,
