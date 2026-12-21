@@ -54,6 +54,8 @@ The [swarm proof directory](swarm/README.md) contains the checker version, twelv
 
 [Uniform mass near moving targets](AtOne.md#uniform-mass-near-moving-targets). Both derivative contributions to the finite pullback measure have exponentially summable tube bounds uniform in every measurable target over the exterior. The proof uses an unvisited annulus and the improved first entrance estimate.
 
+[The rate difference vanishes at every strong collision](Cubic.md#the-rate-difference-vanishes-at-every-strong-collision). The previous upper bound involving the logarithm of the multiplier drops to zero under failure of coverage, in units of the second visit. The first visit needs a derivative lower bound.
+
 [Expanding returns have bounded visit counts](Cubic.md#expanding-returns-have-bounded-visit-counts). A strong visit returning with a fixed expansion gain admits only boundedly many nearby visits through the entire shielded time. Under failure of coverage both parameter rates vanish in the second visit's units.
 
 [The logarithmic derivatives at both visits](Cubic.md#the-logarithmic-derivatives-at-both-visits). If coverage fails, both rates at a close pair tend to zero in units of the second center distance under a local count bound. One strong interior visit suffices without a count, return speed or moment hypothesis.

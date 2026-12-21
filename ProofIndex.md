@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,544 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,577 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,551 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,582 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -374,6 +374,11 @@ These 35,544 theorem names come from the Lean environment used by [Audit.lean](A
 * [CubicPair](MandelbrotArea/CubicPair.lean) **`MandelbrotArea.Three.ProductSeries.`** `conj_part` `conj_small` `evaluation_sum` `expansion` `horn_summable` `paired.eq_1` `paired_sum`
 * [CubicProducts](MandelbrotArea/CubicProducts.lean) **`MandelbrotArea.Three.ProductSeries.`** `cell.eq_1` `cell_summable` `cell_support` `pair.eq_1` `pair_summable` `pair_total` `row`
 * [CubicQuotient](MandelbrotArea/CubicQuotient.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `Alone.quotient_bound` `atPeriod.eq_1` `atPeriod_zero` `quotient.eq_1` `quotient_center` `quotient_modulus`
+* [CubicRateCoverage](MandelbrotArea/CubicRateCoverage.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Together.`** `coverage` `uniform` `vanishes`
+* [CubicRateOwn](MandelbrotArea/CubicRateOwn.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Together.`** `own`
+* [CubicRateRatio](MandelbrotArea/CubicRateRatio.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Together.`** `ratio`
+* [CubicRateSlow](MandelbrotArea/CubicRateSlow.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Together.`** `slow`
+* [CubicRateTogether](MandelbrotArea/CubicRateTogether.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Together.`** `together`
 * [CubicRecord](MandelbrotArea/CubicRecord.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `Low.bounded` `Room.inside` `Room.lower` `frequent_low`
 * [CubicRepelAnchor](MandelbrotArea/CubicRepelAnchor.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `anchor`
 * [CubicRepelAvoid](MandelbrotArea/CubicRepelAvoid.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `avoids` `expanding`

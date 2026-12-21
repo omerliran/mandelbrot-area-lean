@@ -14,6 +14,40 @@ This is uniform in the parameter, including parameters outside $M$.
 For every infinitely renormalizable parameter it holds for **every** $n$.
 For context, see [Levin, Przytycki and Shen on lower Lyapunov exponents](https://arxiv.org/abs/1304.6178).
 
+## The rate difference vanishes at every strong collision
+
+Fix $B,T\ge1$, $\eta>0$, and an infinitely renormalizable
+parameter $c$ failing coverage. Use the [orbit notation below](#the-logarithmic-derivatives-at-both-visits).
+For every $\varepsilon>0$ there is a $\delta>0$ such that at
+every $B$-shielded time $k$,
+$$
+ i<j\le k,\quad |x_i|,|x_j|\le T,\quad |x_j-x_i|\le\delta,\quad E_i\ge\eta
+ \quad\Longrightarrow\quad
+ d_j|L_j-L_i|<\varepsilon.
+$$
+Here $E_i=|D_{i+1}|$ is real, while $L_i$ is the logarithmic
+parameter derivative of the **complex** $D_{i+1}$.
+
+[Lean also proves the contrapositive coverage criterion](MandelbrotArea/CubicRateCoverage.lean).
+It suffices to exhibit such pairs with a fixed positive lower bound
+on this product at arbitrarily small separations. There is no multiplier
+penalty and the distance is to the centers through period $j+1$.
+In particular the limit $v$ in the [earlier inequality](Surgery.md#a-sharp-derivative-test-for-expanding-revisits)
+is zero, even at strictly expanding collisions.
+
+* For ratios $E_j/E_i$ approaching one, apply the [exterior estimate](MandelbrotArea/CubicRateRatio.lean)
+using the analytic normalized ratio at the two exit steps. This gives
+[a uniform bound for small gains](MandelbrotArea/CubicRateSlow.lean).
+* At any fixed gain the [individual bounds](#expanding-returns-have-bounded-visit-counts)
+apply. The count used here also follows from the [earlier classification](Surgery.md#expanding-and-parabolic-collisions).
+* [Combine](MandelbrotArea/CubicRateTogether.lean) the cases, [rescale the orbit to end at $j$](MandelbrotArea/CubicRateOwn.lean),
+and use [automatic smallness](MandelbrotArea/RimReturnPlaneLagAutomatic.lean)
+of the shielded scale at close pairs.
+
+The estimate allows two equal nonzero limiting rates at a neutral
+collision. The existence of pairs violating the estimate for every
+infinitely renormalizable parameter is open.
+
 ## Expanding returns have bounded visit counts
 
 Use the [orbit notation below](#the-logarithmic-derivatives-at-both-visits).

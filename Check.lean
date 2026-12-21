@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CubicRateRatio
+import MandelbrotArea.CubicRateSlow
+import MandelbrotArea.CubicRateTogether
+import MandelbrotArea.CubicRateOwn
+import MandelbrotArea.CubicRateCoverage
 import MandelbrotArea.CubicRepelPowers
 import MandelbrotArea.CubicRepelControl
 import MandelbrotArea.CubicRepelIsolated
@@ -1944,6 +1949,13 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.LocalCubic.Together.ratio
+#check Periods.Renorm.Visits.LocalCubic.Together.slow
+#check Periods.Renorm.Visits.LocalCubic.Together.together
+#check Periods.Renorm.Visits.LocalCubic.Together.own
+#check Periods.Renorm.Visits.LocalCubic.Together.uniform
+#check Periods.Renorm.Visits.LocalCubic.Together.coverage
+#check Periods.Renorm.Visits.LocalCubic.Together.vanishes
 #check Periods.Renorm.Visits.LocalCubic.Repel.iterate_multiplier
 #check Periods.Renorm.Visits.LocalCubic.Repel.common
 #check Periods.Renorm.Visits.LocalCubic.Repel.fix_image
@@ -8568,6 +8580,13 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.LocalCubic.Together.ratio
+#print axioms Periods.Renorm.Visits.LocalCubic.Together.slow
+#print axioms Periods.Renorm.Visits.LocalCubic.Together.together
+#print axioms Periods.Renorm.Visits.LocalCubic.Together.own
+#print axioms Periods.Renorm.Visits.LocalCubic.Together.uniform
+#print axioms Periods.Renorm.Visits.LocalCubic.Together.coverage
+#print axioms Periods.Renorm.Visits.LocalCubic.Together.vanishes
 #print axioms Periods.Renorm.Visits.LocalCubic.Repel.iterate_multiplier
 #print axioms Periods.Renorm.Visits.LocalCubic.Repel.common
 #print axioms Periods.Renorm.Visits.LocalCubic.Repel.fix_image
