@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 33,193 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,982 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 33,300 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,009 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -569,6 +569,33 @@ These 33,193 theorem names come from the Lean environment used by [Audit.lean](A
 
 ## F
 
+* [FaberBalance](MandelbrotArea/FaberBalance.lean) **`MandelbrotArea.Faber.Row.`** `balance` `boundary`
+* [FaberBoundary](MandelbrotArea/FaberBoundary.lean) **`MandelbrotArea.Faber.`** `circle_finite` `compare` `zero`
+* [FaberCancel](MandelbrotArea/FaberCancel.lean) **`MandelbrotArea.Faber.`** `boundary_terms` `singular.eq_1`
+* [FaberChain](MandelbrotArea/FaberChain.lean) **`MandelbrotArea.Faber.`** `bar.eq_1` `bar_comp` `bar_mul` `bar_silent` `pull_formula` `real_deriv`
+* [FaberChart](MandelbrotArea/FaberChart.lean) **`MandelbrotArea.Faber.`** `chart.eq_1` `chart_bar` `chart_cont` `chart_off` `chart_small`
+* [FaberCompare](MandelbrotArea/FaberCompare.lean) **`MandelbrotArea.Faber.`** `mainTerm.eq_1` `transfer`
+* [FaberCut](MandelbrotArea/FaberCut.lean) **`MandelbrotArea.Faber.`** `cut.eq_1` `cut_cont` `cut_finite` `cut_large` `cut_local`
+* [FaberDyadic](MandelbrotArea/FaberDyadic.lean) **`MandelbrotArea.Faber.`** `cascade_chart` `dyadic` `rest.eq_1` `rest_coeff` `rest_expand`
+* [FaberExhaust](MandelbrotArea/FaberExhaust.lean) **`MandelbrotArea.Faber.`** `Row.pair_limit` `disk_integral` `exhaust` `main_limit`
+* [FaberExterior](MandelbrotArea/FaberExterior.lean) **`MandelbrotArea.Faber.`** `exterior_bound` `exterior_large` `reciprocal`
+* [FaberField](MandelbrotArea/FaberField.lean) **`MandelbrotArea.Faber.`** `coord` `field`
+* [FaberFinite](MandelbrotArea/FaberFinite.lean) **`MandelbrotArea.Faber.`** `Row.finite` `density.eq_1` `density_cont` `norm_self` `pair_self` `pairing.eq_1`
+* [FaberGreen](MandelbrotArea/FaberGreen.lean) **`MandelbrotArea.Faber.`** `angular.eq_1` `bar_cont` `ends` `flux` `green` `radial.eq_1`
+* [FaberMass](MandelbrotArea/FaberMass.lean) **`MandelbrotArea.Faber.`** `ext_mass` `on_set`
+* [FaberMean](MandelbrotArea/FaberMean.lean) **`MandelbrotArea.Faber.`** `circle` `mean` `mean_pair`
+* [FaberMix](MandelbrotArea/FaberMix.lean) **`MandelbrotArea.Faber.`** `Dirichlet.mix` `mix_coeff` `mix_deriv`
+* [FaberOrbit](MandelbrotArea/FaberOrbit.lean) **`MandelbrotArea.Faber.`** `area_row` `orbit_energy` `orbit_sum`
+* [FaberPair](MandelbrotArea/FaberPair.lean) **`MandelbrotArea.Faber.`** `Row.identity` `product_finite`
+* [FaberParseval](MandelbrotArea/FaberParseval.lean) **`MandelbrotArea.Faber.`** `Dirichlet.integrable` `Dirichlet.mixed` `Dirichlet.polarize_pair` `Row.series`
+* [FaberPolar](MandelbrotArea/FaberPolar.lean) **`MandelbrotArea.Faber.`** `point.eq_1` `point_norm` `polar` `polar_eq` `rect` `turn.eq_1`
+* [FaberPolarize](MandelbrotArea/FaberPolarize.lean) **`MandelbrotArea.Faber.`** `Dirichlet.polarize_coeff` `integrate_polarize` `polarize.eq_1` `recover`
+* [FaberPole](MandelbrotArea/FaberPole.lean) **`MandelbrotArea.Faber.`** `boundary_power` `singular_deriv`
+* [FaberPotential](MandelbrotArea/FaberPotential.lean) **`MandelbrotArea.Faber.`** `conjugate` `form.eq_1` `form_bar` `form_cont` `form_sq` `pull.eq_1` `pull_form`
+* [FaberRotation](MandelbrotArea/FaberRotation.lean) **`MandelbrotArea.Faber.`** `rotation` `scaled_rotation`
+* [FaberSelf](MandelbrotArea/FaberSelf.lean) **`MandelbrotArea.Faber.`** `Dirichlet.analytic` `Dirichlet.diagonal` `Dirichlet.finite` `Dirichlet.real_sum` `Row.dirichlet` `entry.eq_1`
+* [FaberTail](MandelbrotArea/FaberTail.lean) **`MandelbrotArea.Faber.`** `tail.eq_1` `tail.eq_2` `tail.eq_def` `tail_analytic` `tail_coeff` `tail_recover`
+* [FaberTransport](MandelbrotArea/FaberTransport.lean) **`MandelbrotArea.Faber.`** `Row.analytic` `Row.entire` `Row.expand` `Row.local_eq` `Row.pos` `transport`
 * [FabryBoundary](MandelbrotArea/FabryBoundary.lean) **`MandelbrotArea.Fabry.`** `finite_of_through` `natural_boundary`
 * [FactorBudget](MandelbrotArea/FactorBudget.lean) **`MandelbrotArea.Factors.`** `bounded_charge` `budget` `select.eq_1`
 * [FactorCosts](MandelbrotArea/FactorCosts.lean) **`MandelbrotArea.Periods.CenterCount.`** `factors_analytic` `high_factors` `in_center` `low_factors` `outer_log` `root_mem` `root_type` `small_value` `split`

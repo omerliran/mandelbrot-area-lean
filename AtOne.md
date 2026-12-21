@@ -5,6 +5,48 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Mixed moments of the critical orbit
+
+Write $P_n(c)=f_c^{\circ n}(c)$, $D_n=2^n$, and use the exterior
+chart $\Psi(z)=\operatorname{pray}(2,z)/z$ on the punctured unit disk.
+For the cascade coefficients $a_{n,k}$ in the
+[triangular recurrence](MandelbrotArea/Recurrence.lean), put
+$u_{n,j}=a_{n,D_n+j}$. Lean proves the following formula for every $m\le n$.
+
+$$
+\int_M \overline{P_n'(c)}P_m'(c)\,dA(c)
++\pi\sum_{j\ge1} j\,\overline{u_{n,j}}u_{m,j}
+=\pi D_m\,\mathbf{1}_{m=n}.
+$$
+
+The [main file](MandelbrotArea/FaberOrbit.lean) gives the convergent
+mixed series, its real diagonal, and the special case $m=n=0$.
+The last case recovers $|M|=\pi(1-F(1))$. The other rows relate
+different degrees to the same area measure. Evaluating the first
+entry in closed form remains open.
+
+**Proof.** The [cascade expansion](MandelbrotArea/FaberDyadic.lean)
+shows that $P_n(\Psi(z))=z^{-D_n}+u_n(z)$ where $u_n$ is analytic
+through zero with coefficients $u_{n,j}$. For two entire functions
+$P,Q$ with single principal parts of orders $d\ge m>0$, use the
+one-form $\overline P\,Q'\,dc$. Its
+[antiholomorphic derivative](MandelbrotArea/FaberPotential.lean)
+gives the area pairing. A smooth cutoff equals one near $M$ and
+vanishes at infinity. The integral of its derivative over the whole
+plane is zero. [Transport the exterior part](MandelbrotArea/FaberTransport.lean)
+to the disk, retaining the full integral over $M$, including its
+boundary.
+
+On each circle $1/2\le r<1$, the cutoff is one after pullback.
+The [disk Green formula](MandelbrotArea/FaberGreen.lean) and
+[boundary calculation](MandelbrotArea/FaberCompare.lean) cancel
+the mixed terms involving a pole and a regular part. The two poles
+contribute only at equal orders. The [diagonal bound](MandelbrotArea/FaberFinite.lean)
+first gives finite energy. [Polarization](MandelbrotArea/FaberParseval.lean)
+then gives the full series with both orders free. No assertion about
+the area of the boundary or coverage by attracting components enters
+this argument.
+
 ## What Lean proves
 
 Use planar Lebesgue area $|S|$. Let $f_c(z)=z^2+c$ and let $M$ consist of

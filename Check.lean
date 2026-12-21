@@ -12,6 +12,33 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberPolar
+import MandelbrotArea.FaberRotation
+import MandelbrotArea.FaberField
+import MandelbrotArea.FaberGreen
+import MandelbrotArea.FaberChain
+import MandelbrotArea.FaberPotential
+import MandelbrotArea.FaberMean
+import MandelbrotArea.FaberBoundary
+import MandelbrotArea.FaberPole
+import MandelbrotArea.FaberCancel
+import MandelbrotArea.FaberCompare
+import MandelbrotArea.FaberExterior
+import MandelbrotArea.FaberCut
+import MandelbrotArea.FaberMass
+import MandelbrotArea.FaberChart
+import MandelbrotArea.FaberTransport
+import MandelbrotArea.FaberBalance
+import MandelbrotArea.FaberExhaust
+import MandelbrotArea.FaberFinite
+import MandelbrotArea.FaberPair
+import MandelbrotArea.FaberSelf
+import MandelbrotArea.FaberMix
+import MandelbrotArea.FaberPolarize
+import MandelbrotArea.FaberParseval
+import MandelbrotArea.FaberTail
+import MandelbrotArea.FaberDyadic
+import MandelbrotArea.FaberOrbit
 import MandelbrotArea.RimReturnPlaneEchoDeriv
 import MandelbrotArea.RimReturnPlaneEchoWeight
 import MandelbrotArea.RimReturnPlaneEchoScale
@@ -1349,6 +1376,88 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.polar_eq
+#check Faber.point_norm
+#check Faber.rect
+#check Faber.polar
+#check Faber.rotation
+#check Faber.scaled_rotation
+#check Faber.coord
+#check Faber.field
+#check Faber.bar_cont
+#check Faber.flux
+#check Faber.ends
+#check Faber.green
+#check Faber.real_deriv
+#check Faber.bar_silent
+#check Faber.bar_mul
+#check Faber.bar_comp
+#check Faber.pull_formula
+#check Faber.conjugate
+#check Faber.form_cont
+#check Faber.form_bar
+#check Faber.form_sq
+#check Faber.pull_form
+#check Faber.circle
+#check Faber.mean
+#check Faber.mean_pair
+#check Faber.circle_finite
+#check Faber.compare
+#check Faber.zero
+#check Faber.singular_deriv
+#check Faber.boundary_power
+#check Faber.boundary_terms
+#check Faber.transfer
+#check Faber.reciprocal
+#check Faber.exterior_bound
+#check Faber.exterior_large
+#check Faber.cut_cont
+#check Faber.cut_large
+#check Faber.cut_local
+#check Faber.cut_finite
+#check Faber.on_set
+#check Faber.ext_mass
+#check Faber.chart_off
+#check Faber.chart_small
+#check Faber.chart_cont
+#check Faber.chart_bar
+#check Faber.transport
+#check Faber.Row.local_eq
+#check Faber.Row.boundary
+#check Faber.Row.balance
+#check Faber.exhaust
+#check Faber.disk_integral
+#check Faber.main_limit
+#check Faber.Row.pair_limit
+#check Faber.density_cont
+#check Faber.pair_self
+#check Faber.norm_self
+#check Faber.Row.finite
+#check Faber.product_finite
+#check Faber.Row.identity
+#check Faber.Row.dirichlet
+#check Faber.Dirichlet.real_sum
+#check Faber.Dirichlet.diagonal
+#check Faber.mix_deriv
+#check Faber.mix_coeff
+#check Faber.Dirichlet.mix
+#check Faber.recover
+#check Faber.Dirichlet.polarize_coeff
+#check Faber.integrate_polarize
+#check Faber.Dirichlet.integrable
+#check Faber.Dirichlet.polarize_pair
+#check Faber.Dirichlet.mixed
+#check Faber.Row.series
+#check Faber.tail_analytic
+#check Faber.tail_coeff
+#check Faber.tail_recover
+#check Faber.cascade_chart
+#check Faber.rest_coeff
+#check Faber.rest_expand
+#check Faber.dyadic
+#check Faber.orbit_sum
+#check Faber.orbit_energy
+#check Faber.area_row
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Echo.derivative
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Echo.transported
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Echo.excess
@@ -6116,6 +6225,88 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.polar_eq
+#print axioms Faber.point_norm
+#print axioms Faber.rect
+#print axioms Faber.polar
+#print axioms Faber.rotation
+#print axioms Faber.scaled_rotation
+#print axioms Faber.coord
+#print axioms Faber.field
+#print axioms Faber.bar_cont
+#print axioms Faber.flux
+#print axioms Faber.ends
+#print axioms Faber.green
+#print axioms Faber.real_deriv
+#print axioms Faber.bar_silent
+#print axioms Faber.bar_mul
+#print axioms Faber.bar_comp
+#print axioms Faber.pull_formula
+#print axioms Faber.conjugate
+#print axioms Faber.form_cont
+#print axioms Faber.form_bar
+#print axioms Faber.form_sq
+#print axioms Faber.pull_form
+#print axioms Faber.circle
+#print axioms Faber.mean
+#print axioms Faber.mean_pair
+#print axioms Faber.circle_finite
+#print axioms Faber.compare
+#print axioms Faber.zero
+#print axioms Faber.singular_deriv
+#print axioms Faber.boundary_power
+#print axioms Faber.boundary_terms
+#print axioms Faber.transfer
+#print axioms Faber.reciprocal
+#print axioms Faber.exterior_bound
+#print axioms Faber.exterior_large
+#print axioms Faber.cut_cont
+#print axioms Faber.cut_large
+#print axioms Faber.cut_local
+#print axioms Faber.cut_finite
+#print axioms Faber.on_set
+#print axioms Faber.ext_mass
+#print axioms Faber.chart_off
+#print axioms Faber.chart_small
+#print axioms Faber.chart_cont
+#print axioms Faber.chart_bar
+#print axioms Faber.transport
+#print axioms Faber.Row.local_eq
+#print axioms Faber.Row.boundary
+#print axioms Faber.Row.balance
+#print axioms Faber.exhaust
+#print axioms Faber.disk_integral
+#print axioms Faber.main_limit
+#print axioms Faber.Row.pair_limit
+#print axioms Faber.density_cont
+#print axioms Faber.pair_self
+#print axioms Faber.norm_self
+#print axioms Faber.Row.finite
+#print axioms Faber.product_finite
+#print axioms Faber.Row.identity
+#print axioms Faber.Row.dirichlet
+#print axioms Faber.Dirichlet.real_sum
+#print axioms Faber.Dirichlet.diagonal
+#print axioms Faber.mix_deriv
+#print axioms Faber.mix_coeff
+#print axioms Faber.Dirichlet.mix
+#print axioms Faber.recover
+#print axioms Faber.Dirichlet.polarize_coeff
+#print axioms Faber.integrate_polarize
+#print axioms Faber.Dirichlet.integrable
+#print axioms Faber.Dirichlet.polarize_pair
+#print axioms Faber.Dirichlet.mixed
+#print axioms Faber.Row.series
+#print axioms Faber.tail_analytic
+#print axioms Faber.tail_coeff
+#print axioms Faber.tail_recover
+#print axioms Faber.cascade_chart
+#print axioms Faber.rest_coeff
+#print axioms Faber.rest_expand
+#print axioms Faber.dyadic
+#print axioms Faber.orbit_sum
+#print axioms Faber.orbit_energy
+#print axioms Faber.area_row
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Echo.derivative
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Echo.transported
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Echo.excess
