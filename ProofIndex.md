@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,935 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,392 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,953 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,402 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6398,6 +6398,16 @@ These 34,935 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryNear](MandelbrotArea/SurgeryNear.lean) **`MandelbrotArea.Periods.Surgery.Detector.`** `Control.finish` `Control.peel` `Control.prepend` `Control.weaken` `Reduction.control` `Reduction.finds` `Reduction.free` `Reduction.left` `Reduction.near` `Reduction.proper` `Reduction.split`
 * [SurgeryNearEscape](MandelbrotArea/SurgeryNearEscape.lean) **`MandelbrotArea.Periods.Surgery.`** `point_critical` `target_escape` `uniform_targets`
 * [SurgeryNearTerminal](MandelbrotArea/SurgeryNearTerminal.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `point_analytic` `small_disk`
+* [SurgeryNoAtomCyclic](MandelbrotArea/SurgeryNoAtomCyclic.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `cyclic`
+* [SurgeryNoAtomEnvelope](MandelbrotArea/SurgeryNoAtomEnvelope.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `charge` `envelope.eq_1` `major` `small`
+* [SurgeryNoAtomImpossible](MandelbrotArea/SurgeryNoAtomImpossible.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `impossible`
+* [SurgeryNoAtomLimit](MandelbrotArea/SurgeryNoAtomLimit.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `annihilator`
+* [SurgeryNoAtomRatio](MandelbrotArea/SurgeryNoAtomRatio.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `growth` `product` `ratio` `single`
+* [SurgeryNoAtomShift](MandelbrotArea/SurgeryNoAtomShift.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `shifted`
+* [SurgeryNoAtomSilent](MandelbrotArea/SurgeryNoAtomSilent.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `silent`
+* [SurgeryNoAtomTransfer](MandelbrotArea/SurgeryNoAtomTransfer.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `transfer`
+* [SurgeryNoAtomUniform](MandelbrotArea/SurgeryNoAtomUniform.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `every` `uniform`
+* [SurgeryNoAtomWindow](MandelbrotArea/SurgeryNoAtomWindow.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `test.eq_1` `window`
 * [SurgeryNoExit](MandelbrotArea/SurgeryNoExit.lean) **`MandelbrotArea.Periods.Surgery.Perturb.`** `Fixed.inside` `Fixed.isOpen` `Fixed.no_exit` `Fixed.original` `Fixed.positive` `Fixed.pull` `Fixed.vary` `fixed` `proper_edge`
 * [SurgeryObserve](MandelbrotArea/SurgeryObserve.lean) **`MandelbrotArea.Periods.Surgery.Detector.`** `control` `coverage` `depth.eq_1` `detects` `finds` `price`
 * [SurgeryOmitted](MandelbrotArea/SurgeryOmitted.lean) **`MandelbrotArea.Periods.Surgery.`** `image_or_small` `puncture_log` `tiny_puncture`

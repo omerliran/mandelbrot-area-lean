@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryNoAtomCyclic
+import MandelbrotArea.SurgeryNoAtomWindow
+import MandelbrotArea.SurgeryNoAtomLimit
+import MandelbrotArea.SurgeryNoAtomEnvelope
+import MandelbrotArea.SurgeryNoAtomSilent
+import MandelbrotArea.SurgeryNoAtomTransfer
+import MandelbrotArea.SurgeryNoAtomShift
+import MandelbrotArea.SurgeryNoAtomImpossible
+import MandelbrotArea.SurgeryNoAtomUniform
+import MandelbrotArea.SurgeryNoAtomRatio
 import MandelbrotArea.TraceCompareRegular
 import MandelbrotArea.TraceCompareTrace
 import MandelbrotArea.TraceCompareReal
@@ -1759,6 +1769,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.RootFloor.Diffuse.cyclic
+#check Periods.Surgery.RootFloor.Diffuse.window
+#check Periods.Surgery.RootFloor.Diffuse.annihilator
+#check Periods.Surgery.RootFloor.Diffuse.small
+#check Periods.Surgery.RootFloor.Diffuse.major
+#check Periods.Surgery.RootFloor.Diffuse.charge
+#check Periods.Surgery.RootFloor.Diffuse.silent
+#check Periods.Surgery.RootFloor.Diffuse.transfer
+#check Periods.Surgery.RootFloor.Diffuse.shifted
+#check Periods.Surgery.RootFloor.Diffuse.impossible
+#check Periods.Surgery.RootFloor.Diffuse.every
+#check Periods.Surgery.RootFloor.Diffuse.uniform
+#check Periods.Surgery.RootFloor.Diffuse.single
+#check Periods.Surgery.RootFloor.Diffuse.product
+#check Periods.Surgery.RootFloor.Diffuse.ratio
+#check Periods.Surgery.RootFloor.Diffuse.growth
 #check Periods.Backward.Tube.Compare.sandwich
 #check Periods.Backward.Tube.Compare.compare_limit
 #check Periods.Backward.Tube.Compare.trace
@@ -7907,6 +7933,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.RootFloor.Diffuse.cyclic
+#print axioms Periods.Surgery.RootFloor.Diffuse.window
+#print axioms Periods.Surgery.RootFloor.Diffuse.annihilator
+#print axioms Periods.Surgery.RootFloor.Diffuse.small
+#print axioms Periods.Surgery.RootFloor.Diffuse.major
+#print axioms Periods.Surgery.RootFloor.Diffuse.charge
+#print axioms Periods.Surgery.RootFloor.Diffuse.silent
+#print axioms Periods.Surgery.RootFloor.Diffuse.transfer
+#print axioms Periods.Surgery.RootFloor.Diffuse.shifted
+#print axioms Periods.Surgery.RootFloor.Diffuse.impossible
+#print axioms Periods.Surgery.RootFloor.Diffuse.every
+#print axioms Periods.Surgery.RootFloor.Diffuse.uniform
+#print axioms Periods.Surgery.RootFloor.Diffuse.single
+#print axioms Periods.Surgery.RootFloor.Diffuse.product
+#print axioms Periods.Surgery.RootFloor.Diffuse.ratio
+#print axioms Periods.Surgery.RootFloor.Diffuse.growth
 #print axioms Periods.Backward.Tube.Compare.sandwich
 #print axioms Periods.Backward.Tube.Compare.compare_limit
 #print axioms Periods.Backward.Tube.Compare.trace

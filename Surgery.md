@@ -8180,6 +8180,75 @@ uses the period to distinguish the components. The function $\Phi$
 is existential. The results leave open the existence of enough such
 drops for every infinitely renormalizable parameter.
 
+## No concentration of reciprocal derivatives
+
+Assume `InfiniteReturns c`, put $f(z)=z^2+c$, $P_i=f^i(c)$,
+$D_i=(f^i)'(c)$ and $W_n=\sum_{i=0}^n |D_i|^{-1}$. For every
+$\varepsilon>0$ there exist $r>0$ and $N$ such that
+[Lean proves](MandelbrotArea/SurgeryNoAtomUniform.lean)
+$$
+ \boxed{\quad\sum_{\substack{i\le n\\|P_i-x|\le r}}\frac1{|D_i|}
+   \le\varepsilon W_n\qquad(n\ge N,\ x\in\mathbb C).\quad}
+$$
+This excludes the [single remaining trajectory](#a-single-orbit-for-all-concentration-points),
+including for boundary parameters. As a consequence
+[Lean gives](MandelbrotArea/SurgeryNoAtomRatio.lean)
+$$
+ W_n\min_{i\le n}|D_i|\longrightarrow\infty,\qquad
+ \frac{W_{n+m}}{W_n}\longrightarrow 1 \quad\text{for each fixed }m.
+$$
+The estimate does not provide a rate relative to the shrinking
+radius of a critical return. The coverage inequality remains open.
+
+### A bounded sequence from finite cyclic convolutions
+
+For any absolutely summable complex sequence $(b_t)_{t\in\mathbb Z}$
+there exists a [nonzero sequence](MandelbrotArea/SurgeryNoAtomLimit.lean)
+$|a_t|\le1$ with
+$$
+ \sum_{t\in\mathbb Z} b_t a_{t+n}=0\qquad(n\ge0).
+$$
+Here is a proof avoiding any assumptions on the zeros of a Fourier series.
+
+* On $\mathbb Z/d\mathbb Z$ impose the equations at every nonzero
+  residue $n$. These are $d-1$ homogeneous linear constraints on
+  $d$ unknowns, so a [nonzero solution](MandelbrotArea/SurgeryNoAtomCyclic.lean)
+  exists. Divide by an entry of maximum modulus. Translate its
+  periodic extension to put this entry at zero.
+* The result takes value one at zero. In $0\le n<d$ at most
+  [one equation](MandelbrotArea/SurgeryNoAtomWindow.lean) can fail.
+  Pass to a pointwise convergent subsequence as $d\to\infty$.
+  Dominated convergence at any two fixed indices shows that in
+  the limit at most one nonnegative index fails. Translate beyond
+  this last exception, retaining a nonzero entry at a negative index.
+
+### Why this rules out the two-sided orbit
+
+Concentration would supply distinct points $z_t$, $t\in\mathbb Z$,
+in the filled Julia set with $f(z_t)=z_{t+1}$, all approached by
+escaping points. The reciprocal derivative weights $b_t$ would be
+nonzero, absolutely summable and satisfy $b_t=2z_t b_{t+1}$.
+Use the sequence just constructed to define, for $n\ge0$,
+$$
+ Q_n(w)=\sum_{t\in\mathbb Z}\frac{b_t a_{t+n}}{w-z_t}.
+$$
+The [pushforward calculation](MandelbrotArea/SurgeryNoAtomTransfer.lean)
+gives a correction at $c$ with coefficient $-\sum_t b_t a_{t+n}$.
+It vanishes for every $n\ge0$, so on the escaping set
+[the whole family satisfies](MandelbrotArea/SurgeryNoAtomShift.lean)
+$$
+ Q_{n+1}(w)+Q_{n+1}(-w)=(2w)^2 Q_n(f(w)).
+$$
+Put $H(w)=\sup_{n\ge0}|Q_n(w)|$. Thus
+$|2w|^2H(f(w))\le H(w)+H(-w)$.
+The absolute residues are bounded by **one summable family**
+$|b_t|$. Hence the [same finite area bound](MandelbrotArea/SurgeryNoAtomEnvelope.lean)
+on inverse disks works for $H$. Disjoint pullbacks of an exterior disk
+[now force](MandelbrotArea/SurgeryNoAtomSilent.lean) $H=0$ on $3<|w|<4$.
+[Detection of boundary atoms](MandelbrotArea/BoundaryAtoms.lean)
+applied to $Q_0$ gives $b_t a_t=0$ at each point,
+[contradicting](MandelbrotArea/SurgeryNoAtomImpossible.lean) the nonzero entry.
+
 ## Growth across a fixed number of steps
 
 For $c$ infinitely renormalizable put $W_n=\sum_{i=0}^n |D_i|^{-1}$.
@@ -8187,8 +8256,8 @@ Lean proves that for every fixed $m$ and every $B>27/4$,
 $$
  W_{n+m}\le B W_n\qquad\text{for all sufficiently large }n.
 $$
-Only the onset depends on the delay $m$. The result also applies to
-parameters with [concentration](#a-single-orbit-for-all-concentration-points).
+Only the onset depends on the delay $m$. The [limit above](#no-concentration-of-reciprocal-derivatives)
+now improves the threshold to every $B>1$.
 
 To prove it, induct on the delay and consider a new block with indices
 $n+1,\ldots,n+1+m$. Near a point with negligible relative mass,
@@ -8325,9 +8394,10 @@ Choose any $v_t\in G_t$. Then $b_{t+1}v_{t+1}-b_t v_t=b_{t+1}$.
 forces $\sum_t b_t=0$, a contradiction. An interior parameter has the
 needed uniform derivative bound by Cauchy's estimate on a fixed disk.
 
-This does not exclude the single orbit for a boundary parameter.
-Even when concentration is absent, the estimates control weight in
-small fixed disks and give no rate on the shrinking scale of a return.
+The [cyclic convolution argument](#no-concentration-of-reciprocal-derivatives)
+now excludes the single orbit also for a boundary parameter.
+It controls weight in small fixed disks and gives no rate on the
+shrinking scale of a return.
 The implication from infinite renormalizability to coverage remains open.
 
 ## Fixed and cumulative drops
@@ -8688,7 +8758,8 @@ $$
 This is [orbit_relation](MandelbrotArea/SurgeryRootFloorBackward.lean).
 It includes every individual point of the critical orbit and all of its
 iterated preimages. The radius may depend on $x$. The estimate leaves
-open whether mass can concentrate at another point of the orbit closure.
+open, on its own, the case of other points of the orbit closure.
+The [uniform theorem](#no-concentration-of-reciprocal-derivatives) now covers these points too.
 
 ### Proof and endpoint control
 
