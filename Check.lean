@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceQuadraticTerms
+import MandelbrotArea.TraceQuadraticStage
+import MandelbrotArea.TraceQuadraticEvaluate
+import MandelbrotArea.TraceQuadraticDensities
+import MandelbrotArea.TraceQuadraticSigned
+import MandelbrotArea.TraceQuadraticPolarization
+import MandelbrotArea.TraceQuadraticPositive
+import MandelbrotArea.TraceQuadraticSquares
+import MandelbrotArea.TraceQuadraticSlope
+import MandelbrotArea.TraceQuadraticRank
+import MandelbrotArea.TraceQuadraticGraph
+import MandelbrotArea.TraceQuadraticHorizontal
+import MandelbrotArea.TraceQuadraticTails
 import MandelbrotArea.TraceSlopeDebt
 import MandelbrotArea.TraceSlopeSlice
 import MandelbrotArea.TraceSlopeCost
@@ -1834,6 +1847,50 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Form.value_nonneg
+#check Periods.Backward.Tube.Form.value_borel
+#check Periods.Backward.Tube.Form.transfer
+#check Periods.Backward.Tube.Form.size_eq
+#check Periods.Backward.Tube.Form.result_eq
+#check Periods.Backward.Tube.Form.source_eq
+#check Periods.Backward.Tube.Form.converge
+#check Periods.Backward.Tube.Form.evaluate
+#check Periods.Backward.Tube.Form.preserve
+#check Periods.Backward.Tube.Form.qform_nn
+#check Periods.Backward.Tube.Form.qform_measurable
+#check Periods.Backward.Tube.Form.test_density
+#check Periods.Backward.Tube.Form.linear_dir
+#check Periods.Backward.Tube.Form.linear_plus
+#check Periods.Backward.Tube.Form.linear_minus
+#check Periods.Backward.Tube.Form.linear_mul
+#check Periods.Backward.Tube.Form.lift_zero
+#check Periods.Backward.Tube.Form.combination
+#check Periods.Backward.Tube.Form.identity_raw
+#check Periods.Backward.Tube.Form.identity_density
+#check Periods.Backward.Tube.Form.continuous_form
+#check Periods.Backward.Tube.Form.simultaneous
+#check Periods.Backward.Tube.Form.first
+#check Periods.Backward.Tube.Form.eliminate
+#check Periods.Backward.Tube.Form.vertical_null
+#check Periods.Backward.Tube.Form.two_parts
+#check Periods.Backward.Tube.Form.squares
+#check Periods.Backward.Tube.Form.minimum
+#check Periods.Backward.Tube.Form.minor
+#check Periods.Backward.Tube.Form.slope_borel
+#check Periods.Backward.Tube.Form.extra_borel
+#check Periods.Backward.Tube.Form.result_ac
+#check Periods.Backward.Tube.Form.result_density
+#check Periods.Backward.Tube.Form.dominated
+#check Periods.Backward.Tube.Form.no_remainder
+#check Periods.Backward.Tube.Form.rank
+#check Periods.Backward.Tube.Form.agree
+#check Periods.Backward.Tube.Form.square_measurable
+#check Periods.Backward.Tube.Form.graph
+#check Periods.Backward.Tube.Form.on_sets
+#check Periods.Backward.Tube.Form.horizontal_mass
+#check Periods.Backward.Tube.Form.tail_floor
+#check Periods.Backward.Tube.Form.two_bounds
+#check Periods.Backward.Tube.Form.tails
 #check Periods.Backward.Tube.Slope.debt_borel
 #check Periods.Backward.Tube.Slope.one
 #check Periods.Backward.Tube.Slope.debt_slice
@@ -8142,6 +8199,50 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Form.value_nonneg
+#print axioms Periods.Backward.Tube.Form.value_borel
+#print axioms Periods.Backward.Tube.Form.transfer
+#print axioms Periods.Backward.Tube.Form.size_eq
+#print axioms Periods.Backward.Tube.Form.result_eq
+#print axioms Periods.Backward.Tube.Form.source_eq
+#print axioms Periods.Backward.Tube.Form.converge
+#print axioms Periods.Backward.Tube.Form.evaluate
+#print axioms Periods.Backward.Tube.Form.preserve
+#print axioms Periods.Backward.Tube.Form.qform_nn
+#print axioms Periods.Backward.Tube.Form.qform_measurable
+#print axioms Periods.Backward.Tube.Form.test_density
+#print axioms Periods.Backward.Tube.Form.linear_dir
+#print axioms Periods.Backward.Tube.Form.linear_plus
+#print axioms Periods.Backward.Tube.Form.linear_minus
+#print axioms Periods.Backward.Tube.Form.linear_mul
+#print axioms Periods.Backward.Tube.Form.lift_zero
+#print axioms Periods.Backward.Tube.Form.combination
+#print axioms Periods.Backward.Tube.Form.identity_raw
+#print axioms Periods.Backward.Tube.Form.identity_density
+#print axioms Periods.Backward.Tube.Form.continuous_form
+#print axioms Periods.Backward.Tube.Form.simultaneous
+#print axioms Periods.Backward.Tube.Form.first
+#print axioms Periods.Backward.Tube.Form.eliminate
+#print axioms Periods.Backward.Tube.Form.vertical_null
+#print axioms Periods.Backward.Tube.Form.two_parts
+#print axioms Periods.Backward.Tube.Form.squares
+#print axioms Periods.Backward.Tube.Form.minimum
+#print axioms Periods.Backward.Tube.Form.minor
+#print axioms Periods.Backward.Tube.Form.slope_borel
+#print axioms Periods.Backward.Tube.Form.extra_borel
+#print axioms Periods.Backward.Tube.Form.result_ac
+#print axioms Periods.Backward.Tube.Form.result_density
+#print axioms Periods.Backward.Tube.Form.dominated
+#print axioms Periods.Backward.Tube.Form.no_remainder
+#print axioms Periods.Backward.Tube.Form.rank
+#print axioms Periods.Backward.Tube.Form.agree
+#print axioms Periods.Backward.Tube.Form.square_measurable
+#print axioms Periods.Backward.Tube.Form.graph
+#print axioms Periods.Backward.Tube.Form.on_sets
+#print axioms Periods.Backward.Tube.Form.horizontal_mass
+#print axioms Periods.Backward.Tube.Form.tail_floor
+#print axioms Periods.Backward.Tube.Form.two_bounds
+#print axioms Periods.Backward.Tube.Form.tails
 #print axioms Periods.Backward.Tube.Slope.debt_borel
 #print axioms Periods.Backward.Tube.Slope.one
 #print axioms Periods.Backward.Tube.Slope.debt_slice

@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,142 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,467 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,222 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,480 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7348,6 +7348,19 @@ These 35,142 theorem names come from the Lean environment used by [Audit.lean](A
 * [TraceMeans](MandelbrotArea/TraceMeans.lean) **`MandelbrotArea.Periods.Susceptibility.`** `avoids` `cauchy_means` `convolve` `recurrent` `squared` `trace_means`
 * [TraceMoments](MandelbrotArea/TraceMoments.lean) **`MandelbrotArea.Periods.Susceptibility.`** `all_tests` `reflected.eq_1` `reflected_at` `reflected_base` `reflected_eq` `reflected_zero` `trace_moments`
 * [TracePoles](MandelbrotArea/TracePoles.lean) **`MandelbrotArea.Periods.Susceptibility.`** `candidate_iff` `candidates.eq_1` `moments` `outside_analytic` `plain_parts` `trace_parts` `values`
+* [TraceQuadraticDensities](MandelbrotArea/TraceQuadraticDensities.lean) **`MandelbrotArea.Periods.Backward.Tube.Form.`** `qform_measurable` `qform_nn` `test.eq_1` `test.eq_2` `test.eq_3` `test.eq_def` `test_density` `value.eq_1` `value.eq_2` `value.eq_3` `value.eq_def`
+* [TraceQuadraticEvaluate](MandelbrotArea/TraceQuadraticEvaluate.lean) **`MandelbrotArea.Periods.Backward.Tube.Form.`** `evaluate` `preserve` `test.eq_1` `test.eq_2` `test.eq_3` `test.eq_def` `value.eq_1` `value.eq_2` `value.eq_3` `value.eq_def`
+* [TraceQuadraticGraph](MandelbrotArea/TraceQuadraticGraph.lean) **`MandelbrotArea.Periods.Backward.Tube.Form.`** `agree` `graph` `normSquare.eq_1` `square_measurable`
+* [TraceQuadraticHorizontal](MandelbrotArea/TraceQuadraticHorizontal.lean) **`MandelbrotArea.Periods.Backward.Tube.Form.`** `horizontal_mass` `on_sets` `tail_floor`
+* [TraceQuadraticPolarization](MandelbrotArea/TraceQuadraticPolarization.lean) **`MandelbrotArea.Periods.Backward.Tube.Form.`** `combination` `identity_density` `identity_raw` `imagPart.eq_1` `quadratic.eq_1` `raw.eq_1` `realPart.eq_1`
+* [TraceQuadraticPositive](MandelbrotArea/TraceQuadraticPositive.lean) **`MandelbrotArea.Periods.Backward.Tube.Form.`** `continuous_form` `eliminate` `first` `simultaneous` `vertical_null`
+* [TraceQuadraticRank](MandelbrotArea/TraceQuadraticRank.lean) **`MandelbrotArea.Periods.Backward.Tube.Form.`** `dominated` `no_remainder` `rank` `slope.eq_1`
+* [TraceQuadraticSigned](MandelbrotArea/TraceQuadraticSigned.lean) **`MandelbrotArea.Periods.Backward.Tube.Form.`** `lift_zero` `linear_dir` `linear_minus` `linear_mul` `linear_plus`
+* [TraceQuadraticSlope](MandelbrotArea/TraceQuadraticSlope.lean) **`MandelbrotArea.Periods.Backward.Tube.Form.`** `extra_borel` `result_ac` `result_density` `slope_borel`
+* [TraceQuadraticSquares](MandelbrotArea/TraceQuadraticSquares.lean) **`MandelbrotArea.Periods.Backward.Tube.Form.`** `minimum` `minor` `remainder.eq_1` `squares` `two_parts` `velocity.eq_1`
+* [TraceQuadraticStage](MandelbrotArea/TraceQuadraticStage.lean) **`MandelbrotArea.Periods.Backward.Tube.Form.`** `converge` `result.eq_1` `result_eq` `size_eq` `source.eq_1` `source_eq`
+* [TraceQuadraticTails](MandelbrotArea/TraceQuadraticTails.lean) **`MandelbrotArea.Periods.Backward.Tube.Form.`** `tails` `two_bounds`
+* [TraceQuadraticTerms](MandelbrotArea/TraceQuadraticTerms.lean) **`MandelbrotArea.Periods.Backward.Tube.Form.`** `Term.brecOn.eq` `Term.direction.inj` `Term.direction.injEq` `Term.direction.sizeOf_spec` `Term.plus.inj` `Term.plus.injEq` `Term.plus.sizeOf_spec` `Term.times.inj` `Term.times.injEq` `Term.times.sizeOf_spec` `transfer` `value_borel` `value_nonneg`
 * [TraceRescaling](MandelbrotArea/TraceRescaling.lean) **`MandelbrotArea.Periods.Susceptibility.`** `extract.eq_1` `extract_analytic` `extract_off` `extract_rec` `linear_extract`
 * [TraceResidue](MandelbrotArea/TraceResidue.lean) **`MandelbrotArea.Periods.Susceptibility.`** `center_residue` `first_residue` `residue_multiple` `residue_skips` `support`
 * [TraceRotations](MandelbrotArea/TraceRotations.lean) **`MandelbrotArea.Periods.Susceptibility.`** `rotated_det` `rotated_log` `rotationCost.eq_1` `rotationTerm.eq_1` `rotation_bound` `rotation_converges`

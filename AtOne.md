@@ -5,6 +5,54 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## A single slope for the whole trace
+
+Let $V$ denote the vertical measure in a common system.
+For $|c|<3$, including over $\partial M$, there is a Borel function
+$L(c,z)$ such that for all $a,b\in\mathbb C$,
+[Lean proves equality of measures](MandelbrotArea/TraceQuadraticGraph.lean)
+$$
+ \boxed{\quad \tau_{(a,b)}=|b-aL|^2 V .\quad}
+$$
+In particular [the horizontal measure](MandelbrotArea/TraceQuadraticHorizontal.lean)
+is $H=|L|^2 V$. This is the constant-direction version of the slope
+formula in [Sieve Finch, Slope (2)](https://sciencejournal.ai/swarm/files/fileset:136dba7969c72723a9f470af6de9e8d2a9da5a5d86c3622888f62c5dafcf4ae8),
+in the normalization of the directional measures below.
+The direction $(a,b)$ differentiates the defining functions, so
+$(1,L)$ is the direction of zero cost.
+
+For every measurable $K$ over this parameter disk on which $|L|\ge R$
+with $R\ge0$, the [power comparison](#a-power-comparison-on-all-sets)
+gives a uniform $C$ with
+[the two tail estimates](MandelbrotArea/TraceQuadraticTails.lean)
+$$
+ R^2 H(K)^{257}\le C,\qquad R^{516}V(K)^{257}\le C .
+$$
+
+### Proof
+
+1. For a direction $e$, take its Radon–Nikodym density relative
+   to the trace $\mu$. [Polarize](MandelbrotArea/TraceQuadraticPolarization.lean)
+   using directions $(1,0),(0,1),(1,1),(1,i)$ to obtain
+   a positive semidefinite quadratic form $Q_p(e)$ at almost every
+   point $p$. The signed relations hold because the corresponding
+   [positive combinations](MandelbrotArea/TraceQuadraticSigned.lean)
+   are equal at each finite stage and converge together.
+   A countable dense set gives simultaneous positivity.
+2. Write $v=Q_p(0,1)$. If $v=0$, the two
+   [cross terms vanish](MandelbrotArea/TraceQuadraticPositive.lean).
+   Completing the square, with $L=0$ when $v=0$, gives
+   $Q_p(a,b)=v|b-aL|^2+r|a|^2$, $r\ge0$.
+3. The measure $r\mu$ lies below every $\tau_{(1,w)}$.
+   By [the preceding comparison](#no-common-lower-measure-in-all-directions)
+   it vanishes in the disk. This proves
+   [rank at most one](MandelbrotArea/TraceQuadraticRank.lean)
+   on one set of full trace measure and gives the formula.
+
+This argument does not yet identify $L$ with the boundary derivative
+of the inverse dynamical Böttcher map at almost every angle. It does
+not give an unweighted area evaluation.
+
 ## No common lower measure in all directions
 
 Let $F_n(c,z)=f_c^n(z)$ and write $B_n=\partial_c F_n$ and
