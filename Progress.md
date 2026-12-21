@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Vanishing exterior logarithmic error](AtOne.md#vanishing-exterior-logarithmic-error). For every weak limit of the capped polynomial pullbacks, Lean proves that the absolute exterior error goes to zero with no degree normalization. The uniform logarithmic tail works for every continuous moving target.
+
 [Uniform mass near moving targets](AtOne.md#uniform-mass-near-moving-targets). Both derivative contributions to the finite pullback measure have exponentially summable tube bounds uniform in every measurable target over the exterior. The proof uses an unvisited annulus and the improved first entrance estimate.
 
 [From return speed to inverse disks](Cubic.md#from-return-speed-to-inverse-disks). Polynomially fast returns with bounded exit derivative supply shielding and a power bound on all earlier inverse derivatives along a common sequence. A close pair then restricts parameter derivatives at every later visit of comparable size if coverage fails.

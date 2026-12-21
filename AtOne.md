@@ -5,6 +5,47 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Vanishing exterior logarithmic error
+
+Use $P_n(c)=f_c^n(c)$ and write $G(c,z)$ for the escape rate,
+zero on the filled set and asymptotic to $\log|z|$ at infinity.
+In Lean it is the [negative logarithm](MandelbrotArea/TraceWeakGreen.lean)
+of Ray's positive potential. Set $g(c)=G(c,c)$, $X=\{|c|<3,\ c\notin M\}$,
+and $Q=\{|c|,|z|\le4\}$. With $F_k=f_c^k(z)$ take
+$$
+ d\mu_k = \mathbf 1_Q 2^{-k}(1-|F_k|^2)_+
+ (|\partial_c F_k|^2+|\partial_z F_k|^2)\,dA(z)\,dA(c).
+$$
+These measures have mass at most $32\pi^2$. They have a
+[weak cluster point](MandelbrotArea/TraceWeakLimit.lean) as $k\to\infty$.
+For **every** such $\mu$, [Lean proves](MandelbrotArea/TraceWeakExterior.lean)
+$$
+ \boxed{\displaystyle \lim_{n\to\infty}\int_{X\times\mathbb C}
+ \big|\log |z-P_n(c)|-2^n g(c)\big|\,d\mu(c,z)=0.}
+$$
+There is no division by $2^n$ in this limit. The graphs of all continuous
+targets over $X$ are null, so the value assigned to $\log 0$ is immaterial.
+
+* The weight gives $\mu_k\le\nu_k$ for the [finite estimate](#uniform-mass-near-moving-targets).
+  Since the exterior tubes are open for continuous targets, the
+  [same bound](MandelbrotArea/TraceWeakTubes.lean) holds for $\mu$.
+* At $r_h=2^{-8192h}$, replacing $d=|z-Z(c)|$ by $\max(d,r_h)$
+  in the logarithm costs at most
+  $16384\pi^2\sum_{j\ge h}2^j E_j$ in the integral, uniformly
+  in the continuous function $Z$. This [tail tends to zero](MandelbrotArea/TraceWeakTruncate.lean).
+* For fixed $h$, put $y=P_n(c)$. The clipped difference is
+  $\log(\max(r_h,|z-y|)\exp(-G(c,y)))$ by the exact iteration law.
+  It is [uniformly bounded](MandelbrotArea/TraceWeakBound.lean) on
+  $Q$ for all $n$ and tends to zero on $X\times\mathbb C$.
+  [Dominated convergence](MandelbrotArea/TraceWeakClipped.lean)
+  and the uniform tail estimate finish the argument.
+
+This is the scalar mass estimate needed for the exterior term of
+[FractionalLift (7)](https://sciencejournal.ai/swarm/files/fileset:dc85cd716de5654ee6daa6ab5ea5c4efc13ac2e13f201bf692cf0ef7ae7d3fd8).
+The test function identity for the limiting mass is a separate step.
+The coefficient comparison in (7) and the evaluation of the unweighted
+sum do not follow from the scalar estimate alone.
+
 ## Uniform mass near moving targets
 
 This addresses the exterior integral proposed by Sieve Finch in

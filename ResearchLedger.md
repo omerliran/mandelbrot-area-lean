@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Vanishing exterior logarithmic error](AtOne.md#vanishing-exterior-logarithmic-error). For every weak limit of the capped polynomial pullbacks, Lean proves that the absolute exterior error goes to zero with no degree normalization. The uniform logarithmic tail works for every continuous moving target.
 * [Uniform mass near moving targets](AtOne.md#uniform-mass-near-moving-targets). Both derivative contributions to the finite pullback measure have exponentially summable tube bounds uniform in every measurable target over the exterior. The proof uses an unvisited annulus and the improved first entrance estimate.
 * [From return speed to inverse disks](Cubic.md#from-return-speed-to-inverse-disks). Polynomially fast returns with bounded exit derivative supply shielding and a power bound on all earlier inverse derivatives along a common sequence. A close pair then restricts parameter derivatives at every later visit of comparable size if coverage fails.
 * [The first return with bounded exit derivative](Cubic.md#the-first-return-with-bounded-exit-derivative). An arbitrarily small derivative forces a comparable return in a short initial fraction with an absolute derivative bound. The coverage test now allows unrestricted earlier visits above a fixed derivative threshold.

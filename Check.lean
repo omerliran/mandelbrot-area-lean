@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceWeakBox
+import MandelbrotArea.TraceWeakApprox
+import MandelbrotArea.TraceWeakLimit
+import MandelbrotArea.TraceWeakTubes
+import MandelbrotArea.TraceWeakLevels
+import MandelbrotArea.TraceWeakTruncate
+import MandelbrotArea.TraceWeakGreen
+import MandelbrotArea.TraceWeakEscape
+import MandelbrotArea.TraceWeakBound
+import MandelbrotArea.TraceWeakClipped
+import MandelbrotArea.TraceWeakExterior
 import MandelbrotArea.TraceTubeBudget
 import MandelbrotArea.TraceTubeVacant
 import MandelbrotArea.TraceTubeStop
@@ -1669,6 +1680,54 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Weak.compact_box
+#check Periods.Backward.Tube.Weak.plane
+#check Periods.Backward.Tube.Weak.box_bound
+#check Periods.Backward.Tube.Weak.nonnegative
+#check Periods.Backward.Tube.Weak.continuous_density
+#check Periods.Backward.Tube.Weak.compare
+#check Periods.Backward.Tube.Weak.domination
+#check Periods.Backward.Tube.Weak.approx_bound
+#check Periods.Backward.Tube.Weak.beyond
+#check Periods.Backward.Tube.Weak.model_eq
+#check Periods.Backward.Tube.Weak.model_member
+#check Periods.Backward.Tube.Weak.compact_limit
+#check Periods.Backward.Tube.Weak.open_bound
+#check Periods.Backward.Tube.Weak.exists_limit
+#check Periods.Backward.Tube.Weak.open_outside
+#check Periods.Backward.Tube.Weak.open_tube
+#check Periods.Backward.Tube.Weak.estimate
+#check Periods.Backward.Tube.Weak.graphs
+#check Periods.Backward.Tube.Weak.positive
+#check Periods.Backward.Tube.Weak.unit
+#check Periods.Backward.Tube.Weak.smaller
+#check Periods.Backward.Tube.Weak.shrinking
+#check Periods.Backward.Tube.Weak.log_cost
+#check Periods.Backward.Tube.Weak.charge_level
+#check Periods.Backward.Tube.Weak.zone_open
+#check Periods.Backward.Tube.Weak.tail_zero
+#check Periods.Backward.Tube.Weak.fees
+#check Periods.Backward.Tube.Weak.truncate
+#check Periods.Backward.Tube.Weak.continuous_value
+#check Periods.Backward.Tube.Weak.continuous_green
+#check Periods.Backward.Tube.Weak.iterate_green
+#check Periods.Backward.Tube.Weak.diagonal
+#check Periods.Backward.Tube.Weak.asymptotic
+#check Periods.Backward.Tube.Weak.normalized
+#check Periods.Backward.Tube.Weak.offset
+#check Periods.Backward.Tube.Weak.approach
+#check Periods.Backward.Tube.Weak.continuous_kernel
+#check Periods.Backward.Tube.Weak.far
+#check Periods.Backward.Tube.Weak.uniform_kernel
+#check Periods.Backward.Tube.Weak.continuous_capped
+#check Periods.Backward.Tube.Weak.clipped_identity
+#check Periods.Backward.Tube.Weak.clipped_limit
+#check Periods.Backward.Tube.Weak.supported
+#check Periods.Backward.Tube.Weak.clipped_integral
+#check Periods.Backward.Tube.Weak.graph_null
+#check Periods.Backward.Tube.Weak.separate
+#check Periods.Backward.Tube.Weak.exterior_zero
+#check Periods.Backward.Tube.Weak.exterior_witness
 #check Periods.Backward.Tube.start
 #check Periods.Backward.Tube.Confined.shorten
 #check Periods.Backward.Tube.budget_mono
@@ -7511,6 +7570,54 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Weak.compact_box
+#print axioms Periods.Backward.Tube.Weak.plane
+#print axioms Periods.Backward.Tube.Weak.box_bound
+#print axioms Periods.Backward.Tube.Weak.nonnegative
+#print axioms Periods.Backward.Tube.Weak.continuous_density
+#print axioms Periods.Backward.Tube.Weak.compare
+#print axioms Periods.Backward.Tube.Weak.domination
+#print axioms Periods.Backward.Tube.Weak.approx_bound
+#print axioms Periods.Backward.Tube.Weak.beyond
+#print axioms Periods.Backward.Tube.Weak.model_eq
+#print axioms Periods.Backward.Tube.Weak.model_member
+#print axioms Periods.Backward.Tube.Weak.compact_limit
+#print axioms Periods.Backward.Tube.Weak.open_bound
+#print axioms Periods.Backward.Tube.Weak.exists_limit
+#print axioms Periods.Backward.Tube.Weak.open_outside
+#print axioms Periods.Backward.Tube.Weak.open_tube
+#print axioms Periods.Backward.Tube.Weak.estimate
+#print axioms Periods.Backward.Tube.Weak.graphs
+#print axioms Periods.Backward.Tube.Weak.positive
+#print axioms Periods.Backward.Tube.Weak.unit
+#print axioms Periods.Backward.Tube.Weak.smaller
+#print axioms Periods.Backward.Tube.Weak.shrinking
+#print axioms Periods.Backward.Tube.Weak.log_cost
+#print axioms Periods.Backward.Tube.Weak.charge_level
+#print axioms Periods.Backward.Tube.Weak.zone_open
+#print axioms Periods.Backward.Tube.Weak.tail_zero
+#print axioms Periods.Backward.Tube.Weak.fees
+#print axioms Periods.Backward.Tube.Weak.truncate
+#print axioms Periods.Backward.Tube.Weak.continuous_value
+#print axioms Periods.Backward.Tube.Weak.continuous_green
+#print axioms Periods.Backward.Tube.Weak.iterate_green
+#print axioms Periods.Backward.Tube.Weak.diagonal
+#print axioms Periods.Backward.Tube.Weak.asymptotic
+#print axioms Periods.Backward.Tube.Weak.normalized
+#print axioms Periods.Backward.Tube.Weak.offset
+#print axioms Periods.Backward.Tube.Weak.approach
+#print axioms Periods.Backward.Tube.Weak.continuous_kernel
+#print axioms Periods.Backward.Tube.Weak.far
+#print axioms Periods.Backward.Tube.Weak.uniform_kernel
+#print axioms Periods.Backward.Tube.Weak.continuous_capped
+#print axioms Periods.Backward.Tube.Weak.clipped_identity
+#print axioms Periods.Backward.Tube.Weak.clipped_limit
+#print axioms Periods.Backward.Tube.Weak.supported
+#print axioms Periods.Backward.Tube.Weak.clipped_integral
+#print axioms Periods.Backward.Tube.Weak.graph_null
+#print axioms Periods.Backward.Tube.Weak.separate
+#print axioms Periods.Backward.Tube.Weak.exterior_zero
+#print axioms Periods.Backward.Tube.Weak.exterior_witness
 #print axioms Periods.Backward.Tube.start
 #print axioms Periods.Backward.Tube.Confined.shorten
 #print axioms Periods.Backward.Tube.budget_mono
