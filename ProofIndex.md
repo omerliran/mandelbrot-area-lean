@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,360 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,511 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,402 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,525 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7320,6 +7320,20 @@ These 35,360 theorem names come from the Lean environment used by [Audit.lean](A
 * [TraceFiberSlack](MandelbrotArea/TraceFiberSlack.lean) **`MandelbrotArea.Periods.Backward.Tube.Fiber.`** `absorb` `factor_ge` `factor_le` `local_bound`
 * [TraceFiberSum](MandelbrotArea/TraceFiberSum.lean) **`MandelbrotArea.Periods.Backward.Tube.Fiber.`** `bound_push` `weighted` `weighted_sum`
 * [TraceFiberWeight](MandelbrotArea/TraceFiberWeight.lean) **`MandelbrotArea.Periods.Backward.Tube.Fiber.`** `bound` `cost_pos` `fee.eq_1` `protect`
+* [TraceFieldCell](MandelbrotArea/TraceFieldCell.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.`** `cell` `defect_borel` `predicted_borel` `vertical`
+* [TraceFieldChain](MandelbrotArea/TraceFieldChain.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.`** `back` `chain` `next.eq_1` `power` `pull.eq_1` `regular_next` `regular_pull`
+* [TraceFieldCombine](MandelbrotArea/TraceFieldCombine.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.Tested.`** `add` `sub`
+* [TraceFieldFixed](MandelbrotArea/TraceFieldFixed.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.`** `cost.eq_1` `factor_cost` `fixed`
+* [TraceFieldForward](MandelbrotArea/TraceFieldForward.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.`** `inequality` `positive_push`
+* [TraceFieldLaw](MandelbrotArea/TraceFieldLaw.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.`** `angular_next` `angular_recurrence` `next_mem` `recurrence`
+* [TraceFieldMajor](MandelbrotArea/TraceFieldMajor.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.`** `measurable_cost` `upper`
+* [TraceFieldMoving](MandelbrotArea/TraceFieldMoving.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.`** `moving`
+* [TraceFieldMultiply](MandelbrotArea/TraceFieldMultiply.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.`** `Tested.multiply` `expand`
+* [TraceFieldOpen](MandelbrotArea/TraceFieldOpen.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.`** `minorants` `open_bound`
+* [TraceFieldPartition](MandelbrotArea/TraceFieldPartition.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.`** `bound` `zero`
+* [TraceFieldPush](MandelbrotArea/TraceFieldPush.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.`** `push` `two`
+* [TraceFieldStages](MandelbrotArea/TraceFieldStages.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.`** `Tested.finite` `Tested.limit` `Tested.test` `all_stages` `change`
+* [TraceFieldTransfer](MandelbrotArea/TraceFieldTransfer.lean) **`MandelbrotArea.Periods.Backward.Tube.Field.`** `local_bound` `patch_open` `patch_sub` `transfer`
 * [TraceGreenDirection](MandelbrotArea/TraceGreenDirection.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `evaluate` `expression.eq_1` `first` `regular` `second.eq_1`
 * [TraceGreenLaplacian](MandelbrotArea/TraceGreenLaplacian.lean) **`MandelbrotArea.Periods.Backward.Tube.`** `Green.continuous_lap` `Green.direction.eq_1` `Green.lap.eq_1` `Green.laplacian` `Green.once` `Green.poly.eq_1` `Green.scalar` `Green.smooth_approx` `Green.twice` `Weak.density.eq_1`
 * [TraceGreenLimit](MandelbrotArea/TraceGreenLimit.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `pairing_limit` `trace` `trace_witness`

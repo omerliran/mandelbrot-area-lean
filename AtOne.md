@@ -5,6 +5,62 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## The slope recurrence on the closed Mandelbrot set
+
+Set $T(c,z)=(c,z^2+c)$, and let $L$ be the [Borel slope](#a-single-slope-for-the-whole-trace)
+of any common limiting system. Lean proves
+[the recurrence](MandelbrotArea/TraceFieldLaw.lean)
+$$
+ \boxed{\quad L(T(c,z))=1+2zL(c,z)\quad}
+$$
+for almost every $(c,z)$ in $M\times\mathbb C$ with respect to
+the vertical measure $V$. This includes any mass above $\partial M$.
+By the [angular lift](#the-vertical-trace-and-the-angular-lift) one
+may substitute $z=Z(c,\theta)$ almost everywhere in area times angle.
+
+### The estimate before passing to the limit
+
+Pull a direction $e=(a,b)$ back by setting
+$E(c,z)=(2za,b-a)$. The differential of $T$ takes $E$ to
+$2ze$. For the finite directional densities $q_n$ this gives
+[the identity](MandelbrotArea/TraceFieldChain.lean)
+$$
+ q_{n+1}(E,p)=\tfrac12|2z|^2\,q_n(e,Tp),
+ \qquad p=(c,z).
+$$
+It remains valid at $z=0$. A [change of variables](MandelbrotArea/TraceFieldPush.lean)
+uses at most two preimages, canceling the factor $1/2$.
+
+On smooth compactly supported tests in the window, the full sequence
+of densities converges in each fixed direction by integration by
+parts. Polarization in four fixed directions gives the result for
+[any smooth field](MandelbrotArea/TraceFieldMoving.lean). This matters
+because the identity uses two consecutive indices. There is no
+subsequence alignment hypothesis.
+
+### Recovering the slope
+
+Write $D(c,z)=1+2zL(c,z)$. For each Borel
+$K\subset\{|c|<5/2,\ |z|<3\}$ and every $a,b$, Lean proves
+[the transport estimate](MandelbrotArea/TraceFieldTransfer.lean)
+$$
+ \int_{T^{-1}K}|b-aD|^2\,dV
+ \le \int_K |b-aL|^2\,dV.
+$$
+Use nonnegative smooth minorants on open sets, Fatou's lemma and
+outer regularity. For $(a,b)=(0,1)$ this gives $V(T^{-1}K)\le V(K)$.
+
+Partition the target by a countable cover of the slope plane with
+disks of radius $\varepsilon$. In each [piece](MandelbrotArea/TraceFieldCell.lean)
+take $a=1$ and $b$ the center of its disk. Adding the estimates bounds
+the integral of $|L\circ T-D|^2$ over the full inverse image by
+$4\varepsilon^2$ times the vertical mass of the target. The
+[error vanishes](MandelbrotArea/TraceFieldPartition.lean). Almost every
+landing point over $M$ maps into the target, which proves the claim.
+
+The recurrence alone still leaves the question of identifying $L$
+with the angular trace of the derivative of the inverse Böttcher map.
+
 ## The vertical trace and the angular lift
 
 Let $X=M\times(-\pi,\pi)$ with $\lambda=dA(c)\,d\theta$.

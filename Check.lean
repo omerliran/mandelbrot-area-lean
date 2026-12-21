@@ -12,6 +12,20 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceFieldStages
+import MandelbrotArea.TraceFieldFixed
+import MandelbrotArea.TraceFieldCombine
+import MandelbrotArea.TraceFieldMultiply
+import MandelbrotArea.TraceFieldMoving
+import MandelbrotArea.TraceFieldChain
+import MandelbrotArea.TraceFieldPush
+import MandelbrotArea.TraceFieldForward
+import MandelbrotArea.TraceFieldMajor
+import MandelbrotArea.TraceFieldOpen
+import MandelbrotArea.TraceFieldTransfer
+import MandelbrotArea.TraceFieldCell
+import MandelbrotArea.TraceFieldPartition
+import MandelbrotArea.TraceFieldLaw
 import MandelbrotArea.TraceLiftFiber
 import MandelbrotArea.TraceLiftMask
 import MandelbrotArea.TraceLiftRestriction
@@ -1878,6 +1892,42 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Field.all_stages
+#check Periods.Backward.Tube.Field.change
+#check Periods.Backward.Tube.Field.factor_cost
+#check Periods.Backward.Tube.Field.fixed
+#check Periods.Backward.Tube.Field.Tested.add
+#check Periods.Backward.Tube.Field.Tested.sub
+#check Periods.Backward.Tube.Field.Tested.multiply
+#check Periods.Backward.Tube.Field.expand
+#check Periods.Backward.Tube.Field.moving
+#check Periods.Backward.Tube.Field.regular_next
+#check Periods.Backward.Tube.Field.regular_pull
+#check Periods.Backward.Tube.Field.back
+#check Periods.Backward.Tube.Field.power
+#check Periods.Backward.Tube.Field.chain
+#check Periods.Backward.Tube.Field.two
+#check Periods.Backward.Tube.Field.push
+#check Periods.Backward.Tube.Field.positive_push
+#check Periods.Backward.Tube.Field.inequality
+#check Periods.Backward.Tube.Field.measurable_cost
+#check Periods.Backward.Tube.Field.upper
+#check Periods.Backward.Tube.Field.minorants
+#check Periods.Backward.Tube.Field.open_bound
+#check Periods.Backward.Tube.Field.patch_open
+#check Periods.Backward.Tube.Field.patch_sub
+#check Periods.Backward.Tube.Field.local_bound
+#check Periods.Backward.Tube.Field.transfer
+#check Periods.Backward.Tube.Field.predicted_borel
+#check Periods.Backward.Tube.Field.defect_borel
+#check Periods.Backward.Tube.Field.vertical
+#check Periods.Backward.Tube.Field.cell
+#check Periods.Backward.Tube.Field.bound
+#check Periods.Backward.Tube.Field.zero
+#check Periods.Backward.Tube.Field.angular_next
+#check Periods.Backward.Tube.Field.next_mem
+#check Periods.Backward.Tube.Field.recurrence
+#check Periods.Backward.Tube.Field.angular_recurrence
 #check Periods.Backward.Tube.Lift.first
 #check Periods.Backward.Tube.Lift.second
 #check Periods.Backward.Tube.Lift.slice
@@ -8344,6 +8394,42 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Field.all_stages
+#print axioms Periods.Backward.Tube.Field.change
+#print axioms Periods.Backward.Tube.Field.factor_cost
+#print axioms Periods.Backward.Tube.Field.fixed
+#print axioms Periods.Backward.Tube.Field.Tested.add
+#print axioms Periods.Backward.Tube.Field.Tested.sub
+#print axioms Periods.Backward.Tube.Field.Tested.multiply
+#print axioms Periods.Backward.Tube.Field.expand
+#print axioms Periods.Backward.Tube.Field.moving
+#print axioms Periods.Backward.Tube.Field.regular_next
+#print axioms Periods.Backward.Tube.Field.regular_pull
+#print axioms Periods.Backward.Tube.Field.back
+#print axioms Periods.Backward.Tube.Field.power
+#print axioms Periods.Backward.Tube.Field.chain
+#print axioms Periods.Backward.Tube.Field.two
+#print axioms Periods.Backward.Tube.Field.push
+#print axioms Periods.Backward.Tube.Field.positive_push
+#print axioms Periods.Backward.Tube.Field.inequality
+#print axioms Periods.Backward.Tube.Field.measurable_cost
+#print axioms Periods.Backward.Tube.Field.upper
+#print axioms Periods.Backward.Tube.Field.minorants
+#print axioms Periods.Backward.Tube.Field.open_bound
+#print axioms Periods.Backward.Tube.Field.patch_open
+#print axioms Periods.Backward.Tube.Field.patch_sub
+#print axioms Periods.Backward.Tube.Field.local_bound
+#print axioms Periods.Backward.Tube.Field.transfer
+#print axioms Periods.Backward.Tube.Field.predicted_borel
+#print axioms Periods.Backward.Tube.Field.defect_borel
+#print axioms Periods.Backward.Tube.Field.vertical
+#print axioms Periods.Backward.Tube.Field.cell
+#print axioms Periods.Backward.Tube.Field.bound
+#print axioms Periods.Backward.Tube.Field.zero
+#print axioms Periods.Backward.Tube.Field.angular_next
+#print axioms Periods.Backward.Tube.Field.next_mem
+#print axioms Periods.Backward.Tube.Field.recurrence
+#print axioms Periods.Backward.Tube.Field.angular_recurrence
 #print axioms Periods.Backward.Tube.Lift.first
 #print axioms Periods.Backward.Tube.Lift.second
 #print axioms Periods.Backward.Tube.Lift.slice
