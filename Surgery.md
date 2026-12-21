@@ -5449,6 +5449,119 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## A center from a partition of the orbit
+
+Let $c$ satisfy `InfiniteReturns`. Put $P_i=f_c^i(c)$, $D_i=(f_c^i)'(c)$,
+$E_i=|D_{i+1}|$, $\sigma_i=\sum_{\ell\le i}1/D_\ell$,
+$W_i=\sum_{\ell\le i}1/|D_\ell|$ and $V_i=P_i'(c)/P_i$.
+Let $d_n$ be the distance to centers of period at most $n+1$.
+The first two criteria use no shield, terminal derivative floor
+or summation over the parameter velocities.
+
+### One cut
+
+Take $0\le j\le n$, $L>0$, $0<\varepsilon\le1/8$ and write
+$B_i=65536 LW_i/\varepsilon$. Assume
+
+* $f_c^j$ is injective on the disk of radius $B_j$ about $c$,
+* $|P_m-P_n|\ge B_n|D_n|$ for every $m<n-j$,
+* $40\varepsilon LW_n |D_n|\le |P_n|$.
+
+If $4\le L|V_n|$ or $8d_n<L$, [there is a component](MandelbrotArea/RimReturnPlaneSuffixComponent.lean)
+$H$ of exact period $n+1$ with center within $L/2$ and
+$$
+ \operatorname{score}(c,H)\le
+ \min\left((24 E_n)^2,\ \left(\frac{3|P_n|^2}{\varepsilon L W_j}\right)^2\right).
+$$
+Unbounded such indices with bounded right hand side give coverage.
+The first disk uses only $W_j$. The second test can exclude almost
+all the critical values when $j$ is near the end.
+
+### An earlier encounter on the derivative scale
+
+At a $B$-shielded horizon $k$, write $r=|P_k|$. There is an $\alpha>0$
+depending only on $B$ such that $t=\alpha r$ gives a lower bound for
+all $|P_i|$ through $k$ and a clear source disk of radius $t^2/4$.
+Write $Z_n=d_n W_n |D_n|$.
+
+For **every** $n\le k$ with $45 Z_n\le |P_n|$ take $K=4718592$.
+[Lean proves](MandelbrotArea/RimReturnPlaneSuffixNecessary.lean)
+there is a single $i<n$ with all four properties
+$$
+ \begin{aligned}
+ |P_i-P_n|&<K Z_n,&
+ t^2 |D_i|&<64K Z_n,\\
+ t^2/4 &< K d_n W_{n-i},&
+ f_c^{n-i}&\text{ fails to be injective on } B(c,Kd_n W_{n-i}).
+ \end{aligned}
+$$
+This statement is independent of coverage. In particular, fix $M\ge1$.
+If $d_kW_k\le Mr^2$ and $45M E_k\le2$, [the weak endpoint estimate](MandelbrotArea/RimReturnPlaneSuffixShield.lean)
+gives, with $C=C(B,M)$,
+$$
+ |P_i-P_k|<C E_k r,\quad |D_i|<C|D_k|,\qquad W_k<C W_{k-i}.
+$$
+The neighborhood shrinks in units of $r$ as $E_k$ decreases.
+
+If coverage fails, [the four properties above](MandelbrotArea/RimReturnPlaneSuffixEventual.lean)
+hold at all sufficiently large $n\le k$ satisfying $E_n\le T$ and
+$Z_n\le M|P_n|$, now with $K=212336640 M$.
+Under the alternative bound $d_n W_n\le Mr^2$ and $E_n\le T$,
+for any fixed positive integer $N$, small enough $r$ and sufficiently
+large $n$, one can take an adjusted $K$ and [also require](MandelbrotArea/RimReturnPlaneSuffixLag.lean)
+$$
+ N(h+1)\le n-i,\qquad |P_h|\le A r,\qquad E_h\ge\eta
+$$
+for some $h$, where $A,\eta>0$ are uniform.
+The proof takes the latest available initial disk and uses the
+[failed inverse on the remaining segment](MandelbrotArea/RimReturnPlaneSuffixBlocked.lean).
+This produces one witness satisfying the distance and derivative bounds.
+[Maximality of the cut](MandelbrotArea/RimReturnPlaneSuffixCollision.lean)
+gives the other two properties.
+
+### Arbitrary finite partitions
+
+Start at time zero with error $e=P>0$ and derivative factor $C=1$.
+For each consecutive interval $[j,h]$ choose $R>0$, $0<\delta\le1$ with
+$$
+ e+L\left(|\sigma_j|+W_h-W_j\right)\le R,\qquad Y=32768 R/\delta .
+$$
+Check [either of two conditions](MandelbrotArea/RimReturnPlaneSuffixMethods.lean)
+on this interval. One suffices independently for each interval.
+
+1. $f_c^{h-j}$ is injective on the disk of radius $Y|D_j|$ about $P_j$.
+2. $|P_m-P_h|\ge Y|D_h|$ for all $m<h-j$.
+
+Update $e$ to $e+\delta R$ and $C$ to $C(1+8\delta)$.
+If at the last time $n$ we have $e|D_n|\le |P_n|/8$ and either
+$4\le L|V_n|$ or $8d_n<L$, [the component theorem](MandelbrotArea/RimReturnPlaneSuffixBlocks.lean)
+gives exact period $n+1$ and score at most
+$\min((6C E_n)^2,(3|P_n|^2/P)^2)$.
+As in the [coverage criterion](MandelbrotArea/RimReturnPlaneSuffixCoverage.lean),
+all the choices may vary with $n$.
+
+### Projecting increments into a future coordinate
+
+For a perturbed orbit, compare the quantities
+$(f_c^{n-i}(w_i)-P_n)/D_n$ at consecutive times $i$ for each future $n$
+in the same interval. A perturbation $D_{i+1}u$ at time $i+1$ changes
+every future projection by $u$ up to $\delta |u|$.
+The [uniform induction](MandelbrotArea/RimReturnPlaneSuffixIterate.lean)
+controls the positions by taking the current time as the future time.
+For an initial point $P_j+D_j v$ and parameter $a$, this gives
+[the leading displacement](MandelbrotArea/RimReturnPlaneSuffixAffine.lean)
+$D_i(v+(\sigma_i-\sigma_j)(a-c))$. The error is at most
+$\delta |D_i|(|v|+(W_i-W_j)|a-c|)$.
+Cauchy estimates in $v$ give the [phase derivative](MandelbrotArea/RimReturnPlaneSuffixPhase.lean)
+and the same disks [exclude shorter periods](MandelbrotArea/RimReturnPlaneSuffixMiss.lean).
+
+At a strong shielded endpoint the absence of earlier strong visits
+in a fixed band on a final segment [gives the large disks](MandelbrotArea/RimReturnPlaneSuffixInject.lean)
+for all its subintervals. The band and strength thresholds depend on
+the prescribed size of the disks. It remains open whether every
+infinitely renormalizable parameter supplies suitable partitions or a
+contradiction to one of the necessary encounters.
+
 ## Removing the spatial square sum at shielded returns
 
 Let $P_i=f_c^i(c)$, $D_i=(f_c^i)'(c)$, $W_n=\sum_{j\le n}|D_j|^{-1}$,
