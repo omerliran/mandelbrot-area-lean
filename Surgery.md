@@ -5449,6 +5449,90 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Parameter motion across the whole orbit segment
+
+Let $c$ satisfy `InfiniteReturns`. Put $f(z)=z^2+c$, $P_n=f^n(c)$,
+$D_n=(f^n)'(c)$, $E_n=|D_{n+1}|$ and $X_n=P_n/P_k$. Write
+$V_n=P_n'/P_n$ and $L_n=(D_nP_n)'/(D_nP_n)$ for the two logarithmic
+**parameter** derivatives. Let $d_k$ be the distance from $c$ to
+the nearest center through period $k+1$.
+
+Fix $B,T\ge1$ and $\eta>0$. Assume $k$ is shielded, meaning
+$|P_k|^2\le B|z-c|$ whenever $f^a(z)=0$ for some $a\le k$.
+Take a strong pair $i<j\le k$, with $|X_i|,|X_j|\le T$ and
+$E_i\ge\eta$. We consider collisions $|X_i-X_j|\to0$.
+
+### Two coverage tests
+
+Suppose coverage fails at $c$. The following two conclusions
+give [sufficient tests for coverage](MandelbrotArea/RimReturnPlaneFlatCoverage.lean)
+by contraposition.
+
+1. For every strong collision, [Lean proves](MandelbrotArea/RimReturnPlaneFlatUniversal.lean)
+   $d_k |L_i-L_j|\to0$. This removes the restriction to neutral
+   collisions. Previously the upper bound was $2\log|\mu|$ for a
+   limiting multiplier $\mu$.
+2. If $|D_j|\ge A|D_i|$ for a fixed $A>1$, there is
+   [simultaneous control](MandelbrotArea/RimReturnPlaneFlatExpansion.lean)
+   of all $0\le n\le k$. For any $\varepsilon>0$ and every
+   sufficiently close such pair,
+   $$
+   \begin{aligned}
+   d_k |V_n-V_k| &\le \varepsilon(1+\log^+ |X_n|),\\
+   d_k |L_n| &\le \varepsilon(1+\log^+ |X_n|+\log^+(1/E_n)).
+   \end{aligned}
+   $$
+   Here $\log^+ t=\max(0,\log t)$. The time $n$ may follow $j$.
+   Neither a strength threshold nor a position bound is required at $n$.
+
+The first test needs a nonvanishing scaled rate difference. The second
+needs a single nonvanishing weighted quantity from the displayed
+inequalities. These tests do not establish either occurrence at an
+arbitrary infinitely renormalizable parameter.
+
+### A small pair controls all weighted rates
+
+The [uniform comparison](MandelbrotArea/RimReturnPlaneFlatFinite.lean)
+has content before multiplying by $d_k$. Suppose, for some fixed
+$\sigma>0$, that $|X_i|\ge\sigma$ and $|X_l-X_i|\ge\sigma$
+for $l<j$, $l\ne i$. For sufficiently close pairs, $V_i\ne V_j$,
+and the two inequalities hold with $d_k$ replaced by $1$ and
+$\varepsilon$ by $C |V_i-V_j|$. The constant depends on $c,B,T,\sigma$.
+The proof works without a relative velocity assumption.
+
+* An [isolated collision](MandelbrotArea/RimReturnPlaneFlatIsolated.lean)
+  forces the local bound for quadratic differentials, by ruling out
+  a return barrier using the inverse theorem on the clear set.
+* [Testing two fields together](MandelbrotArea/RimReturnPlaneFlatColumn.lean)
+  cancels their scalar defects. The field of the close pair has a
+  pole of uniformly positive strength on the collision disk.
+  After [subtracting an analytic function](MandelbrotArea/RimReturnPlaneFlatLocal.lean),
+  all later double-pole fields have bounded contributions on a suitable
+  test circle. The local visit count and the derivative floor through
+  $k$ suffice for this step.
+* [Absorbing the cost](MandelbrotArea/RimReturnPlaneFlatDetect.lean)
+  of the close pair leaves the logarithmic losses from the test at $n$.
+  The [selection argument](MandelbrotArea/RimReturnPlaneFlatSelect.lean)
+  finds a suitable first pair inside any bounded cluster. For an
+  expanding pair the local count is automatic. The previously proved
+  [velocity estimate](MandelbrotArea/RimReturnPlaneMotionUniversal.lean)
+  gives $d_k|V_i-V_j|\to0$ for the selected first pair.
+
+### The limiting multiplier is stationary
+
+Write $a=c+d_k z$ and
+$G_k(z)=(f_a^{j-i})'(P_i(a))$. Under failure of coverage,
+along an ultrafilter of strong collisions, $G_k$ converges
+locally uniformly on $|z|<1$ to $G$ with $|G|\ge1$.
+Now [Lean proves](MandelbrotArea/RimReturnPlaneFlatStationary.lean)
+$G'(0)=0$ for both alternatives. There is a holomorphic logarithm
+$g$ of $G$ satisfying the [quadratic estimate](MandelbrotArea/RimReturnPlaneFlatQuadratic.lean)
+$$
+ (1-|z|^2)|g(z)-g(0)|\le 2 |z|^2\log |G(0)|.
+$$
+The estimate forces constancy when $|G(0)|=1$. For $|G(0)|>1$
+it still allows higher-order variation.
+
 ## Expanding and parabolic collisions
 
 Let $c$ satisfy `InfiniteReturns`. Write $f(z)=z^2+c$,

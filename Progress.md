@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Parameter motion across the whole orbit segment](Surgery.md#parameter-motion-across-the-whole-orbit-segment). Under failure of coverage, every strong collision has vanishing scaled rate difference. Expanding collisions force simultaneous logarithmically weighted bounds through the last visit. The derivative of the limiting multiplier vanishes at the center in both cases. The required collisions and a violation of these bounds remain open.
+
 [Expanding and parabolic collisions](Surgery.md#expanding-and-parabolic-collisions). Lean proves that a strong collision either expands and has bounded local visits or has a root-of-unity multiplier and a nontrivial parabolic power. For expanding collisions the coverage test needs no count, shrinking-scale assumption or time margin. The existence and relative parameter motion of suitable pairs remain open.
 
 [Coverage from slow collisions alone](Surgery.md#coverage-from-slow-collisions-alone). Lean removes the extra geometric hypothesis from the single collision criterion. Every clear point admits inverse branches at a uniform relative size, with no time bound on the return. Existence of arbitrarily accurate slow collisions with a fixed visit bound is still open.
