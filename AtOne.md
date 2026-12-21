@@ -5,6 +5,38 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Zero area of the Julia boundary
+
+For every $c$ satisfying the summability condition below, the
+[boundary of $K_c$ has area zero](MandelbrotArea/FaberPullDensityNull.lean).
+This applies for almost every landing angle.
+
+Let $x\in K_c$ be a point of full planar density with arbitrarily late
+inverse branches $g$ on $B(y,R)$, where $0<R\le1$, $y=f_c^n(x)$
+and $g(y)=x$. These properties hold almost everywhere on $K_c$.
+Suppose $x$ is outside the interior. Then $R|g'(y)|$ must
+[shrink to zero](MandelbrotArea/FaberPullDensityBoundary.lean).
+Indeed, a fixed disk in the image would contain a point escaping
+before all sufficiently late times.
+
+If a disk $B(z,r)$ is disjoint from $K_c$, with $|z-y|<R/2$ and
+$r\le R/2$, its [inverse image](MandelbrotArea/FaberPullDensityMotion.lean)
+contains a complementary disk about $g(z)$ of radius $r|g'(z)|/4$.
+Koebe growth at the two endpoints gives
+$$
+ |g(z)-x| \le \min(2R|g'(y)|,8R|g'(z)|).
+$$
+Take an integer $k>32R/r$. Even the closed disk of radius
+$|g(z)-x|/k$ about $g(z)$ misses $K_c$. Its radius goes to zero,
+contradicting [density](MandelbrotArea/FaberPullDensityAvoid.lean)
+if such branches occur arbitrarily late.
+
+Near each boundary point one can fix a complementary disk for this
+argument. No terminal point can be interior, since then $x$ would
+also be interior. [Compactness](MandelbrotArea/FaberPullDensityCompact.lean)
+excludes all sufficiently late branches, a contradiction. This
+identifies the area of the filled Julia set with the area of its interior.
+
 ## Uniform return area and repeated inverse disks
 
 Under the summability condition below, let $K$ denote the filled Julia

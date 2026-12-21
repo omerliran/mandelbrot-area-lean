@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Zero area of the Julia boundary](AtOne.md#zero-area-of-the-julia-boundary). For almost every landing angle, repeated inverse disks at a density point force that point to be interior. This proves zero area for the boundary of the corresponding filled Julia set.
 * [Uniform return area and repeated inverse disks](AtOne.md#uniform-return-area-and-repeated-inverse-disks). The area of bounded orbits visiting the disk of radius $r$ about zero at time $n$ is at most $Cr$, uniformly in $n$. Almost every bounded orbit admits inverse disks of a fixed positive radius at arbitrarily late times.
 * [Inverse disks at closest returns](AtOne.md#inverse-disks-at-closest-returns). For almost every landing angle, a closest approach to zero at distance $t>0$ sufficiently small permits a full inverse branch of radius $\sqrt t$. All possible obstruction radii near zero satisfy a summable bound.
 * [The Lyapunov exponent for almost every landing angle](AtOne.md#the-lyapunov-exponent-for-almost-every-landing-angle). Both dynamical and parameter derivatives along the critical orbit have exponent $\log 2$ almost surely in angle. The proof uses the second moment of cut logarithms and interpolation between sixth powers.

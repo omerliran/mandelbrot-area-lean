@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberPullDensityBoundary
+import MandelbrotArea.FaberPullDensityMotion
+import MandelbrotArea.FaberPullDensityAvoid
+import MandelbrotArea.FaberPullDensityCompact
+import MandelbrotArea.FaberPullDensityNull
 import MandelbrotArea.FaberPullAreaEscape
 import MandelbrotArea.FaberPullAreaRoots
 import MandelbrotArea.FaberPullAreaCloud
@@ -1601,6 +1606,21 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Pull.escapes_near
+#check Faber.Pull.outside_forward
+#check Faber.Pull.shrink
+#check Faber.Pull.Branch.movement
+#check Faber.Pull.Branch.hole
+#check Faber.Pull.relative_hole
+#check Faber.Pull.avoid
+#check Faber.Pull.local_avoid
+#check Faber.Pull.late
+#check Faber.Pull.thick_interior
+#check Faber.Pull.ae_interior
+#check Faber.Pull.julia_null
+#check Faber.Pull.body_area
+#check Faber.Pull.typical_julia_null
+#check Faber.Pull.typical_body_area
 #check Faber.Pull.before
 #check Faber.Pull.Branch.bound
 #check Faber.Pull.Branch.deriv_upper
@@ -7257,6 +7277,21 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Pull.escapes_near
+#print axioms Faber.Pull.outside_forward
+#print axioms Faber.Pull.shrink
+#print axioms Faber.Pull.Branch.movement
+#print axioms Faber.Pull.Branch.hole
+#print axioms Faber.Pull.relative_hole
+#print axioms Faber.Pull.avoid
+#print axioms Faber.Pull.local_avoid
+#print axioms Faber.Pull.late
+#print axioms Faber.Pull.thick_interior
+#print axioms Faber.Pull.ae_interior
+#print axioms Faber.Pull.julia_null
+#print axioms Faber.Pull.body_area
+#print axioms Faber.Pull.typical_julia_null
+#print axioms Faber.Pull.typical_body_area
 #print axioms Faber.Pull.before
 #print axioms Faber.Pull.Branch.bound
 #print axioms Faber.Pull.Branch.deriv_upper

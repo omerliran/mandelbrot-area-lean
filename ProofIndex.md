@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,325 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,234 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,340 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,239 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -699,6 +699,11 @@ These 34,325 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberPullBranch](MandelbrotArea/FaberPullBranch.lean) **`MandelbrotArea.Faber.Pull.`** `Branch.analytic` `Branch.at_critical` `Branch.cover` `Branch.inj` `Branch.inverse` `Branch.positive` `Branch.right` `Branch.trim` `Good.mono`
 * [FaberPullClean](MandelbrotArea/FaberPullClean.lean) **`MandelbrotArea.Faber.Pull.`** `clear` `clear_at_zero` `clear_radius` `record`
 * [FaberPullCollision](MandelbrotArea/FaberPullCollision.lean) **`MandelbrotArea.Faber.Pull.`** `Branch.collision` `cost.eq_1` `cost_nonneg` `cost_pos` `cost_sq`
+* [FaberPullDensityAvoid](MandelbrotArea/FaberPullDensityAvoid.lean) **`MandelbrotArea.Faber.Pull.`** `avoid`
+* [FaberPullDensityBoundary](MandelbrotArea/FaberPullDensityBoundary.lean) **`MandelbrotArea.Faber.Pull.`** `escapes_near` `outside_forward` `shrink`
+* [FaberPullDensityCompact](MandelbrotArea/FaberPullDensityCompact.lean) **`MandelbrotArea.Faber.Pull.`** `late` `local_avoid` `thick_interior`
+* [FaberPullDensityMotion](MandelbrotArea/FaberPullDensityMotion.lean) **`MandelbrotArea.Faber.Pull.`** `Branch.hole` `Branch.movement` `relative_hole`
+* [FaberPullDensityNull](MandelbrotArea/FaberPullDensityNull.lean) **`MandelbrotArea.Faber.Pull.`** `ae_interior` `body_area` `julia_null` `typical_body_area` `typical_julia_null`
 * [FaberPullGrowth](MandelbrotArea/FaberPullGrowth.lean) **`MandelbrotArea.Faber.Pull.`** `frame.eq_1` `frame_deriv` `frame_inj` `frame_maps` `frame_norm` `framed` `reverse_unit`
 * [FaberPullLift](MandelbrotArea/FaberPullLift.lean) **`MandelbrotArea.Faber.Pull.`** `Branch.lift` `Branch.ne_zero` `analytic_square`
 * [FaberPullNarrow](MandelbrotArea/FaberPullNarrow.lean) **`MandelbrotArea.Faber.Pull.`** `Regular.charge_pos` `Regular.charge_sum` `Regular.small` `Small.budget` `Small.control` `Small.mass` `Small.pos` `Small.size` `charge.eq_1` `narrow`
