@@ -12,6 +12,24 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryShadowIdentity
+import MandelbrotArea.SurgeryShadowOne
+import MandelbrotArea.SurgeryShadowBound
+import MandelbrotArea.SurgeryShadowFlow
+import MandelbrotArea.SurgeryShadowModel
+import MandelbrotArea.SurgeryShadowPaths
+import MandelbrotArea.SurgeryShadowDerivative
+import MandelbrotArea.SurgeryShadowProject
+import MandelbrotArea.SurgeryShadowRoot
+import MandelbrotArea.SurgeryShadowWindow
+import MandelbrotArea.SurgeryShadowDistinct
+import MandelbrotArea.SurgeryShadowAim
+import MandelbrotArea.SurgeryShadowCoverage
+import MandelbrotArea.SurgeryShadowLast
+import MandelbrotArea.SurgeryShadowLastWindow
+import MandelbrotArea.SurgeryShadowLinear
+import MandelbrotArea.SurgeryShadowDirection
+import MandelbrotArea.SurgeryShadowAffine
 import MandelbrotArea.RimReturnPlaneLoadThreshold
 import MandelbrotArea.RimReturnPlaneLoadLoss
 import MandelbrotArea.RimReturnPlaneLoadMinimum
@@ -1441,6 +1459,49 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.Shadow.straight_step
+#check Periods.Surgery.Shadow.bottom
+#check Periods.Surgery.Shadow.enter
+#check Periods.Surgery.Shadow.leave
+#check Periods.Surgery.Shadow.one
+#check Periods.Surgery.Shadow.advance
+#check Periods.Surgery.Shadow.cost_nonneg
+#check Periods.Surgery.Shadow.Bounds.single
+#check Periods.Surgery.Shadow.Bounds.small
+#check Periods.Surgery.Shadow.decode
+#check Periods.Surgery.Shadow.follow
+#check Periods.Surgery.Shadow.tight
+#check Periods.Surgery.Shadow.Model.recovers
+#check Periods.Surgery.Shadow.Model.follows
+#check Periods.Surgery.Shadow.Model.critical_bound
+#check Periods.Surgery.Shadow.Model.orbit_bound
+#check Periods.Surgery.Shadow.exact_product
+#check Periods.Surgery.Shadow.derivative
+#check Periods.Surgery.Shadow.Model.tail_bound
+#check Periods.Surgery.Shadow.real_lower
+#check Periods.Surgery.Shadow.projected_error
+#check Periods.Surgery.Shadow.interior_zero
+#check Periods.Surgery.Shadow.Window.disk
+#check Periods.Surgery.Shadow.Window.price
+#check Periods.Surgery.Shadow.unrepeatable
+#check Periods.Surgery.Shadow.windows
+#check Periods.Surgery.Shadow.Model.price
+#check Periods.Surgery.Shadow.Aim.root
+#check Periods.Surgery.Shadow.Aim.window
+#check Periods.Surgery.Shadow.Aim.component
+#check Periods.Surgery.Shadow.coverage
+#check Periods.Surgery.Shadow.Model.exit
+#check Periods.Surgery.Shadow.Last.root
+#check Periods.Surgery.Shadow.last_window
+#check Periods.Surgery.Shadow.Last.window
+#check Periods.Surgery.Shadow.last_coverage
+#check Periods.Surgery.Shadow.square_error
+#check Periods.Surgery.Shadow.line_model
+#check Periods.Surgery.Shadow.axis_unit
+#check Periods.Surgery.Shadow.line_project
+#check Periods.Surgery.Shadow.line_cap
+#check Periods.Surgery.Shadow.Affine.last
+#check Periods.Surgery.Shadow.affine_coverage
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Echo.Chain.Load.member
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Echo.Chain.Load.capped
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Echo.Chain.Load.bounded
@@ -6478,6 +6539,49 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.Shadow.straight_step
+#print axioms Periods.Surgery.Shadow.bottom
+#print axioms Periods.Surgery.Shadow.enter
+#print axioms Periods.Surgery.Shadow.leave
+#print axioms Periods.Surgery.Shadow.one
+#print axioms Periods.Surgery.Shadow.advance
+#print axioms Periods.Surgery.Shadow.cost_nonneg
+#print axioms Periods.Surgery.Shadow.Bounds.single
+#print axioms Periods.Surgery.Shadow.Bounds.small
+#print axioms Periods.Surgery.Shadow.decode
+#print axioms Periods.Surgery.Shadow.follow
+#print axioms Periods.Surgery.Shadow.tight
+#print axioms Periods.Surgery.Shadow.Model.recovers
+#print axioms Periods.Surgery.Shadow.Model.follows
+#print axioms Periods.Surgery.Shadow.Model.critical_bound
+#print axioms Periods.Surgery.Shadow.Model.orbit_bound
+#print axioms Periods.Surgery.Shadow.exact_product
+#print axioms Periods.Surgery.Shadow.derivative
+#print axioms Periods.Surgery.Shadow.Model.tail_bound
+#print axioms Periods.Surgery.Shadow.real_lower
+#print axioms Periods.Surgery.Shadow.projected_error
+#print axioms Periods.Surgery.Shadow.interior_zero
+#print axioms Periods.Surgery.Shadow.Window.disk
+#print axioms Periods.Surgery.Shadow.Window.price
+#print axioms Periods.Surgery.Shadow.unrepeatable
+#print axioms Periods.Surgery.Shadow.windows
+#print axioms Periods.Surgery.Shadow.Model.price
+#print axioms Periods.Surgery.Shadow.Aim.root
+#print axioms Periods.Surgery.Shadow.Aim.window
+#print axioms Periods.Surgery.Shadow.Aim.component
+#print axioms Periods.Surgery.Shadow.coverage
+#print axioms Periods.Surgery.Shadow.Model.exit
+#print axioms Periods.Surgery.Shadow.Last.root
+#print axioms Periods.Surgery.Shadow.last_window
+#print axioms Periods.Surgery.Shadow.Last.window
+#print axioms Periods.Surgery.Shadow.last_coverage
+#print axioms Periods.Surgery.Shadow.square_error
+#print axioms Periods.Surgery.Shadow.line_model
+#print axioms Periods.Surgery.Shadow.axis_unit
+#print axioms Periods.Surgery.Shadow.line_project
+#print axioms Periods.Surgery.Shadow.line_cap
+#print axioms Periods.Surgery.Shadow.Affine.last
+#print axioms Periods.Surgery.Shadow.affine_coverage
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Echo.Chain.Load.member
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Echo.Chain.Load.capped
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Echo.Chain.Load.bounded

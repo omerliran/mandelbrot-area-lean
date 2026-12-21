@@ -5449,6 +5449,82 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## A coverage test from approximate orbits on a circle
+
+Write $P_i(c)=f_c^i(c)$, $f_c(z)=z^2+c$. Fix $B\ge1$.
+Let $c$ be **any** parameter without an attracting cycle.
+The [affine test](MandelbrotArea/SurgeryShadowAffine.lean) uses the
+following quantities computed from $P_i(c),P_i'(c)$.
+
+Choose $n$ with $P_n'(c)\ne0$, set $R=4|P_n(c)|/|P_n'(c)|$ and
+take $a$ on $|a-c|=R$. For some $d\ne0$, allowed to depend on $a$, form
+$$
+ \begin{aligned}
+ X_i&=P_i(c)+(a-c)P_i'(c),& D_0&=d,& D_{i+1}&=2X_iD_i,\\
+ G_i&=D_i^2/D_{i+1},& E_i&=(a-c)^2P_i'(c)^2/D_{i+1} &&(i<n).
+ \end{aligned}
+$$
+Here $D_i$ is the scaled product **along the approximation**.
+Require $D_i\ne0$ through $n$ and
+$$
+ \begin{aligned}
+ \max_{j\le n}\left|\sum_{i<j}G_i\right|&\le1,&
+ \sum_{i<n}|G_i|^2&\le1,& \sum_{i<n}|E_i|&\le 1/1024,\\
+ |D_n|&\le64|P_n(c)|,&
+ 192|P_n(c)|\,|D_n|&\le B|d|.
+ \end{aligned}
+$$
+If the test holds on the whole circle, some $a_0$ with
+$|a_0-c|\le R/2$ satisfies $P_n(a_0)=0$. Its component has
+score at most $(2B)^2$. Unbounded such $n$ imply coverage.
+The test uses no shielding, center distance, or absolute sum of the
+reciprocals of the actual orbit derivatives.
+
+### Allowing other approximations and earlier marks
+
+For each $a$ on the circle take arbitrary $X_i$ with the same product
+recursion. Replace the numerator of $E_i$ by $X_i^2+a-X_{i+1}$ and
+require $|a-X_0|\le |d|/1024$. Keep the nonvanishing condition and
+the three sum bounds. Pick a common $l<n$ and unit complex number $v$.
+The [general test](MandelbrotArea/SurgeryShadowAim.lean) replaces both
+terminal inequalities by
+$$
+ \begin{aligned}
+ \operatorname{Re}\left(Rv\,\frac{X_l-P_l(c)}{a-c}\right)
+     &\ge 3|P_l(c)|+|D_l|/64,\\
+ 16|D_n| &\le B^{\lfloor n/p\rfloor}|D_{n\bmod p}|
+       \qquad(p\mid l+1).
+ \end{aligned}
+$$
+It [gives a component](MandelbrotArea/SurgeryShadowCoverage.lean) with
+the same distance and score bounds. The actual period divides $l+1$.
+There is no analytic dependence on $a$ required of the comparison data.
+At $l=n$ the [last-step version](MandelbrotArea/SurgeryShadowLast.lean)
+uses $32(|X_n|+|D_n|/64)|D_n|\le B|d|$ in place of all the divisor tests.
+
+### Why a boundary test works
+
+For $Z_i=(P_i(a)-X_i)/D_i$ the exact recurrence is
+$Z_{i+1}=Z_i+G_i Z_i^2+E_i$. Set $b_i=\sum_{j<i}G_j$.
+The [change of variable](MandelbrotArea/SurgeryShadowIdentity.lean)
+$Z_i/(1+b_i Z_i)$ leaves the numerator
+$E_i(1-G_i Z_i)-G_i^2 Z_i^3$ in the difference. This gives
+[$|Z_i|\le1/64$](MandelbrotArea/SurgeryShadowFlow.lean).
+Perturbing the starting point at any time $j$ and applying Cauchy's
+estimate gives
+[$|T_{n,j}(a)|\,|D_j|\le16|D_n|$](MandelbrotArea/SurgeryShadowDerivative.lean)
+for the [actual derivative tails](#an-alternative-using-whole-dynamical-derivative-tails).
+
+The [projection estimate](MandelbrotArea/SurgeryShadowRoot.lean)
+extends to the disk by applying the maximum principle to the exponential
+of the negative divided difference. Comparison on the half-radius
+circle yields the critical root. At the actual period $p$, only the
+tail starting at $n\bmod p$ is needed to
+[bound the score](MandelbrotArea/SurgeryShadowWindow.lean).
+No fixed component can [account for unbounded times](MandelbrotArea/SurgeryShadowDistinct.lean).
+The unresolved step is to obtain these bounds at arbitrarily late
+times for every infinitely renormalizable parameter.
+
 ## A distribution on the failed interval
 
 Use the [same hypotheses and notation](#a-common-starting-time-for-every-endpoint)

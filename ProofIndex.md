@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 33,533 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,074 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 33,597 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,092 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6706,6 +6706,24 @@ These 33,533 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgerySegment](MandelbrotArea/SurgerySegment.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `Trace.compact` `Trace.connected` `Trace.final` `Trace.past` `Trace.start` `closed_segment` `critical_open` `follows` `inside`
 * [SurgerySeparation](MandelbrotArea/SurgerySeparation.lean) **`MandelbrotArea.Periods.Surgery.Tower.`** `separation` `tracks.mono` `tracks.of_phases` `tracks.refl`
 * [SurgerySeveralBlocks](MandelbrotArea/SurgerySeveralBlocks.lean) **`MandelbrotArea.Periods.Surgery.Induced.`** `lift_many` `motion` `phase`
+* [SurgeryShadowAffine](MandelbrotArea/SurgeryShadowAffine.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `Affine.last` `affine_coverage`
+* [SurgeryShadowAim](MandelbrotArea/SurgeryShadowAim.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `Aim.root` `Model.price`
+* [SurgeryShadowBound](MandelbrotArea/SurgeryShadowBound.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `Bounds.errors` `Bounds.signed` `Bounds.single` `Bounds.small` `Bounds.square` `cost.eq_1` `cost_nonneg` `decode`
+* [SurgeryShadowCoverage](MandelbrotArea/SurgeryShadowCoverage.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `Aim.component` `Aim.window` `coverage`
+* [SurgeryShadowDerivative](MandelbrotArea/SurgeryShadowDerivative.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `Model.tail_bound` `derivative` `exact_product`
+* [SurgeryShadowDirection](MandelbrotArea/SurgeryShadowDirection.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `axis.eq_1` `axis_unit` `line_cap` `line_project`
+* [SurgeryShadowDistinct](MandelbrotArea/SurgeryShadowDistinct.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `unrepeatable` `windows`
+* [SurgeryShadowFlow](MandelbrotArea/SurgeryShadowFlow.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `follow` `tight`
+* [SurgeryShadowIdentity](MandelbrotArea/SurgeryShadowIdentity.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `bottom` `enter` `leave` `straight.eq_1` `straight_step`
+* [SurgeryShadowLast](MandelbrotArea/SurgeryShadowLast.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `Last.root` `Model.exit`
+* [SurgeryShadowLastWindow](MandelbrotArea/SurgeryShadowLastWindow.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `Last.window` `last_coverage` `last_window`
+* [SurgeryShadowLinear](MandelbrotArea/SurgeryShadowLinear.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `coefficient.eq_1` `line.eq_1` `line_model` `remainder.eq_1` `square_error`
+* [SurgeryShadowModel](MandelbrotArea/SurgeryShadowModel.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `Model.bounds` `Model.factor` `Model.follows` `Model.initial` `Model.miss` `Model.nonzero` `Model.recovers` `Model.scale` `error.eq_1`
+* [SurgeryShadowOne](MandelbrotArea/SurgeryShadowOne.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `advance` `one`
+* [SurgeryShadowPaths](MandelbrotArea/SurgeryShadowPaths.lean) **`MandelbrotArea.Periods.Surgery.Shadow.Model.`** `critical_bound` `orbit_bound`
+* [SurgeryShadowProject](MandelbrotArea/SurgeryShadowProject.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `projected_error` `projection.eq_1` `real_lower`
+* [SurgeryShadowRoot](MandelbrotArea/SurgeryShadowRoot.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `interior_zero`
+* [SurgeryShadowWindow](MandelbrotArea/SurgeryShadowWindow.lean) **`MandelbrotArea.Periods.Surgery.Shadow.Window.`** `boundary` `disk` `inner` `period_le` `price` `radius`
 * [SurgeryShellAccess](MandelbrotArea/SurgeryShellAccess.lean) **`MandelbrotArea.Periods.Surgery.Shell.`** `Eligible.closest` `Eligible.depth` `Eligible.disk` `Eligible.far` `Eligible.impossible` `Eligible.near` `Eligible.old` `Eligible.omitted` `Eligible.outside` `Eligible.period_bound` `Eligible.positive` `Eligible.thin` `eligible`
 * [SurgeryShellChord](MandelbrotArea/SurgeryShellChord.lean) **`MandelbrotArea.Periods.Surgery.Shell.`** `ratio` `segment`
 * [SurgeryShellCount](MandelbrotArea/SurgeryShellCount.lean) **`MandelbrotArea.Periods.Surgery.Shell.`** `count`
