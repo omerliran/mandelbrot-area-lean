@@ -5,6 +5,49 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Area from consecutive high degrees
+
+Use the [critical iterates and remainder coefficients](#mixed-moments-of-the-critical-orbit)
+below. For $d=2^n$, all $u_{n,j}$ with $j<d-1$ vanish. The next
+$2d-1$ entries are known exactly.
+
+$$
+u_{n,d-1+s}=-\tfrac12 a_{0,s}\qquad(0\le s<2d-1).
+$$
+
+This [initial block](MandelbrotArea/FaberBlockFirst.lean) follows by
+using the cascade twice. First the missing coefficients through degree
+$d-1$ rule out every interior term of the square up to degree $2d-1$.
+The resulting [longer gap](MandelbrotArea/FaberBlockVanish.lean)
+allows the same argument up to degree $4d-3$.
+
+Let $B_n=4\pi\sum_{d-1\le j<3d-2}j|u_{n,j}|^2$ and
+$T=\pi(1+\sum_{j\ge0}|b_j|^2)$. Lean proves
+$$
+ B_n=2^nT-|M|+o(1),\qquad
+ |M|=\lim_{n\to\infty}(B_{n+1}-2B_n).
+$$
+The [first limit](MandelbrotArea/FaberBlockIntercept.lean) bounds the error
+from replacing a finite sum by $T$. The [second](MandelbrotArea/FaberBlockLimit.lean)
+eliminates $T$. Specifically, put
+$C_n=\pi\sum_{0\le j<2d-2}j|b_j|^2$ and $e_n=\pi-|M|-C_n$.
+For $n\ge1$,
+$$
+ e_n\le B_{n+1}-2B_n-|M|\le e_n+3(C_{n+1}-C_n)\le4e_n.
+$$
+The [cusp bound](MandelbrotArea/FaberBlockCusp.lean) makes the
+error at least $\pi/(2\cdot10^8(2n+3)^6)$ for all sufficiently large $n$.
+The cancellation recovers an exact limit but leaves the slow tail.
+
+There is also a [complementary identity](MandelbrotArea/FaberBlockResidual.lean).
+Define
+$$
+ J_n=\int_M |P_n'|^2\,dA+\pi\sum_{j\ge3d-2}j|u_{n,j}|^2.
+$$
+Then $4J_n=4\pi d-B_n$ and $4(2J_n-J_{n+1})\to |M|$.
+This version uses the higher coefficients and a moment of the full
+parameter set. Neither limit gives a finite evaluation yet.
+
 ## Mixed moments of the critical orbit
 
 Write $P_n(c)=f_c^{\circ n}(c)$, $D_n=2^n$, and use the exterior

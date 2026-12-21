@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Area from consecutive high degrees](AtOne.md#area-from-consecutive-high-degrees). The first block in every dyadic row contains an exact copy of the exterior coefficients. Two successive blocks recover the area, with a proven lower bound on the error.
+
 [Mixed moments of the critical orbit](AtOne.md#mixed-moments-of-the-critical-orbit). The cascade coefficients give every pairing of two critical parameter derivatives over the entire Mandelbrot set. The first diagonal entry recovers the area series.
 
 [Short intervals in the middle of the orbit](Surgery.md#short-intervals-in-the-middle-of-the-orbit). For nearby centers a failed test forces intervals away from both ends on which the signed sum stays large and changes arbitrarily little. The required disk radius grows explicitly with the precision.

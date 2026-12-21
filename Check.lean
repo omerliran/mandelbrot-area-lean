@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberBlockVanish
+import MandelbrotArea.FaberBlockFirst
+import MandelbrotArea.FaberBlockMass
+import MandelbrotArea.FaberBlockExpand
+import MandelbrotArea.FaberBlockDifference
+import MandelbrotArea.FaberBlockLimit
+import MandelbrotArea.FaberBlockCusp
+import MandelbrotArea.FaberBlockSlope
+import MandelbrotArea.FaberBlockIntercept
+import MandelbrotArea.FaberBlockResidual
 import MandelbrotArea.FaberPolar
 import MandelbrotArea.FaberRotation
 import MandelbrotArea.FaberField
@@ -1376,6 +1386,55 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Block.shift_eq
+#check Faber.Block.shift_next
+#check Faber.Block.vanish_pos
+#check Faber.Block.square_silent
+#check Faber.Block.gap
+#check Faber.Block.square_gap
+#check Faber.Block.first
+#check Faber.Block.before
+#check Faber.Block.block
+#check Faber.Block.leading
+#check Faber.Block.shifted
+#check Faber.Block.width_add
+#check Faber.Block.width_eq
+#check Faber.Block.width_large
+#check Faber.Block.width_step
+#check Faber.Block.width_top
+#check Faber.Block.degree_double
+#check Faber.Block.mass_first
+#check Faber.Block.mass_next
+#check Faber.Block.expand
+#check Faber.Block.cost_sum
+#check Faber.Block.prefix_limit
+#check Faber.Block.prefix_bound
+#check Faber.Block.scale_change
+#check Faber.Block.prefix_change
+#check Faber.Block.changes
+#check Faber.Block.difference_eq
+#check Faber.Block.bounds
+#check Faber.Block.upper
+#check Faber.Block.limit
+#check Faber.Block.error
+#check Faber.Block.cost_nonneg
+#check Faber.Block.tail_split
+#check Faber.Block.tail_lower
+#check Faber.Block.cusp
+#check Faber.Block.amount_nonneg
+#check Faber.Block.amount_summable
+#check Faber.Block.amount_tail
+#check Faber.Block.cost_tail
+#check Faber.Block.tail_compare
+#check Faber.Block.intercept_eq
+#check Faber.Block.intercept_bounds
+#check Faber.Block.intercept_limit
+#check Faber.Block.difference_intercept
+#check Faber.Block.stop_eq
+#check Faber.Block.block_sum
+#check Faber.Block.row_sum
+#check Faber.Block.residual_eq
+#check Faber.Block.residual_limit
 #check Faber.polar_eq
 #check Faber.point_norm
 #check Faber.rect
@@ -6225,6 +6284,55 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Block.shift_eq
+#print axioms Faber.Block.shift_next
+#print axioms Faber.Block.vanish_pos
+#print axioms Faber.Block.square_silent
+#print axioms Faber.Block.gap
+#print axioms Faber.Block.square_gap
+#print axioms Faber.Block.first
+#print axioms Faber.Block.before
+#print axioms Faber.Block.block
+#print axioms Faber.Block.leading
+#print axioms Faber.Block.shifted
+#print axioms Faber.Block.width_add
+#print axioms Faber.Block.width_eq
+#print axioms Faber.Block.width_large
+#print axioms Faber.Block.width_step
+#print axioms Faber.Block.width_top
+#print axioms Faber.Block.degree_double
+#print axioms Faber.Block.mass_first
+#print axioms Faber.Block.mass_next
+#print axioms Faber.Block.expand
+#print axioms Faber.Block.cost_sum
+#print axioms Faber.Block.prefix_limit
+#print axioms Faber.Block.prefix_bound
+#print axioms Faber.Block.scale_change
+#print axioms Faber.Block.prefix_change
+#print axioms Faber.Block.changes
+#print axioms Faber.Block.difference_eq
+#print axioms Faber.Block.bounds
+#print axioms Faber.Block.upper
+#print axioms Faber.Block.limit
+#print axioms Faber.Block.error
+#print axioms Faber.Block.cost_nonneg
+#print axioms Faber.Block.tail_split
+#print axioms Faber.Block.tail_lower
+#print axioms Faber.Block.cusp
+#print axioms Faber.Block.amount_nonneg
+#print axioms Faber.Block.amount_summable
+#print axioms Faber.Block.amount_tail
+#print axioms Faber.Block.cost_tail
+#print axioms Faber.Block.tail_compare
+#print axioms Faber.Block.intercept_eq
+#print axioms Faber.Block.intercept_bounds
+#print axioms Faber.Block.intercept_limit
+#print axioms Faber.Block.difference_intercept
+#print axioms Faber.Block.stop_eq
+#print axioms Faber.Block.block_sum
+#print axioms Faber.Block.row_sum
+#print axioms Faber.Block.residual_eq
+#print axioms Faber.Block.residual_limit
 #print axioms Faber.polar_eq
 #print axioms Faber.point_norm
 #print axioms Faber.rect

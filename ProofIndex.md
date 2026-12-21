@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 33,300 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,009 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 33,361 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,019 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -570,6 +570,16 @@ These 33,300 theorem names come from the Lean environment used by [Audit.lean](A
 ## F
 
 * [FaberBalance](MandelbrotArea/FaberBalance.lean) **`MandelbrotArea.Faber.Row.`** `balance` `boundary`
+* [FaberBlockCusp](MandelbrotArea/FaberBlockCusp.lean) **`MandelbrotArea.Faber.Block.`** `cost_nonneg` `cusp` `tail_lower` `tail_split`
+* [FaberBlockDifference](MandelbrotArea/FaberBlockDifference.lean) **`MandelbrotArea.Faber.Block.`** `bounds` `changes` `difference.eq_1` `difference_eq` `prefix_change` `scale_change`
+* [FaberBlockExpand](MandelbrotArea/FaberBlockExpand.lean) **`MandelbrotArea.Faber.Block.`** `amount.eq_1` `blockMass.eq_1` `cost.eq_1` `cost_sum` `expand` `mass_first` `mass_next` `prefixMass.eq_1` `prefix_bound` `prefix_limit` `scaleSum.eq_1`
+* [FaberBlockFirst](MandelbrotArea/FaberBlockFirst.lean) **`MandelbrotArea.Faber.Block.`** `before` `block` `first` `leading` `shifted` `square_gap`
+* [FaberBlockIntercept](MandelbrotArea/FaberBlockIntercept.lean) **`MandelbrotArea.Faber.Block.`** `difference_intercept` `intercept.eq_1` `intercept_bounds` `intercept_eq` `intercept_limit`
+* [FaberBlockLimit](MandelbrotArea/FaberBlockLimit.lean) **`MandelbrotArea.Faber.Block.`** `error` `limit` `upper`
+* [FaberBlockMass](MandelbrotArea/FaberBlockMass.lean) **`MandelbrotArea.Faber.Block.`** `degree.eq_1` `degree_double` `width_add` `width_eq` `width_large` `width_step` `width_top`
+* [FaberBlockResidual](MandelbrotArea/FaberBlockResidual.lean) **`MandelbrotArea.Faber.Block.`** `block_sum` `residual.eq_1` `residual_eq` `residual_limit` `rowCost.eq_1` `row_sum` `stop.eq_1` `stop_eq`
+* [FaberBlockSlope](MandelbrotArea/FaberBlockSlope.lean) **`MandelbrotArea.Faber.Block.`** `amount_nonneg` `amount_summable` `amount_tail` `cost_tail` `slope.eq_1` `tail_compare`
+* [FaberBlockVanish](MandelbrotArea/FaberBlockVanish.lean) **`MandelbrotArea.Faber.Block.`** `gap` `shift_eq` `shift_next` `square_silent` `vanish_pos`
 * [FaberBoundary](MandelbrotArea/FaberBoundary.lean) **`MandelbrotArea.Faber.`** `circle_finite` `compare` `zero`
 * [FaberCancel](MandelbrotArea/FaberCancel.lean) **`MandelbrotArea.Faber.`** `boundary_terms` `singular.eq_1`
 * [FaberChain](MandelbrotArea/FaberChain.lean) **`MandelbrotArea.Faber.`** `bar.eq_1` `bar_comp` `bar_mul` `bar_silent` `pull_formula` `real_deriv`
