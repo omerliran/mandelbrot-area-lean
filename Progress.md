@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[The missing weight as a mean area](AtOne.md#the-missing-weight-as-a-mean-area). The dynamical Taylor coefficients give the area of each filled Julia set in the connected case. Their parameter expansions give the exact radial mean of the area inside the critical equipotential in the exterior.
+
 [Recovering the derivative integrals together](AtOne.md#recovering-the-derivative-integrals-together). The parameter derivatives of the dynamical coefficients are square summable almost everywhere on $M$. A growing square in each dyadic row recovers all their integrated squared norms with any bounded real weights.
 
 [All coefficient blocks in a dyadic row](AtOne.md#all-coefficient-blocks-in-a-dyadic-row). Lean reconstructs every block from a single table of formal series. The unweighted row sum has a limit with a uniform tail estimate. The weighted table bounds the normalized derivative moment.

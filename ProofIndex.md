@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 33,864 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,154 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 33,933 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,167 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -599,6 +599,19 @@ These 33,864 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberCompare](MandelbrotArea/FaberCompare.lean) **`MandelbrotArea.Faber.`** `mainTerm.eq_1` `transfer`
 * [FaberCut](MandelbrotArea/FaberCut.lean) **`MandelbrotArea.Faber.`** `cut.eq_1` `cut_cont` `cut_finite` `cut_large` `cut_local`
 * [FaberDyadic](MandelbrotArea/FaberDyadic.lean) **`MandelbrotArea.Faber.`** `cascade_chart` `dyadic` `rest.eq_1` `rest_coeff` `rest_expand`
+* [FaberDynamicalAverage](MandelbrotArea/FaberDynamicalAverage.lean) **`MandelbrotArea.Faber.Dynamical.`** `angular_continuous` `capture_eq` `capture_integrable` `mean_sum`
+* [FaberDynamicalCritical](MandelbrotArea/FaberDynamicalCritical.lean) **`MandelbrotArea.Faber.Dynamical.`** `area_region` `height_ne` `height_norm` `parameter_norm` `region.eq_1` `region_one` `region_scale` `size.eq_1`
+* [FaberDynamicalEnergy](MandelbrotArea/FaberDynamicalEnergy.lean) **`MandelbrotArea.Faber.Dynamical.`** `finite` `full_sum` `model.eq_1` `series` `weight.eq_1` `weight_nonneg`
+* [FaberDynamicalEven](MandelbrotArea/FaberDynamicalEven.lean) **`MandelbrotArea.Faber.Dynamical.`** `model_eq` `stretch.eq_1` `stretch.eq_def` `stretch_square` `stretched_eq`
+* [FaberDynamicalExterior](MandelbrotArea/FaberDynamicalExterior.lean) **`MandelbrotArea.Faber.Dynamical.`** `bounds` `exterior_series` `on_sphere` `term.eq_1` `term_eq` `term_pos`
+* [FaberDynamicalLaw](MandelbrotArea/FaberDynamicalLaw.lean) **`MandelbrotArea.Faber.Dynamical.`** `segment` `square` `variable_step`
+* [FaberDynamicalLimit](MandelbrotArea/FaberDynamicalLimit.lean) **`MandelbrotArea.Faber.Dynamical.`** `area_limit` `damp.eq_1` `damp_bound` `damp_limit` `deficit.eq_1` `deficit_limit` `mean_formula` `radii` `saturation_iff`
+* [FaberDynamicalParseval](MandelbrotArea/FaberDynamicalParseval.lean) **`MandelbrotArea.Faber.Dynamical.`** `norm_disk` `term_mean`
+* [FaberDynamicalPole](MandelbrotArea/FaberDynamicalPole.lean) **`MandelbrotArea.Faber.Dynamical.`** `analytic` `diff.eq_1` `fill.eq_1` `height_bound` `height_pos` `numerator.eq_1` `off` `pole` `zero`
+* [FaberDynamicalScale](MandelbrotArea/FaberDynamicalScale.lean) **`MandelbrotArea.Faber.Dynamical.`** `curve.eq_1` `curve_eq` `curve_injective` `inside` `scale.eq_1` `scale_analytic` `scale_coeff`
+* [FaberDynamicalSeries](MandelbrotArea/FaberDynamicalSeries.lean) **`MandelbrotArea.Faber.Dynamical.`** `coefficients` `even` `odd` `uniqueness`
+* [FaberDynamicalSet](MandelbrotArea/FaberDynamicalSet.lean) **`MandelbrotArea.Faber.Dynamical.`** `area.eq_1` `at_one` `height.eq_1` `insideSet_eq` `julia_series`
+* [FaberDynamicalSub](MandelbrotArea/FaberDynamicalSub.lean) **`MandelbrotArea.Faber.Dynamical.`** `compose_square`
 * [FaberExhaust](MandelbrotArea/FaberExhaust.lean) **`MandelbrotArea.Faber.`** `Row.pair_limit` `disk_integral` `exhaust` `main_limit`
 * [FaberExterior](MandelbrotArea/FaberExterior.lean) **`MandelbrotArea.Faber.`** `exterior_bound` `exterior_large` `reciprocal`
 * [FaberField](MandelbrotArea/FaberField.lean) **`MandelbrotArea.Faber.`** `coord` `field`

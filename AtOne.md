@@ -5,6 +5,47 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## The missing weight as a mean area
+
+Let $h(c)$ be the reciprocal Böttcher radius at the critical point,
+$V_c(w)$ the corresponding potential with value $1$ on the filled Julia
+set, and $D_c=\{w:V_c(w)\ge h(c)\}$. Write $A(c)=|D_c|/\pi$.
+For $c\in M$ this is $|K_c|/\pi$, the normalized area of the filled
+Julia set. Put $\Psi(z)=\operatorname{pray}(2,z)/z$.
+
+The [radial limit](MandelbrotArea/FaberDynamicalLimit.lean) is
+$$
+  1-T=\lim_{r\uparrow 1}\frac{1}{2\pi}
+  \int_0^{2\pi} A(\Psi(re^{i\theta}))\,d\theta .
+$$
+There is also an exact identity at every $0<r<1$. Multiply the
+mean on the right by $r$ and replace $T$ on the left by
+$\sum_{m,j\ge0}(2m+1)|b_{m,j}|^2r^{2j}$.
+
+### Proof
+
+The inverse dynamical coordinate $X_c$ has a simple pole at zero.
+After [removing the pole](MandelbrotArea/FaberDynamicalPole.lean),
+$H_c(w)=wX_c(w)$ is analytic on $|w|<h(c)$ with value one at zero.
+The equation $H_c(w^2)=H_c(w)^2+cw^2$ determines
+[all its coefficients](MandelbrotArea/FaberDynamicalSeries.lean).
+The odd ones vanish and $[w^{2j}]H_c=Q_j(c)$.
+
+For $0<|a|\le h(c)$ the map $w\mapsto aX_c(a/w)$ is univalent on
+$|w|>1$. Its [omitted region](MandelbrotArea/FaberDynamicalSet.lean)
+is exactly $\{y:V_c(y/a)\ge |a|\}$. Taking $a=1$ when $c\in M$ gives
+$$
+  \sum_{m\ge0}(2m+1)|Q_{m+1}(c)|^2=1-|K_c|/\pi.
+$$
+For $c=\Psi(z)$, $0<|z|<1$, take $a=h(c)$.
+The [scaling computation](MandelbrotArea/FaberDynamicalCritical.lean)
+gives $a^2=|z|$. The [exterior formula](MandelbrotArea/FaberDynamicalExterior.lean)
+is therefore $\sum_m (2m+1)|B_{m+1}(z)|^2=1-|z|A(c)$.
+[Parseval](MandelbrotArea/FaberDynamicalParseval.lean) and
+[integration of the sum](MandelbrotArea/FaberDynamicalAverage.lean)
+give the formula for the mean. Absolute summability gives the limit.
+No vanishing of these areas has been assumed.
+
 ## Recovering the derivative integrals together
 
 Use the [block table](#all-coefficient-blocks-in-a-dyadic-row)

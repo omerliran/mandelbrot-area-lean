@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberDynamicalPole
+import MandelbrotArea.FaberDynamicalLaw
+import MandelbrotArea.FaberDynamicalSub
+import MandelbrotArea.FaberDynamicalEven
+import MandelbrotArea.FaberDynamicalSeries
+import MandelbrotArea.FaberDynamicalScale
+import MandelbrotArea.FaberDynamicalEnergy
+import MandelbrotArea.FaberDynamicalSet
+import MandelbrotArea.FaberDynamicalCritical
+import MandelbrotArea.FaberDynamicalExterior
+import MandelbrotArea.FaberDynamicalParseval
+import MandelbrotArea.FaberDynamicalAverage
+import MandelbrotArea.FaberDynamicalLimit
 import MandelbrotArea.FaberProfileData
 import MandelbrotArea.FaberProfileScale
 import MandelbrotArea.FaberProfileFourier
@@ -1521,6 +1534,59 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Dynamical.height_pos
+#check Faber.Dynamical.height_bound
+#check Faber.Dynamical.pole
+#check Faber.Dynamical.analytic
+#check Faber.Dynamical.zero
+#check Faber.Dynamical.off
+#check Faber.Dynamical.segment
+#check Faber.Dynamical.square
+#check Faber.Dynamical.variable_step
+#check Faber.Dynamical.compose_square
+#check Faber.Dynamical.stretch_square
+#check Faber.Dynamical.model_eq
+#check Faber.Dynamical.stretched_eq
+#check Faber.Dynamical.uniqueness
+#check Faber.Dynamical.coefficients
+#check Faber.Dynamical.even
+#check Faber.Dynamical.odd
+#check Faber.Dynamical.inside
+#check Faber.Dynamical.scale_analytic
+#check Faber.Dynamical.scale_coeff
+#check Faber.Dynamical.curve_eq
+#check Faber.Dynamical.curve_injective
+#check Faber.Dynamical.weight_nonneg
+#check Faber.Dynamical.full_sum
+#check Faber.Dynamical.series
+#check Faber.Dynamical.finite
+#check Faber.Dynamical.insideSet_eq
+#check Faber.Dynamical.at_one
+#check Faber.Dynamical.julia_series
+#check Faber.Dynamical.region_one
+#check Faber.Dynamical.height_norm
+#check Faber.Dynamical.height_ne
+#check Faber.Dynamical.region_scale
+#check Faber.Dynamical.area_region
+#check Faber.Dynamical.parameter_norm
+#check Faber.Dynamical.term_pos
+#check Faber.Dynamical.term_eq
+#check Faber.Dynamical.exterior_series
+#check Faber.Dynamical.bounds
+#check Faber.Dynamical.on_sphere
+#check Faber.Dynamical.norm_disk
+#check Faber.Dynamical.term_mean
+#check Faber.Dynamical.capture_eq
+#check Faber.Dynamical.angular_continuous
+#check Faber.Dynamical.capture_integrable
+#check Faber.Dynamical.mean_sum
+#check Faber.Dynamical.damp_bound
+#check Faber.Dynamical.mean_formula
+#check Faber.Dynamical.radii
+#check Faber.Dynamical.damp_limit
+#check Faber.Dynamical.deficit_limit
+#check Faber.Dynamical.area_limit
+#check Faber.Dynamical.saturation_iff
 #check Faber.Profile.Expansion.euler
 #check Faber.Profile.Expansion.rim
 #check Faber.Profile.dilate
@@ -6798,6 +6864,59 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Dynamical.height_pos
+#print axioms Faber.Dynamical.height_bound
+#print axioms Faber.Dynamical.pole
+#print axioms Faber.Dynamical.analytic
+#print axioms Faber.Dynamical.zero
+#print axioms Faber.Dynamical.off
+#print axioms Faber.Dynamical.segment
+#print axioms Faber.Dynamical.square
+#print axioms Faber.Dynamical.variable_step
+#print axioms Faber.Dynamical.compose_square
+#print axioms Faber.Dynamical.stretch_square
+#print axioms Faber.Dynamical.model_eq
+#print axioms Faber.Dynamical.stretched_eq
+#print axioms Faber.Dynamical.uniqueness
+#print axioms Faber.Dynamical.coefficients
+#print axioms Faber.Dynamical.even
+#print axioms Faber.Dynamical.odd
+#print axioms Faber.Dynamical.inside
+#print axioms Faber.Dynamical.scale_analytic
+#print axioms Faber.Dynamical.scale_coeff
+#print axioms Faber.Dynamical.curve_eq
+#print axioms Faber.Dynamical.curve_injective
+#print axioms Faber.Dynamical.weight_nonneg
+#print axioms Faber.Dynamical.full_sum
+#print axioms Faber.Dynamical.series
+#print axioms Faber.Dynamical.finite
+#print axioms Faber.Dynamical.insideSet_eq
+#print axioms Faber.Dynamical.at_one
+#print axioms Faber.Dynamical.julia_series
+#print axioms Faber.Dynamical.region_one
+#print axioms Faber.Dynamical.height_norm
+#print axioms Faber.Dynamical.height_ne
+#print axioms Faber.Dynamical.region_scale
+#print axioms Faber.Dynamical.area_region
+#print axioms Faber.Dynamical.parameter_norm
+#print axioms Faber.Dynamical.term_pos
+#print axioms Faber.Dynamical.term_eq
+#print axioms Faber.Dynamical.exterior_series
+#print axioms Faber.Dynamical.bounds
+#print axioms Faber.Dynamical.on_sphere
+#print axioms Faber.Dynamical.norm_disk
+#print axioms Faber.Dynamical.term_mean
+#print axioms Faber.Dynamical.capture_eq
+#print axioms Faber.Dynamical.angular_continuous
+#print axioms Faber.Dynamical.capture_integrable
+#print axioms Faber.Dynamical.mean_sum
+#print axioms Faber.Dynamical.damp_bound
+#print axioms Faber.Dynamical.mean_formula
+#print axioms Faber.Dynamical.radii
+#print axioms Faber.Dynamical.damp_limit
+#print axioms Faber.Dynamical.deficit_limit
+#print axioms Faber.Dynamical.area_limit
+#print axioms Faber.Dynamical.saturation_iff
 #print axioms Faber.Profile.Expansion.euler
 #print axioms Faber.Profile.Expansion.rim
 #print axioms Faber.Profile.dilate
