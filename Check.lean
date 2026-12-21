@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberShiftCross
+import MandelbrotArea.FaberShiftPair
+import MandelbrotArea.FaberShiftMean
+import MandelbrotArea.FaberShiftRadial
+import MandelbrotArea.FaberShiftTail
+import MandelbrotArea.FaberShiftBound
+import MandelbrotArea.FaberShiftAll
 import MandelbrotArea.SurgeryTurnLoss
 import MandelbrotArea.SurgeryTurnRay
 import MandelbrotArea.SurgeryTurnOrder
@@ -2024,6 +2031,20 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Shifts.shift_disk
+#check Faber.Shifts.lag_abs
+#check Faber.Shifts.lag_summable
+#check Faber.Shifts.tone_mean
+#check Faber.Shifts.energy_row
+#check Faber.Shifts.shift_row
+#check Faber.Shifts.energy_limit
+#check Faber.Shifts.tone_limit
+#check Faber.Shifts.mode_zero
+#check Faber.Shifts.residual_le
+#check Faber.Shifts.finite_mean
+#check Faber.Shifts.finite_estimate
+#check Faber.Shifts.lag_zero
+#check Faber.Shifts.autocorrelation
 #check Periods.Susceptibility.Phase.Blocks.TurningGap.loss_nonneg
 #check Periods.Susceptibility.Phase.Blocks.TurningGap.loss_zero
 #check Periods.Susceptibility.Phase.Blocks.TurningGap.loss_cont
@@ -8833,6 +8854,20 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Shifts.shift_disk
+#print axioms Faber.Shifts.lag_abs
+#print axioms Faber.Shifts.lag_summable
+#print axioms Faber.Shifts.tone_mean
+#print axioms Faber.Shifts.energy_row
+#print axioms Faber.Shifts.shift_row
+#print axioms Faber.Shifts.energy_limit
+#print axioms Faber.Shifts.tone_limit
+#print axioms Faber.Shifts.mode_zero
+#print axioms Faber.Shifts.residual_le
+#print axioms Faber.Shifts.finite_mean
+#print axioms Faber.Shifts.finite_estimate
+#print axioms Faber.Shifts.lag_zero
+#print axioms Faber.Shifts.autocorrelation
 #print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.loss_nonneg
 #print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.loss_zero
 #print axioms Periods.Susceptibility.Phase.Blocks.TurningGap.loss_cont

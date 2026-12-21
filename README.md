@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Orthogonality of all shifts of the coefficient table](AtOne.md#orthogonality-of-all-shifts-of-the-coefficient-table). Lean evaluates every shifted weighted correlation. Each positive shift gives zero, so the higher rows determine the autocorrelation of the exterior map. The exact area is still open.
+
 [The derivative series equals the geometric slope](AtOne.md#the-derivative-series-equals-the-geometric-slope). Lean proves strong angular convergence of the coefficient derivative series to the slope for almost every parameter. Its energy gives the horizontal marginal on every measurable subset of the Mandelbrot set.
 
 [Uniqueness of the angular recurrence](AtOne.md#uniqueness-of-the-angular-recurrence). For every parameter in the set, Lean proves uniqueness among measurable angular solutions up to null sets. This makes the lifted slope independent of the choice of limiting system.

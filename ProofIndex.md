@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,774 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,657 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,790 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,664 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -802,6 +802,13 @@ These 35,774 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberReturnUniform](MandelbrotArea/FaberReturnUniform.lean) **`MandelbrotArea.Faber.Return.`** `angle_volume` `angular_finite` `bracket` `log_four` `near_return` `ν.eq_1`
 * [FaberRotation](MandelbrotArea/FaberRotation.lean) **`MandelbrotArea.Faber.`** `rotation` `scaled_rotation`
 * [FaberSelf](MandelbrotArea/FaberSelf.lean) **`MandelbrotArea.Faber.`** `Dirichlet.analytic` `Dirichlet.diagonal` `Dirichlet.finite` `Dirichlet.real_sum` `Row.dirichlet` `entry.eq_1`
+* [FaberShiftAll](MandelbrotArea/FaberShiftAll.lean) **`MandelbrotArea.Faber.Shifts.`** `autocorrelation` `finite_estimate` `lag_zero`
+* [FaberShiftBound](MandelbrotArea/FaberShiftBound.lean) **`MandelbrotArea.Faber.Shifts.`** `finite_mean`
+* [FaberShiftCross](MandelbrotArea/FaberShiftCross.lean) **`MandelbrotArea.Faber.Shifts.`** `shift_disk`
+* [FaberShiftMean](MandelbrotArea/FaberShiftMean.lean) **`MandelbrotArea.Faber.Shifts.`** `energy_row` `shift_row` `tone.eq_1` `tone_mean`
+* [FaberShiftPair](MandelbrotArea/FaberShiftPair.lean) **`MandelbrotArea.Faber.Shifts.`** `lag.eq_1` `lag_abs` `lag_summable`
+* [FaberShiftRadial](MandelbrotArea/FaberShiftRadial.lean) **`MandelbrotArea.Faber.Shifts.`** `energy_limit` `tone_limit`
+* [FaberShiftTail](MandelbrotArea/FaberShiftTail.lean) **`MandelbrotArea.Faber.Shifts.`** `mode_zero` `residual_le`
 * [FaberTail](MandelbrotArea/FaberTail.lean) **`MandelbrotArea.Faber.`** `tail.eq_1` `tail.eq_2` `tail.eq_def` `tail_analytic` `tail_coeff` `tail_recover`
 * [FaberTransport](MandelbrotArea/FaberTransport.lean) **`MandelbrotArea.Faber.`** `Row.analytic` `Row.entire` `Row.expand` `Row.local_eq` `Row.pos` `transport`
 * [FaberTypicalCount](MandelbrotArea/FaberTypicalCount.lean) **`MandelbrotArea.Faber.Typical.`** `count` `diagonal_nonneg` `entry` `far_nonneg` `row`

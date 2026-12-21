@@ -5,6 +5,43 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Orthogonality of all shifts of the coefficient table
+
+The [exact weighted sum](#exact-evaluation-of-the-weighted-table) is
+the constant term of an entire family of identities.
+Use $b_{m,j}=[z^j]B_{m+1}$ from the [block recursion](#all-coefficient-blocks-in-a-dyadic-row).
+For every integer $k\ge0$ the
+[absolutely convergent series](MandelbrotArea/FaberShiftAll.lean) satisfies
+$$
+ \boxed{\displaystyle
+ \sum_{m,j\ge0}(2m+1)b_{m,j+k}\overline{b_{m,j}}=\mathbf 1_{k=0}.}
+$$
+Thus, writing $C(z)=\sum c_j z^j$ and $B_1=-C/2$, every nonconstant
+Fourier coefficient of $|C|^2$ can also be obtained by omitting
+the first row and multiplying the remaining correlation by $-4$.
+
+### Proof without boundary regularity
+
+For $k>0$, $0<R<1$ and finite $F\subset\mathbb N$, set
+$e_m(z)=(2m+1)|B_{m+1}(z)|^2$.
+The exterior area identity gives $\sum_{m\in F}e_m(z)\le1$
+on $|z|=R$. Since the circular average of $\bar z^k$ is zero,
+[averaging the residual](MandelbrotArea/FaberShiftBound.lean) gives
+$$
+ \left|\sum_{m\in F}\operatorname{avg}_R \bar z^k e_m(z)\right|
+ \le 1-\sum_{m\in F}\operatorname{avg}_R e_m(z).
+$$
+The [shifted Parseval formula](MandelbrotArea/FaberShiftMean.lean)
+on each row inserts the factor $R^{2(j+k)}$ in the correlation sum.
+The sum of two squared coefficients [dominates twice the absolute product](MandelbrotArea/FaberShiftPair.lean).
+This gives [radial convergence](MandelbrotArea/FaberShiftRadial.lean)
+for each row and absolute summability across all rows.
+First let $R\uparrow1$, then exhaust the rows by finite sets.
+The right hand side tends to zero.
+
+This identifies the correlations with weights $2m+1$. It gives no
+finite evaluation of the first row's Dirichlet energy so far.
+
 ## The derivative series equals the geometric slope
 
 Write $\psi_c(w)=w^{-1}+\sum_{m\ge0} Q_{m+1}(c)w^{2m+1}$
