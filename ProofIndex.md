@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,922 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,700 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,964 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,712 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6139,6 +6139,18 @@ These 35,922 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryContact](MandelbrotArea/SurgeryContact.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `Trace.contact` `Trace.level` `divides`
 * [SurgeryCoordinates](MandelbrotArea/SurgeryCoordinates.lean) **`MandelbrotArea.Periods.Surgery.Induced.`** `Coordinates.apply_loc` `Coordinates.bij` `Coordinates.bound` `Coordinates.center` `Coordinates.distinct` `Coordinates.gap` `Coordinates.loc_analytic` `Coordinates.loc_apply` `Coordinates.loc_mem` `Coordinates.loc_self` `Coordinates.mk.inj` `Coordinates.mk.injEq` `Coordinates.mk.sizeOf_spec` `Coordinates.positive` `center_chart` `coordinates`
 * [SurgeryCopies](MandelbrotArea/SurgeryCopies.lean) **`MandelbrotArea.Periods.Surgery.Tower.`** `aligned` `approximate` `copies` `copy_ratio`
+* [SurgeryCopiesCluster](MandelbrotArea/SurgeryCopiesCluster.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `Cluster.ample` `Cluster.infinite` `Mark.score`
+* [SurgeryCopiesCoverage](MandelbrotArea/SurgeryCopiesCoverage.lean) **`MandelbrotArea.Periods.Surgery.Copies.Shrinking.`** `ample` `cluster` `null`
+* [SurgeryCopiesDilatation](MandelbrotArea/SurgeryCopiesDilatation.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `dilatation` `ratio.eq_1` `ratio_pos`
+* [SurgeryCopiesHybrid](MandelbrotArea/SurgeryCopiesHybrid.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `Mark.near` `Straightens.center` `Straightens.mem` `mark`
+* [SurgeryCopiesJacobian](MandelbrotArea/SurgeryCopiesJacobian.lean) `Complex.basisOneI.eq_1` `MandelbrotArea.Periods.Surgery.Copies.db.eq_1` `MandelbrotArea.Periods.Surgery.Copies.determinant` `MandelbrotArea.Periods.Surgery.Copies.dz.eq_1` `MandelbrotArea.Periods.Surgery.Copies.norm_bound` `MandelbrotArea.Periods.Surgery.Copies.split`
+* [SurgeryCopiesLimit](MandelbrotArea/SurgeryCopiesLimit.lean) **`MandelbrotArea.Periods.Surgery.Copies.Limit.`** `disk` `two`
+* [SurgeryCopiesLocal](MandelbrotArea/SurgeryCopiesLocal.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `Smooth.bound` `Smooth.local_dilation` `Smooth.nonneg` `Smooth.regular` `local_apply` `local_diff` `local_lt`
+* [SurgeryCopiesPointwise](MandelbrotArea/SurgeryCopiesPointwise.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `Approx.limit` `pointwise`
+* [SurgeryCopiesPolar](MandelbrotArea/SurgeryCopiesPolar.lean) **`MandelbrotArea.Periods.Surgery.Copies.Smooth.`** `local_smooth` `polar`
+* [SurgeryCopiesScale](MandelbrotArea/SurgeryCopiesScale.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `Smooth.distance` `Smooth.local_bound` `affine_center` `growth.eq_1` `growth_pos`
+* [SurgeryCopiesScore](MandelbrotArea/SurgeryCopiesScore.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `Limit.score_le` `score_disk`
+* [SurgeryCopiesTwo](MandelbrotArea/SurgeryCopiesTwo.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `Smooth.two` `factor.eq_1` `factor_pos`
 * [SurgeryCore](MandelbrotArea/SurgeryCore.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `frontier_core` `wall_split`
 * [SurgeryCrossing](MandelbrotArea/SurgeryCrossing.lean) **`MandelbrotArea.Periods.Surgery.`** `diskAt.frontierCross_of_zero` `frontierCross.mono` `frontierCross_small` `frontierCross_tracks`
 * [SurgeryCrowdCharge](MandelbrotArea/SurgeryCrowdCharge.lean) **`MandelbrotArea.Periods.Surgery.Crowd.`** `charge.eq_1` `charge_le` `charge_nonneg` `charge_scale` `log_lower` `log_scale` `times_mono` `times_nonneg` `times_one` `total_nonneg`

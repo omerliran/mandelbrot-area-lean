@@ -12,6 +12,18 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryCopiesJacobian
+import MandelbrotArea.SurgeryCopiesDilatation
+import MandelbrotArea.SurgeryCopiesLocal
+import MandelbrotArea.SurgeryCopiesPolar
+import MandelbrotArea.SurgeryCopiesScale
+import MandelbrotArea.SurgeryCopiesTwo
+import MandelbrotArea.SurgeryCopiesLimit
+import MandelbrotArea.SurgeryCopiesScore
+import MandelbrotArea.SurgeryCopiesCluster
+import MandelbrotArea.SurgeryCopiesPointwise
+import MandelbrotArea.SurgeryCopiesHybrid
+import MandelbrotArea.SurgeryCopiesCoverage
 import MandelbrotArea.FaberReverseKernel
 import MandelbrotArea.FaberReverseBasis
 import MandelbrotArea.FaberReverseFit
@@ -2067,6 +2079,39 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.Copies.split
+#check Periods.Surgery.Copies.norm_bound
+#check Periods.Surgery.Copies.determinant
+#check Periods.Surgery.Copies.ratio_pos
+#check Periods.Surgery.Copies.dilatation
+#check Periods.Surgery.Copies.local_apply
+#check Periods.Surgery.Copies.local_lt
+#check Periods.Surgery.Copies.local_diff
+#check Periods.Surgery.Copies.Smooth.local_dilation
+#check Periods.Surgery.Copies.Smooth.local_smooth
+#check Periods.Surgery.Copies.Smooth.polar
+#check Periods.Surgery.Copies.growth_pos
+#check Periods.Surgery.Copies.Smooth.distance
+#check Periods.Surgery.Copies.affine_center
+#check Periods.Surgery.Copies.Smooth.local_bound
+#check Periods.Surgery.Copies.factor_pos
+#check Periods.Surgery.Copies.Smooth.two
+#check Periods.Surgery.Copies.Limit.two
+#check Periods.Surgery.Copies.Limit.disk
+#check Periods.Surgery.Copies.score_disk
+#check Periods.Surgery.Copies.Limit.score_le
+#check Periods.Surgery.Copies.Mark.score
+#check Periods.Surgery.Copies.Cluster.infinite
+#check Periods.Surgery.Copies.Cluster.ample
+#check Periods.Surgery.Copies.Approx.limit
+#check Periods.Surgery.Copies.pointwise
+#check Periods.Surgery.Copies.Straightens.mem
+#check Periods.Surgery.Copies.Straightens.center
+#check Periods.Surgery.Copies.mark
+#check Periods.Surgery.Copies.Mark.near
+#check Periods.Surgery.Copies.Shrinking.cluster
+#check Periods.Surgery.Copies.Shrinking.ample
+#check Periods.Surgery.Copies.Shrinking.null
 #check Faber.Reverse.row_coeff
 #check Faber.Reverse.row_zero
 #check Faber.Reverse.flux_zero
@@ -8996,6 +9041,39 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.Copies.split
+#print axioms Periods.Surgery.Copies.norm_bound
+#print axioms Periods.Surgery.Copies.determinant
+#print axioms Periods.Surgery.Copies.ratio_pos
+#print axioms Periods.Surgery.Copies.dilatation
+#print axioms Periods.Surgery.Copies.local_apply
+#print axioms Periods.Surgery.Copies.local_lt
+#print axioms Periods.Surgery.Copies.local_diff
+#print axioms Periods.Surgery.Copies.Smooth.local_dilation
+#print axioms Periods.Surgery.Copies.Smooth.local_smooth
+#print axioms Periods.Surgery.Copies.Smooth.polar
+#print axioms Periods.Surgery.Copies.growth_pos
+#print axioms Periods.Surgery.Copies.Smooth.distance
+#print axioms Periods.Surgery.Copies.affine_center
+#print axioms Periods.Surgery.Copies.Smooth.local_bound
+#print axioms Periods.Surgery.Copies.factor_pos
+#print axioms Periods.Surgery.Copies.Smooth.two
+#print axioms Periods.Surgery.Copies.Limit.two
+#print axioms Periods.Surgery.Copies.Limit.disk
+#print axioms Periods.Surgery.Copies.score_disk
+#print axioms Periods.Surgery.Copies.Limit.score_le
+#print axioms Periods.Surgery.Copies.Mark.score
+#print axioms Periods.Surgery.Copies.Cluster.infinite
+#print axioms Periods.Surgery.Copies.Cluster.ample
+#print axioms Periods.Surgery.Copies.Approx.limit
+#print axioms Periods.Surgery.Copies.pointwise
+#print axioms Periods.Surgery.Copies.Straightens.mem
+#print axioms Periods.Surgery.Copies.Straightens.center
+#print axioms Periods.Surgery.Copies.mark
+#print axioms Periods.Surgery.Copies.Mark.near
+#print axioms Periods.Surgery.Copies.Shrinking.cluster
+#print axioms Periods.Surgery.Copies.Shrinking.ample
+#print axioms Periods.Surgery.Copies.Shrinking.null
 #print axioms Faber.Reverse.row_coeff
 #print axioms Faber.Reverse.row_zero
 #print axioms Faber.Reverse.flux_zero

@@ -6,6 +6,62 @@
 
 [Swarm subgoal](https://sciencejournal.ai/swarm/goal/goal:23fef6bc5b6c1ab806c9e4946d94540d09faed721ccc002c80d90788322e698f/discussion) · [Return construction](Surgery.md) · [Research ledger](ResearchLedger.md)
 
+## Pointwise coverage from shrinking copies
+
+The [swarm straightening question](https://sciencejournal.ai/swarm/goal/goal:87c0229d4e65734011993914634a92ee64a9c75d075db0fe9f2a1359f6cef0ed/work)
+uses shrinking quasiconformal parameter copies to study nullity.
+With the definitions in this repository, Lean proves a pointwise
+[coverage theorem](MandelbrotArea/SurgeryCopiesCoverage.lean).
+Each infinitely renormalizable parameter with the stated shrinking
+copies satisfies `Ample`. The proof also gives infinitely many
+components with uniformly bounded score.
+
+Here is the weaker [geometric criterion](MandelbrotArea/SurgeryCopiesCluster.lean).
+Let $c$ be any parameter other than a center. Suppose a family of
+plane homeomorphisms $H$ satisfies
+$$
+ H(0)\text{ is a center},\qquad H(B_{1/4})\subset M,\qquad
+ c\in H(B_{5/2}),\qquad \inf_H |H(0)-c|=0,
+$$
+where $B_r=B(0,r)$. Assume each $H$ is a **pointwise** limit on
+$B_4$ of plane homeomorphisms $h$ which are $C^1$ there and satisfy
+$\|Dh\|^2\le K|\det Dh|$ with a common finite $K$. No estimates
+on inverse convergence, no nesting and no individual period
+constraints are needed. The Beltrami bound
+$|\partial_{\bar z}h|\le k|\partial_z h|$ with $0\le k<1$
+[gives](MandelbrotArea/SurgeryCopiesDilatation.lean) $K=(1+k)/(1-k)$.
+
+### Two distance comparisons
+
+Let $E=\exp(8\pi K\cdot\mathrm{rate}(1/4))$ with
+$\mathrm{rate}(u)=4\pi(1+1/\pi)^2/u^2$.
+For $|a|\le5/4$, use $z\mapsto h(a+2z/3)$ on $B_4$. The
+[polar estimate](MandelbrotArea/SurgeryCopiesScale.lean) gives
+$|h(a)-h(x)|\le E|h(a)-h(y)|$ if
+$|x-a|\le4/3$ and $|y-a|\ge1/6$. Take $a=0$ and, if necessary,
+$a=x/2$. [Passing to limits](MandelbrotArea/SurgeryCopiesLimit.lean) gives
+$$
+ |H(x)-H(0)|\le E(1+E)|H(y)-H(0)|
+ \qquad (|x|\le5/2,\ |y|=1/6).
+$$
+Consequently $M$ contains an open disk about $H(0)$ of radius at
+least $|c-H(0)|/(E(1+E))$. The center inradius bound
+[controls the score](MandelbrotArea/SurgeryCopiesScore.lean) by
+$E^2(1+E)^2$. Approaching $c$ supplies infinitely many distinct
+centers. This implies the finite-set coverage inequality.
+
+### From straightening to the marks
+
+For $|w|<1/4$ suppose the critical point is in the filled set of a
+quadratic-like return at $H(w)$, conjugate on that set to
+$z\mapsto z^2+w$ by a homeomorphism fixing zero.
+[Boundedness](MandelbrotArea/SurgeryCopiesHybrid.lean) gives $H(w)\in M$,
+and the conjugacy at $w=0$ gives a periodic critical point at $H(0)$.
+If the diameters of $H(B_3)$ approach zero and $c\in H(B_{5/2})$,
+the remaining mark follows. The argument uses no result about the
+area of a quasiconformal image. Constructing such families for all
+infinitely renormalizable parameters is still open.
+
 ## The weighted estimate
 
 Let $R>0$ be the scale, $\tau>0$ the return constant and $L>0$ the cutting threshold. A [run](MandelbrotArea/SurgeryRuns.lean) follows a branch back until the first visit below the threshold. At preceding cut $j$, a target $f_j$ and a source $g_j$ satisfy $f_j=f_c^j\circ g_j$, where $f_c(z)=z^2+c$. The mark $v_j$ satisfies $g_j(v_j)=c$. Define

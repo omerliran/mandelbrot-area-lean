@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Pointwise coverage from shrinking copies](Distortion.md#pointwise-coverage-from-shrinking-copies). Lean proves coverage and infinitely many bounded component scores under weaker forward distortion and marking assumptions. Existence of these copies at every infinite return is open.
+
 [Recovering high indices from lower degrees](AtOne.md#recovering-high-indices-from-lower-degrees). Lean proves a common coefficient identity for every odd multiple of a power of two. A finite triangular construction gives both the logarithmic velocity and the exterior area coefficients.
 
 [Gaps and their first nonzero terms](AtOne.md#gaps-and-their-first-nonzero-terms). Lean locates the first nonzero logarithmic velocity coefficient on each class of odd multiples of a power of two. The values are scaled central binomial coefficients.
