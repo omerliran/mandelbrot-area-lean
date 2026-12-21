@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,790 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,664 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,839 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,677 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -809,6 +809,19 @@ These 35,790 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberShiftPair](MandelbrotArea/FaberShiftPair.lean) **`MandelbrotArea.Faber.Shifts.`** `lag.eq_1` `lag_abs` `lag_summable`
 * [FaberShiftRadial](MandelbrotArea/FaberShiftRadial.lean) **`MandelbrotArea.Faber.Shifts.`** `energy_limit` `tone_limit`
 * [FaberShiftTail](MandelbrotArea/FaberShiftTail.lean) **`MandelbrotArea.Faber.Shifts.`** `mode_zero` `residual_le`
+* [FaberSymbolArea](MandelbrotArea/FaberSymbolArea.lean) **`MandelbrotArea.Faber.Symbol.`** `area` `contraction.eq_1` `slope.eq_1` `slope.eq_2`
+* [FaberSymbolBergman](MandelbrotArea/FaberSymbolBergman.lean) **`MandelbrotArea.Faber.Symbol.`** `cost_pos` `diskCost.eq_1` `disk_multiply` `scaled_cost` `wt_anti` `wt_nonneg`
+* [FaberSymbolBound](MandelbrotArea/FaberSymbolBound.lean) **`MandelbrotArea.Faber.Symbol.`** `bound` `paired_limit`
+* [FaberSymbolCorrelation](MandelbrotArea/FaberSymbolCorrelation.lean) **`MandelbrotArea.Faber.Symbol.`** `diagonal` `link` `split`
+* [FaberSymbolCut](MandelbrotArea/FaberSymbolCut.lean) **`MandelbrotArea.Faber.Symbol.`** `coeff_difference` `cut_an` `cut_coeff` `cut_cost`
+* [FaberSymbolDerivative](MandelbrotArea/FaberSymbolDerivative.lean) **`MandelbrotArea.Faber.Symbol.`** `derivative_cost` `derivative_sum` `quotient_analytic` `quotient_sum` `wt.eq_1`
+* [FaberSymbolFirst](MandelbrotArea/FaberSymbolFirst.lean) **`MandelbrotArea.Faber.`** `Profile.regular.eq_1` `Symbol.first` `Symbol.first_value` `Symbol.pray_at` `Symbol.upper`
+* [FaberSymbolLimit](MandelbrotArea/FaberSymbolLimit.lean) **`MandelbrotArea.Faber.Symbol.`** `contraction_sum` `cut.eq_1` `cut_pairing`
+* [FaberSymbolLower](MandelbrotArea/FaberSymbolLower.lean) **`MandelbrotArea.Faber.Symbol.`** `inverse_bound` `reciprocalC.eq_1` `reciprocalC_analytic`
+* [FaberSymbolMonomial](MandelbrotArea/FaberSymbolMonomial.lean) **`MandelbrotArea.Faber.Symbol.`** `monomial_sum` `pair_monomial` `shift_sum`
+* [FaberSymbolPair](MandelbrotArea/FaberSymbolPair.lean) **`MandelbrotArea.Faber.Symbol.`** `paired.eq_1` `paired_norm` `paired_quotient` `quotient.eq_1`
+* [FaberSymbolTail](MandelbrotArea/FaberSymbolTail.lean) **`MandelbrotArea.Faber.Symbol.`** `error_bound` `paired_sub` `residual_cost`
+* [FaberSymbolVelocity](MandelbrotArea/FaberSymbolVelocity.lean) **`MandelbrotArea.Faber.Symbol.`** `slope_coeff` `velocityC.eq_1` `velocityC_analytic` `velocityC_eq`
 * [FaberTail](MandelbrotArea/FaberTail.lean) **`MandelbrotArea.Faber.`** `tail.eq_1` `tail.eq_2` `tail.eq_def` `tail_analytic` `tail_coeff` `tail_recover`
 * [FaberTransport](MandelbrotArea/FaberTransport.lean) **`MandelbrotArea.Faber.`** `Row.analytic` `Row.entire` `Row.expand` `Row.local_eq` `Row.pos` `transport`
 * [FaberTypicalCount](MandelbrotArea/FaberTypicalCount.lean) **`MandelbrotArea.Faber.Typical.`** `count` `diagonal_nonneg` `entry` `far_nonneg` `row`

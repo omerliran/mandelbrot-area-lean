@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberSymbolFirst
+import MandelbrotArea.FaberSymbolLower
+import MandelbrotArea.FaberSymbolBergman
+import MandelbrotArea.FaberSymbolDerivative
+import MandelbrotArea.FaberSymbolPair
+import MandelbrotArea.FaberSymbolBound
+import MandelbrotArea.FaberSymbolCut
+import MandelbrotArea.FaberSymbolTail
+import MandelbrotArea.FaberSymbolCorrelation
+import MandelbrotArea.FaberSymbolMonomial
+import MandelbrotArea.FaberSymbolLimit
+import MandelbrotArea.FaberSymbolArea
+import MandelbrotArea.FaberSymbolVelocity
 import MandelbrotArea.FaberShiftCross
 import MandelbrotArea.FaberShiftPair
 import MandelbrotArea.FaberShiftMean
@@ -2031,6 +2044,44 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Symbol.pray_at
+#check Faber.Symbol.first
+#check Faber.Symbol.first_value
+#check Faber.Symbol.upper
+#check Faber.Symbol.reciprocalC_analytic
+#check Faber.Symbol.inverse_bound
+#check Faber.Symbol.wt_nonneg
+#check Faber.Symbol.wt_anti
+#check Faber.Symbol.cost_pos
+#check Faber.Symbol.scaled_cost
+#check Faber.Symbol.disk_multiply
+#check Faber.Symbol.derivative_cost
+#check Faber.Symbol.derivative_sum
+#check Faber.Symbol.quotient_analytic
+#check Faber.Symbol.quotient_sum
+#check Faber.Symbol.paired_norm
+#check Faber.Symbol.paired_quotient
+#check Faber.Symbol.bound
+#check Faber.Symbol.paired_limit
+#check Faber.Symbol.cut_an
+#check Faber.Symbol.cut_coeff
+#check Faber.Symbol.coeff_difference
+#check Faber.Symbol.cut_cost
+#check Faber.Symbol.residual_cost
+#check Faber.Symbol.paired_sub
+#check Faber.Symbol.error_bound
+#check Faber.Symbol.split
+#check Faber.Symbol.link
+#check Faber.Symbol.diagonal
+#check Faber.Symbol.shift_sum
+#check Faber.Symbol.pair_monomial
+#check Faber.Symbol.monomial_sum
+#check Faber.Symbol.cut_pairing
+#check Faber.Symbol.contraction_sum
+#check Faber.Symbol.area
+#check Faber.Symbol.velocityC_analytic
+#check Faber.Symbol.slope_coeff
+#check Faber.Symbol.velocityC_eq
 #check Faber.Shifts.shift_disk
 #check Faber.Shifts.lag_abs
 #check Faber.Shifts.lag_summable
@@ -8854,6 +8905,44 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Symbol.pray_at
+#print axioms Faber.Symbol.first
+#print axioms Faber.Symbol.first_value
+#print axioms Faber.Symbol.upper
+#print axioms Faber.Symbol.reciprocalC_analytic
+#print axioms Faber.Symbol.inverse_bound
+#print axioms Faber.Symbol.wt_nonneg
+#print axioms Faber.Symbol.wt_anti
+#print axioms Faber.Symbol.cost_pos
+#print axioms Faber.Symbol.scaled_cost
+#print axioms Faber.Symbol.disk_multiply
+#print axioms Faber.Symbol.derivative_cost
+#print axioms Faber.Symbol.derivative_sum
+#print axioms Faber.Symbol.quotient_analytic
+#print axioms Faber.Symbol.quotient_sum
+#print axioms Faber.Symbol.paired_norm
+#print axioms Faber.Symbol.paired_quotient
+#print axioms Faber.Symbol.bound
+#print axioms Faber.Symbol.paired_limit
+#print axioms Faber.Symbol.cut_an
+#print axioms Faber.Symbol.cut_coeff
+#print axioms Faber.Symbol.coeff_difference
+#print axioms Faber.Symbol.cut_cost
+#print axioms Faber.Symbol.residual_cost
+#print axioms Faber.Symbol.paired_sub
+#print axioms Faber.Symbol.error_bound
+#print axioms Faber.Symbol.split
+#print axioms Faber.Symbol.link
+#print axioms Faber.Symbol.diagonal
+#print axioms Faber.Symbol.shift_sum
+#print axioms Faber.Symbol.pair_monomial
+#print axioms Faber.Symbol.monomial_sum
+#print axioms Faber.Symbol.cut_pairing
+#print axioms Faber.Symbol.contraction_sum
+#print axioms Faber.Symbol.area
+#print axioms Faber.Symbol.velocityC_analytic
+#print axioms Faber.Symbol.slope_coeff
+#print axioms Faber.Symbol.velocityC_eq
 #print axioms Faber.Shifts.shift_disk
 #print axioms Faber.Shifts.lag_abs
 #print axioms Faber.Shifts.lag_summable

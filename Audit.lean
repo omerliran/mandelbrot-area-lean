@@ -15,7 +15,7 @@ import MandelbrotArea.Dyadic
 import MandelbrotArea.EscapeWindow
 import MandelbrotArea.ExceptionalIntegral
 import MandelbrotArea.FaberChartCertificate
-import MandelbrotArea.FaberShiftAll
+import MandelbrotArea.FaberSymbolVelocity
 import MandelbrotArea.FatouCore
 import MandelbrotArea.GenericCoverage
 import MandelbrotArea.HankelEndpoint
@@ -141,5 +141,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 7664 do throwError "Expected 7664 project modules, checked {found}"
+  unless found == 7677 do throwError "Expected 7677 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

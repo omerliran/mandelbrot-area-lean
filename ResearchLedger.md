@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Area from the higher correlations](AtOne.md#area-from-the-higher-correlations). Lean proves an absolutely convergent formula pairing the higher rows with the logarithmic derivative of the exterior map. The identity includes a truncation bound for any finite set of modes. A finite closed form remains open.
 * [Orthogonality of all shifts of the coefficient table](AtOne.md#orthogonality-of-all-shifts-of-the-coefficient-table). Lean evaluates every shifted weighted correlation. Each positive shift gives zero, so the higher rows determine the autocorrelation of the exterior map. The exact area is still open.
 * [The derivative series equals the geometric slope](AtOne.md#the-derivative-series-equals-the-geometric-slope). Lean proves strong angular convergence of the coefficient derivative series to the slope for almost every parameter. Its energy gives the horizontal marginal on every measurable subset of the Mandelbrot set.
 * [Uniqueness of the angular recurrence](AtOne.md#uniqueness-of-the-angular-recurrence). For every parameter in the set, Lean proves uniqueness among measurable angular solutions up to null sets. This makes the lifted slope independent of the choice of limiting system.

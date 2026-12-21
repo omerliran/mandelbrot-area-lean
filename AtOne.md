@@ -5,6 +5,52 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Area from the higher correlations
+
+Write $C(z)=z\Psi(z)$, where $\Psi$ maps the punctured unit disk
+conformally onto the exterior of $M$, with $C(0)=1$.
+Use the [shift identity](#orthogonality-of-all-shifts-of-the-coefficient-table)
+and **omit** the row $m=0$. Set
+$$
+ H_k=\sum_{m\ge1,j\ge0}(2m+1)b_{m,j+k}\overline{b_{m,j}},
+ \qquad
+ s_k=[z^k]\left(-\frac{z\Psi'(z)}{\Psi(z)}\right).
+$$
+The [regular expression at zero](MandelbrotArea/FaberSymbolVelocity.lean)
+is $1-zC'/C$. The [new area identity](MandelbrotArea/FaberSymbolArea.lean) is
+$$
+ \boxed{\displaystyle \sum_{k\ge0}s_k\overline{H_k}
+       =1-\frac{|M|}{4\pi}=\frac{3+F(1)}4.}
+$$
+The outer sum converges absolutely after each $H_k$ is evaluated.
+This proof does not rearrange the three indices simultaneously.
+
+### Proof
+
+The zeroth term is $H_0=1-\sum|c_j|^2/4$, where $c_j=[z^j]C(z)$.
+For $k>0$ the [correlations](MandelbrotArea/FaberSymbolCorrelation.lean)
+satisfy $-4H_k=\sum_{j\ge0}c_{j+k}\overline{c_j}$.
+The exterior area identity for the first row gives $|C|\le2$.
+Since $M$ contains the open disk of radius $1/4$, Schwarz's lemma
+[applied to](MandelbrotArea/FaberSymbolLower.lean) $z/C(z)$ gives
+$|1/C|\le4$. Thus $D=C'/C$ has [finite disk norm](MandelbrotArea/FaberSymbolDerivative.lean)
+$\|D\|_A^2=\sum_i |D_i|^2/(i+1)$.
+
+For $J(f)=\sum_{i\ge0}[z^i](Cf)\,\overline{c_{i+1}}$
+we have $J(D)=\mathcal D=\sum j|c_j|^2$ and
+[$J(z^i)=-4\overline{H_{i+1}}$](MandelbrotArea/FaberSymbolMonomial.lean).
+For any finite $F$ let $D_F=\sum_{i\in F}D_i z^i$. The
+[multiplier estimate](MandelbrotArea/FaberSymbolBergman.lean)
+and Cauchy-Schwarz give the [error bound](MandelbrotArea/FaberSymbolTail.lean)
+$$
+ |\mathcal D-J(D_F)|^2\le 4\mathcal D
+ \left(\|D\|_A^2-\sum_{i\in F}|D_i|^2/(i+1)\right).
+$$
+Now [exhaust the indices in any order](MandelbrotArea/FaberSymbolLimit.lean)
+and use $\mathcal D=\sum |c_j|^2-|M|/\pi$. The area has been
+expressed as a pairing with the logarithmic velocity. A finite
+evaluation of that pairing is still needed.
+
 ## Orthogonality of all shifts of the coefficient table
 
 The [exact weighted sum](#exact-evaluation-of-the-weighted-table) is
