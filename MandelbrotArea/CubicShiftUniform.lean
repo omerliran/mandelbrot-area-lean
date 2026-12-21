@@ -1,0 +1,104 @@
+module
+
+public import MandelbrotArea.CubicShiftTransfer
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.Complex.Schwarz
+import Ray.Analytic.Log
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Real.Pi.Bounds
+import Ray.Koebe.Koebe
+import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.MeasureTheory.Measure.Real
+import Mathlib.MeasureTheory.Constructions.HaarToSphere
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Complex.MeanValue
+import Mathlib.Analysis.SpecialFunctions.PolarCoord
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.Analysis.Complex.AbsMax
+
+import Mathlib.Analysis.Complex.Liouville
+import Mathlib.Analysis.Complex.Polynomial.Basic
+
+/-!
+# A uniform common lag estimate
+-/
+
+open Set Filter Function Metric
+open scoped Topology Real
+
+namespace MandelbrotArea.Periods.Renorm.Visits.LocalCubic
+noncomputable section
+
+open Contraction Contraction.Carve Expansion Julia Envelope Recurrence Ramified.Landing.FullPull
+open MandelbrotArea.Univalent Univalent.Cut
+
+namespace Shift
+
+variable {c x y z v a b u : ℂ} {n i j k m q l : ℕ}
+  {r R t s L C P M B A ε δ σ τ K : ℝ}
+  {f g φ ψ : ℂ → ℂ}
+  {α β w κ η B₀ : ℝ} {U : Set ℂ}
+
+open Trimmed
+
+
+open QuadTransfer.Bands.Test
+open QuadTransfer.Bands.Test.Prefix (rate velocity)
+open Surgery.FlightPressure.Chart.Plane
+open Punctured.Moment Exchange Exchange.Duration Exchange.Duration.Duo Exchange.Duration.Duo.Revisit
+open Punctures.Contacts
+open Gap
+variable {T θ γ : ℝ} {ι : Type} {I J U₀ V₀ K₀ : ι → ℕ}
+
+open Revisit.Separator.WeakReturn
+open Rescaling Rescaling.Span Schottky
+open Surgery.FlightPressure
+
+variable {𝒰 : Ultrafilter ι}
+open Surgery.FlightWindow
+open Punctured
+variable {N : ℕ} {d μ : ℝ}
+
+public theorem uniform (s : InfiniteReturns c) (f : ¬Ample c)
+    (b : 1 ≤ B) (t : 1 ≤ T) (e : 0 < η) (u : 0 < ε) :
+    ∃ d : ℝ, 0 < d ∧ ∀ {k i j l n : ℕ}, Shielded c k B →
+      Revisit c k i j T η d → Revisit c k i l T 0 d → Revisit c k l n T η d →
+      j-i = n-l → proximity c k * ‖(rate c n-rate c l)-(rate c j-rate c i)‖ < ε := by
+  by_contra! F
+  let a := fun n : ℕ ↦ (1:ℝ)/((n:ℝ)+1)
+  choose K I J U V H X Y Z W D using fun n : ℕ ↦ F (a n) (by unfold a; positivity)
+  let L := Ultrafilter.of (atTop:Filter ℕ)
+  have A : Tendsto a (L:Filter ℕ) (𝓝 0) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat.mono_left (Ultrafilter.of_le _)
+  have F₀ {I J : ℕ → ℕ} {θ : ℝ} (r : ∀ n, Revisit c (K n) (I n) (J n) T θ (a n)) :
+      Near L c K I J B T θ := by
+    intro x z
+    filter_upwards [A.eventually (gt_mem_nhds z)] with i h
+    exact ⟨H i,{ r i with gap := (r i).gap.trans h.le }⟩
+  have Q := transfer s f b t e (F₀ X) (F₀ Y) (F₀ Z) (Eventually.of_forall W)
+  obtain ⟨n,o⟩ := (Q.eventually (gt_mem_nhds u)).exists
+  exact (D n).not_gt o
+end Shift
+
+end
+end MandelbrotArea.Periods.Renorm.Visits.LocalCubic

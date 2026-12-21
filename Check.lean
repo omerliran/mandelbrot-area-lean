@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CubicShiftComparison
+import MandelbrotArea.CubicShiftLimit
+import MandelbrotArea.CubicShiftDerivative
+import MandelbrotArea.CubicShiftTransfer
+import MandelbrotArea.CubicShiftUniform
+import MandelbrotArea.CubicShiftCounting
+import MandelbrotArea.CubicShiftCost
+import MandelbrotArea.CubicShiftPair
+import MandelbrotArea.CubicShiftTriple
+import MandelbrotArea.CubicShiftCluster
+import MandelbrotArea.CubicShiftUnits
+import MandelbrotArea.CubicShiftEndpoint
+import MandelbrotArea.CubicShiftInterior
 import MandelbrotArea.TraceRowsDeriv
 import MandelbrotArea.TraceRowsLaw
 import MandelbrotArea.TraceRowsRegular
@@ -1917,6 +1930,27 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.LocalCubic.Shift.comparison
+#check Periods.Renorm.Visits.LocalCubic.Shift.same_limit
+#check Periods.Renorm.Visits.LocalCubic.Shift.scaled_rate
+#check Periods.Renorm.Visits.LocalCubic.Shift.transfer
+#check Periods.Renorm.Visits.LocalCubic.Shift.uniform
+#check Periods.Renorm.Visits.LocalCubic.Shift.early
+#check Periods.Renorm.Visits.LocalCubic.Shift.decrement
+#check Periods.Renorm.Visits.LocalCubic.Shift.floor
+#check Periods.Renorm.Visits.LocalCubic.Shift.add_cost
+#check Periods.Renorm.Visits.LocalCubic.Shift.close_pair
+#check Periods.Renorm.Visits.LocalCubic.Shift.previous
+#check Periods.Renorm.Visits.LocalCubic.Shift.shrink
+#check Periods.Renorm.Visits.LocalCubic.Shift.two
+#check Periods.Renorm.Visits.LocalCubic.Shift.triple
+#check Periods.Renorm.Visits.LocalCubic.Shift.bounded_count
+#check Periods.Renorm.Visits.LocalCubic.Shift.distance
+#check Periods.Renorm.Visits.LocalCubic.Shift.rescale_count
+#check Periods.Renorm.Visits.LocalCubic.Shift.factor
+#check Periods.Renorm.Visits.LocalCubic.Shift.endpoint
+#check Periods.Renorm.Visits.LocalCubic.Shift.interior
+#check Periods.Renorm.Visits.LocalCubic.Shift.prior_count
 #check Periods.Backward.Tube.Rows.differentiate
 #check Periods.Backward.Tube.Rows.again
 #check Periods.Backward.Tube.Rows.convolution
@@ -8500,6 +8534,27 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.comparison
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.same_limit
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.scaled_rate
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.transfer
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.uniform
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.early
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.decrement
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.floor
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.add_cost
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.close_pair
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.previous
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.shrink
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.two
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.triple
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.bounded_count
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.distance
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.rescale_count
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.factor
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.endpoint
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.interior
+#print axioms Periods.Renorm.Visits.LocalCubic.Shift.prior_count
 #print axioms Periods.Backward.Tube.Rows.differentiate
 #print axioms Periods.Backward.Tube.Rows.again
 #print axioms Periods.Backward.Tube.Rows.convolution

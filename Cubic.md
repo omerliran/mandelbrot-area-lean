@@ -14,6 +14,62 @@ This is uniform in the parameter, including parameters outside $M$.
 For every infinitely renormalizable parameter it holds for **every** $n$.
 For context, see [Levin, Przytycki and Shen on lower Lyapunov exponents](https://arxiv.org/abs/1304.6178).
 
+## The logarithmic derivatives at both visits
+
+Let $c$ satisfy `InfiniteReturns`. Set $P_i=f_c^i(c)$,
+$D_i=(f_c^i)'(c)$, $E_i=|D_{i+1}|$, $L_i=D'_{i+1}(c)/D_{i+1}(c)$
+with the last prime denoting parameter differentiation. Write $d_j$
+for the distance from $c$ to centers through period $j+1$.
+
+Fix $B,T\ge1$. At a shielded time $k$ put $r=|P_k|$ and $x_i=P_i/P_k$.
+Shielding means $r^2\le B|z-c|$ whenever $f_c^a(z)=0$ with $a\le k$.
+Suppose coverage fails. For every $\varepsilon>0$, $R>0$ and
+integer $N$, there is a $\delta>0$ such that
+[Lean proves both estimates](MandelbrotArea/CubicShiftEndpoint.lean)
+$$
+ d_j |L_i|<\varepsilon,\qquad d_j |L_j|<\varepsilon
+$$
+whenever $r<\delta$, $i<j\le k$, $|x|\le T$, both $x_i,x_j$ are
+within $\delta$ of $x$, and at most $N$ indices through $j$ visit
+$\overline B(x,R)$. The distance $d_j$ can be larger than $d_k$.
+
+There is [no count assumption](MandelbrotArea/CubicShiftInterior.lean)
+when $x=x_l$ for some strong interior visit
+$E_l\ge\eta>0$, $(m+1)(l+1)\le m(k+1)$, with fixed $\eta,m$.
+The result also holds with a count bound only through $l$ in the
+case $x=x_l$, $l\le k$. No hypothesis on return speed or global
+weighted energy occurs. This controls the two colliding visits.
+The [weighted result](#from-return-speed-to-inverse-disks)
+also treats later visits at other positions.
+
+### The common lag argument
+
+1. An [isolated pair](MandelbrotArea/CubicShiftPair.lean) with either
+rate bounded below in $d_k$ units would have slow relative velocity
+compared with that rate, by uniform continuity of $d_kP_i'/P_i$ at
+nearby visits. This is the [slow collision test](Surgery.md#coverage-from-slow-collisions-alone).
+2. Consider $i<j<n$ in a small cluster. The bounded count gives a
+positive phase derivative floor there. Shadowing puts $l=n-j+i$
+in a slightly larger cluster. The lag $j-i=n-l$ occurs twice.
+[Uniformly as the cluster shrinks](MandelbrotArea/CubicShiftUniform.lean),
+$$
+ d_k |(L_n-L_l)-(L_j-L_i)|\longrightarrow0.
+$$
+Indeed the orbit ratios tend to one in parameter disks and the lag
+maps have uniform phase derivative estimates. Thus the
+[limiting phase derivatives agree](MandelbrotArea/CubicShiftLimit.lean)
+on the parameter disk. Taking complex logarithmic derivatives at the
+origin gives the stated estimate, including for expanding lags.
+3. [Remove the last visit](MandelbrotArea/CubicShiftTriple.lean).
+The pairs $(i,j)$ and $(i,l)$ each have a smaller count. Combining
+their three rate bounds with the lag estimate controls $L_n$.
+[Induction](MandelbrotArea/CubicShiftCluster.lean) proves the claim
+for every fixed count. [Rescaling](MandelbrotArea/CubicShiftUnits.lean)
+to the second time gives $d_j$ in the conclusion.
+
+This leaves collisions in neighborhoods with unbounded counts, and the
+problem of forcing a collision with a sufficiently large rate.
+
 ## From return speed to inverse disks
 
 Let $c$ satisfy `InfiniteReturns`, $E_i=|D_{i+1}|$ and $r=|P_k|$. Write

@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,495 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,550 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,518 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,563 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -380,6 +380,19 @@ These 35,495 theorem names come from the Lean environment used by [Audit.lean](A
 * [CubicRoots](MandelbrotArea/CubicRoots.lean) **`MandelbrotArea.Three.`** `Label.p_bound` `Label.p_ne` `Label.p_relation` `Label.q_bound` `Label.s.eq_1` `Label.s_ne` `Label.small` `Label.x.eq_1` `Label.y.eq_1` `mem_roots` `param.eq_1` `poly_ne` `rootPoly.eq_1` `roots.eq_1` `three_labels` `zeros`
 * [CubicScale](MandelbrotArea/CubicScale.lean) **`MandelbrotArea.Three.Label.`** `q_relation` `sharp` `u.eq_1` `u_bound` `v.eq_1` `v_bound` `x_bound`
 * [CubicSeries](MandelbrotArea/CubicSeries.lean) **`MandelbrotArea.Periods.Susceptibility.`** `cubic_geom` `cubic_sum` `in_disk` `power_series` `sum_analytic` `sum_coeff`
+* [CubicShiftCluster](MandelbrotArea/CubicShiftCluster.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shift.`** `bounded_count`
+* [CubicShiftComparison](MandelbrotArea/CubicShiftComparison.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shift.`** `comparison`
+* [CubicShiftCost](MandelbrotArea/CubicShiftCost.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shift.`** `add_cost` `close_pair`
+* [CubicShiftCounting](MandelbrotArea/CubicShiftCounting.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shift.`** `decrement` `early` `floor`
+* [CubicShiftDerivative](MandelbrotArea/CubicShiftDerivative.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shift.`** `scaled_rate`
+* [CubicShiftEndpoint](MandelbrotArea/CubicShiftEndpoint.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shift.`** `endpoint`
+* [CubicShiftInterior](MandelbrotArea/CubicShiftInterior.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shift.`** `interior` `prior_count`
+* [CubicShiftLimit](MandelbrotArea/CubicShiftLimit.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shift.`** `same_limit`
+* [CubicShiftPair](MandelbrotArea/CubicShiftPair.lean) **`MandelbrotArea.Periods.`** `Renorm.Visits.LocalCubic.Shift.previous` `Renorm.Visits.LocalCubic.Shift.shrink` `Renorm.Visits.LocalCubic.Shift.two` `Surgery.FlightPressure.Chart.Plane.Exchange.scaleRate.eq_1`
+* [CubicShiftTransfer](MandelbrotArea/CubicShiftTransfer.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shift.`** `transfer`
+* [CubicShiftTriple](MandelbrotArea/CubicShiftTriple.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shift.`** `triple`
+* [CubicShiftUniform](MandelbrotArea/CubicShiftUniform.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shift.`** `uniform`
+* [CubicShiftUnits](MandelbrotArea/CubicShiftUnits.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Shift.`** `change.eq_1` `distance` `factor` `rescale_count`
 * [CubicTail](MandelbrotArea/CubicTail.lean) **`MandelbrotArea.Three.Label.`** `certified` `partialArea.eq_1` `tail`
 * [CubicTerms](MandelbrotArea/CubicTerms.lean) **`MandelbrotArea.`** `Reversion.trinomial.eq_1` `Three.ProductSeries.norm_sum` `Three.ProductSeries.reflect` `Three.ProductSeries.sum_term` `Three.ProductSeries.term.eq_1` `Three.ProductSeries.term_bound` `Three.ProductSeries.term_norm` `Three.ProductSeries.term_zero`
 * [CubicTransit](MandelbrotArea/CubicTransit.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `Room.comparison` `Room.upper` `factor_allowance` `spread.eq_1`
