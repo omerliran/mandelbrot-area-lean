@@ -5449,6 +5449,59 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Weak visits on larger parameter disks
+
+Assume $c$ satisfies `InfiniteReturns` and fails coverage. Write
+$P_i(a)=f_a^i(a)$, $P_i=P_i(c)$, $D_i=(f_c^i)'(c)$,
+$E_i=|D_{i+1}|$, $W_i=\sum_{j\le i}|D_j|^{-1}$ and
+$\sigma_i=\sum_{j\le i} D_j^{-1}$. Fix $B,T,L\ge1$, $0<\alpha<1$
+and $\varepsilon>0$. Consider a shielded time $k$, so
+$r=|P_k|$ satisfies $r^2\le B|x-c|$ whenever $f_c^j(x)=0$ for some
+$j\le k$. Write $d_k$ for the distance to the closest center of period
+at most $k+1$.
+
+For any $i\le k$ with $|P_i|\le Tr$ use **any** radius satisfying
+$$
+  0<R\le d_k,\qquad W_i R\le Lr^2.
+$$
+Call a visit moving if $|P_i(a)-P_i|>\varepsilon r$ somewhere on
+$|a-c|\le\alpha R$. For all sufficiently small $r$ the following
+estimates hold.
+
+* The [motion theorem](MandelbrotArea/RimReturnPlaneStillMotion.lean)
+  excludes movement if $E_i\le\theta$, for some fixed $\theta>0$.
+  More generally movement requires
+  $E_i R\max_{j\le i}|\sigma_j|>\eta r^2$ for a fixed $\eta>0$.
+  One can choose $\alpha$ arbitrarily close to one **before** choosing
+  the desired error.
+* Only [boundedly many indices](MandelbrotArea/RimReturnPlaneStillMany.lean)
+  can move. The radius and the parameter can vary with the visit.
+  The same conclusion holds if each exceptional index is detected
+  by a Taylor derivative of any positive order $j$ satisfying
+  $(\alpha R)^j |P_i^{(j)}(c)|>j!\,\varepsilon r$.
+* For a moving visit, **all** $j\le k$ with $|P_j-P_i|\le\delta r$
+  move by more than $\varepsilon r/2$ at the
+  [same parameter](MandelbrotArea/RimReturnPlaneStillCluster.lean),
+  for some fixed $\delta>0$. Those with $W_jR\le Lr^2$ have a
+  [bounded count](MandelbrotArea/RimReturnPlaneStillLocal.lean) and
+  $E_j$ bounded below. This includes all the earlier neighbors.
+  The contrapositive gives a coverage test from a single moving visit
+  with arbitrarily many nearby labels.
+
+For the proof, a [lift with cancellation](MandelbrotArea/RimReturnPlaneStillShield.lean)
+makes the displacement small on a fixed inner fraction of the disk.
+A single early return bounds the size of $P_i(a)$ on
+[every compact fraction](MandelbrotArea/RimReturnPlaneStillOuter.lean)
+in units of $r$. Apply the [maximum principle](MandelbrotArea/RimReturnPlaneStillBound.lean)
+on an annulus to $(P_i(a)-P_i)/(a-c)^n$, choosing $n$ large
+before selecting the inner tolerance. This passes arbitrarily small
+errors to the desired radius. Nearby labels then follow by the
+earlier rigidity theorem for ratios of critical values.
+
+These conclusions permit an isolated moving visit. They also permit
+all bounded visits to stay nearly fixed on the stated disks. Neither
+case has been excluded for general infinitely renormalizable parameters.
+
 ## One early return controls later positions
 
 Write $P_i(a)=f_a^i(a)$ for $f_a(z)=z^2+a$ and put $P_i=P_i(c)$,
