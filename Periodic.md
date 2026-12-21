@@ -20,6 +20,69 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## Exact bounded corrections for Cauchy kernels
+
+Write $P_i=f^i(c)$, $f(z)=z^2+c$, and
+$(TY)_0=0,\ (TY)_{i+1}=2P_iY_i$. For **every** $c\in M$,
+$|w|\ge5$ and bounded complex sequence $a$,
+[Lean proves](MandelbrotArea/SurgeryCauchyIdentity.lean)
+$$
+ \frac{a_i}{w-P_i}=\sum_{n\ge0}h_n(0)a_{i+n}+(TY)_i-Y_i,\qquad
+ Y_i=\sum_{n\ge1}h_n(i)a_{i+n},
+$$
+where the index $0$ in $h_n(0)$ refers to $P_0=c$ and
+$$
+ h_n(i)=\sum_{f^n(x)=w}\frac{1}{((f^n)'(x))^2(x-P_i)}.
+$$
+Both sums converge absolutely. The correction satisfies
+$|Y_i|\le1024(2+|w|)\sup_j|a_j|$ for every $i$. There is
+no recurrence, expansion or cancellation hypothesis here.
+
+### Packing all inverse depths
+
+The disks about $x$ of radius $r_x=1/(8|(f^n)'(x)|)$
+[are disjoint](MandelbrotArea/SurgeryCauchySeparation.lean)
+across **all** depths. Indeed, $B(w,1)$ omits the postcritical
+set and can never return to itself. Each inverse branch on it
+[covers](MandelbrotArea/SurgeryCauchyRoom.lean) $B(x,2r_x)$,
+containing no other inverse point from any depth and no $P_i$.
+
+Centering at any $P_i$, the disks with $d_x=|x-P_i|\le R$
+have $\sum r_x^2\le4R^2$. Keeping only $d_x>R/2$ in that
+collection gives $\sum r_x^2/d_x\le8R$. Recursing on the others
+[gives](MandelbrotArea/SurgeryCauchyPolar.lean) $16R$ for all
+$d_x\le R$. With $R=2+|w|$ this proves
+[the absolute estimate](MandelbrotArea/SurgeryCauchyField.lean)
+even before grouping by depth. Pairing opposite preimages gives
+$h_n(i+1)-h_n(0)=2P_i h_{n+1}(i)$
+[including when $P_i=0$](MandelbrotArea/SurgeryCauchyStep.lean).
+Summing yields the formula.
+
+### A test with independent rational functions
+
+For every invariant functional in the [dual criterion](#a-dual-criterion-on-the-tail-of-the-orbit)
+and $|t|=1$ the [value is forced](MandelbrotArea/SurgeryCauchyFrequency.lean)
+$$
+ L\left(\frac{t^i}{w-P_i}\right)=L(t^i)\sum_{n\ge0}h_n(0)t^n .
+$$
+For a level of period $q$ and its [class moments](#return-classes-and-the-first-moment)
+$A_j,B_j$, predict the value of a test restricted to class $j$
+by linearity from
+$$
+ 1\mapsto A_j,\quad z\mapsto B_j,\quad
+ \frac1{w-z}\mapsto\sum_{r<q}A_r\sum_{r+n\equiv j\bmod q} h_n(0).
+$$
+Choose a separate finite linear combination $g_j$ in each class,
+with arbitrary poles $|w|\ge5$, and let $v_j$ be its predicted value.
+If $|g_{i\bmod q}(P_i)|\le1$ for all $i$, then for every infinitely
+renormalizable $c$ the [optimal cost](#an-exact-sliding-window-test)
+[satisfies](MandelbrotArea/SurgeryCauchyRational.lean)
+$$
+ b(c)\sum_{j<q}|v_j|\le1.
+$$
+Unbounded sums would prove $b(c)=0$. This has not been established.
+Even that vanishing would leave the geometric step to coverage.
+
 ## Strict cancellation on periodic rays
 
 For every infinitely renormalizable $c$ the

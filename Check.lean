@@ -12,6 +12,20 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryCauchySeeds
+import MandelbrotArea.SurgeryCauchyRoom
+import MandelbrotArea.SurgeryCauchySeparation
+import MandelbrotArea.SurgeryCauchyMeasure
+import MandelbrotArea.SurgeryCauchyPolar
+import MandelbrotArea.SurgeryCauchyForest
+import MandelbrotArea.SurgeryCauchyField
+import MandelbrotArea.SurgeryCauchyStep
+import MandelbrotArea.SurgeryCauchyResponse
+import MandelbrotArea.SurgeryCauchyIdentity
+import MandelbrotArea.SurgeryCauchyFrequency
+import MandelbrotArea.SurgeryCauchyClass
+import MandelbrotArea.SurgeryCauchyVariation
+import MandelbrotArea.SurgeryCauchyRational
 import MandelbrotArea.SurgeryRadialBase
 import MandelbrotArea.SurgeryRadialHomeo
 import MandelbrotArea.SurgeryRadialDerivative
@@ -2090,6 +2104,44 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.mem_nodes
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.node_sum
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.growth_step
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.escapes
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.inside
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.gap
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.free
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.member_bound
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.node_disk
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.away
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.after
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.apart
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.squares
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.polar
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.disjoint
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.budget
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.charge_zero
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.one_cost
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.total
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.converges
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.charge_limited
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.omitted
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.shifted
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.absolute
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.correction
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.correct_limited
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.decompose
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.law
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.sum_symbol
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.frequency
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.evaluation
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.constant
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.periodic
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.class_value
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.class_zero
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.variation
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.sharp
+#check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.rational
 #check Periods.Surgery.Copies.stretch_norm
 #check Periods.Surgery.Copies.stretch_real
 #check Periods.Surgery.Copies.stretch_injective
@@ -9082,6 +9134,44 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.mem_nodes
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.node_sum
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.growth_step
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.escapes
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.inside
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.gap
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.free
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.member_bound
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.node_disk
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.away
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.after
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.apart
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.squares
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.polar
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.disjoint
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.budget
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.charge_zero
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.one_cost
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.total
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.converges
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.charge_limited
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.omitted
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.shifted
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.absolute
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.correction
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.correct_limited
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.decompose
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.law
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.sum_symbol
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.frequency
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.evaluation
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.constant
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.periodic
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.class_value
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.class_zero
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.variation
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.sharp
+#print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.rational
 #print axioms Periods.Surgery.Copies.stretch_norm
 #print axioms Periods.Surgery.Copies.stretch_real
 #print axioms Periods.Surgery.Copies.stretch_injective

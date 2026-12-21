@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,996 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,723 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,044 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,737 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6097,6 +6097,20 @@ These 35,996 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryCascadeSeparation](MandelbrotArea/SurgeryCascadeSeparation.lean) **`MandelbrotArea.Periods.Surgery.Cascade.Separated.`** `derivative` `initial` `mono` `scaled` `shifted`
 * [SurgeryCascadeTube](MandelbrotArea/SurgeryCascadeTube.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `derivative` `tube`
 * [SurgeryCascadeTwo](MandelbrotArea/SurgeryCascadeTwo.lean) **`MandelbrotArea.Periods.Surgery.Cascade.`** `single_period` `two`
+* [SurgeryCauchyClass](MandelbrotArea/SurgeryCauchyClass.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `class_value` `class_zero` `periodic`
+* [SurgeryCauchyField](MandelbrotArea/SurgeryCauchyField.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `charge.eq_1` `charge_limited` `charge_zero` `converges` `one_cost` `total`
+* [SurgeryCauchyForest](MandelbrotArea/SurgeryCauchyForest.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `budget` `disjoint`
+* [SurgeryCauchyFrequency](MandelbrotArea/SurgeryCauchyFrequency.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `constant` `evaluation` `frequency` `sum_symbol` `symbol.eq_1`
+* [SurgeryCauchyIdentity](MandelbrotArea/SurgeryCauchyIdentity.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `correct.eq_1` `decompose` `law` `output.eq_1`
+* [SurgeryCauchyMeasure](MandelbrotArea/SurgeryCauchyMeasure.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `squares`
+* [SurgeryCauchyPolar](MandelbrotArea/SurgeryCauchyPolar.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `polar`
+* [SurgeryCauchyRational](MandelbrotArea/SurgeryCauchyRational.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `prediction.eq_1` `query.eq_1` `rational`
+* [SurgeryCauchyResponse](MandelbrotArea/SurgeryCauchyResponse.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `absolute` `correct_limited` `correction`
+* [SurgeryCauchyRoom](MandelbrotArea/SurgeryCauchyRoom.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `free` `gap` `member_bound` `node_disk` `room.eq_1`
+* [SurgeryCauchySeeds](MandelbrotArea/SurgeryCauchySeeds.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `escapes` `growth_step` `inside` `mem_nodes` `node_sum` `nodes.eq_1` `nodes.eq_2` `nodes.eq_def`
+* [SurgeryCauchySeparation](MandelbrotArea/SurgeryCauchySeparation.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `after` `apart` `away`
+* [SurgeryCauchyStep](MandelbrotArea/SurgeryCauchyStep.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `omitted` `shifted`
+* [SurgeryCauchyVariation](MandelbrotArea/SurgeryCauchyVariation.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.ExteriorKernel.`** `sharp` `variation`
 * [SurgeryCenterLevels](MandelbrotArea/SurgeryCenterLevels.lean) **`MandelbrotArea.Periods.Surgery.Perturb.`** `center_level` `follows` `retained` `tracks_parameter`
 * [SurgeryCertificate](MandelbrotArea/SurgeryCertificate.lean) **`MandelbrotArea.Periods.Surgery.Detector.`** `Tape.Correct.access` `Tape.Correct.complete` `Tape.Correct.sound` `entered` `finite_charts` `finite_coverage` `linear.eq_1` `linear_inj` `linear_zero` `passes.access` `passes.price` `row`
 * [SurgeryChartTrap](MandelbrotArea/SurgeryChartTrap.lean) **`MandelbrotArea.Periods.Surgery.Induced.`** `chart_trap` `interior_fixed`
