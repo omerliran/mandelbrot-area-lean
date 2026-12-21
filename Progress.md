@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[All coefficient blocks in a dyadic row](AtOne.md#all-coefficient-blocks-in-a-dyadic-row). Lean reconstructs every block from a single table of formal series. The unweighted row sum has a limit with a uniform tail estimate. The weighted table bounds the normalized derivative moment.
+
 [A partition test on one orbit](Surgery.md#a-partition-test-on-one-orbit). Three signed sums are ratios of second derivatives. Lean supplies the terminal conditions at arbitrarily late times. Bounded variation of order below two and small normalized curvature would suffice for coverage.
 
 [A coverage test from approximate orbits on a circle](Surgery.md#a-coverage-test-from-approximate-orbits-on-a-circle). Lean controls orbit errors and derivative products using a signed sum, a square sum and the one-step errors. A single real projection forces a center, allowing shorter periods and requiring no shielding or center distance.

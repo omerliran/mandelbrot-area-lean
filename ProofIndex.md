@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 33,683 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,119 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 33,767 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,135 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -604,6 +604,22 @@ These 33,683 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberField](MandelbrotArea/FaberField.lean) **`MandelbrotArea.Faber.`** `coord` `field`
 * [FaberFinite](MandelbrotArea/FaberFinite.lean) **`MandelbrotArea.Faber.`** `Row.finite` `density.eq_1` `density_cont` `norm_self` `pair_self` `pairing.eq_1`
 * [FaberGreen](MandelbrotArea/FaberGreen.lean) **`MandelbrotArea.Faber.`** `angular.eq_1` `bar_cont` `ends` `flux` `green` `radial.eq_1`
+* [FaberLayersApproximation](MandelbrotArea/FaberLayersApproximation.lean) **`MandelbrotArea.Faber.Layers.`** `double` `dyadic_precision` `recover` `tail_piece`
+* [FaberLayersCascade](MandelbrotArea/FaberLayersCascade.lean) **`MandelbrotArea.Faber.Layers.`** `base` `part.eq_1` `series_coeff` `series_step` `series_unit`
+* [FaberLayersCharge](MandelbrotArea/FaberLayersCharge.lean) **`MandelbrotArea.Faber.Layers.`** `charge.eq_1` `degree_pos` `distinct` `frequency` `limit_bound` `row_bound`
+* [FaberLayersCut](MandelbrotArea/FaberLayersCut.lean) **`MandelbrotArea.Faber.Layers.`** `evens` `omitted` `paired`
+* [FaberLayersEnergy](MandelbrotArea/FaberLayersEnergy.lean) **`MandelbrotArea.Faber.Layers.`** `limit` `moment.eq_1` `nonneg` `summable_values` `summable_weights` `table_energy` `total.eq_1` `total_le` `weights.eq_1`
+* [FaberLayersLaw](MandelbrotArea/FaberLayersLaw.lean) **`MandelbrotArea.Faber.Layers.`** `level.eq_1` `level.eq_2` `level.eq_def` `level_map` `level_one` `step`
+* [FaberLayersLeak](MandelbrotArea/FaberLayersLeak.lean) **`MandelbrotArea.Faber.Layers.`** `leak_limit` `leak_point` `remainder` `running.eq_1` `running_limit` `size_sum`
+* [FaberLayersLimit](MandelbrotArea/FaberLayersLimit.lean) **`MandelbrotArea.Faber.Layers.`** `charge_limit` `finite_bound` `row_decay` `row_finite` `value_limit`
+* [FaberLayersMass](MandelbrotArea/FaberLayersMass.lean) **`MandelbrotArea.Faber.Layers.`** `mass_limit` `piece_limit` `size_summable`
+* [FaberLayersPlace](MandelbrotArea/FaberLayersPlace.lean) **`MandelbrotArea.Faber.Layers.`** `offset` `place.eq_1` `place_inj` `separate` `shift_top`
+* [FaberLayersRemainder](MandelbrotArea/FaberLayersRemainder.lean) **`MandelbrotArea.Faber.Layers.`** `captured` `exact_cost` `gap_bound` `internal_nonneg` `saturated` `upper_bound`
+* [FaberLayersRows](MandelbrotArea/FaberLayersRows.lean) **`MandelbrotArea.Faber.Layers.`** `group` `raw.eq_1` `raw_sum` `rowSize_eq` `rows`
+* [FaberLayersSquare](MandelbrotArea/FaberLayersSquare.lean) **`MandelbrotArea.Faber.Layers.`** `conv.eq_1` `ends` `homogeneous` `square`
+* [FaberLayersTable](MandelbrotArea/FaberLayersTable.lean) **`MandelbrotArea.Faber.Layers.`** `half_ok` `layer.eq_1` `layer_zero` `piece.eq_1` `piece_zero` `scale_terms` `square_terms`
+* [FaberLayersTight](MandelbrotArea/FaberLayersTight.lean) **`MandelbrotArea.Faber.Layers.`** `blockSize.eq_1` `block_nonneg` `block_summable` `finite_weight` `place_floor` `tight` `tight_finite`
+* [FaberLayersWindow](MandelbrotArea/FaberLayersWindow.lean) **`MandelbrotArea.Faber.Layers.`** `block_error` `block_limit` `sq_distance`
 * [FaberMass](MandelbrotArea/FaberMass.lean) **`MandelbrotArea.Faber.`** `ext_mass` `on_set`
 * [FaberMean](MandelbrotArea/FaberMean.lean) **`MandelbrotArea.Faber.`** `circle` `mean` `mean_pair`
 * [FaberMix](MandelbrotArea/FaberMix.lean) **`MandelbrotArea.Faber.`** `Dirichlet.mix` `mix_coeff` `mix_deriv`

@@ -5,6 +5,70 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## All coefficient blocks in a dyadic row
+
+Write $d=2^n$, $s=2d-1$ and $C(z)=\sum_{j\ge0}a_{0,j}z^j$.
+In the formal power series ring over $\mathbb C$ define
+$B_0=1$ and for $\ell>0$
+$$
+ 2 B_\ell =
+ \mathbf 1_{2\mid\ell}\, z^{\ell/2} B_{\ell/2}
+ - \mathbf 1_{\ell=1}\, C
+ - \sum_{0<i<\ell} B_i B_{\ell-i}.
+$$
+The even term is zero for odd $\ell$.
+The [general recursion](MandelbrotArea/FaberLayersLaw.lean)
+is homogeneous in $C,z$. Equivalently $B_\ell=z^\ell Q_\ell(\Psi(z))$
+where $Q_\ell(c)$ is defined by the same recursion with $C=c$, $z=1$,
+and $\Psi(z)=C(z)/z$. Put $b_{m,j}=[z^j]B_{m+1}$, $m\ge0$.
+
+### Exact reconstruction
+
+For all $n$ the [coefficient identity](MandelbrotArea/FaberLayersApproximation.lean) is
+$$
+ \sum_{j\ge0}a_{n,j}z^j=\sum_{\ell\ge0}z^{s\ell}B_\ell(z).
+$$
+Every coefficient uses only finitely many terms. The proof
+[squares a truncated sum](MandelbrotArea/FaberLayersCut.lean),
+uses $s_{n+1}=2s_n+1$, and cancels a unit to double the precision.
+With $u_{n,j}=a_{n,d+j}$ as in the mixed moment formula,
+the [block starting at](MandelbrotArea/FaberLayersPlace.lean)
+$t_{n,m}=d-1+ms$ satisfies
+$$
+ u_{n,t_{n,m}+j}=b_{m,j}+\sum_{i<m} b_{i,(m-i)s+j}
+ \qquad (0\le j<s).
+$$
+In particular $b_{0,j}=-a_{0,j}/2$ recovers the first block.
+
+### The limits
+
+For each fixed $m,j$, $u_{n,t_{n,m}+j}\to b_{m,j}$.
+Successive use of the area theorem
+[controls the preceding tails](MandelbrotArea/FaberLayersLimit.lean).
+Writing $S_m=\sum_j|b_{m,j}|^2$ gives
+[an odd-weight bound](MandelbrotArea/FaberLayersEnergy.lean),
+[a limit on each block](MandelbrotArea/FaberLayersWindow.lean),
+and [a limit of the entire row](MandelbrotArea/FaberLayersRows.lean).
+$$
+ \begin{aligned}
+ T&=\sum_{m\ge0}(2m+1)S_m\le1,\\
+ \lim_{n\to\infty}\sum_{0\le j<s}|u_{n,t_{n,m}+j}|^2&=S_m,\\
+ \lim_{n\to\infty}\sum_{j\ge0}|u_{n,j}|^2&=\sum_{m\ge0} S_m .
+ \end{aligned}
+$$
+In the last line the contribution starting at block $k\ge1$ is
+[at most $1/k$](MandelbrotArea/FaberLayersTight.lean), uniformly in $n$.
+
+For the degree-weighted sum Lean proves the following
+[remainder estimate](MandelbrotArea/FaberLayersRemainder.lean).
+For each $\varepsilon>0$ and all sufficiently large $n$,
+$$
+ \frac{1}{\pi 2^n}\int_M |P'_n(c)|^2\,dA(c)<1-T+\varepsilon .
+$$
+Equality $T=1$ would imply convergence of the normalized integral
+to zero. The unweighted interchange alone does not prove this equality
+or evaluate $F(1)$.
+
 ## Two consecutive degrees control the exceptional area
 
 Let $E$ be the subset of $M$ without any attracting cycle.

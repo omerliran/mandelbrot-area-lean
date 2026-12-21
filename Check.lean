@@ -12,6 +12,22 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberLayersLaw
+import MandelbrotArea.FaberLayersSquare
+import MandelbrotArea.FaberLayersTable
+import MandelbrotArea.FaberLayersCut
+import MandelbrotArea.FaberLayersCascade
+import MandelbrotArea.FaberLayersApproximation
+import MandelbrotArea.FaberLayersPlace
+import MandelbrotArea.FaberLayersCharge
+import MandelbrotArea.FaberLayersLimit
+import MandelbrotArea.FaberLayersEnergy
+import MandelbrotArea.FaberLayersLeak
+import MandelbrotArea.FaberLayersWindow
+import MandelbrotArea.FaberLayersTight
+import MandelbrotArea.FaberLayersMass
+import MandelbrotArea.FaberLayersRows
+import MandelbrotArea.FaberLayersRemainder
 import MandelbrotArea.SurgeryYoungControl
 import MandelbrotArea.SurgeryYoungLocal
 import MandelbrotArea.SurgeryYoungSew
@@ -1486,6 +1502,75 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Layers.step
+#check Faber.Layers.level_map
+#check Faber.Layers.level_one
+#check Faber.Layers.ends
+#check Faber.Layers.square
+#check Faber.Layers.homogeneous
+#check Faber.Layers.half_ok
+#check Faber.Layers.layer_zero
+#check Faber.Layers.piece_zero
+#check Faber.Layers.scale_terms
+#check Faber.Layers.square_terms
+#check Faber.Layers.omitted
+#check Faber.Layers.evens
+#check Faber.Layers.paired
+#check Faber.Layers.series_coeff
+#check Faber.Layers.series_step
+#check Faber.Layers.series_unit
+#check Faber.Layers.base
+#check Faber.Layers.double
+#check Faber.Layers.dyadic_precision
+#check Faber.Layers.tail_piece
+#check Faber.Layers.recover
+#check Faber.Layers.offset
+#check Faber.Layers.separate
+#check Faber.Layers.shift_top
+#check Faber.Layers.place_inj
+#check Faber.Layers.degree_pos
+#check Faber.Layers.row_bound
+#check Faber.Layers.distinct
+#check Faber.Layers.limit_bound
+#check Faber.Layers.frequency
+#check Faber.Layers.value_limit
+#check Faber.Layers.charge_limit
+#check Faber.Layers.finite_bound
+#check Faber.Layers.row_finite
+#check Faber.Layers.row_decay
+#check Faber.Layers.limit
+#check Faber.Layers.nonneg
+#check Faber.Layers.summable_weights
+#check Faber.Layers.total_le
+#check Faber.Layers.summable_values
+#check Faber.Layers.table_energy
+#check Faber.Layers.size_sum
+#check Faber.Layers.running_limit
+#check Faber.Layers.remainder
+#check Faber.Layers.leak_point
+#check Faber.Layers.leak_limit
+#check Faber.Layers.sq_distance
+#check Faber.Layers.block_error
+#check Faber.Layers.block_limit
+#check Faber.Layers.block_nonneg
+#check Faber.Layers.place_floor
+#check Faber.Layers.finite_weight
+#check Faber.Layers.tight_finite
+#check Faber.Layers.block_summable
+#check Faber.Layers.tight
+#check Faber.Layers.size_summable
+#check Faber.Layers.piece_limit
+#check Faber.Layers.mass_limit
+#check Faber.Layers.raw_sum
+#check Faber.Layers.group
+#check Faber.Layers.rowSize_eq
+#check Faber.Layers.rows
+#check Faber.Layers.internal_nonneg
+#check Faber.Layers.exact_cost
+#check Faber.Layers.captured
+#check Faber.Layers.gap_bound
+#check Faber.Layers.upper_bound
+#check Faber.Layers.saturated
 #check Periods.Surgery.Young.identity
 #check Periods.Surgery.Young.finish
 #check Periods.Surgery.Young.compare
@@ -6623,6 +6708,75 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Layers.step
+#print axioms Faber.Layers.level_map
+#print axioms Faber.Layers.level_one
+#print axioms Faber.Layers.ends
+#print axioms Faber.Layers.square
+#print axioms Faber.Layers.homogeneous
+#print axioms Faber.Layers.half_ok
+#print axioms Faber.Layers.layer_zero
+#print axioms Faber.Layers.piece_zero
+#print axioms Faber.Layers.scale_terms
+#print axioms Faber.Layers.square_terms
+#print axioms Faber.Layers.omitted
+#print axioms Faber.Layers.evens
+#print axioms Faber.Layers.paired
+#print axioms Faber.Layers.series_coeff
+#print axioms Faber.Layers.series_step
+#print axioms Faber.Layers.series_unit
+#print axioms Faber.Layers.base
+#print axioms Faber.Layers.double
+#print axioms Faber.Layers.dyadic_precision
+#print axioms Faber.Layers.tail_piece
+#print axioms Faber.Layers.recover
+#print axioms Faber.Layers.offset
+#print axioms Faber.Layers.separate
+#print axioms Faber.Layers.shift_top
+#print axioms Faber.Layers.place_inj
+#print axioms Faber.Layers.degree_pos
+#print axioms Faber.Layers.row_bound
+#print axioms Faber.Layers.distinct
+#print axioms Faber.Layers.limit_bound
+#print axioms Faber.Layers.frequency
+#print axioms Faber.Layers.value_limit
+#print axioms Faber.Layers.charge_limit
+#print axioms Faber.Layers.finite_bound
+#print axioms Faber.Layers.row_finite
+#print axioms Faber.Layers.row_decay
+#print axioms Faber.Layers.limit
+#print axioms Faber.Layers.nonneg
+#print axioms Faber.Layers.summable_weights
+#print axioms Faber.Layers.total_le
+#print axioms Faber.Layers.summable_values
+#print axioms Faber.Layers.table_energy
+#print axioms Faber.Layers.size_sum
+#print axioms Faber.Layers.running_limit
+#print axioms Faber.Layers.remainder
+#print axioms Faber.Layers.leak_point
+#print axioms Faber.Layers.leak_limit
+#print axioms Faber.Layers.sq_distance
+#print axioms Faber.Layers.block_error
+#print axioms Faber.Layers.block_limit
+#print axioms Faber.Layers.block_nonneg
+#print axioms Faber.Layers.place_floor
+#print axioms Faber.Layers.finite_weight
+#print axioms Faber.Layers.tight_finite
+#print axioms Faber.Layers.block_summable
+#print axioms Faber.Layers.tight
+#print axioms Faber.Layers.size_summable
+#print axioms Faber.Layers.piece_limit
+#print axioms Faber.Layers.mass_limit
+#print axioms Faber.Layers.raw_sum
+#print axioms Faber.Layers.group
+#print axioms Faber.Layers.rowSize_eq
+#print axioms Faber.Layers.rows
+#print axioms Faber.Layers.internal_nonneg
+#print axioms Faber.Layers.exact_cost
+#print axioms Faber.Layers.captured
+#print axioms Faber.Layers.gap_bound
+#print axioms Faber.Layers.upper_bound
+#print axioms Faber.Layers.saturated
 #print axioms Periods.Surgery.Young.identity
 #print axioms Periods.Surgery.Young.finish
 #print axioms Periods.Surgery.Young.compare
