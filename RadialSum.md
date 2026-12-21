@@ -18,6 +18,84 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Reciprocal multipliers and all Taylor orders
+
+For each parent $U$ and nontrivial root of unity $w$ of order $q$,
+write $V=V(U,w)$ for the child. As in the next section, let $R(z)$ be
+the parent multiplier in child coordinates. Write $t=q^{-2}$,
+$d_U(w)=wg'_U(w)$, and $c_j(f)=[z^j]f$. Use
+$$
+ Y_{U,w}=1/R,\qquad S_{U,w}=(1-wY_{U,w})/t .
+$$
+The [new transition](MandelbrotArea/RadialSumReciprocalTangent.lean)
+satisfies $S(1)=0$, $S'(1)=-1$ and $S=T/(1+tT/2)$ with the
+Cayley transition $T$ of the next section.
+
+### A shared bound at fixed parent period
+
+If $d(p)$ is the number of components of period $p$, then
+[Lean proves](MandelbrotArea/RadialSumReciprocalComplete.lean)
+$$
+ \sum_{U:\,\operatorname{per} U=p}\ \sum_w\ \sum_{j\ge1}
+ j|c_j(Y_{U,w})|^2\le d(p).
+$$
+The same bound holds [with $t^2j|c_j(S_{U,w})|^2$](MandelbrotArea/RadialSumReciprocalNormalized.lean).
+This estimate needs neither a uniform child collar nor a cutoff in $j$.
+
+1. The power sums of the inverse multiplier charts at fixed period
+   supply a [monic polynomial](MandelbrotArea/RadialSumReciprocalFiber.lean)
+   of degree $d(p)$ in the parameter. Its coefficients are polynomial
+   in the multiplier. The [identity theorem](MandelbrotArea/RadialSumReciprocalRoot.lean)
+   propagates the equation from the attachment throughout each
+   child disk, even outside the original parent chart.
+2. At a given reciprocal multiplier, every preimage across all the
+   children has a different parameter. Thus there are
+   [at most $d(p)$ preimages](MandelbrotArea/RadialSumReciprocalValence.lean)
+   in total.
+3. [Disjoint measurable sets](MandelbrotArea/RadialSumReciprocalSheets.lean)
+   on which each map is injective cover its noncritical points.
+   [Change variables](MandelbrotArea/RadialSumReciprocalMass.lean) on each
+   and count [overlap](MandelbrotArea/RadialSumReciprocalEnergy.lean)
+   in the target disk. The [coefficient identity](MandelbrotArea/RadialSumReciprocalSeries.lean)
+   for the Dirichlet integral permits arbitrary overlap and infinite energy.
+
+### Approximation and the remaining correction
+
+Fix $U$ of period $p$ and its collar constants $\delta,M$ from the next section.
+For $j\ge1$ put
+$$
+ a_j=c_j(g_V),\qquad b_j=t d_U(w)c_j(S_{U,w}),\qquad
+ C_{w,j}=\pi j(|a_j|^2-|b_j|^2).
+$$
+Then the [two sums](MandelbrotArea/RadialSumReciprocalSplit.lean) in
+$$
+ \sum_w |V(U,w)|=\sum_{w,j}\pi j|b_j|^2+\sum_{w,j}C_{w,j}
+$$
+converge absolutely. The [first sum](MandelbrotArea/RadialSumReciprocalProjected.lean)
+is at most $\pi M^2 d(p)$.
+The coefficient bound $|c_j(S)|\le4$ and the convolution in $T-S=tTS/2$
+give $|c_j(T)-c_j(S)|\le8jt$ for every $j\ge1$.
+Thus [$|a_j-b_j|\le168Mjt^2$](MandelbrotArea/RadialSumReciprocalDiscrepancy.lean)
+when $16jt\le\delta$.
+
+Let $B=|\mathcal H|+\pi M^2d(p)$, where $\mathcal H$ is the
+attracting locus. For $Q\ge1$ and $0<16N\le\delta Q^2$, Lean gives
+[the first two bounds](MandelbrotArea/RadialSumReciprocalAreaError.lean)
+and [the third](MandelbrotArea/RadialSumReciprocalSquare.lean),
+$$
+ \begin{aligned}
+ \sum_{q>Q,\ 1\le j\le N}|C_{w,j}|&\le736\pi M^2 N^3/Q^4,\\
+ \sum_{q>Q,\ j\ge1}|C_{w,j}|/j&\le736\pi M^2N^2/Q^4+B/N,\\
+ \pi\sum_{q>Q,\ j\ge1}|a_j-b_j|^2&\le4704\pi M^2N^3/Q^6+2B/N.
+ \end{aligned}
+$$
+Here $q>Q$ indexes individual roots $w$ and the first line takes integer $N$.
+The [last two rates](MandelbrotArea/RadialSumReciprocalRates.lean)
+are $O(Q^{-4/3})$ and $O(Q^{-3/2})$ by taking $(Q,N)=(n^3,n^4)$
+and $(n^2,n^3)$ respectively. The full area needs the factor $j$
+in the squared coefficients. Evaluating the unweighted correction and
+summing over all parent periods are still open.
+
 ## Child area terms from a mean-one function
 
 Fix an attracting component $U$. Write $g_U$ for its inverse multiplier,

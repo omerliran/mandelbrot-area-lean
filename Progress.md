@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Reciprocal multipliers and all Taylor orders](RadialSum.md#reciprocal-multipliers-and-all-taylor-orders). At fixed parent period $p$, the reciprocal multiplier maps of all children have total Dirichlet integral at most $\pi$ times the number of parents. For a fixed parent the approximation and its area correction are absolutely summable. Lean gives rates for the squared coefficient error and for the correction weighted by inverse frequency. The unweighted area sum remains open.
+
 [Parameter motion across the whole orbit segment](Surgery.md#parameter-motion-across-the-whole-orbit-segment). Under failure of coverage, every strong collision has vanishing scaled rate difference. Expanding collisions force simultaneous logarithmically weighted bounds through the last visit. The derivative of the limiting multiplier vanishes at the center in both cases. The required collisions and a violation of these bounds remain open.
 
 [Expanding and parabolic collisions](Surgery.md#expanding-and-parabolic-collisions). Lean proves that a strong collision either expands and has bounded local visits or has a root-of-unity multiplier and a nontrivial parabolic power. For expanding collisions the coverage test needs no count, shrinking-scale assumption or time margin. The existence and relative parameter motion of suitable pairs remain open.

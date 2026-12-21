@@ -12,6 +12,30 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumReciprocalFiber
+import MandelbrotArea.RadialSumReciprocalGraph
+import MandelbrotArea.RadialSumReciprocalRoot
+import MandelbrotArea.RadialSumReciprocalValence
+import MandelbrotArea.RadialSumReciprocalSheets
+import MandelbrotArea.RadialSumReciprocalMass
+import MandelbrotArea.RadialSumReciprocalOverlap
+import MandelbrotArea.RadialSumReciprocalEnergy
+import MandelbrotArea.RadialSumReciprocalParseval
+import MandelbrotArea.RadialSumReciprocalSeries
+import MandelbrotArea.RadialSumReciprocalFamily
+import MandelbrotArea.RadialSumReciprocalComplete
+import MandelbrotArea.RadialSumReciprocalNormalized
+import MandelbrotArea.RadialSumReciprocalTangent
+import MandelbrotArea.RadialSumReciprocalMajorant
+import MandelbrotArea.RadialSumReciprocalConvolution
+import MandelbrotArea.RadialSumReciprocalDiscrepancy
+import MandelbrotArea.RadialSumReciprocalProjected
+import MandelbrotArea.RadialSumReciprocalSplit
+import MandelbrotArea.RadialSumReciprocalBounds
+import MandelbrotArea.RadialSumReciprocalRanges
+import MandelbrotArea.RadialSumReciprocalAreaError
+import MandelbrotArea.RadialSumReciprocalSquare
+import MandelbrotArea.RadialSumReciprocalRates
 import MandelbrotArea.RimReturnPlaneFlatBarrier
 import MandelbrotArea.RimReturnPlaneFlatIsolated
 import MandelbrotArea.RimReturnPlaneFlatLaw
@@ -793,6 +817,72 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.leading
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.fiber_ne
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.fiber_degree
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.fiber_card
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.table_analytic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.fiber_analytic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.root_near
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.fiber_root
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.value_analytic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.value_inside
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.parameter_mem
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.inside
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.injective
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.valence
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.sheets
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Sheets.derivative
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Sheets.image
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Sheets.energy_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Valence.overlap
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Valence.pointwise
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Valence.sheets_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Valence.energy_le
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.series
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.inner_series
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.energy_series
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.finite_energy
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.mode_nonneg
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Valence.modes
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.family_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Valence.relabel
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.complete
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.whole
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.one_parent
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.regular
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.coefficient
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.mode_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.all_normalized
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.contact_data
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.compare
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.smaller
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.nonnegative
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.norm_coefficient
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.pointwise_gap
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.cayley_start
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.convolution
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.coefficient_gap
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.discrepancy
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.projected_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.value_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.projected_le
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.projected_total
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.actual_total
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.actual_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.split
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.projected_gap
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.correction_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.mass_total
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.two_ranges
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.window
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.low
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.weighted
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.total_cost
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.square_tail
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.tail_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.weighted_rate
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.square_rate
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.barrier
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.isolated_law
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.counted
@@ -4076,6 +4166,72 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.leading
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.fiber_ne
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.fiber_degree
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.fiber_card
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.table_analytic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.fiber_analytic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.root_near
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.fiber_root
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.value_analytic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.value_inside
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.parameter_mem
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.inside
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.injective
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.valence
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.sheets
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Sheets.derivative
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Sheets.image
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Sheets.energy_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Valence.overlap
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Valence.pointwise
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Valence.sheets_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Valence.energy_le
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.series
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.inner_series
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.energy_series
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.finite_energy
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.mode_nonneg
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Valence.modes
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.family_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Valence.relabel
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.complete
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.whole
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.one_parent
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.regular
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.coefficient
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.mode_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.all_normalized
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.contact_data
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.compare
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.smaller
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.nonnegative
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.norm_coefficient
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.pointwise_gap
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.cayley_start
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.convolution
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.coefficient_gap
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.discrepancy
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.projected_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.value_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.projected_le
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.projected_total
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.actual_total
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.actual_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.split
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.projected_gap
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.correction_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.mass_total
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.two_ranges
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.window
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.low
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.weighted
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.total_cost
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.square_tail
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.tail_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.weighted_rate
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.square_rate
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.barrier
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.isolated_law
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.counted
