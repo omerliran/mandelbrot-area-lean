@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,652 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,322 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,720 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,333 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7218,6 +7218,17 @@ These 34,652 theorem names come from the Lean environment used by [Audit.lean](A
 * [TraceCoordinate](MandelbrotArea/TraceCoordinate.lean) **`MandelbrotArea.Periods.Susceptibility.`** `Coordinate.analytic` `Coordinate.coefficient` `Coordinate.left` `Coordinate.right` `Coordinate.start` `exists_coordinate` `origin_analytic`
 * [TraceCorrection](MandelbrotArea/TraceCorrection.lean) **`MandelbrotArea.Periods.Susceptibility.`** `Coordinate.correction_analytic` `Coordinate.correction_error` `Coordinate.inverse_chart` `Coordinate.nonzero` `Coordinate.polynomial` `cascade_error` `correction.eq_1`
 * [TraceDifference](MandelbrotArea/TraceDifference.lean) **`MandelbrotArea.Periods.Susceptibility.`** `Small.eq_1` `keep_mass` `perturbed` `small_of_tendsto` `split_total`
+* [TraceDirectionalAction](MandelbrotArea/TraceDirectionalAction.lean) **`MandelbrotArea.Periods.Backward.Tube.Directional.`** `action_limit` `full_exterior` `slice_limit`
+* [TraceDirectionalCutoff](MandelbrotArea/TraceDirectionalCutoff.lean) **`MandelbrotArea.Periods.Backward.Tube.Directional.`** `test.eq_1` `test_compact` `test_eq` `test_smooth` `test_support` `test_vanish`
+* [TraceDirectionalDensity](MandelbrotArea/TraceDirectionalDensity.lean) **`MandelbrotArea.Periods.Backward.Tube.`** `Directional.bound` `Directional.dominated` `Directional.expand` `Directional.majorant` `Directional.portion.eq_1` `Directional.portion_eq` `Directional.positive` `Weak.weight.eq_1`
+* [TraceDirectionalExterior](MandelbrotArea/TraceDirectionalExterior.lean) **`MandelbrotArea.Periods.Backward.Tube.Directional.`** `cutoff_exterior` `exterior` `logOutside.eq_1` `restrict_slice` `term.eq_1`
+* [TraceDirectionalIntegrable](MandelbrotArea/TraceDirectionalIntegrable.lean) **`MandelbrotArea.Periods.Backward.Tube.Directional.`** `exterior_abs` `exterior_integrable` `exterior_norm` `finite_error` `measurable_error`
+* [TraceDirectionalMinor](MandelbrotArea/TraceDirectionalMinor.lean) **`MandelbrotArea.Periods.Backward.Tube.Directional.`** `minor_compact` `minor_limit`
+* [TraceDirectionalSmooth](MandelbrotArea/TraceDirectionalSmooth.lean) **`MandelbrotArea.Periods.Backward.Tube.Directional.`** `fields.congr_simp` `piece.eq_1` `piece_apply` `piece_int` `smooth_action`
+* [TraceDirectionalSystem](MandelbrotArea/TraceDirectionalSystem.lean) **`MandelbrotArea.Periods.Backward.Tube.Directional.`** `System.joint` `System.repr` `System.trace` `assemble` `mix_compact` `mix_cont` `mix_integrable` `mix_limit`
+* [TraceDirectionalTest](MandelbrotArea/TraceDirectionalTest.lean) **`MandelbrotArea.Periods.Backward.Tube.Directional.`** `Represents.dominated` `Represents.test` `component.congr_simp` `continuous_portion` `finite` `represents` `sequence.eq_1` `testing` `zero_off`
+* [TraceDirectionalWedge](MandelbrotArea/TraceDirectionalWedge.lean) **`MandelbrotArea.Periods.Backward.Tube.Directional.`** `exteriorTerm_zero` `imagPart.eq_1` `mix.eq_1` `null_pair` `polarized` `realPart.eq_1` `wedge.eq_1`
+* [TraceDirectionalWeighted](MandelbrotArea/TraceDirectionalWeighted.lean) **`MandelbrotArea.Periods.Backward.Tube.Directional.`** `coord.eq_1` `diag.eq_1` `fiber.eq_1` `twist.eq_1` `unit_coord` `unit_diag` `unit_fiber` `unit_twist` `weighted` `weighted_integrable`
 * [TraceEndpoints](MandelbrotArea/TraceEndpoints.lean) **`MandelbrotArea.Periods.Susceptibility.`** `atInfinity.eq_1` `atInfinity_analytic` `atInfinity_eq` `atInfinity_zero` `hPartial.eq_1` `hPartial_one` `hPartial_two` `logarithmic` `offset`
 * [TraceEnergy](MandelbrotArea/TraceEnergy.lean) **`MandelbrotArea.Periods.Susceptibility.`** `address.eq_1` `address_injective` `cycle` `has_center` `mass.eq_1` `multiple_mass` `outside` `row_sum` `supported` `total_mass`
 * [TraceGreenDirection](MandelbrotArea/TraceGreenDirection.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `evaluate` `expression.eq_1` `first` `regular` `second.eq_1`

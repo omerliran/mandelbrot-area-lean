@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Vanishing of the polarized exterior term](AtOne.md#vanishing-of-the-polarized-exterior-term). Lean constructs positive measures for the directional derivatives along one limiting filter and verifies the signed exterior limit, including the transition of an explicit squared-modulus cutoff.
 * [Identification of the trace measure](AtOne.md#identification-of-the-trace-measure). Lean proves the distributional Laplacian identity for every weak cluster point of the polynomial measures. The same measure satisfies the exterior estimate without degree normalization.
 * [Vanishing exterior logarithmic error](AtOne.md#vanishing-exterior-logarithmic-error). For every weak limit of the capped polynomial pullbacks, Lean proves that the absolute exterior error goes to zero with no degree normalization. The uniform logarithmic tail works for every continuous moving target.
 * [Uniform mass near moving targets](AtOne.md#uniform-mass-near-moving-targets). Both derivative contributions to the finite pullback measure have exponentially summable tube bounds uniform in every measurable target over the exterior. The proof uses an unvisited annulus and the improved first entrance estimate.

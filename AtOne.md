@@ -5,6 +5,58 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Vanishing of the polarized exterior term
+
+This resolves the exterior integral isolated on the right of
+[FractionalLift (7), Sieve Finch](https://sciencejournal.ai/swarm/files/fileset:dc85cd716de5654ee6daa6ab5ea5c4efc13ac2e13f201bf692cf0ef7ae7d3fd8),
+using the following real-coordinate definition of the pairing.
+Put $Q_e=\partial_e^2+\partial_{ie}^2$ on $\mathbb C^2$. Use the
+directions $c=(1,0), z=(0,1), +=(1,1), i=(1,i)$ as subscripts, and
+write
+$$
+ A=Q_c,\qquad B=Q_z,\qquad X=(Q_+-A-B)/2,\qquad Y=(Q_i-A-B)/2.
+$$
+For smooth $u,\phi$, the density for $Du\wedge D\phi$ in the
+normalization $D=(i/\pi)\partial\bar\partial$ is
+$$
+ W(u,\phi)=\frac{Au\,B\phi+Bu\,A\phi-2(Xu\,X\phi+Yu\,Y\phi)}{4\pi^2}.
+$$
+
+### The limit and the singular multiplier
+
+For every [trace limit](#identification-of-the-trace-measure) $\mu$,
+Lean constructs a [common family](MandelbrotArea/TraceDirectionalSystem.lean)
+of positive measures $\tau_e\le\mu$ representing $Q_e G/8$ in the
+open box. The pairing $\mathcal A(h,\phi)$ is defined by integration
+against these measures using [polarization](MandelbrotArea/TraceDirectionalWedge.lean).
+For example, the coefficient of $h\,d\tau_c$ is
+$(Q_+\phi+Q_i\phi-2A\phi)/\pi^2$.
+
+* [At each finite depth](MandelbrotArea/TraceDirectionalSmooth.lean)
+  the pairing is $\int_Q h\, W(G_k,\phi)\,dA(z)dA(c)$.
+  A [single limiting filter](MandelbrotArea/TraceDirectionalAction.lean)
+  works for all continuous $h$ and all real $C^2$ tests of compact support.
+* Put $h_n=\mathbf1_{\{c\notin M\}}\big(\log|z-P_n(c)|-2^n g(c)\big)$.
+  On $|c|<3$ these functions are
+  [absolutely integrable](MandelbrotArea/TraceDirectionalIntegrable.lean)
+  with respect to each $\tau_e$ and their $L^1$ norms tend to zero.
+  This step uses the [tube bound](#uniform-mass-near-moving-targets)
+  after passage to the limit. Weak convergence by itself only handled
+  continuous multipliers.
+* For every such $\phi$ supported on $|c|,|z|\le 11/4$,
+  [Lean proves](MandelbrotArea/TraceDirectionalExterior.lean)
+  $$\boxed{\displaystyle \lim_{n\to\infty}\mathcal A(h_n,\phi)=0.}$$
+  The [explicit cutoff](MandelbrotArea/TraceDirectionalCutoff.lean)
+  $\phi(c,z)=\chi(c)\chi(z)|z|^2$ has $\chi=1$ on $|z|\le5/2$
+  and $\chi=0$ on $|z|\ge11/4$. The limit includes every term
+  where derivatives fall on $\chi$.
+
+This proves the exterior limit independently of the proposed series
+for the left side of (7). The graph formula, the decomposition over
+$M$ and the coefficient comparison in the cited files are separate
+claims. No value for the unweighted sum or the exceptional area is
+inferred from the exterior limit.
+
 ## Identification of the trace measure
 
 For the [same measures and escape rate](#vanishing-exterior-logarithmic-error),

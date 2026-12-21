@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceDirectionalMinor
+import MandelbrotArea.TraceDirectionalDensity
+import MandelbrotArea.TraceDirectionalTest
+import MandelbrotArea.TraceDirectionalIntegrable
+import MandelbrotArea.TraceDirectionalWeighted
+import MandelbrotArea.TraceDirectionalSystem
+import MandelbrotArea.TraceDirectionalWedge
+import MandelbrotArea.TraceDirectionalSmooth
+import MandelbrotArea.TraceDirectionalAction
+import MandelbrotArea.TraceDirectionalCutoff
+import MandelbrotArea.TraceDirectionalExterior
 import MandelbrotArea.TraceGreenSplice
 import MandelbrotArea.TraceGreenProfile
 import MandelbrotArea.TraceGreenDirection
@@ -1689,6 +1700,52 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Directional.minor_compact
+#check Periods.Backward.Tube.Directional.minor_limit
+#check Periods.Backward.Tube.Directional.expand
+#check Periods.Backward.Tube.Directional.bound
+#check Periods.Backward.Tube.Directional.portion_eq
+#check Periods.Backward.Tube.Directional.positive
+#check Periods.Backward.Tube.Directional.majorant
+#check Periods.Backward.Tube.Directional.dominated
+#check Periods.Backward.Tube.Directional.continuous_portion
+#check Periods.Backward.Tube.Directional.testing
+#check Periods.Backward.Tube.Directional.finite
+#check Periods.Backward.Tube.Directional.zero_off
+#check Periods.Backward.Tube.Directional.represents
+#check Periods.Backward.Tube.Directional.measurable_error
+#check Periods.Backward.Tube.Directional.finite_error
+#check Periods.Backward.Tube.Directional.exterior_integrable
+#check Periods.Backward.Tube.Directional.exterior_abs
+#check Periods.Backward.Tube.Directional.exterior_norm
+#check Periods.Backward.Tube.Directional.weighted_integrable
+#check Periods.Backward.Tube.Directional.weighted
+#check Periods.Backward.Tube.Directional.unit_coord
+#check Periods.Backward.Tube.Directional.unit_fiber
+#check Periods.Backward.Tube.Directional.unit_diag
+#check Periods.Backward.Tube.Directional.unit_twist
+#check Periods.Backward.Tube.Directional.assemble
+#check Periods.Backward.Tube.Directional.mix_cont
+#check Periods.Backward.Tube.Directional.mix_compact
+#check Periods.Backward.Tube.Directional.mix_integrable
+#check Periods.Backward.Tube.Directional.mix_limit
+#check Periods.Backward.Tube.Directional.exteriorTerm_zero
+#check Periods.Backward.Tube.Directional.null_pair
+#check Periods.Backward.Tube.Directional.polarized
+#check Periods.Backward.Tube.Directional.piece_apply
+#check Periods.Backward.Tube.Directional.piece_int
+#check Periods.Backward.Tube.Directional.smooth_action
+#check Periods.Backward.Tube.Directional.slice_limit
+#check Periods.Backward.Tube.Directional.action_limit
+#check Periods.Backward.Tube.Directional.full_exterior
+#check Periods.Backward.Tube.Directional.test_smooth
+#check Periods.Backward.Tube.Directional.test_eq
+#check Periods.Backward.Tube.Directional.test_support
+#check Periods.Backward.Tube.Directional.test_compact
+#check Periods.Backward.Tube.Directional.test_vanish
+#check Periods.Backward.Tube.Directional.restrict_slice
+#check Periods.Backward.Tube.Directional.exterior
+#check Periods.Backward.Tube.Directional.cutoff_exterior
 #check Periods.Backward.Tube.Green.join
 #check Periods.Backward.Tube.Green.slope_at
 #check Periods.Backward.Tube.Green.curvature_at
@@ -7617,6 +7674,52 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Directional.minor_compact
+#print axioms Periods.Backward.Tube.Directional.minor_limit
+#print axioms Periods.Backward.Tube.Directional.expand
+#print axioms Periods.Backward.Tube.Directional.bound
+#print axioms Periods.Backward.Tube.Directional.portion_eq
+#print axioms Periods.Backward.Tube.Directional.positive
+#print axioms Periods.Backward.Tube.Directional.majorant
+#print axioms Periods.Backward.Tube.Directional.dominated
+#print axioms Periods.Backward.Tube.Directional.continuous_portion
+#print axioms Periods.Backward.Tube.Directional.testing
+#print axioms Periods.Backward.Tube.Directional.finite
+#print axioms Periods.Backward.Tube.Directional.zero_off
+#print axioms Periods.Backward.Tube.Directional.represents
+#print axioms Periods.Backward.Tube.Directional.measurable_error
+#print axioms Periods.Backward.Tube.Directional.finite_error
+#print axioms Periods.Backward.Tube.Directional.exterior_integrable
+#print axioms Periods.Backward.Tube.Directional.exterior_abs
+#print axioms Periods.Backward.Tube.Directional.exterior_norm
+#print axioms Periods.Backward.Tube.Directional.weighted_integrable
+#print axioms Periods.Backward.Tube.Directional.weighted
+#print axioms Periods.Backward.Tube.Directional.unit_coord
+#print axioms Periods.Backward.Tube.Directional.unit_fiber
+#print axioms Periods.Backward.Tube.Directional.unit_diag
+#print axioms Periods.Backward.Tube.Directional.unit_twist
+#print axioms Periods.Backward.Tube.Directional.assemble
+#print axioms Periods.Backward.Tube.Directional.mix_cont
+#print axioms Periods.Backward.Tube.Directional.mix_compact
+#print axioms Periods.Backward.Tube.Directional.mix_integrable
+#print axioms Periods.Backward.Tube.Directional.mix_limit
+#print axioms Periods.Backward.Tube.Directional.exteriorTerm_zero
+#print axioms Periods.Backward.Tube.Directional.null_pair
+#print axioms Periods.Backward.Tube.Directional.polarized
+#print axioms Periods.Backward.Tube.Directional.piece_apply
+#print axioms Periods.Backward.Tube.Directional.piece_int
+#print axioms Periods.Backward.Tube.Directional.smooth_action
+#print axioms Periods.Backward.Tube.Directional.slice_limit
+#print axioms Periods.Backward.Tube.Directional.action_limit
+#print axioms Periods.Backward.Tube.Directional.full_exterior
+#print axioms Periods.Backward.Tube.Directional.test_smooth
+#print axioms Periods.Backward.Tube.Directional.test_eq
+#print axioms Periods.Backward.Tube.Directional.test_support
+#print axioms Periods.Backward.Tube.Directional.test_compact
+#print axioms Periods.Backward.Tube.Directional.test_vanish
+#print axioms Periods.Backward.Tube.Directional.restrict_slice
+#print axioms Periods.Backward.Tube.Directional.exterior
+#print axioms Periods.Backward.Tube.Directional.cutoff_exterior
 #print axioms Periods.Backward.Tube.Green.join
 #print axioms Periods.Backward.Tube.Green.slope_at
 #print axioms Periods.Backward.Tube.Green.curvature_at
