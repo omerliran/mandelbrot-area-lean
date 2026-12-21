@@ -5449,6 +5449,63 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Disjoint intervals characterize the mean error
+
+Use $P_i,D_i,w_i,W_n$ as in the next section, with $c$ satisfying
+`InfiniteReturns`. For $0\le i<j$ put
+$$
+ S(i,j)=\left|\sum_{\ell=i}^{j-1}D_\ell^{-1}\right|,\qquad
+ A(i,j)=\sum_{\ell=i}^{j-1}w_\ell,\qquad
+ b(i,j)=w_{i-1}+w_{j-1},\quad w_{-1}=0 .
+$$
+Let $V_M(n)$ be the maximum of $\sum_I(S(I)-M b(I))$ over finite
+families of disjoint half-open intervals $I=[i,j)$ inside $[0,n+1)$,
+including the empty family.
+
+### Two inequalities and an equivalence
+
+[Lean proves](MandelbrotArea/RimReturnPlaneIntervalsDistance.lean)
+for each $M\ge0$ that
+
+* every sequence with $|Y_i|\le M$ through $n$ has $V_M(n)\le H_n(Y)$,
+  where $H_n$ is the weighted recurrence error below,
+* there is **one** sequence with $|Y_i|\le2M$ at every time and
+  $H_n(Y)\le2V_M(n)$ simultaneously for every $n$.
+
+Thus the [mean condition is equivalent](MandelbrotArea/RimReturnPlaneIntervalsCriterion.lean)
+to $\forall \varepsilon>0\ \exists M\ge1\ \forall n,\ V_M(n)\le\varepsilon W_n$.
+The response can be chosen independently of the horizon. A [uniform recurrence error](MandelbrotArea/RimReturnPlaneIntervalsUniform.lean)
+with no initial condition is possible at every tolerance precisely when
+for each $\varepsilon>0$ some $M\ge1$ gives
+$S(i,j)\le M b(i,j)+\varepsilon A(i,j)$ on each interval with $1\le i<j$.
+
+Here is the [path transformation](MandelbrotArea/RimReturnPlaneIntervalsPath.lean).
+Write $s_i=\sum_{\ell<i}D_\ell^{-1}$ and $f_0=0$,
+$f_{i+1}=s_{i+1}-Y_i/D_i$. Then $H_n(Y)$ equals the total length of
+this path through vertex $n+1$. The bound $|Y_i|\le M$ prescribes a
+disk of radius $M w_i$ at that vertex. A chord gives the lower bound.
+In the other direction, [appending an interval](MandelbrotArea/RimReturnPlaneIntervalsVariation.lean)
+shows that the maximum score through vertex $j$ exceeds or equals that
+through vertex $i$ plus $S(i,j)-M b(i,j)$. Taking these maxima as the
+time coordinate, [interpolate each real coordinate](MandelbrotArea/RimReturnPlaneIntervalsEnvelope.lean)
+with Lipschitz constant one using the infimum of upper cones.
+Combining the two coordinates accounts for the factor two.
+
+### What a center forces
+
+Fix $B,L\ge1$. There is $\varepsilon>0$ such that for every $M\ge1$,
+at every sufficiently small shielded return $k$, if $n\le k$ and
+$W_n d_n\le L|P_k|^2$, a [disjoint family](MandelbrotArea/RimReturnPlaneIntervalsExtract.lean)
+as above satisfies both
+$$
+ S(I)>M b(I)+\varepsilon A(I)\quad\text{for each }I,\qquad
+ \sum_I S(I)>M\sum_I b(I)+\varepsilon W_n.
+$$
+In particular the sum of all endpoint weights is at most $W_n/M$.
+The family can consist of one interval. It remains to establish which
+interval estimates hold for general infinitely renormalizable parameters
+and how to obtain components of sufficient area.
+
 ## Bounded approximate solutions and parameter disks
 
 Write $P_i(a)=f_a^i(a)$, $P_i=P_i(c)$, $D_i=(f_c^i)'(c)$,

@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Disjoint intervals characterize the mean error](Surgery.md#disjoint-intervals-characterize-the-mean-error). Lean bounds the optimal error by sums of reciprocal derivatives over disjoint intervals, in both directions. One sequence works simultaneously for every horizon with a factor of two.
+
 [Bounded approximate solutions and parameter disks](Surgery.md#bounded-approximate-solutions-and-parameter-disks). A small weighted mean error in the linearized recurrence controls the full relative motion through every prefix on a weighted parameter disk. The argument needs no collision or prior distance estimate to centers.
 
 [Two disjoint intervals with large signed changes](Surgery.md#two-disjoint-intervals-with-large-signed-changes). If coverage fails, a moving pair forces a fixed fraction of the total reciprocal-derivative weight both through the first label and between the labels. A single nearby parameter produces large signed changes on both intervals.
