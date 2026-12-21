@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [A radial formula on each dynamical plane](AtOne.md#a-radial-formula-on-each-dynamical-plane). For every parameter in the Mandelbrot set, Lean approximates the distributional Laplacian of the escape rate by explicit probability densities in the external radius, with a uniform error bound on test functions.
 * [A single slope for the whole trace](AtOne.md#a-single-slope-for-the-whole-trace). A measurable function gives every directional measure over the parameter disk, including over the boundary of the Mandelbrot set. Lean also gives power bounds on the vertical and horizontal masses where the slope is large.
 * [No common lower measure in all directions](AtOne.md#no-common-lower-measure-in-all-directions). Lean combines local slope comparisons across arbitrary open covers and proves that no nonzero positive measure on the parameter disk lies below every directional limit with first coordinate one.
 * [From trace bounds to bounded approximate derivatives](Periodic.md#from-trace-bounds-to-bounded-approximate-derivatives). A bounded subsequence of real off-multiple traces gives one bounded approximate solution of the parameter derivative recurrence at every tolerance, valid simultaneously on all prefixes. Failure forces decay of the mean square of the rotation responses.

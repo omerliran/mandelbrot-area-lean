@@ -5,6 +5,51 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## A radial formula on each dynamical plane
+
+Fix any $c\in M$. Let $G_c$ be the escape rate, $K_c$ the filled
+Julia set, and $\psi_c$ the inverse dynamical Böttcher map in the
+reciprocal coordinate, with pole at zero. For compactly supported
+real $C^2$ tests $\phi$ and integers $m\ge1$, Lean proves
+[the integral identity](MandelbrotArea/TraceSliceTransfer.lean)
+and [error bound](MandelbrotArea/TraceSliceLimit.lean) yielding
+$$
+ \left|\int_{\mathbb C} G_c \Delta\phi\,dA -
+   \int_{0<|w|<1} k_m(|w|)\phi(\psi_c(w))\,dA(w)\right|
+ \le \frac{\|\Delta\phi\|_{L^1}}{m}.
+$$
+The radial factor uses
+$$
+ k_m(r)=\frac4m (1-4r^{2m})_+(2mr^{m-1})^2.
+$$
+In particular $r k_m(r)\,dr$ is a probability law on $(0,1)$.
+The [exact mass](MandelbrotArea/TraceSliceMass.lean) up to any
+$R\in[0,1]$ is $1-(1-4R^{2m})_+^2$, which tends to zero for $R<1$.
+
+### Why the boundary causes no error
+
+Use the twice continuously differentiable profile
+$U(s)=s-s^2/4-3/4$ for $s\le1$ and $U(s)=\tfrac12\log s$ otherwise.
+The [approximation](MandelbrotArea/TraceSliceCap.lean)
+$$
+ G_c^m=G_c+m^{-1}U(4e^{-2mG_c})
+$$
+is within $1/m$ of $G_c$ and equals $(\log 2)/m$ on an open
+neighborhood of $K_c$. In particular its Laplacian vanishes on
+the entire filled set regardless of the area of its boundary.
+
+Off $K_c$, put $w=\psi_c^{-1}(z)$. The same approximation equals
+$U(|1/w|^2)+m^{-1}U(|2w^m|^2)$. The
+[holomorphic chain rule](MandelbrotArea/TraceSliceDirection.lean)
+gives $\Delta U(|F|^2)=4(1-|F|^2)_+|F'|^2$, so the first term has
+zero Laplacian there. The inverse derivatives
+[cancel](MandelbrotArea/TraceSliceKernel.lean) in the other term
+when changing variables. [Two integrations by parts](MandelbrotArea/TraceSliceParts.lean)
+give the formula.
+
+This identifies the radial kernels. Passing to landing angles and
+then comparing directional derivatives are separate steps.
+
 ## A single slope for the whole trace
 
 Let $V$ denote the vertical measure in a common system.

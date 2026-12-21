@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceSliceDirection
+import MandelbrotArea.TraceSliceLinear
+import MandelbrotArea.TraceSliceParts
+import MandelbrotArea.TraceSliceExterior
+import MandelbrotArea.TraceSliceCap
+import MandelbrotArea.TraceSliceCharts
+import MandelbrotArea.TraceSliceKernel
+import MandelbrotArea.TraceSliceTransfer
+import MandelbrotArea.TraceSliceLimit
+import MandelbrotArea.TraceSlicePrimitive
+import MandelbrotArea.TraceSliceMass
 import MandelbrotArea.TraceQuadraticTerms
 import MandelbrotArea.TraceQuadraticStage
 import MandelbrotArea.TraceQuadraticEvaluate
@@ -1847,6 +1858,50 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Slice.regular
+#check Periods.Backward.Tube.Slice.first
+#check Periods.Backward.Tube.Slice.evaluate
+#check Periods.Backward.Tube.Slice.lap_radial
+#check Periods.Backward.Tube.Slice.same
+#check Periods.Backward.Tube.Slice.localized
+#check Periods.Backward.Tube.Slice.lap_sum
+#check Periods.Backward.Tube.Slice.lap_const
+#check Periods.Backward.Tube.Slice.once
+#check Periods.Backward.Tube.Slice.twice
+#check Periods.Backward.Tube.Slice.continuous_lap
+#check Periods.Backward.Tube.Slice.integrable_mul
+#check Periods.Backward.Tube.Slice.move_two
+#check Periods.Backward.Tube.Slice.compact_second
+#check Periods.Backward.Tube.Slice.compact_lap
+#check Periods.Backward.Tube.Slice.move_lap
+#check Periods.Backward.Tube.Slice.open_ann
+#check Periods.Backward.Tube.Slice.outside
+#check Periods.Backward.Tube.Slice.analytic
+#check Periods.Backward.Tube.Slice.inverse
+#check Periods.Backward.Tube.Slice.derivative
+#check Periods.Backward.Tube.Slice.flat
+#check Periods.Backward.Tube.Slice.uniform
+#check Periods.Backward.Tube.Slice.larger
+#check Periods.Backward.Tube.Slice.outer_green
+#check Periods.Backward.Tube.Slice.decomposition
+#check Periods.Backward.Tube.Slice.charts
+#check Periods.Backward.Tube.Slice.regular_cap
+#check Periods.Backward.Tube.Slice.zero
+#check Periods.Backward.Tube.Slice.density
+#check Periods.Backward.Tube.Slice.transform
+#check Periods.Backward.Tube.Slice.change
+#check Periods.Backward.Tube.Slice.finite
+#check Periods.Backward.Tube.Slice.green_cont
+#check Periods.Backward.Tube.Slice.cap_cont
+#check Periods.Backward.Tube.Slice.estimate
+#check Periods.Backward.Tube.Slice.transfer
+#check Periods.Backward.Tube.Slice.differentiate
+#check Periods.Backward.Tube.Slice.primitive
+#check Periods.Backward.Tube.Slice.rate_cont
+#check Periods.Backward.Tube.Slice.rate_nonneg
+#check Periods.Backward.Tube.Slice.cumulative
+#check Periods.Backward.Tube.Slice.unit
+#check Periods.Backward.Tube.Slice.tight
 #check Periods.Backward.Tube.Form.value_nonneg
 #check Periods.Backward.Tube.Form.value_borel
 #check Periods.Backward.Tube.Form.transfer
@@ -8199,6 +8254,50 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Slice.regular
+#print axioms Periods.Backward.Tube.Slice.first
+#print axioms Periods.Backward.Tube.Slice.evaluate
+#print axioms Periods.Backward.Tube.Slice.lap_radial
+#print axioms Periods.Backward.Tube.Slice.same
+#print axioms Periods.Backward.Tube.Slice.localized
+#print axioms Periods.Backward.Tube.Slice.lap_sum
+#print axioms Periods.Backward.Tube.Slice.lap_const
+#print axioms Periods.Backward.Tube.Slice.once
+#print axioms Periods.Backward.Tube.Slice.twice
+#print axioms Periods.Backward.Tube.Slice.continuous_lap
+#print axioms Periods.Backward.Tube.Slice.integrable_mul
+#print axioms Periods.Backward.Tube.Slice.move_two
+#print axioms Periods.Backward.Tube.Slice.compact_second
+#print axioms Periods.Backward.Tube.Slice.compact_lap
+#print axioms Periods.Backward.Tube.Slice.move_lap
+#print axioms Periods.Backward.Tube.Slice.open_ann
+#print axioms Periods.Backward.Tube.Slice.outside
+#print axioms Periods.Backward.Tube.Slice.analytic
+#print axioms Periods.Backward.Tube.Slice.inverse
+#print axioms Periods.Backward.Tube.Slice.derivative
+#print axioms Periods.Backward.Tube.Slice.flat
+#print axioms Periods.Backward.Tube.Slice.uniform
+#print axioms Periods.Backward.Tube.Slice.larger
+#print axioms Periods.Backward.Tube.Slice.outer_green
+#print axioms Periods.Backward.Tube.Slice.decomposition
+#print axioms Periods.Backward.Tube.Slice.charts
+#print axioms Periods.Backward.Tube.Slice.regular_cap
+#print axioms Periods.Backward.Tube.Slice.zero
+#print axioms Periods.Backward.Tube.Slice.density
+#print axioms Periods.Backward.Tube.Slice.transform
+#print axioms Periods.Backward.Tube.Slice.change
+#print axioms Periods.Backward.Tube.Slice.finite
+#print axioms Periods.Backward.Tube.Slice.green_cont
+#print axioms Periods.Backward.Tube.Slice.cap_cont
+#print axioms Periods.Backward.Tube.Slice.estimate
+#print axioms Periods.Backward.Tube.Slice.transfer
+#print axioms Periods.Backward.Tube.Slice.differentiate
+#print axioms Periods.Backward.Tube.Slice.primitive
+#print axioms Periods.Backward.Tube.Slice.rate_cont
+#print axioms Periods.Backward.Tube.Slice.rate_nonneg
+#print axioms Periods.Backward.Tube.Slice.cumulative
+#print axioms Periods.Backward.Tube.Slice.unit
+#print axioms Periods.Backward.Tube.Slice.tight
 #print axioms Periods.Backward.Tube.Form.value_nonneg
 #print axioms Periods.Backward.Tube.Form.value_borel
 #print axioms Periods.Backward.Tube.Form.transfer

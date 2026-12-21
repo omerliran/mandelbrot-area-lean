@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,222 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,480 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,277 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,491 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7364,6 +7364,17 @@ These 35,222 theorem names come from the Lean environment used by [Audit.lean](A
 * [TraceRescaling](MandelbrotArea/TraceRescaling.lean) **`MandelbrotArea.Periods.Susceptibility.`** `extract.eq_1` `extract_analytic` `extract_off` `extract_rec` `linear_extract`
 * [TraceResidue](MandelbrotArea/TraceResidue.lean) **`MandelbrotArea.Periods.Susceptibility.`** `center_residue` `first_residue` `residue_multiple` `residue_skips` `support`
 * [TraceRotations](MandelbrotArea/TraceRotations.lean) **`MandelbrotArea.Periods.Susceptibility.`** `rotated_det` `rotated_log` `rotationCost.eq_1` `rotationTerm.eq_1` `rotation_bound` `rotation_converges`
+* [TraceSliceCap](MandelbrotArea/TraceSliceCap.lean) **`MandelbrotArea.Periods.Backward.Tube.Slice.`** `cap.eq_1` `flat` `uniform`
+* [TraceSliceCharts](MandelbrotArea/TraceSliceCharts.lean) **`MandelbrotArea.Periods.Backward.Tube.Slice.`** `charts` `decomposition` `larger` `outer.eq_1` `outer_green` `power.eq_1` `radial.eq_1` `regular_cap` `zero`
+* [TraceSliceDirection](MandelbrotArea/TraceSliceDirection.lean) **`MandelbrotArea.Periods.Backward.Tube.Slice.`** `direction.eq_1` `evaluate` `first` `lap.eq_1` `lap_radial` `regular` `second.eq_1`
+* [TraceSliceExterior](MandelbrotArea/TraceSliceExterior.lean) **`MandelbrotArea.Periods.Backward.Tube.Slice.`** `analytic` `ann.eq_1` `derivative` `inverse` `open_ann` `outside`
+* [TraceSliceKernel](MandelbrotArea/TraceSliceKernel.lean) **`MandelbrotArea.Periods.Backward.Tube.Slice.`** `density` `kernel.eq_1` `transform`
+* [TraceSliceLimit](MandelbrotArea/TraceSliceLimit.lean) **`MandelbrotArea.Periods.Backward.Tube.Slice.`** `cap_cont` `estimate` `green_cont` `transfer`
+* [TraceSliceLinear](MandelbrotArea/TraceSliceLinear.lean) **`MandelbrotArea.Periods.Backward.Tube.Slice.`** `lap_const` `lap_sum` `localized` `same`
+* [TraceSliceMass](MandelbrotArea/TraceSliceMass.lean) **`MandelbrotArea.Periods.Backward.Tube.Slice.`** `cumulative` `mass.eq_1` `step.eq_1` `tight` `unit`
+* [TraceSliceParts](MandelbrotArea/TraceSliceParts.lean) **`MandelbrotArea.Periods.Backward.Tube.Slice.`** `compact_lap` `compact_second` `continuous_lap` `integrable_mul` `move_lap` `move_two` `once` `twice`
+* [TraceSlicePrimitive](MandelbrotArea/TraceSlicePrimitive.lean) **`MandelbrotArea.Periods.Backward.Tube.Slice.`** `differentiate` `primitive` `rate_cont` `rate_nonneg`
+* [TraceSliceTransfer](MandelbrotArea/TraceSliceTransfer.lean) **`MandelbrotArea.Periods.Backward.Tube.Slice.`** `change` `finite`
 * [TraceSlopeBelow](MandelbrotArea/TraceSlopeBelow.lean) **`MandelbrotArea.Periods.Backward.Tube.Slope.`** `below` `limitMeasure.eq_1` `limit_open`
 * [TraceSlopeChain](MandelbrotArea/TraceSlopeChain.lean) **`MandelbrotArea.Periods.Backward.Tube.Slope.`** `chain` `horizontal`
 * [TraceSlopeCommon](MandelbrotArea/TraceSlopeCommon.lean) **`MandelbrotArea.Periods.Backward.Tube.Slope.`** `at_patch` `common.eq_1` `compare_patch`
