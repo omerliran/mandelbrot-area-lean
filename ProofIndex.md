@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 32,493 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,800 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 32,558 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,813 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -2949,6 +2949,19 @@ These 32,493 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumWeightedZeroSimple](MandelbrotArea/RadialSumWeightedZeroSimple.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Zeros.`** `F.eq_1` `on_disk` `shifted` `simple` `slope.eq_1` `slope_bound` `tangent`
 * [RadialSumWeightedZeroTransfer](MandelbrotArea/RadialSumWeightedZeroTransfer.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Zeros.`** `flux.eq_1` `formula` `incoming` `iterate` `propagate` `summable_flux` `transfer` `unit`
 * [RadialSumWeightedZeroValues](MandelbrotArea/RadialSumWeightedZeroValues.lean) **`MandelbrotArea.Periods.RadialSum.Weighted.Zeros.`** `agrees` `bound_term` `center` `continuous` `ends` `evaluate` `expansion` `real_eq` `value.eq_1`
+* [RadialSumWindowCancel](MandelbrotArea/RadialSumWindowCancel.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.`** `assigned_cell` `cancel` `diagonal_cell` `vanish`
+* [RadialSumWindowCells](MandelbrotArea/RadialSumWindowCells.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.`** `before_sum` `delta_cell` `incoming_sum` `pair.eq_1` `pair_sum` `term_sum`
+* [RadialSumWindowConserve](MandelbrotArea/RadialSumWindowConserve.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.`** `assigned.eq_1` `assigned_nn` `assigned_sum` `base_sum` `conserve` `inherited_sum_cut` `parent_sum` `prediction_nn`
+* [RadialSumWindowFields](MandelbrotArea/RadialSumWindowFields.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.`** `Windows.actual_eq` `Windows.assigned_eq` `Windows.delta_eq` `Windows.inheritedPart.eq_1` `Windows.inherited_eq` `delta.eq_1`
+* [RadialSumWindowMass](MandelbrotArea/RadialSumWindowMass.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.`** `actual_l1` `actual_total` `assigned_l1` `assigned_total` `base_total`
+* [RadialSumWindowNorm](MandelbrotArea/RadialSumWindowNorm.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.`** `cap_nn` `cut.eq_1` `cut_le` `cut_total` `mode_energy` `projected`
+* [RadialSumWindowPoint](MandelbrotArea/RadialSumWindowPoint.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.`** `actual_limit` `assigned_limit` `cost_limit` `diagonal_filter` `inherited_limit` `take_square`
+* [RadialSumWindowPrimitive](MandelbrotArea/RadialSumWindowPrimitive.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.`** `admissible` `packed` `slope` `squared`
+* [RadialSumWindowReverse](MandelbrotArea/RadialSumWindowReverse.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.`** `diagonal_area` `interchange_all` `reverse_all`
+* [RadialSumWindowScheffe](MandelbrotArea/RadialSumWindowScheffe.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.`** `scheffe`
+* [RadialSumWindowTail](MandelbrotArea/RadialSumWindowTail.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.`** `tailCell.eq_1` `tail_components` `tail_extract` `tail_pairs` `unweighted_pairs`
+* [RadialSumWindowVariation](MandelbrotArea/RadialSumWindowVariation.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.`** `error.eq_1` `error_bound` `error_finite` `norm_error` `variation`
+* [RadialSumWindowWeighted](MandelbrotArea/RadialSumWindowWeighted.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.`** `full_sum` `grid_sum` `result.eq_1` `reverse` `uniform_bound` `weight_sum`
 * [RadialSumWindows](MandelbrotArea/RadialSumWindows.lean) **`MandelbrotArea.Periods.RadialSum.`** `Ready.cost` `Ready.extendsTo` `Ready.later` `Ready.pos` `Ready.prime` `available` `readout.eq_1` `readout_error` `readout_limit` `rowCharge.eq_1` `row_error` `target.eq_1` `unweighted`
 * [RadialTaylor](MandelbrotArea/RadialTaylor.lean) **`MandelbrotArea.Periods.Resolvent.`** `B_series` `column` `row.eq_1` `row_hasSum` `row_summable` `signed_multiple` `table_zero`
 * [RadicalBarrier](MandelbrotArea/RadicalBarrier.lean) **`MandelbrotArea.Rigidity.Segment.Radical.`** `diff_analytic` `diff_next` `frequently_above` `product_continuous` `threshold` `vanishes`

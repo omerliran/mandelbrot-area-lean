@@ -18,6 +18,66 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Summing over components before Taylor orders
+
+Use [the mixed moments](#finite-evaluation-of-every-mixed-moment) below,
+with $1<s\le4/3$. Write $d_{V,ij}$ for the contribution to $C_s(V)$
+at Taylor orders $i,j$, including the subtraction at a satellite.
+For every finite $F\subset\mathbb N$ let
+$C_{s,F}(V)=\sum_{i,j\in F}d_{V,ij}$.
+[Lean proves convergence in total variation](MandelbrotArea/RadialSumWindowVariation.lean)
+$$
+ \lim_{F\uparrow\mathbb N}\sum_V |C_{s,F}(V)-C_s(V)|=0 .
+$$
+In particular [all bounded component weights](MandelbrotArea/RadialSumWindowWeighted.lean)
+$|\xi_V|\le1$ satisfy, uniformly,
+$$
+ \sum_V\xi_V C_s(V)=\lim_{F\uparrow\mathbb N}
+    \sum_{i,j\in F}\left(\sum_V\xi_V d_{V,ij}\right).
+$$
+Every inner sum is absolutely convergent. Here the finite sets are
+ordered by inclusion. No common analytic collar for the charts or
+summability of their Wiener norms is needed.
+
+### Proof of the exchange
+
+Project the derivative of $g_U$ onto $F$ and take its primitive $f_{U,F}$.
+[Orthogonality](MandelbrotArea/RadialSumWindowNorm.lean) gives
+$D(f_{U,F})=\sum_{i\in F}\pi|a_{Ui}|^2/(i+1)\le |U|$.
+Thus $P_s(f_{U,F})\le |U|/(1-s^{-2})$ and dominated convergence
+works over the parents. For a child the bound by its parent's area
+alone would be repeated infinitely many times. Instead
+[sum all the predicted terms](MandelbrotArea/RadialSumWindowConserve.lean)
+first. The result is
+$\sum_U(P_s(f_{U,F})-D(f_{U,F}))$ and converges to its full value.
+The predictions are nonnegative and converge individually, so
+[Scheffé's argument](MandelbrotArea/RadialSumWindowScheffe.lean) gives
+[convergence of the absolute errors](MandelbrotArea/RadialSumWindowMass.lean).
+
+### Arbitrary pairs for the unweighted sum
+
+At any single pair the [cancellation is exact](MandelbrotArea/RadialSumWindowCancel.lean)
+$$
+ \sum_V d_{V,ij} =
+ \begin{cases}
+ 0,&i\ne j,\\
+ \displaystyle\frac{\pi}{i+1}\sum_V |a_{Vi}|^2,&i=j .
+ \end{cases}
+$$
+All nonempty paths in the model are removed by the incoming terms.
+Thus the [outer series over pairs](MandelbrotArea/RadialSumWindowReverse.lean)
+sums absolutely. Removing the two explicit charts preserves this
+property. With $s=4/3$ the [reversed formula](MandelbrotArea/RadialSumWindowTail.lean) is
+$$
+ -\frac12\sum_w R(w)=
+ \frac{155X-298Y+143Z}{576}
+ +\sum_{(i,j)\in\mathbb N^2}
+    \left(\sum_{p(V)\ge3} d_{V,ij}\right).
+$$
+This proves both iterated summations. Absolute summability on the
+full product of components and pairs is not assumed or claimed.
+The diagonal area series still needs a finite evaluation.
+
 ## Finite evaluation of every mixed moment
 
 The [interior disk model](#interior-disks-at-every-attachment) can be

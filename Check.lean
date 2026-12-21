@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumWindowPrimitive
+import MandelbrotArea.RadialSumWindowNorm
+import MandelbrotArea.RadialSumWindowFields
+import MandelbrotArea.RadialSumWindowPoint
+import MandelbrotArea.RadialSumWindowConserve
+import MandelbrotArea.RadialSumWindowScheffe
+import MandelbrotArea.RadialSumWindowMass
+import MandelbrotArea.RadialSumWindowVariation
+import MandelbrotArea.RadialSumWindowCells
+import MandelbrotArea.RadialSumWindowWeighted
+import MandelbrotArea.RadialSumWindowCancel
+import MandelbrotArea.RadialSumWindowReverse
+import MandelbrotArea.RadialSumWindowTail
 import MandelbrotArea.RimReturnPlaneLinearResponseExact
 import MandelbrotArea.RimReturnPlaneLinearResponseDebit
 import MandelbrotArea.RimReturnPlaneLinearResponseBound
@@ -1167,6 +1180,63 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.slope
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.admissible
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.squared
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.packed
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.projected
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.mode_energy
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.cut_le
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.cap_nn
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.cut_total
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.actual_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.inherited_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.delta_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.diagonal_filter
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.take_square
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.actual_limit
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.inherited_limit
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_limit
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.cost_limit
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.parent_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.base_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.inherited_sum_cut
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_nn
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.prediction_nn
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.conserve
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.scheffe
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.base_total
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.actual_total
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_total
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.actual_l1
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_l1
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.norm_error
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.error_finite
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.error_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.variation
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.pair_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.term_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.incoming_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.before_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.delta_cell
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.weight_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.full_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.grid_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.uniform_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.reverse
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_cell
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.cancel
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.vanish
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.diagonal_cell
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.diagonal_area
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.reverse_all
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.interchange_all
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.tail_extract
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.tail_components
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.tail_pairs
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.unweighted_pairs
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.before_le
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.moment_nn
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.step
@@ -5430,6 +5500,63 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.slope
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.admissible
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.squared
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.packed
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.projected
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.mode_energy
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.cut_le
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.cap_nn
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.cut_total
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.actual_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.inherited_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.delta_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.diagonal_filter
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.take_square
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.actual_limit
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.inherited_limit
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_limit
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.cost_limit
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.parent_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.base_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.inherited_sum_cut
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_nn
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.prediction_nn
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.conserve
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.scheffe
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.base_total
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.actual_total
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_total
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.actual_l1
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_l1
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.norm_error
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.error_finite
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.error_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.variation
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.pair_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.term_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.incoming_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.before_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.delta_cell
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.weight_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.full_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.grid_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.uniform_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.reverse
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.assigned_cell
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.cancel
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.vanish
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.diagonal_cell
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.diagonal_area
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.reverse_all
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.interchange_all
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.tail_extract
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.tail_components
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.tail_pairs
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.Windows.unweighted_pairs
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.before_le
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.moment_nn
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.step

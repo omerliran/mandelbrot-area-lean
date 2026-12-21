@@ -24,6 +24,8 @@ two independent ways to recover the exact sum.
 
 [Weak visits on larger parameter disks](Surgery.md#weak-visits-on-larger-parameter-disks). If coverage fails, only boundedly many visits at a shielded scale can move appreciably on the tested parameter disks. Each moving visit forces every nearby orbit position to move at the same parameter. This gives a coverage test using one moving visit with many earlier neighbors.
 
+[Summing over components before Taylor orders](RadialSum.md#summing-over-components-before-taylor-orders). Signed corrections converge in total variation for common finite sets of modes. For the unweighted sum all off-diagonal entries cancel, and both iterated sums are justified.
+
 [Finite evaluation of every mixed moment](RadialSum.md#finite-evaluation-of-every-mixed-moment). Lean solves the triangular moment recurrence in the allowed grammar. This gives a finite model sum for polynomial derivatives of any degree and explicit signed series for genuine charts.
 
 [Interior disks at every attachment](RadialSum.md#interior-disks-at-every-attachment). The model matches each contact in value and derivative. Disjoint disks give a geometric bound for the full area over all generations and an absolutely convergent correction over all components.
