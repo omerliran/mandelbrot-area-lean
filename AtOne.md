@@ -5,6 +5,73 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Exact evaluation of the weighted table
+
+The missing angular hypothesis has been proved in Lean. For Lebesgue
+almost every external angle $\theta$, the filled Julia set of the
+landing parameter has [empty interior and area zero](MandelbrotArea/FaberPullInteriorIdentity.lean).
+Consequently the [coefficient evaluation and integral limit](MandelbrotArea/FaberPullInteriorEnergy.lean)
+are unconditional.
+
+$$
+ \boxed{\displaystyle
+ T=\sum_{m\ge0}(2m+1)\sum_{j\ge0}|b_{m,j}|^2=1,\qquad
+ \lim_{n\to\infty}\frac{\int_M|P_n'(c)|^2\,dA(c)}{\pi 2^n}=0 .}
+$$
+
+Here $P_n(c)=f_c^n(c)$, and $b_{m,j}$ is the coefficient table defined
+[below](#all-coefficient-blocks-in-a-dyadic-row).
+The [mean filled area identity](#the-mean-filled-julia-area-at-landing-parameters)
+and the bound from finite selections of coefficients give the two
+conclusions. The weight $2m+1$ is essential in this calculation.
+The constant $F(1)$ and the unweighted sum over attracting components
+remain unevaluated. The limit controls energy after division by the
+degree. The two-degree test for exceptional area needs absolute
+remainders tending to zero.
+
+### Exclusion of interior
+
+The proof works at every parameter satisfying the
+[summability condition](#inverse-disks-at-closest-returns).
+Let $K=K_c$ and $f=f_c$. The Julia boundary argument below has already
+proved $|K|=|\operatorname{int}K|$.
+
+1. **Interior orbits avoid zero.** The derivative at $c$ grows without
+   bound, so Cauchy's estimate [excludes](MandelbrotArea/FaberPullInteriorCritical.lean)
+   $c$ and $0$ from the interior. If an interior point $x$ first enters
+   $B(0,R^2)$ at time $n$ for small $R$, the previous visits give a
+   full inverse disk of radius $R$. The inverse sends $0$ to a point
+   [within $24R$ of $x$](MandelbrotArea/FaberPullInteriorRecord.lean).
+   This is impossible for arbitrarily small $R$, since forward images
+   of interior points are interior. Thus every interior orbit stays a
+   positive distance from zero. Inverse disks of a fixed radius then
+   give a [positive lower bound](MandelbrotArea/FaberPullInteriorBounds.lean)
+   on all its derivatives.
+2. **A common bound for recurrent points.** At a recurrent interior
+   point, sufficiently close returns have derivative of modulus at most
+   two. The [chain rule](MandelbrotArea/FaberPullInteriorReturns.lean)
+   proves this using a fixed iterate with derivative above half the
+   supremum. Write $t>0$ for the infimum of the moduli along the orbit.
+   A forward translate $z$ with $|z|<2t$ is also recurrent. If $t$ is
+   small, a close return to $z$ admits a full inverse disk of radius
+   $\sqrt t$. Its image [contains zero](MandelbrotArea/FaberPullInteriorExclude.lean)
+   by Koebe's quarter theorem, impossible for a positive iterate.
+   Thus $t$ is bounded away from zero uniformly. This gives a
+   [common disk radius](MandelbrotArea/FaberPullInteriorDisk.lean)
+   in $K$ at every recurrent interior point, using arbitrarily late
+   returns. A [whole component](MandelbrotArea/FaberPullInteriorComponent.lean)
+   of such points would be both open and closed in the plane.
+3. **A recurrent component would exist.** Take an analytic limit $h$
+   of $f^i$ on the interior along a free ultrafilter. Its
+   [derivative never vanishes](MandelbrotArea/FaberPullInteriorLimit.lean),
+   so its image is open in the plane and lies in the interior.
+   Take the limits of $f^{i-j}$ first in $i$ and then in $j$.
+   The resulting map agrees with the identity on the image of $h$,
+   since $f^{i-j}(f^j(x))=f^i(x)$ for $i\ge j$.
+   By analytic continuation it is the identity on any component
+   meeting this image. [Every point there returns](MandelbrotArea/FaberPullInteriorImage.lean).
+   Step 2 therefore forces the interior to be empty.
+
 ## Zero area of the Julia boundary
 
 For every $c$ satisfying the summability condition below, the
@@ -475,9 +542,8 @@ For each $\varepsilon>0$ and all sufficiently large $n$,
 $$
  \frac{1}{\pi 2^n}\int_M |P'_n(c)|^2\,dA(c)<1-T+\varepsilon .
 $$
-Equality $T=1$ would imply convergence of the normalized integral
-to zero. The unweighted interchange alone does not prove this equality
-or evaluate $F(1)$.
+The [evaluation of the weighted table](#exact-evaluation-of-the-weighted-table)
+above now proves $T=1$ and convergence of the normalized integral to zero.
 
 ## Two consecutive degrees control the exceptional area
 

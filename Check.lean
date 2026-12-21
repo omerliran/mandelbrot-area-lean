@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberPullInteriorCritical
+import MandelbrotArea.FaberPullInteriorRecord
+import MandelbrotArea.FaberPullInteriorBounds
+import MandelbrotArea.FaberPullInteriorReturns
+import MandelbrotArea.FaberPullInteriorExclude
+import MandelbrotArea.FaberPullInteriorDisk
+import MandelbrotArea.FaberPullInteriorComponent
+import MandelbrotArea.FaberPullInteriorLimit
+import MandelbrotArea.FaberPullInteriorImage
+import MandelbrotArea.FaberPullInteriorIdentity
+import MandelbrotArea.FaberPullInteriorEnergy
 import MandelbrotArea.FaberPullDensityBoundary
 import MandelbrotArea.FaberPullDensityMotion
 import MandelbrotArea.FaberPullDensityAvoid
@@ -1606,6 +1617,40 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Pull.interior_deriv
+#check Faber.Pull.Regular.inverse_decay
+#check Faber.Pull.critical_boundary
+#check Faber.Pull.zero_boundary
+#check Faber.Pull.inside_nonzero
+#check Faber.Pull.nearby_zero
+#check Faber.Pull.avoids
+#check Faber.Pull.all_good
+#check Faber.Pull.interior_lower
+#check Faber.Pull.return_cover
+#check Faber.Pull.Returns.forward
+#check Faber.Pull.chain
+#check Faber.Pull.return_region
+#check Faber.Pull.Returns.late
+#check Faber.Pull.near_min
+#check Faber.Pull.orbit_min
+#check Faber.Pull.recurrent_gap
+#check Faber.Pull.recurrent_disk
+#check Faber.Pull.no_recurrent_component
+#check Faber.Pull.derivative_limit
+#check Faber.Pull.nonconstant_limit
+#check Faber.Pull.interior_image
+#check Faber.Pull.tail_limit
+#check Faber.Pull.two_limits
+#check Faber.Pull.return_map
+#check Faber.Pull.no_interior
+#check Faber.Pull.filled_null
+#check Faber.Pull.typical_null
+#check Faber.Pull.full
+#check Faber.Pull.table
+#check Faber.Pull.orbit_decay
+#check Faber.Pull.derivative_energy
+#check Faber.Pull.charges
+#check Faber.Pull.mean_zero
 #check Faber.Pull.escapes_near
 #check Faber.Pull.outside_forward
 #check Faber.Pull.shrink
@@ -7277,6 +7322,40 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Pull.interior_deriv
+#print axioms Faber.Pull.Regular.inverse_decay
+#print axioms Faber.Pull.critical_boundary
+#print axioms Faber.Pull.zero_boundary
+#print axioms Faber.Pull.inside_nonzero
+#print axioms Faber.Pull.nearby_zero
+#print axioms Faber.Pull.avoids
+#print axioms Faber.Pull.all_good
+#print axioms Faber.Pull.interior_lower
+#print axioms Faber.Pull.return_cover
+#print axioms Faber.Pull.Returns.forward
+#print axioms Faber.Pull.chain
+#print axioms Faber.Pull.return_region
+#print axioms Faber.Pull.Returns.late
+#print axioms Faber.Pull.near_min
+#print axioms Faber.Pull.orbit_min
+#print axioms Faber.Pull.recurrent_gap
+#print axioms Faber.Pull.recurrent_disk
+#print axioms Faber.Pull.no_recurrent_component
+#print axioms Faber.Pull.derivative_limit
+#print axioms Faber.Pull.nonconstant_limit
+#print axioms Faber.Pull.interior_image
+#print axioms Faber.Pull.tail_limit
+#print axioms Faber.Pull.two_limits
+#print axioms Faber.Pull.return_map
+#print axioms Faber.Pull.no_interior
+#print axioms Faber.Pull.filled_null
+#print axioms Faber.Pull.typical_null
+#print axioms Faber.Pull.full
+#print axioms Faber.Pull.table
+#print axioms Faber.Pull.orbit_decay
+#print axioms Faber.Pull.derivative_energy
+#print axioms Faber.Pull.charges
+#print axioms Faber.Pull.mean_zero
 #print axioms Faber.Pull.escapes_near
 #print axioms Faber.Pull.outside_forward
 #print axioms Faber.Pull.shrink
