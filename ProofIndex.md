@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,551 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,582 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,560 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,588 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -416,6 +416,12 @@ These 35,551 theorem names come from the Lean environment used by [Audit.lean](A
 * [CubicTerms](MandelbrotArea/CubicTerms.lean) **`MandelbrotArea.`** `Reversion.trinomial.eq_1` `Three.ProductSeries.norm_sum` `Three.ProductSeries.reflect` `Three.ProductSeries.sum_term` `Three.ProductSeries.term.eq_1` `Three.ProductSeries.term_bound` `Three.ProductSeries.term_norm` `Three.ProductSeries.term_zero`
 * [CubicTransit](MandelbrotArea/CubicTransit.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `Room.comparison` `Room.upper` `factor_allowance` `spread.eq_1`
 * [CubicVacancy](MandelbrotArea/CubicVacancy.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `infinite_scores` `no_fixed_room` `other_component` `room_coverage` `scale_tendsto`
+* [CubicWindowBeyond](MandelbrotArea/CubicWindowBeyond.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.WindowLaw.`** `beyond` `visits`
+* [CubicWindowExtend](MandelbrotArea/CubicWindowExtend.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.WindowLaw.`** `extend`
+* [CubicWindowReach](MandelbrotArea/CubicWindowReach.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.WindowLaw.`** `distance` `throughout`
+* [CubicWindowStretch](MandelbrotArea/CubicWindowStretch.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.WindowLaw.`** `expanding` `stretch`
+* [CubicWindowTest](MandelbrotArea/CubicWindowTest.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.WindowLaw.`** `coverage`
+* [CubicWindowTranslate](MandelbrotArea/CubicWindowTranslate.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.WindowLaw.`** `translate`
 * [CuspAccess](MandelbrotArea/CuspAccess.lean) **`MandelbrotArea.Univalent.Punctured.`** `near` `probe` `reach.eq_1` `reach_ana` `reach_mem` `reach_zero` `step_bounds`
 * [CuspDescent](MandelbrotArea/CuspDescent.lean) **`MandelbrotArea.Periods.Renorm.Contraction.Carve.Clearance.`** `Through.clear` `along_all` `avoids_zero` `full` `full_along` `lower` `pull` `pull_along`
 * [CuspDistance](MandelbrotArea/CuspDistance.lean) **`MandelbrotArea.Univalent.Punctured.`** `separate` `separate_inner`

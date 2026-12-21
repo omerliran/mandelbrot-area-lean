@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CubicWindowReach
+import MandelbrotArea.CubicWindowExtend
+import MandelbrotArea.CubicWindowBeyond
+import MandelbrotArea.CubicWindowTranslate
+import MandelbrotArea.CubicWindowStretch
+import MandelbrotArea.CubicWindowTest
 import MandelbrotArea.CubicRateRatio
 import MandelbrotArea.CubicRateSlow
 import MandelbrotArea.CubicRateTogether
@@ -1949,6 +1955,15 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.LocalCubic.WindowLaw.distance
+#check Periods.Renorm.Visits.LocalCubic.WindowLaw.throughout
+#check Periods.Renorm.Visits.LocalCubic.WindowLaw.extend
+#check Periods.Renorm.Visits.LocalCubic.WindowLaw.visits
+#check Periods.Renorm.Visits.LocalCubic.WindowLaw.beyond
+#check Periods.Renorm.Visits.LocalCubic.WindowLaw.translate
+#check Periods.Renorm.Visits.LocalCubic.WindowLaw.stretch
+#check Periods.Renorm.Visits.LocalCubic.WindowLaw.expanding
+#check Periods.Renorm.Visits.LocalCubic.WindowLaw.coverage
 #check Periods.Renorm.Visits.LocalCubic.Together.ratio
 #check Periods.Renorm.Visits.LocalCubic.Together.slow
 #check Periods.Renorm.Visits.LocalCubic.Together.together
@@ -8580,6 +8595,15 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.LocalCubic.WindowLaw.distance
+#print axioms Periods.Renorm.Visits.LocalCubic.WindowLaw.throughout
+#print axioms Periods.Renorm.Visits.LocalCubic.WindowLaw.extend
+#print axioms Periods.Renorm.Visits.LocalCubic.WindowLaw.visits
+#print axioms Periods.Renorm.Visits.LocalCubic.WindowLaw.beyond
+#print axioms Periods.Renorm.Visits.LocalCubic.WindowLaw.translate
+#print axioms Periods.Renorm.Visits.LocalCubic.WindowLaw.stretch
+#print axioms Periods.Renorm.Visits.LocalCubic.WindowLaw.expanding
+#print axioms Periods.Renorm.Visits.LocalCubic.WindowLaw.coverage
 #print axioms Periods.Renorm.Visits.LocalCubic.Together.ratio
 #print axioms Periods.Renorm.Visits.LocalCubic.Together.slow
 #print axioms Periods.Renorm.Visits.LocalCubic.Together.together

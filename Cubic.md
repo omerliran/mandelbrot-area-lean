@@ -14,6 +14,54 @@ This is uniform in the parameter, including parameters outside $M$.
 For every infinitely renormalizable parameter it holds for **every** $n$.
 For context, see [Levin, Przytycki and Shen on lower Lyapunov exponents](https://arxiv.org/abs/1304.6178).
 
+## Rates past the shielded horizon
+
+Let $c$ be infinitely renormalizable and fail coverage. Use the
+[orbit notation below](#the-logarithmic-derivatives-at-both-visits)
+and put $V_n=P_n'(c)/P_n(c)$. Fix $B,T\ge1$, $\eta,\sigma>0$
+and a nonnegative integer $m$. At any $B$-shielded time $k$ consider
+$$
+ i<j\le k,\quad |x_i|,|x_j|\le T,\quad E_i\ge\eta,\quad E_j\ge(1+\sigma)E_i .
+$$
+For every $\varepsilon>0$, when $|x_j-x_i|$ is sufficiently small,
+[Lean proves simultaneously](MandelbrotArea/CubicWindowStretch.lean) for
+**all** $0\le n\le k+m(k+1-i)$ that
+$$
+\begin{aligned}
+ d_j |V_n-V_k| &\le \varepsilon(1+\log^+ |x_n|),\\
+ d_j |L_n| &\le \varepsilon(1+\log^+ |x_n|+\log^+(1/E_n)).
+\end{aligned}
+$$
+Here $\log^+ t=\max(0,\log t)$. There is no derivative floor or
+position bound on the later test index $n$. One can replace the
+expansion hypothesis by a fixed bound on the number of visits to
+a fixed neighborhood of $x_i$ through $j$ alone.
+The [coverage criterion](MandelbrotArea/CubicWindowTest.lean)
+allows the witness to occur **after** $k$. The integer $m$ must
+be chosen before the tolerance. The existence of such witnesses
+for all infinitely renormalizable parameters is open.
+
+### What changes in the proof
+
+The [earlier full-prefix estimates](Surgery.md#parameter-motion-across-the-whole-orbit-segment)
+already controlled the weighted rates through $k$ with factor $d_k$.
+In particular, the zero limit of the rate difference in those units
+was known in this project. The proofs below give alternative arguments
+and use a cutoff at $j$.
+
+1. [Extend the shield](MandelbrotArea/CubicWindowExtend.lean) to
+$l=i+(m+1)N(j-i)$ for a fixed $N$. The spacing theorem gives
+$k+1-i\le N(j-i)$. A repeated lag estimate keeps $|P_l|$
+comparable to $|P_k|$. The extra disk estimate controls the
+preimages of zero through $l$.
+2. Normalize at $l$. The original pair stays close and the same
+count through $j$ works in a smaller disk. At fixed expansion
+the [count is automatic](#expanding-returns-have-bounded-visit-counts).
+3. [Apply the weighted prefix bound](MandelbrotArea/CubicWindowReach.lean)
+with horizon $l$. Uniform distance retention at the second visit
+lets us use $d_j$ for the entire segment. [Changing coordinates back](MandelbrotArea/CubicWindowTranslate.lean)
+costs only a fixed multiple of the error.
+
 ## The rate difference vanishes at every strong collision
 
 Fix $B,T\ge1$, $\eta>0$, and an infinitely renormalizable
@@ -32,8 +80,10 @@ parameter derivative of the **complex** $D_{i+1}$.
 It suffices to exhibit such pairs with a fixed positive lower bound
 on this product at arbitrarily small separations. There is no multiplier
 penalty and the distance is to the centers through period $j+1$.
-In particular the limit $v$ in the [earlier inequality](Surgery.md#a-sharp-derivative-test-for-expanding-revisits)
-is zero, even at strictly expanding collisions.
+The limit $v$ in the [logarithmic inequality](Surgery.md#a-sharp-derivative-test-for-expanding-revisits)
+is zero, even at strictly expanding collisions. This recovers the
+[existing conclusion in $d_k$ units](MandelbrotArea/RimReturnPlaneFlatUniversal.lean)
+by a second argument and puts the finite criterion in $d_j$ units.
 
 * For ratios $E_j/E_i$ approaching one, apply the [exterior estimate](MandelbrotArea/CubicRateRatio.lean)
 using the analytic normalized ratio at the two exit steps. This gives

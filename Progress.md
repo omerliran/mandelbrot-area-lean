@@ -54,6 +54,8 @@ two independent ways to recover the exact sum.
 
 [Uniform mass near moving targets](AtOne.md#uniform-mass-near-moving-targets). Both derivative contributions to the finite pullback measure have exponentially summable tube bounds uniform in every measurable target over the exterior. The proof uses an unvisited annulus and the improved first entrance estimate.
 
+[Rates past the shielded horizon](Cubic.md#rates-past-the-shielded-horizon). An expanding collision controls the weighted velocities and rates through every fixed extra multiple of the interval following the first visit, in the second visit's parameter units. A later witness now suffices for the coverage test.
+
 [The rate difference vanishes at every strong collision](Cubic.md#the-rate-difference-vanishes-at-every-strong-collision). The previous upper bound involving the logarithm of the multiplier drops to zero under failure of coverage, in units of the second visit. The first visit needs a derivative lower bound.
 
 [Expanding returns have bounded visit counts](Cubic.md#expanding-returns-have-bounded-visit-counts). A strong visit returning with a fixed expansion gain admits only boundedly many nearby visits through the entire shielded time. Under failure of coverage both parameter rates vanish in the second visit's units.
