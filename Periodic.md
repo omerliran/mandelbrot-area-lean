@@ -20,6 +20,65 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## Distances to roots and attachments
+
+For an infinitely renormalizable $c$ let $q$ be any level period.
+For $t^q=1$ let
+$$
+ u_p(t)=\sum_{D:\operatorname{per}(D)=p}
+   \log\frac{|c-g_D(t^p)|}{|c-g_D(1)|},\qquad U(t)=\sum_p u_p(t).
+$$
+Here $g_D$ is the extended inverse multiplier of the attracting
+component $D$, so $g_D(1)$ is its root. The numerator uses the
+attachment at multiplier $t^p$ when $t^p\ne1$.
+The terms with $q\mid p$ vanish. Lean proves
+[absolute convergence by period](MandelbrotArea/SurgeryAttachmentRoots.lean)
+and the identities
+$$
+ \boxed{\quad |M_t(1)|=e^{-U(t)},\qquad
+       R_q=\frac1q\sum_{t^q=1} U(t).\quad}
+$$
+The [first](MandelbrotArea/SurgeryAttachmentPotential.lean) and
+[second](MandelbrotArea/SurgeryAttachmentMean.lean) use the
+[rotation and trace notation](#a-signed-trace-test-for-cancellation).
+
+### Most roots of unity
+
+Suppose $\delta>0$ and $|\sigma_n|>\delta W_n$ infinitely often.
+Then [every angle](MandelbrotArea/SurgeryAttachmentIndividual.lean)
+at every level satisfies $U(t)\ge\log\delta$. Furthermore
+$$
+ \frac1q\sum_{t^q=1}e^{-2U(t)}\longrightarrow0 .
+$$
+[Apply the modulated prefix bound](MandelbrotArea/SurgeryAttachmentSmall.lean)
+at arbitrarily large such $n$ for each fixed large $q$. In particular
+for each $R$ the [proportion](MandelbrotArea/SurgeryAttachmentDensity.lean)
+with $U(t)\le R$ tends to zero.
+
+If $W_n\rho_n/|P_n|^2$ stays bounded along infinitely many shielded
+returns, such a $\delta$ exists. Fix **any** $m,R$ and $\varepsilon>0$.
+For each sufficiently large level period $q$ discard at most
+$\varepsilon q$ angles. For **every** remaining angle simultaneously,
+[Lean proves](MandelbrotArea/SurgeryAttachmentTail.lean)
+$$
+ \prod_{m\le p<m+N}\prod_{D:\operatorname{per}(D)=p}
+   \frac{|c-g_D(t^p)|}{|c-g_D(1)|}>e^R
+$$
+in logarithmic form, for all sufficiently large $N$ depending on the
+level. Indeed the low periods have a uniform upper bound by compactness.
+
+### Why grouping is valid
+
+At each exact period the [finite product](MandelbrotArea/RadialSumChebyshevProduct.lean)
+gives the ratio using the logarithms of $1-t^p/\lambda_p(z)$ at the
+periodic points. Subtract before summing over periods. The difference
+has a [summable majorant](MandelbrotArea/SurgeryAttachmentPieces.lean)
+from the exact-period budget off multiples of $q$. This
+[permits exchange](MandelbrotArea/SurgeryAttachmentReorder.lean) of
+the power index with the period. It does not give absolute convergence
+after splitting every individual component. No bound on the component
+areas follows here from the distance products alone.
+
 ## A signed trace test for cancellation
 
 For an infinitely renormalizable parameter $c$ put

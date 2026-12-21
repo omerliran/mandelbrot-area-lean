@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,035 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,428 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,066 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,439 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -5941,6 +5941,17 @@ These 35,035 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryAttachCenter](MandelbrotArea/SurgeryAttachCenter.lean) **`MandelbrotArea.Periods.Surgery.Attach.`** `center_bound` `center_root` `speed_depth`
 * [SurgeryAttachChild](MandelbrotArea/SurgeryAttachChild.lean) **`MandelbrotArea.Periods.Surgery.Attach.`** `child` `child_period` `fraction`
 * [SurgeryAttachPressure](MandelbrotArea/SurgeryAttachPressure.lean) **`MandelbrotArea.Periods.Surgery.Attach.Thin.`** `base` `geometry` `large` `local_sum` `obstruct` `positive` `small` `wide`
+* [SurgeryAttachmentDensity](MandelbrotArea/SurgeryAttachmentDensity.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Attachment.`** `density`
+* [SurgeryAttachmentFee](MandelbrotArea/SurgeryAttachmentFee.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Attachment.`** `fee.eq_1` `fee_nn` `fees` `total_fee`
+* [SurgeryAttachmentHead](MandelbrotArea/SurgeryAttachmentHead.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Attachment.`** `continuous_gap` `head_bound`
+* [SurgeryAttachmentIndividual](MandelbrotArea/SurgeryAttachmentIndividual.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Attachment.`** `capped` `potential_floor` `twisted_le`
+* [SurgeryAttachmentMean](MandelbrotArea/SurgeryAttachmentMean.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Attachment.`** `empty` `mean.eq_1` `mean_series`
+* [SurgeryAttachmentPieces](MandelbrotArea/SurgeryAttachmentPieces.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Attachment.`** `absolute_piece` `piece.eq_1` `piece_eq` `piece_le`
+* [SurgeryAttachmentPotential](MandelbrotArea/SurgeryAttachmentPotential.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Attachment.`** `carry.eq_1` `carry_of_nearby_returns` `potential.eq_1` `response_value`
+* [SurgeryAttachmentReorder](MandelbrotArea/SurgeryAttachmentReorder.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Attachment.`** `by_index` `by_period` `reorder`
+* [SurgeryAttachmentRoots](MandelbrotArea/SurgeryAttachmentRoots.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Attachment.`** `gap.eq_1` `gap_series` `gap_value` `row.eq_1`
+* [SurgeryAttachmentSmall](MandelbrotArea/SurgeryAttachmentSmall.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Attachment.`** `small`
+* [SurgeryAttachmentTail](MandelbrotArea/SurgeryAttachmentTail.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Attachment.`** `high_periods` `late`
 * [SurgeryAttractingGap](MandelbrotArea/SurgeryAttractingGap.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `near_zero` `orbit_gap` `orbit_lip`
 * [SurgeryAway](MandelbrotArea/SurgeryAway.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `attracting_away` `exterior_away` `local_away`
 * [SurgeryAwayCompact](MandelbrotArea/SurgeryAwayCompact.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `annulus` `compact_away`

@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Distances to roots and attachments](Periodic.md#distances-to-roots-and-attachments). Lean expresses each rotation response by distances to rational multiplier attachments. If bounded normalized center distances recur at shielded times, the high-period distance products must grow at a fraction tending to one of the angles of each large level.
+
 [A signed trace test for cancellation](Periodic.md#a-signed-trace-test-for-cancellation). Large signed prefixes force the real trace summed off multiples of the level period to tend to positive infinity. This is necessary whenever the normalized center distance stays bounded along infinitely many shielded returns.
 
 [Sparse times and whole renormalization pieces](Surgery.md#sparse-times-and-whole-renormalization-pieces). In every sufficiently long window about a late index the total reciprocal derivative mass exceeds any prescribed multiple of its central term. Lean deduces uniform small shares for visits far apart in time, for every high-period tile, and for neighborhoods of connected subsets of the common tower.

@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryAttachmentFee
+import MandelbrotArea.SurgeryAttachmentPieces
+import MandelbrotArea.SurgeryAttachmentReorder
+import MandelbrotArea.SurgeryAttachmentRoots
+import MandelbrotArea.SurgeryAttachmentMean
+import MandelbrotArea.SurgeryAttachmentPotential
+import MandelbrotArea.SurgeryAttachmentIndividual
+import MandelbrotArea.SurgeryAttachmentSmall
+import MandelbrotArea.SurgeryAttachmentDensity
+import MandelbrotArea.SurgeryAttachmentHead
+import MandelbrotArea.SurgeryAttachmentTail
 import MandelbrotArea.SurgeryRotationProduct
 import MandelbrotArea.SurgeryRotationPowers
 import MandelbrotArea.SurgeryRotationExponential
@@ -1795,6 +1806,30 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.Attachment.fee_nn
+#check Periods.Susceptibility.Phase.Attachment.fees
+#check Periods.Susceptibility.Phase.Attachment.total_fee
+#check Periods.Susceptibility.Phase.Attachment.piece_eq
+#check Periods.Susceptibility.Phase.Attachment.piece_le
+#check Periods.Susceptibility.Phase.Attachment.absolute_piece
+#check Periods.Susceptibility.Phase.Attachment.by_index
+#check Periods.Susceptibility.Phase.Attachment.by_period
+#check Periods.Susceptibility.Phase.Attachment.reorder
+#check Periods.Susceptibility.Phase.Attachment.gap_value
+#check Periods.Susceptibility.Phase.Attachment.gap_series
+#check Periods.Susceptibility.Phase.Attachment.mean_series
+#check Periods.Susceptibility.Phase.Attachment.empty
+#check Periods.Susceptibility.Phase.Attachment.carry_of_nearby_returns
+#check Periods.Susceptibility.Phase.Attachment.response_value
+#check Periods.Susceptibility.Phase.Attachment.twisted_le
+#check Periods.Susceptibility.Phase.Attachment.capped
+#check Periods.Susceptibility.Phase.Attachment.potential_floor
+#check Periods.Susceptibility.Phase.Attachment.small
+#check Periods.Susceptibility.Phase.Attachment.density
+#check Periods.Susceptibility.Phase.Attachment.continuous_gap
+#check Periods.Susceptibility.Phase.Attachment.head_bound
+#check Periods.Susceptibility.Phase.Attachment.late
+#check Periods.Susceptibility.Phase.Attachment.high_periods
 #check Periods.Susceptibility.Phase.size_nonneg
 #check Periods.Susceptibility.Phase.convolve_sum
 #check Periods.Susceptibility.Phase.convolve_size
@@ -8020,6 +8055,30 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.Attachment.fee_nn
+#print axioms Periods.Susceptibility.Phase.Attachment.fees
+#print axioms Periods.Susceptibility.Phase.Attachment.total_fee
+#print axioms Periods.Susceptibility.Phase.Attachment.piece_eq
+#print axioms Periods.Susceptibility.Phase.Attachment.piece_le
+#print axioms Periods.Susceptibility.Phase.Attachment.absolute_piece
+#print axioms Periods.Susceptibility.Phase.Attachment.by_index
+#print axioms Periods.Susceptibility.Phase.Attachment.by_period
+#print axioms Periods.Susceptibility.Phase.Attachment.reorder
+#print axioms Periods.Susceptibility.Phase.Attachment.gap_value
+#print axioms Periods.Susceptibility.Phase.Attachment.gap_series
+#print axioms Periods.Susceptibility.Phase.Attachment.mean_series
+#print axioms Periods.Susceptibility.Phase.Attachment.empty
+#print axioms Periods.Susceptibility.Phase.Attachment.carry_of_nearby_returns
+#print axioms Periods.Susceptibility.Phase.Attachment.response_value
+#print axioms Periods.Susceptibility.Phase.Attachment.twisted_le
+#print axioms Periods.Susceptibility.Phase.Attachment.capped
+#print axioms Periods.Susceptibility.Phase.Attachment.potential_floor
+#print axioms Periods.Susceptibility.Phase.Attachment.small
+#print axioms Periods.Susceptibility.Phase.Attachment.density
+#print axioms Periods.Susceptibility.Phase.Attachment.continuous_gap
+#print axioms Periods.Susceptibility.Phase.Attachment.head_bound
+#print axioms Periods.Susceptibility.Phase.Attachment.late
+#print axioms Periods.Susceptibility.Phase.Attachment.high_periods
 #print axioms Periods.Susceptibility.Phase.size_nonneg
 #print axioms Periods.Susceptibility.Phase.convolve_sum
 #print axioms Periods.Susceptibility.Phase.convolve_size
