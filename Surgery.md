@@ -5449,6 +5449,68 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## A common starting time for every endpoint
+
+Use the [return notation and hypotheses](#short-intervals-in-the-middle-of-the-orbit)
+below. Suppose coverage fails, $r=|P_n|$ is sufficiently small, $n$
+is large and shielded, and $d_nW_n\le Mr^2$.
+For the same pair $m,h$ and threshold $\theta$, put $R=64r^2/\theta$.
+
+There is a [single index](MandelbrotArea/RimReturnPlaneChainFixed.lean)
+$N(m+1)\le k<n-N(m+1)$ with
+$$
+ |\sigma_k|\ge\theta W_n,\qquad 4R W_n |D_k|^2>1.
+$$
+For every $k<t\le n$, if $f_c^{t-k}$ is injective on
+$B(P_k,s|D_k|)$ with $s\ge0$, then
+$$
+ s(W_t-W_k)<2R W_n.
+$$
+The one-step case gives the derivative bound above. For every
+such $t$ there is [an earlier orbit point](MandelbrotArea/RimReturnPlaneChainOrbit.lean)
+with
+$$
+ a<t-k,\qquad |P_a-P_t|(W_t-W_k)<8R W_n |D_t|.
+$$
+Consequently the [position test](MandelbrotArea/RimReturnPlaneChainPositions.lean)
+only needs **one** $t$ refuting the last inequality for each eligible
+$k$. There is no need to construct inverse branches to use that test.
+
+### Short in time and in weight simultaneously
+
+With $10$ in place of $4$ in the derivative condition, one can
+[select a start](MandelbrotArea/RimReturnPlaneChainBoth.lean) that
+satisfies the injectivity and position restrictions above with
+$5R/2$ in place of $R$. Every such injective segment also has
+$s(t-k)<5Rn$. At this same start, for **every real** $q\ge1$,
+some $t$ satisfies
+$$
+ k<t\le n-N(m+1),\qquad q(t-1-k)\le n,\qquad
+ q(W_{t-1}-W_k)\le W_n.
+$$
+Throughout $[k,t)$ the signed sum stays above the threshold in
+modulus, and $f_c^{t-k}$ fails to be injective on $B(P_k,5qR|D_k|)$.
+The [combined criterion](MandelbrotArea/RimReturnPlaneChainTest.lean)
+allows a separate choice among the tests and a different precision at
+each start.
+
+### Proof of the linear cost
+
+For a segment injective at normalized radius $L$, the
+[growth bound](MandelbrotArea/RimReturnPlaneChainBound.lean) sends
+the disk of normalized radius $L/A$ into one of radius $L/(A-2)$
+for $A>2$. Thus the loss in the reciprocal radius is at most $2/L$.
+[Cutting at successive marks](MandelbrotArea/RimReturnPlaneChainLinear.lean)
+gives a factor $2q-1$ for any integer $q\ge1$ if the start may vary
+and only weight is prescribed. For a common start, take the
+[last suffix](MandelbrotArea/RimReturnPlaneChainLast.lean) failing
+at a radius inversely proportional to the remaining weight.
+A [positive reserve](MandelbrotArea/RimReturnPlaneChainReserve.lean)
+and the combined mark $nW_l+lW_n$ handle the two restrictions together.
+
+The close-center bound and existence of suitable endpoints at
+arbitrarily late returns are still open.
+
 ## Short intervals in the middle of the orbit
 
 Let $c$ satisfy `InfiniteReturns`. Put $P_i=f_c^i(c)$, $D_i=(f_c^i)'(c)$,
