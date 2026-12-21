@@ -5449,6 +5449,60 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Two disjoint intervals with large signed changes
+
+Put $P_n(a)=f_a^n(a)$, $D_n(a)=(f_a^n)'(a)$, $w_n=|D_n(c)|^{-1}$,
+$W_i=\sum_{n\le i}w_n$ and $\sigma_i(a)=\sum_{n\le i}1/D_n(a)$.
+Assume `InfiniteReturns c` and failure of coverage. Fix $B,T,L\ge1$,
+$0<\alpha<1$ and $\varepsilon>0$. Use a [moving pair](MandelbrotArea/RimReturnPlaneOscillationPair.lean)
+$i<j\le k$ with $r=|P_k(c)|$ small and $|P_i(c)-P_j(c)|/r$ small.
+As [below](#weak-visits-on-larger-parameter-disks), the time $k$ is
+shielded and **only $j$ needs to move**. Use any $0<R\le d_k$ with
+$W_jR\le Lr^2$.
+
+There is $\eta>0$ independent of the times and the radius such that
+[Lean proves](MandelbrotArea/RimReturnPlaneOscillationWeight.lean)
+$$
+  W_i>\eta W_k,\qquad W_j-W_i>\eta W_k.
+$$
+The second bound applies even when $j=k$. No preliminary lower bound
+on $W_k-W_i$ is needed. Thus arbitrarily close moving pairs with
+either fraction tending to zero give coverage.
+
+### Where the changes occur
+
+Fix any $\rho>0$. For some $\eta>0$ and one $|a-c|\le\rho R$,
+the [complex changes](MandelbrotArea/RimReturnPlaneOscillationJump.lean)
+$J_n=1/D_n(a)-1/D_n(c)$ satisfy
+$$
+ |J_n|\le w_n\quad (0\le n\le k),\qquad
+ \left|\sum_{n\in I}J_n\right|>\eta W_k
+ \quad\text{for each } I=[0,i],\ (i,j].
+$$
+With a smaller fixed $\eta$ each interval has a [subset](MandelbrotArea/RimReturnPlaneOscillationFar.lean)
+with both total weight and modulus of signed change above $\eta W_k$
+and with $|J_n|>\eta w_n$ for every selected index. One may require
+that $P_n(c)$ for those indices stay a fixed positive distance from
+any prescribed finite list of points whose orbits meet the critical
+orbit. Choose $\eta$ before choosing the list. The exclusion distance
+and the cutoffs for $r$ and the collision may depend on the list.
+
+* The local count gives a [definite expansion](MandelbrotArea/RimReturnPlaneOscillationGrowth.lean)
+  $|D_j(c)|\ge(1+\gamma)|D_i(c)|$. [Both signed sums at $c$](MandelbrotArea/RimReturnPlaneOscillationQuiet.lean)
+  are arbitrarily small in units of $r^2/R$.
+* [The expansion persists](MandelbrotArea/RimReturnPlaneOscillationNearby.lean)
+  on a small relative disk, where all the dynamical derivatives
+  change little. Interpolation gives a [large parameter derivative](MandelbrotArea/RimReturnPlaneOscillationSlope.lean)
+  at some $a$ there. The derivatives at $i,j$ [almost agree](MandelbrotArea/RimReturnPlaneOscillationMatch.lean)
+  by Cauchy's estimate on their value difference.
+* Since $P_n'=D_n\sigma_n$, both [sums at $a$](MandelbrotArea/RimReturnPlaneOscillationExcursion.lean)
+  are large, with $|\sigma_i(a)|\ge(1+\gamma/4)|\sigma_j(a)|$.
+  Subtract and use the lower bound on $W_j/W_k$. The exclusion
+  step uses [negligible weight near the critical grand orbit](MandelbrotArea/SurgeryRootFloorBackward.lean).
+
+The estimates allow two intervals carrying positive fractions and
+do not force the existence of a moving pair at every parameter.
+
 ## Nearby stationary parameters from a moving pair
 
 The [disjointness theorem](MandelbrotArea/RimReturnPlaneTurningSingle.lean)

@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Two disjoint intervals with large signed changes](Surgery.md#two-disjoint-intervals-with-large-signed-changes). If coverage fails, a moving pair forces a fixed fraction of the total reciprocal-derivative weight both through the first label and between the labels. A single nearby parameter produces large signed changes on both intervals.
 * [Nearby stationary parameters from a moving pair](Surgery.md#nearby-stationary-parameters-from-a-moving-pair). If coverage fails, a moving visit with a close earlier neighbor forces exact reciprocal-sum zeros and repeated orbit values at both labels. Unconditionally, the stationary parameters for different orbit polynomials are disjoint.
 * [Weak visits on larger parameter disks](Surgery.md#weak-visits-on-larger-parameter-disks). If coverage fails, only boundedly many visits at a shielded scale can move appreciably on the tested parameter disks. Each moving visit forces every nearby orbit position to move at the same parameter. This gives a coverage test using one moving visit with many earlier neighbors.
 * [Taylor errors at satellite contacts](RadialSum.md#taylor-errors-at-satellite-contacts). For every parent, Lean proves that the squared errors in the Taylor approximations at the contact point sum over all cutoffs and all direct children. The proof bounds these errors using a derivative at one boundary point.
