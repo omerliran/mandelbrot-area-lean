@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Landing and the Green measure on every connected fiber](AtOne.md#landing-and-the-green-measure-on-every-connected-fiber). Lean constructs a jointly measurable landing map, proves almost everywhere landing for each parameter in the Mandelbrot set and identifies the Green Laplacian with angle measure of mass $2\pi$.
+
 [A radial formula on each dynamical plane](AtOne.md#a-radial-formula-on-each-dynamical-plane). For every parameter in the Mandelbrot set, Lean approximates the distributional Laplacian of the escape rate by explicit probability densities in the external radius, with a uniform error bound on test functions.
 
 [A single slope for the whole trace](AtOne.md#a-single-slope-for-the-whole-trace). A measurable function gives every directional measure over the parameter disk, including over the boundary of the Mandelbrot set. Lean also gives power bounds on the vertical and horizontal masses where the slope is large.

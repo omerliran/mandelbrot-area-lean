@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,277 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,491 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,319 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,501 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7330,6 +7330,16 @@ These 35,277 theorem names come from the Lean environment used by [Audit.lean](A
 * [TraceGreenTest](MandelbrotArea/TraceGreenTest.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `compact` `finite_test` `lap_zero` `second_support` `test_density` `weakly`
 * [TraceGreenUniform](MandelbrotArea/TraceGreenUniform.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `approxGreen.eq_1` `large_profile` `profile.eq_1` `radial.eq_1` `uniform` `uniform_profile`
 * [TraceInfinity](MandelbrotArea/TraceInfinity.lean) **`MandelbrotArea.Periods.Susceptibility.`** `decays` `degreeOffset.eq_1` `degreeOffset.eq_2` `degreeOffset.eq_def` `leading.eq_1` `leading_zero` `reverseOrbit.eq_1` `reverseOrbit.eq_2` `reverseOrbit.eq_def` `reverse_analytic` `reverse_eq` `reverse_zero` `reversed.eq_1` `reversed.eq_2` `reversed.eq_def` `reversed_at` `reversed_eq` `trace_limit`
+* [TraceLandingConvergence](MandelbrotArea/TraceLandingConvergence.lean) **`MandelbrotArea.Periods.Backward.Tube.Shore.`** `converges` `recovery`
+* [TraceLandingEstimate](MandelbrotArea/TraceLandingEstimate.lean) **`MandelbrotArea.Periods.Backward.Tube.Shore.`** `error` `integrable_rate` `radial_bound`
+* [TraceLandingFormula](MandelbrotArea/TraceLandingFormula.lean) **`MandelbrotArea.Periods.Backward.Tube.Shore.`** `average` `formula`
+* [TraceLandingFrontier](MandelbrotArea/TraceLandingFrontier.lean) **`MandelbrotArea.Periods.Backward.Tube.Shore.`** `approach.eq_1` `belongs` `boundary` `measurable_fiber` `radius`
+* [TraceLandingLength](MandelbrotArea/TraceLandingLength.lean) **`MandelbrotArea.Periods.Backward.Tube.Shore.`** `cost` `direction` `length` `move` `spoke` `velocity.eq_1` `velocity_measurable`
+* [TraceLandingMeasurable](MandelbrotArea/TraceLandingMeasurable.lean) **`MandelbrotArea.Periods.Backward.Tube.Shore.`** `between` `landing` `measurable_land` `ray.eq_1` `ray_measurable` `to_edge`
+* [TraceLandingMeasure](MandelbrotArea/TraceLandingMeasure.lean) **`MandelbrotArea.Periods.Backward.Tube.Shore.`** `laplacian` `radians.eq_1` `support` `total`
+* [TraceLandingPolar](MandelbrotArea/TraceLandingPolar.lean) **`MandelbrotArea.Periods.Backward.Tube.`** `Shore.approach_cont` `Shore.polar` `Shore.rectangle.eq_1` `Shore.rectangle_int` `Slice.rate.eq_1`
+* [TraceLandingRadial](MandelbrotArea/TraceLandingRadial.lean) **`MandelbrotArea.Periods.Backward.Tube.Shore.`** `radial_limit`
+* [TraceLandingSpokes](MandelbrotArea/TraceLandingSpokes.lean) **`MandelbrotArea.Periods.Backward.Tube.Shore.`** `bounded` `energy.eq_1` `energy_measurable` `finite` `positive` `radial_energy` `sub`
 * [TraceLogarithm](MandelbrotArea/TraceLogarithm.lean) **`MandelbrotArea.Periods.Susceptibility.`** `log_derivative` `log_derivative_coeff` `log_series`
 * [TraceLooseAway](MandelbrotArea/TraceLooseAway.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `away` `count` `payment` `weighted.eq_1`
 * [TraceLooseContract](MandelbrotArea/TraceLooseContract.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `Slack.absorb` `Slack.distortion` `Slack.separated` `allowance.eq_1`

@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Landing and the Green measure on every connected fiber](AtOne.md#landing-and-the-green-measure-on-every-connected-fiber). Lean constructs a jointly measurable landing map, proves almost everywhere landing for each parameter in the Mandelbrot set and identifies the Green Laplacian with angle measure of mass $2\pi$.
+
 [A radial formula on each dynamical plane](AtOne.md#a-radial-formula-on-each-dynamical-plane). For every parameter in the Mandelbrot set, Lean approximates the distributional Laplacian of the escape rate by explicit probability densities in the external radius, with a uniform error bound on test functions.
 
 [A single slope for the whole trace](AtOne.md#a-single-slope-for-the-whole-trace). A measurable function gives every directional measure over the parameter disk, including over the boundary of the Mandelbrot set. Lean also gives power bounds on the vertical and horizontal masses where the slope is large.

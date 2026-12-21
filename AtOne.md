@@ -5,6 +5,44 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Landing and the Green measure on every connected fiber
+
+There is a [jointly Borel map](MandelbrotArea/TraceLandingMeasurable.lean)
+$Z(c,\theta)$ such that, for **each** $c\in M$, for almost every
+$\theta\in(-\pi,\pi)$,
+$$
+ Z(c,\theta)=\lim_{r\uparrow1}\psi_c(re^{i\theta})
+ \in \partial K_c,\qquad |Z(c,\theta)|\le2 .
+$$
+Here $\psi_c$ is the inverse dynamical Böttcher map in the
+reciprocal coordinate. The [Green measure](MandelbrotArea/TraceLandingMeasure.lean)
+has the following exact normalization for real $\phi\in C_c^2(\mathbb C)$.
+$$
+ \boxed{\displaystyle
+ \int_{\mathbb C} G_c(z)\,\Delta\phi(z)\,dA(z)
+   = \int_{-\pi}^{\pi} \phi(Z(c,\theta))\,d\theta .}
+$$
+Thus the Green Laplacian has mass $2\pi$. The angle is measured in
+radians, without dividing by $2\pi$.
+
+1. On the annulus $1/2<|w|<1$, the [Dirichlet integral](MandelbrotArea/TraceLandingSpokes.lean)
+   of $\psi_c$ is finite by injectivity and boundedness of its image.
+   Polar coordinates and Fubini give [finite radial length](MandelbrotArea/TraceLandingLength.lean)
+   almost everywhere. Integrating the derivative gives the radial limit.
+   Taking limits on a fixed sequence of radii makes the choice jointly
+   measurable. Continuity of the potential puts the limit
+   [on the boundary](MandelbrotArea/TraceLandingFrontier.lean).
+2. [Split the radial integral](MandelbrotArea/TraceLandingEstimate.lean)
+   at a fixed radius just inside the circle. A bounded function with
+   a radial limit has [the same limit](MandelbrotArea/TraceLandingRadial.lean)
+   under the probability laws below. Apply this to
+   $\phi(\psi_c(re^{i\theta}))$, then use dominated convergence in
+   $\theta$ and the [uniform error bound](#a-radial-formula-on-each-dynamical-plane)
+   to obtain the [identity](MandelbrotArea/TraceLandingFormula.lean).
+
+The statement concerns the Laplacian in the dynamical variable.
+The parameter derivative of the landing map is a separate issue.
+
 ## A radial formula on each dynamical plane
 
 Fix any $c\in M$. Let $G_c$ be the escape rate, $K_c$ the filled

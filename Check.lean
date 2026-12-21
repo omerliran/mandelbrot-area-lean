@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceLandingSpokes
+import MandelbrotArea.TraceLandingLength
+import MandelbrotArea.TraceLandingConvergence
+import MandelbrotArea.TraceLandingMeasurable
+import MandelbrotArea.TraceLandingFrontier
+import MandelbrotArea.TraceLandingEstimate
+import MandelbrotArea.TraceLandingRadial
+import MandelbrotArea.TraceLandingPolar
+import MandelbrotArea.TraceLandingFormula
+import MandelbrotArea.TraceLandingMeasure
 import MandelbrotArea.TraceSliceDirection
 import MandelbrotArea.TraceSliceLinear
 import MandelbrotArea.TraceSliceParts
@@ -1858,6 +1868,41 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Shore.positive
+#check Periods.Backward.Tube.Shore.sub
+#check Periods.Backward.Tube.Shore.bounded
+#check Periods.Backward.Tube.Shore.energy_measurable
+#check Periods.Backward.Tube.Shore.finite
+#check Periods.Backward.Tube.Shore.radial_energy
+#check Periods.Backward.Tube.Shore.spoke
+#check Periods.Backward.Tube.Shore.direction
+#check Periods.Backward.Tube.Shore.move
+#check Periods.Backward.Tube.Shore.cost
+#check Periods.Backward.Tube.Shore.velocity_measurable
+#check Periods.Backward.Tube.Shore.length
+#check Periods.Backward.Tube.Shore.recovery
+#check Periods.Backward.Tube.Shore.converges
+#check Periods.Backward.Tube.Shore.between
+#check Periods.Backward.Tube.Shore.to_edge
+#check Periods.Backward.Tube.Shore.ray_measurable
+#check Periods.Backward.Tube.Shore.measurable_land
+#check Periods.Backward.Tube.Shore.landing
+#check Periods.Backward.Tube.Shore.radius
+#check Periods.Backward.Tube.Shore.belongs
+#check Periods.Backward.Tube.Shore.boundary
+#check Periods.Backward.Tube.Shore.measurable_fiber
+#check Periods.Backward.Tube.Shore.integrable_rate
+#check Periods.Backward.Tube.Shore.radial_bound
+#check Periods.Backward.Tube.Shore.error
+#check Periods.Backward.Tube.Shore.radial_limit
+#check Periods.Backward.Tube.Shore.approach_cont
+#check Periods.Backward.Tube.Shore.rectangle_int
+#check Periods.Backward.Tube.Shore.polar
+#check Periods.Backward.Tube.Shore.average
+#check Periods.Backward.Tube.Shore.formula
+#check Periods.Backward.Tube.Shore.total
+#check Periods.Backward.Tube.Shore.support
+#check Periods.Backward.Tube.Shore.laplacian
 #check Periods.Backward.Tube.Slice.regular
 #check Periods.Backward.Tube.Slice.first
 #check Periods.Backward.Tube.Slice.evaluate
@@ -8254,6 +8299,41 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Shore.positive
+#print axioms Periods.Backward.Tube.Shore.sub
+#print axioms Periods.Backward.Tube.Shore.bounded
+#print axioms Periods.Backward.Tube.Shore.energy_measurable
+#print axioms Periods.Backward.Tube.Shore.finite
+#print axioms Periods.Backward.Tube.Shore.radial_energy
+#print axioms Periods.Backward.Tube.Shore.spoke
+#print axioms Periods.Backward.Tube.Shore.direction
+#print axioms Periods.Backward.Tube.Shore.move
+#print axioms Periods.Backward.Tube.Shore.cost
+#print axioms Periods.Backward.Tube.Shore.velocity_measurable
+#print axioms Periods.Backward.Tube.Shore.length
+#print axioms Periods.Backward.Tube.Shore.recovery
+#print axioms Periods.Backward.Tube.Shore.converges
+#print axioms Periods.Backward.Tube.Shore.between
+#print axioms Periods.Backward.Tube.Shore.to_edge
+#print axioms Periods.Backward.Tube.Shore.ray_measurable
+#print axioms Periods.Backward.Tube.Shore.measurable_land
+#print axioms Periods.Backward.Tube.Shore.landing
+#print axioms Periods.Backward.Tube.Shore.radius
+#print axioms Periods.Backward.Tube.Shore.belongs
+#print axioms Periods.Backward.Tube.Shore.boundary
+#print axioms Periods.Backward.Tube.Shore.measurable_fiber
+#print axioms Periods.Backward.Tube.Shore.integrable_rate
+#print axioms Periods.Backward.Tube.Shore.radial_bound
+#print axioms Periods.Backward.Tube.Shore.error
+#print axioms Periods.Backward.Tube.Shore.radial_limit
+#print axioms Periods.Backward.Tube.Shore.approach_cont
+#print axioms Periods.Backward.Tube.Shore.rectangle_int
+#print axioms Periods.Backward.Tube.Shore.polar
+#print axioms Periods.Backward.Tube.Shore.average
+#print axioms Periods.Backward.Tube.Shore.formula
+#print axioms Periods.Backward.Tube.Shore.total
+#print axioms Periods.Backward.Tube.Shore.support
+#print axioms Periods.Backward.Tube.Shore.laplacian
 #print axioms Periods.Backward.Tube.Slice.regular
 #print axioms Periods.Backward.Tube.Slice.first
 #print axioms Periods.Backward.Tube.Slice.evaluate
