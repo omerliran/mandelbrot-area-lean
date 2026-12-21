@@ -40,7 +40,7 @@ public lemma short_bound (v : Visits.Near c n n k) (w : i < n-k)
   have F : dist (critical i c) c ≤ 3*R := by
     linarith only [L.twice,e,dist_triangle (critical i c) (critical n c) c,
       mul_le_mul_of_nonneg_right d L.pos.le,L.pos]
-  have T := L.avoid.time p (by linarith only [F,L.pos])
+  have T := L.avoid.time p (by linarith only [F,L.pos]) (by linarith only [f,d])
   have z := share_anti m p w.le
   have S : LocalCubic.share m n ≤ LocalCubic.share m (n-k)/2 := by
     have y := mul_le_mul_of_nonneg_left (L.half v) g.le

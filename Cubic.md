@@ -14,6 +14,93 @@ This is uniform in the parameter, including parameters outside $M$.
 For every infinitely renormalizable parameter it holds for **every** $n$.
 For context, see [Levin, Przytycki and Shen on lower Lyapunov exponents](https://arxiv.org/abs/1304.6178).
 
+## The first return with bounded exit derivative
+
+Write $X_j=f_c^j(0)$ and $D_j=(f_c^j)'(c)$, where $f_c(z)=z^2+c$.
+Put $\nu=\log_2(27/4)$. There is an absolute $B\ge1$ such that
+if $f_c$ has no attracting cycles through period $p$, then for
+$1\le m\le p$ we have
+$$
+ \boxed{\quad \Big(\forall\, 0<j<m,\quad |D_j|\le B
+ \ \Longrightarrow\ |X_j|\ge16384|X_p|\Big)
+ \quad\Longrightarrow\quad
+ \left(\frac mp\right)^\nu\le256|D_p|.\quad}
+$$
+The [Lean proof](MandelbrotArea/CubicCarveReturn.lean) in
+`Periods.Renorm.Visits.LocalCubic.Trimmed` allows the same multiplier
+rate normalization as below, dividing the final derivative by
+$\theta^p$ and leaving the earlier derivative test unchanged.
+In particular $256 b^\nu |D_p|<1$ forces some $0<j<p/b$ with
+$|X_j|<16384 |X_p|$ **and** $|D_j|\le B$ for any integer $b\ge1$.
+This improves the earlier first return bound when the earliest
+passes through the disk have large derivatives. The [original
+radius factor](#a-first-return-as-the-unit-of-time) is smaller.
+
+### Consequence for coverage
+
+For every integer $b\ge1$ and every $K\ge1$ there are $U\ge K$
+and $D>0$ with the following property at every $c$ outside the
+attracting locus. If $p\le bt$ and $|D_p|\le K$ then
+[at least one conclusion holds](MandelbrotArea/CubicCarveComponent.lean).
+
+1. Some $0<j\le t$ has $|X_j|\le U|X_p|$ and $|D_j|\le U$.
+2. There is an attracting component $H$ with
+   $t<\operatorname{period}(H)\le p$ and $|c-a_H|^2J_H^2\le D$.
+
+Indeed the [predecessor theorem](MandelbrotArea/SurgeryRootFloorLinkedVisit.lean)
+gives a component at period $p$ or an earlier visit with controlled
+radius and exit derivative. In the latter case, if the gap exceeds
+$t$, reduce $b$ by one and continue. For a [short gap](MandelbrotArea/CubicCarvePair.lean)
+take the last preceding visit in the enlarged disk. If its derivative
+is small, apply the first return bound. Otherwise apply the excursion
+estimate below.
+
+The [coverage test](MandelbrotArea/CubicCarveCoverage.lean) now permits
+arbitrarily many earlier visits with $|D_j|>U$. If coverage fails,
+the first alternative must always hold for sufficiently large $p$.
+The constants may grow with $b,K$. In particular $U$ can exceed $K$,
+which matters for iterating this conclusion. Ruling out this alternative
+at enough of the bounded returns supplied by [renormalization](Packing.md)
+remains open.
+
+### Excursions and the proof of the bound
+
+Let $0\le k<p$, $r=|X_p|>0$, $T,A\ge1$ and suppose
+$$
+ |X_k|^2\le Tr^2,\qquad |X_l|^2\ge Tr^2\quad(k<l<p),\qquad
+ |D_p|\le A|D_k|.
+$$
+For an absolute $L$ from the [cut budget](Packing.md), the
+[excursion estimate](MandelbrotArea/CubicCarveSegment.lean) finds
+$1\le j\le p-k$ with
+$$
+ |X_j|<2048ATr,\qquad r|D_{j-1}|\le2AL,\qquad |D_j|<8192 A^2 T L.
+$$
+The middle bound is independent of $T$.
+[Follow](MandelbrotArea/CubicCarveWalk.lean) the single orbit
+backwards $p-1-k$ steps with target radius $R=2ATr$ and
+$\tau=1/(4A^2T)$. The intermediate points have distance at least
+$\tau R^2$ from $c$. While $\tau R|D_i|\ge L$ at all encounters,
+one can cut out $c$ before lifting and retain a target derivative
+of at least $256R$. At the last chart write $x=c+X_k^2$,
+$F=|(f_c^{p-1-k})'(x)|$. Then $F|x-c|\le R$ and $2rF\le A$.
+Koebe's quarter theorem puts $c$ in the
+[inner part of the source chart](MandelbrotArea/CubicCarveNear.lean),
+where the derivative of the iterate is at most $512F$. Thus
+[one of the encounters](MandelbrotArea/CubicCarveDetect.lean),
+possibly this last one, satisfies the required estimate.
+
+In the [induction](MandelbrotArea/OrbitPowerMiss.lean), at a hypothetical
+first failure at time $n$, write $s=|D_n|/\theta^n<1/256$.
+The nearest previous point to $c+X_n^2$ lies in the disk about $c$
+of radius $(1+8s)|X_n|^2$. Take the **last** visit to this disk
+before $n$. The induction gives $s<2|D_l|/\theta^l$ there. Apply
+the excursion estimate with $T=1+8s$, $A=2$ to this last visit.
+The [derivative threshold](MandelbrotArea/CubicCarveWindow.lean)
+$B=65536L$ forces the gap to be at least $m$. The same length
+bound now holds at the nearest point. The two complementary inverse
+radii below finish the induction.
+
 ## Complementary inverse radii
 
 The [stronger bound](MandelbrotArea/OrbitPowerLower.lean) has the same

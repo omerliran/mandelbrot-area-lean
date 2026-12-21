@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CubicCarveWalk
+import MandelbrotArea.CubicCarveNear
+import MandelbrotArea.CubicCarveDetect
+import MandelbrotArea.CubicCarveScale
+import MandelbrotArea.CubicCarveSegment
+import MandelbrotArea.CubicCarveWindow
+import MandelbrotArea.CubicCarveReturn
+import MandelbrotArea.CubicCarvePair
+import MandelbrotArea.CubicCarveComponent
+import MandelbrotArea.CubicCarveCoverage
 import MandelbrotArea.FaberPullInteriorCritical
 import MandelbrotArea.FaberPullInteriorRecord
 import MandelbrotArea.FaberPullInteriorBounds
@@ -1617,6 +1627,25 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.walking
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.distortion
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.close
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.detect
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.scale
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.segment
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.window
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.rate
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.returns
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.fraction
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.pair
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.component
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.coverage
+#check Periods.Renorm.Visits.LocalCubic.Trimmed.necessary
+#check Periods.Renorm.Visits.OrbitPower.delay_of_prefix
+#check Periods.Renorm.Visits.OrbitPower.Miss.strict_radius
+#check Periods.Renorm.Visits.OrbitPower.Miss.radius
+#check Periods.Renorm.Visits.OrbitPower.delay_corrected
+#check Periods.Renorm.Visits.OrbitPower.delay_rate
 #check Faber.Pull.interior_deriv
 #check Faber.Pull.Regular.inverse_decay
 #check Faber.Pull.critical_boundary
@@ -7322,6 +7351,25 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.walking
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.distortion
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.close
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.detect
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.scale
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.segment
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.window
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.rate
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.returns
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.fraction
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.pair
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.component
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.coverage
+#print axioms Periods.Renorm.Visits.LocalCubic.Trimmed.necessary
+#print axioms Periods.Renorm.Visits.OrbitPower.delay_of_prefix
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.strict_radius
+#print axioms Periods.Renorm.Visits.OrbitPower.Miss.radius
+#print axioms Periods.Renorm.Visits.OrbitPower.delay_corrected
+#print axioms Periods.Renorm.Visits.OrbitPower.delay_rate
 #print axioms Faber.Pull.interior_deriv
 #print axioms Faber.Pull.Regular.inverse_decay
 #print axioms Faber.Pull.critical_boundary

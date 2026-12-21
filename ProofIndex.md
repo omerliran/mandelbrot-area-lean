@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,375 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,250 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,396 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,260 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -327,6 +327,16 @@ These 34,375 theorem names come from the Lean environment used by [Audit.lean](A
 * [CrowdWindow](MandelbrotArea/CrowdWindow.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.`** `Crowd.cost_pos` `Crowd.pair` `Crowd.width.eq_1` `Crowd.window` `Crowd.window_of_peak` `Shape.Window.eq_1`
 * [CubicArea](MandelbrotArea/CubicArea.lean) **`MandelbrotArea.Three.Label.`** `branch_coeff` `branch_germ` `mass_sum` `mult_normal` `param_normal` `series_three`
 * [CubicBalance](MandelbrotArea/CubicBalance.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `cubic_conflict` `cubic_scale` `earlier_strict`
+* [CubicCarveComponent](MandelbrotArea/CubicCarveComponent.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Trimmed.`** `component`
+* [CubicCarveCoverage](MandelbrotArea/CubicCarveCoverage.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Trimmed.`** `coverage` `necessary`
+* [CubicCarveDetect](MandelbrotArea/CubicCarveDetect.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Trimmed.`** `detect`
+* [CubicCarveNear](MandelbrotArea/CubicCarveNear.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Trimmed.`** `close` `distortion`
+* [CubicCarvePair](MandelbrotArea/CubicCarvePair.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Trimmed.`** `pair`
+* [CubicCarveReturn](MandelbrotArea/CubicCarveReturn.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Trimmed.`** `fraction` `rate` `returns`
+* [CubicCarveScale](MandelbrotArea/CubicCarveScale.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Trimmed.`** `scale`
+* [CubicCarveSegment](MandelbrotArea/CubicCarveSegment.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Trimmed.`** `segment`
+* [CubicCarveWalk](MandelbrotArea/CubicCarveWalk.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Trimmed.`** `walking`
+* [CubicCarveWindow](MandelbrotArea/CubicCarveWindow.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Trimmed.`** `window`
 * [CubicCenter](MandelbrotArea/CubicCenter.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `NoShort.inverse` `NoShort.mass` `NoShort.nonzero` `NoShort.parameter` `before` `center_bound` `orbit_area`
 * [CubicChange](MandelbrotArea/CubicChange.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `half_plane` `logarithmic_change`
 * [CubicComparison](MandelbrotArea/CubicComparison.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `factor_large` `factor_log` `sizeFactor_one` `spaced.comparison` `spaced.score`
@@ -1287,11 +1297,11 @@ These 34,375 theorem names come from the Lean environment used by [Audit.lean](A
 * [OrbitPowerExponent](MandelbrotArea/OrbitPowerExponent.lean) **`MandelbrotArea.Periods.Renorm.Visits.OrbitPower.`** `exponent.eq_1` `exponent_id` `exponent_lt_three` `exponent_pos` `fraction.eq_1` `fraction_id` `fraction_limits` `half_tangent` `quarter_tangent` `tangent`
 * [OrbitPowerInner](MandelbrotArea/OrbitPowerInner.lean) **`MandelbrotArea.Periods.Renorm.Visits.OrbitPower.`** `inner_le` `inner_left` `inner_right`
 * [OrbitPowerLower](MandelbrotArea/OrbitPowerLower.lean) **`MandelbrotArea.Periods.Renorm.Visits.OrbitPower.`** `combine` `lower` `reciprocal`
-* [OrbitPowerMiss](MandelbrotArea/OrbitPowerMiss.lean) **`MandelbrotArea.Periods.Renorm.Visits.OrbitPower.Miss.`** `avoid` `bad` `before` `distance` `first_time` `fits` `late` `length` `pos` `safe` `small` `start` `strict` `time` `twice` `zero`
+* [OrbitPowerMiss](MandelbrotArea/OrbitPowerMiss.lean) **`MandelbrotArea.Periods.Renorm.Visits.OrbitPower.`** `Delay.excursion` `Delay.time` `Miss.avoid` `Miss.bad` `Miss.before` `Miss.distance` `Miss.first_time` `Miss.fits` `Miss.late` `Miss.length` `Miss.pos` `Miss.radius` `Miss.safe` `Miss.small` `Miss.start` `Miss.strict` `Miss.strict_radius` `Miss.time` `Miss.twice` `Miss.zero` `delay_of_prefix`
 * [OrbitPowerNeighbor](MandelbrotArea/OrbitPowerNeighbor.lean) **`MandelbrotArea.Periods.Renorm.Visits.OrbitPower.Miss.`** `distinct` `factor` `half` `neighbor_close` `tiny`
 * [OrbitPowerOuter](MandelbrotArea/OrbitPowerOuter.lean) **`MandelbrotArea.Periods.Renorm.Visits.OrbitPower.`** `outer_le` `outer_left` `outer_right`
 * [OrbitPowerRestart](MandelbrotArea/OrbitPowerRestart.lean) **`MandelbrotArea.Periods.Renorm.Visits.OrbitPower.`** `nearest_derivative` `prefix_step` `restart`
-* [OrbitPowerReturn](MandelbrotArea/OrbitPowerReturn.lean) **`MandelbrotArea.Periods.Renorm.Visits.OrbitPower.`** `Miss.impossible` `corrected_rate` `earlier_fraction` `early` `local_rate` `local_return` `rate_return`
+* [OrbitPowerReturn](MandelbrotArea/OrbitPowerReturn.lean) **`MandelbrotArea.Periods.Renorm.Visits.OrbitPower.`** `Miss.impossible` `corrected_rate` `delay_corrected` `delay_rate` `earlier_fraction` `early` `local_rate` `local_return` `rate_return`
 * [OrbitPowerSecond](MandelbrotArea/OrbitPowerSecond.lean) **`MandelbrotArea.Periods.Renorm.Visits.OrbitPower.Miss.`** `second` `short_bound`
 * [OrbitPowerShare](MandelbrotArea/OrbitPowerShare.lean) **`MandelbrotArea.Periods.Renorm.Visits.OrbitPower.`** `near_rate` `nearby_distance` `power_compare` `power_room` `power_share`
 * [OrbitQuotient](MandelbrotArea/OrbitQuotient.lean) **`MandelbrotArea.Periods.ReturnJet.`** `analytic` `first` `position` `quotients` `regular` `secant_id` `tangent.eq_1` `tangent.eq_2` `tangent.eq_def` `tangent_id`

@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [The first return with bounded exit derivative](Cubic.md#the-first-return-with-bounded-exit-derivative). An arbitrarily small derivative forces a comparable return in a short initial fraction with an absolute derivative bound. The coverage test now allows unrestricted earlier visits above a fixed derivative threshold.
 * [Exact evaluation of the weighted table](AtOne.md#exact-evaluation-of-the-weighted-table). Lean proves $T=1$ and $\int_M |P_n'|^2/(\pi 2^n)\to0$ without further hypotheses. The proof excludes interior as well as positive boundary area for the filled Julia set at almost every landing angle. The unweighted area problem is still open.
 * [Zero area of the Julia boundary](AtOne.md#zero-area-of-the-julia-boundary). For almost every landing angle, repeated inverse disks at a density point force that point to be interior. This proves zero area for the boundary of the corresponding filled Julia set.
 * [Uniform return area and repeated inverse disks](AtOne.md#uniform-return-area-and-repeated-inverse-disks). The area of bounded orbits visiting the disk of radius $r$ about zero at time $n$ is at most $Cr$, uniformly in $n$. Almost every bounded orbit admits inverse disks of a fixed positive radius at arbitrarily late times.

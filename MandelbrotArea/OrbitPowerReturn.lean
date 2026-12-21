@@ -43,7 +43,7 @@ public theorem Miss.impossible (L : Miss c m n R θ) : False := by
   apply lt_of_mul_lt_mul_right _ D.le
   exact (e.trans_lt (mul_lt_mul_of_pos_left (L.factor v) j)).trans_eq (by ring)
 
-public theorem corrected_rate (s : Safe c n θ) (v : LocalCubic.Prefix c m R)
+public theorem delay_corrected (s : Safe c n θ) (v : Delay c m R θ)
     (p : 0 < R) (u : 0 < m) (l : m ≤ n) (w : Close c m n R θ) :
     LocalCubic.share m n^exponent ≤ 256*speed c θ n := by
   induction n using Nat.strong_induction_on with
@@ -52,20 +52,29 @@ public theorem corrected_rate (s : Safe c n θ) (v : LocalCubic.Prefix c m R)
     exact Miss.impossible (θ:=θ) (c:=c) (m:=m) (n:=n) (R:=R)
       ⟨s,v,p,u,l,w,b,fun i a ↦ ih i a (s.weaken a.le)⟩
 
-public theorem local_rate (s : Safe c n θ) (v : LocalCubic.Prefix c m R) (p : 0 < R)
-    (u : 0 < m) (t : 0 < n) (w : dist (critical n c) c ≤ R) :
+public theorem delay_rate (s : Safe c n θ) (v : Delay c m R θ) (p : 0 < R)
+    (u : 0 < m) (l : m ≤ n) (w : dist (critical n c) c ≤ R) :
     LocalCubic.share m n^exponent ≤ 256*speed c θ n := by
-  have l := v.time t (by linarith only [w,p])
   by_contra! b
-  have a := share_pos u t
+  have a := share_pos u (u.trans_le l)
   have Y : LocalCubic.share m n^exponent ≤ LocalCubic.share m n :=
     (power_share u l).trans (by nlinarith only [a,share_one u l])
   apply b.not_ge
-  apply corrected_rate s v p u l
+  apply delay_corrected s v p u l
   unfold Close
   linarith only [w,mul_le_mul_of_nonneg_left w s.speed_pos.le,
     mul_le_mul_of_nonneg_right Y p.le,mul_lt_mul_of_pos_right b p,
     mul_nonneg s.speed_pos.le p.le]
+
+public theorem corrected_rate (s : Safe c n θ) (v : LocalCubic.Prefix c m R)
+    (p : 0 < R) (u : 0 < m) (l : m ≤ n) (w : Close c m n R θ) :
+    LocalCubic.share m n^exponent ≤ 256*speed c θ n :=
+  delay_corrected s (delay_of_prefix v p) p u l w
+
+public theorem local_rate (s : Safe c n θ) (v : LocalCubic.Prefix c m R) (p : 0 < R)
+    (u : 0 < m) (t : 0 < n) (w : dist (critical n c) c ≤ R) :
+    LocalCubic.share m n^exponent ≤ 256*speed c θ n :=
+  delay_rate s (delay_of_prefix v p) p u (v.time t (by linarith only [w,p])) w
 
 /-- Derivative estimate in units of the first return to an enlarged disk. -/
 public theorem rate_return (s : Safe c (n+1) θ) (u : 0 < m)
