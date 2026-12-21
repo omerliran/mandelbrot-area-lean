@@ -94,18 +94,23 @@ namespace Bridge
 variable {τ₂ μ₀ τ₀ d₁ d₂ : ℝ} {χ : ℂ → ℂ} {I : Finset ℕ}
 
 /-- A shift of the inverse disk to the common test point x.
+Zero must be omitted strictly before the terminal time.
 The order of the corresponding inverse is n-i. -/
 public structure Mark (c x u : ℂ) (n : ℕ) (W : Set ℂ) (δ : ℝ)
     (i : ℕ) (g : ℂ → ℂ) (v : ℂ) : Prop where
   pos : 0 < i
   bound : i ≤ n
-  analytic : AnalyticOnNhd ℂ g Renorm.disk
+  sheet : Univalent.Sheet g
+  injective : InjOn ((quad c)^[n-i]) (g '' Renorm.disk)
   over : (quad c)^[n-i] (g 0) = x
   mark : g v = c
   inside : ‖v‖ < 1
   away : δ*‖u‖^2 ≤ dist (g 0) c
   image : ∀ z ∈ g '' Renorm.disk, (quad c)^[n-i] z ∈ W
-  omits : ∀ z ∈ g '' Renorm.disk, ∀ j ≤ n-i, (quad c)^[j] z ≠ 0
+  omits : ∀ z ∈ g '' Renorm.disk, ∀ j < n-i, (quad c)^[j] z ≠ 0
+
+public lemma Mark.analytic (h : Mark c x u n W δ i g v) : AnalyticOnNhd ℂ g Renorm.disk :=
+  h.sheet.ana
 
 @[expose] public def returns (c x : ℂ) (W : Set ℂ) (j : ℕ) :=
   (quad c)^[j] x ∈ W ∧ ∀ m < j, (quad c)^[m] x ≠ 0
@@ -126,7 +131,7 @@ public lemma Mark.omit (h : Mark c x u n W δ i g v)
   rw [show n-i=(j-i)+(n-j) by have := e.bound; omega,iterate_add_apply,e.over] at l
   refine k ⟨l,?_⟩
   intro r q
-  have M : r+(n-j) ≤ n-i := by have := e.bound; omega
+  have M : r+(n-j) < n-i := by have := e.bound; omega
   have A := h.omits _ t _ M
   rwa [iterate_add_apply,e.over] at A
 

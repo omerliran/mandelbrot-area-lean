@@ -93,21 +93,12 @@ open Continuation Duo
 namespace Bridge
 variable {τ₂ μ₀ τ₀ d₁ d₂ : ℝ} {χ : ℂ → ℂ} {I : Finset ℕ}
 
-/-- A test point anywhere in a compact part of an analytic disk
-suffices. The visit count refers only to the chart region, with
-no time limit on the segment that is being lifted. -/
-public theorem chart_lift (b : 1 ≤ B) (a : 0 < α) (p : 0 < r) (l : r < 1) (N : ℕ) :
-    ∃ A : ℝ, 1 ≤ A ∧ ∀ {c x z : ℂ} {k n : ℕ} {R : ℝ} {W : Set ℂ} {χ : ℂ → ℂ},
-      InfiniteReturns c → Shielded c k B → 0 < R → W ⊆ ball 0 R →
-      0 ∉ W → Univalent.Sheet χ → MapsTo χ Renorm.disk W → x ∈ χ '' ball 0 r →
-      (∀ j : ℕ, critical j c ∈ W → After c k A j) →
-      (visits c x W n).card ≤ N → Avoid c (critical k c) z n α →
-      0 < n → (quad c)^[n] z = χ 0 →
-      ∃ G, Lift c G (χ 0) n (‖deriv χ 0‖/8) ∧ G (χ 0) = z := by
-  obtain ⟨A,L,Z⟩ := prepare b a p l N
-  refine ⟨A,L,?_⟩
-  intro c x z k n R W χ s h v w m H t u d q j n₀ J
-  obtain ⟨τ,ε,δ,B₀⟩ := Z s h v w m t u d q j
+/-- Convert a prepared system of cuts to an actual inverse disk.
+The target region is allowed to include zero. -/
+public theorem Ready.lift (B₀ : Ready c x z χ W u n R τ ε δ)
+    (H : Univalent.Sheet χ) (v : 0 < R) (w : W ⊆ ball 0 R)
+    (n₀ : 0 < n) (J : (quad c)^[n] z = χ 0) :
+    ∃ G, Lift c G (χ 0) n (‖deriv χ 0‖/8) ∧ G (χ 0) = z := by
   obtain ⟨φ,g,D,f,P,K,U⟩ := B₀.carry H v w J le_rfl
   have e : 1/2 ≤ ‖deriv φ 0‖ := by linarith only [B₀.small,B₀.total K,U]
   have o := norm_pos_iff.mpr (H.inj.deriv_ne_zero isOpen_ball Charts.center_mem
@@ -138,6 +129,23 @@ public theorem chart_lift (b : 1 ≤ B) (a : 0 < α) (p : 0 < r) (l : r < 1) (N 
     apply j₁.inj w₁.1 Charts.center_mem
     rw [w₁.2,show F 0 = χ 0 by unfold F; rw [comp_apply,f.unit.zero]]
   rw [comp_apply,t₀,P,Nat.sub_self,iterate_zero_apply]
+
+/-- A test point anywhere in a compact part of an analytic disk
+suffices. The visit count refers only to the chart region, with
+no time limit on the segment that is being lifted. -/
+public theorem chart_lift (b : 1 ≤ B) (a : 0 < α) (p : 0 < r) (l : r < 1) (N : ℕ) :
+    ∃ A : ℝ, 1 ≤ A ∧ ∀ {c x z : ℂ} {k n : ℕ} {R : ℝ} {W : Set ℂ} {χ : ℂ → ℂ},
+      InfiniteReturns c → Shielded c k B → 0 < R → W ⊆ ball 0 R →
+      0 ∉ W → Univalent.Sheet χ → MapsTo χ Renorm.disk W → x ∈ χ '' ball 0 r →
+      (∀ j : ℕ, critical j c ∈ W → After c k A j) →
+      (visits c x W n).card ≤ N → Avoid c (critical k c) z n α →
+      0 < n → (quad c)^[n] z = χ 0 →
+      ∃ G, Lift c G (χ 0) n (‖deriv χ 0‖/8) ∧ G (χ 0) = z := by
+  obtain ⟨A,L,Z⟩ := prepare b a p l N
+  refine ⟨A,L,?_⟩
+  intro c x z k n R W χ s h v w m H t u d q j n₀ J
+  obtain ⟨τ,ε,δ,B₀⟩ := Z s h v w m t u d q j
+  exact B₀.lift H v w n₀ J
 
 end Bridge
 end Ordered

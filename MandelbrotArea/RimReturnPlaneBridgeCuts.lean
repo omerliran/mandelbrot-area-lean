@@ -134,7 +134,7 @@ public lemma Cuts.add (h : Cuts c x u n W δ K i B) (l : i < n)
 public theorem total_cuts (b : 1 ≤ B) (a : 0 < δ) (e : 0 < ε) (p : 0 < K) (N : ℕ) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ {c x : ℂ} {k n i : ℕ} {R D : ℝ} {W : Set ℂ},
       InfiniteReturns c → Shielded c k B → 0 < R → W ⊆ ball 0 R →
-      (∀ i : ℕ, critical i c ∈ W → After c k A i) →
+      Prior c x k n W δ A →
       (visits c x W n).card ≤ N →
       Cuts c x (critical k c) n W δ K i D → D ≤ ε := by
   let d := ε/(K*((N:ℝ)+1))

@@ -95,9 +95,8 @@ variable {τ₂ μ₀ τ₀ d₁ d₂ : ℝ} {χ : ℂ → ℂ} {I : Finset ℕ}
 
 /-- The estimates needed at every depth of a pullback. All of them
 use the same test point, even after changing the disk coordinates. -/
-public structure Ready (c x z : ℂ) (χ : ℂ → ℂ) (W : Set ℂ) (k n : ℕ)
+public structure Ready (c x z : ℂ) (χ : ℂ → ℂ) (W : Set ℂ) (u : ℂ) (n : ℕ)
     (R τ ε δ : ℝ) : Prop where
-  away : 0 ∉ W
   region : MapsTo χ Renorm.disk W
   half : 1/2 ≤ τ
   margin : τ < 1
@@ -106,9 +105,9 @@ public structure Ready (c x z : ℂ) (χ : ℂ → ℂ) (W : Set ℂ) (k n : ℕ
     ∃ w : ℂ, ‖w‖ ≤ τ ∧ χ (φ w) = x
   separate : ∀ {i : ℕ} {φ g : ℂ → ℂ}, i < n → Track c χ R i φ g →
     g 0 = (quad c)^[n-i] z → c ∈ g '' Renorm.disk →
-    ∀ w : ℂ, ‖w‖ ≤ τ → δ*‖critical k c‖^2 < dist (g w) c
+    ∀ w : ℂ, ‖w‖ ≤ τ → δ*‖u‖^2 < dist (g w) c
   total : ∀ {i : ℕ} {D : ℝ},
-    Cuts c x (critical k c) n W δ ((8/(1-τ))^2) i D → D ≤ ε
+    Cuts c x u n W δ ((8/(1-τ))^2) i D → D ≤ ε
   positive : 0 < δ
 
 public lemma compact_separation (a : 0 < α) (p : 1/2 ≤ τ) (l : τ < 1) :
@@ -133,7 +132,7 @@ public theorem prepare (b : 1 ≤ B) (a : 0 < α) (p : 0 < r) (l : r < 1) (N : �
       0 ∉ W → MapsTo χ Renorm.disk W → x ∈ χ '' ball 0 r →
       (∀ j : ℕ, critical j c ∈ W → After c k A j) →
       (visits c x W n).card ≤ N → Avoid c (critical k c) z n α →
-      ∃ τ ε δ : ℝ, Ready c x z χ W k n R τ ε δ := by
+      ∃ τ ε δ : ℝ, Ready c x z χ W (critical k c) n R τ ε δ := by
   obtain ⟨t,ε,_,q,e,d,Y⟩ := compact_cover p l
   let τ := max (1/2) t
   have u : 1/2 ≤ τ := le_max_left ..
@@ -143,8 +142,9 @@ public theorem prepare (b : 1 ≤ B) (a : 0 < α) (p : 0 < r) (l : r < 1) (N : �
     (by have := sub_pos.mpr o; positivity : 0 < (8/(1-τ))^2) N
   refine ⟨max A K,H.trans (le_max_right ..),?_⟩
   rintro c x z k n R W χ s L P Q m j ⟨w,I,rfl⟩ G D U
-  refine ⟨τ,ε,δ,m,j,u,o,d,?_,F m j (fun i h ↦ threshold (G i h) (le_max_left ..)) U,
-    fun H ↦ Z s L P Q (fun i h ↦ threshold (G i h) (le_max_right ..)) D H,v⟩
+  refine ⟨τ,ε,δ,j,u,o,d,?_,F m j (fun i h ↦ threshold (G i h) (le_max_left ..)) U,
+    fun H ↦ Z s L P Q
+      (prior_of_after m (fun i h ↦ threshold (G i h) (le_max_right ..))) D H,v⟩
   intro φ h m
   obtain ⟨z,f,g⟩ := Y h m I
   exact ⟨z,(mem_ball_zero_iff.mp f).le.trans (le_max_right ..),congrArg χ g⟩

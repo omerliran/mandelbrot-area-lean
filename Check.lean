@@ -12,6 +12,48 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneRootNear
+import MandelbrotArea.RimReturnPlaneRootChange
+import MandelbrotArea.RimReturnPlaneRootTrack
+import MandelbrotArea.RimReturnPlaneRootOnce
+import MandelbrotArea.RimReturnPlaneRootChoice
+import MandelbrotArea.RimReturnPlaneRootSelect
+import MandelbrotArea.RimReturnPlaneRootExtension
+import MandelbrotArea.RimReturnPlaneRootInflate
+import MandelbrotArea.RimReturnPlaneRootSeparation
+import MandelbrotArea.RimReturnPlaneRootDepth
+import MandelbrotArea.RimReturnPlaneRootCost
+import MandelbrotArea.RimReturnPlaneRootBoth
+import MandelbrotArea.RimReturnPlaneRootReturn
+import MandelbrotArea.RimReturnPlaneRootDisk
+import MandelbrotArea.RimReturnPlaneRootFirst
+import MandelbrotArea.RimReturnPlaneRootContact
+import MandelbrotArea.RimReturnPlaneRootPrior
+import MandelbrotArea.RimReturnPlaneRootStrict
+import MandelbrotArea.RimReturnPlaneRootWide
+import MandelbrotArea.RimReturnPlaneRootOmit
+import MandelbrotArea.RimReturnPlaneRootSqueeze
+import MandelbrotArea.RimReturnPlaneRootPacking
+import MandelbrotArea.RimReturnPlaneRootReflect
+import MandelbrotArea.RimReturnPlaneRootTotal
+import MandelbrotArea.RimReturnPlaneRootZero
+import MandelbrotArea.RimReturnPlaneRootCentral
+import MandelbrotArea.RimReturnPlaneRootReal
+import MandelbrotArea.RimReturnPlaneRootCover
+import MandelbrotArea.RimReturnPlaneRootStrip
+import MandelbrotArea.RimReturnPlaneRootLinear
+import MandelbrotArea.RimReturnPlaneRootSharp
+import MandelbrotArea.RimReturnPlaneRootFoot
+import MandelbrotArea.RimReturnPlaneRootOccupy
+import MandelbrotArea.RimReturnPlaneRootSum
+import MandelbrotArea.RimReturnPlaneRootSquares
+import MandelbrotArea.RimReturnPlaneRootLocal
+import MandelbrotArea.RimReturnPlaneRootOrbit
+import MandelbrotArea.RimReturnPlaneRootRate
+import MandelbrotArea.RimReturnPlaneRootAppend
+import MandelbrotArea.RimReturnPlaneRootPredict
+import MandelbrotArea.RimReturnPlaneRootSpacing
+import MandelbrotArea.RimReturnPlaneRootPost
 import MandelbrotArea.RadialSumAnnulusJoint
 import MandelbrotArea.RadialSumAnnulusCap
 import MandelbrotArea.RadialSumAnnulusDensity
@@ -842,6 +884,68 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.near_root
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.section_control
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.root_track
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.track
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.land_track
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.root_size
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.once
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.choose
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.floor
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.shielded
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.select_root
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.extension
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.inflate
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.separation
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.late
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.root_cost
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.both
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.shield_gap
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.before
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.no_look
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.disk
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.central_gap
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.EntryAt.unique
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.entry_at
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.contact
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.earlier_general
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.universal_separation
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.cross_cost
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.collapse
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.universal_squeeze
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.universal_packing
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.reflected
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.universal_total
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.zero_chart
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.central
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.deep
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.cover_disk
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.near_zero
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.strip
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.linear
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.root_clear
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.sharp
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.simultaneous
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.size
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.occupy
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.overlap
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.disks_sum
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.source_sum
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.squares
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.local_sum
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.tail
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.orbit_sum
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.near_rate
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.append
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.visit_energy
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.predict
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.synchronization
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.spacing
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.post_spacing
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.cost_at_collision
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Mark.analytic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Ready.lift
 #check Periods.RadialSum.Affine.Quadratic.Reciprocal.analytic_pair
 #check Periods.RadialSum.Affine.Quadratic.Reciprocal.equation_near
 #check Periods.RadialSum.Affine.Quadratic.Reciprocal.periodic
@@ -4286,6 +4390,68 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.near_root
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.section_control
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.root_track
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.track
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.land_track
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.root_size
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.once
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.choose
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.floor
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.shielded
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.select_root
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.extension
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.inflate
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.separation
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.late
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.root_cost
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.both
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.shield_gap
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.before
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.no_look
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.disk
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.central_gap
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.EntryAt.unique
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.entry_at
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.contact
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.earlier_general
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.universal_separation
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.cross_cost
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.collapse
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.universal_squeeze
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.universal_packing
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.reflected
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.universal_total
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.zero_chart
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.central
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.deep
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.cover_disk
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.near_zero
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.strip
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.linear
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.root_clear
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.sharp
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.simultaneous
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.size
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.occupy
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.overlap
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.disks_sum
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.source_sum
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.squares
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.local_sum
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.tail
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.orbit_sum
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.near_rate
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.append
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.visit_energy
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.predict
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.synchronization
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.DeepHit.spacing
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.post_spacing
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Twin.cost_at_collision
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Mark.analytic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Bridge.Ready.lift
 #print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.analytic_pair
 #print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.equation_near
 #print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.periodic

@@ -5449,6 +5449,120 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Precritical encounters and sums over all depths
+
+Write $f(z)=z^2+c$, $\Lambda_i(z)=|(f^i)'(z)|$, $P_i=f^i(c)$
+and $D_i=\Lambda_i(c)$. Assume $c$ has no attracting cycle.
+For a positive scale $R$, a segment of length $n$ starting at $z$
+has **clearance $R$** if $|f^i(z)|\ge R$ for $0\le i<n$.
+The terminal point is unrestricted. A root of depth $j>0$ is a
+point $x$ with $f^j(x)=0$.
+
+### One power of the derivative
+
+Take a root $x$ and a segment from $z$ to $y=f^n(z)$, $n>0$.
+Both segments, of lengths $j$ and $n$ respectively, have clearance
+$R$. Put $L=\Lambda_j(x)$. There is an absolute $\delta>0$ such that
+$$
+ |y-x|\le r,\qquad 0<r,\qquad Lr\le\delta R
+$$
+give a holomorphic right inverse of $f^n$ on $B(y,250r)$ sending
+$y$ to $z$. [The proof](MandelbrotArea/RimReturnPlaneRootLinear.lean)
+only excludes attracting periods through $j+n$.
+It requires no upper bound on $|x|/R$, $L$ or the durations.
+
+* The earlier [first-entry estimate](MandelbrotArea/RimReturnGapInverse.lean)
+  already gives an inverse near zero. In
+  [physical coordinates](MandelbrotArea/RimReturnPlaneRootReal.lean)
+  the radius is $256dR$ at a landing of modulus at most $dR$
+  with clearance $R/2$, for an absolute $0<d\le1/8$.
+* Apply this first to the root. The
+  [source disk](MandelbrotArea/RimReturnPlaneRootCover.lean)
+  of radius $dR/(4L)$ at $x$ lands in $B(0,dR)$ with clearance $R/2$.
+  Append these $j$ steps to the original segment. The inverse over the
+  new landing agrees in its last $j$ steps with the sheet through $x$.
+  [Cancel those steps](MandelbrotArea/RimReturnPlaneRootStrip.lean)
+  and take $\delta=d/1024$.
+* At a shielded time $k$, with $u=P_k$, a uniform multiple of $|u|$
+  works as clearance for **every root through depth $k+1$**.
+  Thus [the inverse radius](MandelbrotArea/RimReturnPlaneRootSharp.lean)
+  is proportional to $|u|/L$ for prefixes of fixed relative clearance.
+  The separate [depth test](MandelbrotArea/RimReturnPlaneRootDepth.lean)
+  still costs $L^2$. For $|x|\le T|u|$, $1\le L'$ bounding $L$ and
+  $f^j(x)=0$, sufficiently small $(L')^2|P_i-x|/|u|$ forces a preimage
+  of zero of depth in $(k,i]$ arbitrarily close to $c$ in units of
+  $|u|^2$. This holds for `InfiniteReturns` with the threshold
+  depending on $T$, the shielding constant and the requested accuracy.
+  It applies to [both signs of a chart root](MandelbrotArea/RimReturnPlaneRootBoth.lean).
+
+### Summing over the whole family
+
+For **all** pairs $(x,j)$ with $j>0$, $|x|\le TR$, $f^j(x)=0$ and
+clearance $R$, [Lean proves](MandelbrotArea/RimReturnPlaneRootSquares.lean)
+$$
+  \sum_{(x,j)}\Lambda_j(x)^{-2}\le C T^2
+$$
+with an absolute constant and $T>0$. Each source disk of radius
+$dR/(4\Lambda_j(x))$ enters $B(0,2dR)$ for the first time at $j$.
+Overlap therefore forces equal depths. For equal depths, agreement
+of the inverse branches [forces equal roots](MandelbrotArea/RimReturnPlaneRootOccupy.lean).
+The disks lie in $B(0,2TR)$, giving $C=64/d^2$ by area.
+For a disk of radius $\rho$ **anywhere**, if it contains at least
+two distinct roots in this family, the source radii for these roots
+are at most $2\rho$. The [local bound](MandelbrotArea/RimReturnPlaneRootLocal.lean)
+is then $144(\rho/(dR))^2$, independently of $T$ and the disk center.
+
+### All encounters predict the same time
+
+Suppose a segment of length $N$ starting at $z$ has clearance $R$.
+Consider all times $0\le i\le N$ and all roots $x$ of depths $j>0$
+with clearance $R$ such that
+$$
+ 4\Lambda_j(x)|f^i(z)-x|<dR .
+$$
+For an absolute $d>0$, if any such encounters exist, **all give
+the same $m=i+j\ge N$**. Indeed, each predicts
+[the first entrance](MandelbrotArea/RimReturnPlaneRootPredict.lean)
+in $B(0,2dR)$. For each encounter the
+[extended multiplier](MandelbrotArea/RimReturnPlaneRootAppend.lean)
+satisfies $\Lambda_m(z)\le 2\Lambda_j(x)\Lambda_i(z)$.
+If a disk of radius $\rho$ contains the orbit at a set $I$ of at
+least two times before $m$, the same proof gives
+$$
+  (dR)^2\sum_{l\in I}\Lambda_l(z)^2
+  \le (24\rho\Lambda_j(x)\Lambda_i(z))^2.
+$$
+
+In particular take $z=c$, an encounter at $n$ and $L=\Lambda_j(x)$.
+For $i<j+n$, $l\le j+n$, $i\ne l$, one has
+[the spacing estimate](MandelbrotArea/RimReturnPlaneRootPost.lean)
+$$
+ dR D_i\le8L D_n |P_l-P_i|.
+$$
+Thus if $|P_i|\le TR$, $D_{i+1}\ge\eta>0$ and $L D_n R\le K$,
+a sufficiently close collision at scale $R$ rules out such an
+encounter at the corresponding accuracy. This argument does not
+force an encounter with bounded cost on every orbit. The parameter
+coverage inequality remains open.
+
+### Total cost on a central chart
+
+There is also a direct proof from the analytic cuts. At a marked
+inverse sheet of depth $m$ containing $c$, each $f^i$ for $i<m$
+[omits both zero and $-P_i$](MandelbrotArea/RimReturnPlaneRootReflect.lean).
+The latter follows from injectivity at time $m$ and $f(-P_i)=f(P_i)$.
+A [connected pullback estimate](MandelbrotArea/RimReturnPlaneRootPrior.lean)
+at the shortest depth supplies an earlier preimage close to $c$.
+If there is no second preimage at comparable scale, the
+[empty annulus argument](MandelbrotArea/RimReturnPlaneRootSqueeze.lean)
+uses the reflected omissions after an intermediate iterate.
+Consequently the [sum of cut costs](MandelbrotArea/RimReturnPlaneRootTotal.lean)
+can be made arbitrarily small independently of the number of sheets
+at any scale, for sufficiently small central targets relative to the
+clearance. Taking zero as the common test point gives a
+[central inverse](MandelbrotArea/RimReturnPlaneRootCentral.lean)
+without a shielding hypothesis.
+
 ## Parameter motion across the whole orbit segment
 
 Let $c$ satisfy `InfiniteReturns`. Put $f(z)=z^2+c$, $P_n=f^n(c)$,

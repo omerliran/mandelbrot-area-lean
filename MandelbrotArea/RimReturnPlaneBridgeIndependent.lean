@@ -93,10 +93,23 @@ open Continuation Duo
 namespace Bridge
 variable {τ₂ μ₀ τ₀ d₁ d₂ : ℝ} {χ : ℂ → ℂ} {I : Finset ℕ}
 
+/-- An omitted preimage at a controlled distance for every mark.
+It may land at the final time only when the target avoids zero. -/
+@[expose] public def Prior (c x : ℂ) (k n : ℕ) (W : Set ℂ) (δ A : ℝ) :=
+  ∀ {i : ℕ} {g : ℂ → ℂ} {v : ℂ}, Mark c x (critical k c) n W δ i g v →
+    ∃ j, k < j ∧ j ≤ n-i ∧ (j = n-i → 0 ∉ W) ∧ ∃ p,
+      (quad c)^[j] p = 0 ∧ A*dist p c < ‖critical k c‖^2
+
+public lemma prior_of_after (u : 0 ∉ W)
+    (l : ∀ i : ℕ, critical i c ∈ W → After c k A i) : Prior c x k n W δ A := by
+  intro i g v m
+  obtain ⟨j,h,t,Z⟩ := l _ m.post
+  exact ⟨j,h,t,fun _ ↦ u,Z⟩
+
 public lemma Mark.region (h : Mark c x u n W δ i g v)
     (v₀ : 0 < R) (D : W ⊆ ball 0 R)
     (a : j ≤ n-i) (p : (quad c)^[j] p₀ = 0)
-    (b : k ≤ n-i) (q : (quad c)^[k] q₁ = 0) :
+    (e : j = n-i → 0 ∉ W) (b : k < n-i) (q : (quad c)^[k] q₁ = 0) :
     MapsTo g Renorm.disk (Ordered.region c 0 p₀ q₁ R) := by
   intro z m
   have Z : g z ∈ g '' Renorm.disk := ⟨z,m,rfl⟩
@@ -108,7 +121,11 @@ public lemma Mark.region (h : Mark c x u n W δ i g v)
       linarith only [outside_orbit c H (n-i),d,norm_nonneg c,v₀]
     linarith only [H,norm_nonneg c,v₀]
   rintro (d|d)
-  · exact h.omits _ (d ▸ Z) _ a p
+  · rcases a.eq_or_lt with t|t
+    · apply e t
+      rw [← p,t]
+      exact h.image _ (d ▸ Z)
+    exact h.omits _ (d ▸ Z) _ t p
   change g z = q₁ at d
   exact h.omits _ (d ▸ Z) _ b q
 
@@ -119,7 +136,7 @@ public theorem independent (b : 1 ≤ B) (a : 0 < δ) (e : 0 < ε) :
       ∀ {c x : ℂ} {k n : ℕ} {R : ℝ} {W : Set ℂ} {I : Finset ℕ}
         {G : ℕ → ℂ → ℂ} {V : ℕ → ℂ},
       InfiniteReturns c → Shielded c k B → 0 < R → W ⊆ ball 0 R →
-      (∀ i : ℕ, critical i c ∈ W → After c k A i) →
+      Prior c x k n W δ A →
       (∀ i ∈ I, Mark c x (critical k c) n W δ i (G i) (V i)) →
       (∀ i ∈ I, ∀ j ∈ I, i < j → ¬returns c x W (j-i)) →
       ∑ i ∈ I, Univalent.Punctured.loss (V i) ≤ ε := by
@@ -129,7 +146,7 @@ public theorem independent (b : 1 ≤ B) (a : 0 < δ) (e : 0 < ε) :
   intro c x k n R W I G V s h v d l H u
   rcases I.eq_empty_or_nonempty with rfl|m
   · simpa using e.le
-  obtain ⟨j,M,J,z,f,D⟩ := l _ (H _ (I.max'_mem m)).post
+  obtain ⟨j,M,J,O,z,f,D⟩ := l (H _ (I.max'_mem m))
   obtain ⟨q,i,a₁,t,w,Y⟩ := pair_distance s b h (le_max_right ..) D
   have o : K*dist z c < ‖critical k c‖^2 :=
     (mul_le_mul_of_nonneg_right (le_max_left ..) dist_nonneg).trans_lt D
@@ -138,7 +155,9 @@ public theorem independent (b : 1 ≤ B) (a : 0 < δ) (e : 0 < ε) :
       fun _ m ↦ (H _ m).mark,fun i m j a w ↦ (H i m).omit (H j a) w (u i m j a w)⟩
     intro r m₀
     have A : j ≤ n-r := J.trans (Nat.sub_le_sub_left (I.le_max' _ m₀) n)
-    exact (H _ m₀).region v d A f (a₁.trans (M.le.trans A)) t
+    refine (H _ m₀).region v d A f (fun E ↦ O ?_) (a₁.trans_lt (M.trans_le A)) t
+    have := I.le_max' _ m₀
+    omega
   exact T (sq_pos_of_pos (norm_pos_iff.mpr (s.no_center _))) o w Y (region_open c 0 z q R)
     (base_mem s v f t) ⟨3+2*‖c‖+‖(0:ℂ)‖+1024*R,by positivity,sdiff_subset⟩
     (fun t ↦ t.2 (by simp)) (fun t ↦ t.2 (by simp)) Q

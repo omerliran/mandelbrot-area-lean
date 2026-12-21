@@ -94,18 +94,18 @@ namespace Bridge
 variable {τ₂ μ₀ τ₀ d₁ d₂ : ℝ} {χ : ℂ → ℂ} {I : Finset ℕ}
 
 namespace Ready
-variable (T₁ : Ready c x z χ W k n R τ ε δ)
+variable (T₁ : Ready c x z χ W u n R τ ε δ)
 include T₁
 
 public lemma remove {D : ℝ} (h : Track c χ R i φ g) (l : i < n)
     (m : g 0 = (quad c)^[n-i] z)
-    (a : Cuts c x (critical k c) n W δ ((8/(1-τ))^2) i D)
+    (a : Cuts c x u n W δ ((8/(1-τ))^2) i D)
     (b : 1 ≤ ‖deriv φ 0‖+2*D) :
     ∃ F G C, Track c χ R i F G ∧ G 0 = (quad c)^[n-i] z ∧
-      Cuts c x (critical k c) n W δ ((8/(1-τ))^2) (i+1) C ∧
+      Cuts c x u n W δ ((8/(1-τ))^2) (i+1) C ∧
       1 ≤ ‖deriv F 0‖+2*C ∧ c ∉ G '' Renorm.disk := by
   by_cases Q : c ∈ g '' Renorm.disk
-  · obtain ⟨w,p,u⟩ := T₁.reach h.unit (by linarith only [b,T₁.total a])
+  · obtain ⟨w,p,w'⟩ := T₁.reach h.unit (by linarith only [b,T₁.total a])
     have j := T₁.separate l h m Q
     obtain ⟨v,q,t⟩ := Q
     have d : 1/2 ≤ ‖v‖ := by
@@ -115,21 +115,27 @@ public lemma remove {D : ℝ} (h : Track c χ R i φ g) (l : i < n)
       exact Y.not_ge (mul_nonneg T₁.positive.le (sq_nonneg _))
     have W₁ := p.trans_lt T₁.margin
     have V₁ := mem_ball_zero_iff.mp q
-    have X : Mark c x (critical k c) n W δ (n-i) (g ∘ mobius w) (mobius w v) := by
+    have X : Mark c x u n W δ (n-i) (g ∘ mobius w) (mobius w v) := by
       have L : (g ∘ mobius w) '' Renorm.disk ⊆ g '' Renorm.disk := by
         rintro _ ⟨a,m,rfl⟩
         exact ⟨_,mapsTo_mobius W₁ m,rfl⟩
-      refine ⟨by omega,by omega,(h.branch.source.shifted W₁).ana,?_,?_,
+      refine ⟨by omega,by omega,h.branch.source.shifted W₁,?_,?_,?_,
         norm_mobius_lt_one W₁ V₁,?_,?_,?_⟩
+      · rw [show n-(n-i)=i by omega]
+        intro z Z y Y E
+        obtain ⟨a,r,rfl⟩ := L Z
+        obtain ⟨b,s,rfl⟩ := L Y
+        rw [h.branch.solves _ r,h.branch.solves _ s] at E
+        exact congrArg g (h.branch.target.inj r s (add_left_cancel E))
       · rw [show n-(n-i)=i by omega,comp_apply,mobius_zero,
-          h.solves (mem_ball_zero_iff.mpr W₁),u]
+          h.solves (mem_ball_zero_iff.mpr W₁),w']
       · rw [comp_apply,mobius_mobius W₁ V₁,t]
       · rw [comp_apply,mobius_zero]
         exact (j w p).le
       · rw [show n-(n-i)=i by omega]
         exact fun _ m ↦ h.over T₁.region (L m)
       rw [show n-(n-i)=i by omega]
-      exact fun _ m _ r ↦ h.clear T₁.region T₁.away (L m) r
+      exact fun _ m _ r ↦ h.branch.omitted (L m) r
     obtain ⟨ψ,H⟩ := trim d V₁
     exact ⟨_,_,_,h.cut H,by rw [comp_apply,H.zero,m],
       a.add l X (change_cost p T₁.margin V₁),by linarith only [h.cut_price H,b],
@@ -139,7 +145,7 @@ public lemma remove {D : ℝ} (h : Track c χ R i φ g) (l : i < n)
 public lemma carry (a : Univalent.Sheet χ) (p : 0 < R) (v : W ⊆ ball 0 R)
     (j : (quad c)^[n] z = χ 0) (l : i ≤ n) :
     ∃ φ g D, Track c χ R i φ g ∧ g 0 = (quad c)^[n-i] z ∧
-      Cuts c x (critical k c) n W δ ((8/(1-τ))^2) i D ∧ 1 ≤ ‖deriv φ 0‖+2*D := by
+      Cuts c x u n W δ ((8/(1-τ))^2) i D ∧ 1 ≤ ‖deriv φ 0‖+2*D := by
   induction i with
   | zero =>
     exact ⟨id,χ,0,Track.start c a p (fun _ m ↦ v (T₁.region m)),
