@@ -5449,6 +5449,80 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Coverage using cancellation in the quadratic term
+
+Use the [shield and orbit notation](#coverage-from-a-single-jump-in-velocity)
+below. In addition to the absolute moments $U^-_n,J_n$, form
+$$
+ Q_i=\sum_{j<i}\sigma_j V_j=\frac{P_i''(c)}{D_i}.
+$$
+[The equality](MandelbrotArea/RimReturnPlaneSignedResponseSecond.lean)
+follows from differentiating the orbit recurrence twice. The phases
+of both factors matter.
+
+Fix $B,T\ge1$ and **any finite** $M\ge1$. There are $\eta,D>0$
+such that the following holds at any $B$-shielded $k$, with $r=|P_k|$,
+$n\le k$, if either $|P_n|\le Tr$ or $|D_{n+1}|\le T$.
+Take any radius $L\ge0$ with
+$$
+ LU^-_n\le M,\qquad L^2J_n\le Mr^2,\qquad
+ L^2|Q_i|\le\eta r^2 \quad(i\le n).
+$$
+If $L|V_n|\ge4$ **or** $8d_n<L$, then
+[a component of exact period $n+1$ has score at most $D$](MandelbrotArea/RimReturnPlaneSignedResponseComponent.lean).
+Here $d_n$ is the distance to centers of period at most $n+1$.
+Unbounded such $n$ imply coverage. The previous test needed both
+absolute moments small in units of the terminal response.
+
+### A signed obstruction at bounded distance
+
+Suppose coverage fails. With the same shield and size conditions,
+for every fixed $H\ge1$ and all sufficiently large $n$,
+[Lean proves](MandelbrotArea/RimReturnPlaneSignedResponsePeak.lean)
+$$
+ \begin{gathered}
+ K>0,\quad U^-_n\le K,\quad J_n\le r^2K^2,\\
+ 4K\le H|V_n|\quad\text{or}\quad 8d_n K<H\\
+ \Longrightarrow\quad
+ \exists i\le n\colon |Q_i|>\delta r^2 K^2
+ \end{gathered}
+$$
+for a uniform $\delta>0$. In particular a terminal velocity of
+**any fixed positive fraction** of $K$ forces this signed sum,
+even if the terminal point is isolated. One can instead assume
+$d_n U^-_n\le H$, $d_n^2J_n\le H^2r^2$ to obtain
+$d_n^2|P_i''(c)|>\delta' r^2 |D_i|$ for some $i\le n$.
+
+### How to keep the signs through a long return
+
+For $t=a-c$ put $b_i=t^2 Q_i/2$ and $Z_i=tP'_i(c)$.
+The identity $D_{i+1}(b_{i+1}-b_i)=Z_i^2$ means that the new
+square can be absorbed by **moving the source of the inverse**.
+Lift $f_a^i(w)-Z_i$ under $f_c^i$ to $x$ near $c+b_i$. Starting
+from $x+b_{i+1}-b_i$ at the next time leaves a
+[secant error](MandelbrotArea/RimReturnPlaneSignedResponseSecant.lean)
+and one cross term. If $R=r^2/A$ is the univalent source radius,
+$P$ bounds $|w-a|$ and every $|b_i|$, and $m_i$ bounds
+$|x-c-b_i|+P$, the [one-step correction](MandelbrotArea/RimReturnPlaneSignedResponseCost.lean)
+requires only
+$$
+ m_{i+1}=m_i\left(1+6L|V_i|+
+ \frac{4608 L^2}{R}|\sigma_i||V_i|\right)
+$$
+as long as the budgets stay below $R/1024$.
+Starting at $2P$, this costs a factor depending only on $A,M$.
+Taking $P=\eta r^2$ sufficiently small makes the construction valid
+on the whole disk. For any prescribed accuracy we obtain
+[simultaneous relative linearization](MandelbrotArea/RimReturnPlaneSignedResponseUniform.lean).
+The earlier velocities are small there since
+$(L|V_i|)^2\le8A\eta$ for $i<n$ by differencing the signed sums.
+[The final disk test](MandelbrotArea/RimReturnPlaneSignedResponseMark.lean)
+then gives either $d_n\ge L/8$ or the exact-period center.
+
+Large normalized second derivatives or unbounded absolute moments
+remain possible. The proof does not show that all infinitely
+renormalizable parameters pass this test.
+
 ## Coverage from a single jump in velocity
 
 Assume $c$ satisfies `InfiniteReturns`. Put $P_i(a)=f_a^i(a)$,

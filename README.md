@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Coverage using cancellation in the quadratic term](Surgery.md#coverage-using-cancellation-in-the-quadratic-term). A signed quadratic sum replaces smallness of two absolute moments by boundedness. Failure near a center forces a large second derivative in the prefix.
+
 [Coverage from a single jump in velocity](Surgery.md#coverage-from-a-single-jump-in-velocity). A large final response compared with two sums on the strict prefix gives a center of the exact period and two bounds on its score.
 
 [Isolation without a maximum signed sum](Surgery.md#isolation-without-a-maximum-signed-sum). A weighted moment suffices for the inverse branches and isolation tests. Each earlier neighbor of a strong return replicates a later large velocity.
