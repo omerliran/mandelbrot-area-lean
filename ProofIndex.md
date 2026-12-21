@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 33,597 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,092 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 33,683 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,119 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6932,6 +6932,33 @@ These 33,597 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryWindowsData](MandelbrotArea/SurgeryWindowsData.lean) **`MandelbrotArea.Periods.Surgery.Windows.`** `gain` `previous`
 * [SurgeryWindowsSelect](MandelbrotArea/SurgeryWindowsSelect.lean) **`MandelbrotArea.Periods.Surgery.Windows.`** `select`
 * [SurgeryWindowsStage](MandelbrotArea/SurgeryWindowsStage.lean) **`MandelbrotArea.Periods.Surgery.Windows.`** `stage`
+* [SurgeryYoungClock](MandelbrotArea/SurgeryYoungClock.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `bisect` `pace_exponent` `pace_gauge`
+* [SurgeryYoungControl](MandelbrotArea/SurgeryYoungControl.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `Field.lip` `Field.size` `Gauge.mono` `Gauge.nonneg` `Gauge.split` `identity` `inc.eq_1`
+* [SurgeryYoungCoverage](MandelbrotArea/SurgeryYoungCoverage.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `coverage` `universal`
+* [SurgeryYoungCurvature](MandelbrotArea/SurgeryYoungCurvature.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `curvature` `extra_small` `prefix_bound`
+* [SurgeryYoungEndpoint](MandelbrotArea/SurgeryYoungEndpoint.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `Variation.weaken` `endpoint`
+* [SurgeryYoungGlobal](MandelbrotArea/SurgeryYoungGlobal.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `chain`
+* [SurgeryYoungInterpolation](MandelbrotArea/SurgeryYoungInterpolation.lean) **`MandelbrotArea.Periods.Surgery.Young.Variation.`** `increment` `largeExponent` `raise`
+* [SurgeryYoungJets](MandelbrotArea/SurgeryYoungJets.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `mixed` `spatial`
+* [SurgeryYoungLocal](MandelbrotArea/SurgeryYoungLocal.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `assemble` `compare` `finish`
+* [SurgeryYoungMajor](MandelbrotArea/SurgeryYoungMajor.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `factor` `gain.eq_1` `gain.eq_2` `gain.eq_def` `gain_ge` `reduce`
+* [SurgeryYoungMotion](MandelbrotArea/SurgeryYoungMotion.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `motion` `offset.eq_1` `recenter` `start`
+* [SurgeryYoungNearest](MandelbrotArea/SurgeryYoungNearest.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `Tube.nearest` `residue_le`
+* [SurgeryYoungOrbit](MandelbrotArea/SurgeryYoungOrbit.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `actual.eq_1` `firstSum.eq_1` `increment` `poly.eq_1` `secondSum.eq_1` `thirdSum.eq_1`
+* [SurgeryYoungPartition](MandelbrotArea/SurgeryYoungPartition.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `Budget.potential` `initial_total` `more_total`
+* [SurgeryYoungPhase](MandelbrotArea/SurgeryYoungPhase.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `Tube.move` `Tube.track` `lift` `offset_bound`
+* [SurgeryYoungPoly](MandelbrotArea/SurgeryYoungPoly.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `poly_lip` `poly_size` `step`
+* [SurgeryYoungPower](MandelbrotArea/SurgeryYoungPower.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `power_pace`
+* [SurgeryYoungScale](MandelbrotArea/SurgeryYoungScale.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `Changes.field` `Changes.forcing` `Changes.linear` `scaled.eq_1`
+* [SurgeryYoungSew](MandelbrotArea/SurgeryYoungSew.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `Local.eq_1` `rest.eq_1` `sew`
+* [SurgeryYoungSmall](MandelbrotArea/SurgeryYoungSmall.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `single` `small`
+* [SurgeryYoungTail](MandelbrotArea/SurgeryYoungTail.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `Tube.slope` `successor`
+* [SurgeryYoungTarget](MandelbrotArea/SurgeryYoungTarget.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `Target.exit` `Target.radius` `Target.terminal` `Target.unit_pos` `Target.window` `target`
+* [SurgeryYoungTerminal](MandelbrotArea/SurgeryYoungTerminal.lean) **`MandelbrotArea.Periods.Surgery.Young.Tube.`** `capped` `error` `final_bound`
+* [SurgeryYoungTest](MandelbrotArea/SurgeryYoungTest.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `test` `variation_coverage`
+* [SurgeryYoungTrigger](MandelbrotArea/SurgeryYoungTrigger.lean) **`MandelbrotArea.Periods.Surgery.Young.Tube.`** `root` `window`
+* [SurgeryYoungTube](MandelbrotArea/SurgeryYoungTube.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `Tube.perturbed` `Tube.pos` `Tube.thickness` `Tube.thin` `Tube.tracks` `tube`
+* [SurgeryYoungUniform](MandelbrotArea/SurgeryYoungUniform.lean) **`MandelbrotArea.Periods.Surgery.Young.`** `uniform`
 * [SurgeryYoungerAvoid](MandelbrotArea/SurgeryYoungerAvoid.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `Window.avoid` `Window.tube` `scale.eq_1` `scale_one`
 * [SurgeryYoungerContact](MandelbrotArea/SurgeryYoungerContact.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `contact`
 * [SurgeryYoungerCount](MandelbrotArea/SurgeryYoungerCount.lean) **`MandelbrotArea.Periods.Surgery.Younger.`** `count`

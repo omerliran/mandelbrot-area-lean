@@ -5449,6 +5449,91 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## A partition test on one orbit
+
+Fix an infinitely renormalizable parameter $c$. Write $f_a(w)=w^2+a$,
+$P_i(a)=f_a^i(a)$ and $D_i(a)=(f_a^i)'(a)$, where the prime on
+$f_a^i$ differentiates in the dynamical variable. Evaluate at $c$
+unless indicated. The [three primitives](MandelbrotArea/SurgeryYoungOrbit.lean)
+satisfy the following [spatial and mixed identities](MandelbrotArea/SurgeryYoungJets.lean)
+and [parameter identity](MandelbrotArea/SurgeryYoungCurvature.lean).
+$$
+ \begin{aligned}
+ X_i &= \sum_{l<i}D_l^2/D_{l+1}=(f_c^i)''(c)/(2D_i),\\
+ Y_i &= \sum_{l<i}2D_l P'_l/D_{l+1}=D'_i(c)/D_i,\\
+ Z_i &= \sum_{l<i}(P'_l)^2/D_{l+1}=P_i''(c)/(2D_i).
+ \end{aligned}
+$$
+
+### Which times and scales are available
+
+There is an absolute $B\ge1$ giving arbitrarily large
+[low times](MandelbrotArea/CubicRecord.lean) $n+1$, meaning
+$|D_{n+1}|\le B|D_i|$ for all $i\le n+1$.
+Write $d_n$ for the distance to the nearest center of period at
+most $n+1$. At each low time take
+$$
+ 0<R\le |P_n|/|D_n|,\qquad L=\min(2d_n,4|P_n|/|P'_n|),
+$$
+using $L=2d_n$ when $P'_n=0$. These scales are
+[always available](MandelbrotArea/SurgeryYoungTarget.lean).
+The more general target in that file allows a bound on one derivative
+ratio in place of the entire low-time condition.
+
+### What remains to be bounded
+
+For an interval $[i,j]\subseteq[0,n]$ use $\Delta X=X_j-X_i$ and set
+$$
+ J(i,j)=2R|\Delta X|+L|\Delta Y|,\qquad
+ Q(i,j)=L^2|\Delta Z|/R.
+$$
+Use $V_p(J)=\sup\sum_l J(i_l,i_{l+1})^p$ over all nondecreasing
+[partitions](MandelbrotArea/SurgeryYoungPartition.lean) in this interval of
+times $0,\ldots,n$. Fix $0<p<2$ and $A\ge0$.
+There is $\varepsilon>0$ depending only on $p,A,B$ such that
+[coverage follows](MandelbrotArea/SurgeryYoungEndpoint.lean)
+if arbitrarily late low times admit scales as above satisfying
+$$
+ V_p(J), V_p(Q)\le A,\qquad
+ \max_{i\le n}\frac{L^2|P_i''(c)|}{R|D_i|}\le\varepsilon .
+$$
+Both variations may stay bounded away from zero.
+The proof [interpolates](MandelbrotArea/SurgeryYoungInterpolation.lean)
+to a slightly larger exponent still below two. The alternative
+[direct test](MandelbrotArea/SurgeryYoungTest.lean) uses
+$V_p(J)\le A$ and small $V_p(Q)$.
+There is no shielding hypothesis. Verifying one of these tests
+often enough for every such $c$ remains open.
+
+### Why signed interval sums suffice
+
+Take $|a-c|\le L$, $t=a-c$ and a starting point $w$. Put
+$$
+ U_i=\frac{f_a^i(w)-P_i-tP'_i}{R D_i},\qquad
+ H_i(z)=R X_i z^2+t Y_i z+t^2 Z_i/R .
+$$
+Then [exactly](MandelbrotArea/SurgeryYoungMotion.lean)
+$U_{i+1}=U_i+H_{i+1}(U_i)-H_i(U_i)$.
+A [common increasing function](MandelbrotArea/SurgeryYoungPower.lean)
+of time controls the interval increments by its $1/p$ power.
+[Split](MandelbrotArea/SurgeryYoungClock.lean) an interval around
+the step crossing its midpoint in this time scale. The two outer pieces
+contribute a factor $2(1/2)^{2/p}<1$ in the
+[quadratic remainder estimate](MandelbrotArea/SurgeryYoungSew.lean).
+Iteration gives [uniform control](MandelbrotArea/SurgeryYoungUniform.lean)
+independent of $n$.
+
+In particular $|U_i|\le\rho\le1/8$ for $w=a$.
+[Sufficiently small perturbations at any intermediate time](MandelbrotArea/SurgeryYoungTube.lean)
+stay bounded by one. Cauchy's estimate in the phase variable
+[controls all actual derivative tails](MandelbrotArea/SurgeryYoungTerminal.lean).
+At the velocity scale a [critical root](MandelbrotArea/SurgeryYoungTrigger.lean)
+is forced in the half disk. Otherwise use the
+[nearest center](MandelbrotArea/SurgeryYoungNearest.lean), of period $m$,
+and the tail starting at $(n+1)\bmod m$. The resulting
+[coverage theorem](MandelbrotArea/SurgeryYoungCoverage.lean) also gives
+a necessary obstruction on arbitrarily late low times if coverage fails.
+
 ## A coverage test from approximate orbits on a circle
 
 Write $P_i(c)=f_c^i(c)$, $f_c(z)=z^2+c$. Fix $B\ge1$.

@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[A partition test on one orbit](Surgery.md#a-partition-test-on-one-orbit). Three signed sums are ratios of second derivatives. Lean supplies the terminal conditions at arbitrarily late times. Bounded variation of order below two and small normalized curvature would suffice for coverage.
+
 [A coverage test from approximate orbits on a circle](Surgery.md#a-coverage-test-from-approximate-orbits-on-a-circle). Lean controls orbit errors and derivative products using a signed sum, a square sum and the one-step errors. A single real projection forces a center, allowing shorter periods and requiring no shielding or center distance.
 
 [A distribution on the failed interval](Surgery.md#a-distribution-on-the-failed-interval). Failure forces a large relative derivative or consecutive blocks with ordered earlier visits. The number of visits enters cubically in the bound on each block.

@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [A partition test on one orbit](Surgery.md#a-partition-test-on-one-orbit). Three signed sums are ratios of second derivatives. Lean supplies the terminal conditions at arbitrarily late times. Bounded variation of order below two and small normalized curvature would suffice for coverage.
 * [A coverage test from approximate orbits on a circle](Surgery.md#a-coverage-test-from-approximate-orbits-on-a-circle). Lean controls orbit errors and derivative products using a signed sum, a square sum and the one-step errors. A single real projection forces a center, allowing shorter periods and requiring no shielding or center distance.
 * [A distribution on the failed interval](Surgery.md#a-distribution-on-the-failed-interval). Failure forces a large relative derivative or consecutive blocks with ordered earlier visits. The number of visits enters cubically in the bound on each block.
 * [A common starting time for every endpoint](Surgery.md#a-common-starting-time-for-every-endpoint). A failed return test forces an earlier orbit point near every later endpoint from one fixed start. The disk enlargement for short intervals is now linear, with time and reciprocal weight controlled together.

@@ -12,6 +12,33 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryYoungControl
+import MandelbrotArea.SurgeryYoungLocal
+import MandelbrotArea.SurgeryYoungSew
+import MandelbrotArea.SurgeryYoungSmall
+import MandelbrotArea.SurgeryYoungMajor
+import MandelbrotArea.SurgeryYoungGlobal
+import MandelbrotArea.SurgeryYoungUniform
+import MandelbrotArea.SurgeryYoungPoly
+import MandelbrotArea.SurgeryYoungScale
+import MandelbrotArea.SurgeryYoungOrbit
+import MandelbrotArea.SurgeryYoungMotion
+import MandelbrotArea.SurgeryYoungTube
+import MandelbrotArea.SurgeryYoungPhase
+import MandelbrotArea.SurgeryYoungTail
+import MandelbrotArea.SurgeryYoungTerminal
+import MandelbrotArea.SurgeryYoungTrigger
+import MandelbrotArea.SurgeryYoungNearest
+import MandelbrotArea.SurgeryYoungTarget
+import MandelbrotArea.SurgeryYoungCoverage
+import MandelbrotArea.SurgeryYoungClock
+import MandelbrotArea.SurgeryYoungPartition
+import MandelbrotArea.SurgeryYoungPower
+import MandelbrotArea.SurgeryYoungTest
+import MandelbrotArea.SurgeryYoungInterpolation
+import MandelbrotArea.SurgeryYoungCurvature
+import MandelbrotArea.SurgeryYoungEndpoint
+import MandelbrotArea.SurgeryYoungJets
 import MandelbrotArea.SurgeryShadowIdentity
 import MandelbrotArea.SurgeryShadowOne
 import MandelbrotArea.SurgeryShadowBound
@@ -1459,6 +1486,63 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.Young.identity
+#check Periods.Surgery.Young.finish
+#check Periods.Surgery.Young.compare
+#check Periods.Surgery.Young.assemble
+#check Periods.Surgery.Young.sew
+#check Periods.Surgery.Young.small
+#check Periods.Surgery.Young.single
+#check Periods.Surgery.Young.gain_ge
+#check Periods.Surgery.Young.factor
+#check Periods.Surgery.Young.reduce
+#check Periods.Surgery.Young.chain
+#check Periods.Surgery.Young.uniform
+#check Periods.Surgery.Young.poly_size
+#check Periods.Surgery.Young.poly_lip
+#check Periods.Surgery.Young.step
+#check Periods.Surgery.Young.Changes.field
+#check Periods.Surgery.Young.increment
+#check Periods.Surgery.Young.recenter
+#check Periods.Surgery.Young.motion
+#check Periods.Surgery.Young.start
+#check Periods.Surgery.Young.tube
+#check Periods.Surgery.Young.lift
+#check Periods.Surgery.Young.offset_bound
+#check Periods.Surgery.Young.Tube.track
+#check Periods.Surgery.Young.Tube.move
+#check Periods.Surgery.Young.Tube.slope
+#check Periods.Surgery.Young.successor
+#check Periods.Surgery.Young.Tube.error
+#check Periods.Surgery.Young.Tube.final_bound
+#check Periods.Surgery.Young.Tube.capped
+#check Periods.Surgery.Young.Tube.root
+#check Periods.Surgery.Young.Tube.window
+#check Periods.Surgery.Young.residue_le
+#check Periods.Surgery.Young.Tube.nearest
+#check Periods.Surgery.Young.target
+#check Periods.Surgery.Young.Target.window
+#check Periods.Surgery.Young.coverage
+#check Periods.Surgery.Young.universal
+#check Periods.Surgery.Young.bisect
+#check Periods.Surgery.Young.pace_gauge
+#check Periods.Surgery.Young.pace_exponent
+#check Periods.Surgery.Young.initial_total
+#check Periods.Surgery.Young.more_total
+#check Periods.Surgery.Young.Budget.potential
+#check Periods.Surgery.Young.power_pace
+#check Periods.Surgery.Young.test
+#check Periods.Surgery.Young.variation_coverage
+#check Periods.Surgery.Young.Variation.raise
+#check Periods.Surgery.Young.Variation.increment
+#check Periods.Surgery.Young.Variation.largeExponent
+#check Periods.Surgery.Young.curvature
+#check Periods.Surgery.Young.prefix_bound
+#check Periods.Surgery.Young.extra_small
+#check Periods.Surgery.Young.Variation.weaken
+#check Periods.Surgery.Young.endpoint
+#check Periods.Surgery.Young.spatial
+#check Periods.Surgery.Young.mixed
 #check Periods.Surgery.Shadow.straight_step
 #check Periods.Surgery.Shadow.bottom
 #check Periods.Surgery.Shadow.enter
@@ -6539,6 +6623,63 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.Young.identity
+#print axioms Periods.Surgery.Young.finish
+#print axioms Periods.Surgery.Young.compare
+#print axioms Periods.Surgery.Young.assemble
+#print axioms Periods.Surgery.Young.sew
+#print axioms Periods.Surgery.Young.small
+#print axioms Periods.Surgery.Young.single
+#print axioms Periods.Surgery.Young.gain_ge
+#print axioms Periods.Surgery.Young.factor
+#print axioms Periods.Surgery.Young.reduce
+#print axioms Periods.Surgery.Young.chain
+#print axioms Periods.Surgery.Young.uniform
+#print axioms Periods.Surgery.Young.poly_size
+#print axioms Periods.Surgery.Young.poly_lip
+#print axioms Periods.Surgery.Young.step
+#print axioms Periods.Surgery.Young.Changes.field
+#print axioms Periods.Surgery.Young.increment
+#print axioms Periods.Surgery.Young.recenter
+#print axioms Periods.Surgery.Young.motion
+#print axioms Periods.Surgery.Young.start
+#print axioms Periods.Surgery.Young.tube
+#print axioms Periods.Surgery.Young.lift
+#print axioms Periods.Surgery.Young.offset_bound
+#print axioms Periods.Surgery.Young.Tube.track
+#print axioms Periods.Surgery.Young.Tube.move
+#print axioms Periods.Surgery.Young.Tube.slope
+#print axioms Periods.Surgery.Young.successor
+#print axioms Periods.Surgery.Young.Tube.error
+#print axioms Periods.Surgery.Young.Tube.final_bound
+#print axioms Periods.Surgery.Young.Tube.capped
+#print axioms Periods.Surgery.Young.Tube.root
+#print axioms Periods.Surgery.Young.Tube.window
+#print axioms Periods.Surgery.Young.residue_le
+#print axioms Periods.Surgery.Young.Tube.nearest
+#print axioms Periods.Surgery.Young.target
+#print axioms Periods.Surgery.Young.Target.window
+#print axioms Periods.Surgery.Young.coverage
+#print axioms Periods.Surgery.Young.universal
+#print axioms Periods.Surgery.Young.bisect
+#print axioms Periods.Surgery.Young.pace_gauge
+#print axioms Periods.Surgery.Young.pace_exponent
+#print axioms Periods.Surgery.Young.initial_total
+#print axioms Periods.Surgery.Young.more_total
+#print axioms Periods.Surgery.Young.Budget.potential
+#print axioms Periods.Surgery.Young.power_pace
+#print axioms Periods.Surgery.Young.test
+#print axioms Periods.Surgery.Young.variation_coverage
+#print axioms Periods.Surgery.Young.Variation.raise
+#print axioms Periods.Surgery.Young.Variation.increment
+#print axioms Periods.Surgery.Young.Variation.largeExponent
+#print axioms Periods.Surgery.Young.curvature
+#print axioms Periods.Surgery.Young.prefix_bound
+#print axioms Periods.Surgery.Young.extra_small
+#print axioms Periods.Surgery.Young.Variation.weaken
+#print axioms Periods.Surgery.Young.endpoint
+#print axioms Periods.Surgery.Young.spatial
+#print axioms Periods.Surgery.Young.mixed
 #print axioms Periods.Surgery.Shadow.straight_step
 #print axioms Periods.Surgery.Shadow.bottom
 #print axioms Periods.Surgery.Shadow.enter
