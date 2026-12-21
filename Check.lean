@@ -12,6 +12,27 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumPackedBase
+import MandelbrotArea.RadialSumPackedIntegral
+import MandelbrotArea.RadialSumPackedLinear
+import MandelbrotArea.RadialSumPackedRecover
+import MandelbrotArea.RadialSumPackedBasis
+import MandelbrotArea.RadialSumPackedDiagonal
+import MandelbrotArea.RadialSumPackedForms
+import MandelbrotArea.RadialSumPackedDivisors
+import MandelbrotArea.RadialSumPackedAngles
+import MandelbrotArea.RadialSumPackedRadial
+import MandelbrotArea.RadialSumPackedBinomial
+import MandelbrotArea.RadialSumPackedMatrix
+import MandelbrotArea.RadialSumPackedSolution
+import MandelbrotArea.RadialSumPackedPolynomial
+import MandelbrotArea.RadialSumPackedInterchange
+import MandelbrotArea.RadialSumPackedGenuine
+import MandelbrotArea.RadialSumPackedInherited
+import MandelbrotArea.RadialSumPackedSigned
+import MandelbrotArea.RadialSumPackedAffine
+import MandelbrotArea.RadialSumPackedStart
+import MandelbrotArea.RadialSumPackedFirst
 import MandelbrotArea.RadialSumPackingFoldChord
 import MandelbrotArea.RadialSumPackingFoldRadius
 import MandelbrotArea.RadialSumPackingFoldInsert
@@ -1134,6 +1155,112 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.continuous_insert
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.closed
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.compose
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.nn
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.mass_nn
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.majorize
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.estimate
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.control
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.bounded
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.converges
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.across
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.identity
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.local_integrable
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.row
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.layer_add
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.layer_mul
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.layer_congr
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.add
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.mul
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.density_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.density_integral
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.density_layer
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.recover
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.value
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.continuous_basis
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.rotates
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.off_diagonal
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.diagonal
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.integral_basis
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.entry_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.entry_equation
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_real
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_nat
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_zero
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_one
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_algebraic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_add
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_sub
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_mul
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_div
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_pow
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_origin
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_divisorial
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_frequency
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.divisorial_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.cosines
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.characters
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.angular_le
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.angular
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.next_weight
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_radial
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.radial_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.scalar_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.factorized
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.expand_basis
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.expand_average
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.matrix_named
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.matrix_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.diagonal_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.triangular
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.nonsingular
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.solve
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.drop
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.finite_moment
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.scale_four_thirds
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.four_thirds_named
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.solved
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.eq_on
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.kernel_formula
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_conjugate
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.kernel_named
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.polynomial
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.subtract
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.remainder_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.interchange
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.modes_at
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.modes_alg
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.term_named
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.continuous_density
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.push
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.actual
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.turn_alg
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_discount
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_block
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.incoming_named
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.inherited_series
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.delta_named
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.delta_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.unweighted
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.affine
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.main_value
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.second_value
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.second_inherited
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.start_named
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.start_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.tail_at
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.tail_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.full
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.frequency_zero
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.frequency_one
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.constant_entry
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.linear_entry
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.other_entry
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.square_entry
 #check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.principal_chord
 #check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.chord
 #check Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.radius_pos
@@ -5258,6 +5385,112 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.continuous_insert
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.closed
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.compose
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.nn
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.mass_nn
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.majorize
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.estimate
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.control
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.bounded
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.converges
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.across
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.identity
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.local_integrable
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.row
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.layer_add
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.layer_mul
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.layer_congr
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.add
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.mul
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.density_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.density_integral
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.density_layer
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.recover
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.value
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.continuous_basis
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.rotates
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.off_diagonal
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.diagonal
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.integral_basis
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.entry_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.entry_equation
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_real
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_nat
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_zero
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_one
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_algebraic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_add
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_sub
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_mul
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_div
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_pow
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_origin
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_divisorial
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_frequency
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.divisorial_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.cosines
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.characters
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.angular_le
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.angular
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.next_weight
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_radial
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.radial_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.scalar_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.factorized
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.expand_basis
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.expand_average
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.matrix_named
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.matrix_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.diagonal_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.triangular
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.nonsingular
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.solve
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.drop
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.finite_moment
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.scale_four_thirds
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.four_thirds_named
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.solved
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.eq_on
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.kernel_formula
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_conjugate
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.kernel_named
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.polynomial
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.subtract
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.remainder_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.interchange
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.modes_at
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.modes_alg
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.term_named
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.continuous_density
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.push
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.actual
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.turn_alg
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_discount
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.named_block
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.incoming_named
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.inherited_series
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.delta_named
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.delta_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.unweighted
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.affine
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.main_value
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.second_value
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.second_inherited
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.start_named
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.start_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.tail_at
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.tail_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.full
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.frequency_zero
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.frequency_one
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.constant_entry
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.linear_entry
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.other_entry
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.Average.square_entry
 #print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.principal_chord
 #print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.chord
 #print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.radius_pos

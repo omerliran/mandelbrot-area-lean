@@ -18,6 +18,96 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Finite evaluation of every mixed moment
+
+The [interior disk model](#interior-disks-at-every-attachment) can be
+summed through **every depth and any prescribed polynomial degree**.
+Here is one exact decomposition of the requested unweighted sum.
+Use $s=4/3$, $m_p=\zeta(p-1)/\zeta(p)-1$, $b_p=1/\zeta(p)-1$ and set
+$$
+\begin{aligned}
+ X&=\frac{\pi}{1-m_4},\\
+ Y&=\frac{(b_4-s b_6)X}{1-s b_6},\\
+ Z&=\frac{\pi/2+(m_4-2s m_6+s^2m_8)X+2(s m_6-s^2m_8)Y}{1-s^2m_8}.
+\end{aligned}
+$$
+Then
+$$
+ \boxed{\displaystyle
+ -\tfrac12\sum_{|w|=1}R(w)=|H|=
+ \frac{155X-298Y+143Z}{576}+\sum_{p(V)\ge3} C_s(V).}
+$$
+The [finite part](MandelbrotArea/RadialSumPackedStart.lean) uses
+the two actual charts of periods one and two, including the change
+from the model's first period-doubling to the actual period-two disk.
+The [four matrix entries](MandelbrotArea/RadialSumPackedFirst.lean)
+are $K_{00}=X$, $K_{01}=K_{10}=Y$, $K_{11}=Z$.
+Here $H$ is the attracting locus. The real correction sums absolutely.
+It has **no known finite evaluation here**. The finite contribution alone does not give the full area.
+
+### One average for all charts
+
+For a nontrivial root of unity $w$ of order $q$, let
+$r_w=s/q^2$ and $\psi_w(z)=w(1-r_w+r_wz)$.
+On continuous functions of the closed unit disk use the functional
+$$
+ L_s h=\int_{\mathbb D} h\,dA+\sum_w q^{-4} L_s(h\circ\psi_w).
+$$
+Define it by iterating the right side, starting with the integral.
+The [generation bound](MandelbrotArea/RadialSumPackedBase.lean)
+is $\pi m_4^n \sup|h|$ and $m_4<1$. Thus the series converges,
+[is linear](MandelbrotArea/RadialSumPackedLinear.lean), and satisfies
+[the equation](MandelbrotArea/RadialSumPackedIntegral.lean).
+The model's full area for $f$ is
+[$P_s(f)=L_s(|f'|^2)$](MandelbrotArea/RadialSumPackedRecover.lean).
+Put $K_{ij}=L_s(z^i\bar z^j)$.
+
+### A finite recurrence
+
+For $p\ge3$ and $n\ge0$ write
+$$
+ F(p,n)=\begin{cases}
+ m_p,&n=0,\\
+ \left(\sum_{d\mid n}d^{1-p}\right)/\zeta(p)-1,&n>0.
+ \end{cases}
+$$
+By [filtering each turn by exact order](MandelbrotArea/RadialSumPackedAngles.lean),
+$\sum_w q^{-p}w^i\bar w^j=F(p,|i-j|)$. Set
+$A_0(p,n)=F(p,n)$ and
+$A_{h+1}(p,n)=A_h(p,n)-sA_h(p+2,n)$.
+For $0\le a\le i$ and $0\le b\le j$ put
+$$
+ T_{ij,ab}=\binom ia\binom jb s^{a+b}
+ A_{i+j-a-b}(4+2a+2b,|i-j|).
+$$
+[Expanding the translated monomials](MandelbrotArea/RadialSumPackedBinomial.lean)
+gives the [triangular system](MandelbrotArea/RadialSumPackedMatrix.lean)
+$$
+ K_{ij}=\mathbf1_{i=j}\frac{\pi}{i+1}
+         +\sum_{a,b}T_{ij,ab}K_{ab}.
+$$
+The diagonal multiplier has modulus at most $m_4<1$.
+Move this one term to the left. Every other term has smaller total degree.
+[Lean constructs a valid finite expression](MandelbrotArea/RadialSumPackedSolution.lean)
+in the swarm grammar for each entry, and hence for
+[each polynomial derivative with algebraic coefficients](MandelbrotArea/RadialSumPackedPolynomial.lean).
+
+### The terms for actual components
+
+For $g'_V(z)=\sum_i a_i z^i$, the
+[full series](MandelbrotArea/RadialSumPackedGenuine.lean) is
+$$
+ P_s(g_V)=\sum_{i,j}a_i\bar a_j K_{ij}.
+$$
+At an attachment to $U$ with $g'_U(z)=\sum_i c_i z^i$, subtract
+$\sum_{i,j} c_i\bar c_j q^{-4} L_s(\psi_w^i\bar\psi_w^j)$.
+Each of these individual terms also has a [finite expression](MandelbrotArea/RadialSumPackedInherited.lean)
+by expanding $\psi_w$. The [resulting signed sum](MandelbrotArea/RadialSumPackedSigned.lean)
+is $C_s(V)$. The analytic collar of each fixed chart suffices
+for absolute convergence in the two orders $i,j$ there.
+The outer component sum converges absolutely after this evaluation.
+No unrestricted exchange of all three indices is asserted.
+
 ## Interior disks at every attachment
 
 Let $g_U$ be the inverse multiplier of an attracting component $U$.

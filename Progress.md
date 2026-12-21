@@ -22,6 +22,8 @@ two independent ways to recover the exact sum.
 
 [Weak visits on larger parameter disks](Surgery.md#weak-visits-on-larger-parameter-disks). If coverage fails, only boundedly many visits at a shielded scale can move appreciably on the tested parameter disks. Each moving visit forces every nearby orbit position to move at the same parameter. This gives a coverage test using one moving visit with many earlier neighbors.
 
+[Finite evaluation of every mixed moment](RadialSum.md#finite-evaluation-of-every-mixed-moment). Lean solves the triangular moment recurrence in the allowed grammar. This gives a finite model sum for polynomial derivatives of any degree and explicit signed series for genuine charts.
+
 [Interior disks at every attachment](RadialSum.md#interior-disks-at-every-attachment). The model matches each contact in value and derivative. Disjoint disks give a geometric bound for the full area over all generations and an absolutely convergent correction over all components.
 
 [Taylor errors at satellite contacts](RadialSum.md#taylor-errors-at-satellite-contacts). For every parent, Lean proves that the squared errors in the Taylor approximations at the contact point sum over all cutoffs and all direct children. The proof bounds these errors using a derivative at one boundary point.
