@@ -5449,6 +5449,82 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## A coverage test from square sums without shielding
+
+For any $c$ satisfying `InfiniteReturns`, write $P_i=f_c^i(c)$,
+$D_i=(f_c^i)'(c)$, $\sigma_i=\sum_{j\le i}D_j^{-1}$,
+$W_n=\sum_{j\le n}|D_j|^{-1}$, $V_i=P'_i(c)/P_i$ and
+$Q_i=P_i''(c)/D_i$. Define
+$$
+ b_i=\sum_{j<i}D_j/P_j,\quad A_n=\sum_{j\le n}|D_j/P_j|^2,
+ \qquad H_n=\sum_{j<n}|V_j|^2.
+$$
+Write $d_n$ for the distance to centers of period at most $n+1$.
+
+### The test
+
+Fix $M,T\ge1$. There are $\theta,D>0$ such that for **any**
+$R>0$, $L\ge0$ and $n$, assume
+$$
+ LW_n\le MR,\quad R\max_{i\le n}|b_i|\le M,\quad R^2 A_n\le M^2,
+ \qquad L^2 H_n\le\theta,\quad L^2\max_{i\le n}|Q_i|\le\theta R.
+$$
+If $|D_{n+1}|\le T$ or $|P_n|^2\le TR$, then
+$$
+ 4\le L|V_n|\quad\text{or}\quad 8d_n<L
+$$
+gives [a component of exact period $n+1$ with score at most $D$](MandelbrotArea/RimReturnPlaneRiccatiComponent.lean).
+Unbounded such times imply coverage. This test requires neither
+a shield nor a bound on $L\sum_{i<n}|V_i|$. It introduces explicit
+conditions on the spatial derivatives and the inverse derivatives.
+
+### What can be said at every time
+
+Put $R=d_n W_n$. For every $M\ge 1$ there is $\eta>0$ such that
+[at every $n$](MandelbrotArea/RimReturnPlaneRiccatiLower.lean),
+if $R\max_{i\le n}|b_i|\le M$ and $R^2 A_n\le M^2$, then
+$$
+ d_n^2 H_{n+1}>\eta\quad\text{or}\quad
+ d_n\max_{i\le n}|Q_i|>\eta W_n.
+$$
+This includes $V_n$ and has no restriction on $D_{n+1}$ or $P_n$.
+If coverage fails, at all sufficiently large $n$ with the size
+condition of the test, [$H_n$ suffices](MandelbrotArea/RimReturnPlaneRiccatiDistance.lean)
+with a constant depending also on $T$.
+
+### A discrete Riccati equation
+
+Put $t=a-c$, $X_i=t\sigma_i/R$, $G_i=R D_i/(2P_i)$ and
+$Z_i=(f_a^i(a)-P_i)/(R D_i)$. Then [exactly](MandelbrotArea/RimReturnPlaneRiccatiOrbit.lean)
+$$
+ Z_0=X_0,\qquad Z_{i+1}=Z_i+G_i Z_i^2+(X_{i+1}-X_i).
+$$
+Two partial sums are $B_i=\sum_{j<i}G_j=Rb_i/2$ and
+$F_i=\sum_{j<i}G_jX_j^2=t^2Q_i/(2R)$. For small $\rho>0$ use the
+[regularized quantity](MandelbrotArea/RimReturnPlaneRiccatiWeight.lean)
+$$
+ p_i=\frac{F_i\overline{X_i}+\rho^2 B_i X_i}{\rho^2+|X_i|^2}.
+$$
+It satisfies $p_i+G_i X_i=p_{i+1}$ if $X_{i+1}=X_i$. Otherwise
+the error is [controlled by the input change](MandelbrotArea/RimReturnPlaneRiccatiChange.lean).
+The [two auxiliary variables](MandelbrotArea/RimReturnPlaneRiccatiAlgebra.lean)
+satisfy $Z_i(1+w_i-B_i u_i-p_i)=X_i+u_i$.
+Assume $|X_i|,|B_i|\le K$, $|F_i|\le K\rho^2$ and
+$\sum_{i<n}(|X_{i+1}-X_i|+|G_i|^2)\le K$, with $K\ge1$.
+If $\sum_{i<n}|G_iX_i|^2\le\rho$, the
+[iteration](MandelbrotArea/RimReturnPlaneRiccatiIteration.lean)
+bounds $\rho+|u_i|+|w_i|$ by
+$(1+100K^2)\exp(100K^3)\rho$ for sufficiently small $\rho$.
+Thus [the error $|Z_i-X_i|$ is uniformly small](MandelbrotArea/RimReturnPlaneRiccatiUniform.lean)
+regardless of the number of steps.
+
+[Summation by parts](MandelbrotArea/RimReturnPlaneRiccatiShift.lean)
+handles a constant shift of $X$ for a nearby initial point. This
+gives [linearization on a disk](MandelbrotArea/RimReturnPlaneRiccatiApproximation.lean)
+and the [derivative control](MandelbrotArea/RimReturnPlaneRiccatiDisk.lean)
+needed for the test. There is no proof yet that every infinitely
+renormalizable parameter passes it.
+
 ## Coverage using cancellation in the quadratic term
 
 Use the [shield and orbit notation](#coverage-from-a-single-jump-in-velocity)

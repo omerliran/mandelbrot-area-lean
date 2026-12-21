@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[A coverage test from square sums without shielding](Surgery.md#a-coverage-test-from-square-sums-without-shielding). The discrete Riccati equation gives a component criterion without a shield or a bound on the total absolute velocity. Spatial and parameter derivative conditions remain.
+
 [Coverage using cancellation in the quadratic term](Surgery.md#coverage-using-cancellation-in-the-quadratic-term). A signed quadratic sum replaces smallness of two absolute moments by boundedness. Failure near a center forces a large second derivative in the prefix.
 
 [Coverage from a single jump in velocity](Surgery.md#coverage-from-a-single-jump-in-velocity). A large final response compared with two sums on the strict prefix gives a center of the exact period and two bounds on its score.
