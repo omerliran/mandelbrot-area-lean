@@ -54,6 +54,8 @@ two independent ways to recover the exact sum.
 
 [Uniform mass near moving targets](AtOne.md#uniform-mass-near-moving-targets). Both derivative contributions to the finite pullback measure have exponentially summable tube bounds uniform in every measurable target over the exterior. The proof uses an unvisited annulus and the improved first entrance estimate.
 
+[Expanding returns have bounded visit counts](Cubic.md#expanding-returns-have-bounded-visit-counts). A strong visit returning with a fixed expansion gain admits only boundedly many nearby visits through the entire shielded time. Under failure of coverage both parameter rates vanish in the second visit's units.
+
 [The logarithmic derivatives at both visits](Cubic.md#the-logarithmic-derivatives-at-both-visits). If coverage fails, both rates at a close pair tend to zero in units of the second center distance under a local count bound. One strong interior visit suffices without a count, return speed or moment hypothesis.
 
 [From return speed to inverse disks](Cubic.md#from-return-speed-to-inverse-disks). Polynomially fast returns with bounded exit derivative supply shielding and a power bound on all earlier inverse derivatives along a common sequence. A close pair then restricts parameter derivatives at every later visit of comparable size if coverage fails.

@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,518 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,563 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,544 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,577 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -375,6 +375,20 @@ These 35,518 theorem names come from the Lean environment used by [Audit.lean](A
 * [CubicProducts](MandelbrotArea/CubicProducts.lean) **`MandelbrotArea.Three.ProductSeries.`** `cell.eq_1` `cell_summable` `cell_support` `pair.eq_1` `pair_summable` `pair_total` `row`
 * [CubicQuotient](MandelbrotArea/CubicQuotient.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `Alone.quotient_bound` `atPeriod.eq_1` `atPeriod_zero` `quotient.eq_1` `quotient_center` `quotient_modulus`
 * [CubicRecord](MandelbrotArea/CubicRecord.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `Low.bounded` `Room.inside` `Room.lower` `frequent_low`
+* [CubicRepelAnchor](MandelbrotArea/CubicRepelAnchor.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `anchor`
+* [CubicRepelAvoid](MandelbrotArea/CubicRepelAvoid.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `avoids` `expanding`
+* [CubicRepelControl](MandelbrotArea/CubicRepelControl.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `control` `shift`
+* [CubicRepelCount](MandelbrotArea/CubicRepelCount.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `count` `rates`
+* [CubicRepelExclusion](MandelbrotArea/CubicRepelExclusion.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `exclusion`
+* [CubicRepelFixed](MandelbrotArea/CubicRepelFixed.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `fixed`
+* [CubicRepelImage](MandelbrotArea/CubicRepelImage.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `image`
+* [CubicRepelIsolated](MandelbrotArea/CubicRepelIsolated.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `Isolated.avoids` `Isolated.expansion` `Isolated.fixed` `Isolated.lower` `Isolated.single` `Isolated.upper` `label_gain`
+* [CubicRepelPoint](MandelbrotArea/CubicRepelPoint.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `same_point` `tolerance`
+* [CubicRepelPowers](MandelbrotArea/CubicRepelPowers.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `common` `fix_image` `iterate_multiplier`
+* [CubicRepelPrecision](MandelbrotArea/CubicRepelPrecision.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `precision`
+* [CubicRepelSquares](MandelbrotArea/CubicRepelSquares.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `squares`
+* [CubicRepelStretch](MandelbrotArea/CubicRepelStretch.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `derivative_disk`
+* [CubicRepelUniform](MandelbrotArea/CubicRepelUniform.lean) **`MandelbrotArea.Periods.Renorm.Visits.LocalCubic.Repel.`** `strong_visits`
 * [CubicRivals](MandelbrotArea/CubicRivals.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `SeparatedAt.elsewhere` `SeparatedAt.other` `SeparatedAt.shorter` `div_span`
 * [CubicRoot](MandelbrotArea/CubicRoot.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `root_comparison` `scale_cost` `scale_large` `scale_pos` `shorter_price` `spread_one`
 * [CubicRoots](MandelbrotArea/CubicRoots.lean) **`MandelbrotArea.Three.`** `Label.p_bound` `Label.p_ne` `Label.p_relation` `Label.q_bound` `Label.s.eq_1` `Label.s_ne` `Label.small` `Label.x.eq_1` `Label.y.eq_1` `mem_roots` `param.eq_1` `poly_ne` `rootPoly.eq_1` `roots.eq_1` `three_labels` `zeros`

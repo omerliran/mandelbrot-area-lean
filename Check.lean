@@ -12,6 +12,20 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CubicRepelPowers
+import MandelbrotArea.CubicRepelControl
+import MandelbrotArea.CubicRepelIsolated
+import MandelbrotArea.CubicRepelPoint
+import MandelbrotArea.CubicRepelExclusion
+import MandelbrotArea.CubicRepelFixed
+import MandelbrotArea.CubicRepelImage
+import MandelbrotArea.CubicRepelStretch
+import MandelbrotArea.CubicRepelAvoid
+import MandelbrotArea.CubicRepelAnchor
+import MandelbrotArea.CubicRepelSquares
+import MandelbrotArea.CubicRepelPrecision
+import MandelbrotArea.CubicRepelUniform
+import MandelbrotArea.CubicRepelCount
 import MandelbrotArea.CubicShiftComparison
 import MandelbrotArea.CubicShiftLimit
 import MandelbrotArea.CubicShiftDerivative
@@ -1930,6 +1944,26 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Visits.LocalCubic.Repel.iterate_multiplier
+#check Periods.Renorm.Visits.LocalCubic.Repel.common
+#check Periods.Renorm.Visits.LocalCubic.Repel.fix_image
+#check Periods.Renorm.Visits.LocalCubic.Repel.shift
+#check Periods.Renorm.Visits.LocalCubic.Repel.control
+#check Periods.Renorm.Visits.LocalCubic.Repel.label_gain
+#check Periods.Renorm.Visits.LocalCubic.Repel.tolerance
+#check Periods.Renorm.Visits.LocalCubic.Repel.same_point
+#check Periods.Renorm.Visits.LocalCubic.Repel.exclusion
+#check Periods.Renorm.Visits.LocalCubic.Repel.fixed
+#check Periods.Renorm.Visits.LocalCubic.Repel.image
+#check Periods.Renorm.Visits.LocalCubic.Repel.derivative_disk
+#check Periods.Renorm.Visits.LocalCubic.Repel.expanding
+#check Periods.Renorm.Visits.LocalCubic.Repel.avoids
+#check Periods.Renorm.Visits.LocalCubic.Repel.anchor
+#check Periods.Renorm.Visits.LocalCubic.Repel.squares
+#check Periods.Renorm.Visits.LocalCubic.Repel.precision
+#check Periods.Renorm.Visits.LocalCubic.Repel.strong_visits
+#check Periods.Renorm.Visits.LocalCubic.Repel.count
+#check Periods.Renorm.Visits.LocalCubic.Repel.rates
 #check Periods.Renorm.Visits.LocalCubic.Shift.comparison
 #check Periods.Renorm.Visits.LocalCubic.Shift.same_limit
 #check Periods.Renorm.Visits.LocalCubic.Shift.scaled_rate
@@ -8534,6 +8568,26 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.iterate_multiplier
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.common
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.fix_image
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.shift
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.control
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.label_gain
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.tolerance
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.same_point
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.exclusion
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.fixed
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.image
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.derivative_disk
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.expanding
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.avoids
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.anchor
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.squares
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.precision
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.strong_visits
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.count
+#print axioms Periods.Renorm.Visits.LocalCubic.Repel.rates
 #print axioms Periods.Renorm.Visits.LocalCubic.Shift.comparison
 #print axioms Periods.Renorm.Visits.LocalCubic.Shift.same_limit
 #print axioms Periods.Renorm.Visits.LocalCubic.Shift.scaled_rate

@@ -14,6 +14,55 @@ This is uniform in the parameter, including parameters outside $M$.
 For every infinitely renormalizable parameter it holds for **every** $n$.
 For context, see [Levin, Przytycki and Shen on lower Lyapunov exponents](https://arxiv.org/abs/1304.6178).
 
+## Expanding returns have bounded visit counts
+
+Use the [orbit notation below](#the-logarithmic-derivatives-at-both-visits).
+Fix $B,T\ge1$ and $\eta,\varepsilon>0$.
+There are $d,\theta>0$ and an integer $N$ uniform over all
+infinitely renormalizable $c$ and all $B$-shielded times $k$.
+If
+$$
+ i<j\le k,\quad |x_i|,|x_j|\le T,\quad |x_i-x_j|\le d,
+ \quad E_i\ge\eta,\quad E_j\ge(1+\varepsilon)E_i,
+$$
+then [every visit](MandelbrotArea/CubicRepelUniform.lean)
+$l\le k$ with $|x_l-x_i|\le d$ has $E_l>\theta$.
+[There are at most $N$ such visits](MandelbrotArea/CubicRepelCount.lean).
+No margin at the end of the orbit, failure of coverage, or
+smallness of $|P_k|$ is needed for this count.
+
+In particular, if coverage fails for fixed $c$, then
+$d_j|L_i|,d_j|L_j|\to0$ as $|P_k|+|x_j-x_i|\to0$
+under these conditions. This uses the previous two-visit result.
+
+### Why weak visits cannot accumulate
+
+Put $h=j-i$, $r=|P_k|$ and $L=\alpha r$ for a fixed multiple
+below every $|P_a|$ through time $k$. On a disk of radius
+comparable to $r^2$ about $P_{i+1}$, [the image under $f_c^h$](MandelbrotArea/CubicRepelImage.lean)
+is within $O(r^2)$ of $c$. Its derivative at the center has
+modulus $E_j/E_i$. On a smaller uniform disk the return expands
+distances by at least $1+\varepsilon/2$.
+
+Apply the [quarter theorem to $f_c^h-\mathrm{id}$](MandelbrotArea/CubicRepelFixed.lean).
+This gives a unique nearby fixed point $z$. On a whole disk
+about $z$ of radius $\rho L^2$ it is the only such point and
+[no positive iterate through $h$ hits $c$](MandelbrotArea/CubicRepelAnchor.lean).
+
+Suppose there were an arbitrarily weak visit very close to $z$.
+The [balanced short return argument](MandelbrotArea/CubicRepelExclusion.lean)
+then gives a period $q$ with $f_c^q(z)$ close to $z$ and
+$|(f_c^q)'(z)|$ close to one. Commutation fixes $f_c^q(z)$ under
+$f_c^h$, so uniqueness gives $f_c^q(z)=z$. A fixed multiple
+$Mq$ must be at least $h$, since otherwise the disk about $z$
+would reach $c$ within $h$ steps. But the
+[common-period identity](MandelbrotArea/CubicRepelIsolated.lean)
+then gives $1+\varepsilon/2\le |(f_c^h)'(z)|\le |(f_c^q)'(z)|^M$.
+The accuracy of the short return can be chosen after $M$.
+This contradiction excludes weak visits.
+
+This leaves the individual rates at nearly neutral returns open.
+
 ## The logarithmic derivatives at both visits
 
 Let $c$ satisfy `InfiniteReturns`. Set $P_i=f_c^i(c)$,
