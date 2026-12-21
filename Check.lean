@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgerySparseOrbit
+import MandelbrotArea.SurgerySparseVisible
+import MandelbrotArea.SurgerySparseEliminate
+import MandelbrotArea.SurgerySparseLimit
+import MandelbrotArea.SurgerySparseRelative
+import MandelbrotArea.SurgerySparseLocal
+import MandelbrotArea.SurgerySparseDisjoint
+import MandelbrotArea.SurgerySparseResidue
+import MandelbrotArea.SurgerySparseClearance
+import MandelbrotArea.SurgerySparseTiles
 import MandelbrotArea.SurgeryNoAtomCyclic
 import MandelbrotArea.SurgeryNoAtomWindow
 import MandelbrotArea.SurgeryNoAtomLimit
@@ -1769,6 +1779,27 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.RootFloor.Diffuse.Bilateral.move
+#check Periods.Surgery.RootFloor.Diffuse.Bilateral.chain
+#check Periods.Surgery.RootFloor.Diffuse.Bilateral.forward
+#check Periods.Surgery.RootFloor.Diffuse.Bilateral.avoid
+#check Periods.Surgery.RootFloor.Diffuse.Bilateral.live
+#check Periods.Surgery.RootFloor.Diffuse.Bilateral.visible
+#check Periods.Surgery.RootFloor.Diffuse.Bilateral.elim
+#check Periods.Surgery.RootFloor.Diffuse.bounded_paths
+#check Periods.Surgery.RootFloor.Diffuse.relative_bound
+#check Periods.Surgery.RootFloor.Diffuse.relative_step
+#check Periods.Surgery.RootFloor.Diffuse.local_mass
+#check Periods.Surgery.RootFloor.Diffuse.apart.disjoint
+#check Periods.Surgery.RootFloor.Diffuse.collected
+#check Periods.Surgery.RootFloor.Diffuse.collect
+#check Periods.Surgery.RootFloor.Diffuse.sparse
+#check Periods.Surgery.RootFloor.Diffuse.residue
+#check Periods.Surgery.RootFloor.Diffuse.visit_label
+#check Periods.Surgery.RootFloor.Diffuse.actual_label
+#check Periods.Surgery.RootFloor.Diffuse.clearance
+#check Periods.Surgery.RootFloor.Diffuse.tiles
+#check Periods.Surgery.RootFloor.Diffuse.continua
 #check Periods.Surgery.RootFloor.Diffuse.cyclic
 #check Periods.Surgery.RootFloor.Diffuse.window
 #check Periods.Surgery.RootFloor.Diffuse.annihilator
@@ -7933,6 +7964,27 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.RootFloor.Diffuse.Bilateral.move
+#print axioms Periods.Surgery.RootFloor.Diffuse.Bilateral.chain
+#print axioms Periods.Surgery.RootFloor.Diffuse.Bilateral.forward
+#print axioms Periods.Surgery.RootFloor.Diffuse.Bilateral.avoid
+#print axioms Periods.Surgery.RootFloor.Diffuse.Bilateral.live
+#print axioms Periods.Surgery.RootFloor.Diffuse.Bilateral.visible
+#print axioms Periods.Surgery.RootFloor.Diffuse.Bilateral.elim
+#print axioms Periods.Surgery.RootFloor.Diffuse.bounded_paths
+#print axioms Periods.Surgery.RootFloor.Diffuse.relative_bound
+#print axioms Periods.Surgery.RootFloor.Diffuse.relative_step
+#print axioms Periods.Surgery.RootFloor.Diffuse.local_mass
+#print axioms Periods.Surgery.RootFloor.Diffuse.apart.disjoint
+#print axioms Periods.Surgery.RootFloor.Diffuse.collected
+#print axioms Periods.Surgery.RootFloor.Diffuse.collect
+#print axioms Periods.Surgery.RootFloor.Diffuse.sparse
+#print axioms Periods.Surgery.RootFloor.Diffuse.residue
+#print axioms Periods.Surgery.RootFloor.Diffuse.visit_label
+#print axioms Periods.Surgery.RootFloor.Diffuse.actual_label
+#print axioms Periods.Surgery.RootFloor.Diffuse.clearance
+#print axioms Periods.Surgery.RootFloor.Diffuse.tiles
+#print axioms Periods.Surgery.RootFloor.Diffuse.continua
 #print axioms Periods.Surgery.RootFloor.Diffuse.cyclic
 #print axioms Periods.Surgery.RootFloor.Diffuse.window
 #print axioms Periods.Surgery.RootFloor.Diffuse.annihilator

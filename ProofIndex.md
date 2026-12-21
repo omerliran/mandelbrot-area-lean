@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,953 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,402 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,980 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,412 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6984,6 +6984,16 @@ These 34,953 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgerySingleDeepTerminal](MandelbrotArea/SurgerySingleDeepTerminal.lean) **`MandelbrotArea.Periods.Surgery.SingleDeep.Simple.`** `free` `terminal`
 * [SurgerySingleDeepThin](MandelbrotArea/SurgerySingleDeepThin.lean) **`MandelbrotArea.Periods.Surgery.SingleDeep.Thin.`** `shield`
 * [SurgerySlopeWall](MandelbrotArea/SurgerySlopeWall.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `actual` `concentrate` `short`
+* [SurgerySparseClearance](MandelbrotArea/SurgerySparseClearance.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `actual_label` `clearance` `visit_label`
+* [SurgerySparseDisjoint](MandelbrotArea/SurgerySparseDisjoint.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `apart.disjoint` `collect` `collected`
+* [SurgerySparseEliminate](MandelbrotArea/SurgerySparseEliminate.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.Bilateral.`** `elim`
+* [SurgerySparseLimit](MandelbrotArea/SurgerySparseLimit.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `bounded_paths`
+* [SurgerySparseLocal](MandelbrotArea/SurgerySparseLocal.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `local_mass` `relative_step`
+* [SurgerySparseOrbit](MandelbrotArea/SurgerySparseOrbit.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.Bilateral.`** `chain` `factor` `finite` `forward` `inside` `move` `step` `unit`
+* [SurgerySparseRelative](MandelbrotArea/SurgerySparseRelative.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `relative.eq_1` `relative_bound`
+* [SurgerySparseResidue](MandelbrotArea/SurgerySparseResidue.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `residue` `sparse`
+* [SurgerySparseTiles](MandelbrotArea/SurgerySparseTiles.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.`** `continua` `tiles`
+* [SurgerySparseVisible](MandelbrotArea/SurgerySparseVisible.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.Diffuse.Bilateral.`** `avoid` `live` `visible`
 * [SurgerySplit](MandelbrotArea/SurgerySplit.lean) **`MandelbrotArea.Periods.Surgery.Tower.`** `Frame.near` `Frame.of_tracks` `Frame.orbit` `Frame.region` `Frame.slope` `Frame.source` `Gate.product_lower` `drop_prefix` `through`
 * [SurgeryStripBlock](MandelbrotArea/SurgeryStripBlock.lean) **`MandelbrotArea.Periods.Surgery.Strip.Local.`** `own` `raw`
 * [SurgeryStripCount](MandelbrotArea/SurgeryStripCount.lean) **`MandelbrotArea.Periods.Surgery.Strip.`** `local_data` `mass_le` `reduce` `row` `single` `weight.eq_1`

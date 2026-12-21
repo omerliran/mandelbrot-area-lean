@@ -8180,6 +8180,67 @@ uses the period to distinguish the components. The function $\Phi$
 is existential. The results leave open the existence of enough such
 drops for every infinitely renormalizable parameter.
 
+## Sparse times and whole renormalization pieces
+
+Take any infinitely renormalizable $c$ and write $P_i=f_c^i(c)$,
+$D_i=(f_c^i)'(c)$, $w_i=1/|D_i|$ and $W_n=\sum_{i=0}^n w_i$.
+For each $A>0$ there is an $m$ such that
+[at every index](MandelbrotArea/SurgerySparseLocal.lean) $i\ge m$,
+$$
+ \boxed{\qquad \sum_{j=i-m}^{i+m}w_j>A w_i.\qquad}
+$$
+The same $m$ works for all later indices. For any $\varepsilon>0$
+there are $L,N$ such that whenever $n\ge N$ and
+$I\subset\{0,\ldots,n\}$ has successive gaps at least $L$,
+[Lean gives](MandelbrotArea/SurgerySparseResidue.lean)
+$$
+ \sum_{i\in I}w_i\le\varepsilon W_n.
+$$
+This holds simultaneously for all residue classes modulo all $q\ge L$.
+
+### Consequences in the dynamical plane
+
+* For each quadratic-like level of period $q\ge L$ there is a single
+  $r>0$ such that the indices of visits $P_i$ within distance $r$
+  of any **one** tile carry at most $\varepsilon W_n$ for all $n\ge N$.
+  The radius may depend on the level. The proof uses
+  [separation from every other label](MandelbrotArea/SurgerySparseClearance.lean)
+  on the closed critical orbit.
+* Let $K_\infty$ be the intersection of all the renormalization towers.
+  There is a single $r>0$ working for the neighborhoods of **all**
+  connected subsets of $K_\infty$, including its whole components.
+  Choose any one level with $q\ge L$. Every connected subset lies
+  within one label at this level, so
+  [the tile estimate applies](MandelbrotArea/SurgerySparseTiles.lean).
+  Neither conclusion requires shrinking of the little filled Julia sets.
+
+### Proof
+
+If the first inequality fails for every $m$, select $i_m\ge m$
+violating it. Around $i_m$ record $P_{i_m+t}$ and the
+[complex ratios](MandelbrotArea/SurgerySparseRelative.lean)
+$D_{i_m}/D_{i_m+t}$ for $-m\le t\le m$. The sum of their moduli
+is at most $A$. [Take a limit](MandelbrotArea/SurgerySparseLimit.lean)
+on every fixed window to obtain a full orbit $z_t$ in the closed
+critical orbit with coefficients $b_0=1$, $\sum_{t\in\mathbb Z}|b_t|\le A$,
+$b_t=2z_t b_{t+1}$.
+
+If $b_t\ne0$, the [chain rule](MandelbrotArea/SurgerySparseOrbit.lean)
+gives forward summability at $z_t$. In particular $z_t\ne c$
+by divergence of $W_n$. Thus $z_{t-1}\ne0$ and $b_{t-1}\ne0$.
+All coefficients are nonzero, and the Cauchy estimate puts
+[all orbit points in the Julia set](MandelbrotArea/SurgerySparseVisible.lean).
+The postcritical partition rules out repetitions. Now
+[the contradiction](MandelbrotArea/SurgerySparseEliminate.lean)
+follows from [cyclic convolution](#no-concentration-of-reciprocal-derivatives).
+
+Choose $A=4/\varepsilon$ and $L=2m+1$.
+[Disjoint windows](MandelbrotArea/SurgerySparseDisjoint.lean)
+give $\sum_{i\in I} w_i\le W_m+W_{n+m}/A$.
+Use $W_n\to\infty$ and $W_{n+m}/W_n\to1$ to finish.
+A bound on the growth of $m$ with $A$, or an estimate on the
+center distance needed for coverage, does not follow here.
+
 ## No concentration of reciprocal derivatives
 
 Assume `InfiniteReturns c`, put $f(z)=z^2+c$, $P_i=f^i(c)$,

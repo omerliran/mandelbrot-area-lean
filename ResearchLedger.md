@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Sparse times and whole renormalization pieces](Surgery.md#sparse-times-and-whole-renormalization-pieces). In every sufficiently long window about a late index the total reciprocal derivative mass exceeds any prescribed multiple of its central term. Lean deduces uniform small shares for visits far apart in time, for every high-period tile, and for neighborhoods of connected subsets of the common tower.
 * [No concentration of reciprocal derivatives](Surgery.md#no-concentration-of-reciprocal-derivatives). Lean rules out the last two-sided orbit exception for infinitely renormalizable parameters. Every disk of sufficiently small fixed radius captures arbitrarily little of the normalized weight, uniformly in its center at late cutoffs. In particular $W_{n+m}/W_n\to1$ for each fixed $m$.
 * [A power comparison on all sets](AtOne.md#a-power-comparison-on-all-sets). Lean bounds the horizontal measure and the full trace by a power of the vertical measure. Every rational exponent strictly between 0 and $1/257$ works uniformly over $|c|<3$. This also controls the trace above any parameter set in that disk by the same power of its planar area.
 * [Comparing the two finite derivative measures](AtOne.md#comparing-the-two-finite-derivative-measures). At each finite depth beyond the cutoff, Lean bounds the parameter derivative mass by a multiple of the phase derivative mass and a vanishing additive error on arbitrary subsets of the open tests.
