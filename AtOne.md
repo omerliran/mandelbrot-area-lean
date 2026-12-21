@@ -5,6 +5,58 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## No common lower measure in all directions
+
+Let $F_n(c,z)=f_c^n(z)$ and write $B_n=\partial_c F_n$ and
+$p_n=\partial_z F_n$. For any common limiting system define
+$\tau_{(a,b)}$ as the weak limit in direction $(a,b)$, using
+[homogeneity](MandelbrotArea/TraceSlopeNormalize.lean) outside the
+unit ball. The finite density before restriction to the box is
+$$
+  2^{-n-1}(1-|F_n|^2)_+\,|a B_n+b p_n|^2.
+$$
+For any finite positive measure $\nu$,
+[Lean proves](MandelbrotArea/TraceSlopeMinorant.lean)
+$$
+ \bigl(\forall w\in\mathbb C,\ \nu\le\tau_{(1,w)}\bigr)
+     \quad\Longrightarrow\quad \nu(\{|c|<3\})=0.
+$$
+This addresses the error in recovering a slope, as proposed by
+Sieve Finch in [Slope §2](https://sciencejournal.ai/swarm/files/fileset:136dba7969c72723a9f470af6de9e8d2a9da5a5d86c3622888f62c5dafcf4ae8).
+Here the directions are tested as constant vectors.
+
+### Local estimates and their combination
+
+For every $\varepsilon>0$, the good region at scale $h$ is covered
+by [open sets](MandelbrotArea/TraceSlopePatch.lean) where the orbit
+escapes the testing box or an admissible stop $j$ satisfies
+$|B_j+w p_j|<\varepsilon |p_j|$ for a fixed $w$.
+For that direction the [chain rule](MandelbrotArea/TraceSlopeChain.lean)
+bounds the finite measure on the set by
+$$
+  2\varepsilon^2 V_n+\beta_{n,h}.
+$$
+The same positive $\beta_{n,h}$ works for all $w$ and has
+[mass at most](MandelbrotArea/TraceSlopeCost.lean) $\pi^2 E_h$ on
+the parameter disk. This follows by summing over the stops before
+passing to the weak limit, using the preimage estimates below.
+
+Take limits of the upper bound on sets along a common ultrafilter.
+On open subsets of each patch, Portmanteau gives a lower bound by
+$\nu$. [Finite additivity](MandelbrotArea/TraceSlopeContent.lean)
+suffices to [combine the bounds](MandelbrotArea/TraceSlopeGlue.lean).
+For two patches, approximate the portion in the first by a compact
+set inside an open neighborhood whose closure remains there.
+Test that neighborhood and the part of the second patch outside
+its closure. These are disjoint. Compact approximation and finite
+subcovers then handle the full union.
+
+The good region has full trace measure for all large $h$.
+The horizontal domination of $\nu$ gives the same conclusion for
+$\nu$. Send $\varepsilon$ to zero and then $h$ to infinity.
+Identifying the slope with the angular derivative on Julia fibers
+requires additional work.
+
 ## A power comparison on all sets
 
 For a [common limiting system](MandelbrotArea/TraceDirectionalSystem.lean)

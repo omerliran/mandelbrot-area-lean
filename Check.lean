@@ -12,6 +12,20 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceSlopeDebt
+import MandelbrotArea.TraceSlopeSlice
+import MandelbrotArea.TraceSlopeCost
+import MandelbrotArea.TraceSlopeChain
+import MandelbrotArea.TraceSlopePatch
+import MandelbrotArea.TraceSlopeCommon
+import MandelbrotArea.TraceSlopeContent
+import MandelbrotArea.TraceSlopeUnion
+import MandelbrotArea.TraceSlopeGlue
+import MandelbrotArea.TraceSlopeNormalize
+import MandelbrotArea.TraceSlopeBelow
+import MandelbrotArea.TraceSlopeGlobal
+import MandelbrotArea.TraceSlopeZero
+import MandelbrotArea.TraceSlopeMinorant
 import MandelbrotArea.SurgeryIntervalTilt
 import MandelbrotArea.SurgeryIntervalVertex
 import MandelbrotArea.SurgeryIntervalShift
@@ -1820,6 +1834,37 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Slope.debt_borel
+#check Periods.Backward.Tube.Slope.one
+#check Periods.Backward.Tube.Slope.debt_slice
+#check Periods.Backward.Tube.Slope.measurable_debt
+#check Periods.Backward.Tube.Slope.domain_integral
+#check Periods.Backward.Tube.Slope.total_bound
+#check Periods.Backward.Tube.Slope.chain
+#check Periods.Backward.Tube.Slope.horizontal
+#check Periods.Backward.Tube.Slope.patch_open
+#check Periods.Backward.Tube.Slope.covered
+#check Periods.Backward.Tube.Slope.at_patch
+#check Periods.Backward.Tube.Slope.compare_patch
+#check Periods.Backward.Tube.Slope.content_limit
+#check Periods.Backward.Tube.Slope.increasing
+#check Periods.Backward.Tube.Slope.separate_sets
+#check Periods.Backward.Tube.Slope.lower_empty
+#check Periods.Backward.Tube.Slope.union_lower
+#check Periods.Backward.Tube.Slope.finite_glue
+#check Periods.Backward.Tube.Slope.glue
+#check Periods.Backward.Tube.Slope.large
+#check Periods.Backward.Tube.Slope.inside
+#check Periods.Backward.Tube.Slope.scaled
+#check Periods.Backward.Tube.Slope.recover
+#check Periods.Backward.Tube.Slope.limit_open
+#check Periods.Backward.Tube.Slope.below
+#check Periods.Backward.Tube.Slope.common_bound
+#check Periods.Backward.Tube.Slope.global_bound
+#check Periods.Backward.Tube.Slope.small_zero
+#check Periods.Backward.Tube.Slope.budget_zero
+#check Periods.Backward.Tube.Slope.gate_bound
+#check Periods.Backward.Tube.Slope.minorant
 #check Periods.Susceptibility.Phase.Blocks.direction_norm
 #check Periods.Susceptibility.Phase.Blocks.direction_eq
 #check Periods.Susceptibility.Phase.Blocks.shifted_abs
@@ -8097,6 +8142,37 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Slope.debt_borel
+#print axioms Periods.Backward.Tube.Slope.one
+#print axioms Periods.Backward.Tube.Slope.debt_slice
+#print axioms Periods.Backward.Tube.Slope.measurable_debt
+#print axioms Periods.Backward.Tube.Slope.domain_integral
+#print axioms Periods.Backward.Tube.Slope.total_bound
+#print axioms Periods.Backward.Tube.Slope.chain
+#print axioms Periods.Backward.Tube.Slope.horizontal
+#print axioms Periods.Backward.Tube.Slope.patch_open
+#print axioms Periods.Backward.Tube.Slope.covered
+#print axioms Periods.Backward.Tube.Slope.at_patch
+#print axioms Periods.Backward.Tube.Slope.compare_patch
+#print axioms Periods.Backward.Tube.Slope.content_limit
+#print axioms Periods.Backward.Tube.Slope.increasing
+#print axioms Periods.Backward.Tube.Slope.separate_sets
+#print axioms Periods.Backward.Tube.Slope.lower_empty
+#print axioms Periods.Backward.Tube.Slope.union_lower
+#print axioms Periods.Backward.Tube.Slope.finite_glue
+#print axioms Periods.Backward.Tube.Slope.glue
+#print axioms Periods.Backward.Tube.Slope.large
+#print axioms Periods.Backward.Tube.Slope.inside
+#print axioms Periods.Backward.Tube.Slope.scaled
+#print axioms Periods.Backward.Tube.Slope.recover
+#print axioms Periods.Backward.Tube.Slope.limit_open
+#print axioms Periods.Backward.Tube.Slope.below
+#print axioms Periods.Backward.Tube.Slope.common_bound
+#print axioms Periods.Backward.Tube.Slope.global_bound
+#print axioms Periods.Backward.Tube.Slope.small_zero
+#print axioms Periods.Backward.Tube.Slope.budget_zero
+#print axioms Periods.Backward.Tube.Slope.gate_bound
+#print axioms Periods.Backward.Tube.Slope.minorant
 #print axioms Periods.Susceptibility.Phase.Blocks.direction_norm
 #print axioms Periods.Susceptibility.Phase.Blocks.direction_eq
 #print axioms Periods.Susceptibility.Phase.Blocks.shifted_abs
