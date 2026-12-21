@@ -12,6 +12,25 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimReturnPlaneActiveRun
+import MandelbrotArea.RimReturnPlaneActivePropagate
+import MandelbrotArea.RimReturnPlaneActiveJump
+import MandelbrotArea.RimReturnPlaneActiveConvert
+import MandelbrotArea.RimReturnPlaneActiveLarge
+import MandelbrotArea.RimReturnPlaneActivePass
+import MandelbrotArea.RimReturnPlaneActiveFirst
+import MandelbrotArea.RimReturnPlaneActiveTotal
+import MandelbrotArea.RimReturnPlaneActiveCoordinate
+import MandelbrotArea.RimReturnPlaneActiveSecant
+import MandelbrotArea.RimReturnPlaneActivePattern
+import MandelbrotArea.RimReturnPlaneActiveEarlier
+import MandelbrotArea.RimReturnPlaneActiveApprox
+import MandelbrotArea.RimReturnPlaneActiveScale
+import MandelbrotArea.RimReturnPlaneActiveDisk
+import MandelbrotArea.RimReturnPlaneActiveComponent
+import MandelbrotArea.RimReturnPlaneActiveFailure
+import MandelbrotArea.RimReturnPlaneActiveNecessary
+import MandelbrotArea.RimReturnPlaneActiveCross
 import MandelbrotArea.RadialSumInversionConcentrationLevel
 import MandelbrotArea.RadialSumInversionConcentrationLoss
 import MandelbrotArea.RadialSumInversionConcentrationDistance
@@ -1313,6 +1332,44 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Run.succ
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Panel.error
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.actual
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.propagate
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.jump
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.along_mono
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.enter
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.leave
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.high_step
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.pass
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.first
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.no_charge
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.iteration
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.projection
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.diagonal
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.start_zero
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.image
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.composition
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.close_enough
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.secant
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.coefficient_bound
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.scale
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.pattern_mono
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.active_sum
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.panel
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.short_velocity
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.approximate
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.adjust
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.disk
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.component
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.coverage
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.failure
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.persists
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.contacts
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.necessary
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.distance
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.peak
+#check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.crossed
 #check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.loss_nn
 #check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.measurable_loss
 #check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.level
@@ -6005,6 +6062,44 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Run.succ
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.Panel.error
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.actual
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.propagate
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.jump
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.along_mono
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.enter
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.leave
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.high_step
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.pass
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.first
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.no_charge
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.iteration
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.projection
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.diagonal
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.start_zero
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.image
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.composition
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.close_enough
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.secant
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.coefficient_bound
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.scale
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.pattern_mono
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.active_sum
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.panel
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.short_velocity
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.approximate
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.adjust
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.disk
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.component
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.coverage
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.failure
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.persists
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.contacts
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.necessary
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.distance
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.peak
+#print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.Allowance.Tangent.Signed.Riccati.Switch.Active.crossed
 #print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.loss_nn
 #print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.measurable_loss
 #print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.level

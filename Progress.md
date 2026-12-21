@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Injectivity only where the signed sum stays large](Surgery.md#injectivity-only-where-the-signed-sum-stays-large). The shielded coverage test uses no temporal square sum or second derivative bound. A failed interval forces an inverse branch to meet the critical value at every later time.
+
 [Finite tests for the exceptional area](RadialSum.md#finite-tests-for-the-exceptional-area). A finite selection of algebraic chart coefficients gives a one-sided area bound. The test allows the polynomial and its degree to change. Passing it at arbitrarily small scales remains open.
 
 [A center from a partition of the orbit](Surgery.md#a-center-from-a-partition-of-the-orbit). An interval can use a source disk or a gap to early critical values. A weak terminal visit with controlled center distance forces an earlier visit on the derivative scale and a lower bound on the mass of the complementary prefix.

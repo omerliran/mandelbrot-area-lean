@@ -5449,6 +5449,75 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Injectivity only where the signed sum stays large
+
+Suppose $c$ satisfies `InfiniteReturns`. Write $P_i=f_c^i(c)$,
+$D_i=(f_c^i)'(c)$, $E_i=|D_{i+1}|$, $\sigma_i=\sum_{l\le i}1/D_l$,
+$W_i=\sum_{l\le i}1/|D_l|$, $V_i=P_i'(c)/P_i$ and
+$d_n=\operatorname{dist}(c,\{\text{centers of period at most }n+1\})$.
+Fix $B,T\ge1$ and $M>0$. At a $B$-shielded $k$ put $r=|P_k|$.
+There are fixed $\theta,C>0$ with the following property.
+
+Take $n\le k$, $L\ge0$ with $LW_n\le Mr^2$. Check the following
+[interval condition](MandelbrotArea/RimReturnPlaneActivePattern.lean)
+for every $0\le i<j\le n$.
+$$
+ \left(\forall l\in[i,j),\quad |\sigma_l|\ge\theta W_n\right)
+ \quad\Longrightarrow\quad
+ f_c^{j-i}\ \text{is injective on } B(P_i,r^2|D_i|/\theta).
+$$
+The test skips every interval containing even one small sum.
+It does not use $\sigma_j$ at the right endpoint.
+
+* On $|a-c|\le L$, [earlier periods are excluded](MandelbrotArea/RimReturnPlaneActiveDisk.lean)
+  and $|D_n(a)|\le C|D_n|$. For $|w-a|\le\theta r^2$,
+  $|f_a^n(w)-P_n-P_n'(c)(a-c)|\le|P_n|/8$.
+* Suppose $E_n\le T$ or $|P_n|\le Tr$. If $L|V_n|\ge4$ or $8d_n<L$,
+  [there is a component](MandelbrotArea/RimReturnPlaneActiveComponent.lean)
+  of exact period $n+1$ with uniformly bounded score.
+  Unbounded such $n$ imply coverage.
+
+### What a failed test forces
+
+If coverage fails, for sufficiently large $n\le k$ with $E_n\le T$
+or $|P_n|\le Tr$, either of
+$$
+ d_nW_n\le Mr^2,\qquad W_n\le Mr^2 |V_n|
+$$
+[forces a failed interval](MandelbrotArea/RimReturnPlaneActiveNecessary.lean)
+with a fixed threshold for the chosen alternative. For the first
+inequality together with $9d_n|V_n|\le4$, this holds at **every**
+$n\le k$ without either terminal bound or failure of coverage.
+
+If $[i,j)$ fails, take **any** $h\ge j$ and $Z\ge4r^2|D_h|/\theta$.
+There is an [inverse branch](MandelbrotArea/RimReturnPlaneActiveFailure.lean)
+$g$ satisfying $f_c^m(g(z))=P_h+Zz$ on the unit disk for some
+$m<h-i$. It takes zero to $P_{h-m}$ and an interior point to $c$.
+If $h\le k+1$, the [same branch](MandelbrotArea/RimReturnPlaneActiveCross.lean)
+gives $|P_m-P_h|<Z$ and $\alpha^2r^2|D_m|<64Z$ with fixed $\alpha>0$
+depending only on $B$. For $h=j$ the time $h-m-1$ lies in $[i,j)$.
+
+### Why the interval condition suffices
+
+On a stretch of large scaled inputs $x_i=(a-c)\sigma_i/R$,
+$R=r^2/A$ from the shield, use the [transition maps](MandelbrotArea/RimReturnPlaneActiveCoordinate.lean)
+$$
+ \Psi_{ij}(z)=\frac{f_c^{j-i}(P_i+D_iRz)-P_j}{D_jR}.
+$$
+Univalence gives a [small relative error on every secant](MandelbrotArea/RimReturnPlaneActiveSecant.lean)
+in a fixed disk. Projecting the actual displacement at $i$ into
+each future coordinate $j$ on that stretch costs at most
+$\rho|x_{i+1}-x_i|$ per step. No error is charged for a step with
+zero increment. Near small inputs the exact charts from the shield
+control the displacement. The [inductive step](MandelbrotArea/RimReturnPlaneActivePass.lean)
+uses overlapping thresholds to change coordinates, including jumps
+between the two regions. [Summing the costs](MandelbrotArea/RimReturnPlaneActiveTotal.lean)
+uses only the total variation bound $LW_n/R$. This removes both the
+temporal square sum and the signed second derivative test from the
+[earlier shielded criterion](#removing-the-spatial-square-sum-at-shielded-returns).
+It remains open whether every infinitely renormalizable parameter
+has enough intervals passing the test or an independent source of coverage.
+
 ## A center from a partition of the orbit
 
 Let $c$ satisfy `InfiniteReturns`. Put $P_i=f_c^i(c)$, $D_i=(f_c^i)'(c)$,
