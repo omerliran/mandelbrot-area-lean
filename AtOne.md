@@ -5,6 +5,41 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Comparing the two finite derivative measures
+
+Put $N=1024h$, $t=2^{-h}$, $B=512(N+1)^4$,
+$F_n=f_c^n(z)$ and $w_n=(1-|F_n|^2)_+$. Write
+$H_n,V_n$ for the [directional measures](MandelbrotArea/TraceDirectionalDensity.lean)
+with densities $2^{-n-1}w_n$ times $|\partial_c F_n|^2$ and
+$|\partial_z F_n|^2$, respectively, restricted to the fixed box.
+
+For every $h\ge1$, $n\ge2N$ and every measurable $S$ inside the
+[open tests with suffix control](MandelbrotArea/TraceFiberGate.lean)
+over $|c|<3$, [Lean proves](MandelbrotArea/TraceCompareFinite.lean)
+$$
+ H_n(S)\le 2(NB/t^{256})^2 V_n(S) + \pi^2 E_h .
+$$
+Here $E_h$ is the [same summable envelope](#uniform-mass-near-moving-targets)
+as in the estimate for tubes, but the set can have arbitrary shape.
+
+The [positive part](MandelbrotArea/TraceCompareResidual.lean) of the
+difference of the two densities is bounded at a stop $m$ by
+$2^{-n}|\partial_c F_{n-m}(c,F_m)|^2$ on $|F_n|\le1$, with the
+terminal input held fixed when differentiating. Taking this difference
+first avoids counting the vertical term more than once.
+For each parameter, apply [weighted change of variables](MandelbrotArea/TraceCompareLocal.lean)
+to $F_m$, inserting its Jacobian and the reciprocal squared derivative.
+Integration over the whole parameter plane now uses the degree $2^{n-m}$.
+
+* An early stop of order $j$ costs at most $2^m(B/t^j)^2$ on each
+  fiber, but its terminal disk has radius $t^{j+1}$.
+* The full stop costs at most $16(9(N+1)^2 B/t^{384})^2$ by
+  [packing](#packing-all-surviving-preimages), with terminal radius 3.
+
+Both [contributions](MandelbrotArea/TraceComparePrice.lean) are at
+most $\pi^2 B^2 t^2$ per label after normalization. Summing gives
+the [global residual estimate](MandelbrotArea/TraceCompareTotal.lean).
+
 ## Packing all surviving preimages
 
 The proposed comparison in [Sieve Finch, Tube §4](https://sciencejournal.ai/swarm/files/fileset:136dba7969c72723a9f470af6de9e8d2a9da5a5d86c3622888f62c5dafcf4ae8)

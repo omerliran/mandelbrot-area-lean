@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceCompareLabel
+import MandelbrotArea.TraceCompareResidual
+import MandelbrotArea.TraceCompareDebit
+import MandelbrotArea.TraceComparePiece
+import MandelbrotArea.TraceCompareLocal
+import MandelbrotArea.TraceComparePrice
+import MandelbrotArea.TraceCompareDue
+import MandelbrotArea.TraceCompareTotal
+import MandelbrotArea.TraceCompareFinite
 import MandelbrotArea.TraceFiberImage
 import MandelbrotArea.TraceFiberSum
 import MandelbrotArea.TraceFiberSlack
@@ -1739,6 +1748,33 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Compare.label_nonneg
+#check Periods.Backward.Tube.Compare.allowance
+#check Periods.Backward.Tube.Compare.measurable_residual
+#check Periods.Backward.Tube.Compare.rate_nonneg
+#check Periods.Backward.Tube.Compare.separate
+#check Periods.Backward.Tube.Compare.vanish
+#check Periods.Backward.Tube.Compare.split_norm
+#check Periods.Backward.Tube.Compare.transfer
+#check Periods.Backward.Tube.Compare.cancel
+#check Periods.Backward.Tube.Compare.piece_borel
+#check Periods.Backward.Tube.Compare.piece_terminal
+#check Periods.Backward.Tube.Compare.target_borel
+#check Periods.Backward.Tube.Compare.piece_point
+#check Periods.Backward.Tube.Compare.due_borel
+#check Periods.Backward.Tube.Compare.piece_bound
+#check Periods.Backward.Tube.Compare.slice
+#check Periods.Backward.Tube.Compare.length_scale
+#check Periods.Backward.Tube.Compare.overhead
+#check Periods.Backward.Tube.Compare.final_price
+#check Periods.Backward.Tube.Compare.unit_cost
+#check Periods.Backward.Tube.Compare.unit_scale
+#check Periods.Backward.Tube.Compare.due_integral
+#check Periods.Backward.Tube.Compare.sum_cost
+#check Periods.Backward.Tube.Compare.fubini
+#check Periods.Backward.Tube.Compare.integral_bound
+#check Periods.Backward.Tube.Compare.sequence_apply
+#check Periods.Backward.Tube.Compare.finite
 #check Periods.Backward.Tube.Fiber.push_eq
 #check Periods.Backward.Tube.Fiber.push_out
 #check Periods.Backward.Tube.Fiber.push_measurable
@@ -7833,6 +7869,33 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Compare.label_nonneg
+#print axioms Periods.Backward.Tube.Compare.allowance
+#print axioms Periods.Backward.Tube.Compare.measurable_residual
+#print axioms Periods.Backward.Tube.Compare.rate_nonneg
+#print axioms Periods.Backward.Tube.Compare.separate
+#print axioms Periods.Backward.Tube.Compare.vanish
+#print axioms Periods.Backward.Tube.Compare.split_norm
+#print axioms Periods.Backward.Tube.Compare.transfer
+#print axioms Periods.Backward.Tube.Compare.cancel
+#print axioms Periods.Backward.Tube.Compare.piece_borel
+#print axioms Periods.Backward.Tube.Compare.piece_terminal
+#print axioms Periods.Backward.Tube.Compare.target_borel
+#print axioms Periods.Backward.Tube.Compare.piece_point
+#print axioms Periods.Backward.Tube.Compare.due_borel
+#print axioms Periods.Backward.Tube.Compare.piece_bound
+#print axioms Periods.Backward.Tube.Compare.slice
+#print axioms Periods.Backward.Tube.Compare.length_scale
+#print axioms Periods.Backward.Tube.Compare.overhead
+#print axioms Periods.Backward.Tube.Compare.final_price
+#print axioms Periods.Backward.Tube.Compare.unit_cost
+#print axioms Periods.Backward.Tube.Compare.unit_scale
+#print axioms Periods.Backward.Tube.Compare.due_integral
+#print axioms Periods.Backward.Tube.Compare.sum_cost
+#print axioms Periods.Backward.Tube.Compare.fubini
+#print axioms Periods.Backward.Tube.Compare.integral_bound
+#print axioms Periods.Backward.Tube.Compare.sequence_apply
+#print axioms Periods.Backward.Tube.Compare.finite
 #print axioms Periods.Backward.Tube.Fiber.push_eq
 #print axioms Periods.Backward.Tube.Fiber.push_out
 #print axioms Periods.Backward.Tube.Fiber.push_measurable
