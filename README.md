@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Packing all surviving preimages](AtOne.md#packing-all-surviving-preimages). Lean bounds the sum of inverse squared derivatives on a whole fiber by separating preimages with a forward quadratic estimate. A weighted change of variables integrates the bound.
+
 [Uniform tubes over the full parameter disk](AtOne.md#uniform-tubes-over-the-full-parameter-disk). Lean proves a bound for every Borel target over all of $|c|<3$, including $M$. The integral of the absolute logarithmic error stays bounded uniformly in the critical iterate without degree normalization.
 
 [Open tests for finite pullbacks](AtOne.md#open-tests-for-finite-pullbacks). A uniform cutoff puts every orbit free of trapping disks into an open set with a strict stop and control of both derivatives. Lean verifies the openness in the two variables and the uniform inclusion.

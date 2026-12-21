@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceFiberImage
+import MandelbrotArea.TraceFiberSum
+import MandelbrotArea.TraceFiberSlack
+import MandelbrotArea.TraceFiberApart
+import MandelbrotArea.TraceFiberPack
+import MandelbrotArea.TraceFiberWeight
+import MandelbrotArea.TraceFiberGate
+import MandelbrotArea.TraceFiberFull
 import MandelbrotArea.TraceWideTwo
 import MandelbrotArea.TraceWidePhase
 import MandelbrotArea.TraceWideCover
@@ -1731,6 +1739,32 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Fiber.push_eq
+#check Periods.Backward.Tube.Fiber.push_out
+#check Periods.Backward.Tube.Fiber.push_measurable
+#check Periods.Backward.Tube.Fiber.push_integral
+#check Periods.Backward.Tube.Fiber.bound_push
+#check Periods.Backward.Tube.Fiber.weighted_sum
+#check Periods.Backward.Tube.Fiber.weighted
+#check Periods.Backward.Tube.Fiber.factor_ge
+#check Periods.Backward.Tube.Fiber.factor_le
+#check Periods.Backward.Tube.Fiber.local_bound
+#check Periods.Backward.Tube.Fiber.absorb
+#check Periods.Backward.Tube.Fiber.Shield.propagate
+#check Periods.Backward.Tube.Fiber.Shield.size
+#check Periods.Backward.Tube.Fiber.Shield.separation
+#check Periods.Backward.Tube.Fiber.pack
+#check Periods.Backward.Tube.Fiber.fee_borel
+#check Periods.Backward.Tube.Fiber.cost_pos
+#check Periods.Backward.Tube.Fiber.protect
+#check Periods.Backward.Tube.Fiber.bound
+#check Periods.Backward.Tube.Fiber.pass_open
+#check Periods.Backward.Tube.Fiber.gate_open
+#check Periods.Backward.Tube.Fiber.suffix
+#check Periods.Backward.Tube.Fiber.free_gate
+#check Periods.Backward.Tube.Fiber.full
+#check Periods.Backward.Tube.Fiber.price_pos
+#check Periods.Backward.Tube.Fiber.survivor
 #check Periods.Backward.Tube.Wide.no_three
 #check Periods.Backward.Tube.Wide.two
 #check Periods.Backward.Tube.Wide.patch_borel
@@ -7799,6 +7833,32 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Fiber.push_eq
+#print axioms Periods.Backward.Tube.Fiber.push_out
+#print axioms Periods.Backward.Tube.Fiber.push_measurable
+#print axioms Periods.Backward.Tube.Fiber.push_integral
+#print axioms Periods.Backward.Tube.Fiber.bound_push
+#print axioms Periods.Backward.Tube.Fiber.weighted_sum
+#print axioms Periods.Backward.Tube.Fiber.weighted
+#print axioms Periods.Backward.Tube.Fiber.factor_ge
+#print axioms Periods.Backward.Tube.Fiber.factor_le
+#print axioms Periods.Backward.Tube.Fiber.local_bound
+#print axioms Periods.Backward.Tube.Fiber.absorb
+#print axioms Periods.Backward.Tube.Fiber.Shield.propagate
+#print axioms Periods.Backward.Tube.Fiber.Shield.size
+#print axioms Periods.Backward.Tube.Fiber.Shield.separation
+#print axioms Periods.Backward.Tube.Fiber.pack
+#print axioms Periods.Backward.Tube.Fiber.fee_borel
+#print axioms Periods.Backward.Tube.Fiber.cost_pos
+#print axioms Periods.Backward.Tube.Fiber.protect
+#print axioms Periods.Backward.Tube.Fiber.bound
+#print axioms Periods.Backward.Tube.Fiber.pass_open
+#print axioms Periods.Backward.Tube.Fiber.gate_open
+#print axioms Periods.Backward.Tube.Fiber.suffix
+#print axioms Periods.Backward.Tube.Fiber.free_gate
+#print axioms Periods.Backward.Tube.Fiber.full
+#print axioms Periods.Backward.Tube.Fiber.price_pos
+#print axioms Periods.Backward.Tube.Fiber.survivor
 #print axioms Periods.Backward.Tube.Wide.no_three
 #print axioms Periods.Backward.Tube.Wide.two
 #print axioms Periods.Backward.Tube.Wide.patch_borel

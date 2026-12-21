@@ -5,6 +5,46 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Packing all surviving preimages
+
+The proposed comparison in [Sieve Finch, Tube §4](https://sciencejournal.ai/swarm/files/fileset:136dba7969c72723a9f470af6de9e8d2a9da5a5d86c3622888f62c5dafcf4ae8)
+needs simultaneous control of preimages. Here is a direct proof
+using only the forward orbit. Put $z_i=f_c^i(z)$ and
+$\Lambda_i(z)=|(f_c^i)'(z)|$. Suppose $S$ lies in $|z|\le3$
+and for every $z\in S$
+$$
+  |z_i|\ge b\quad(i<n),\qquad
+  \Lambda_i(z)\le L\Lambda_n(z)\quad(i\le n),
+  \qquad 0<b\le1,\quad L>0 .
+$$
+For every finite set $I\subset S$ with a common terminal value,
+[Lean proves](MandelbrotArea/TraceFiberWeight.lean)
+$$
+ \sum_{z\in I}\Lambda_n(z)^{-2}\le16 A^2,
+ \qquad A=9(n+1)^2L/b .
+$$
+
+* Put $r=1/(A\Lambda_n(z))$. For any $|x-z|<2r$ the
+  [quadratic remainder induction](MandelbrotArea/TraceFiberApart.lean)
+  gives $|f_c^i(x)-z_i|\le(2(n+1)+i)r\Lambda_i(z)\le b$ through $n$.
+  Distinct initial points cannot first merge at a step whose inputs
+  are within $b$, since then those inputs would be opposite and
+  separated by at least $2b$. So distinct preimages in $I$ have
+  distance at least twice either of their radii.
+* The [disks](MandelbrotArea/TraceFiberPack.lean) of these radii
+  are disjoint in $|z|<4$. Summing their areas proves the estimate.
+  The [weighted change of variables](MandelbrotArea/TraceFiberSum.lean)
+  uses countably many Borel sheets to integrate a general fiber bound.
+* At $n=1024h$, $t=2^{-h}$, use $b=t^{128}$ and
+  $L=512(n+1)^4/t^{256}$. For this purpose the
+  [open stopping conditions](MandelbrotArea/TraceFiberGate.lean)
+  test confinement through $2n$ and control of all suffixes if we
+  stop at full depth. They hold for [almost every pair](MandelbrotArea/TraceFiberFull.lean)
+  in the trace over $|c|<3$ at every sufficiently large $h$.
+  At the full stop $16 A^2/2^n$ is a polynomial in $n$ times
+  $t^{256}$. This tends to zero even when all preimages are admitted
+  subject to the two orbit conditions.
+
 ## Uniform tubes over the full parameter disk
 
 For **every** [weak limit](#vanishing-exterior-logarithmic-error)

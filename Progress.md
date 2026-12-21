@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Packing all surviving preimages](AtOne.md#packing-all-surviving-preimages). Lean bounds the sum of inverse squared derivatives on a whole fiber by separating preimages with a forward quadratic estimate. A weighted change of variables integrates the bound.
+
 [Uniform tubes over the full parameter disk](AtOne.md#uniform-tubes-over-the-full-parameter-disk). Lean proves a bound for every Borel target over all of $|c|<3$, including $M$. The integral of the absolute logarithmic error stays bounded uniformly in the critical iterate without degree normalization.
 
 [Open tests for finite pullbacks](AtOne.md#open-tests-for-finite-pullbacks). A uniform cutoff puts every orbit free of trapping disks into an open set with a strict stop and control of both derivatives. Lean verifies the openness in the two variables and the uniform inclusion.

@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,833 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,364 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,866 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,372 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7231,6 +7231,14 @@ These 34,833 theorem names come from the Lean environment used by [Audit.lean](A
 * [TraceDirectionalWeighted](MandelbrotArea/TraceDirectionalWeighted.lean) **`MandelbrotArea.Periods.Backward.Tube.Directional.`** `coord.eq_1` `diag.eq_1` `fiber.eq_1` `twist.eq_1` `unit_coord` `unit_diag` `unit_fiber` `unit_twist` `weighted` `weighted_integrable`
 * [TraceEndpoints](MandelbrotArea/TraceEndpoints.lean) **`MandelbrotArea.Periods.Susceptibility.`** `atInfinity.eq_1` `atInfinity_analytic` `atInfinity_eq` `atInfinity_zero` `hPartial.eq_1` `hPartial_one` `hPartial_two` `logarithmic` `offset`
 * [TraceEnergy](MandelbrotArea/TraceEnergy.lean) **`MandelbrotArea.Periods.Susceptibility.`** `address.eq_1` `address_injective` `cycle` `has_center` `mass.eq_1` `multiple_mass` `outside` `row_sum` `supported` `total_mass`
+* [TraceFiberApart](MandelbrotArea/TraceFiberApart.lean) **`MandelbrotArea.Periods.Backward.Tube.Fiber.Shield.`** `clear` `cost` `pos` `propagate` `radius` `separation` `size`
+* [TraceFiberFull](MandelbrotArea/TraceFiberFull.lean) **`MandelbrotArea.Periods.Backward.Tube.Fiber.`** `free_gate` `full` `price_pos` `survivor`
+* [TraceFiberGate](MandelbrotArea/TraceFiberGate.lean) **`MandelbrotArea.Periods.Backward.Tube.Fiber.`** `TailTest.eq_1` `gate_open` `pass_open` `suffix`
+* [TraceFiberImage](MandelbrotArea/TraceFiberImage.lean) **`MandelbrotArea.Periods.Backward.Tube.Fiber.`** `push.eq_1` `push_eq` `push_integral` `push_measurable` `push_out`
+* [TraceFiberPack](MandelbrotArea/TraceFiberPack.lean) **`MandelbrotArea.Periods.Backward.Tube.Fiber.`** `fee_borel` `pack`
+* [TraceFiberSlack](MandelbrotArea/TraceFiberSlack.lean) **`MandelbrotArea.Periods.Backward.Tube.Fiber.`** `absorb` `factor_ge` `factor_le` `local_bound`
+* [TraceFiberSum](MandelbrotArea/TraceFiberSum.lean) **`MandelbrotArea.Periods.Backward.Tube.Fiber.`** `bound_push` `weighted` `weighted_sum`
+* [TraceFiberWeight](MandelbrotArea/TraceFiberWeight.lean) **`MandelbrotArea.Periods.Backward.Tube.Fiber.`** `bound` `cost_pos` `fee.eq_1` `protect`
 * [TraceGreenDirection](MandelbrotArea/TraceGreenDirection.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `evaluate` `expression.eq_1` `first` `regular` `second.eq_1`
 * [TraceGreenLaplacian](MandelbrotArea/TraceGreenLaplacian.lean) **`MandelbrotArea.Periods.Backward.Tube.`** `Green.continuous_lap` `Green.direction.eq_1` `Green.lap.eq_1` `Green.laplacian` `Green.once` `Green.poly.eq_1` `Green.scalar` `Green.smooth_approx` `Green.twice` `Weak.density.eq_1`
 * [TraceGreenLimit](MandelbrotArea/TraceGreenLimit.lean) **`MandelbrotArea.Periods.Backward.Tube.Green.`** `pairing_limit` `trace` `trace_witness`
