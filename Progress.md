@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[One early return controls later positions](Surgery.md#one-early-return-controls-later-positions). Without requiring a collision, Lean bounds the motion of every bounded visit and all its Taylor orders on one disk. A sufficiently large signed response forces a nearby center through the tested index. A large signed sum at a strong visit also separates every earlier strong visit from all other positions in the orbit segment.
+
 [Returning orbits at nearby parameters](Surgery.md#returning-orbits-at-nearby-parameters). Lean proves a two-variable orbit estimate through a fixed multiple of an initial segment without strong visits. Following any small return at a nearby parameter, the block repeats with controlled errors in its positions, derivatives and both inverse derivative sums. The time of the return is unrestricted.
 
 [Strong visits before preimages and folds](Surgery.md#strong-visits-before-preimages-and-folds). Lean removes the collision hypothesis from the early center test. If coverage fails, an initial segment without a strong visit gives injectivity on an enlarged disk, clearance of all preimages of zero and exclusion of nearby centers through any fixed multiple of its length. The [signed sums at close pairs](Surgery.md#signed-sums-at-close-pairs) now obey cancellation at both visits without an expansion assumption.

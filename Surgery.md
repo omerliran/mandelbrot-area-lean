@@ -5449,6 +5449,97 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## One early return controls later positions
+
+Write $P_i(a)=f_a^i(a)$ for $f_a(z)=z^2+a$ and put $P_i=P_i(c)$,
+$D_i=(f_c^i)'(c)$, $E_i=|D_{i+1}|$, $W_i=\sum_{j\le i}|D_j|^{-1}$
+and $\sigma_i=\sum_{j\le i}D_j^{-1}$. Let $d_i$ be the distance to
+centers of period at most $i+1$. Assume $c$ satisfies `InfiniteReturns`
+and fails the [coverage condition](MandelbrotArea/AreaDisks.lean).
+Fix $B\ge1$. A time $k$ is shielded if every point $x$ that reaches
+zero by time $k$ satisfies $r^2\le B|x-c|$, where $r=|P_k|$.
+
+### All Taylor orders without a close pair
+
+Fix $T,L\ge1$, $N\in\mathbb N$ and $\varepsilon>0$. There are
+$A\ge1$, $0<\delta<1/2$ such that for all sufficiently small
+shielded returns there is a single $m$ with
+$$
+ N(m+1)<k,\qquad Tr<|P_m|\le Ar,\qquad |P_j|>Ar\quad(j<m).
+$$
+For $|a-c|\le R$ where $R=\min(\delta d_k,Lr^2/W_m)$,
+[every bounded visit](MandelbrotArea/RimReturnPlanePivotDirect.lean)
+$i\le k$ with $|P_i|\le Tr$ satisfies
+$$
+ |P_i(a)-P_i|\le\varepsilon |P_i|,\qquad
+ R^j |P_i^{(j)}(c)|\le j!\,\varepsilon |P_i|\quad(j\ge1).
+$$
+The [derivatives](MandelbrotArea/RimReturnPlanePivotOrders.lean)
+are in parameter space. The **early** mass $W_m$ sets one radius.
+The other radius still uses the distance $d_k$ at the full horizon.
+The [reciprocal version](MandelbrotArea/RimReturnPlanePivotAll.lean)
+gives $r|1/P_i(a)-1/P_i|\le\varepsilon$ for every $i\le k$
+without a restriction on $|P_i|$, with its own choice of constants.
+
+Indeed [the first entry](MandelbrotArea/RimReturnPlanePivotEntry.lean)
+to a suitable band has small relative motion by the joint estimate
+below. On the half disk of radius $d_k/2$ the
+[ratios](MandelbrotArea/RimReturnPlanePivotRatio.lean)
+$P_m(a)/P_i(a)$ are bounded for all $i$. Apply Schwarz's lemma
+and the uniform lower bound on $|P_i|/r$ to pass to reciprocals.
+
+### A significant sum forces a center
+
+For fixed $T,N,\varepsilon$ one can choose $A,C\ge1$ and an $m$
+as above with the following [simultaneous bound](MandelbrotArea/RimReturnPlanePivotSigned.lean)
+for all $i\le k$, $M\ge1$ with $|P_i|\le Mr$.
+$$
+ E_i|\sigma_i|\le M^2\left(\varepsilon|\sigma_m|
+          +8\log(CM)r^2/d_k\right).
+$$
+The [earlier estimate](#absolute-motion-and-the-complex-sums)
+uses an expanding collision and makes both coefficients small.
+Here no collision is required. Only the coefficient of the
+earlier signed sum can be prescribed. Koebe gives a small phase
+derivative at $m$, and the [logarithmic derivatives](MandelbrotArea/RimReturnPlanePivotLog.lean)
+of the critical ratios control the difference between velocities.
+
+* Fix $\beta>0$, $T\ge1$. Suppose $|P_i|\le Tr$ and
+  $E_i|\sigma_i|\ge\beta W_k$. Then
+  [$W_k d_i\le K r^2$](MandelbrotArea/RimReturnPlanePivotPrefix.lean).
+  The period cutoff is **$i+1$**, while the mass includes the later
+  steps through $k$. Apply the bound at the shorter shielded time $i$,
+  with shield constant $T^2 B$, and absorb the early term.
+* For [the original cutoff](MandelbrotArea/RimReturnPlanePivotClose.lean)
+  one can replace $W_k$ in both hypothesis and conclusion by any
+  $W$ bounding $|\sigma_j|$ for $j<k$.
+
+### A significant sum forces separation
+
+Fix $M,T\ge1$, $\theta,\eta,\beta,\alpha>0$. Suppose $l\le k$,
+$|P_l|\le Mr$, $E_l\ge\theta$ and $|\sigma_l|\ge\beta W_k$.
+There is $\delta>0$ depending only on the fixed data such that
+[the following holds](MandelbrotArea/RimReturnPlanePivotSeparate.lean)
+for every shielded $k$. If $i\le k$, $|P_i|\le Tr$, $E_i\ge\eta$ and
+$$
+ i\le l\quad\text{or}\quad W_k-W_i\ge\alpha W_k,
+$$
+then **every** other $j\le k$ satisfies $|P_i-P_j|>\delta r$.
+No lower bound on $E_j$ is needed, including when $j<i$.
+
+Indeed a close pair starting with a strong visit in the given
+range would have a fixed expansion by the subsequent sum or the
+remaining mass. This contradicts cancellation at $l$. The local
+count and derivative floor also handle pairs in reverse time order.
+[Any sufficiently close strong pair](MandelbrotArea/RimReturnPlanePivotTail.lean)
+in a fixed band must start after $l$, with at least $\beta W_k/2$
+mass between $l$ and its start, and less than $\alpha W_k$ mass left.
+
+The [two coverage tests](MandelbrotArea/RimReturnPlanePivotTest.lean)
+follow by contradiction. It remains open whether the required large
+responses and conflicting center distances or pairs occur for every
+infinitely renormalizable parameter.
+
 ## Returning orbits at nearby parameters
 
 Use the [shield and prefix hypotheses below](#strong-visits-before-preimages-and-folds).
