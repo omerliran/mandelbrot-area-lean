@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 32,250 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,756 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 32,320 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,767 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -2550,6 +2550,17 @@ These 32,250 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumPackingEnergy](MandelbrotArea/RadialSumPackingEnergy.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `energy` `relative`
 * [RadialSumPackingError](MandelbrotArea/RadialSumPackingError.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `joint_error` `joint_product`
 * [RadialSumPackingFloor](MandelbrotArea/RadialSumPackingFloor.lean) **`MandelbrotArea.Periods.Renorm.Packing.State.`** `base` `distance_floor` `rotate`
+* [RadialSumPackingFoldChild](MandelbrotArea/RadialSumPackingFoldChild.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.`** `child.eq_1` `child_analytic` `child_deriv` `contact_jet` `contact_value` `radius.eq_1`
+* [RadialSumPackingFoldChord](MandelbrotArea/RadialSumPackingFoldChord.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.`** `chord` `principal_chord`
+* [RadialSumPackingFoldContraction](MandelbrotArea/RadialSumPackingFoldContraction.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.`** `Good.analytic` `Good.finite` `contraction` `cost.eq_1` `cost_chart` `cost_nn` `energy_chart` `factor.eq_1` `factor_lt` `factor_nn` `good_chart` `good_child` `one_level`
+* [RadialSumPackingFoldFlow](MandelbrotArea/RadialSumPackingFoldFlow.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.`** `balance` `levels_after` `potential.eq_1` `sum_parents`
+* [RadialSumPackingFoldGlobal](MandelbrotArea/RadialSumPackingFoldGlobal.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.`** `at_child` `at_primitive` `changes` `inherited_sum` `predictions` `radial`
+* [RadialSumPackingFoldInsert](MandelbrotArea/RadialSumPackingFoldInsert.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.`** `at_one` `disk.eq_1` `entire` `image` `injective` `insert.eq_1` `insertion` `inside` `maps` `slope_norm`
+* [RadialSumPackingFoldLevels](MandelbrotArea/RadialSumPackingFoldLevels.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.`** `growth` `level.eq_1` `level.eq_2` `level.eq_def` `level_nn` `part` `positive` `total`
+* [RadialSumPackingFoldMass](MandelbrotArea/RadialSumPackingFoldMass.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.`** `all` `inequality` `one` `portion.eq_1`
+* [RadialSumPackingFoldOrder](MandelbrotArea/RadialSumPackingFoldOrder.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.`** `strict` `strict_base` `strict_levels`
+* [RadialSumPackingFoldRadius](MandelbrotArea/RadialSumPackingFoldRadius.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.`** `Scale.pos` `Scale.top` `center.eq_1` `disjoint` `eq_dist` `radius_pos` `radius_small` `separated`
+* [RadialSumPackingFoldTwo](MandelbrotArea/RadialSumPackingFoldTwo.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Fold.`** `cardioid_in` `change.eq_1` `disk_in` `disk_positive` `inherited.eq_1` `second_larger`
 * [RadialSumPackingGrid](MandelbrotArea/RadialSumPackingGrid.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `expand_time` `ratio_half` `ratio_lower` `ratio_pos` `ratio_small` `ratio_upper` `time_limit`
 * [RadialSumPackingHeights](MandelbrotArea/RadialSumPackingHeights.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `amplitude` `exp_increment` `exp_range` `node.eq_1` `node_step`
 * [RadialSumPackingJoint](MandelbrotArea/RadialSumPackingJoint.lean) **`MandelbrotArea.Periods.Renorm.Packing.`** `joint_limit` `joint_secant`

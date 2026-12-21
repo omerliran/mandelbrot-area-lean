@@ -18,6 +18,72 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Interior disks at every attachment
+
+Let $g_U$ be the inverse multiplier of an attracting component $U$.
+For every nontrivial root of unity $w$ of exact order $q$ put $t=q^{-2}$.
+Fix $1<s\le4/3$ and write
+$$
+ \psi_w(z)=w(1-st+stz),\qquad
+ B_w f(z)= f(w)+\frac{f(w)-f(\psi_w(z))}{s}.
+$$
+The model $B_w g_U$ [agrees in value and complex derivative](MandelbrotArea/RadialSumPackingFoldChild.lean)
+with the actual child chart at $1$. It only uses points of the closed
+parent disk. The derivative is $-tw g'_U(\psi_w(z))$.
+
+### Full area at every generation
+
+Write $D(f)=\int_{\mathbb D}|f'|^2\,dA$. For every analytic $f$ of
+finite energy and any assigned boundary values, [Lean proves](MandelbrotArea/RadialSumPackingFoldMass.lean)
+$$
+ s^2\sum_w D(B_w f)=\int_{\bigcup_w\psi_w(\mathbb D)}|f'|^2\,dA
+ \ \le\ D(f).
+$$
+Indeed $|w-w'|\ge4/(qq')$ at distinct angles.
+The [disks are disjoint](MandelbrotArea/RadialSumPackingFoldRadius.lean)
+since for their radii $r=s/q^2$, $r'=s/(q')^2$,
+$(1-r)(1-r')|w-w'|^2\ge4rr'$. Use the change of variables for
+each affine insertion and sum over all turns.
+
+Let $D_0(f)=D(f)$ and $D_{j+1}(f)=\sum_w D_j(B_w f)$. Put
+$P_s(f)=\sum_{j\ge0}D_j(f)$. The [remainder bound](MandelbrotArea/RadialSumPackingFoldFlow.lean)
+$$
+ 0\le P_s(f)-\sum_{j<N}D_j(f)
+ \le \frac{s^{-2N}}{1-s^{-2}}D(f)
+$$
+includes **all Taylor coefficients** of every term. At $s=4/3$
+the ratio in the bound is $9/16$. In particular $P_s(f)=D(f)+\sum_w P_s(B_w f)$.
+
+### Exact unweighted sum
+
+For every actual component $V$, define
+$$
+ C_s(V)=P_s(g_V)-
+ \begin{cases}
+ P_s(B_w g_U),& V \text{ attached to } U \text{ at } w,\\
+ 0,& V \text{ primitive}.
+ \end{cases}
+$$
+Here the main cardioid counts as primitive. The two families of
+nonnegative terms are separately summable over **all parent periods**
+by the bound at $N=0$ and uniqueness of the parent. Thus
+[the identity in Lean](MandelbrotArea/RadialSumPackingFoldGlobal.lean) is
+$$
+ \sum_{|w|=1}R(w)=-2\sum_V C_s(V)=-2|H|,
+$$
+with $H$ the attracting locus. For the period-two disk,
+$C_s(V)>0$ for every allowed $s$.
+The actual derivative has modulus $1/4$, while the model at
+$w=-1$ uses the cardioid derivative $(1-z)/2$ strictly inside
+the unit circle and hence has modulus strictly below $1/4$.
+[The strict inequality propagates](MandelbrotArea/RadialSumPackingFoldTwo.lean)
+through every generation. The [outward quadratic model](#quadratic-terms-at-every-satellite-depth)
+has a different sign at this component.
+
+The bound concerns the generations of the model. It gives no rate
+for the sum of the differences over actual periods. A finite evaluation
+of that sum and the exceptional-area question remain open.
+
 ## Taylor errors at satellite contacts
 
 Let $U$ be an attracting component of period $m$, $w$ a primitive

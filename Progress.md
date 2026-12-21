@@ -22,6 +22,8 @@ two independent ways to recover the exact sum.
 
 [Weak visits on larger parameter disks](Surgery.md#weak-visits-on-larger-parameter-disks). If coverage fails, only boundedly many visits at a shielded scale can move appreciably on the tested parameter disks. Each moving visit forces every nearby orbit position to move at the same parameter. This gives a coverage test using one moving visit with many earlier neighbors.
 
+[Interior disks at every attachment](RadialSum.md#interior-disks-at-every-attachment). The model matches each contact in value and derivative. Disjoint disks give a geometric bound for the full area over all generations and an absolutely convergent correction over all components.
+
 [Taylor errors at satellite contacts](RadialSum.md#taylor-errors-at-satellite-contacts). For every parent, Lean proves that the squared errors in the Taylor approximations at the contact point sum over all cutoffs and all direct children. The proof bounds these errors using a derivative at one boundary point.
 
 [Excursions independent of the parent period](RadialSum.md#excursions-independent-of-the-parent-period). For a satellite of order $q$, Lean bounds the multiplier disk area where the old cycle's logarithmic displacement reaches $s$ by $32\pi/(s^2 q^4)$. The bounds sum over all angles even at threshold $s/\sqrt q$ and allow a different parent at each angle.
