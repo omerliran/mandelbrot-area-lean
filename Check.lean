@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceCompareRegular
+import MandelbrotArea.TraceCompareTrace
+import MandelbrotArea.TraceCompareReal
+import MandelbrotArea.TraceCompareBalance
+import MandelbrotArea.TraceComparePower
+import MandelbrotArea.TraceCompareOptimize
+import MandelbrotArea.TraceCompareLaw
+import MandelbrotArea.TraceCompareProject
+import MandelbrotArea.TraceCompareArea
+import MandelbrotArea.TraceCompareSplit
+import MandelbrotArea.TraceCompareTotalMass
 import MandelbrotArea.TraceCompareLabel
 import MandelbrotArea.TraceCompareResidual
 import MandelbrotArea.TraceCompareDebit
@@ -1748,6 +1759,33 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Compare.sandwich
+#check Periods.Backward.Tube.Compare.compare_limit
+#check Periods.Backward.Tube.Compare.trace
+#check Periods.Backward.Tube.Compare.squarePi_nonneg
+#check Periods.Backward.Tube.Compare.bounded
+#check Periods.Backward.Tube.Compare.real_bound
+#check Periods.Backward.Tube.Compare.balance
+#check Periods.Backward.Tube.Compare.balanced
+#check Periods.Backward.Tube.Compare.geometric
+#check Periods.Backward.Tube.Compare.poly
+#check Periods.Backward.Tube.Compare.absorbed
+#check Periods.Backward.Tube.Compare.optimize
+#check Periods.Backward.Tube.Compare.power
+#check Periods.Backward.Tube.Compare.null
+#check Periods.Backward.Tube.Compare.absolute
+#check Periods.Backward.Tube.Compare.fiber_point
+#check Periods.Backward.Tube.Compare.fiber_total
+#check Periods.Backward.Tube.Compare.project_lt
+#check Periods.Backward.Tube.Compare.project
+#check Periods.Backward.Tube.Compare.area_law
+#check Periods.Backward.Tube.Compare.split_model
+#check Periods.Backward.Tube.Compare.decomposition
+#check Periods.Backward.Tube.Compare.null_above
+#check Periods.Backward.Tube.Compare.total_mass
+#check Periods.Backward.Tube.Compare.sum_bound
+#check Periods.Backward.Tube.Compare.trace_power
+#check Periods.Backward.Tube.Compare.trace_area
 #check Periods.Backward.Tube.Compare.label_nonneg
 #check Periods.Backward.Tube.Compare.allowance
 #check Periods.Backward.Tube.Compare.measurable_residual
@@ -7869,6 +7907,33 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Compare.sandwich
+#print axioms Periods.Backward.Tube.Compare.compare_limit
+#print axioms Periods.Backward.Tube.Compare.trace
+#print axioms Periods.Backward.Tube.Compare.squarePi_nonneg
+#print axioms Periods.Backward.Tube.Compare.bounded
+#print axioms Periods.Backward.Tube.Compare.real_bound
+#print axioms Periods.Backward.Tube.Compare.balance
+#print axioms Periods.Backward.Tube.Compare.balanced
+#print axioms Periods.Backward.Tube.Compare.geometric
+#print axioms Periods.Backward.Tube.Compare.poly
+#print axioms Periods.Backward.Tube.Compare.absorbed
+#print axioms Periods.Backward.Tube.Compare.optimize
+#print axioms Periods.Backward.Tube.Compare.power
+#print axioms Periods.Backward.Tube.Compare.null
+#print axioms Periods.Backward.Tube.Compare.absolute
+#print axioms Periods.Backward.Tube.Compare.fiber_point
+#print axioms Periods.Backward.Tube.Compare.fiber_total
+#print axioms Periods.Backward.Tube.Compare.project_lt
+#print axioms Periods.Backward.Tube.Compare.project
+#print axioms Periods.Backward.Tube.Compare.area_law
+#print axioms Periods.Backward.Tube.Compare.split_model
+#print axioms Periods.Backward.Tube.Compare.decomposition
+#print axioms Periods.Backward.Tube.Compare.null_above
+#print axioms Periods.Backward.Tube.Compare.total_mass
+#print axioms Periods.Backward.Tube.Compare.sum_bound
+#print axioms Periods.Backward.Tube.Compare.trace_power
+#print axioms Periods.Backward.Tube.Compare.trace_area
 #print axioms Periods.Backward.Tube.Compare.label_nonneg
 #print axioms Periods.Backward.Tube.Compare.allowance
 #print axioms Periods.Backward.Tube.Compare.measurable_residual

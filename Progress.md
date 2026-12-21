@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[A power comparison on all sets](AtOne.md#a-power-comparison-on-all-sets). Lean bounds the horizontal measure and the full trace by a power of the vertical measure. Every rational exponent strictly between 0 and $1/257$ works uniformly over $|c|<3$. This also controls the trace above any parameter set in that disk by the same power of its planar area.
+
 [Comparing the two finite derivative measures](AtOne.md#comparing-the-two-finite-derivative-measures). At each finite depth beyond the cutoff, Lean bounds the parameter derivative mass by a multiple of the phase derivative mass and a vanishing additive error on arbitrary subsets of the open tests.
 
 [Packing all surviving preimages](AtOne.md#packing-all-surviving-preimages). Lean bounds the sum of inverse squared derivatives on a whole fiber by separating preimages with a forward quadratic estimate. A weighted change of variables integrates the bound.

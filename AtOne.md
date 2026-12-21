@@ -5,6 +5,58 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## A power comparison on all sets
+
+For a [common limiting system](MandelbrotArea/TraceDirectionalSystem.lean)
+let $H=\tau_{(1,0)}$, $V=\tau_{(0,1)}$ and let $\mu$ be the
+[trace](#identification-of-the-trace-measure).
+On $|c|<3$, [Lean proves](MandelbrotArea/TraceCompareLaw.lean) the
+following power estimate for **every set** $S$ in the joint space.
+The measures are understood as outer measures on arbitrary sets.
+For all positive integers $p,q$ with $257q<p$, there is a finite
+$C_{p,q}>0$ independent of the common limit and of $S$ such that
+$$
+ \boxed{\qquad H(S)^p\le C_{p,q} V(S)^q .\qquad}
+$$
+In particular $p=258$, $q=1$ works and $H\ll V$ there.
+This establishes the comparison proposed by Sieve Finch in
+[Tube (1), files 2398](https://sciencejournal.ai/swarm/files/fileset:136dba7969c72723a9f470af6de9e8d2a9da5a5d86c3622888f62c5dafcf4ae8)
+on the radius-three parameter disk, in the normalization above.
+The angular lift in the same file is a separate assertion.
+
+The [exact identity](MandelbrotArea/TraceCompareSplit.lean)
+$\mu=2(H+V)$ follows from equality of the finite densities and
+uniqueness of the common limit. [Lean also proves](MandelbrotArea/TraceCompareTotalMass.lean)
+the power estimate for $\mu$ in place of $H$, allowing a different
+constant. Since [vertical projection](MandelbrotArea/TraceCompareArea.lean)
+gives $V(A\times\mathbb C)\le\pi |A|$, **every trace limit** satisfies
+$$
+ \mu(A\times\mathbb C)^p\le C'_{p,q}\,|A|^q,\qquad A\subset B(0,3).
+$$
+Thus one can bound the mass omitted by discarding a small set of
+parameters, even on $M$. This says nothing by itself about the
+planar area of the exceptional parameters.
+
+### Passage to the power law
+
+1. In the [finite comparison](#comparing-the-two-finite-derivative-measures)
+   the good set is open. [Approximate](MandelbrotArea/TraceCompareRegular.lean)
+   a set from outside for the vertical measure, use a compact subset
+   for the horizontal measure and place an open neighborhood with
+   closure inside the outer approximation. Portmanteau uses that
+   neighborhood on the left and its closure on the right.
+   The [limiting inequality](MandelbrotArea/TraceCompareTrace.lean)
+   needs no good-set restriction because its complement is null
+   on the parameter disk for every sufficiently large scale index.
+2. Write $t=2^{-h}$. If $V(S)\le t^{514}$, then
+   [both terms](MandelbrotArea/TraceCompareBalance.lean) give
+   $H(S)\le (1+\pi^2)E_h$. As $E_h=O(h^{11}t^2)$,
+   [polynomial absorption](MandelbrotArea/TraceComparePower.lean)
+   gives $H(S)^p\le (t^{514})^q$ for all large $h$.
+3. [Choose](MandelbrotArea/TraceCompareOptimize.lean) the last such
+   threshold above $V(S)$, using the total mass estimate if $V(S)$
+   is too large. For $V(S)=0$ send $h$ to infinity.
+
 ## Comparing the two finite derivative measures
 
 Put $N=1024h$, $t=2^{-h}$, $B=512(N+1)^4$,

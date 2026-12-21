@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,906 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,381 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,935 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,392 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7214,15 +7214,26 @@ These 34,906 theorem names come from the Lean environment used by [Audit.lean](A
 * [Towers](MandelbrotArea/Towers.lean) **`MandelbrotArea.Periods.`** `Neighborhoods.gap_survivors` `Neighborhoods.gap_zero_of_cover` `Neighborhoods.linear_null` `Neighborhoods.no_linear_cover` `Neighborhoods.survivor_area` `Neighborhoods.thin_ae` `Neighborhoods.weight.eq_1` `gap_converges` `gap_zero_iff`
 * [TraceAssembly](MandelbrotArea/TraceAssembly.lean) **`MandelbrotArea.Periods.Susceptibility.`** `assemble` `cauchy_trace` `kernel.eq_1` `power_kernel` `power_trace` `powers`
 * [TraceCollars](MandelbrotArea/TraceCollars.lean) **`MandelbrotArea.Periods.Susceptibility.`** `cauchy_analytic` `coeff_sum` `kernel_vanish` `restrict_center`
+* [TraceCompareArea](MandelbrotArea/TraceCompareArea.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `area_law` `project` `project_lt`
+* [TraceCompareBalance](MandelbrotArea/TraceCompareBalance.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `balance` `balanced`
 * [TraceCompareDebit](MandelbrotArea/TraceCompareDebit.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `cancel` `transfer`
 * [TraceCompareDue](MandelbrotArea/TraceCompareDue.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `due_integral` `sum_cost`
 * [TraceCompareFinite](MandelbrotArea/TraceCompareFinite.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `finite` `sequence_apply`
 * [TraceCompareLabel](MandelbrotArea/TraceCompareLabel.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `allowance` `label.eq_1` `label_nonneg`
+* [TraceCompareLaw](MandelbrotArea/TraceCompareLaw.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `absolute` `null` `power`
 * [TraceCompareLocal](MandelbrotArea/TraceCompareLocal.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `due_borel` `piece_bound` `slice`
+* [TraceCompareOptimize](MandelbrotArea/TraceCompareOptimize.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `optimize`
 * [TraceComparePiece](MandelbrotArea/TraceComparePiece.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `piece_borel` `piece_point` `piece_terminal` `target.eq_1` `target_borel`
+* [TraceComparePower](MandelbrotArea/TraceComparePower.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `absorbed` `constant.eq_1` `geometric` `poly`
 * [TraceComparePrice](MandelbrotArea/TraceComparePrice.lean) **`MandelbrotArea.Periods.Backward.Tube.`** `Compare.final_price` `Compare.length_scale` `Compare.overhead` `Compare.unit_cost` `Compare.unit_scale` `Fiber.cost.eq_1` `Fiber.price.eq_1` `cap.eq_1` `cap.eq_2` `length.eq_1` `length.eq_2` `order.eq_1` `order.eq_2`
+* [TraceCompareProject](MandelbrotArea/TraceCompareProject.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `fiber_point` `fiber_total`
+* [TraceCompareReal](MandelbrotArea/TraceCompareReal.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `bounded` `real_bound` `squarePi.eq_1` `squarePi_nonneg`
+* [TraceCompareRegular](MandelbrotArea/TraceCompareRegular.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `compare_limit` `sandwich`
 * [TraceCompareResidual](MandelbrotArea/TraceCompareResidual.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `measurable_residual` `rate.eq_1` `rate_nonneg` `residual.eq_1` `separate` `split_norm` `vanish`
+* [TraceCompareSplit](MandelbrotArea/TraceCompareSplit.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `decomposition` `null_above` `split_model`
 * [TraceCompareTotal](MandelbrotArea/TraceCompareTotal.lean) **`MandelbrotArea.Periods.Backward.Tube.`** `Compare.fubini` `Compare.integral_bound` `Wide.domain.eq_1`
+* [TraceCompareTotalMass](MandelbrotArea/TraceCompareTotalMass.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `sum_bound` `total_mass` `trace_area` `trace_power`
+* [TraceCompareTrace](MandelbrotArea/TraceCompareTrace.lean) **`MandelbrotArea.Periods.Backward.Tube.Compare.`** `trace`
 * [TraceComponents](MandelbrotArea/TraceComponents.lean) **`MandelbrotArea.Periods.Susceptibility.`** `duration.eq_1` `image_roots` `root_candidate` `root_eq` `root_iff` `root_positive` `roots.eq_1` `tested_multiple` `tested_root` `tests_supported`
 * [TraceCoordinate](MandelbrotArea/TraceCoordinate.lean) **`MandelbrotArea.Periods.Susceptibility.`** `Coordinate.analytic` `Coordinate.coefficient` `Coordinate.left` `Coordinate.right` `Coordinate.start` `exists_coordinate` `origin_analytic`
 * [TraceCorrection](MandelbrotArea/TraceCorrection.lean) **`MandelbrotArea.Periods.Susceptibility.`** `Coordinate.correction_analytic` `Coordinate.correction_error` `Coordinate.inverse_chart` `Coordinate.nonzero` `Coordinate.polynomial` `cascade_error` `correction.eq_1`
