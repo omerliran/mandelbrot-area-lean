@@ -18,6 +18,46 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Excursions independent of the parent period
+
+For each primitive root $w$ of order $q>1$, choose **any** attracting
+component $U$, possibly depending on $w$. Let $V$ be its direct child
+at $w$. On the open multiplier disk of $V$ let $R$ be the old cycle's
+multiplier and $H=\log R-\log w$ the analytic displacement with
+$H(1)=0$. Put $t=1/q^2$. Write $E_w(s)=\{z:|z|<1,\ |H(z)|\ge s\}$.
+
+* On every circle $0\le r<1$ the
+  [fraction of angles](MandelbrotArea/RadialSumHeightArc.lean) with
+  $re^{i\theta}\in E_w(s)$ is at most $4t/(s+2t)$ for $s>0$.
+* For $s\ge 2t$ the [area](MandelbrotArea/RadialSumHeightArea.lean)
+  satisfies $|E_w(s)|\le 32\pi s t^2/(s+2t)^3$.
+  For all $s>0$ it satisfies $|E_w(s)|\le 32\pi t^2/s^2$.
+* The [sums](MandelbrotArea/RadialSumHeightPool.lean) over **all**
+  turns converge. In each term use the respective child coordinate.
+  $$
+    \sum_w |E_w(s)| \le \frac{32\pi}{s^2}
+           \frac{\zeta(3)-\zeta(4)}{\zeta(4)},\qquad
+    \sum_w |E_w(s/\sqrt q)| \le \frac{32\pi}{s^2}
+           \frac{\zeta(2)-\zeta(3)}{\zeta(3)} .
+  $$
+
+Indeed $H$ has positive real part. The real part of
+[$H/(s+H)$](MandelbrotArea/RadialSumHeightCut.lean) is nonnegative and
+at least $1/2$ on $E_w(s)$. The boundary Julia inequality gives
+$|H(0)|^2\le 2t\operatorname{Re}H(0)$, so the
+[detector at the origin](MandelbrotArea/RadialSumHeightOrigin.lean)
+has real part at most $2t/(s+2t)$. Apply the mean value theorem on
+the circle. For the area estimate, Julia gives
+$(1-|z|)|H(z)|\le 2t(1+|z|)$. The level set lies in the
+[outer annulus](MandelbrotArea/RadialSumHeightRing.lean) with inner
+radius $\max(0,(s-2t)/(s+2t))$. The integral of the detector on that
+annulus is its area times the center value by subtraction of disk means.
+
+These estimates do not use the period-dependent bound below. They
+concern area in the **multiplier disk**. Transferring them to parameter
+area requires control of the inverse chart derivative, and extending
+them to the whole satellite copy requires further work.
+
 ## Area error for high satellite orders
 
 Fix an attracting component $U$ of period $m$ with inverse multiplier

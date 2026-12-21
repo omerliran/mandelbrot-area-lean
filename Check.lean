@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumHeightCut
+import MandelbrotArea.RadialSumHeightIntegral
+import MandelbrotArea.RadialSumHeightOrigin
+import MandelbrotArea.RadialSumHeightArc
+import MandelbrotArea.RadialSumHeightRing
+import MandelbrotArea.RadialSumHeightArea
+import MandelbrotArea.RadialSumHeightPool
 import MandelbrotArea.RimReturnPlanePivotRatio
 import MandelbrotArea.RimReturnPlanePivotEntry
 import MandelbrotArea.RimReturnPlanePivotReciprocal
@@ -1014,6 +1021,29 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.denom
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.scale
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.unit
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.level
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.positive
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.detects
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.charge
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.measurable_level
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.analytic_detector
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.detector_cap
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.origin_disk
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.origin
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.excursion_radius
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.arc_point
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.arc_continuous
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.arc_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.excursion_measurable
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.radial_floor
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.annulus
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.refined_area
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.area_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.pooled_area
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.shrinking_area
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Pivot.ratios
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Pivot.quiet
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Pivot.reference
@@ -4806,6 +4836,29 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.denom
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.scale
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.unit
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.level
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.positive
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.detects
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.charge
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.measurable_level
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.analytic_detector
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.detector_cap
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.origin_disk
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.origin
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.excursion_radius
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.arc_point
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.arc_continuous
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.arc_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.excursion_measurable
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.radial_floor
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.annulus
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.refined_area
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.area_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.pooled_area
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.shrinking_area
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Pivot.ratios
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Pivot.quiet
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Pivot.reference

@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 31,900 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,647 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 31,924 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,654 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -2308,6 +2308,13 @@ These 31,900 theorem names come from the Lean environment used by [Audit.lean](A
 * [RadialSumGap](MandelbrotArea/RadialSumGap.lean) **`MandelbrotArea.Periods.RadialSum.Spectrum.`** `combined` `difference.eq_1` `fast` `inverse_gap` `paired_error` `radius_log` `sharp_mesh` `sharp_patch`
 * [RadialSumGram](MandelbrotArea/RadialSumGram.lean) **`MandelbrotArea.Periods.RadialSum.Affine.`** `cell_sum` `gram.eq_1` `pair_moment` `pair_moment_le` `poly.eq_1` `polynomial_sum` `sampleCell.eq_1` `unit_pair`
 * [RadialSumGrid](MandelbrotArea/RadialSumGrid.lean) **`MandelbrotArea.Periods.RadialSum.`** `average.eq_1` `average_error` `average_le` `diagonal` `mode.eq_1` `primitive` `unit`
+* [RadialSumHeightArc](MandelbrotArea/RadialSumHeightArc.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.`** `arc_bound` `arc_continuous` `arc_point`
+* [RadialSumHeightArea](MandelbrotArea/RadialSumHeightArea.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.`** `area_bound` `refined_area`
+* [RadialSumHeightCut](MandelbrotArea/RadialSumHeightCut.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.`** `denom` `detects` `gate.eq_1` `level` `positive` `scale` `unit`
+* [RadialSumHeightIntegral](MandelbrotArea/RadialSumHeightIntegral.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.`** `analytic_detector` `charge` `detector_cap` `measurable_level`
+* [RadialSumHeightOrigin](MandelbrotArea/RadialSumHeightOrigin.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.`** `excursion_radius` `origin` `origin_disk`
+* [RadialSumHeightPool](MandelbrotArea/RadialSumHeightPool.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.`** `pooled_area` `shrinking_area`
+* [RadialSumHeightRing](MandelbrotArea/RadialSumHeightRing.lean) **`MandelbrotArea.Periods.RadialSum.Affine.Quadratic.Reciprocal.Spread.`** `annulus` `excursion_measurable` `radial_floor`
 * [RadialSumHigher](MandelbrotArea/RadialSumHigher.lean) **`MandelbrotArea.Periods.RadialSum.Affine.`** `covariance_swap` `quadratic_formula` `remainder_total` `selected.eq_1` `separated` `throughTwo.eq_1` `through_quadratic`
 * [RadialSumHyperCoefficient](MandelbrotArea/RadialSumHyperCoefficient.lean) **`MandelbrotArea.Periods.RadialSum.TracePair.Hyper.`** `D_step` `coefficient.eq_1` `coefficient_eq` `coefficient_pos` `coefficient_step` `coefficient_zero` `model.eq_1` `number_step` `ratio.eq_1` `representation`
 * [RadialSumHyperFar](MandelbrotArea/RadialSumHyperFar.lean) **`MandelbrotArea.Periods.RadialSum.TracePair.Hyper.`** `allowance.eq_1` `allowance_sum` `dominated` `far_actual` `far_target` `gap_limit` `price.eq_1` `rate_bound` `ready`

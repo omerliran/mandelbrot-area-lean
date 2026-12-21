@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Excursions independent of the parent period](RadialSum.md#excursions-independent-of-the-parent-period). For a satellite of order $q$, Lean bounds the multiplier disk area where the old cycle's logarithmic displacement reaches $s$ by $32\pi/(s^2 q^4)$. The bounds sum over all angles even at threshold $s/\sqrt q$ and allow a different parent at each angle.
+
 [One early return controls later positions](Surgery.md#one-early-return-controls-later-positions). Without requiring a collision, Lean bounds the motion of every bounded visit and all its Taylor orders on one disk. A sufficiently large signed response forces a nearby center through the tested index. A large signed sum at a strong visit also separates every earlier strong visit from all other positions in the orbit segment.
 
 [Returning orbits at nearby parameters](Surgery.md#returning-orbits-at-nearby-parameters). Lean proves a two-variable orbit estimate through a fixed multiple of an initial segment without strong visits. Following any small return at a nearby parameter, the block repeats with controlled errors in its positions, derivatives and both inverse derivative sums. The time of the return is unrestricted.
