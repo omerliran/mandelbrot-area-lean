@@ -5,6 +5,53 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## The vertical trace and the angular lift
+
+Let $X=M\times(-\pi,\pi)$ with $\lambda=dA(c)\,d\theta$.
+Write $j(c,\theta)=(c,Z(c,\theta))$ for the [landing map](#landing-and-the-green-measure-on-every-connected-fiber)
+and let $V$ be the vertical measure in any common system. Lean proves
+[the identity of measures](MandelbrotArea/TraceLiftLaw.lean)
+$$
+ j_*\lambda=8 V|_{M\times\mathbb C}.
+$$
+In particular [for every measurable](MandelbrotArea/TraceLiftProjection.lean)
+$S\subset M$,
+$$
+ V(S\times\mathbb C)=\frac\pi4 |S| .
+$$
+The factor is determined by the $1/8$ normalization of the vertical
+Laplacian and the $2\pi$ mass of each dynamical Green measure.
+
+For $\ell=L\circ j$, all $a,b\in\mathbb C$ and every Borel set $K$ in
+the joint plane, [the directional measures](MandelbrotArea/TraceLiftGraph.lean)
+satisfy
+$$
+ 8\tau_{(a,b)}(K\cap(M\times\mathbb C))
+    =\int_{j^{-1}(K)}|b-a\ell|^2\,d\lambda .
+$$
+Thus $\ell\in L^2(\lambda)$. The
+[tail estimates](MandelbrotArea/TraceLiftNorm.lean) also give
+$R^2(\int_{|\ell|\ge R}|\ell|^2\,d\lambda)^{257}\le C$.
+
+### Restriction to a closed parameter set
+
+Use a smooth function $0\le f\le1$ with support in the sense
+$\{f\ne0\}=\mathbb C\setminus M$. Then $(1-f)^n$ converges pointwise
+to $\mathbf1_M$. The [vertical operator](MandelbrotArea/TraceLiftMask.lean)
+commutes with multiplication by these factors. Dominated convergence
+therefore [restricts the test identity](MandelbrotArea/TraceLiftRestriction.lean)
+to $M$, including any boundary mass. Apply Fubini and the
+[dynamical plane result](MandelbrotArea/TraceLiftProduct.lean).
+
+The two measures give full mass to the interior of the testing box.
+For the vertical measure this uses [escape from a fixed disk](MandelbrotArea/TraceLiftInterior.lean)
+and a weak limit on open sets. Approximating indicators of
+[arbitrary open sets](MandelbrotArea/TraceLiftOpen.lean) inside this
+box by smooth tests gives the measure identity.
+
+Identifying $\ell$ with the radial limit of $\partial_c\psi_c$ requires
+another argument. The marginal formula does not evaluate $|M|$.
+
 ## Landing and the Green measure on every connected fiber
 
 There is a [jointly Borel map](MandelbrotArea/TraceLandingMeasurable.lean)

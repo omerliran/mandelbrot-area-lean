@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,319 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,501 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,360 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,511 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7340,6 +7340,16 @@ These 35,319 theorem names come from the Lean environment used by [Audit.lean](A
 * [TraceLandingPolar](MandelbrotArea/TraceLandingPolar.lean) **`MandelbrotArea.Periods.Backward.Tube.`** `Shore.approach_cont` `Shore.polar` `Shore.rectangle.eq_1` `Shore.rectangle_int` `Slice.rate.eq_1`
 * [TraceLandingRadial](MandelbrotArea/TraceLandingRadial.lean) **`MandelbrotArea.Periods.Backward.Tube.Shore.`** `radial_limit`
 * [TraceLandingSpokes](MandelbrotArea/TraceLandingSpokes.lean) **`MandelbrotArea.Periods.Backward.Tube.Shore.`** `bounded` `energy.eq_1` `energy_measurable` `finite` `positive` `radial_energy` `sub`
+* [TraceLiftFiber](MandelbrotArea/TraceLiftFiber.lean) **`MandelbrotArea.Periods.Backward.Tube.Lift.`** `compact` `first` `second` `slice` `smooth`
+* [TraceLiftGraph](MandelbrotArea/TraceLiftGraph.lean) **`MandelbrotArea.Periods.Backward.Tube.Lift.`** `borel` `directions` `horizontal` `inside` `lift_integral`
+* [TraceLiftInterior](MandelbrotArea/TraceLiftInterior.lean) **`MandelbrotArea.Periods.Backward.Tube.Lift.`** `angular_box` `escape` `open_rim` `vertical_box`
+* [TraceLiftLaw](MandelbrotArea/TraceLiftLaw.lean) **`MandelbrotArea.Periods.Backward.Tube.Lift.`** `law` `preimage` `test` `transport`
+* [TraceLiftMask](MandelbrotArea/TraceLiftMask.lean) **`MandelbrotArea.Periods.Backward.Tube.Lift.`** `mask` `weighted`
+* [TraceLiftNorm](MandelbrotArea/TraceLiftNorm.lean) **`MandelbrotArea.Periods.Backward.Tube.Lift.`** `angular_tail` `norm_law` `square_integrable`
+* [TraceLiftOpen](MandelbrotArea/TraceLiftOpen.lean) **`MandelbrotArea.Periods.Backward.Tube.Lift.`** `approximate` `open_mass`
+* [TraceLiftProduct](MandelbrotArea/TraceLiftProduct.lean) **`MandelbrotArea.Periods.Backward.Tube.Lift.`** `angular.eq_1` `finite_angular` `finite_rays` `image` `measurable_endpoint` `small` `smooth_test`
+* [TraceLiftProjection](MandelbrotArea/TraceLiftProjection.lean) **`MandelbrotArea.Periods.Backward.Tube.Lift.`** `area` `endpoint.eq_1` `project_rays` `projection` `rays.eq_1`
+* [TraceLiftRestriction](MandelbrotArea/TraceLiftRestriction.lean) **`MandelbrotArea.Periods.Backward.Tube.Lift.`** `mask_limit` `measurable_over` `over.eq_1` `restriction`
 * [TraceLogarithm](MandelbrotArea/TraceLogarithm.lean) **`MandelbrotArea.Periods.Susceptibility.`** `log_derivative` `log_derivative_coeff` `log_series`
 * [TraceLooseAway](MandelbrotArea/TraceLooseAway.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `away` `count` `payment` `weighted.eq_1`
 * [TraceLooseContract](MandelbrotArea/TraceLooseContract.lean) **`MandelbrotArea.Periods.Backward.Tube.Loose.`** `Slack.absorb` `Slack.distortion` `Slack.separated` `allowance.eq_1`

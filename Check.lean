@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceLiftFiber
+import MandelbrotArea.TraceLiftMask
+import MandelbrotArea.TraceLiftRestriction
+import MandelbrotArea.TraceLiftProduct
+import MandelbrotArea.TraceLiftInterior
+import MandelbrotArea.TraceLiftOpen
+import MandelbrotArea.TraceLiftLaw
+import MandelbrotArea.TraceLiftProjection
+import MandelbrotArea.TraceLiftGraph
+import MandelbrotArea.TraceLiftNorm
 import MandelbrotArea.TraceLandingSpokes
 import MandelbrotArea.TraceLandingLength
 import MandelbrotArea.TraceLandingConvergence
@@ -1868,6 +1878,41 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Lift.first
+#check Periods.Backward.Tube.Lift.second
+#check Periods.Backward.Tube.Lift.slice
+#check Periods.Backward.Tube.Lift.smooth
+#check Periods.Backward.Tube.Lift.compact
+#check Periods.Backward.Tube.Lift.weighted
+#check Periods.Backward.Tube.Lift.mask
+#check Periods.Backward.Tube.Lift.measurable_over
+#check Periods.Backward.Tube.Lift.mask_limit
+#check Periods.Backward.Tube.Lift.restriction
+#check Periods.Backward.Tube.Lift.small
+#check Periods.Backward.Tube.Lift.measurable_endpoint
+#check Periods.Backward.Tube.Lift.image
+#check Periods.Backward.Tube.Lift.smooth_test
+#check Periods.Backward.Tube.Lift.open_rim
+#check Periods.Backward.Tube.Lift.escape
+#check Periods.Backward.Tube.Lift.vertical_box
+#check Periods.Backward.Tube.Lift.angular_box
+#check Periods.Backward.Tube.Lift.approximate
+#check Periods.Backward.Tube.Lift.open_mass
+#check Periods.Backward.Tube.Lift.law
+#check Periods.Backward.Tube.Lift.test
+#check Periods.Backward.Tube.Lift.preimage
+#check Periods.Backward.Tube.Lift.transport
+#check Periods.Backward.Tube.Lift.project_rays
+#check Periods.Backward.Tube.Lift.projection
+#check Periods.Backward.Tube.Lift.area
+#check Periods.Backward.Tube.Lift.inside
+#check Periods.Backward.Tube.Lift.lift_integral
+#check Periods.Backward.Tube.Lift.borel
+#check Periods.Backward.Tube.Lift.directions
+#check Periods.Backward.Tube.Lift.horizontal
+#check Periods.Backward.Tube.Lift.norm_law
+#check Periods.Backward.Tube.Lift.square_integrable
+#check Periods.Backward.Tube.Lift.angular_tail
 #check Periods.Backward.Tube.Shore.positive
 #check Periods.Backward.Tube.Shore.sub
 #check Periods.Backward.Tube.Shore.bounded
@@ -8299,6 +8344,41 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Lift.first
+#print axioms Periods.Backward.Tube.Lift.second
+#print axioms Periods.Backward.Tube.Lift.slice
+#print axioms Periods.Backward.Tube.Lift.smooth
+#print axioms Periods.Backward.Tube.Lift.compact
+#print axioms Periods.Backward.Tube.Lift.weighted
+#print axioms Periods.Backward.Tube.Lift.mask
+#print axioms Periods.Backward.Tube.Lift.measurable_over
+#print axioms Periods.Backward.Tube.Lift.mask_limit
+#print axioms Periods.Backward.Tube.Lift.restriction
+#print axioms Periods.Backward.Tube.Lift.small
+#print axioms Periods.Backward.Tube.Lift.measurable_endpoint
+#print axioms Periods.Backward.Tube.Lift.image
+#print axioms Periods.Backward.Tube.Lift.smooth_test
+#print axioms Periods.Backward.Tube.Lift.open_rim
+#print axioms Periods.Backward.Tube.Lift.escape
+#print axioms Periods.Backward.Tube.Lift.vertical_box
+#print axioms Periods.Backward.Tube.Lift.angular_box
+#print axioms Periods.Backward.Tube.Lift.approximate
+#print axioms Periods.Backward.Tube.Lift.open_mass
+#print axioms Periods.Backward.Tube.Lift.law
+#print axioms Periods.Backward.Tube.Lift.test
+#print axioms Periods.Backward.Tube.Lift.preimage
+#print axioms Periods.Backward.Tube.Lift.transport
+#print axioms Periods.Backward.Tube.Lift.project_rays
+#print axioms Periods.Backward.Tube.Lift.projection
+#print axioms Periods.Backward.Tube.Lift.area
+#print axioms Periods.Backward.Tube.Lift.inside
+#print axioms Periods.Backward.Tube.Lift.lift_integral
+#print axioms Periods.Backward.Tube.Lift.borel
+#print axioms Periods.Backward.Tube.Lift.directions
+#print axioms Periods.Backward.Tube.Lift.horizontal
+#print axioms Periods.Backward.Tube.Lift.norm_law
+#print axioms Periods.Backward.Tube.Lift.square_integrable
+#print axioms Periods.Backward.Tube.Lift.angular_tail
 #print axioms Periods.Backward.Tube.Shore.positive
 #print axioms Periods.Backward.Tube.Shore.sub
 #print axioms Periods.Backward.Tube.Shore.bounded
