@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[The Lyapunov exponent for almost every landing angle](AtOne.md#the-lyapunov-exponent-for-almost-every-landing-angle). Both dynamical and parameter derivatives along the critical orbit have exponent $\log 2$ almost surely in angle. The proof uses the second moment of cut logarithms and interpolation between sixth powers.
+
 [An upper bound for products at separated times](AtOne.md#an-upper-bound-for-products-at-separated-times). Cutting the logarithm off below at $-k\log 4$ gives an exponentially decreasing upper bound on the angular mean of two factors separated by at least $10k$ iterates.
 
 [Uniform harmonic measure of critical returns](AtOne.md#uniform-harmonic-measure-of-critical-returns). The fraction of angles with $|P_n(c(\theta))|\le r^2$ is at most $8r$ for every $n$. Almost every angle eventually satisfies $|P_n(c(\theta))|>(n+1)^{-4}$.

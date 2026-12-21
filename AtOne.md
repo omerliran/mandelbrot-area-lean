@@ -5,6 +5,50 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## The Lyapunov exponent for almost every landing angle
+
+For Lebesgue almost every $\theta\in(-\pi,\pi)$, set $c=c(\theta)$ and
+$D_n=(f_c^n)'(c)$, where $f_c(z)=z^2+c$. Write $P_n(c)=f_c^n(c)$.
+The [dynamical exponent](MandelbrotArea/FaberTypicalExponent.lean) and
+[parameter exponent](MandelbrotArea/FaberTypicalTransverse.lean) satisfy
+$$
+ \lim_n\frac{\log |D_n|}{n}
+ =\lim_n\frac{\log |P_n'(c)|}{n} = \log 2 .
+$$
+In particular every fixed $0<r<2$ satisfies $|D_n|>r^n$ eventually.
+The set of full angular measure is common to all such $r$.
+Every positive inverse power of $|D_n|$ is summable.
+For context on the Collet-Eckmann conclusion under harmonic measure,
+see [Smirnov, Symbolic dynamics and Collet-Eckmann conditions](https://www.unige.ch/~smirnov/papers/symbolic-j.pdf).
+The Lean argument here starts with angular means of polynomials.
+
+### From pair estimates to convergence
+
+Use $C_{k,i}$ and $B_k$ as in the next section, and normalized
+angular measure $\sigma$. For each $i$ at most $20k$ indices $j$
+need the weaker bound. Thus for $k\ge3$ and $n>0$ the
+[second moment](MandelbrotArea/FaberTypicalSecond.lean) satisfies
+$$
+ \int\left(\frac1n\sum_{i<n} C_{k,i}\right)^2d\sigma
+ \le 18 B_k 2^{1-k}+\frac{20kB_k^2}{n}.
+$$
+Replacing the cut logarithms by $\log |P_i|$ costs at most $2^{1-k}$
+in the mean absolute error of the average. At $n=k^6$ both upper
+bounds are summable. Integrate the two nonnegative series to obtain
+[almost sure convergence](MandelbrotArea/FaberTypicalSubsequence.lean)
+of the uncut averages to zero along these indices.
+
+The sums $\sum_{i<n}(1-\log|P_i|)$ are increasing and consecutive
+sixth powers have ratio tending to one. [Interpolation](MandelbrotArea/FaberTypicalSandwich.lean)
+gives the [full sequence limit](MandelbrotArea/FaberTypicalLaw.lean).
+The product $D_n=\prod_{i<n} 2P_i$ gives the first exponent.
+The ratio $P_n'(c)/D_n$ tends to $\sum_{i\ge0}D_i^{-1}$, which is
+[nonzero](MandelbrotArea/SummableTransversality.lean), giving the second.
+
+The quantifier is over angles. This proves neither zero area for the
+corresponding filled Julia sets nor coverage for all infinitely
+renormalizable parameters.
+
 ## An upper bound for products at separated times
 
 Use normalized angular measure $d\sigma=d\theta/(2\pi)$, and let

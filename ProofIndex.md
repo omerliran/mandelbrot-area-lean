@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,187 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,208 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,227 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,216 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -707,6 +707,14 @@ These 34,187 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberSelf](MandelbrotArea/FaberSelf.lean) **`MandelbrotArea.Faber.`** `Dirichlet.analytic` `Dirichlet.diagonal` `Dirichlet.finite` `Dirichlet.real_sum` `Row.dirichlet` `entry.eq_1`
 * [FaberTail](MandelbrotArea/FaberTail.lean) **`MandelbrotArea.Faber.`** `tail.eq_1` `tail.eq_2` `tail.eq_def` `tail_analytic` `tail_coeff` `tail_recover`
 * [FaberTransport](MandelbrotArea/FaberTransport.lean) **`MandelbrotArea.Faber.`** `Row.analytic` `Row.entire` `Row.expand` `Row.local_eq` `Row.pos` `transport`
+* [FaberTypicalCount](MandelbrotArea/FaberTypicalCount.lean) **`MandelbrotArea.Faber.Typical.`** `count` `diagonal_nonneg` `entry` `far_nonneg` `row`
+* [FaberTypicalExponent](MandelbrotArea/FaberTypicalExponent.lean) **`MandelbrotArea.Faber.`** `Return.depth.eq_1` `Typical.collet_eckmann` `Typical.exponent` `Typical.growth` `Typical.log_derivative` `Typical.regular_dyn`
+* [FaberTypicalLaw](MandelbrotArea/FaberTypicalLaw.lean) **`MandelbrotArea.Faber.Typical.`** `depth_le_one` `law` `monotone_defect`
+* [FaberTypicalSandwich](MandelbrotArea/FaberTypicalSandwich.lean) **`MandelbrotArea.Faber.Typical.`** `interpolate` `sample_ratio`
+* [FaberTypicalSecond](MandelbrotArea/FaberTypicalSecond.lean) **`MandelbrotArea.Faber.`** `Noise.bill.eq_1` `Typical.excess.eq_1` `Typical.excess_bound` `Typical.excess_eq` `Typical.excess_integrable` `Typical.expansion` `Typical.second_moment` `Typical.square.eq_1` `Typical.square_integrable` `Typical.square_integral` `Typical.truncated.eq_1` `Typical.uncut.eq_1`
+* [FaberTypicalSubsequence](MandelbrotArea/FaberTypicalSubsequence.lean) **`MandelbrotArea.Faber.Typical.`** `diagonal.eq_1` `diagonal_bound` `excess_decay` `on_sixth_powers` `square_decay`
+* [FaberTypicalTransverse](MandelbrotArea/FaberTypicalTransverse.lean) **`MandelbrotArea.Faber.Typical.`** `inverse_powers` `nonzero_ratio` `parameter_exponent`
+* [FaberTypicalVanishing](MandelbrotArea/FaberTypicalVanishing.lean) **`MandelbrotArea.Faber.Typical.`** `far.eq_1` `far_sum` `loss_sum` `vanish`
 * [FabryBoundary](MandelbrotArea/FabryBoundary.lean) **`MandelbrotArea.Fabry.`** `finite_of_through` `natural_boundary`
 * [FactorBudget](MandelbrotArea/FactorBudget.lean) **`MandelbrotArea.Factors.`** `bounded_charge` `budget` `select.eq_1`
 * [FactorCosts](MandelbrotArea/FactorCosts.lean) **`MandelbrotArea.Periods.CenterCount.`** `factors_analytic` `high_factors` `in_center` `low_factors` `outer_log` `root_mem` `root_type` `small_value` `split`

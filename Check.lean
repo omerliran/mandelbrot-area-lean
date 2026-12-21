@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberTypicalCount
+import MandelbrotArea.FaberTypicalSecond
+import MandelbrotArea.FaberTypicalVanishing
+import MandelbrotArea.FaberTypicalSubsequence
+import MandelbrotArea.FaberTypicalSandwich
+import MandelbrotArea.FaberTypicalLaw
+import MandelbrotArea.FaberTypicalExponent
+import MandelbrotArea.FaberTypicalTransverse
 import MandelbrotArea.FaberNoiseKernel
 import MandelbrotArea.FaberNoiseSwap
 import MandelbrotArea.FaberNoisePreserve
@@ -1575,6 +1583,38 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Typical.count
+#check Faber.Typical.diagonal_nonneg
+#check Faber.Typical.far_nonneg
+#check Faber.Typical.entry
+#check Faber.Typical.row
+#check Faber.Typical.expansion
+#check Faber.Typical.square_integrable
+#check Faber.Typical.square_integral
+#check Faber.Typical.second_moment
+#check Faber.Typical.excess_integrable
+#check Faber.Typical.excess_bound
+#check Faber.Typical.excess_eq
+#check Faber.Typical.vanish
+#check Faber.Typical.loss_sum
+#check Faber.Typical.far_sum
+#check Faber.Typical.diagonal_bound
+#check Faber.Typical.square_decay
+#check Faber.Typical.excess_decay
+#check Faber.Typical.on_sixth_powers
+#check Faber.Typical.sample_ratio
+#check Faber.Typical.interpolate
+#check Faber.Typical.depth_le_one
+#check Faber.Typical.monotone_defect
+#check Faber.Typical.law
+#check Faber.Typical.regular_dyn
+#check Faber.Typical.log_derivative
+#check Faber.Typical.exponent
+#check Faber.Typical.growth
+#check Faber.Typical.collet_eckmann
+#check Faber.Typical.inverse_powers
+#check Faber.Typical.nonzero_ratio
+#check Faber.Typical.parameter_exponent
 #check Faber.Noise.inside
 #check Faber.Noise.distinct
 #check Faber.Noise.positivity_kernel
@@ -7116,6 +7156,38 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Typical.count
+#print axioms Faber.Typical.diagonal_nonneg
+#print axioms Faber.Typical.far_nonneg
+#print axioms Faber.Typical.entry
+#print axioms Faber.Typical.row
+#print axioms Faber.Typical.expansion
+#print axioms Faber.Typical.square_integrable
+#print axioms Faber.Typical.square_integral
+#print axioms Faber.Typical.second_moment
+#print axioms Faber.Typical.excess_integrable
+#print axioms Faber.Typical.excess_bound
+#print axioms Faber.Typical.excess_eq
+#print axioms Faber.Typical.vanish
+#print axioms Faber.Typical.loss_sum
+#print axioms Faber.Typical.far_sum
+#print axioms Faber.Typical.diagonal_bound
+#print axioms Faber.Typical.square_decay
+#print axioms Faber.Typical.excess_decay
+#print axioms Faber.Typical.on_sixth_powers
+#print axioms Faber.Typical.sample_ratio
+#print axioms Faber.Typical.interpolate
+#print axioms Faber.Typical.depth_le_one
+#print axioms Faber.Typical.monotone_defect
+#print axioms Faber.Typical.law
+#print axioms Faber.Typical.regular_dyn
+#print axioms Faber.Typical.log_derivative
+#print axioms Faber.Typical.exponent
+#print axioms Faber.Typical.growth
+#print axioms Faber.Typical.collet_eckmann
+#print axioms Faber.Typical.inverse_powers
+#print axioms Faber.Typical.nonzero_ratio
+#print axioms Faber.Typical.parameter_exponent
 #print axioms Faber.Noise.inside
 #print axioms Faber.Noise.distinct
 #print axioms Faber.Noise.positivity_kernel
