@@ -20,6 +20,68 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## A signed trace test for cancellation
+
+For an infinitely renormalizable parameter $c$ put
+$\sigma_n=\sum_{i=0}^n d_i$ and $W_n=\sum_{i=0}^n |d_i|$.
+For every renormalization period $q$ set
+$$
+ R_q=\operatorname{Re}\sum_{q\nmid i}\frac{T_i}{i}.
+$$
+Each sum is absolutely convergent. Lean proves the following two statements.
+
+* If the $R_q$ have a subsequence bounded above as $q\to\infty$, then
+  [all prefixes cancel](MandelbrotArea/SurgeryRotationCancellation.lean),
+  $\max_{i\le n}|\sigma_i|/W_n\to0$.
+* Fix $B\ge1$. Write $\rho_n$ for the distance to the nearest center
+  of period at most $n+1$. A time $n$ is shielded if the distance
+  from $c$ to every preimage of zero of depth at most $n$ is at least
+  $|P_n|^2/B$. If $W_n\rho_n/|P_n|^2$ stays bounded along infinitely
+  many shielded times, then
+  [$R_q\to+\infty$ along all levels](MandelbrotArea/SurgeryRotationRise.lean).
+  This uses the [lower bound on an early prefix](MandelbrotArea/SurgeryRootFloorLogarithm.lean).
+
+### Rotation of ordinary partial sums
+
+Fix $t^q=1$ and let $S_n(t)=\sum_{i=0}^n t^i d_i$. Write
+$$
+ M_t(z)=\exp\left(\sum_{i\ge1}(t^i-1)\frac{T_i}{i}z^i\right).
+$$
+The [logarithm identity](#the-inverse-derivative-series) gives
+$H_c(tz)=M_t(z)H_c(z)$ in the disk. The exponent has absolutely
+summable coefficients. By the exponential expansion and
+[convolution](MandelbrotArea/SurgeryRotationExponential.lean),
+so does $M_t$. For each fixed $j$ the last $j$ terms have
+absolute mass $o(W_n)$ by
+[nonconcentration](Surgery.md#no-concentration-of-reciprocal-derivatives).
+[Comparing coefficients](MandelbrotArea/SurgeryRotationCoefficients.lean)
+and using [dominated convergence](MandelbrotArea/SurgeryRotationLoss.lean) gives
+$$
+ S_n(t)=M_t(1)\sigma_n+o(W_n).
+$$
+This requires no boundary value of $H_c$.
+
+Let $\zeta$ be a primitive $q$th root of unity. Orthogonality gives
+$$
+ \frac1q\sum_{k<q}|S_n(\zeta^k)|^2
+ =\sum_{j<q}\left|\sum_{\substack{i\le n\\i\equiv j\bmod q}} d_i\right|^2.
+$$
+By [sparsity](Surgery.md#sparse-times-and-whole-renormalization-pieces)
+this is at most $\varepsilon W_n^2$ for all sufficiently large $q,n$.
+Meanwhile the average logarithm of $|M_{\zeta^k}(1)|$ is
+[$-R_q$](MandelbrotArea/SurgeryRotationTrace.lean), so the mean square
+is [at least](MandelbrotArea/SurgeryRotationJensen.lean) $e^{-2R_q}$.
+Combining the estimates gives, for every $\varepsilon>0$ and
+every sufficiently large level period $q$,
+$$
+ e^{-2R_q}|\sigma_n|^2\le\varepsilon W_n^2\quad
+ \text{for all sufficiently large }n.
+$$
+Here the [threshold for $n$](MandelbrotArea/SurgeryRotationUpper.lean)
+can depend on $q$. This gives the first conclusion by monotonicity
+and divergence of $W_n$. The trace test does not decide the behavior
+of $R_q$ for all parameters or establish coverage.
+
 ## The exact-period identities
 
 For parameters with repelling periodic points, [PeriodicTrace](MandelbrotArea/PeriodicTrace.lean)

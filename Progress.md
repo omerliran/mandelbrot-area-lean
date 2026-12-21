@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[A signed trace test for cancellation](Periodic.md#a-signed-trace-test-for-cancellation). Large signed prefixes force the real trace summed off multiples of the level period to tend to positive infinity. This is necessary whenever the normalized center distance stays bounded along infinitely many shielded returns.
+
 [Sparse times and whole renormalization pieces](Surgery.md#sparse-times-and-whole-renormalization-pieces). In every sufficiently long window about a late index the total reciprocal derivative mass exceeds any prescribed multiple of its central term. Lean deduces uniform small shares for visits far apart in time, for every high-period tile, and for neighborhoods of connected subsets of the common tower.
 
 [No concentration of reciprocal derivatives](Surgery.md#no-concentration-of-reciprocal-derivatives). Lean rules out the last two-sided orbit exception for infinitely renormalizable parameters. Every disk of sufficiently small fixed radius captures arbitrarily little of the normalized weight, uniformly in its center at late cutoffs. In particular $W_{n+m}/W_n\to1$ for each fixed $m$.

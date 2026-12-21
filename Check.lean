@@ -12,6 +12,22 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryRotationProduct
+import MandelbrotArea.SurgeryRotationPowers
+import MandelbrotArea.SurgeryRotationExponential
+import MandelbrotArea.SurgeryRotationMultiplier
+import MandelbrotArea.SurgeryRotationCoefficients
+import MandelbrotArea.SurgeryRotationPrefix
+import MandelbrotArea.SurgeryRotationRemoved
+import MandelbrotArea.SurgeryRotationLoss
+import MandelbrotArea.SurgeryRotationParseval
+import MandelbrotArea.SurgeryRotationAverage
+import MandelbrotArea.SurgeryRotationTrace
+import MandelbrotArea.SurgeryRotationJensen
+import MandelbrotArea.SurgeryRotationComparison
+import MandelbrotArea.SurgeryRotationUpper
+import MandelbrotArea.SurgeryRotationCancellation
+import MandelbrotArea.SurgeryRotationRise
 import MandelbrotArea.SurgerySparseOrbit
 import MandelbrotArea.SurgerySparseVisible
 import MandelbrotArea.SurgerySparseEliminate
@@ -1779,6 +1795,46 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.size_nonneg
+#check Periods.Susceptibility.Phase.convolve_sum
+#check Periods.Susceptibility.Phase.convolve_size
+#check Periods.Susceptibility.Phase.radial
+#check Periods.Susceptibility.Phase.convolve_value
+#check Periods.Susceptibility.Phase.row_sum
+#check Periods.Susceptibility.Phase.row_size
+#check Periods.Susceptibility.Phase.row_value
+#check Periods.Susceptibility.Phase.block_sum
+#check Periods.Susceptibility.Phase.expRow_sum
+#check Periods.Susceptibility.Phase.expRow_value
+#check Periods.Susceptibility.Phase.change_sum
+#check Periods.Susceptibility.Phase.multiplier_sum
+#check Periods.Susceptibility.Phase.change_value
+#check Periods.Susceptibility.Phase.multiplier_value
+#check Periods.Susceptibility.Phase.twist_sum
+#check Periods.Susceptibility.Phase.coefficients
+#check Periods.Susceptibility.Phase.cut
+#check Periods.Susceptibility.Phase.padded
+#check Periods.Susceptibility.Phase.removed_bound
+#check Periods.Susceptibility.Phase.removed_zero
+#check Periods.Susceptibility.Phase.response_eq
+#check Periods.Susceptibility.Phase.loss
+#check Periods.Susceptibility.Phase.rotation
+#check Periods.Susceptibility.Phase.group
+#check Periods.Susceptibility.Phase.combine
+#check Periods.Susceptibility.Phase.energy
+#check Periods.Susceptibility.Phase.average
+#check Periods.Susceptibility.Phase.off_sum
+#check Periods.Susceptibility.Phase.one_change
+#check Periods.Susceptibility.Phase.all_changes
+#check Periods.Susceptibility.Phase.response_floor
+#check Periods.Susceptibility.Phase.response_energy
+#check Periods.Susceptibility.Phase.metric_pair
+#check Periods.Susceptibility.Phase.comparison
+#check Periods.Susceptibility.Phase.upper
+#check Periods.Susceptibility.Phase.prefixes
+#check Periods.Susceptibility.Phase.cancellation
+#check Periods.Susceptibility.Phase.big
+#check Periods.Susceptibility.Phase.rise
 #check Periods.Surgery.RootFloor.Diffuse.Bilateral.move
 #check Periods.Surgery.RootFloor.Diffuse.Bilateral.chain
 #check Periods.Surgery.RootFloor.Diffuse.Bilateral.forward
@@ -7964,6 +8020,46 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.size_nonneg
+#print axioms Periods.Susceptibility.Phase.convolve_sum
+#print axioms Periods.Susceptibility.Phase.convolve_size
+#print axioms Periods.Susceptibility.Phase.radial
+#print axioms Periods.Susceptibility.Phase.convolve_value
+#print axioms Periods.Susceptibility.Phase.row_sum
+#print axioms Periods.Susceptibility.Phase.row_size
+#print axioms Periods.Susceptibility.Phase.row_value
+#print axioms Periods.Susceptibility.Phase.block_sum
+#print axioms Periods.Susceptibility.Phase.expRow_sum
+#print axioms Periods.Susceptibility.Phase.expRow_value
+#print axioms Periods.Susceptibility.Phase.change_sum
+#print axioms Periods.Susceptibility.Phase.multiplier_sum
+#print axioms Periods.Susceptibility.Phase.change_value
+#print axioms Periods.Susceptibility.Phase.multiplier_value
+#print axioms Periods.Susceptibility.Phase.twist_sum
+#print axioms Periods.Susceptibility.Phase.coefficients
+#print axioms Periods.Susceptibility.Phase.cut
+#print axioms Periods.Susceptibility.Phase.padded
+#print axioms Periods.Susceptibility.Phase.removed_bound
+#print axioms Periods.Susceptibility.Phase.removed_zero
+#print axioms Periods.Susceptibility.Phase.response_eq
+#print axioms Periods.Susceptibility.Phase.loss
+#print axioms Periods.Susceptibility.Phase.rotation
+#print axioms Periods.Susceptibility.Phase.group
+#print axioms Periods.Susceptibility.Phase.combine
+#print axioms Periods.Susceptibility.Phase.energy
+#print axioms Periods.Susceptibility.Phase.average
+#print axioms Periods.Susceptibility.Phase.off_sum
+#print axioms Periods.Susceptibility.Phase.one_change
+#print axioms Periods.Susceptibility.Phase.all_changes
+#print axioms Periods.Susceptibility.Phase.response_floor
+#print axioms Periods.Susceptibility.Phase.response_energy
+#print axioms Periods.Susceptibility.Phase.metric_pair
+#print axioms Periods.Susceptibility.Phase.comparison
+#print axioms Periods.Susceptibility.Phase.upper
+#print axioms Periods.Susceptibility.Phase.prefixes
+#print axioms Periods.Susceptibility.Phase.cancellation
+#print axioms Periods.Susceptibility.Phase.big
+#print axioms Periods.Susceptibility.Phase.rise
 #print axioms Periods.Surgery.RootFloor.Diffuse.Bilateral.move
 #print axioms Periods.Surgery.RootFloor.Diffuse.Bilateral.chain
 #print axioms Periods.Surgery.RootFloor.Diffuse.Bilateral.forward

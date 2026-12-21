@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,980 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,412 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,035 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,428 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6867,6 +6867,22 @@ These 34,980 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryRootFloorWindow](MandelbrotArea/SurgeryRootFloorWindow.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `collision_window`
 * [SurgeryRootFloorWindowComponent](MandelbrotArea/SurgeryRootFloorWindowComponent.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `window_component` `window_coverage`
 * [SurgeryRootFloorWindowExpansion](MandelbrotArea/SurgeryRootFloorWindowExpansion.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `cost_to_root` `expansion.eq_1` `loss_interval` `loss_to_root`
+* [SurgeryRotationAverage](MandelbrotArea/SurgeryRotationAverage.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `average`
+* [SurgeryRotationCancellation](MandelbrotArea/SurgeryRotationCancellation.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `cancellation` `prefixes`
+* [SurgeryRotationCoefficients](MandelbrotArea/SurgeryRotationCoefficients.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `coefficients` `twist_sum`
+* [SurgeryRotationComparison](MandelbrotArea/SurgeryRotationComparison.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `comparison` `metric_pair`
+* [SurgeryRotationExponential](MandelbrotArea/SurgeryRotationExponential.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `block.eq_1` `block_sum` `expRow.eq_1` `expRow_sum` `expRow_value`
+* [SurgeryRotationJensen](MandelbrotArea/SurgeryRotationJensen.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `response_energy` `response_floor`
+* [SurgeryRotationLoss](MandelbrotArea/SurgeryRotationLoss.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `loss` `response.eq_1` `response_eq` `rotation`
+* [SurgeryRotationMultiplier](MandelbrotArea/SurgeryRotationMultiplier.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `change.eq_1` `change_sum` `change_value` `multiplier.eq_1` `multiplier_sum` `multiplier_value`
+* [SurgeryRotationParseval](MandelbrotArea/SurgeryRotationParseval.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `combine` `energy` `group`
+* [SurgeryRotationPowers](MandelbrotArea/SurgeryRotationPowers.lean) **`MandelbrotArea.Periods.Susceptibility.`** `Phase.rowPower.eq_1` `Phase.rowPower.eq_2` `Phase.rowPower.eq_def` `Phase.row_size` `Phase.row_sum` `Phase.row_value` `Phase.size.eq_1` `analyticSum.eq_1`
+* [SurgeryRotationPrefix](MandelbrotArea/SurgeryRotationPrefix.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `cut` `padded` `twisted.eq_1`
+* [SurgeryRotationProduct](MandelbrotArea/SurgeryRotationProduct.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `convolveRows.eq_1` `convolve_size` `convolve_sum` `convolve_value` `radial` `size_nonneg`
+* [SurgeryRotationRemoved](MandelbrotArea/SurgeryRotationRemoved.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `removed.eq_1` `removed_bound` `removed_zero`
+* [SurgeryRotationRise](MandelbrotArea/SurgeryRotationRise.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `big` `rise`
+* [SurgeryRotationTrace](MandelbrotArea/SurgeryRotationTrace.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `all_changes` `off.eq_1` `off_sum` `one_change` `realTrace.eq_1`
+* [SurgeryRotationUpper](MandelbrotArea/SurgeryRotationUpper.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `upper`
 * [SurgeryRuns](MandelbrotArea/SurgeryRuns.lean) **`MandelbrotArea.Periods.Surgery.`** `Run.after` `Run.cost` `Run.first` `Run.history` `Run.le` `Run.mk.inj` `Run.mk.injEq` `Run.mk.sizeOf_spec` `Run.small` `Run.terminal` `Run.through` `Run.visit` `available` `construct`
 * [SurgeryScalar](MandelbrotArea/SurgeryScalar.lean) **`MandelbrotArea.Periods.Surgery.Slope.`** `domain.narrowed` `frontier_variation` `parameter_near` `variation`
 * [SurgerySegment](MandelbrotArea/SurgerySegment.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `Trace.compact` `Trace.connected` `Trace.final` `Trace.past` `Trace.start` `closed_segment` `critical_open` `follows` `inside`
