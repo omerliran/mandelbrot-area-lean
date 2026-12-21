@@ -12,6 +12,20 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryFourierExtract
+import MandelbrotArea.SurgeryFourierNormalize
+import MandelbrotArea.SurgeryFourierCost
+import MandelbrotArea.SurgeryFourierSum
+import MandelbrotArea.SurgeryFourierProject
+import MandelbrotArea.SurgeryFourierMoment
+import MandelbrotArea.SurgeryFourierPosition
+import MandelbrotArea.SurgeryFourierPositionLimit
+import MandelbrotArea.SurgeryFourierLocation
+import MandelbrotArea.SurgeryFourierAffine
+import MandelbrotArea.SurgeryFourierDisks
+import MandelbrotArea.SurgeryFourierRecurrence
+import MandelbrotArea.SurgeryFourierDiffuse
+import MandelbrotArea.SurgeryFourierClearance
 import MandelbrotArea.CubicWindowReach
 import MandelbrotArea.CubicWindowExtend
 import MandelbrotArea.CubicWindowBeyond
@@ -1955,6 +1969,41 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.invert
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.extract_sample
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.nonzero
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.normalized
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.coefficient
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.part_norm
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.cost
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.bounded
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.synthesize
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.value
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.total
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.project
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.monotone
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.independent
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.previous
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.telescope
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.edge_bound
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.position_mask
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.position_bound
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.negligible
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.off_two
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.position_limit
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.extract_position
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.located
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.affine_norm
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.affine
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.select
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.disks
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.cycle
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.weighted_identity
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.recurrence
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.diffuse
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.disk_bound
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.approximate
+#check Periods.Susceptibility.Phase.Blocks.Spectrum.shielded_lower
 #check Periods.Renorm.Visits.LocalCubic.WindowLaw.distance
 #check Periods.Renorm.Visits.LocalCubic.WindowLaw.throughout
 #check Periods.Renorm.Visits.LocalCubic.WindowLaw.extend
@@ -8595,6 +8644,41 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.invert
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.extract_sample
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.nonzero
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.normalized
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.coefficient
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.part_norm
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.cost
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.bounded
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.synthesize
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.value
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.total
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.project
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.monotone
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.independent
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.previous
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.telescope
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.edge_bound
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.position_mask
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.position_bound
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.negligible
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.off_two
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.position_limit
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.extract_position
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.located
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.affine_norm
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.affine
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.select
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.disks
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.cycle
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.weighted_identity
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.recurrence
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.diffuse
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.disk_bound
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.approximate
+#print axioms Periods.Susceptibility.Phase.Blocks.Spectrum.shielded_lower
 #print axioms Periods.Renorm.Visits.LocalCubic.WindowLaw.distance
 #print axioms Periods.Renorm.Visits.LocalCubic.WindowLaw.throughout
 #print axioms Periods.Renorm.Visits.LocalCubic.WindowLaw.extend

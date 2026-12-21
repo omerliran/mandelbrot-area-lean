@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,560 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,588 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,604 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,602 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6293,6 +6293,20 @@ These 35,560 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryFlowSchwarz](MandelbrotArea/SurgeryFlowSchwarz.lean) **`MandelbrotArea.Periods.Surgery.Flow.`** `strength`
 * [SurgeryFlowSquare](MandelbrotArea/SurgeryFlowSquare.lean) **`MandelbrotArea.Periods.Surgery.Flow.`** `expand` `identity` `square`
 * [SurgeryFootprint](MandelbrotArea/SurgeryFootprint.lean) **`MandelbrotArea.Periods.Surgery.`** `Entry.image_phase` `Run.area` `Run.contained` `Run.offset` `Run.previous` `Run.window_area` `Step.image.eq_1` `Step.phase.eq_1` `pull_small`
+* [SurgeryFourierAffine](MandelbrotArea/SurgeryFourierAffine.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.`** `Blocks.Spectrum.affine` `Blocks.Spectrum.affine_norm` `part.eq_1`
+* [SurgeryFourierClearance](MandelbrotArea/SurgeryFourierClearance.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Spectrum.`** `approximate` `shielded_lower`
+* [SurgeryFourierCost](MandelbrotArea/SurgeryFourierCost.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Spectrum.`** `bounded` `cost` `part_norm`
+* [SurgeryFourierDiffuse](MandelbrotArea/SurgeryFourierDiffuse.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Spectrum.`** `diffuse` `disk_bound`
+* [SurgeryFourierDisks](MandelbrotArea/SurgeryFourierDisks.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Spectrum.`** `diskCost.eq_1` `disks` `select` `test.eq_1`
+* [SurgeryFourierExtract](MandelbrotArea/SurgeryFourierExtract.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Spectrum.`** `extract_sample` `invert`
+* [SurgeryFourierLocation](MandelbrotArea/SurgeryFourierLocation.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Spectrum.`** `extract_position` `located`
+* [SurgeryFourierMoment](MandelbrotArea/SurgeryFourierMoment.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Spectrum.`** `edge.eq_1` `edge.eq_2` `edge_bound` `moment.eq_1` `previous` `telescope`
+* [SurgeryFourierNormalize](MandelbrotArea/SurgeryFourierNormalize.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Spectrum.`** `coefficient` `extract.eq_1` `nonzero` `normalized`
+* [SurgeryFourierPosition](MandelbrotArea/SurgeryFourierPosition.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Spectrum.`** `position.eq_1` `position_bound` `position_mask`
+* [SurgeryFourierPositionLimit](MandelbrotArea/SurgeryFourierPositionLimit.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Spectrum.`** `negligible` `off_two` `position_limit`
+* [SurgeryFourierProject](MandelbrotArea/SurgeryFourierProject.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Spectrum.`** `independent` `monotone` `profile.eq_1` `project`
+* [SurgeryFourierRecurrence](MandelbrotArea/SurgeryFourierRecurrence.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Spectrum.`** `cycle` `recurrence` `weighted_identity`
+* [SurgeryFourierSum](MandelbrotArea/SurgeryFourierSum.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Spectrum.`** `synthesize` `total` `value`
 * [SurgeryFractional](MandelbrotArea/SurgeryFractional.lean) **`MandelbrotArea.Periods.Surgery.`** `Entry.fractional` `Entry.width_nonneg` `Fractional.cost` `Fractional.lower` `Fractional.pos` `Fractional.upper` `exponent.eq_1` `exponent_bounds` `fractional` `fractional_product`
 * [SurgeryFrameDisk](MandelbrotArea/SurgeryFrameDisk.lean) **`MandelbrotArea.Periods.Surgery.Tower.`** `disk.full` `disk.trim` `equivalent` `landed.reachable'`
 * [SurgeryFringeAnnulus](MandelbrotArea/SurgeryFringeAnnulus.lean) **`MandelbrotArea.Periods.Surgery.Fringe.`** `annulus` `power`

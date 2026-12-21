@@ -20,6 +20,67 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## Return classes and the first moment
+
+Keep the notation below and write $M(u)=M_u(1)$.
+For a level of period $q$ with primitive root $t$ put
+$$
+ A_j=\frac1q\sum_{k<q}M(t^k)t^{-kj},\qquad
+ B_j=\frac1q\sum_{k<q}\frac{2cM(t^k)}{2-t^k}t^{-kj}.
+$$
+These [masses](MandelbrotArea/SurgeryFourierExtract.lean)
+and [first moments](MandelbrotArea/SurgeryFourierLocation.lean)
+are complex. In particular $B_j/A_j$ need not lie in the convex hull
+of its orbit points. For each $j$ take any $z_j\in\mathbb C$ and
+$r_j>0$ with $|P_i-z_j|\le r_j$ whenever $i\equiv j\bmod q$.
+
+### The disk test
+
+Assume `InfiniteReturns`. If the bounded approximation
+[below](#from-trace-bounds-to-bounded-approximate-derivatives) fails,
+[one constant](MandelbrotArea/SurgeryFourierDiffuse.lean) bounds
+$$
+ \sum_{j<q}\max\left(|A_j|,\frac{|B_j-z_j A_j|}{r_j}\right)
+$$
+over **all** levels and disk choices. More generally, for any
+$a_j,b_j\in\mathbb C$ with $|a_j+b_j P_i|\le1$ on the corresponding
+classes, $\sum_{j<q}|a_j A_j+b_j B_j|$ is
+[uniformly bounded](MandelbrotArea/SurgeryFourierAffine.lean).
+Every individual term tends to zero uniformly as $q\to\infty$.
+The [disk version](MandelbrotArea/SurgeryFourierDisks.lean)
+chooses either the constant function or $(P-z_j)/r_j$ on each class.
+Unbounded disk sums give
+[bounded approximation and clearance from earlier centers](MandelbrotArea/SurgeryFourierClearance.lean).
+Whether the sums are unbounded is open here.
+
+### Proof and compatibility
+
+With the disjoint intervals and phase factors below, divide the
+masked complex sum of $d_i$ in class $j$ by the total masked complex
+sum $Z_0$. This [tends to](MandelbrotArea/SurgeryFourierNormalize.lean)
+$A_j$ by Fourier inversion. Replacing $d_i$ in the numerator by
+$P_i d_i$ gives the limit $B_j$. Indeed
+$2(P_i-c)d_i=P_{i-1}d_{i-1}$ for $i>0$. Thus
+$(2-u)\sum u^iP_i d_i-2c\sum u^id_i$ on an interval
+[reduces to its endpoints](MandelbrotArea/SurgeryFourierMoment.lean).
+Their total [error](MandelbrotArea/SurgeryFourierPosition.lean)
+is $o(W_n)$ and $|Z_0|>\delta W_n$, giving the
+[first moment transform](MandelbrotArea/SurgeryFourierPositionLimit.lean).
+Apply the triangle inequality to the normalized sums on each class
+before passing to the limit. The bound is $1/\delta$.
+The [sparse residue estimate](MandelbrotArea/SurgerySparseResidue.lean)
+gives the uniform decay.
+
+Even without failure, $\sum A_j=1$ by
+[Fourier inversion](MandelbrotArea/SurgeryFourierSum.lean),
+$2B_{j+1}-B_j=2c A_{j+1}$
+[cyclically](MandelbrotArea/SurgeryFourierRecurrence.lean), and
+the masses [project exactly](MandelbrotArea/SurgeryFourierProject.lean)
+by summation from any period to its divisors. Hence $\sum|A_j|$
+is independent of the primitive root and increasing under refinement.
+The estimates allow diffuse, bounded variation profiles.
+They do not establish coverage.
+
 ## From trace bounds to bounded approximate derivatives
 
 Let $c$ satisfy `InfiniteReturns` and let $R_q$ be the
