@@ -12,6 +12,26 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumInversionConcentrationLevel
+import MandelbrotArea.RadialSumInversionConcentrationLoss
+import MandelbrotArea.RadialSumInversionConcentrationDistance
+import MandelbrotArea.RadialSumInversionConcentrationRoots
+import MandelbrotArea.RadialSumInversionConcentrationMean
+import MandelbrotArea.RadialSumInversionConcentrationFactor
+import MandelbrotArea.RadialSumInversionConcentrationCompare
+import MandelbrotArea.RadialSumInversionConcentrationRelative
+import MandelbrotArea.RadialSumInversionConcentrationImage
+import MandelbrotArea.RadialSumInversionConcentrationCombine
+import MandelbrotArea.RadialSumInversionConcentrationDisk
+import MandelbrotArea.RadialSumInversionConcentrationArray
+import MandelbrotArea.RadialSumInversionConcentrationFinite
+import MandelbrotArea.RadialSumInversionConcentrationAlgebraic
+import MandelbrotArea.RadialSumInversionConcentrationTest
+import MandelbrotArea.RadialSumInversionConcentrationVector
+import MandelbrotArea.RadialSumInversionConcentrationRows
+import MandelbrotArea.RadialSumInversionConcentrationResidual
+import MandelbrotArea.RadialSumInversionConcentrationUniform
+import MandelbrotArea.RadialSumInversionConcentrationDegrees
 import MandelbrotArea.RimReturnPlaneSuffixGap
 import MandelbrotArea.RimReturnPlaneSuffixInject
 import MandelbrotArea.RimReturnPlaneSuffixSecant
@@ -1293,6 +1313,70 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.loss_nn
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.measurable_loss
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.level
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.distribution
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.expense
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.loss_integrable
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.loss_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.distance
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.compare
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.cost_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.product
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.avoid
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.tangent
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.mean
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.regular
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.factor
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.length
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.energy
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.factors
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.leading
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.values
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.pointwise
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.unit_volume
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.disk_mass
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.relative
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.within
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.measurable
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.image_mass
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.area
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.size
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.linear
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.decompose
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.coefficient
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.transform_coeff
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.norm_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.total_nn
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.total_pos
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.entry_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.shortfall
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.quantitative
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.monic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.elementary
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.certificate
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.center
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.matrix_alg
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.square
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.add_alg
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.total_alg
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.gap_alg
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.converge
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.limit_test
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.longer
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.cauchy
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.trace_sum
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.column
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.row
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.increments
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.local_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.residual_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.limiting
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.trace_limit
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.uniform
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.simultaneous
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.degrees
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Suffix.initial
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Suffix.backward
 #check Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Suffix.injective
@@ -5921,6 +6005,70 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.loss_nn
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.measurable_loss
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.level
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.distribution
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.expense
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.loss_integrable
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.loss_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.distance
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.compare
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.cost_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.product
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.avoid
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.tangent
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.mean
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.regular
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.factor
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.length
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.energy
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.factors
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.leading
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.values
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.pointwise
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.unit_volume
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.disk_mass
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.relative
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.within
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.measurable
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.image_mass
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.area
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.size
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.linear
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.decompose
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.coefficient
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.transform_coeff
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.norm_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.total_nn
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.total_pos
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.entry_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.shortfall
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.quantitative
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.monic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.elementary
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.certificate
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.center
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.matrix_alg
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.square
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.add_alg
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.total_alg
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.gap_alg
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.converge
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.limit_test
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.longer
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.cauchy
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.trace_sum
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.column
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.row
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.increments
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.local_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.residual_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.limiting
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.trace_limit
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.uniform
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.simultaneous
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion.Concentration.degrees
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Suffix.initial
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Suffix.backward
 #print axioms Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Suffix.injective

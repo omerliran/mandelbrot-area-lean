@@ -18,6 +18,67 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Finite tests for the exceptional area
+
+Let $E=M\setminus H$ and $S=\phi(E)$ with $\phi(c)=1/(4(c+1))$ as
+in [the inversion identity](#one-disk-for-the-exterior-and-the-attracting-components).
+For any nonzero complex polynomial $P(z)=\sum_{k=0}^n p_kz^k$
+of degree $n$ and **any finite selection $J$ of chart rows**, set
+$$
+ D(P)=\sum_{k=0}^n\frac{|p_k|^2}{k+1},\qquad
+ g_J(P)=D(P)-\sum_{(h,j)\in J}
+     \frac{\left|\sum_{k=0}^n p_k A_{h,j,k}\right|^2}{j+1}.
+$$
+Here $A_{h,j,k}=[z^j]h'(z)h(z)^k$. For the exterior chart use
+$(j+1)v_{k+1,j+1}/(k+1)$, and for each other chart use
+$-4 b_{U,k+2,j}$. The [matrix entries](MandelbrotArea/RadialSumInversionConcentrationArray.lean)
+are rational for the exterior and algebraic for the components.
+[Lean gives the inner entries from the center and period](MandelbrotArea/RadialSumInversionConcentrationAlgebraic.lean).
+All comparisons below using rational $t$, algebraic $p_k$ and the factor $27$ are algebraic.
+
+For $0<t\le1$, the [finite certificate](MandelbrotArea/RadialSumInversionConcentrationFinite.lean) is
+$$
+ \boxed{g_J(P)<t(t/27)^n D(P)\quad\Longrightarrow\quad |E|<1296\pi t.}
+$$
+The degree, coefficients and rows may all change with $t$.
+In particular, [one such test at $t=1/(n+1)$ for unbounded degrees $n$](MandelbrotArea/RadialSumInversionConcentrationDegrees.lean)
+is equivalent to $|E|=0$. The proof does not supply tests at unbounded degrees.
+
+### A lower bound uniform in the polynomial
+
+Write $\rho(t)=t/(e(2+\sqrt t)^2)$. Under $|S|\ge\pi t$,
+$$
+ g_J(P)\ \ge\ \frac1\pi\int_S |P|^2\,dA
+ \ \ge\ t\max\big(\rho(t)^n D(P),(t/e)^n |p_n|^2\big).
+$$
+The first inequality discards nonnegative terms in the inversion identity.
+For the second, for each root $a$ use
+$\ell_a(z)=\max(0,\log(t/|z-a|^2))$ away from $a$. Its level sets
+above height $u>0$ have area at most $\pi t e^{-u}$, so
+[its integral is at most $\pi t$](MandelbrotArea/RadialSumInversionConcentrationLoss.lean).
+For $z,w$ in the closed disk and $z\ne a$,
+$$
+ |z-a|^2\ge t e^{-\ell_a(z)}
+ \max\left(1,\frac{|w-a|^2}{(2+\sqrt t)^2}\right).
+$$
+Multiply over roots with multiplicities, and put $L=\sum_a\ell_a$.
+The [integrated tangent inequality](MandelbrotArea/RadialSumInversionConcentrationMean.lean)
+$e^{-L}\ge e^{-n}(n+1-L)$ gives the leading coefficient bound and
+the estimate with $|P(w)|^2$. [Average over $w$](MandelbrotArea/RadialSumInversionConcentrationRelative.lean)
+for $D(P)$. Finally $|S|\ge |E|/1296$ by
+[the Jacobian](MandelbrotArea/RadialSumInversionConcentrationImage.lean), and $\rho(t)\ge t/27$.
+
+### One set of rows for all polynomials of bounded degree
+
+For $\deg P\le N$, [Lean proves the reverse estimate](MandelbrotArea/RadialSumInversionConcentrationUniform.lean)
+$$
+ g_J(P)\le D(P)\sum_{k=0}^N (k+1)g_J(z^k).
+$$
+Weighted Cauchy–Schwarz applies both to the omitted rows and to the
+integral over $S$. If $|E|=0$, for any fixed $N$ the relative gap
+therefore tends to zero uniformly in all such nonzero polynomials
+as $J$ increases through the finite sets of rows. No rate in $N$ is known here.
+
 ## One disk for the exterior and the attracting components
 
 Let $H$ be the attracting locus, $D$ its period-two disk and $E=M\setminus H$.

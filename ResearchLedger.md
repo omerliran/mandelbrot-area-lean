@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Finite tests for the exceptional area](RadialSum.md#finite-tests-for-the-exceptional-area). A finite selection of algebraic chart coefficients gives a one-sided area bound. The test allows the polynomial and its degree to change. Passing it at arbitrarily small scales remains open.
 * [A center from a partition of the orbit](Surgery.md#a-center-from-a-partition-of-the-orbit). An interval can use a source disk or a gap to early critical values. A weak terminal visit with controlled center distance forces an earlier visit on the derivative scale and a lower bound on the mass of the complementary prefix.
 * [Removing the spatial square sum at shielded returns](Surgery.md#removing-the-spatial-square-sum-at-shielded-returns). Switching to the original phase coordinates when the input is small removes the spatial square sum. The criterion still requires parameter derivative bounds.
 * [One disk for the exterior and the attracting components](RadialSum.md#one-disk-for-the-exterior-and-the-attracting-components). Inversion gives three nonnegative expansions for the area outside the period-two disk, its attracting part and its exceptional part. A single equality of inverse moments, or a finite linear dependence among consecutive moment rows, is equivalent to nullity.
