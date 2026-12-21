@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Uniform tubes over the full parameter disk](AtOne.md#uniform-tubes-over-the-full-parameter-disk). Lean proves a bound for every Borel target over all of $|c|<3$, including $M$. The integral of the absolute logarithmic error stays bounded uniformly in the critical iterate without degree normalization.
 * [Open tests for finite pullbacks](AtOne.md#open-tests-for-finite-pullbacks). A uniform cutoff puts every orbit free of trapping disks into an open set with a strict stop and control of both derivatives. Lean verifies the openness in the two variables and the uniform inclusion.
 * [Derivatives at shrinking clearances](AtOne.md#derivatives-at-shrinking-clearances). On orbits free of trapping disks, Lean bounds the inverse derivative by a constant times an arbitrarily slow exponential and the inverse squared clearance. A stronger first-entry bound survives at small scales.
 * [Avoiding trapping disks on the trace](AtOne.md#avoiding-trapping-disks-on-the-trace). Lean rules out strict trapping disks almost everywhere on the trace and proves an arbitrarily small exponential derivative loss away from zero. The parameter may have attracting cycles elsewhere.

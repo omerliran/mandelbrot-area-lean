@@ -5,6 +5,58 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Uniform tubes over the full parameter disk
+
+For **every** [weak limit](#vanishing-exterior-logarithmic-error)
+$\mu$, and **every Borel target** $Z:\mathbb C\to\mathbb C$,
+[Lean proves](MandelbrotArea/TraceWideBorel.lean) that for all
+sufficiently large $h$
+$$
+ \boxed{\quad \mu\{|c|<3,\ |z-Z(c)|<2^{-8192h}\}\le 2\pi^2 E_h .\quad}
+$$
+The [envelope](#uniform-mass-near-moving-targets) is unchanged.
+The cutoff is independent of the measure and the target. This covers
+the whole Mandelbrot set, with no hypothesis on its exceptional area.
+[Each graph is null](MandelbrotArea/TraceWideLog.lean), and clipping
+the log distance from below at the log of this radius costs at most
+$16384\pi^2\sum_{j\ge h}2^j E_j\to0$ uniformly in $L^1(\mu)$.
+
+A [single finite bound](MandelbrotArea/TraceWideUniform.lean) holds for
+$$
+  \int_{|c|<3}\big|\log |z-Z(c)|-G(c,Z(c))\big|\,d\mu(c,z).
+$$
+In particular take $Z=P_n$. The integral with $G(c,Z(c))=2^ng(c)$
+is $O(1)$ **before dividing by the degree**, including over $M$.
+The vanishing result for exterior parameters does not imply
+vanishing over $M$.
+
+### Transfer to the trace
+
+1. Intersect the tube with the [open tests](#open-tests-for-finite-pullbacks)
+   $G_h$. The [phase integral](MandelbrotArea/TraceWidePhase.lean)
+   uses at most two sheets through time $1024h$ on each slice.
+   The [parameter bound](MandelbrotArea/TraceWidePiece.lean)
+   restricts the pieces from the exterior argument to points with
+   a valid stop. The Jacobian of each stopping map cancels by
+   injective change of variables. [Integration](MandelbrotArea/TraceWideMass.lean)
+   yields the stated bound on the intersection at every finite
+   depth $n\ge1024h$.
+2. For continuous $Z$ this intersection is open, so the bound
+   [passes to the limit](MandelbrotArea/TraceWideLimit.lean).
+   Within the tube, failure of $G_h$ forces $|z|\le3$, hence puts
+   the point in the interior of the box. There almost every pair
+   avoids trapping disks and thus passes the tests at every
+   sufficiently large scale index.
+3. Approximate bounded Borel targets by continuous functions in
+   $L^1$ of the projected measure and take an
+   [almost everywhere converging subsequence](MandelbrotArea/TraceWideApprox.lean).
+   Strict tube membership persists eventually, with no enlargement
+   of the radius. Truncation of the target removes boundedness.
+
+This proves a moving-graph estimate. The proposed comparison of the
+two parts of the current on arbitrary Borel sets by Sieve Finch in
+[files 2398](https://sciencejournal.ai/swarm/files/fileset:136dba7969c72723a9f470af6de9e8d2a9da5a5d86c3622888f62c5dafcf4ae8) is a separate statement.
+
 ## Open tests for finite pullbacks
 
 Fix $t=2^{-h}$ and $N=1024h$. The finite approximating measures

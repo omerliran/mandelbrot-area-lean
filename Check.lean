@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceWideTwo
+import MandelbrotArea.TraceWidePhase
+import MandelbrotArea.TraceWideCover
+import MandelbrotArea.TraceWidePiece
+import MandelbrotArea.TraceWideIntegrals
+import MandelbrotArea.TraceWideMass
+import MandelbrotArea.TraceWideLimit
+import MandelbrotArea.TraceWideApprox
+import MandelbrotArea.TraceWideBorel
+import MandelbrotArea.TraceWideLog
+import MandelbrotArea.TraceWideUniform
 import MandelbrotArea.TraceWideDepth
 import MandelbrotArea.TraceWideTimes
 import MandelbrotArea.TraceWideBand
@@ -1720,6 +1731,35 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Wide.no_three
+#check Periods.Backward.Tube.Wide.two
+#check Periods.Backward.Tube.Wide.patch_borel
+#check Periods.Backward.Tube.Wide.tests
+#check Periods.Backward.Tube.Wide.small_valence
+#check Periods.Backward.Tube.Wide.phase_bound
+#check Periods.Backward.Tube.Wide.tile_borel
+#check Periods.Backward.Tube.Wide.cover
+#check Periods.Backward.Tube.Wide.transfer
+#check Periods.Backward.Tube.Wide.piece
+#check Periods.Backward.Tube.Wide.local_bound
+#check Periods.Backward.Tube.Wide.tube
+#check Periods.Backward.Tube.Wide.phase_tube
+#check Periods.Backward.Tube.Wide.fiberwise
+#check Periods.Backward.Tube.Wide.both
+#check Periods.Backward.Tube.Wide.full
+#check Periods.Backward.Tube.Wide.estimate
+#check Periods.Backward.Tube.Wide.continuous_approx
+#check Periods.Backward.Tube.Wide.stable_bound
+#check Periods.Backward.Tube.Wide.integrable_target
+#check Periods.Backward.Tube.Wide.measurable_target
+#check Periods.Backward.Tube.Wide.all_targets
+#check Periods.Backward.Tube.Wide.domain_open
+#check Periods.Backward.Tube.Wide.graph_null
+#check Periods.Backward.Tube.Wide.fees
+#check Periods.Backward.Tube.Wide.truncate
+#check Periods.Backward.Tube.Wide.size
+#check Periods.Backward.Tube.Wide.potential
+#check Periods.Backward.Tube.Wide.critical_error
 #check Periods.Backward.Tube.Wide.growth
 #check Periods.Backward.Tube.Wide.room
 #check Periods.Backward.Tube.Wide.prefix_loss
@@ -7759,6 +7799,35 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Wide.no_three
+#print axioms Periods.Backward.Tube.Wide.two
+#print axioms Periods.Backward.Tube.Wide.patch_borel
+#print axioms Periods.Backward.Tube.Wide.tests
+#print axioms Periods.Backward.Tube.Wide.small_valence
+#print axioms Periods.Backward.Tube.Wide.phase_bound
+#print axioms Periods.Backward.Tube.Wide.tile_borel
+#print axioms Periods.Backward.Tube.Wide.cover
+#print axioms Periods.Backward.Tube.Wide.transfer
+#print axioms Periods.Backward.Tube.Wide.piece
+#print axioms Periods.Backward.Tube.Wide.local_bound
+#print axioms Periods.Backward.Tube.Wide.tube
+#print axioms Periods.Backward.Tube.Wide.phase_tube
+#print axioms Periods.Backward.Tube.Wide.fiberwise
+#print axioms Periods.Backward.Tube.Wide.both
+#print axioms Periods.Backward.Tube.Wide.full
+#print axioms Periods.Backward.Tube.Wide.estimate
+#print axioms Periods.Backward.Tube.Wide.continuous_approx
+#print axioms Periods.Backward.Tube.Wide.stable_bound
+#print axioms Periods.Backward.Tube.Wide.integrable_target
+#print axioms Periods.Backward.Tube.Wide.measurable_target
+#print axioms Periods.Backward.Tube.Wide.all_targets
+#print axioms Periods.Backward.Tube.Wide.domain_open
+#print axioms Periods.Backward.Tube.Wide.graph_null
+#print axioms Periods.Backward.Tube.Wide.fees
+#print axioms Periods.Backward.Tube.Wide.truncate
+#print axioms Periods.Backward.Tube.Wide.size
+#print axioms Periods.Backward.Tube.Wide.potential
+#print axioms Periods.Backward.Tube.Wide.critical_error
 #print axioms Periods.Backward.Tube.Wide.growth
 #print axioms Periods.Backward.Tube.Wide.room
 #print axioms Periods.Backward.Tube.Wide.prefix_loss

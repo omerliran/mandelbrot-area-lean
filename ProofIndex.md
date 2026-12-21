@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,801 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,353 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,833 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,364 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7303,12 +7303,23 @@ These 34,801 theorem names come from the Lean environment used by [Audit.lean](A
 * [TraceWeakLimit](MandelbrotArea/TraceWeakLimit.lean) **`MandelbrotArea.Periods.Backward.Tube.Weak.`** `compact_limit` `model_eq` `model_member` `open_bound`
 * [TraceWeakTruncate](MandelbrotArea/TraceWeakTruncate.lean) **`MandelbrotArea.Periods.Backward.Tube.Weak.`** `bill.eq_1` `fee.eq_1` `fees` `tail_zero` `truncate` `zone_open`
 * [TraceWeakTubes](MandelbrotArea/TraceWeakTubes.lean) **`MandelbrotArea.Periods.Backward.Tube.Weak.`** `Limit.cluster` `Limit.support` `estimate` `exists_limit` `graphs` `open_outside` `open_tube`
+* [TraceWideApprox](MandelbrotArea/TraceWideApprox.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `continuous_approx` `stable_bound`
 * [TraceWideBand](MandelbrotArea/TraceWideBand.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `stop` `vacancy`
+* [TraceWideBorel](MandelbrotArea/TraceWideBorel.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `all_targets` `integrable_target` `measurable_target`
+* [TraceWideCover](MandelbrotArea/TraceWideCover.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `cover` `tile_borel` `transfer`
 * [TraceWideDepth](MandelbrotArea/TraceWideDepth.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `growth` `prefix_loss` `room`
 * [TraceWideFull](MandelbrotArea/TraceWideFull.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `Single.unique` `free_good` `margin` `single`
+* [TraceWideIntegrals](MandelbrotArea/TraceWideIntegrals.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `phase_tube` `tube`
+* [TraceWideLimit](MandelbrotArea/TraceWideLimit.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `estimate` `full`
+* [TraceWideLog](MandelbrotArea/TraceWideLog.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `domain_open` `fee.eq_1` `fees` `graph_null` `truncate`
+* [TraceWideMass](MandelbrotArea/TraceWideMass.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `both` `fiberwise` `patch.eq_1`
 * [TraceWideOpen](MandelbrotArea/TraceWideOpen.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `Good.eq_1` `Single.eq_1` `good_open` `ready_open` `single_open`
+* [TraceWidePhase](MandelbrotArea/TraceWidePhase.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `patch_borel` `phase_bound` `small_valence` `tests`
+* [TraceWidePiece](MandelbrotArea/TraceWidePiece.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `local_bound` `piece`
 * [TraceWideRatio](MandelbrotArea/TraceWideRatio.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `ratio` `response_loss`
 * [TraceWideTimes](MandelbrotArea/TraceWideTimes.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `entry_loss` `small` `unique_visit`
+* [TraceWideTwo](MandelbrotArea/TraceWideTwo.lean) **`MandelbrotArea.Periods.Backward.Tube.Wide.`** `no_three` `two`
+* [TraceWideUniform](MandelbrotArea/TraceWideUniform.lean) **`MandelbrotArea.Periods.Backward.Tube.`** `Weak.kernel.eq_1` `Wide.critical_error` `Wide.potential` `Wide.size`
 * [Transfer](MandelbrotArea/Transfer.lean) **`MandelbrotArea.Periods.`** `balanced_transfer` `earlier_nonzero` `mulAt.eq_1` `mulAt_small` `mulAt_step` `point.eq_1` `point_nonzero` `point_step` `residue_solution` `transfer_residue`
 * [TranslatedRestrictions](MandelbrotArea/TranslatedRestrictions.lean) **`MandelbrotArea.Periods.Renorm.Envelope.`** `equal_after` `filled_inter` `first_step` `injective` `shifted_open` `tail_inj` `translated`
 * [Translation](MandelbrotArea/Translation.lean) **`MandelbrotArea.Periods.Renorm.`** `Charts.tail_pos` `Charts.translate` `budget.eq_1` `budget_mono` `weights.eq_1` `weights_mono` `weights_one` `weights_pos` `weights_step` `weights_zero`
