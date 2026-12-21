@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,704 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,631 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,732 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,641 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6997,6 +6997,16 @@ These 35,704 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryShadowProject](MandelbrotArea/SurgeryShadowProject.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `projected_error` `projection.eq_1` `real_lower`
 * [SurgeryShadowRoot](MandelbrotArea/SurgeryShadowRoot.lean) **`MandelbrotArea.Periods.Surgery.Shadow.`** `interior_zero`
 * [SurgeryShadowWindow](MandelbrotArea/SurgeryShadowWindow.lean) **`MandelbrotArea.Periods.Surgery.Shadow.Window.`** `boundary` `disk` `inner` `period_le` `price` `radius`
+* [SurgerySharpAffine](MandelbrotArea/SurgerySharpAffine.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `Sharp.affine_sharp` `Sharp.sharp_variation` `Spectrum.variation.eq_1`
+* [SurgerySharpBudget](MandelbrotArea/SurgerySharpBudget.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Sharp.`** `budget` `endpoints` `left_ends`
+* [SurgerySharpDisk](MandelbrotArea/SurgerySharpDisk.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Sharp.`** `sharp_disks` `sharp_response`
+* [SurgerySharpDual](MandelbrotArea/SurgerySharpDual.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Sharp.`** `attaining` `maximal` `sharp_joint`
+* [SurgerySharpExist](MandelbrotArea/SurgerySharpExist.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Sharp.`** `exists_tight`
+* [SurgerySharpGrid](MandelbrotArea/SurgerySharpGrid.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Sharp.`** `cut.eq_1` `grid_sum` `separated`
+* [SurgerySharpLimit](MandelbrotArea/SurgerySharpLimit.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Sharp.`** `ceiling` `level_bound` `ratio.eq_1` `sharp`
+* [SurgerySharpNormalize](MandelbrotArea/SurgerySharpNormalize.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Sharp.`** `normalize` `optimal_law`
+* [SurgerySharpSelect](MandelbrotArea/SurgerySharpSelect.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Sharp.`** `grids` `select_grid`
+* [SurgerySharpTarget](MandelbrotArea/SurgerySharpTarget.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.Sharp.`** `Tight.base` `Tight.large` `Tight.regular` `target_limit` `target_range`
 * [SurgeryShellAccess](MandelbrotArea/SurgeryShellAccess.lean) **`MandelbrotArea.Periods.Surgery.Shell.`** `Eligible.closest` `Eligible.depth` `Eligible.disk` `Eligible.far` `Eligible.impossible` `Eligible.near` `Eligible.old` `Eligible.omitted` `Eligible.outside` `Eligible.period_bound` `Eligible.positive` `Eligible.thin` `eligible`
 * [SurgeryShellChord](MandelbrotArea/SurgeryShellChord.lean) **`MandelbrotArea.Periods.Surgery.Shell.`** `ratio` `segment`
 * [SurgeryShellCount](MandelbrotArea/SurgeryShellCount.lean) **`MandelbrotArea.Periods.Surgery.Shell.`** `count`

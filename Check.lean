@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgerySharpGrid
+import MandelbrotArea.SurgerySharpBudget
+import MandelbrotArea.SurgerySharpSelect
+import MandelbrotArea.SurgerySharpTarget
+import MandelbrotArea.SurgerySharpExist
+import MandelbrotArea.SurgerySharpLimit
+import MandelbrotArea.SurgerySharpNormalize
+import MandelbrotArea.SurgerySharpDual
+import MandelbrotArea.SurgerySharpAffine
+import MandelbrotArea.SurgerySharpDisk
 import MandelbrotArea.SurgerySlidingSteps
 import MandelbrotArea.SurgerySlidingCost
 import MandelbrotArea.SurgerySlidingUniform
@@ -1998,6 +2008,28 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.Blocks.Sharp.separated
+#check Periods.Susceptibility.Phase.Blocks.Sharp.grid_sum
+#check Periods.Susceptibility.Phase.Blocks.Sharp.left_ends
+#check Periods.Susceptibility.Phase.Blocks.Sharp.endpoints
+#check Periods.Susceptibility.Phase.Blocks.Sharp.budget
+#check Periods.Susceptibility.Phase.Blocks.Sharp.select_grid
+#check Periods.Susceptibility.Phase.Blocks.Sharp.grids
+#check Periods.Susceptibility.Phase.Blocks.Sharp.target_range
+#check Periods.Susceptibility.Phase.Blocks.Sharp.target_limit
+#check Periods.Susceptibility.Phase.Blocks.Sharp.exists_tight
+#check Periods.Susceptibility.Phase.Blocks.Sharp.level_bound
+#check Periods.Susceptibility.Phase.Blocks.Sharp.ceiling
+#check Periods.Susceptibility.Phase.Blocks.Sharp.sharp
+#check Periods.Susceptibility.Phase.Blocks.Sharp.normalize
+#check Periods.Susceptibility.Phase.Blocks.Sharp.optimal_law
+#check Periods.Susceptibility.Phase.Blocks.Sharp.attaining
+#check Periods.Susceptibility.Phase.Blocks.Sharp.maximal
+#check Periods.Susceptibility.Phase.Blocks.Sharp.sharp_joint
+#check Periods.Susceptibility.Phase.Blocks.Sharp.affine_sharp
+#check Periods.Susceptibility.Phase.Blocks.Sharp.sharp_variation
+#check Periods.Susceptibility.Phase.Blocks.Sharp.sharp_disks
+#check Periods.Susceptibility.Phase.Blocks.Sharp.sharp_response
 #check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.transfer_add
 #check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.shift_id
 #check Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.predicted
@@ -8751,6 +8783,28 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.separated
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.grid_sum
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.left_ends
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.endpoints
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.budget
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.select_grid
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.grids
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.target_range
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.target_limit
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.exists_tight
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.level_bound
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.ceiling
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.sharp
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.normalize
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.optimal_law
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.attaining
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.maximal
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.sharp_joint
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.affine_sharp
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.sharp_variation
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.sharp_disks
+#print axioms Periods.Susceptibility.Phase.Blocks.Sharp.sharp_response
 #print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.transfer_add
 #print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.shift_id
 #print axioms Periods.Susceptibility.Phase.Blocks.Obstruction.Sliding.predicted

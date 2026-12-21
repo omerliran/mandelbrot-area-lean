@@ -20,6 +20,43 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## Sharp bounds from regular interval families
+
+Use the [optimal error](#an-exact-sliding-window-test) $b(c)$ for an
+infinitely renormalizable parameter. When $b(c)>0$ it is the
+[largest possible constant](MandelbrotArea/SurgerySharpDual.lean)
+$\delta$ in the [dual criterion](#a-dual-criterion-on-the-tail-of-the-orbit).
+In particular, for every level of period $q$ the
+[affine bound](MandelbrotArea/SurgerySharpAffine.lean) is
+$$
+ b(c)\sum_{j<q}|a_j A_j+b_j B_j|\le1
+$$
+whenever $|a_j+b_j P_i|\le1$ for $i\equiv j\bmod q$.
+This holds also for $b(c)=0$. The same constant works in the
+[disk test](MandelbrotArea/SurgerySharpDisk.lean) and for every
+rotation response. Sharpness here concerns the functional on all
+sequences. Equality for the affine tests is a separate question.
+
+For a given length $m>0$, divide the sliding windows
+$[\max(0,i+1-m),i+1)$ by the residue of $i$ modulo $m$.
+Each [family](MandelbrotArea/SurgerySharpGrid.lean) is disjoint.
+The sum of endpoint weights over all windows is
+[at most](MandelbrotArea/SurgerySharpBudget.lean) $2W_n$.
+If $0<\delta<R<b(c)$, for each sufficiently large $m$ there are
+arbitrarily late $n$ with $V_{m,n}>RmW_n$. For any penalty $K\ge0$
+and $m>2K/(R-\delta)$ at such a horizon, some family thus has
+[total gain](MandelbrotArea/SurgerySharpSelect.lean) above $\delta W_n$
+after subtracting $K$ times its endpoint weights.
+
+Send $K$ to infinity and $\delta$ to $b(c)$. These
+[regular families](MandelbrotArea/SurgerySharpExist.lean)
+have negligible relative endpoint weights and
+[normalized absolute interval sums converging to](MandelbrotArea/SurgerySharpLimit.lean)
+$b(c)$. The upper bound follows by testing against bounded trials.
+The same limit of the normalized functionals then
+[attains](MandelbrotArea/SurgerySharpNormalize.lean) the constant $b(c)$.
+No positive lower bound on $b(c)$ is assumed in the final estimates.
+
 ## An exact sliding window test
 
 Fix an infinitely renormalizable parameter $c$. Set

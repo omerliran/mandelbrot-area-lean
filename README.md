@@ -22,6 +22,8 @@ The [swarm proof directory](swarm/README.md) contains the checker version, twelv
 
 [No common lower measure in all directions](AtOne.md#no-common-lower-measure-in-all-directions). Lean combines local slope comparisons across arbitrary open covers and proves that no nonzero positive measure on the parameter disk lies below every directional limit with first coordinate one.
 
+[Sharp bounds from regular interval families](Periodic.md#sharp-bounds-from-regular-interval-families). The optimal error, when positive, is attained as the largest dual constant. It gives an unconditional upper bound on products of this error with the Fourier variation, the disk discrepancy, and every rotation response.
+
 [An exact sliding window test](Periodic.md#an-exact-sliding-window-test). A limit of sliding sums of reciprocal derivatives equals the optimal uniform approximation error. The trials may depend on the horizon and only need a uniform weighted mean budget. Whether the error vanishes unconditionally remains open.
 
 [A dual criterion on the tail of the orbit](Periodic.md#a-dual-criterion-on-the-tail-of-the-orbit). For every infinitely renormalizable parameter, eventual bounds on the weighted error suffice for simultaneous approximation on all prefixes. Failure is equivalent to a linear obstruction invariant under the derivative shift, which can be chosen to realize all return class moments together.
