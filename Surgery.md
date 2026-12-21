@@ -5449,6 +5449,73 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Isolation without a maximum signed sum
+
+Assume `InfiniteReturns c` and failure of coverage. Use $P_i=f_c^i(c)$,
+$V_i=P_i'(c)/P_i$, $D_i=(f_c^i)'(c)$ and $\sigma_i=\sum_{j\le i}1/D_j$.
+At a $B$-shielded visit $k$, set $r=|P_k|$ and let $d_k$ denote
+the distance to centers of period at most $k+1$. Use any $K>0$ with
+$$
+ \sum_{i\le k}|V_i|\le K,\qquad K d_k\ge\theta>0.
+$$
+Alternatively, the [joint moment estimate](MandelbrotArea/RimReturnPlaneConcentrationScale.lean)
+allows the second condition to be replaced by
+$$
+  \sum_{i<k}|\sigma_i||V_i|\le r^2K^2.
+$$
+In this case $\theta$ depends only on $B$. For example one may use
+the maximum of the total speed and the square root of the joint moment
+divided by $r$. This scale is at most the previous one in velocity
+units, $\max(\sum_{i\le k}|V_i|,\max_{i\le k}|\sigma_i|/r^2)$.
+
+Fix $T\ge1$ and $\varepsilon>0$. If $l\le k$, $|P_l|\le Tr$ and
+$|V_l|\ge\varepsilon(1+\log T)K$, then for a uniform $\delta>0$,
+
+* [every other label](MandelbrotArea/RimReturnPlaneConcentrationDistinct.lean)
+  $j\le k$ satisfies $|P_j-P_l|>\delta r$, and for every $n\le l$
+  there is a branch of $f_c^{-n}$ on $B(P_l,\delta r)$ sending $P_l$
+  to $P_{l-n}$,
+* [every earlier visit](MandelbrotArea/RimReturnPlaneConcentrationEarlier.lean)
+  $i\le l$ in a fixed band $|P_i|\le Ar$, $|D_{i+1}|\ge\beta>0$
+  also has $|P_j-P_i|>\delta' r$ for all $j\le k$ distinct from $i$.
+  Here $T$ may vary, and $\delta'$ depends on $A,\beta$ in its place.
+
+These are [coverage tests](MandelbrotArea/RimReturnPlaneConcentrationTest.lean)
+if separation or the inverse branch fails at arbitrarily small
+relative radii. They require neither expansion nor an individual
+bound on any signed sum.
+
+### Why earlier visits are isolated
+
+A sufficiently close pair anywhere in a fixed bounded band must have
+[arbitrarily many visits](MandelbrotArea/RimReturnPlaneConcentrationSparse.lean)
+in any fixed larger neighborhood in units of $r$, up to the second
+time. Otherwise all bounded visits have almost the same velocity in
+units of $K$. Shielding and failed coverage supply as many of them
+as needed, contradicting the total speed bound and the large velocity.
+
+For $i\le j\le k$ with $|P_j|\le Ar$ and $|D_{j+1}|\ge\beta$, the
+[new transport estimate](MandelbrotArea/RimReturnPlaneConcentrationShadow.lean)
+gives
+$$
+ \sup_{0\le h\le k-j}|V_{h+i}-V_{h+j}|=o(K)
+ \quad\text{as } |P_i-P_j|/r\longrightarrow 0 .
+$$
+The step estimate below controls the derivative difference weighted
+by the inverse phase derivative. To pass to logarithmic derivatives,
+[the endpoint weight](MandelbrotArea/RimReturnPlaneConcentrationWeight.lean)
+times the endpoint position is bounded below by a fixed multiple of
+$r^2|D_{j+1}|$. This absorbs the accumulated error at every depth.
+Each earlier neighbor of $j\le l$ thus supplies a distinct time
+$l-j+i$ of large velocity. The [total speed bounds their count](MandelbrotArea/RimReturnPlaneConcentrationCount.lean),
+excluding earlier collisions. A later collision forces expansion by
+the prefix count, again impossible in the presence of the large velocity.
+
+The remaining cases include a genuinely isolated large velocity
+and velocities all small compared with $K$. No argument here forces
+the hypotheses of a coverage test at every infinitely renormalizable
+parameter.
+
 ## Isolation from a large logarithmic derivative
 
 Use the notation below. Assume `InfiniteReturns c`.
