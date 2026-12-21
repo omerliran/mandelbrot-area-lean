@@ -5449,6 +5449,72 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Coverage from a single jump in velocity
+
+Assume $c$ satisfies `InfiniteReturns`. Put $P_i(a)=f_a^i(a)$,
+$P_i=P_i(c)$, $D_i=(f_c^i)'(c)$, $\sigma_i=\sum_{j\le i}D_j^{-1}$ and
+$V_i=P'_i(c)/P_i$. Fix $B,T\ge1$. A time $k$ is shielded with
+$r=|P_k|$ if $r^2\le B|x-c|$ whenever $f_c^j(x)=0$ for $j\le k$.
+Take $n\le k$ and form two sums **omitting the terminal velocity**
+$$
+ U^-_n=\sum_{i<n}|V_i|,\qquad J_n=\sum_{i<n}|\sigma_i||V_i|.
+$$
+
+### One center of the exact period
+
+There is $C>0$ depending only on $B$ such that if
+$$
+ |V_n|>96U^-_n,\qquad r^2|V_n|^2\ge C J_n,
+$$
+then [a center of exact period $n+1$](MandelbrotArea/RimReturnPlaneLinearResponseComponent.lean)
+lies within $2/|V_n|$ of $c$. Its score is at most
+$$
+ \min\left\{(192|D_{n+1}|)^2,
+       \left(\frac{3C}{16}\frac{|P_n|^2}{r^2}\right)^2\right\}.
+$$
+No earlier neighbor or expansion hypothesis is needed. In particular
+[coverage follows](MandelbrotArea/RimReturnPlaneLinearResponseCriterion.lean)
+if this happens for unbounded $n$ with either $|D_{n+1}|\le T$
+or $|P_n|\le Tr$. The shielded horizon can be $k=n$.
+
+Here is the [two-variable estimate](MandelbrotArea/RimReturnPlaneLinearResponseTrack.lean)
+behind the construction. Write $R=4/|V_n|$ and $L=16r^2/C$.
+The [translated lift](MandelbrotArea/RimReturnPlaneLinearResponseDebit.lean)
+starts at an arbitrary $y$ within $L$ of the new parameter $a$.
+For $|a-c|\le R$ and $i\le n$ it gives
+$$
+ |f_a^i(y)-P_i-(a-c)P'_i(c)|\le |P_i|/8.
+$$
+Indeed the [cost](MandelbrotArea/RimReturnPlaneLinearResponseBound.lean)
+is at most $2L+6R^2J_n$ when $24R U^-_n\le1$.
+Thus no earlier return vanishes, while on $|a-c|=R/2$ the
+linear term dominates. [Comparison on that circle](MandelbrotArea/RimReturnPlaneLinearResponseZero.lean)
+gives a zero $a$ and $|P'_n(a)|R/2\le6|P_n|$.
+Cauchy's estimate in $y$ gives both $L|D_n(a)|\le|P_n|/4$
+and, by keeping the error in
+[phase derivative units](MandelbrotArea/RimReturnPlaneLinearResponseAbsolute.lean),
+$|D_n(a)|\le32|D_n|$.
+
+### What failure forces before the last visit
+
+Suppose coverage fails. Write $d_n$ for the distance to centers of
+period at most $n+1$. For all sufficiently large $n$ satisfying either
+size condition above, [some uniform $\eta>0$ gives](MandelbrotArea/RimReturnPlaneLinearResponseDistance.lean)
+$$
+ d_n U^-_n>\eta \qquad\text{or}\qquad d_n^2 J_n>\eta^2r^2.
+$$
+This removes $|V_n|$ from the [earlier test](#center-distance-and-logarithmic-parameter-derivatives).
+Furthermore let $S>0$ bound only the $|\sigma_i|$ with $i<n$.
+For $|P_n|\le Tr$ and $|D_{n+1}||\sigma_n|\ge\varepsilon S$,
+[Lean proves](MandelbrotArea/RimReturnPlaneLinearResponseSigned.lean)
+$r^2U^-_n\ge\delta S$ for a uniform $\delta>0$.
+The argument uses $J_n\le S U^-_n$ and
+$2|P_n|^2|V_n|=|D_{n+1}||\sigma_n|$.
+
+It remains possible for many earlier labels to carry this velocity,
+or for the mixed moment to dominate. Infinitely many qualifying jumps
+have not been proved for all infinitely renormalizable parameters.
+
 ## Isolation without a maximum signed sum
 
 Assume `InfiniteReturns c` and failure of coverage. Use $P_i=f_c^i(c)$,

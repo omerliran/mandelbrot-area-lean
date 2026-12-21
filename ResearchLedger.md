@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Coverage from a single jump in velocity](Surgery.md#coverage-from-a-single-jump-in-velocity). A large final response compared with two sums on the strict prefix gives a center of the exact period and two bounds on its score.
 * [Isolation without a maximum signed sum](Surgery.md#isolation-without-a-maximum-signed-sum). A weighted moment suffices for the inverse branches and isolation tests. Each earlier neighbor of a strong return replicates a later large velocity.
 * [Isolation from a large logarithmic derivative](Surgery.md#isolation-from-a-large-logarithmic-derivative). Expansion follows from a subsequent signed sum. At a velocity peak a second nearby orbit label suffices for coverage, with no derivative or ordering requirement on that label.
 * [Center distance and logarithmic parameter derivatives](Surgery.md#center-distance-and-logarithmic-parameter-derivatives). Two finite sums constrain the nearest center at every shielded time. An expanding close pair and a concentration of logarithmic parameter derivatives give a coverage test using just one orbit.
