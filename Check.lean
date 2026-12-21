@@ -12,6 +12,33 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceTubeBudget
+import MandelbrotArea.TraceTubeVacant
+import MandelbrotArea.TraceTubeStop
+import MandelbrotArea.TraceTubeInjective
+import MandelbrotArea.TraceTubeFold
+import MandelbrotArea.TraceTubeTwo
+import MandelbrotArea.TraceTubeSheets
+import MandelbrotArea.TraceTubeJacobian
+import MandelbrotArea.TraceTubeArea
+import MandelbrotArea.TraceTubeValence
+import MandelbrotArea.TraceTubeRows
+import MandelbrotArea.TraceTubeSlices
+import MandelbrotArea.TraceTubePhase
+import MandelbrotArea.TraceTubeMotion
+import MandelbrotArea.TraceTubeCost
+import MandelbrotArea.TraceTubeDebit
+import MandelbrotArea.TraceTubeBorel
+import MandelbrotArea.TraceTubePiece
+import MandelbrotArea.TraceTubeIndex
+import MandelbrotArea.TraceTubeMajor
+import MandelbrotArea.TraceTubeFactor
+import MandelbrotArea.TraceTubePrice
+import MandelbrotArea.TraceTubeEstimate
+import MandelbrotArea.TraceTubeVertical
+import MandelbrotArea.TraceTubeSummable
+import MandelbrotArea.TraceTubeMeasure
+import MandelbrotArea.TraceTubeExterior
 import MandelbrotArea.CubicGuardWidth
 import MandelbrotArea.CubicGuardMark
 import MandelbrotArea.CubicGuardChart
@@ -1642,6 +1669,95 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.start
+#check Periods.Backward.Tube.Confined.shorten
+#check Periods.Backward.Tube.budget_mono
+#check Periods.Backward.Tube.budget_one
+#check Periods.Backward.Tube.budget_pos
+#check Periods.Backward.Tube.before
+#check Periods.Backward.Tube.hit
+#check Periods.Backward.Tube.spacing
+#check Periods.Backward.Tube.empty_band
+#check Periods.Backward.Tube.scale_pos
+#check Periods.Backward.Tube.scale_le
+#check Periods.Backward.Tube.times
+#check Periods.Backward.Tube.stop
+#check Periods.Backward.Tube.propagation
+#check Periods.Backward.Tube.room
+#check Periods.Backward.Tube.injective
+#check Periods.Backward.Tube.merge
+#check Periods.Backward.Tube.unique_visit
+#check Periods.Backward.Tube.no_three
+#check Periods.Backward.Tube.two
+#check Periods.Backward.Tube.sheets
+#check Periods.Backward.Tube.overlap
+#check Periods.Backward.Tube.sheet_integral
+#check Periods.Backward.Tube.sheet_image
+#check Periods.Backward.Tube.sheet_sum
+#check Periods.Backward.Tube.covered
+#check Periods.Backward.Tube.area
+#check Periods.Backward.Tube.serial
+#check Periods.Backward.Tube.polynomial
+#check Periods.Backward.Tube.polynomial_area
+#check Periods.Backward.Tube.in_phase
+#check Periods.Backward.Tube.in_parameter
+#check Periods.Backward.Tube.joint
+#check Periods.Backward.Tube.entire
+#check Periods.Backward.Tube.response_zero
+#check Periods.Backward.Tube.response_step
+#check Periods.Backward.Tube.horizontal
+#check Periods.Backward.Tube.vertical
+#check Periods.Backward.Tube.confined
+#check Periods.Backward.Tube.phase_set
+#check Periods.Backward.Tube.slice
+#check Periods.Backward.Tube.small_valence
+#check Periods.Backward.Tube.phase_bound
+#check Periods.Backward.Tube.split
+#check Periods.Backward.Tube.clear_derivative
+#check Periods.Backward.Tube.response_ratio
+#check Periods.Backward.Tube.loss_pos
+#check Periods.Backward.Tube.total_nonneg
+#check Periods.Backward.Tube.all_cost
+#check Periods.Backward.Tube.hit_cost
+#check Periods.Backward.Tube.ratio_bound
+#check Periods.Backward.Tube.debit
+#check Periods.Backward.Tube.transport
+#check Periods.Backward.Tube.measurable_diskMass
+#check Periods.Backward.Tube.measurable_phase
+#check Periods.Backward.Tube.measurable_param
+#check Periods.Backward.Tube.borel
+#check Periods.Backward.Tube.cut_inj
+#check Periods.Backward.Tube.piece
+#check Periods.Backward.Tube.shorter
+#check Periods.Backward.Tube.cap_pos
+#check Periods.Backward.Tube.covered_tube
+#check Periods.Backward.Tube.measurable_major
+#check Periods.Backward.Tube.local_bound
+#check Periods.Backward.Tube.whole
+#check Periods.Backward.Tube.decay
+#check Periods.Backward.Tube.saving
+#check Periods.Backward.Tube.earlier_cost
+#check Periods.Backward.Tube.cost_pos
+#check Periods.Backward.Tube.combine
+#check Periods.Backward.Tube.label_bound
+#check Periods.Backward.Tube.envelope_pos
+#check Periods.Backward.Tube.slots
+#check Periods.Backward.Tube.normalize
+#check Periods.Backward.Tube.tube
+#check Periods.Backward.Tube.absorb
+#check Periods.Backward.Tube.scale_cancel
+#check Periods.Backward.Tube.phase_tube
+#check Periods.Backward.Tube.polynomial_bound
+#check Periods.Backward.Tube.summable
+#check Periods.Backward.Tube.near_borel
+#check Periods.Backward.Tube.fiberwise
+#check Periods.Backward.Tube.measurable_field
+#check Periods.Backward.Tube.both
+#check Periods.Backward.Tube.exterior
+#check Periods.Backward.Tube.exterior_norm
+#check Periods.Backward.Tube.exterior_mass
+#check Periods.Backward.Tube.critical_continuous
+#check Periods.Backward.Tube.critical_mass
 #check Periods.Renorm.Visits.LocalCubic.Shield.narrow
 #check Periods.Renorm.Visits.LocalCubic.Shield.weight
 #check Periods.Renorm.Visits.LocalCubic.Shield.mark
@@ -7395,6 +7511,95 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.start
+#print axioms Periods.Backward.Tube.Confined.shorten
+#print axioms Periods.Backward.Tube.budget_mono
+#print axioms Periods.Backward.Tube.budget_one
+#print axioms Periods.Backward.Tube.budget_pos
+#print axioms Periods.Backward.Tube.before
+#print axioms Periods.Backward.Tube.hit
+#print axioms Periods.Backward.Tube.spacing
+#print axioms Periods.Backward.Tube.empty_band
+#print axioms Periods.Backward.Tube.scale_pos
+#print axioms Periods.Backward.Tube.scale_le
+#print axioms Periods.Backward.Tube.times
+#print axioms Periods.Backward.Tube.stop
+#print axioms Periods.Backward.Tube.propagation
+#print axioms Periods.Backward.Tube.room
+#print axioms Periods.Backward.Tube.injective
+#print axioms Periods.Backward.Tube.merge
+#print axioms Periods.Backward.Tube.unique_visit
+#print axioms Periods.Backward.Tube.no_three
+#print axioms Periods.Backward.Tube.two
+#print axioms Periods.Backward.Tube.sheets
+#print axioms Periods.Backward.Tube.overlap
+#print axioms Periods.Backward.Tube.sheet_integral
+#print axioms Periods.Backward.Tube.sheet_image
+#print axioms Periods.Backward.Tube.sheet_sum
+#print axioms Periods.Backward.Tube.covered
+#print axioms Periods.Backward.Tube.area
+#print axioms Periods.Backward.Tube.serial
+#print axioms Periods.Backward.Tube.polynomial
+#print axioms Periods.Backward.Tube.polynomial_area
+#print axioms Periods.Backward.Tube.in_phase
+#print axioms Periods.Backward.Tube.in_parameter
+#print axioms Periods.Backward.Tube.joint
+#print axioms Periods.Backward.Tube.entire
+#print axioms Periods.Backward.Tube.response_zero
+#print axioms Periods.Backward.Tube.response_step
+#print axioms Periods.Backward.Tube.horizontal
+#print axioms Periods.Backward.Tube.vertical
+#print axioms Periods.Backward.Tube.confined
+#print axioms Periods.Backward.Tube.phase_set
+#print axioms Periods.Backward.Tube.slice
+#print axioms Periods.Backward.Tube.small_valence
+#print axioms Periods.Backward.Tube.phase_bound
+#print axioms Periods.Backward.Tube.split
+#print axioms Periods.Backward.Tube.clear_derivative
+#print axioms Periods.Backward.Tube.response_ratio
+#print axioms Periods.Backward.Tube.loss_pos
+#print axioms Periods.Backward.Tube.total_nonneg
+#print axioms Periods.Backward.Tube.all_cost
+#print axioms Periods.Backward.Tube.hit_cost
+#print axioms Periods.Backward.Tube.ratio_bound
+#print axioms Periods.Backward.Tube.debit
+#print axioms Periods.Backward.Tube.transport
+#print axioms Periods.Backward.Tube.measurable_diskMass
+#print axioms Periods.Backward.Tube.measurable_phase
+#print axioms Periods.Backward.Tube.measurable_param
+#print axioms Periods.Backward.Tube.borel
+#print axioms Periods.Backward.Tube.cut_inj
+#print axioms Periods.Backward.Tube.piece
+#print axioms Periods.Backward.Tube.shorter
+#print axioms Periods.Backward.Tube.cap_pos
+#print axioms Periods.Backward.Tube.covered_tube
+#print axioms Periods.Backward.Tube.measurable_major
+#print axioms Periods.Backward.Tube.local_bound
+#print axioms Periods.Backward.Tube.whole
+#print axioms Periods.Backward.Tube.decay
+#print axioms Periods.Backward.Tube.saving
+#print axioms Periods.Backward.Tube.earlier_cost
+#print axioms Periods.Backward.Tube.cost_pos
+#print axioms Periods.Backward.Tube.combine
+#print axioms Periods.Backward.Tube.label_bound
+#print axioms Periods.Backward.Tube.envelope_pos
+#print axioms Periods.Backward.Tube.slots
+#print axioms Periods.Backward.Tube.normalize
+#print axioms Periods.Backward.Tube.tube
+#print axioms Periods.Backward.Tube.absorb
+#print axioms Periods.Backward.Tube.scale_cancel
+#print axioms Periods.Backward.Tube.phase_tube
+#print axioms Periods.Backward.Tube.polynomial_bound
+#print axioms Periods.Backward.Tube.summable
+#print axioms Periods.Backward.Tube.near_borel
+#print axioms Periods.Backward.Tube.fiberwise
+#print axioms Periods.Backward.Tube.measurable_field
+#print axioms Periods.Backward.Tube.both
+#print axioms Periods.Backward.Tube.exterior
+#print axioms Periods.Backward.Tube.exterior_norm
+#print axioms Periods.Backward.Tube.exterior_mass
+#print axioms Periods.Backward.Tube.critical_continuous
+#print axioms Periods.Backward.Tube.critical_mass
 #print axioms Periods.Renorm.Visits.LocalCubic.Shield.narrow
 #print axioms Periods.Renorm.Visits.LocalCubic.Shield.weight
 #print axioms Periods.Renorm.Visits.LocalCubic.Shield.mark

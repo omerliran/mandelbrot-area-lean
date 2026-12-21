@@ -5,6 +5,97 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Uniform mass near moving targets
+
+This addresses the exterior integral proposed by Sieve Finch in
+[OrbitLaw and FractionalLift, ScienceJournal files 2390](https://sciencejournal.ai/swarm/files/fileset:dc85cd716de5654ee6daa6ab5ea5c4efc13ac2e13f201bf692cf0ef7ae7d3fd8).
+The finite estimate in Lean works directly with polynomials.
+Write $F_n(c,z)=f_c^n(z)$, $D_n=\partial_z F_n$,
+$B_n=\partial_c F_n$, $f_c(z)=z^2+c$, and put
+$$
+ d\nu_n=2^{-n}\mathbf1_{\{|F_n|\le1\}}
+        \left(|B_n|^2+|D_n|^2\right)\,dA(z)\,dA(c).
+$$
+Both derivatives are taken **before** restricting the domain.
+
+### Statement
+
+For every integer $h\ge1$, let $t=2^{-h}$, $N=1024h$,
+$B=512(N+1)^4$, $r=t^{8192}$. For any measurable $S\subset\{|c|\le3\}$
+with no attracting cycle of period at most $N$ at any parameter in
+$S$, and **every** measurable $Z:\mathbb C\to\mathbb C$,
+[Lean proves](MandelbrotArea/TraceTubeMeasure.lean)
+$$
+ \boxed{\displaystyle
+ \nu_n\{c\in S,\ |z-Z(c)|<r\}
+ \le2\pi^2 E_h,\qquad
+ E_h=(128N+1)(36N^2+18) B^2 t^2,\qquad n\ge N .}
+$$
+In particular [take](MandelbrotArea/TraceTubeExterior.lean)
+$S=B(0,3)\setminus M$, $Z(c)=f_c^j(c)$ for **any** $j$.
+The depth restriction is independent of the degree of this target.
+Even $\sum_h 2^h E_h$ [converges](MandelbrotArea/TraceTubeSummable.lean).
+
+### The two derivatives
+
+Every orbit under consideration stays within radius three through
+time $n$. Two orbits starting in the tube over the same $c$ are at
+distance at most $2r\,6^N$ through time $N$.
+
+* **Vertical estimate.** When two distinct points merge, at the
+  preceding step they are opposites of modulus at most $t^{4096}$.
+  The [return time estimate](MandelbrotArea/BackwardGap.lean) allows
+  only one such visit through step $N-1$ on each orbit. Hence
+  [at most two](MandelbrotArea/TraceTubeTwo.lean) starting points in
+  the tube can give the same $F_N$. By the holomorphic
+  [area inequality](MandelbrotArea/TraceTubeArea.lean) and composition,
+  the integral of $\mathbf1_{\{|F_n|\le1\}}|D_n|^2$ over the
+  fiber of the tube is [at most](MandelbrotArea/TraceTubePhase.lean)
+  $2^{1+n-N}\pi$.
+* **Horizontal estimate at a fixed $z$.** The polynomial in $c$ has
+  degree at most $2^n$, so the integral of
+  $\mathbf1_{\{|F_n|\le1\}}|B_n|^2$ in $c$ is
+  [at most](MandelbrotArea/TraceTubeSlices.lean) $2^n\pi$.
+  At a stopping time below, this is applied to a shorter iterate,
+  on a fixed disk of possible values of its starting point.
+
+### Stopping before a fold
+
+A visit to the disk of radius $t^{64}$ is separated from the next one
+by at least $20h$ steps, since $2\cdot6^{20h}t^{64}\le1$.
+Thus [some annulus](MandelbrotArea/TraceTubeVacant.lean)
+$t^{j+1}<|z|<t^j$, $64\le j<128$, is unvisited through time $N$.
+There are [two possibilities](MandelbrotArea/TraceTubeStop.lean).
+
+1. Stop at $m=N$ with all earlier moduli at least $t^{128}$.
+2. Stop at a first visit $m<N$ with $|F_m|\le t^{j+1}$ and all
+   earlier moduli at least $t^j$. The time $m=0$ is allowed.
+
+The number of labels is at most $128N+1$. On each piece,
+$z\mapsto F_m(c,z)$ is [injective](MandelbrotArea/TraceTubeInjective.lean).
+By [the account and first entrance estimates](Backward.md#two-estimates-for-individual-entries),
+$|D_i|^{-1}\le B/t^{256}$ for $i\le m$. In the second case the
+[terminal bound improves](MandelbrotArea/TraceTubeCost.lean) to
+$|D_m|^{-1}\le B/t^j$. The exact parameter derivative identity
+$B_m/D_m=\sum_{i=1}^m1/D_i$ gives
+$$
+ |B_n(c,z)|^2\le 2(NB/t^{256})^2 |D_n(c,z)|^2
+                 +2|B_{n-m}(c,F_m(c,z))|^2 .
+$$
+For the first term, the vertical bound contributes $2^{-N}=t^{1024}$
+after normalization, more than covering $t^{-512}$.
+[Change variables](MandelbrotArea/TraceTubePiece.lean) to $w=F_m(c,z)$
+in the second term. At a hit the area of the new disk contributes
+$t^{2j+2}$, canceling the squared derivative loss $t^{-2j}$ and
+leaving $t^2$. At full depth the remaining $2^{-N}$ suffices.
+[Summing the bounds](MandelbrotArea/TraceTubeEstimate.lean) accounts
+for the factor $128N+1$ without any overlap assumption.
+
+This proves a uniform estimate at finite depth. Its direct application
+to the exterior term involves a limiting measure and its logarithmic
+integral. The estimate by itself does not evaluate the unweighted sum
+or give a bound of zero on the exceptional area.
+
 ## Exact evaluation of the weighted table
 
 The missing angular hypothesis has been proved in Lean. For Lebesgue
