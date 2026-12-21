@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryRadialBase
+import MandelbrotArea.SurgeryRadialHomeo
+import MandelbrotArea.SurgeryRadialDerivative
+import MandelbrotArea.SurgeryRadialBound
+import MandelbrotArea.SurgeryRadialMap
+import MandelbrotArea.SurgeryRadialMark
+import MandelbrotArea.SurgeryRadialNearby
+import MandelbrotArea.SurgeryRadialEquivalence
+import MandelbrotArea.SurgeryRadialCost
+import MandelbrotArea.SurgeryRadialVariable
+import MandelbrotArea.SurgeryRadialGrowing
 import MandelbrotArea.SurgeryCopiesJacobian
 import MandelbrotArea.SurgeryCopiesDilatation
 import MandelbrotArea.SurgeryCopiesLocal
@@ -2079,6 +2090,36 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.Copies.stretch_norm
+#check Periods.Surgery.Copies.stretch_real
+#check Periods.Surgery.Copies.stretch_injective
+#check Periods.Surgery.Copies.stretch_surjective
+#check Periods.Surgery.Copies.stretch_smooth
+#check Periods.Surgery.Copies.stretch_proper
+#check Periods.Surgery.Copies.radial_apply
+#check Periods.Surgery.Copies.radial_zero
+#check Periods.Surgery.Copies.radial_one
+#check Periods.Surgery.Copies.stretch_derivative
+#check Periods.Surgery.Copies.stretch_parts
+#check Periods.Surgery.Copies.stretch_norms
+#check Periods.Surgery.Copies.stretch_bound
+#check Periods.Surgery.Copies.at_zero
+#check Periods.Surgery.Copies.at_one
+#check Periods.Surgery.Copies.distance
+#check Periods.Surgery.Copies.normalize_smooth
+#check Periods.Surgery.Copies.normalize_limit
+#check Periods.Surgery.Copies.reach_mark
+#check Periods.Surgery.Copies.realize
+#check Periods.Surgery.Copies.scores_near
+#check Periods.Surgery.Copies.cluster_iff
+#check Periods.Surgery.Copies.escape
+#check Periods.Surgery.Copies.price_pos
+#check Periods.Surgery.Copies.factor_sq
+#check Periods.Surgery.Copies.price_bound
+#check Periods.Surgery.Copies.variable_coverage
+#check Periods.Surgery.Copies.unbounded
+#check Periods.Surgery.Copies.growing_copies
+#check Periods.Surgery.Copies.logarithm_necessary
 #check Periods.Surgery.Copies.split
 #check Periods.Surgery.Copies.norm_bound
 #check Periods.Surgery.Copies.determinant
@@ -9041,6 +9082,36 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.Copies.stretch_norm
+#print axioms Periods.Surgery.Copies.stretch_real
+#print axioms Periods.Surgery.Copies.stretch_injective
+#print axioms Periods.Surgery.Copies.stretch_surjective
+#print axioms Periods.Surgery.Copies.stretch_smooth
+#print axioms Periods.Surgery.Copies.stretch_proper
+#print axioms Periods.Surgery.Copies.radial_apply
+#print axioms Periods.Surgery.Copies.radial_zero
+#print axioms Periods.Surgery.Copies.radial_one
+#print axioms Periods.Surgery.Copies.stretch_derivative
+#print axioms Periods.Surgery.Copies.stretch_parts
+#print axioms Periods.Surgery.Copies.stretch_norms
+#print axioms Periods.Surgery.Copies.stretch_bound
+#print axioms Periods.Surgery.Copies.at_zero
+#print axioms Periods.Surgery.Copies.at_one
+#print axioms Periods.Surgery.Copies.distance
+#print axioms Periods.Surgery.Copies.normalize_smooth
+#print axioms Periods.Surgery.Copies.normalize_limit
+#print axioms Periods.Surgery.Copies.reach_mark
+#print axioms Periods.Surgery.Copies.realize
+#print axioms Periods.Surgery.Copies.scores_near
+#print axioms Periods.Surgery.Copies.cluster_iff
+#print axioms Periods.Surgery.Copies.escape
+#print axioms Periods.Surgery.Copies.price_pos
+#print axioms Periods.Surgery.Copies.factor_sq
+#print axioms Periods.Surgery.Copies.price_bound
+#print axioms Periods.Surgery.Copies.variable_coverage
+#print axioms Periods.Surgery.Copies.unbounded
+#print axioms Periods.Surgery.Copies.growing_copies
+#print axioms Periods.Surgery.Copies.logarithm_necessary
 #print axioms Periods.Surgery.Copies.split
 #print axioms Periods.Surgery.Copies.norm_bound
 #print axioms Periods.Surgery.Copies.determinant

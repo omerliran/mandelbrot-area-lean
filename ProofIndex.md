@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,964 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,712 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,996 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,723 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6680,6 +6680,17 @@ These 35,964 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryProfile](MandelbrotArea/SurgeryProfile.lean) **`MandelbrotArea.Periods.Surgery.`** `Run.active_estimate` `Run.active_finite` `Run.active_open` `Run.floor` `Run.headroom` `Run.integrate` `profiles`
 * [SurgeryProjection](MandelbrotArea/SurgeryProjection.lean) **`MandelbrotArea.Periods.Surgery.`** `Run.avoids` `Run.in_disk` `Run.injective` `Run.landing` `Run.nested` `Run.normalized` `Run.projection` `Run.solve` `Run.target_project` `Step.after.eq_1`
 * [SurgeryProlong](MandelbrotArea/SurgeryProlong.lean) **`MandelbrotArea.Periods.Surgery.Slope.`** `all` `earlier` `prolong`
+* [SurgeryRadialBase](MandelbrotArea/SurgeryRadialBase.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `stretch.eq_1` `stretch_injective` `stretch_norm` `stretch_real` `stretch_surjective`
+* [SurgeryRadialBound](MandelbrotArea/SurgeryRadialBound.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `stretch_bound` `stretch_norms`
+* [SurgeryRadialCost](MandelbrotArea/SurgeryRadialCost.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `factor_sq` `price_bound` `price_pos`
+* [SurgeryRadialDerivative](MandelbrotArea/SurgeryRadialDerivative.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `stretch_derivative` `stretch_parts`
+* [SurgeryRadialEquivalence](MandelbrotArea/SurgeryRadialEquivalence.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `cluster_iff` `escape`
+* [SurgeryRadialGrowing](MandelbrotArea/SurgeryRadialGrowing.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `growing_copies` `logarithm_necessary`
+* [SurgeryRadialHomeo](MandelbrotArea/SurgeryRadialHomeo.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `radial_apply` `radial_one` `radial_zero` `stretch_proper` `stretch_smooth`
+* [SurgeryRadialMap](MandelbrotArea/SurgeryRadialMap.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `at_one` `at_zero` `distance` `normalize.eq_1` `normalize_limit` `normalize_smooth`
+* [SurgeryRadialMark](MandelbrotArea/SurgeryRadialMark.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `reach_mark` `realize`
+* [SurgeryRadialNearby](MandelbrotArea/SurgeryRadialNearby.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `scores_near`
+* [SurgeryRadialVariable](MandelbrotArea/SurgeryRadialVariable.lean) **`MandelbrotArea.Periods.Surgery.Copies.`** `unbounded` `variable_coverage`
 * [SurgeryRayProductAbsorb](MandelbrotArea/SurgeryRayProductAbsorb.lean) **`MandelbrotArea.Periods.Surgery.RayProduct.`** `Segment.explicit_bound` `absorb` `base_pos`
 * [SurgeryRayProductAccess](MandelbrotArea/SurgeryRayProductAccess.lean) **`MandelbrotArea.Periods.Surgery.RayProduct.`** `dynamics` `offset.eq_1` `offset_pos` `period_bound` `retained` `separation` `value`
 * [SurgeryRayProductBlock](MandelbrotArea/SurgeryRayProductBlock.lean) **`MandelbrotArea.Periods.Surgery.RayProduct.Segment.`** `lower` `product` `reciprocal_product` `upper`

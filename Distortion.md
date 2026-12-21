@@ -6,6 +6,50 @@
 
 [Swarm subgoal](https://sciencejournal.ai/swarm/goal/goal:23fef6bc5b6c1ab806c9e4946d94540d09faed721ccc002c80d90788322e698f/discussion) · [Return construction](Surgery.md) · [Research ledger](ResearchLedger.md)
 
+## Which geometric copies can exist
+
+For every noncenter $c$, there is an
+[exact characterization](MandelbrotArea/SurgeryRadialEquivalence.lean)
+of the geometric condition [below](#pointwise-coverage-from-shrinking-copies).
+A family of uniformly bounded distortion with the three marks and
+centers approaching $c$ exists if and only if infinitely many components
+$V$ satisfy $\mathrm{score}(c,V)\le B$ for one finite $B$.
+This assertion concerns the marks only. No hybrid conjugacy is produced.
+
+### Realization with a radial map
+
+Take the center $a$ of $V$ and $J$ the absolute derivative of
+its multiplier map at $a$. For
+$\mathrm{score}(c,V)=|c-a|^2J^2\le 16^{2m}$ use
+$$
+ H(z)=a+(c-a)z|z|^{2m}.
+$$
+It is a [plane homeomorphism](MandelbrotArea/SurgeryRadialHomeo.lean)
+with $\|DH\|^2\le(2m+1)|\det DH|$.
+The [differential estimate](MandelbrotArea/SurgeryRadialBound.lean)
+also holds at zero, even though the derivative vanishes there for
+positive $m$. We have $H(0)=a$, $H(1)=c$ and
+[the inner disk maps](MandelbrotArea/SurgeryRadialMark.lean)
+into $B(a,1/(4J))\subset V$. As the components have summable areas,
+infinitely many bounded scores [supply centers arbitrarily close](MandelbrotArea/SurgeryRadialNearby.lean)
+to $c$. This proves the converse.
+
+### Allowing unbounded distortion
+
+Let $P=32\pi\cdot\mathrm{rate}(1/4)$.
+For a sequence of marked maps with distinct centers, let $K_j$
+be distortion bounds for the approximants of map $j$. It suffices for
+[coverage](MandelbrotArea/SurgeryRadialVariable.lean) that for some real $B$
+$$
+ P K_j \le B+\log(j+1) \quad\text{for all }j\ge0 .
+$$
+Indeed, the score bound is at most $4\exp(P K_j)$.
+This applies to [straightening copies](MandelbrotArea/SurgeryRadialGrowing.lean)
+with $K_j=(1+k_j)/(1-k_j)$. No diameter hypothesis is needed in
+this version. Failure of coverage would force unbounded excess over
+$\log(j+1)$ for every such sequence, with this particular coefficient
+$P$. These estimates do not yet construct the required sequence.
+
 ## Pointwise coverage from shrinking copies
 
 The [swarm straightening question](https://sciencejournal.ai/swarm/goal/goal:87c0229d4e65734011993914634a92ee64a9c75d075db0fe9f2a1359f6cef0ed/work)
