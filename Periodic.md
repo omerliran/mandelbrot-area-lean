@@ -20,6 +20,63 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## From trace bounds to bounded approximate derivatives
+
+Let $c$ satisfy `InfiniteReturns` and let $R_q$ be the
+[signed off-multiple trace](#a-signed-trace-test-for-cancellation).
+Suppose $R_q$ stays bounded above along some sequence of level periods
+tending to infinity. For every $\varepsilon>0$ there is a **single**
+bounded sequence $(Y_i)$ such that
+[simultaneously for all $n$](MandelbrotArea/SurgeryIntervalCoherent.lean)
+$$
+ |1-Y_0|+\sum_{i<n}|d_{i+1}|\,|2P_iY_i+1-Y_{i+1}|
+       \le\varepsilon W_n.
+$$
+Thus at sufficiently small shielded returns $k$, for every $n\le k$,
+$W_n\rho_n/|P_k|^2$ exceeds any preassigned constant. Here the
+shielding constant is fixed and $\rho_n$ is the distance to centers
+of period at most $n+1$.
+
+### What failure would force
+
+If the approximation fails, the
+[mean square](MandelbrotArea/SurgeryIntervalEnergy.lean)
+$q^{-1}\sum_{t^q=1}|M_t(1)|^2$ tends to zero along all levels. Hence
+$R_q\to+\infty$ by Jensen's inequality, and the
+[high-period distance product test](MandelbrotArea/SurgeryIntervalDistance.lean)
+below holds for almost all the angles in the sense of proportions.
+This implication needs no assumption about distances to centers.
+
+### Disjoint intervals
+
+Use the [interval criterion](MandelbrotArea/RimReturnPlaneIntervalsCriterion.lean).
+Failure gives $\delta>0$ and
+[sequences](MandelbrotArea/SurgeryIntervalFailure.lean) of horizons $n\to\infty$
+and disjoint intervals $I=[a,b)\subset[0,n+1)$ for which
+$$
+ \sum_I\left|\sum_{i\in I} d_i\right|>\delta W_n,\qquad
+ \sum_I(w_{a-1}+w_{b-1})=o(W_n),\qquad w_i=|d_i|,\quad w_{-1}=0 .
+$$
+Choose complex factors $\alpha_I$ of modulus at most one turning each
+interval sum into its modulus. Replace each interval by $I-j$,
+truncated at zero, keeping the same factors. Write $Z_j$ for the sum
+of the resulting weighted interval sums. [Disjointness](MandelbrotArea/SurgeryIntervalVertex.lean)
+gives $|Z_j|\le W_n$. The bound $w_{i-1}\le4w_i$ for $i\ge1$ gives
+$$
+ |Z_j-Z_0|\le 5^j\sum_I(w_{a-1}+w_{b-1}).
+$$
+For every fixed $t^q=1$ the sum with terms $t^i d_i$ instead of $d_i$
+[equals](MandelbrotArea/SurgeryIntervalShift.lean)
+$\sum_{j\ge0}[z^j]M_t(z)\,Z_j$. By
+[dominated convergence](MandelbrotArea/SurgeryIntervalRotation.lean)
+this is $M_t(1) Z_0+o(W_n)$.
+[Parseval and the sparse residue estimate](MandelbrotArea/SurgeryIntervalAverage.lean)
+apply because the coefficient of $t^i$ has modulus at most $w_i$.
+This proves the stated decay.
+
+The proof leaves the actual boundedness or divergence of $R_q$ open.
+Exclusion of close centers alone would also leave the coverage problem open.
+
 ## Distances to roots and attachments
 
 For an infinitely renormalizable $c$ let $q$ be any level period.

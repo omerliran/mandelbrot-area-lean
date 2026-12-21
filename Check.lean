@@ -12,6 +12,20 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryIntervalTilt
+import MandelbrotArea.SurgeryIntervalVertex
+import MandelbrotArea.SurgeryIntervalShift
+import MandelbrotArea.SurgeryIntervalWitness
+import MandelbrotArea.SurgeryIntervalFailure
+import MandelbrotArea.SurgeryIntervalVanish
+import MandelbrotArea.SurgeryIntervalRotation
+import MandelbrotArea.SurgeryIntervalMask
+import MandelbrotArea.SurgeryIntervalMoments
+import MandelbrotArea.SurgeryIntervalAverage
+import MandelbrotArea.SurgeryIntervalComparison
+import MandelbrotArea.SurgeryIntervalEnergy
+import MandelbrotArea.SurgeryIntervalCoherent
+import MandelbrotArea.SurgeryIntervalDistance
 import MandelbrotArea.SurgeryAttachmentFee
 import MandelbrotArea.SurgeryAttachmentPieces
 import MandelbrotArea.SurgeryAttachmentReorder
@@ -1806,6 +1820,34 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.Blocks.direction_norm
+#check Periods.Susceptibility.Phase.Blocks.direction_eq
+#check Periods.Susceptibility.Phase.Blocks.shifted_abs
+#check Periods.Susceptibility.Phase.Blocks.shifted_le
+#check Periods.Susceptibility.Phase.Blocks.backward
+#check Periods.Susceptibility.Phase.Blocks.vertex
+#check Periods.Susceptibility.Phase.Blocks.move
+#check Periods.Susceptibility.Phase.Blocks.identity
+#check Periods.Susceptibility.Phase.Blocks.right_floor
+#check Periods.Susceptibility.Phase.Blocks.cost_floor
+#check Periods.Susceptibility.Phase.Blocks.cheap
+#check Periods.Susceptibility.Phase.Blocks.witness
+#check Periods.Susceptibility.Phase.Blocks.bounded
+#check Periods.Susceptibility.Phase.Blocks.vanish
+#check Periods.Susceptibility.Phase.Blocks.series
+#check Periods.Susceptibility.Phase.Blocks.transform_limit
+#check Periods.Susceptibility.Phase.Blocks.mask_le
+#check Periods.Susceptibility.Phase.Blocks.truncate
+#check Periods.Susceptibility.Phase.Blocks.masked
+#check Periods.Susceptibility.Phase.Blocks.moments
+#check Periods.Susceptibility.Phase.Blocks.selected
+#check Periods.Susceptibility.Phase.Blocks.witness_comparison
+#check Periods.Susceptibility.Phase.Blocks.witness_energy
+#check Periods.Susceptibility.Phase.Blocks.decay
+#check Periods.Susceptibility.Phase.Blocks.coherent
+#check Periods.Susceptibility.Phase.Blocks.earlier
+#check Periods.Susceptibility.Phase.Blocks.density
+#check Periods.Susceptibility.Phase.Blocks.high_periods
 #check Periods.Susceptibility.Phase.Attachment.fee_nn
 #check Periods.Susceptibility.Phase.Attachment.fees
 #check Periods.Susceptibility.Phase.Attachment.total_fee
@@ -8055,6 +8097,34 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.Blocks.direction_norm
+#print axioms Periods.Susceptibility.Phase.Blocks.direction_eq
+#print axioms Periods.Susceptibility.Phase.Blocks.shifted_abs
+#print axioms Periods.Susceptibility.Phase.Blocks.shifted_le
+#print axioms Periods.Susceptibility.Phase.Blocks.backward
+#print axioms Periods.Susceptibility.Phase.Blocks.vertex
+#print axioms Periods.Susceptibility.Phase.Blocks.move
+#print axioms Periods.Susceptibility.Phase.Blocks.identity
+#print axioms Periods.Susceptibility.Phase.Blocks.right_floor
+#print axioms Periods.Susceptibility.Phase.Blocks.cost_floor
+#print axioms Periods.Susceptibility.Phase.Blocks.cheap
+#print axioms Periods.Susceptibility.Phase.Blocks.witness
+#print axioms Periods.Susceptibility.Phase.Blocks.bounded
+#print axioms Periods.Susceptibility.Phase.Blocks.vanish
+#print axioms Periods.Susceptibility.Phase.Blocks.series
+#print axioms Periods.Susceptibility.Phase.Blocks.transform_limit
+#print axioms Periods.Susceptibility.Phase.Blocks.mask_le
+#print axioms Periods.Susceptibility.Phase.Blocks.truncate
+#print axioms Periods.Susceptibility.Phase.Blocks.masked
+#print axioms Periods.Susceptibility.Phase.Blocks.moments
+#print axioms Periods.Susceptibility.Phase.Blocks.selected
+#print axioms Periods.Susceptibility.Phase.Blocks.witness_comparison
+#print axioms Periods.Susceptibility.Phase.Blocks.witness_energy
+#print axioms Periods.Susceptibility.Phase.Blocks.decay
+#print axioms Periods.Susceptibility.Phase.Blocks.coherent
+#print axioms Periods.Susceptibility.Phase.Blocks.earlier
+#print axioms Periods.Susceptibility.Phase.Blocks.density
+#print axioms Periods.Susceptibility.Phase.Blocks.high_periods
 #print axioms Periods.Susceptibility.Phase.Attachment.fee_nn
 #print axioms Periods.Susceptibility.Phase.Attachment.fees
 #print axioms Periods.Susceptibility.Phase.Attachment.total_fee

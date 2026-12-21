@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[From trace bounds to bounded approximate derivatives](Periodic.md#from-trace-bounds-to-bounded-approximate-derivatives). A bounded subsequence of real off-multiple traces gives one bounded approximate solution of the parameter derivative recurrence at every tolerance, valid simultaneously on all prefixes. Failure forces decay of the mean square of the rotation responses.
+
 [Distances to roots and attachments](Periodic.md#distances-to-roots-and-attachments). Lean expresses each rotation response by distances to rational multiplier attachments. If bounded normalized center distances recur at shielded times, the high-period distance products must grow at a fraction tending to one of the angles of each large level.
 
 [A signed trace test for cancellation](Periodic.md#a-signed-trace-test-for-cancellation). Large signed prefixes force the real trace summed off multiples of the level period to tend to positive infinity. This is necessary whenever the normalized center distance stays bounded along infinitely many shielded returns.

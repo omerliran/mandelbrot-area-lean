@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 35,066 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,439 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 35,106 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,453 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6336,6 +6336,20 @@ These 35,066 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryInnerBridgeSuffix](MandelbrotArea/SurgeryInnerBridgeSuffix.lean) **`MandelbrotArea.Periods.Surgery.InnerBridge.Site.`** `blocked` `suffix`
 * [SurgeryInnerBridgeTube](MandelbrotArea/SurgeryInnerBridgeTube.lean) **`MandelbrotArea.Periods.Surgery.InnerBridge.`** `tube` `tube_product` `widen`
 * [SurgeryInteriorDisk](MandelbrotArea/SurgeryInteriorDisk.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `local_shrinking` `no_hidden`
+* [SurgeryIntervalAverage](MandelbrotArea/SurgeryIntervalAverage.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `selected`
+* [SurgeryIntervalCoherent](MandelbrotArea/SurgeryIntervalCoherent.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `coherent` `decay` `earlier`
+* [SurgeryIntervalComparison](MandelbrotArea/SurgeryIntervalComparison.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `witness_comparison`
+* [SurgeryIntervalDistance](MandelbrotArea/SurgeryIntervalDistance.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `density` `high_periods`
+* [SurgeryIntervalEnergy](MandelbrotArea/SurgeryIntervalEnergy.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `witness_energy`
+* [SurgeryIntervalFailure](MandelbrotArea/SurgeryIntervalFailure.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `witness`
+* [SurgeryIntervalMask](MandelbrotArea/SurgeryIntervalMask.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `mask.eq_1` `mask_le` `truncate`
+* [SurgeryIntervalMoments](MandelbrotArea/SurgeryIntervalMoments.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `masked` `moments` `sample.eq_1`
+* [SurgeryIntervalRotation](MandelbrotArea/SurgeryIntervalRotation.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `series` `transform_limit`
+* [SurgeryIntervalShift](MandelbrotArea/SurgeryIntervalShift.lean) **`MandelbrotArea.Periods.`** `Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.ends.eq_1` `Susceptibility.Phase.Blocks.identity` `Susceptibility.Phase.Blocks.move` `Susceptibility.Phase.Blocks.shifted.eq_1`
+* [SurgeryIntervalTilt](MandelbrotArea/SurgeryIntervalTilt.lean) **`MandelbrotArea.Periods.`** `Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Response.Intervals.signed.eq_1` `Susceptibility.Phase.Blocks.direction.eq_1` `Susceptibility.Phase.Blocks.direction_eq` `Susceptibility.Phase.Blocks.direction_norm` `Susceptibility.Phase.Blocks.sectionSum.eq_1` `Susceptibility.Phase.Blocks.shifted_abs`
+* [SurgeryIntervalVanish](MandelbrotArea/SurgeryIntervalVanish.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `bounded` `discrepancy.eq_1` `vanish`
+* [SurgeryIntervalVertex](MandelbrotArea/SurgeryIntervalVertex.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `backward` `shifted_le` `vertex`
+* [SurgeryIntervalWitness](MandelbrotArea/SurgeryIntervalWitness.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `Witness.big` `Witness.late` `Witness.separate` `Witness.small` `cheap` `cost_floor` `right_floor`
 * [SurgeryLanding](MandelbrotArea/SurgeryLanding.lean) **`MandelbrotArea.Periods.Surgery.Tower.`** `Frame.divides` `Frame.lands` `central_point` `return_iff`
 * [SurgeryLast](MandelbrotArea/SurgeryLast.lean) **`MandelbrotArea.Periods.Surgery.`** `Along.charge` `Along.graph` `Along.joint` `Along.mark` `Along.parameter` `Along.regular` `Along.slice_comp` `Last.bound` `Sheets.estimate` `Sheets.mk.inj` `Sheets.mk.injEq` `Sheets.mk.sizeOf_spec` `Sheets.nonneg` `Sheets.one_le`
 * [SurgeryLastDiskChain](MandelbrotArea/SurgeryLastDiskChain.lean) **`MandelbrotArea.Periods.Surgery.LastDisk.`** `Failure.products` `chain` `offset`
