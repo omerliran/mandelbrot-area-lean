@@ -5,6 +5,42 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Open tests for finite pullbacks
+
+Fix $t=2^{-h}$ and $N=1024h$. The finite approximating measures
+need not avoid trapping disks. To use the
+[derivative estimate](#derivatives-at-shrinking-clearances) for the
+limiting measure, we construct an [open set](MandelbrotArea/TraceWideOpen.lean)
+$G_h$ of pairs $(c,z)$.
+
+[Lean proves](MandelbrotArea/TraceWideFull.lean) that for all sufficiently
+large $h$, **every** orbit free of trapping disks with $|c|\le 3$ starts
+in $G_h$. No cutoff depends on the orbit. Membership is automatic if
+any iterate through $N$ leaves the closed disk of radius three.
+Otherwise the tests are as follows, with $z_m=f_c^m(z)$,
+$\Lambda_m=|\partial_z z_m|$ and $B=512(N+1)^4$.
+
+* At most one $i<N$ has $|z_i|\le t^{4096}$.
+* There is a stop $(m,j)$, either $(N,256)$ or an earlier time
+  $m<N$ with $0\le j<128$ and $|z_m|< t^{j+1}$.
+  We require $|z_i|>t^{128}$ for $i<m$, $t^j<B\Lambda_m$ and
+  $|\partial_c z_m|< NBt^{-256}\Lambda_m$.
+
+For the proof, a small visit at radius $t^{64}$ forces a
+[waiting time](MandelbrotArea/TraceWideTimes.lean) of at least $20h$.
+One of the 56 [half-open bands](MandelbrotArea/TraceWideBand.lean)
+$[t^{j+1},t^j)$, $64\le j<120$, must be empty.
+At a first entrance below $t^j$ this yields a strict upper cap,
+and the entry cost is at most $12\cdot32^{52}$.
+For every prefix before the stop, the clearance is at least $t^{120}$.
+Choose $\lambda>1$ with $\lambda^{1024}<2$. Then
+$\Lambda_i^{-1}\le C_\lambda t^{-241}$ through the stop,
+[leaving room](MandelbrotArea/TraceWideDepth.lean) at exponent 256.
+The [response identity](MandelbrotArea/TraceWideRatio.lean)
+$\partial_c z_m/\partial_z z_m=\sum_{i=1}^m1/(\partial_z z_i)$
+gives the last test. All the strict comparisons persist on an open
+neighborhood, including the condition on two visits.
+
 ## Derivatives at shrinking clearances
 
 Let $z_i=f_c^i(z)$, $\Lambda_i=|(f_c^i)'(z)|$. For every

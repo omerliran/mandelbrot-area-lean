@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceWideDepth
+import MandelbrotArea.TraceWideTimes
+import MandelbrotArea.TraceWideBand
+import MandelbrotArea.TraceWideRatio
+import MandelbrotArea.TraceWideOpen
+import MandelbrotArea.TraceWideFull
 import MandelbrotArea.TraceLooseVisits
 import MandelbrotArea.TraceLooseFirst
 import MandelbrotArea.TraceLooseWait
@@ -1714,6 +1720,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Backward.Tube.Wide.growth
+#check Periods.Backward.Tube.Wide.room
+#check Periods.Backward.Tube.Wide.prefix_loss
+#check Periods.Backward.Tube.Wide.small
+#check Periods.Backward.Tube.Wide.unique_visit
+#check Periods.Backward.Tube.Wide.entry_loss
+#check Periods.Backward.Tube.Wide.vacancy
+#check Periods.Backward.Tube.Wide.stop
+#check Periods.Backward.Tube.Wide.ratio
+#check Periods.Backward.Tube.Wide.response_loss
+#check Periods.Backward.Tube.Wide.single_open
+#check Periods.Backward.Tube.Wide.ready_open
+#check Periods.Backward.Tube.Wide.good_open
+#check Periods.Backward.Tube.Wide.Single.unique
+#check Periods.Backward.Tube.Wide.single
+#check Periods.Backward.Tube.Wide.margin
+#check Periods.Backward.Tube.Wide.free_good
 #check Periods.Backward.Tube.Loose.Free.untrapped
 #check Periods.Backward.Tube.Loose.quiet
 #check Periods.Backward.Tube.Loose.inverse
@@ -7736,6 +7759,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Backward.Tube.Wide.growth
+#print axioms Periods.Backward.Tube.Wide.room
+#print axioms Periods.Backward.Tube.Wide.prefix_loss
+#print axioms Periods.Backward.Tube.Wide.small
+#print axioms Periods.Backward.Tube.Wide.unique_visit
+#print axioms Periods.Backward.Tube.Wide.entry_loss
+#print axioms Periods.Backward.Tube.Wide.vacancy
+#print axioms Periods.Backward.Tube.Wide.stop
+#print axioms Periods.Backward.Tube.Wide.ratio
+#print axioms Periods.Backward.Tube.Wide.response_loss
+#print axioms Periods.Backward.Tube.Wide.single_open
+#print axioms Periods.Backward.Tube.Wide.ready_open
+#print axioms Periods.Backward.Tube.Wide.good_open
+#print axioms Periods.Backward.Tube.Wide.Single.unique
+#print axioms Periods.Backward.Tube.Wide.single
+#print axioms Periods.Backward.Tube.Wide.margin
+#print axioms Periods.Backward.Tube.Wide.free_good
 #print axioms Periods.Backward.Tube.Loose.Free.untrapped
 #print axioms Periods.Backward.Tube.Loose.quiet
 #print axioms Periods.Backward.Tube.Loose.inverse

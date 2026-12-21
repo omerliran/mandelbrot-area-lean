@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Open tests for finite pullbacks](AtOne.md#open-tests-for-finite-pullbacks). A uniform cutoff puts every orbit free of trapping disks into an open set with a strict stop and control of both derivatives. Lean verifies the openness in the two variables and the uniform inclusion.
+
 [Derivatives at shrinking clearances](AtOne.md#derivatives-at-shrinking-clearances). On orbits free of trapping disks, Lean bounds the inverse derivative by a constant times an arbitrarily slow exponential and the inverse squared clearance. A stronger first-entry bound survives at small scales.
 
 [Avoiding trapping disks on the trace](AtOne.md#avoiding-trapping-disks-on-the-trace). Lean rules out strict trapping disks almost everywhere on the trace and proves an arbitrarily small exponential derivative loss away from zero. The parameter may have attracting cycles elsewhere.
