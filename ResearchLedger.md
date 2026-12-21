@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Center distance and logarithmic parameter derivatives](Surgery.md#center-distance-and-logarithmic-parameter-derivatives). Two finite sums constrain the nearest center at every shielded time. An expanding close pair and a concentration of logarithmic parameter derivatives give a coverage test using just one orbit.
 * [Disjoint intervals characterize the mean error](Surgery.md#disjoint-intervals-characterize-the-mean-error). Lean bounds the optimal error by sums of reciprocal derivatives over disjoint intervals, in both directions. One sequence works simultaneously for every horizon with a factor of two.
 * [Bounded approximate solutions and parameter disks](Surgery.md#bounded-approximate-solutions-and-parameter-disks). A small weighted mean error in the linearized recurrence controls the full relative motion through every prefix on a weighted parameter disk. The argument needs no collision or prior distance estimate to centers.
 * [Two disjoint intervals with large signed changes](Surgery.md#two-disjoint-intervals-with-large-signed-changes). If coverage fails, a moving pair forces a fixed fraction of the total reciprocal-derivative weight both through the first label and between the labels. A single nearby parameter produces large signed changes on both intervals.

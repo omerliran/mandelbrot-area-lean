@@ -5449,6 +5449,72 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Center distance and logarithmic parameter derivatives
+
+Let $c$ satisfy `InfiniteReturns`, $P_i(a)=f_a^i(a)$, $P_i=P_i(c)$,
+$D_i=(f_c^i)'(c)$, $\sigma_i=\sum_{l=0}^i1/D_l$ and $V_i=P_i'(c)/P_i$.
+Fix $B\ge1$. At a shielded $k$ write $r=|P_k|$, so $r^2\le B|x-c|$
+whenever $f_c^j(x)=0$ for some $j\le k$. For $n\le k$ write
+$d_n$ for the distance to centers of period at most $n+1$, and put
+$$
+ U_n=\sum_{i=0}^n|V_i|,\qquad J_n=\sum_{i<n}|\sigma_i||V_i|.
+$$
+
+### A bound valid at every shielded time
+
+There is $\eta>0$ depending only on $B$ such that
+[Lean proves](MandelbrotArea/RimReturnPlaneAllowanceSpeeds.lean)
+$$
+ d_n U_n>\eta \qquad\text{or}\qquad d_n^2 J_n>\eta^2 r^2 .
+$$
+In particular if $|\sigma_i|\le S$ for $i<n$, then
+$d_n U_n(1+d_n S/r^2)>\min(\eta,\eta^2)$.
+These estimates need no smallness cutoff, collision or assumption about
+coverage. They keep the complex phases of the reciprocal derivatives.
+
+Here is the [more general estimate](MandelbrotArea/RimReturnPlaneAllowanceDisk.lean).
+Choose numbers $t_i\ge0$, set $t_{-1}=0$ and
+$\lambda_i=r^2 |D_i|/|P_i|$. Require only
+$$
+ \sum_{i\le n}\lambda_i t_i\le1,\qquad
+ \sum_{i<n}\lambda_i t_i^2\le1.
+$$
+If every family of disjoint intervals $[i,j)$ in $[0,n+1)$ satisfies
+$$
+ \sum_{[i,j)}\left|\sum_{l=i}^{j-1}D_l^{-1}\right|
+ \le K\left(1+\sum_{[i,j)}(t_{i-1}+t_{j-1})\right),
+$$
+then $K d_n>\eta r^2$. To obtain the velocity bound, take
+$t_i=|\sigma_i|/K$. The triangle inequality gives the interval test
+and the two moment conditions become $r^2 U_n\le K$ and $r^2 J_n\le K^2$.
+One may also [subtract a reference path](MandelbrotArea/RimReturnPlaneAllowanceReference.lean)
+of total variation at most $K$ before measuring the two moments.
+
+For the proof, take a trial parameter radius $R$ with $RK\le X$,
+where $X$ is a small fixed multiple of $r^2$. Use the interpolation
+below on the sums multiplied by the parameter step, with vertex radii
+$X t_i$. [The cross terms](MandelbrotArea/RimReturnPlaneAllowanceGrowth.lean)
+accumulate an exponential factor controlled by the first moment.
+The second moment bounds the quadratic error. The [full disk estimate](MandelbrotArea/RimReturnPlaneAllowanceEstimate.lean)
+then rules out an exact hit on the closed disk.
+
+### An orbit criterion for coverage
+
+Fix $T\ge1$, $\beta>0$ and $A>1$. Take $i<j\le k$ with
+$|P_i|,|P_j|\le Tr$, $|D_{i+1}|\ge\beta$, $|D_j|\ge A|D_i|$.
+If coverage fails, then for every $\varepsilon>0$, for all sufficiently
+small $|P_j-P_i|/r$, with $S=\max_{h<k}|\sigma_h|$, one has
+$$
+ r^2 |V_l|\le\varepsilon(1+\log M)(S+r^2 U_k)
+ \qquad(l\le k,\ M\ge1,\ |P_l|\le Mr).
+$$
+A [failure along arbitrarily close pairs](MandelbrotArea/RimReturnPlaneAllowanceOrbit.lean)
+therefore suffices for coverage. Indeed $K=S+r^2 U_k$ satisfies
+the two moment bounds above and controls the center term in the
+[collision estimate](MandelbrotArea/RimReturnPlaneAllowanceFlat.lean).
+This test uses just the orbit of $c$. The required collisions and
+velocity concentration have not been established for general $c$.
+
 ## Disjoint intervals characterize the mean error
 
 Use $P_i,D_i,w_i,W_n$ as in the next section, with $c$ satisfying
