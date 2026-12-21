@@ -12,6 +12,24 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberNoiseKernel
+import MandelbrotArea.FaberNoiseSwap
+import MandelbrotArea.FaberNoisePreserve
+import MandelbrotArea.FaberNoiseLinear
+import MandelbrotArea.FaberNoiseVariance
+import MandelbrotArea.FaberNoiseBoundary
+import MandelbrotArea.FaberNoiseMoment
+import MandelbrotArea.FaberNoiseDirichlet
+import MandelbrotArea.FaberNoiseDisplacement
+import MandelbrotArea.FaberNoiseFast
+import MandelbrotArea.FaberNoiseScale
+import MandelbrotArea.FaberNoisePair
+import MandelbrotArea.FaberNoiseClip
+import MandelbrotArea.FaberNoisePoint
+import MandelbrotArea.FaberNoiseMove
+import MandelbrotArea.FaberNoiseAverage
+import MandelbrotArea.FaberNoiseTrace
+import MandelbrotArea.FaberNoiseCorrelation
 import MandelbrotArea.FaberReturnStay
 import MandelbrotArea.FaberReturnShadow
 import MandelbrotArea.FaberReturnFactor
@@ -1557,6 +1575,96 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Noise.inside
+#check Faber.Noise.distinct
+#check Faber.Noise.positivity_kernel
+#check Faber.Noise.kernel_cont
+#check Faber.Noise.kernel_mass
+#check Faber.Noise.flipped
+#check Faber.Noise.panel_integrable
+#check Faber.Noise.panel_mean
+#check Faber.Noise.swap
+#check Faber.Noise.panel_slice
+#check Faber.Noise.blend_cont
+#check Faber.Noise.smooth_integrable
+#check Faber.Noise.preserve
+#check Faber.Noise.smooth_mono
+#check Faber.Noise.smooth_add
+#check Faber.Noise.smooth_sub
+#check Faber.Noise.smooth_mul
+#check Faber.Noise.smooth_const
+#check Faber.Noise.reproduce
+#check Faber.Noise.fluctuation
+#check Faber.Noise.integrated
+#check Faber.Noise.domain_compact
+#check Faber.Noise.domain_inside
+#check Faber.Noise.domain_limit
+#check Faber.Noise.pass
+#check Faber.Noise.pass_circle
+#check Faber.Noise.regular
+#check Faber.Noise.chart
+#check Faber.Noise.wave_ne
+#check Faber.Noise.modulus_cont
+#check Faber.Noise.modulus_eq
+#check Faber.Noise.modulus_one
+#check Faber.Noise.power_limit
+#check Faber.Noise.power_le
+#check Faber.Noise.parseval
+#check Faber.Noise.cost_sum
+#check Faber.Noise.work_le
+#check Faber.Noise.cost_nonneg
+#check Faber.Noise.radial_gap
+#check Faber.Noise.moment_difference
+#check Faber.Noise.noise
+#check Faber.Noise.harmonic
+#check Faber.Noise.ray_formula
+#check Faber.Noise.outside
+#check Faber.Noise.flat
+#check Faber.Noise.small_log
+#check Faber.Noise.attenuation
+#check Faber.Noise.tiny
+#check Faber.Noise.degree_one
+#check Faber.Noise.gap_pos
+#check Faber.Noise.gap_le
+#check Faber.Noise.separate
+#check Faber.Noise.power_five
+#check Faber.Noise.degree_prod
+#check Faber.Noise.power_estimate
+#check Faber.Noise.later
+#check Faber.Noise.earlier
+#check Faber.Noise.span_pos
+#check Faber.Noise.cap_pos
+#check Faber.Noise.cut_cont
+#check Faber.Noise.cap_lip
+#check Faber.Noise.log_upper
+#check Faber.Noise.short_lip
+#check Faber.Noise.cut_bound
+#check Faber.Noise.short_bound
+#check Faber.Noise.toll_pos
+#check Faber.Noise.square_bound
+#check Faber.Noise.product
+#check Faber.Noise.modulus_pos
+#check Faber.Noise.wave_cont
+#check Faber.Noise.short_cont
+#check Faber.Noise.phase_cont
+#check Faber.Noise.pair_cont
+#check Faber.Noise.error_cont
+#check Faber.Noise.moving
+#check Faber.Noise.point_le
+#check Faber.Noise.averaged
+#check Faber.Noise.radial
+#check Faber.Noise.trace_eq
+#check Faber.Noise.trace_bound
+#check Faber.Noise.bill_nonneg
+#check Faber.Noise.bill_integrable
+#check Faber.Noise.bill_mean
+#check Faber.Noise.joint_integrable
+#check Faber.Noise.pair_limit
+#check Faber.Noise.error_limit
+#check Faber.Noise.separation_limit
+#check Faber.Noise.target_le
+#check Faber.Noise.correlation
+#check Faber.Noise.universal
 #check Faber.Return.forward
 #check Faber.Return.near
 #check Faber.Return.escape
@@ -7008,6 +7116,96 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Noise.inside
+#print axioms Faber.Noise.distinct
+#print axioms Faber.Noise.positivity_kernel
+#print axioms Faber.Noise.kernel_cont
+#print axioms Faber.Noise.kernel_mass
+#print axioms Faber.Noise.flipped
+#print axioms Faber.Noise.panel_integrable
+#print axioms Faber.Noise.panel_mean
+#print axioms Faber.Noise.swap
+#print axioms Faber.Noise.panel_slice
+#print axioms Faber.Noise.blend_cont
+#print axioms Faber.Noise.smooth_integrable
+#print axioms Faber.Noise.preserve
+#print axioms Faber.Noise.smooth_mono
+#print axioms Faber.Noise.smooth_add
+#print axioms Faber.Noise.smooth_sub
+#print axioms Faber.Noise.smooth_mul
+#print axioms Faber.Noise.smooth_const
+#print axioms Faber.Noise.reproduce
+#print axioms Faber.Noise.fluctuation
+#print axioms Faber.Noise.integrated
+#print axioms Faber.Noise.domain_compact
+#print axioms Faber.Noise.domain_inside
+#print axioms Faber.Noise.domain_limit
+#print axioms Faber.Noise.pass
+#print axioms Faber.Noise.pass_circle
+#print axioms Faber.Noise.regular
+#print axioms Faber.Noise.chart
+#print axioms Faber.Noise.wave_ne
+#print axioms Faber.Noise.modulus_cont
+#print axioms Faber.Noise.modulus_eq
+#print axioms Faber.Noise.modulus_one
+#print axioms Faber.Noise.power_limit
+#print axioms Faber.Noise.power_le
+#print axioms Faber.Noise.parseval
+#print axioms Faber.Noise.cost_sum
+#print axioms Faber.Noise.work_le
+#print axioms Faber.Noise.cost_nonneg
+#print axioms Faber.Noise.radial_gap
+#print axioms Faber.Noise.moment_difference
+#print axioms Faber.Noise.noise
+#print axioms Faber.Noise.harmonic
+#print axioms Faber.Noise.ray_formula
+#print axioms Faber.Noise.outside
+#print axioms Faber.Noise.flat
+#print axioms Faber.Noise.small_log
+#print axioms Faber.Noise.attenuation
+#print axioms Faber.Noise.tiny
+#print axioms Faber.Noise.degree_one
+#print axioms Faber.Noise.gap_pos
+#print axioms Faber.Noise.gap_le
+#print axioms Faber.Noise.separate
+#print axioms Faber.Noise.power_five
+#print axioms Faber.Noise.degree_prod
+#print axioms Faber.Noise.power_estimate
+#print axioms Faber.Noise.later
+#print axioms Faber.Noise.earlier
+#print axioms Faber.Noise.span_pos
+#print axioms Faber.Noise.cap_pos
+#print axioms Faber.Noise.cut_cont
+#print axioms Faber.Noise.cap_lip
+#print axioms Faber.Noise.log_upper
+#print axioms Faber.Noise.short_lip
+#print axioms Faber.Noise.cut_bound
+#print axioms Faber.Noise.short_bound
+#print axioms Faber.Noise.toll_pos
+#print axioms Faber.Noise.square_bound
+#print axioms Faber.Noise.product
+#print axioms Faber.Noise.modulus_pos
+#print axioms Faber.Noise.wave_cont
+#print axioms Faber.Noise.short_cont
+#print axioms Faber.Noise.phase_cont
+#print axioms Faber.Noise.pair_cont
+#print axioms Faber.Noise.error_cont
+#print axioms Faber.Noise.moving
+#print axioms Faber.Noise.point_le
+#print axioms Faber.Noise.averaged
+#print axioms Faber.Noise.radial
+#print axioms Faber.Noise.trace_eq
+#print axioms Faber.Noise.trace_bound
+#print axioms Faber.Noise.bill_nonneg
+#print axioms Faber.Noise.bill_integrable
+#print axioms Faber.Noise.bill_mean
+#print axioms Faber.Noise.joint_integrable
+#print axioms Faber.Noise.pair_limit
+#print axioms Faber.Noise.error_limit
+#print axioms Faber.Noise.separation_limit
+#print axioms Faber.Noise.target_le
+#print axioms Faber.Noise.correlation
+#print axioms Faber.Noise.universal
 #print axioms Faber.Return.forward
 #print axioms Faber.Return.near
 #print axioms Faber.Return.escape

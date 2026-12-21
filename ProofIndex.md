@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 34,078 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,190 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 34,187 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,208 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -644,6 +644,24 @@ These 34,078 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberMass](MandelbrotArea/FaberMass.lean) **`MandelbrotArea.Faber.`** `ext_mass` `on_set`
 * [FaberMean](MandelbrotArea/FaberMean.lean) **`MandelbrotArea.Faber.`** `circle` `mean` `mean_pair`
 * [FaberMix](MandelbrotArea/FaberMix.lean) **`MandelbrotArea.Faber.`** `Dirichlet.mix` `mix_coeff` `mix_deriv`
+* [FaberNoiseAverage](MandelbrotArea/FaberNoiseAverage.lean) **`MandelbrotArea.Faber.Noise.`** `averaged` `radial`
+* [FaberNoiseBoundary](MandelbrotArea/FaberNoiseBoundary.lean) **`MandelbrotArea.Faber.Noise.`** `domain_compact` `domain_inside` `domain_limit` `pass` `pass_circle`
+* [FaberNoiseClip](MandelbrotArea/FaberNoiseClip.lean) **`MandelbrotArea.Faber.Noise.`** `cap_lip` `cap_pos` `cutLog.eq_1` `cut_bound` `cut_cont` `log_upper` `short_bound` `short_lip` `span.eq_1` `span_pos`
+* [FaberNoiseCorrelation](MandelbrotArea/FaberNoiseCorrelation.lean) **`MandelbrotArea.Faber.Noise.`** `correlation` `jointCost.eq_1` `separation_limit` `target_le` `universal`
+* [FaberNoiseDirichlet](MandelbrotArea/FaberNoiseDirichlet.lean) **`MandelbrotArea.Faber.Noise.`** `cost.eq_1` `cost_nonneg` `cost_sum` `parseval` `radial_gap` `work_le`
+* [FaberNoiseDisplacement](MandelbrotArea/FaberNoiseDisplacement.lean) **`MandelbrotArea.Faber.Noise.`** `moment_difference` `noise`
+* [FaberNoiseFast](MandelbrotArea/FaberNoiseFast.lean) **`MandelbrotArea.Faber.Noise.`** `attenuation` `flat` `harmonic` `outside` `ray_formula` `small_log`
+* [FaberNoiseKernel](MandelbrotArea/FaberNoiseKernel.lean) **`MandelbrotArea.Faber.Noise.`** `distinct` `flipped` `inside` `kernel_cont` `kernel_mass` `positivity_kernel`
+* [FaberNoiseLinear](MandelbrotArea/FaberNoiseLinear.lean) **`MandelbrotArea.Faber.Noise.`** `reproduce` `smooth.eq_1` `smooth_add` `smooth_const` `smooth_mono` `smooth_mul` `smooth_sub`
+* [FaberNoiseMoment](MandelbrotArea/FaberNoiseMoment.lean) **`MandelbrotArea.Faber.`** `Noise.chart` `Noise.modulus.eq_1` `Noise.modulus_cont` `Noise.modulus_eq` `Noise.modulus_one` `Noise.power.eq_1` `Noise.power_le` `Noise.power_limit` `Noise.regular` `Noise.wave.eq_1` `Noise.wave_ne` `Return.visit.eq_1`
+* [FaberNoiseMove](MandelbrotArea/FaberNoiseMove.lean) **`MandelbrotArea.Faber.Noise.`** `moving` `point_le`
+* [FaberNoisePair](MandelbrotArea/FaberNoisePair.lean) **`MandelbrotArea.Faber.Noise.`** `earlier` `later`
+* [FaberNoisePoint](MandelbrotArea/FaberNoisePoint.lean) **`MandelbrotArea.Faber.Noise.`** `error.eq_1` `error_cont` `modulus_pos` `pair.eq_1` `pair_cont` `phase_cont` `product` `short_cont` `square_bound` `toll.eq_1` `toll_pos` `wave_cont`
+* [FaberNoisePreserve](MandelbrotArea/FaberNoisePreserve.lean) **`MandelbrotArea.Faber.Noise.`** `blend.eq_1` `blend_cont` `preserve` `smooth_integrable`
+* [FaberNoiseScale](MandelbrotArea/FaberNoiseScale.lean) **`MandelbrotArea.Faber.Noise.`** `degree_one` `degree_prod` `gap.eq_1` `gap_le` `gap_pos` `power_estimate` `power_five` `radius.eq_1` `separate` `tiny`
+* [FaberNoiseSwap](MandelbrotArea/FaberNoiseSwap.lean) **`MandelbrotArea.Faber.Noise.`** `panel_integrable` `panel_mean` `panel_slice` `swap`
+* [FaberNoiseTrace](MandelbrotArea/FaberNoiseTrace.lean) **`MandelbrotArea.Faber.Noise.`** `bill_integrable` `bill_mean` `bill_nonneg` `cap.eq_1` `error_limit` `joint_integrable` `pair_limit` `phase.eq_1` `shortLog.eq_1` `trace_bound` `trace_eq`
+* [FaberNoiseVariance](MandelbrotArea/FaberNoiseVariance.lean) **`MandelbrotArea.Faber.Noise.`** `fluctuation` `integrated` `variance.eq_1`
 * [FaberOrbit](MandelbrotArea/FaberOrbit.lean) **`MandelbrotArea.Faber.`** `area_row` `orbit_energy` `orbit_sum`
 * [FaberPair](MandelbrotArea/FaberPair.lean) **`MandelbrotArea.Faber.`** `Row.identity` `product_finite`
 * [FaberParseval](MandelbrotArea/FaberParseval.lean) **`MandelbrotArea.Faber.`** `Dirichlet.integrable` `Dirichlet.mixed` `Dirichlet.polarize_pair` `Row.series`

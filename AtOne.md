@@ -5,6 +5,59 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## An upper bound for products at separated times
+
+Use normalized angular measure $d\sigma=d\theta/(2\pi)$, and let
+$C_{k,i}(\theta)=\log\max(4^{-k},|P_i(c(\theta))|)$.
+Set $B_k=4(k+1)$. The [product bound](MandelbrotArea/FaberNoiseCorrelation.lean)
+is one-sided. For $k\ge3$ and $j\ge i+10k$,
+$$
+ \int C_{k,i}C_{k,j}\,d\sigma\le 18 B_k 2^{1-k}.
+$$
+The bound for arbitrary pairs is $B_k^2$. There is no independence
+assumption on the successive visits of a critical orbit.
+
+### Two radii
+
+Write $W_i(z)=z^{2^i}P_i(\Psi(z))$, analytic and nonvanishing through
+the unit disk, and $M_R$ for angular mean at radius $R$. For $|w|<R$
+write $\mathcal P_R G(w)$ for the Poisson integral of $G$.
+Its [angular mean](MandelbrotArea/FaberNoisePreserve.lean)
+at any smaller radius is $M_R G$.
+For $0\le s<R<1$,
+$$
+ M_s\left[\mathcal P_R\big(|W_i(\cdot)-W_i(w)|^2\big)(w)\right]
+ = M_R|W_i|^2-M_s|W_i|^2 \le 8(R-s)2^i .
+$$
+The [identity](MandelbrotArea/FaberNoiseVariance.lean) uses harmonic
+reproduction on the cross term. For the [inequality](MandelbrotArea/FaberNoiseDisplacement.lean),
+the Laurent area formula gives
+$\sum_l l|[z^l]W_i|^2\le 2^i\int |P_i(c(\theta))|^2d\sigma\le4\cdot 2^i$.
+Apply this to the difference of the two Parseval sums.
+
+Put $\varepsilon=4^{-k}$ and $s=R(1-\varepsilon^4/2^i)$ with $3/4<R<1$.
+At these [two scales](MandelbrotArea/FaberNoisePair.lean) the squared
+error above is at most $8\varepsilon^4$. Meanwhile $s^{2^j}\le\varepsilon$,
+so the inverse dynamical coordinate at infinity gives
+$|\log |W_j||\le8\varepsilon$ on the inner circle.
+
+### Moving one factor
+
+On the disk set $A_i=\log\max(\varepsilon,\min(2,|W_i|))$ and
+$D_j=\log |W_j|$. In the [pointwise product estimate](MandelbrotArea/FaberNoisePoint.lean)
+the change in $A_i$ is at most
+$\varepsilon^{-1}|W_i(z)-W_i(w)|$. Use
+$x/\varepsilon\le\varepsilon+x^2/\varepsilon^3$.
+Poisson averaging in $z$ reproduces $D_j(w)$.
+[Averaging again](MandelbrotArea/FaberNoiseAverage.lean) over $|w|=s$ gives
+$$
+ M_R(A_i A_j) \le 17 B_k\varepsilon + B_k M_R|A_j-D_j|.
+$$
+As $R\uparrow1$ the [upper cutoff disappears](MandelbrotArea/FaberNoiseTrace.lean)
+since $|P_i|\le2$ on $M$. The log tail estimate below controls the last term.
+The result concerns typical angles. It supplies no pointwise estimate
+at every infinitely renormalizable parameter.
+
 ## Uniform harmonic measure of critical returns
 
 Take the [landing map](MandelbrotArea/FaberHarmonicLanding.lean) below

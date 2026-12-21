@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[An upper bound for products at separated times](AtOne.md#an-upper-bound-for-products-at-separated-times). Cutting the logarithm off below at $-k\log 4$ gives an exponentially decreasing upper bound on the angular mean of two factors separated by at least $10k$ iterates.
+
 [Uniform harmonic measure of critical returns](AtOne.md#uniform-harmonic-measure-of-critical-returns). The fraction of angles with $|P_n(c(\theta))|\le r^2$ is at most $8r$ for every $n$. Almost every angle eventually satisfies $|P_n(c(\theta))|>(n+1)^{-4}$.
 
 [The mean filled Julia area at landing parameters](AtOne.md#the-mean-filled-julia-area-at-landing-parameters). Almost every parameter ray lands on the boundary of $M$. The missing weight $1-T$ is exactly the average of the normalized filled Julia area at the landing points.
