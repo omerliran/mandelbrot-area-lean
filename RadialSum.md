@@ -18,6 +18,100 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## One disk for the exterior and the attracting components
+
+Let $H$ be the attracting locus, $D$ its period-two disk and $E=M\setminus H$.
+Put $s(c)=4(c+1)$, $\phi(c)=1/s(c)$ and $x(c)=|\phi(c)|^2$.
+For each component $U\ne D$, use the chart $h_U=\phi\circ g_U$,
+where $g_U$ is the inverse multiplier. The exterior chart, including
+the point over infinity, is
+$$
+ h_*(z)=\frac{z}{4(C(z)+z)},\qquad C(z)=1+\sum_{j\ge0} b_j z^{j+1},
+$$
+where $b_j$ are the [rational Laurent coefficients](MandelbrotArea/Coefficients.lean).
+Indeed the exterior parameter map is $C(z)/z$.
+The chart images cover the disk except for the inverted exceptional set,
+up to the circle and the point zero.
+
+### An equality test for any nonzero analytic function
+
+For $f$ analytic on a neighborhood of the closed disk, let
+$a_{h,j}=[z^j]h'(z) f(h(z))$. The [exact identity](MandelbrotArea/RadialSumInversionSeries.lean) is
+$$
+ \int_{\mathbb D}|f|^2\,dA
+  = \pi\sum_{h,j}\frac{|a_{h,j}|^2}{j+1}
+    +16\int_E x(c)^2 |f(\phi(c))|^2\,dA(c).
+$$
+All coefficients of the exterior and all indicated component charts
+occur in a single summable family. If $f$ does not vanish identically,
+**equality with the coefficient sum is equivalent to $|E|=0$**.
+The proof uses the [partition of the plane](MandelbrotArea/RadialSumInversionPartition.lean),
+the [change of variables](MandelbrotArea/RadialSumInversionPush.lean) and
+[finiteness of the zeros](MandelbrotArea/RadialSumInversionDeficit.lean).
+For $f(z)=z^k$ the left side is $\pi/(k+1)$.
+
+### The three sequences
+
+Put $v_{kj}=[z^j]h_*(z)^k$.
+[Formal division over the rationals](MandelbrotArea/RadialSumInversionPowers.lean)
+starts from $v_{0j}=\mathbf 1_{j=0}$ and uses
+$4(C(z)+z)h_*(z)^{k+1}=z h_*(z)^k$.
+With the [inverse moment coefficients](#the-input-series) $b_{U,k,j}$ of
+$g'_U(z)/s(g_U(z))^k$, form
+$$
+\begin{aligned}
+ A_k &= \frac{\pi}{16}\left(\frac{1}{k+1}-
+    \sum_{j\ge0}(j+1)\left(\frac{v_{k+1,j+1}}{k+1}\right)^2\right),\\
+ B_k &= \pi\sum_{U\ne D,j\ge0}\frac{|b_{U,k+2,j}|^2}{j+1},
+ \qquad G_k=A_k-B_k .
+\end{aligned}
+$$
+The [coefficient formulas](MandelbrotArea/RadialSumInversionRows.lean)
+and [moment identities](MandelbrotArea/RadialSumInversionLedger.lean)
+give, respectively,
+$$
+ A_k=\int_{M\setminus D}x^{k+2},\qquad
+ B_k=\int_{H\setminus D}x^{k+2},\qquad
+ G_k=\int_E x^{k+2}
+$$
+with respect to planar area. In particular a proof of $A_k=B_k$
+at **any one** index would give $|E|=0$.
+
+### Unweighted areas
+
+Define $\Delta Y_k=Y_k-Y_{k+1}$ and $S_n(Y)=(n+1)(\Delta^n Y)_0$.
+[Lean gives all three endpoints](MandelbrotArea/RadialSumInversionEndpoints.lean)
+$$
+ \boxed{\begin{aligned}
+ F(1)&=\frac{15}{16}-\frac1\pi\sum_{n\ge0} S_n(A),\\
+ \sum_{|w|=1} R(w)&=-2\left(\frac{\pi}{16}+\sum_{n\ge0} S_n(B)\right),\\
+ |E|&=\sum_{n\ge0} S_n(G).
+ \end{aligned}}
+$$
+One has $0\le S_n(B)\le S_n(A)$ and $S_n(G)=S_n(A)-S_n(B)$.
+For each of the three corresponding regions $L$, the
+[remainder from $n=N$ onward](MandelbrotArea/RadialSumInversionRemainder.lean) is
+$$
+ \int_L(1+Nx)(1-x)^N\,dA
+ \ \le\ |L|(1+N)(143/144)^N.
+$$
+This uses $1/144\le x\le1$. The rate concerns the difference expansion.
+Each input still involves an infinite Taylor sum.
+
+### A finite block of relations
+
+If $|E|>0$, every shifted Hankel form is strictly positive. For any
+nonzero real polynomial $p(t)=\sum_{j=0}^d p_jt^j$ and $k\ge0$,
+$$
+ \sum_{i,j=0}^d p_i p_j G_{k+i+j}=\int_E x^{k+2}p(x)^2\,dA>0 .
+$$
+The zero set on this region lies on [finitely many circles](MandelbrotArea/RadialSumInversionCircles.lean).
+Thus [a single block](MandelbrotArea/RadialSumInversionRank.lean)
+$\sum_{j=0}^d p_jG_{k+i+j}=0$ for $0\le i\le d$ is equivalent to
+nullity. So is the existence of any eventual constant-coefficient
+linear recurrence for $G$. The entries here are exact infinite sums.
+No such relation or finite value of the unweighted sum has been proved.
+
 ## Summing over components before Taylor orders
 
 Use [the mixed moments](#finite-evaluation-of-every-mixed-moment) below,

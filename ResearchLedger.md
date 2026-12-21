@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [One disk for the exterior and the attracting components](RadialSum.md#one-disk-for-the-exterior-and-the-attracting-components). Inversion gives three nonnegative expansions for the area outside the period-two disk, its attracting part and its exceptional part. A single equality of inverse moments, or a finite linear dependence among consecutive moment rows, is equivalent to nullity.
 * [A coverage test from square sums without shielding](Surgery.md#a-coverage-test-from-square-sums-without-shielding). The discrete Riccati equation gives a component criterion without a shield or a bound on the total absolute velocity. Spatial and parameter derivative conditions remain.
 * [Coverage using cancellation in the quadratic term](Surgery.md#coverage-using-cancellation-in-the-quadratic-term). A signed quadratic sum replaces smallness of two absolute moments by boundedness. Failure near a center forces a large second derivative in the prefix.
 * [Coverage from a single jump in velocity](Surgery.md#coverage-from-a-single-jump-in-velocity). A large final response compared with two sums on the strict prefix gives a center of the exact period and two bounds on its score.
