@@ -12,6 +12,20 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RadialSumSatelliteRange
+import MandelbrotArea.RadialSumSatelliteIdentity
+import MandelbrotArea.RadialSumSatelliteAnnulus
+import MandelbrotArea.RadialSumSatelliteBox
+import MandelbrotArea.RadialSumSatelliteSeries
+import MandelbrotArea.RadialSumSatelliteModel
+import MandelbrotArea.RadialSumSatelliteDerivative
+import MandelbrotArea.RadialSumSatelliteVariation
+import MandelbrotArea.RadialSumSatelliteSquare
+import MandelbrotArea.RadialSumSatelliteScalar
+import MandelbrotArea.RadialSumSatelliteAbsolute
+import MandelbrotArea.RadialSumSatelliteSum
+import MandelbrotArea.RadialSumSatelliteArea
+import MandelbrotArea.RadialSumSatelliteRates
 import MandelbrotArea.RadialSumPackingGrid
 import MandelbrotArea.RadialSumPackingHeights
 import MandelbrotArea.RadialSumPackingPads
@@ -932,6 +946,49 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.span_pos
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.ready
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.child
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.reach
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.lower
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.image
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.identity
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.analytic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.unique
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.joint
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.band_measurable
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.band_area
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.in_band
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.annular
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.domination
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.box
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.series
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.model_analytic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.error_analytic
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.model_coeff
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.error_coeff
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.slope_model
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.model_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.parent_deriv
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.child_deriv
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.error_deriv
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.variation_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.error_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.model_series
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.error_series
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.square
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.scalar
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.weighted
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.combine
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.absolute
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.model_j
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.projected_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.subtract
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.child_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.area_eq
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.area_bound
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.area_upper
+#check Periods.RadialSum.Affine.Quadratic.Reciprocal.High.rates
 #check Periods.Renorm.Packing.ratio_pos
 #check Periods.Renorm.Packing.ratio_half
 #check Periods.Renorm.Packing.ratio_lower
@@ -4582,6 +4639,49 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.span_pos
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.ready
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.child
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.reach
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.lower
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.image
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.identity
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.analytic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.unique
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.joint
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.band_measurable
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.band_area
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.in_band
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.annular
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.domination
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.box
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.series
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.model_analytic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.error_analytic
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.model_coeff
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.error_coeff
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.slope_model
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.model_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.parent_deriv
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.child_deriv
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.error_deriv
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.variation_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.error_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.model_series
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.error_series
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.square
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.scalar
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.weighted
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.combine
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.absolute
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.model_j
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.projected_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.subtract
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.child_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.area_eq
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.area_bound
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.area_upper
+#print axioms Periods.RadialSum.Affine.Quadratic.Reciprocal.High.rates
 #print axioms Periods.Renorm.Packing.ratio_pos
 #print axioms Periods.Renorm.Packing.ratio_half
 #print axioms Periods.Renorm.Packing.ratio_lower

@@ -18,6 +18,70 @@ or exceptional-area hypothesis is used here.
 
 The Lean namespace is `MandelbrotArea.Periods.RadialSum`.
 
+## Area error for high satellite orders
+
+Fix an attracting component $U$ of period $m$ with inverse multiplier
+chart $g_U$. For a primitive root $w$ of order $q>1$, let $V$ be the
+direct child at $w$, $R$ the multiplier of the old cycle over the child
+disk and $Y=1/R$. Compare $g_V$ with the function
+$$
+ b(z)=w g'_U(w)(1-wY(z)).
+$$
+Write $a_j=[z^j]g_V$ and $b_j=[z^j]b$.
+The terms $\pi j|a_j|^2$ sum to the area of $V$.
+
+[Lean proves](MandelbrotArea/RadialSumSatelliteRates.lean) that there
+are positive constants $A,B,C$ depending on $U$ such that, for all
+sufficiently large real $Q$,
+$$
+ \begin{aligned}
+ \sum_{q\ge Q,j}\pi j|a_j-b_j|^2 &\le A/Q^3,\\
+ \sum_{q\ge Q,j}\pi j\left||a_j|^2-|b_j|^2\right| &\le B/Q^2,\\
+ \left|\sum_{q\ge Q}|V|-\sum_{q\ge Q,j}\pi j|b_j|^2\right|&\le B/Q^2,\\
+ \sum_{q\ge Q}|V| &\le C/Q+B/Q^2 .
+ \end{aligned}
+$$
+Here $q\ge Q$ ranges over **all roots of those orders** and $j$ runs
+over all Taylor orders. The proof retains the factor $j$ in every
+sum. No additional assumptions about the children are required.
+
+### How the estimates follow
+
+Use the multiplier disk inequality below to choose $s=2D_m/Q$ with
+$|R-w|\le s$, $1-s\le|Y|<1$ and $|R|\le 2$ on the full child disk.
+Take $Q$ large enough that $s\le1$ and $g_U$ is analytic with its
+first two derivatives bounded in modulus by $M$ on $|z|\le1+s$.
+
+1. [Analytic continuation](MandelbrotArea/RadialSumSatelliteIdentity.lean)
+   gives $g_V=g_U\circ R$ everywhere on the disk. Thus two preimages
+   of the same reciprocal coordinate give the same parameter, which
+   identifies both the child and its multiplier. The reciprocal images
+   for the fixed parent are disjoint.
+2. Their [total Dirichlet integral](MandelbrotArea/RadialSumSatelliteAnnulus.lean)
+   is at most the area $2\pi s-\pi s^2$ of the annulus and in particular
+   at most $2\pi s$.
+3. The model has $|b'|\le M|Y'|$. The
+   [derivative of the difference](MandelbrotArea/RadialSumSatelliteDerivative.lean)
+   is
+   $$
+    (g_V-b)'=\big(w^2g_U'(w)-R^2g_U'(R)\big)Y'.
+   $$
+   The factor in parentheses has
+   [modulus at most $4Ms$](MandelbrotArea/RadialSumSatelliteVariation.lean).
+   The weighted error in the first line is therefore at most
+   $32\pi M^2s^3$.
+4. Multiply the absolute discrepancy in the second line by $s$.
+   The [scalar estimate](MandelbrotArea/RadialSumSatelliteScalar.lean)
+   bounds it by twice the first sum plus $s^2$ times the model area.
+   The model area is at most $2\pi M^2s$, giving a
+   [bound of $66\pi M^2s^2$](MandelbrotArea/RadialSumSatelliteAbsolute.lean)
+   for the second line.
+
+This establishes the two all-order estimates proposed by Sieve Finch in
+[swarm note 345](https://sciencejournal.ai/swarm/goal/goal:62348d4d1522560d5362aa0f931f47dcd4a29accb300e541b850188e957bd2fd/discussion?note=note:279e81a3cca8fd7e1f91c3080831c70670444a6896bb47d47799ac21f75bb8e5).
+The constants depend on the parent collar. The model itself and the
+signed correction still require evaluation for the area problem.
+
 ## A multiplier disk for every direct satellite
 
 Let $U$ have period $m$ and let $V$ be its direct child at a primitive

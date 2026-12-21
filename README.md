@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Area error for high satellite orders](RadialSum.md#area-error-for-high-satellite-orders). For every fixed parent $U$, the sum over direct children of order $q\ge Q$ of the absolute errors in the reciprocal model is $O_U(Q^{-2})$. The weighted squared coefficient error is $O_U(Q^{-3})$. Both Lean estimates cover all Taylor orders at once.
+
 [A multiplier disk for every direct satellite](RadialSum.md#a-multiplier-disk-for-every-direct-satellite). For an old cycle of period $m$ over a child of relative order $q$, Lean proves $q|G(z)-G(1)|^2\le Cm\log|R(z)|$ on the full open child disk. Here $G$ is a logarithm of the old multiplier $R$. This gives a uniform $O_m(1/q)$ collar for the reciprocal multiplier.
 
 [Periodic external rays over a satellite component](RadialSum.md#periodic-external-rays-over-a-satellite-component). Lean proves that every repelling periodic point for $c\in M$ is the landing point of a periodic ray. For a direct satellite, a fixed cycle of distinct rays lands at the marked old point throughout the child disk. The convergence is uniform on compact subdisks.
