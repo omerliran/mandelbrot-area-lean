@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Two consecutive degrees control the exceptional area](AtOne.md#two-consecutive-degrees-control-the-exceptional-area). For any finite selection of exterior and component coefficients, two consecutive gaps bound the exceptional area with a constant independent of the degree. The normalized tests are algebraic.
+
 [Area from consecutive high degrees](AtOne.md#area-from-consecutive-high-degrees). The first block in every dyadic row contains an exact copy of the exterior coefficients. Two successive blocks recover the area, with a proven lower bound on the error.
 
 [Mixed moments of the critical orbit](AtOne.md#mixed-moments-of-the-critical-orbit). The cascade coefficients give every pairing of two critical parameter derivatives over the entire Mandelbrot set. The first diagonal entry recovers the area series.

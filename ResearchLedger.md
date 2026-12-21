@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Two consecutive degrees control the exceptional area](AtOne.md#two-consecutive-degrees-control-the-exceptional-area). For any finite selection of exterior and component coefficients, two consecutive gaps bound the exceptional area with a constant independent of the degree. The normalized tests are algebraic.
 * [Area from consecutive high degrees](AtOne.md#area-from-consecutive-high-degrees). The first block in every dyadic row contains an exact copy of the exterior coefficients. Two successive blocks recover the area, with a proven lower bound on the error.
 * [Mixed moments of the critical orbit](AtOne.md#mixed-moments-of-the-critical-orbit). The cascade coefficients give every pairing of two critical parameter derivatives over the entire Mandelbrot set. The first diagonal entry recovers the area series.
 * [Short intervals in the middle of the orbit](Surgery.md#short-intervals-in-the-middle-of-the-orbit). For nearby centers a failed test forces intervals away from both ends on which the signed sum stays large and changes arbitrarily little. The required disk radius grows explicitly with the precision.

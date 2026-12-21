@@ -5,6 +5,60 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Two consecutive degrees control the exceptional area
+
+Let $E$ be the subset of $M$ without any attracting cycle.
+Use $P_n(c)=f_c^{\circ n}(c)$ and the exterior coefficients $u_{n,j}$
+from the [mixed moment formula](#mixed-moments-of-the-critical-orbit).
+A slot $x$ specifies either an exterior order $j$ or a pair $(U,j)$
+of an attracting component and an order. For the inverse multiplier
+chart $g_U$, put
+$$
+ v_n(x)=
+ \begin{cases}
+ u_{n,j} & \text{exterior},\\
+ [z^j]P_n(g_U(z)) & \text{component }U.
+ \end{cases}
+$$
+
+For $m\le n$, one [absolutely summable family](MandelbrotArea/FaberChartKernel.lean)
+now covers the exterior and every attracting component.
+$$
+ \pi\sum_x j(x)\overline{v_n(x)}v_m(x)
+ =\pi 2^m \mathbf 1_{m=n}-\int_E\overline{P_n'}P_m'\,dA.
+$$
+The proof uses [change of variables](MandelbrotArea/FaberChartTransfer.lean)
+and [absolute convergence over all pairs](MandelbrotArea/FaberChartDouble.lean).
+In particular, finite selections may have different cutoffs in different charts.
+
+For a finite set $J$ of slots, define
+$G_n(J)=2^n-\sum_{x\in J}j(x)|v_n(x)|^2$.
+Lean verifies for **every** $n,J,K$ that
+$$
+ \boxed{\quad |E|/\pi\le17\bigl(G_n(J)+G_{n+1}(K)\bigr).\quad}
+$$
+The constant is independent of the degree. Indeed
+$P_{n+1}'=2P_nP_n'+1$ gives
+$1\le4|P_n'|+|P_{n+1}'|$ on $M$.
+[Squaring and integrating](MandelbrotArea/FaberChartDefect.lean)
+bounds $|E|$ by the two diagonal remainders.
+A [second choice of weights](MandelbrotArea/FaberChartGap.lean)
+gives $20G_n(J)+5G_{n+1}(K)$.
+
+Each $G_n(J)$ is [real algebraic](MandelbrotArea/FaberChartAlgebraic.lean).
+The [input formulas](MandelbrotArea/FaberChartCompute.lean)
+use the rational cascade table, the center and period of each selected
+component, and the coefficient recurrence $P_{n+1}=P_n^2+c$.
+The following [finite tests](MandelbrotArea/FaberChartCertificate.lean)
+are equivalent to $|E|=0$.
+For arbitrarily large $n$ there is a finite $J$ with
+$$
+ G_n(J)+G_{n+1}(J)<1/(n+1).
+$$
+Under nullity, one finite $J$ achieves any positive tolerance
+simultaneously on any prescribed finite set of degrees.
+An unconditional construction of the required sets remains open.
+
 ## Area from consecutive high degrees
 
 Use the [critical iterates and remainder coefficients](#mixed-moments-of-the-critical-orbit)

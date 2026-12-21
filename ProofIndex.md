@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 33,361 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,019 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 33,425 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,031 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -584,6 +584,18 @@ These 33,361 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberCancel](MandelbrotArea/FaberCancel.lean) **`MandelbrotArea.Faber.`** `boundary_terms` `singular.eq_1`
 * [FaberChain](MandelbrotArea/FaberChain.lean) **`MandelbrotArea.Faber.`** `bar.eq_1` `bar_comp` `bar_mul` `bar_silent` `pull_formula` `real_deriv`
 * [FaberChart](MandelbrotArea/FaberChart.lean) **`MandelbrotArea.Faber.`** `chart.eq_1` `chart_bar` `chart_cont` `chart_off` `chart_small`
+* [FaberChartAlgebraic](MandelbrotArea/FaberChartAlgebraic.lean) **`MandelbrotArea.Faber.Pieces.`** `gap.eq_1` `gap_eq` `indexOf.eq_1` `missing.eq_1` `missing_alg` `square.eq_1` `value.eq_1` `value_alg` `weight_eq`
+* [FaberChartCertificate](MandelbrotArea/FaberChartCertificate.lean) **`MandelbrotArea.Faber.Pieces.`** `algebraic_test` `all_degrees` `certificate`
+* [FaberChartCompute](MandelbrotArea/FaberChartCompute.lean) **`MandelbrotArea.Faber.Pieces.`** `exterior_entry` `interior_entry` `iterateCoeffs.eq_1` `iterateCoeffs.eq_2` `iterateCoeffs.eq_def` `iterate_eq` `jet`
+* [FaberChartConsecutive](MandelbrotArea/FaberChartConsecutive.lean) **`MandelbrotArea.Faber.Pieces.`** `consecutive` `consecutive_weighted` `norm_step` `step`
+* [FaberChartDefect](MandelbrotArea/FaberChartDefect.lean) **`MandelbrotArea.Faber.Pieces.`** `average` `control` `defect_nonneg` `finite` `local_finite` `sub` `vanishing` `weighted`
+* [FaberChartDouble](MandelbrotArea/FaberChartDouble.lean) **`MandelbrotArea.Faber.Pieces.`** `combine` `cross.eq_1` `cross_component` `cross_le` `cross_sum` `cross_summable` `inside.eq_1` `inside_sum`
+* [FaberChartGap](MandelbrotArea/FaberChartGap.lean) **`MandelbrotArea.Faber.Pieces.`** `finite_pair` `gap_control` `gap_limit` `gap_lower` `gap_nonneg` `gap_weighted`
+* [FaberChartInterior](MandelbrotArea/FaberChartInterior.lean) **`MandelbrotArea.Faber.Pieces.`** `all_charts` `disjoint` `full_finite` `full_mixed`
+* [FaberChartJac](MandelbrotArea/FaberChartJac.lean) **`MandelbrotArea.Faber.Pieces.`** `chart_analytic` `chart_finite` `image` `jac`
+* [FaberChartKernel](MandelbrotArea/FaberChartKernel.lean) **`MandelbrotArea.Faber.Pieces.`** `defect.eq_1` `gram_sum` `square_nonneg` `square_sum`
+* [FaberChartTest](MandelbrotArea/FaberChartTest.lean) **`MandelbrotArea.Faber.Pieces.`** `test` `test_nat` `test_pair`
+* [FaberChartTransfer](MandelbrotArea/FaberChartTransfer.lean) **`MandelbrotArea.Faber.Pieces.`** `chart_energy` `chart_pair` `inside_nonneg` `piece_sum`
 * [FaberCompare](MandelbrotArea/FaberCompare.lean) **`MandelbrotArea.Faber.`** `mainTerm.eq_1` `transfer`
 * [FaberCut](MandelbrotArea/FaberCut.lean) **`MandelbrotArea.Faber.`** `cut.eq_1` `cut_cont` `cut_finite` `cut_large` `cut_local`
 * [FaberDyadic](MandelbrotArea/FaberDyadic.lean) **`MandelbrotArea.Faber.`** `cascade_chart` `dyadic` `rest.eq_1` `rest_coeff` `rest_expand`

@@ -12,6 +12,18 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberChartInterior
+import MandelbrotArea.FaberChartJac
+import MandelbrotArea.FaberChartTransfer
+import MandelbrotArea.FaberChartDouble
+import MandelbrotArea.FaberChartKernel
+import MandelbrotArea.FaberChartConsecutive
+import MandelbrotArea.FaberChartDefect
+import MandelbrotArea.FaberChartGap
+import MandelbrotArea.FaberChartTest
+import MandelbrotArea.FaberChartCompute
+import MandelbrotArea.FaberChartAlgebraic
+import MandelbrotArea.FaberChartCertificate
 import MandelbrotArea.FaberBlockVanish
 import MandelbrotArea.FaberBlockFirst
 import MandelbrotArea.FaberBlockMass
@@ -1386,6 +1398,59 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Pieces.full_finite
+#check Faber.Pieces.full_mixed
+#check Faber.Pieces.disjoint
+#check Faber.Pieces.all_charts
+#check Faber.Pieces.chart_analytic
+#check Faber.Pieces.image
+#check Faber.Pieces.jac
+#check Faber.Pieces.chart_finite
+#check Faber.Pieces.chart_pair
+#check Faber.Pieces.chart_energy
+#check Faber.Pieces.inside_nonneg
+#check Faber.Pieces.piece_sum
+#check Faber.Pieces.combine
+#check Faber.Pieces.inside_sum
+#check Faber.Pieces.cross_le
+#check Faber.Pieces.cross_summable
+#check Faber.Pieces.cross_component
+#check Faber.Pieces.cross_sum
+#check Faber.Pieces.square_nonneg
+#check Faber.Pieces.gram_sum
+#check Faber.Pieces.square_sum
+#check Faber.Pieces.step
+#check Faber.Pieces.norm_step
+#check Faber.Pieces.consecutive
+#check Faber.Pieces.consecutive_weighted
+#check Faber.Pieces.sub
+#check Faber.Pieces.finite
+#check Faber.Pieces.local_finite
+#check Faber.Pieces.defect_nonneg
+#check Faber.Pieces.vanishing
+#check Faber.Pieces.average
+#check Faber.Pieces.control
+#check Faber.Pieces.weighted
+#check Faber.Pieces.gap_limit
+#check Faber.Pieces.gap_lower
+#check Faber.Pieces.gap_nonneg
+#check Faber.Pieces.gap_control
+#check Faber.Pieces.gap_weighted
+#check Faber.Pieces.finite_pair
+#check Faber.Pieces.test
+#check Faber.Pieces.test_nat
+#check Faber.Pieces.test_pair
+#check Faber.Pieces.iterate_eq
+#check Faber.Pieces.jet
+#check Faber.Pieces.exterior_entry
+#check Faber.Pieces.interior_entry
+#check Faber.Pieces.value_alg
+#check Faber.Pieces.weight_eq
+#check Faber.Pieces.missing_alg
+#check Faber.Pieces.gap_eq
+#check Faber.Pieces.certificate
+#check Faber.Pieces.algebraic_test
+#check Faber.Pieces.all_degrees
 #check Faber.Block.shift_eq
 #check Faber.Block.shift_next
 #check Faber.Block.vanish_pos
@@ -6284,6 +6349,59 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Pieces.full_finite
+#print axioms Faber.Pieces.full_mixed
+#print axioms Faber.Pieces.disjoint
+#print axioms Faber.Pieces.all_charts
+#print axioms Faber.Pieces.chart_analytic
+#print axioms Faber.Pieces.image
+#print axioms Faber.Pieces.jac
+#print axioms Faber.Pieces.chart_finite
+#print axioms Faber.Pieces.chart_pair
+#print axioms Faber.Pieces.chart_energy
+#print axioms Faber.Pieces.inside_nonneg
+#print axioms Faber.Pieces.piece_sum
+#print axioms Faber.Pieces.combine
+#print axioms Faber.Pieces.inside_sum
+#print axioms Faber.Pieces.cross_le
+#print axioms Faber.Pieces.cross_summable
+#print axioms Faber.Pieces.cross_component
+#print axioms Faber.Pieces.cross_sum
+#print axioms Faber.Pieces.square_nonneg
+#print axioms Faber.Pieces.gram_sum
+#print axioms Faber.Pieces.square_sum
+#print axioms Faber.Pieces.step
+#print axioms Faber.Pieces.norm_step
+#print axioms Faber.Pieces.consecutive
+#print axioms Faber.Pieces.consecutive_weighted
+#print axioms Faber.Pieces.sub
+#print axioms Faber.Pieces.finite
+#print axioms Faber.Pieces.local_finite
+#print axioms Faber.Pieces.defect_nonneg
+#print axioms Faber.Pieces.vanishing
+#print axioms Faber.Pieces.average
+#print axioms Faber.Pieces.control
+#print axioms Faber.Pieces.weighted
+#print axioms Faber.Pieces.gap_limit
+#print axioms Faber.Pieces.gap_lower
+#print axioms Faber.Pieces.gap_nonneg
+#print axioms Faber.Pieces.gap_control
+#print axioms Faber.Pieces.gap_weighted
+#print axioms Faber.Pieces.finite_pair
+#print axioms Faber.Pieces.test
+#print axioms Faber.Pieces.test_nat
+#print axioms Faber.Pieces.test_pair
+#print axioms Faber.Pieces.iterate_eq
+#print axioms Faber.Pieces.jet
+#print axioms Faber.Pieces.exterior_entry
+#print axioms Faber.Pieces.interior_entry
+#print axioms Faber.Pieces.value_alg
+#print axioms Faber.Pieces.weight_eq
+#print axioms Faber.Pieces.missing_alg
+#print axioms Faber.Pieces.gap_eq
+#print axioms Faber.Pieces.certificate
+#print axioms Faber.Pieces.algebraic_test
+#print axioms Faber.Pieces.all_degrees
 #print axioms Faber.Block.shift_eq
 #print axioms Faber.Block.shift_next
 #print axioms Faber.Block.vanish_pos
