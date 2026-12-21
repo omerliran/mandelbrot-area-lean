@@ -5449,6 +5449,57 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Returning orbits at nearby parameters
+
+Use the [shield and prefix hypotheses below](#strong-visits-before-preimages-and-folds).
+Write $P_n(a)=f_a^n(a)$, $D_n(a)=(f_a^n)'(a)$,
+$W_n(a)=\sum_{j=0}^n |D_j(a)|^{-1}$, $\sigma_n(a)=\sum_{j=0}^n D_j(a)^{-1}$.
+An omitted argument means the original parameter $c$.
+
+Fix $L,T\ge1$, $\varepsilon>0$ and $N\in\mathbb N$. In each statement
+one can choose the constants $A,\eta,d$ for these data. Suppose
+coverage fails, $k$ is shielded with $r=|P_k|<d$ and no $j<h$ has
+both $|P_j|\le Ar$ and $|D_{j+1}|\ge\eta$. Take **any** $n\le N(h+1)$.
+
+* For $W_n|a-c|\le Lr^2$, [the orbit at $a$](MandelbrotArea/RimReturnPlaneLinearRepeat.lean)
+  has $|P_n(a)|>Tr$. If $|P_i(a)|\le Tr$ then $|P_{i+1+n}(a)|>Tr$.
+  There is **no upper bound on $i$**, or shield assumption at $a$.
+* More precisely, put $J=|P_i(a)|^2+W_n|a-c|$ and $m=i+1+n$.
+  If $J\le Lr^2$, the [quadratic formula](MandelbrotArea/RimReturnPlaneLinearLanding.lean)
+  and [derivative estimate](MandelbrotArea/RimReturnPlaneLinearCopy.lean) give
+  $$
+  \begin{aligned}
+   |P_m(a)-P_n-D_n(P_i(a)^2+\sigma_n\cdot(a-c))| &\le\varepsilon J|D_n|,\\
+   |D_m(a)-D_n D_{i+1}(a)| &\le\varepsilon |D_n D_{i+1}(a)|.
+  \end{aligned}
+  $$
+  If also $D_{i+1}(a)\ne0$, the two [block sums](MandelbrotArea/RimReturnPlaneLinearBlock.lean)
+  satisfy
+  $$
+  \begin{aligned}
+    |D_{i+1}(a)(\sigma_m(a)-\sigma_i(a))-\sigma_n| &\le\varepsilon W_n,\\
+    \big||D_{i+1}(a)|(W_m(a)-W_i(a))-W_n\big| &\le\varepsilon W_n .
+  \end{aligned}
+  $$
+
+To see the joint dependence on the parameter and the starting point,
+put $H=|x-c|+W_n|a-c|$. When $H\le Lr^2$,
+[Lean proves](MandelbrotArea/RimReturnPlaneLinearTogether.lean)
+$$
+  |f_a^n(x)-P_n-D_n(x-c+(\sigma_n-1)(a-c))|
+  \le\varepsilon H|D_n|.
+$$
+The [phase derivative](MandelbrotArea/RimReturnPlaneLinearDerivative.lean)
+differs from $D_n$ by at most $\varepsilon|D_n|$.
+A [lift back to the starting disk](MandelbrotArea/RimReturnPlaneLinearDisk.lean)
+bounds the full displacement by $12H|D_n|$. Apply a
+[Cauchy estimate along a complex line](MandelbrotArea/RimReturnPlaneLinearDirection.lean),
+then a second one in $x$. Koebe's quarter theorem and absence of
+preimages give [relative control](MandelbrotArea/RimReturnPlaneLinearRelative.lean)
+in units of $|P_n|$. Substitution of $x=P_i(a)^2+a$ gives the
+claims about repeated blocks. These results leave open the case
+where the required strong visits occur throughout the tested prefixes.
+
 ## Strong visits before preimages and folds
 
 Write $f(z)=z^2+c$, $P_n=f^n(c)$, $D_n=(f^n)'(c)$, $E_n=|D_{n+1}|$,

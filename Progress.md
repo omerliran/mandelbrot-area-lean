@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Returning orbits at nearby parameters](Surgery.md#returning-orbits-at-nearby-parameters). Lean proves a two-variable orbit estimate through a fixed multiple of an initial segment without strong visits. Following any small return at a nearby parameter, the block repeats with controlled errors in its positions, derivatives and both inverse derivative sums. The time of the return is unrestricted.
+
 [Strong visits before preimages and folds](Surgery.md#strong-visits-before-preimages-and-folds). Lean removes the collision hypothesis from the early center test. If coverage fails, an initial segment without a strong visit gives injectivity on an enlarged disk, clearance of all preimages of zero and exclusion of nearby centers through any fixed multiple of its length. The [signed sums at close pairs](Surgery.md#signed-sums-at-close-pairs) now obey cancellation at both visits without an expansion assumption.
 
 [Cancellation at strong visits](Surgery.md#cancellation-at-strong-visits). At an expanding collision, failure of coverage forces the complex reciprocal sum at every strong visit to be small relative to the absolute sum. Lean also proves that all nearby centers must follow a gap of fixed relative size in the cumulative masses at strong visits. The existence of suitable collisions and the exclusion of these gaps remain open.
