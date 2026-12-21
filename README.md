@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[Removing the spatial square sum at shielded returns](Surgery.md#removing-the-spatial-square-sum-at-shielded-returns). Switching to the original phase coordinates when the input is small removes the spatial square sum. The criterion still requires parameter derivative bounds.
+
 [One disk for the exterior and the attracting components](RadialSum.md#one-disk-for-the-exterior-and-the-attracting-components). Inversion gives three nonnegative expansions for the area outside the period-two disk, its attracting part and its exceptional part. A single equality of inverse moments, or a finite linear dependence among consecutive moment rows, is equivalent to nullity.
 
 [A coverage test from square sums without shielding](Surgery.md#a-coverage-test-from-square-sums-without-shielding). The discrete Riccati equation gives a component criterion without a shield or a bound on the total absolute velocity. Spatial and parameter derivative conditions remain.

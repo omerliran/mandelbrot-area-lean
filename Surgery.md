@@ -5449,6 +5449,81 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Removing the spatial square sum at shielded returns
+
+Let $P_i=f_c^i(c)$, $D_i=(f_c^i)'(c)$, $W_n=\sum_{j\le n}|D_j|^{-1}$,
+$V_i=P_i'(c)/P_i$ and $Q_i=P_i''(c)/D_i$. As before, $d_n$ is the
+distance to centers of period at most $n+1$, and $c$ satisfies
+`InfiniteReturns`. Fix $B,T\ge1$, $M>0$. At a shielded time $k$,
+write $r=|P_k|$, so $r^2\le B|x-c|$ whenever $f_c^i(x)=0$ for
+some $i\le k$.
+
+### The resulting criterion
+
+There exist $\theta,C>0$ depending only on $B,T,M$. Suppose $n\le k$,
+$|P_n|\le Tr$ or $|D_{n+1}|\le T$, and $L\ge0$ satisfies
+$$
+ LW_n\le Mr^2,\qquad L^2\sum_{j<n}|V_j|^2\le\theta,\qquad
+ L^2\max_{i\le n}|Q_i|\le\theta r^2.
+$$
+If $L|V_n|\ge4$ or $8d_n<L$, then
+[a component of exact period $n+1$ has score at most $C$](MandelbrotArea/RimReturnPlaneSwitchComponent.lean).
+Unbounded such $n$ give coverage. The shield lets us drop the
+[previous condition](#a-coverage-test-from-square-sums-without-shielding)
+on $r^4\sum_{j\le n}|D_j/P_j|^2$.
+
+If coverage fails there exists $\eta>0$ such that for all sufficiently
+large $n$ with the same size and shielding conditions and $d_n W_n\le Mr^2$,
+[Lean proves](MandelbrotArea/RimReturnPlaneSwitchDistance.lean)
+$$
+ \eta<d_n^2\sum_{j<n}|V_j|^2
+ \quad\text{or}\quad
+ \eta r^2<d_n^2\max_{i\le n}|Q_i|.
+$$
+The same conclusion with $1/|V_n|$ replacing $d_n$ holds when
+$W_n\le Mr^2|V_n|$. The sum excludes the terminal velocity in both tests.
+
+### The switching estimate
+
+Use the [Riccati variables](#a-discrete-riccati-equation) with
+$R=r^2/A$ the univalent source radius. In addition take the exact
+phase maps
+$$
+ \Phi_i(y)=\frac{f_c^i(c+Ry)-P_i}{RD_i}.
+$$
+They satisfy $\Phi_{i+1}=\Phi_i+G_i\Phi_i^2$.
+The [phase estimates](MandelbrotArea/RimReturnPlaneSwitchAtlas.lean)
+give $|\Phi_i(y)-y|\le K|y|^2$ and the inverse estimate
+$$
+ \Phi_i(y')=\Phi_i(y)+d,\qquad |y'-y-d|\le K(|y|+|d|)|d|
+$$
+whenever $K(|y|+|d|)\le1$. Here $K$ also bounds $|X_i|$, $|B_i|$
+and the total variation of $X$. Assume $|F_i|\le K\rho^2$,
+$\sum |G_i X_i|^2\le\rho$, $|Z_0-X_0|\le\rho$.
+
+* Maintain the homogeneous representation at budget $m$.
+  When $|X_i|\ge m$ or $|d|=|X_{i+1}-X_i|\ge m$, the
+  [new squared error](MandelbrotArea/RimReturnPlaneSwitchHigh.lean)
+  costs at most $800K^4(m|d|+|G_i X_i|^2)$.
+* Also require a lift $\Phi_i(y)=Z_i$ whenever $|X_i|\le4m$,
+  with $\rho+|y-X_i|\le m+1000Km(|X_i|-2m)$.
+  When both $|X_i|$ and $|d|$ are small, the
+  [lift step](MandelbrotArea/RimReturnPlaneSwitchLow.lean) costs
+  at most $7Km|d|$. Conversion in either direction costs $O(Km^2)$.
+  The [variable allowance](MandelbrotArea/RimReturnPlaneSwitchMargin.lean)
+  pays for conversion even when there are many switches.
+
+The [combined step](MandelbrotArea/RimReturnPlaneSwitchSwitch.lean)
+and [iteration](MandelbrotArea/RimReturnPlaneSwitchIteration.lean)
+work with $m_0=4\rho$ and
+$m_{i+1}=m_i+10000K^4(m_i|d|+|G_i X_i|^2)$, or larger budgets,
+as long as $100000Km_i\le1$. A sufficiently small $\rho$ therefore
+gives [uniform linearization](MandelbrotArea/RimReturnPlaneSwitchApproximation.lean).
+Allowing a starting displacement directly avoids adding a constant
+to every $X_i$ in the velocity square sum.
+Whether qualifying disks must exist at all infinitely renormalizable
+parameters remains open.
+
 ## A coverage test from square sums without shielding
 
 For any $c$ satisfying `InfiniteReturns`, write $P_i=f_c^i(c)$,
