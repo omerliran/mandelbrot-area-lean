@@ -5449,6 +5449,69 @@ degree greater than $N$. Its earliest vertex alone gives more than $N$
 distinct matching lags. This holds for each fixed $N$ eventually, with
 the same radius $r$. It does not exclude either alternative.
 
+## Nearby stationary parameters from a moving pair
+
+The [disjointness theorem](MandelbrotArea/RimReturnPlaneTurningSingle.lean)
+is unconditional. Put $P_n(a)=f_a^n(a)$ with $f_a(z)=z^2+a$. For
+**every** $a\in\mathbb C$, $P_n'(a)=0$ holds for at most one $n$.
+
+### Application to coverage
+
+Use the [shield and radius conditions](#weak-visits-on-larger-parameter-disks)
+below. Assume $c$ satisfies `InfiniteReturns` and fails coverage.
+Fix $B,T,L\ge1$, $0<\alpha<1$, $\varepsilon,\delta>0$. For every
+sufficiently small shielded $r=|P_k(c)|$, suppose $i<j\le k$,
+$|P_j(c)|\le Tr$ and $j$ moves on its disk of radius $R$. If
+$|P_i(c)-P_j(c)|\le\rho r$ for sufficiently small fixed $\rho>0$,
+then [both endpoints](MandelbrotArea/RimReturnPlaneTurningPair.lean)
+$n=i,j$ have the following witnesses within $0<|a-c|<\delta R$.
+
+* There is a $z$ in this punctured disk with
+  $$
+     P_n'(z)=0,\qquad
+     D_n(z)\ne0,\qquad
+     \sum_{l=0}^n 1/D_l(z)=0,
+  $$
+  where $D_l(z)=(f_z^l)'(z)$.
+* There is a $w$ in the same punctured disk with $P_n(w)=P_n(c)$.
+
+The stationary parameters for $i$ and $j$ are necessarily distinct.
+We do not assert $z\ne w$ for the same $n$. In fact, [every other
+moving label](MandelbrotArea/RimReturnPlaneTurningWitness.lean)
+with the same bounds also has both witnesses, using its own allowed
+radius, even after $j$.
+
+The contrapositive gives coverage from arbitrarily small such scales
+and arbitrarily close pairs when one endpoint lacks either witness
+on a fixed fraction of the disk. For example, injectivity of that
+polynomial on the fraction suffices. The existence of such pairs and
+the exclusion of both witnesses in general remain open.
+
+### Proof
+
+1. [The local count at $j$](MandelbrotArea/RimReturnPlaneTurningCollision.lean)
+   supplies control of the logarithmic derivatives. Comparison to
+   an earlier record gives [a uniformly small linear term](MandelbrotArea/RimReturnPlaneTurningSlope.lean)
+   $R|P_n'(c)|/r$ for any tested label with its allowed radius.
+2. Bound the displacement on a slightly larger fraction of the
+   disk than $\alpha$. If either $P_n'$ or the divided difference
+   $(P_n(a)-P_n(c))/(a-c)$ were zero-free on the prescribed neighborhood,
+   [Harnack applied to its reciprocal](MandelbrotArea/RimReturnPlaneTurningHarnack.lean)
+   would keep that function small on a smaller disk. [Annular
+   interpolation](MandelbrotArea/RimReturnPlaneTurningForce.lean)
+   would make motion too small. The restriction on center distance
+   [allows division](MandelbrotArea/RimReturnPlaneTurningOrbit.lean)
+   by $D_n(z)$.
+3. To keep both zeros away from $c$, take [a multiplicative
+   valuation](MandelbrotArea/RimReturnPlaneTurningValuation.lean) $v$
+   on $\mathbb C$ with $v(2)<1$. Write $V_n=P_n'(c)$.
+   If $V_i=0$, the recursion $V_{n+1}=2P_n(c)V_n+1$ shows
+   $v(2P_l(c))\ge1$ at some $l<i$. Hence $v(c)>1$, and
+   $v(P_n(c))$ is [strictly increasing](MandelbrotArea/RimReturnPlaneTurningEscape.lean).
+   Starting at $V_{i+1}=1$ the term $2P_n(c)V_n$ then dominates
+   the constant strictly, so no later derivative vanishes. A fixed
+   exceptional index has $P_i(c)\ne0$ and leaves the shrinking band.
+
 ## Weak visits on larger parameter disks
 
 Assume $c$ satisfies `InfiniteReturns` and fails coverage. Write

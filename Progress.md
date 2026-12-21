@@ -6,6 +6,8 @@ of the attracting areas. The results below give the two geometric
 obstacles, a quantitative restriction on exceptional parameters, and
 two independent ways to recover the exact sum.
 
+[Nearby stationary parameters from a moving pair](Surgery.md#nearby-stationary-parameters-from-a-moving-pair). If coverage fails, a moving visit with a close earlier neighbor forces exact reciprocal-sum zeros and repeated orbit values at both labels. Unconditionally, the stationary parameters for different orbit polynomials are disjoint.
+
 [Weak visits on larger parameter disks](Surgery.md#weak-visits-on-larger-parameter-disks). If coverage fails, only boundedly many visits at a shielded scale can move appreciably on the tested parameter disks. Each moving visit forces every nearby orbit position to move at the same parameter. This gives a coverage test using one moving visit with many earlier neighbors.
 
 [Taylor errors at satellite contacts](RadialSum.md#taylor-errors-at-satellite-contacts). For every parent, Lean proves that the squared errors in the Taylor approximations at the contact point sum over all cutoffs and all direct children. The proof bounds these errors using a derivative at one boundary point.

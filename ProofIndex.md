@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 31,979 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,674 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 31,995 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 6,685 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -5004,6 +5004,17 @@ These 31,979 theorem names come from the Lean environment used by [Audit.lean](A
 * [RimReturnPlaneTaylorVisit](MandelbrotArea/RimReturnPlaneTaylorVisit.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Punctured.Moment.`** `count` `first_two` `floor_pos` `lower` `mem_visits` `post_size` `visits.eq_1`
 * [RimReturnPlaneTest](MandelbrotArea/RimReturnPlaneTest.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `agreed` `normalized` `returns.eq_1` `test`
 * [RimReturnPlaneTransport](MandelbrotArea/RimReturnPlaneTransport.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `match_slope` `transport`
+* [RimReturnPlaneTurningCollision](MandelbrotArea/RimReturnPlaneTurningCollision.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Turning.`** `collision`
+* [RimReturnPlaneTurningDisk](MandelbrotArea/RimReturnPlaneTurningDisk.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Turning.`** `disk`
+* [RimReturnPlaneTurningEscape](MandelbrotArea/RimReturnPlaneTurningEscape.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Turning.`** `escape`
+* [RimReturnPlaneTurningForce](MandelbrotArea/RimReturnPlaneTurningForce.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Turning.`** `force`
+* [RimReturnPlaneTurningHarnack](MandelbrotArea/RimReturnPlaneTurningHarnack.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Turning.`** `small_quarter`
+* [RimReturnPlaneTurningOrbit](MandelbrotArea/RimReturnPlaneTurningOrbit.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Turning.`** `orbit`
+* [RimReturnPlaneTurningPair](MandelbrotArea/RimReturnPlaneTurningPair.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Turning.`** `coverage` `paired`
+* [RimReturnPlaneTurningSingle](MandelbrotArea/RimReturnPlaneTurningSingle.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Turning.`** `later` `regular` `unique`
+* [RimReturnPlaneTurningSlope](MandelbrotArea/RimReturnPlaneTurningSlope.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Turning.`** `slope_bound`
+* [RimReturnPlaneTurningValuation](MandelbrotArea/RimReturnPlaneTurningValuation.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Turning.`** `above_two` `initial` `recurrence`
+* [RimReturnPlaneTurningWitness](MandelbrotArea/RimReturnPlaneTurningWitness.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.Exchange.Duration.Ordered.Flatness.Mass.Clear.Turning.`** `all_visits`
 * [RimReturnPlaneVanish](MandelbrotArea/RimReturnPlaneVanish.lean) **`MandelbrotArea.Periods.Surgery.FlightPressure.Chart.Plane.`** `direct_zero` `vanish`
 * [RimReturnProduct](MandelbrotArea/RimReturnProduct.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.Missing.`** `product`
 * [RimReturnProjection](MandelbrotArea/RimReturnProjection.lean) **`MandelbrotArea.Periods.Ramified.Landing.FullPull.`** `covers_disk` `projection_upper`
