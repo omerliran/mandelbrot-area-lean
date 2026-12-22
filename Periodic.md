@@ -20,6 +20,35 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## Realizing the velocity by analytic curves
+
+For $c$ with an attracting cycle of exact period $p$, let $x$ be
+a point on that cycle. Keep $F(z)=z^2+c$ and $g$ as below.
+[Lean constructs](MandelbrotArea/SurgeryDeformMotion.lean)
+functions $a,b$ holomorphic near $0$ with $a(0)=c$, $b(0)=x$ and
+$$
+ a'(0)=-\Lambda_c(g),\qquad b'(0)=-V(x).
+$$
+For all sufficiently small complex $t$, the map
+$$
+ F_t(z)=z^2+a(t)+t g(F(z))
+$$
+satisfies $F_t^p(b(t))=b(t)$ and $(F_t^p)'(b(t))=(F^p)'(x)$.
+In particular the [quartic specialization](MandelbrotArea/SurgeryDeformQuartic.lean)
+has $F_t(z)=z^2+a(t)+t z^4$ and
+$W(c)=a'(0)=-\Lambda_c(z\mapsto(z-c)^2)$.
+
+The [two equations](MandelbrotArea/SurgeryDeformAnalytic.lean)
+are jointly analytic in time, parameter and phase near the original
+cycle. Invert the [augmented system](MandelbrotArea/SurgeryDeformImplicit.lean)
+that retains time as one output and use [regularity](MandelbrotArea/MarkedZero.lean)
+at time zero. The [second output of the orbit recurrence](MandelbrotArea/SurgeryDeformWeight.lean)
+is the actual derivative of the iterate near the base point.
+[Differentiating along the solution](MandelbrotArea/SurgeryDeformTrajectory.lean)
+gives exactly the linearized equations below. The existence is local
+in time at each marked cycle. There is no common time radius in this
+argument for the infinite collection of components.
+
 ## The unique velocity at constant multiplier
 
 Let $c\in M$, $F(z)=z^2+c$, and let $g$ be holomorphic on the open

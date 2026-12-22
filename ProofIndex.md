@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,210 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,794 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,230 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,803 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6200,6 +6200,15 @@ These 36,210 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryCuts](MandelbrotArea/SurgeryCuts.lean) **`MandelbrotArea.Periods.Surgery.`** `Cuts.add_sum` `Cuts.empty.eq_1` `Cuts.mk.inj` `Cuts.mk.injEq` `Cuts.mk.sizeOf_spec` `Cuts.sum.eq_1` `Entry.expensive` `Entry.paid` `Entry.through` `Entry.trim` `Entry.visit` `History.add` `History.area` `History.earlier` `History.empty` `History.entries` `History.fresh` `History.inside` `History.loss` `History.nested` `History.skip` `Step.mk.inj` `Step.mk.injEq` `Step.mk.sizeOf_spec`
 * [SurgeryDeepTube](MandelbrotArea/SurgeryDeepTube.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `Earlier.derivative` `Earlier.divides` `Earlier.period_le` `Earlier.positive` `Earlier.residue` `Earlier.retained` `Earlier.short` `Earlier.value` `deep_tube` `earlier`
 * [SurgeryDeflate](MandelbrotArea/SurgeryDeflate.lean) **`MandelbrotArea.Periods.Surgery.Detector.`** `Control.analytic` `Control.bounded` `Control.exists_step` `Control.improve` `Control.log_remove` `Control.nonzero` `Control.origin` `Control.reduce` `divide` `on_boundary`
+* [SurgeryDeformAnalytic](MandelbrotArea/SurgeryDeformAnalytic.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `analytic_packet` `blockMap.eq_1` `start`
+* [SurgeryDeformCurve](MandelbrotArea/SurgeryDeformCurve.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `curve`
+* [SurgeryDeformImplicit](MandelbrotArea/SurgeryDeformImplicit.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `vary`
+* [SurgeryDeformInput](MandelbrotArea/SurgeryDeformInput.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `input` `small_term`
+* [SurgeryDeformLaw](MandelbrotArea/SurgeryDeformLaw.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `changeMap.eq_1` `origin_packet` `origin_phase` `origin_weight` `packet.eq_1` `packet.eq_2` `packet.eq_def` `phase_packet`
+* [SurgeryDeformMotion](MandelbrotArea/SurgeryDeformMotion.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `deformation`
+* [SurgeryDeformQuartic](MandelbrotArea/SurgeryDeformQuartic.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `quartic`
+* [SurgeryDeformTrajectory](MandelbrotArea/SurgeryDeformTrajectory.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `trajectory`
+* [SurgeryDeformWeight](MandelbrotArea/SurgeryDeformWeight.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `packet_weight` `step_deriv`
 * [SurgeryDelay](MandelbrotArea/SurgeryDelay.lean) **`MandelbrotArea.Periods.Surgery.Slope.`** `nearby` `orbit_grows` `round`
 * [SurgeryDepthCompare](MandelbrotArea/SurgeryDepthCompare.lean) **`MandelbrotArea.Periods.Surgery.Depth.`** `compare` `price`
 * [SurgeryDepthHarnack](MandelbrotArea/SurgeryDepthHarnack.lean) **`MandelbrotArea.Periods.Surgery.Depth.`** `compare_real` `harnack`

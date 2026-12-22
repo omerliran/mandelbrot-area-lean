@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryDeformImplicit
+import MandelbrotArea.SurgeryDeformLaw
+import MandelbrotArea.SurgeryDeformAnalytic
+import MandelbrotArea.SurgeryDeformWeight
+import MandelbrotArea.SurgeryDeformInput
+import MandelbrotArea.SurgeryDeformTrajectory
+import MandelbrotArea.SurgeryDeformCurve
+import MandelbrotArea.SurgeryDeformMotion
+import MandelbrotArea.SurgeryDeformQuartic
 import MandelbrotArea.SurgeryVariationApprox
 import MandelbrotArea.SurgeryVariationLocal
 import MandelbrotArea.SurgeryVariationUniform
@@ -2161,6 +2170,21 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.vary
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.origin_packet
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.origin_phase
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.origin_weight
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.phase_packet
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.analytic_packet
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.start
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.step_deriv
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.packet_weight
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.small_term
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.input
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.trajectory
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.curve
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.deformation
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.quartic
 #check Periods.Susceptibility.Phase.Blocks.KernelModulus.approx_bound
 #check Periods.Susceptibility.Phase.Blocks.KernelModulus.small_radius
 #check Periods.Susceptibility.Phase.Blocks.KernelModulus.quotient
@@ -9337,6 +9361,21 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.vary
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.origin_packet
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.origin_phase
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.origin_weight
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.phase_packet
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.analytic_packet
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.start
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.step_deriv
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.packet_weight
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.small_term
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.input
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.trajectory
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.curve
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.deformation
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.quartic
 #print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.approx_bound
 #print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.small_radius
 #print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.quotient
