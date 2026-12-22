@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,282 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,817 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,314 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,826 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6266,18 +6266,27 @@ These 36,282 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryEdgeCount](MandelbrotArea/SurgeryEdgeCount.lean) **`MandelbrotArea.Periods.Surgery.Edge.`** `count` `packet`
 * [SurgeryEdgeLocation](MandelbrotArea/SurgeryEdgeLocation.lean) **`MandelbrotArea.Periods.Surgery.Edge.`** `jacobian` `location` `next_center`
 * [SurgeryEdgeTangent](MandelbrotArea/SurgeryEdgeTangent.lean) **`MandelbrotArea.Periods.Surgery.Edge.`** `access` `off` `outside` `pos` `scales` `segment`
+* [SurgeryEnergyAngle](MandelbrotArea/SurgeryEnergyAngle.lean) **`MandelbrotArea.Periods.Surgery.TimeEnergy.`** `along_cont` `along_sum` `disk`
 * [SurgeryEnergyBand](MandelbrotArea/SurgeryEnergyBand.lean) **`MandelbrotArea.Periods.Surgery.Energy.`** `aligned_times` `band` `overhead.eq_1` `partition` `signed_equal` `split_sum` `surcharge.eq_1`
+* [SurgeryEnergyCoeffs](MandelbrotArea/SurgeryEnergyCoeffs.lean) **`MandelbrotArea.Periods.Surgery.TimeEnergy.`** `joint_iterated` `row.eq_1` `row_analytic` `row_one` `row_zero`
 * [SurgeryEnergyContact](MandelbrotArea/SurgeryEnergyContact.lean) **`MandelbrotArea.Periods.Surgery.Energy.`** `chart` `contact` `moment_contact`
 * [SurgeryEnergyCoordinates](MandelbrotArea/SurgeryEnergyCoordinates.lean) **`MandelbrotArea.Periods.Surgery.Energy.`** `bias.eq_1` `bias_nonneg` `compare` `coordinate.eq_1` `distance` `unit`
 * [SurgeryEnergyCost](MandelbrotArea/SurgeryEnergyCost.lean) **`MandelbrotArea.Periods.Surgery.Energy.`** `bias_bound` `bias_sum` `price_bound` `radial.eq_1`
+* [SurgeryEnergyDamped](MandelbrotArea/SurgeryEnergyDamped.lean) **`MandelbrotArea.Periods.Surgery.TimeEnergy.`** `damped` `measured`
+* [SurgeryEnergyEnvelope](MandelbrotArea/SurgeryEnergyEnvelope.lean) **`MandelbrotArea.Periods.Surgery.TimeEnergy.`** `first_two` `full.eq_1` `full_budget` `full_integrable` `full_le` `full_measured` `full_nonneg`
+* [SurgeryEnergyFirst](MandelbrotArea/SurgeryEnergyFirst.lean) **`MandelbrotArea.Periods.Surgery.TimeEnergy.`** `finite_attracting` `first_bound` `first_integrable` `first_square`
 * [SurgeryEnergyFull](MandelbrotArea/SurgeryEnergyFull.lean) **`MandelbrotArea.Periods.Surgery.Energy.`** `exterior` `full` `prefix_cost`
 * [SurgeryEnergyKernel](MandelbrotArea/SurgeryEnergyKernel.lean) **`MandelbrotArea.Periods.Surgery.Energy.`** `expansion` `factor` `inside` `kernel.eq_1`
+* [SurgeryEnergyMass](MandelbrotArea/SurgeryEnergyMass.lean) **`MandelbrotArea.Periods.Surgery.TimeEnergy.`** `angle_eq` `budget`
 * [SurgeryEnergyMode](MandelbrotArea/SurgeryEnergyMode.lean) **`MandelbrotArea.Periods.Surgery.Energy.`** `mode` `mode_chart` `mode_contact` `saving.eq_1`
 * [SurgeryEnergyMoments](MandelbrotArea/SurgeryEnergyMoments.lean) **`MandelbrotArea.Periods.Surgery.Energy.`** `expansion_sum` `moments` `single` `totalKernel.eq_1`
 * [SurgeryEnergyPair](MandelbrotArea/SurgeryEnergyPair.lean) **`MandelbrotArea.Periods.Surgery.Energy.`** `diagonal` `identity` `pair` `scaled`
+* [SurgeryEnergyPoint](MandelbrotArea/SurgeryEnergyPoint.lean) **`MandelbrotArea.Periods.Surgery.TimeEnergy.`** `disk_energy` `row_summable`
+* [SurgeryEnergyQuartic](MandelbrotArea/SurgeryEnergyQuartic.lean) **`MandelbrotArea.Periods.Surgery.TimeEnergy.`** `quartic_first` `response_bound` `response_eq` `response_integrable` `response_square`
 * [SurgeryEnergyRow](MandelbrotArea/SurgeryEnergyRow.lean) **`MandelbrotArea.Periods.Surgery.Energy.`** `price.eq_1` `response` `row.eq_1` `row_sum` `subset`
 * [SurgeryEnergySaving](MandelbrotArea/SurgeryEnergySaving.lean) **`MandelbrotArea.Periods.Surgery.Energy.`** `bill_bound` `costSum.eq_1` `obstruction` `saving_contact`
 * [SurgeryEnergySigned](MandelbrotArea/SurgeryEnergySigned.lean) **`MandelbrotArea.Periods.Surgery.Energy.`** `exp_pair` `pairLog.eq_1` `pair_le` `signed`
+* [SurgeryEnergyTotal](MandelbrotArea/SurgeryEnergyTotal.lean) **`MandelbrotArea.Periods.Surgery.TimeEnergy.`** `all_coefficients` `total`
 * [SurgeryEscapeLift](MandelbrotArea/SurgeryEscapeLift.lean) **`MandelbrotArea.Periods.Surgery.Slope.`** `dominated` `far_lift` `far_margin` `far_point` `far_value`
 * [SurgeryEstimate](MandelbrotArea/SurgeryEstimate.lean) **`MandelbrotArea.Periods.Surgery.`** `Cuts.cost.eq_1` `Estimate.add` `Estimate.constant` `Estimate.cost` `Estimate.disk` `Estimate.mono` `Estimate.mul` `Estimate.nonneg` `Estimate.patch` `Estimate.sum` `Estimate.upper` `History.integrate` `band_area` `band_finite` `band_small`
 * [SurgeryFiniteSheetBounds](MandelbrotArea/SurgeryFiniteSheetBounds.lean) **`MandelbrotArea.Periods.Surgery.FiniteSheet.`** `sign_bottom` `sign_top`

@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryEnergyAngle
+import MandelbrotArea.SurgeryEnergyMass
+import MandelbrotArea.SurgeryEnergyCoeffs
+import MandelbrotArea.SurgeryEnergyDamped
+import MandelbrotArea.SurgeryEnergyTotal
+import MandelbrotArea.SurgeryEnergyPoint
+import MandelbrotArea.SurgeryEnergyEnvelope
+import MandelbrotArea.SurgeryEnergyFirst
+import MandelbrotArea.SurgeryEnergyQuartic
 import MandelbrotArea.SurgeryAtlasBase
 import MandelbrotArea.SurgeryAtlasAnalytic
 import MandelbrotArea.SurgeryAtlasGradient
@@ -2184,6 +2193,36 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.TimeEnergy.disk
+#check Periods.Surgery.TimeEnergy.along_cont
+#check Periods.Surgery.TimeEnergy.along_sum
+#check Periods.Surgery.TimeEnergy.angle_eq
+#check Periods.Surgery.TimeEnergy.budget
+#check Periods.Surgery.TimeEnergy.joint_iterated
+#check Periods.Surgery.TimeEnergy.row_analytic
+#check Periods.Surgery.TimeEnergy.row_zero
+#check Periods.Surgery.TimeEnergy.row_one
+#check Periods.Surgery.TimeEnergy.measured
+#check Periods.Surgery.TimeEnergy.damped
+#check Periods.Surgery.TimeEnergy.total
+#check Periods.Surgery.TimeEnergy.all_coefficients
+#check Periods.Surgery.TimeEnergy.disk_energy
+#check Periods.Surgery.TimeEnergy.row_summable
+#check Periods.Surgery.TimeEnergy.full_nonneg
+#check Periods.Surgery.TimeEnergy.full_measured
+#check Periods.Surgery.TimeEnergy.full_budget
+#check Periods.Surgery.TimeEnergy.full_integrable
+#check Periods.Surgery.TimeEnergy.full_le
+#check Periods.Surgery.TimeEnergy.first_two
+#check Periods.Surgery.TimeEnergy.finite_attracting
+#check Periods.Surgery.TimeEnergy.first_square
+#check Periods.Surgery.TimeEnergy.first_integrable
+#check Periods.Surgery.TimeEnergy.first_bound
+#check Periods.Surgery.TimeEnergy.quartic_first
+#check Periods.Surgery.TimeEnergy.response_integrable
+#check Periods.Surgery.TimeEnergy.response_eq
+#check Periods.Surgery.TimeEnergy.response_square
+#check Periods.Surgery.TimeEnergy.response_bound
 #check Periods.Surgery.AtlasMotion.move_loc
 #check Periods.Surgery.AtlasMotion.start
 #check Periods.Surgery.AtlasMotion.label_of
@@ -9420,6 +9459,36 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.TimeEnergy.disk
+#print axioms Periods.Surgery.TimeEnergy.along_cont
+#print axioms Periods.Surgery.TimeEnergy.along_sum
+#print axioms Periods.Surgery.TimeEnergy.angle_eq
+#print axioms Periods.Surgery.TimeEnergy.budget
+#print axioms Periods.Surgery.TimeEnergy.joint_iterated
+#print axioms Periods.Surgery.TimeEnergy.row_analytic
+#print axioms Periods.Surgery.TimeEnergy.row_zero
+#print axioms Periods.Surgery.TimeEnergy.row_one
+#print axioms Periods.Surgery.TimeEnergy.measured
+#print axioms Periods.Surgery.TimeEnergy.damped
+#print axioms Periods.Surgery.TimeEnergy.total
+#print axioms Periods.Surgery.TimeEnergy.all_coefficients
+#print axioms Periods.Surgery.TimeEnergy.disk_energy
+#print axioms Periods.Surgery.TimeEnergy.row_summable
+#print axioms Periods.Surgery.TimeEnergy.full_nonneg
+#print axioms Periods.Surgery.TimeEnergy.full_measured
+#print axioms Periods.Surgery.TimeEnergy.full_budget
+#print axioms Periods.Surgery.TimeEnergy.full_integrable
+#print axioms Periods.Surgery.TimeEnergy.full_le
+#print axioms Periods.Surgery.TimeEnergy.first_two
+#print axioms Periods.Surgery.TimeEnergy.finite_attracting
+#print axioms Periods.Surgery.TimeEnergy.first_square
+#print axioms Periods.Surgery.TimeEnergy.first_integrable
+#print axioms Periods.Surgery.TimeEnergy.first_bound
+#print axioms Periods.Surgery.TimeEnergy.quartic_first
+#print axioms Periods.Surgery.TimeEnergy.response_integrable
+#print axioms Periods.Surgery.TimeEnergy.response_eq
+#print axioms Periods.Surgery.TimeEnergy.response_square
+#print axioms Periods.Surgery.TimeEnergy.response_bound
 #print axioms Periods.Surgery.AtlasMotion.move_loc
 #print axioms Periods.Surgery.AtlasMotion.start
 #print axioms Periods.Surgery.AtlasMotion.label_of

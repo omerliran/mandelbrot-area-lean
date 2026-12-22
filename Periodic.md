@@ -20,6 +20,35 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## Integrating the quartic response up to the boundary
+
+For every admissible atlas write
+$J(e,c)=\partial_c h_e(c)=\sum_{n\ge0} a_n(c)e^n$.
+Then $a_0=1$ and $a_1=(\partial_e h_e|_{e=0})'$ on $H$.
+The [entire sum](MandelbrotArea/SurgeryEnergyTotal.lean) satisfies
+$$
+ \sum_{n\ge0}\int_H |a_n(c)|^2\,dA(c)
+ =\int_H \sum_{n\ge0}|a_n(c)|^2\,dA(c)\le16\pi.
+$$
+Indeed, average the area bound over time circles of radius $R<1$.
+[Joint continuity](MandelbrotArea/SurgeryEnergyAngle.lean) permits
+Tonelli on the product of the restricted measures. [Parseval](MandelbrotArea/SurgeryEnergyDamped.lean)
+bounds each finite selection of terms with weights $R^{2n}$.
+Take $R\uparrow1$ first for a finite selection. The resulting
+[envelope](MandelbrotArea/SurgeryEnergyEnvelope.lean) is integrable,
+and [pointwise finite](MandelbrotArea/SurgeryEnergyPoint.lean) everywhere
+on $H$ by Cauchy's estimate in the spatial variable.
+
+For the quartic atlas this proves, [unconditionally](MandelbrotArea/SurgeryEnergyQuartic.lean),
+$$
+ W'\in L^1(H)\cap L^2(H),\qquad
+ \int_H |W'(c)|^2\,dA(c)\le131072^2(16\pi-|H|).
+$$
+An integral over the full union of attracting components is thus well
+defined. This argument does not evaluate the integral, establish
+integrability of the sum of absolute derivatives in the orbit expansion,
+or assert that $H$ has full measure in $M$.
+
 ## One quartic motion for every period
 
 Let $H$ be the union of the attracting components. There is a single
