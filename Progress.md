@@ -36,6 +36,8 @@ two independent ways to recover the exact sum.
 
 [A root test at the observation point](Surgery.md#a-root-test-at-the-observation-point). A single scaled logarithmic derivative or higher Taylor coefficient can certify the nearby root using the one-return disk integral. The two-return coverage criterion then needs only data based at the parameter under study.
 
+[Exact quadrature for the first two periods](Periodic.md#exact-quadrature-for-the-first-two-periods). All integrable holomorphic moments of the main cardioid and period-two disk reduce to three evaluations. Their combined signed area derivative in real quartic time is $-3\pi/8$.
+
 [Symmetry and the first two response functions](Periodic.md#symmetry-and-the-first-two-response-functions). The signed response on the entire attracting locus is real. On the main cardioid and the period-two disk both the response and its derivative have explicit polynomial formulas in multiplier coordinates.
 
 [Area variation to every order](Periodic.md#area-variation-to-every-order). The moving areas of countably many disjoint pieces admit a common error bound after any truncation. The first derivative in physical quartic time is the signed integral of the response derivative.

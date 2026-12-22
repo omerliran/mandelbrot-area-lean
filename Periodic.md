@@ -20,6 +20,38 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## Exact quadrature for the first two periods
+
+Let $H_1=P(\mathbb D)$ with $P(u)=u/2-u^2/4$ and let
+$H_2=B(-1,1/4)$. For every integrable holomorphic function on
+$H_1\cup H_2$, the [quadrature rule](MandelbrotArea/SurgeryMomentsCore.lean) is
+$$
+ \int_{H_1\cup H_2} f(c)\,dA(c)
+   =\frac{3\pi}8 f(0)-\frac{\pi}{16}f'(0)+\frac{\pi}{16}f(-1).
+$$
+The first two terms come from the cardioid. For the
+[proof](MandelbrotArea/SurgeryMomentsRule.lean), put
+$g(u)=(1-u) f(P(u))/4$. The pullback integrand is
+$g(u)(1-\bar u)$. Its [mean on the circle](MandelbrotArea/SurgeryMomentsWeight.lean)
+of radius $r<1$ is $g(0)-r^2g'(0)$. Integrate on smaller disks and
+[exhaust the open disk](MandelbrotArea/SurgeryMomentsPass.lean).
+Only the product needs to be integrable. The last term follows from
+the [disk formula](MandelbrotArea/SurgeryMomentsBall.lean).
+
+In particular the [first moment](MandelbrotArea/SurgeryMomentsIdentity.lean)
+is $-\pi/8$, and the moment of order $n\ge2$ is $(-1)^n\pi/16$.
+For $f=W'$, [both jets vanish](MandelbrotArea/SurgeryMomentsJet.lean)
+at zero and $f(-1)=-3$. Thus
+$$
+ \int_{H_1} W'\,dA=0,\qquad
+ \int_{H_2} W'\,dA=-3\pi/16,\qquad
+ J_H=-3\pi/16+\int_{H\setminus(H_1\cup H_2)} W'\,dA .
+$$
+The [area derivative](MandelbrotArea/SurgeryMomentsVariation.lean)
+of the moving first two components along real quartic time is
+$-3\pi/8$. This leaves the higher periods and the original
+area problem unresolved.
+
 ## Symmetry and the first two response functions
 
 [Reflection of the orbit recurrence](MandelbrotArea/SurgeryAreaRealMirror.lean)

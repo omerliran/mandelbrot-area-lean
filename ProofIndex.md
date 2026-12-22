@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,365 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,841 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,403 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,854 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6640,6 +6640,19 @@ These 36,365 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryModulusSolve](MandelbrotArea/SurgeryModulusSolve.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `equation` `full` `stationary`
 * [SurgeryModulusStep](MandelbrotArea/SurgeryModulusStep.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `center` `next_field` `recurrence`
 * [SurgeryModulusVector](MandelbrotArea/SurgeryModulusVector.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `difference.eq_1` `modulus` `summable_diff` `summable_vec` `vector.eq_1` `zero_vec`
+* [SurgeryMomentsAffine](MandelbrotArea/SurgeryMomentsAffine.lean) **`MandelbrotArea.Periods.Surgery.AreaMoments.`** `affine.eq_1` `affine_deriv` `affine_image` `affine_inj`
+* [SurgeryMomentsAngle](MandelbrotArea/SurgeryMomentsAngle.lean) **`MandelbrotArea.Periods.Surgery.AreaMoments.`** `average` `first_fourier` `mean_conj`
+* [SurgeryMomentsBall](MandelbrotArea/SurgeryMomentsBall.lean) **`MandelbrotArea.Periods.Surgery.AreaMoments.`** `ball_quadrature`
+* [SurgeryMomentsChange](MandelbrotArea/SurgeryMomentsChange.lean) **`MandelbrotArea.Periods.Surgery.AreaMoments.`** `integral_pull` `jacobian` `pairing.eq_1` `parameter_has` `pull.eq_1` `pull_analytic` `pull_integrable`
+* [SurgeryMomentsCore](MandelbrotArea/SurgeryMomentsCore.lean) **`MandelbrotArea.Periods.Surgery.AreaMoments.`** `bulb_quadrature` `bulb_response` `core_in` `core_quadrature` `core_response`
+* [SurgeryMomentsDisk](MandelbrotArea/SurgeryMomentsDisk.lean) **`MandelbrotArea.Periods.Surgery.AreaMoments.`** `disk_exhaust`
+* [SurgeryMomentsIdentity](MandelbrotArea/SurgeryMomentsIdentity.lean) **`MandelbrotArea.Periods.Surgery.AreaMoments.`** `attracting_bound` `first_moment` `first_real` `higher_moment` `id_integrable`
+* [SurgeryMomentsInner](MandelbrotArea/SurgeryMomentsInner.lean) **`MandelbrotArea.Periods.Surgery.AreaMoments.`** `pairing_small`
+* [SurgeryMomentsJet](MandelbrotArea/SurgeryMomentsJet.lean) **`MandelbrotArea.Periods.Surgery.AreaMoments.`** `cardioid_response` `jet` `response_an`
+* [SurgeryMomentsPass](MandelbrotArea/SurgeryMomentsPass.lean) **`MandelbrotArea.Periods.Surgery.AreaMoments.`** `pairing_disk`
+* [SurgeryMomentsRule](MandelbrotArea/SurgeryMomentsRule.lean) **`MandelbrotArea.Periods.Surgery.AreaMoments.`** `cardioid_quadrature` `pull_data`
+* [SurgeryMomentsVariation](MandelbrotArea/SurgeryMomentsVariation.lean) **`MandelbrotArea.Periods.Surgery.AreaMoments.`** `core_derivative` `moment_remaining`
+* [SurgeryMomentsWeight](MandelbrotArea/SurgeryMomentsWeight.lean) **`MandelbrotArea.Periods.Surgery.AreaMoments.`** `inner_eq` `pairing_cont` `pairing_mean`
 * [SurgeryMotion](MandelbrotArea/SurgeryMotion.lean) **`MandelbrotArea.Periods.Surgery.Perturb.`** `analytic` `end_at` `initial` `joint` `moved.eq_1` `moved_base` `moved_step` `source_formula` `tube`
 * [SurgeryMovedInjective](MandelbrotArea/SurgeryMovedInjective.lean) **`MandelbrotArea.Periods.Surgery.Perturb.`** `injective` `paired` `separated`
 * [SurgeryMovingProductControl](MandelbrotArea/SurgeryMovingProductControl.lean) **`MandelbrotArea.Periods.Surgery.MovingProduct.`** `control` `weight_eq` `weight_pos`

@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryMomentsAngle
+import MandelbrotArea.SurgeryMomentsWeight
+import MandelbrotArea.SurgeryMomentsInner
+import MandelbrotArea.SurgeryMomentsChange
+import MandelbrotArea.SurgeryMomentsPass
+import MandelbrotArea.SurgeryMomentsRule
+import MandelbrotArea.SurgeryMomentsDisk
+import MandelbrotArea.SurgeryMomentsAffine
+import MandelbrotArea.SurgeryMomentsBall
+import MandelbrotArea.SurgeryMomentsJet
+import MandelbrotArea.SurgeryMomentsCore
+import MandelbrotArea.SurgeryMomentsIdentity
+import MandelbrotArea.SurgeryMomentsVariation
 import MandelbrotArea.SurgeryAreaRealMirror
 import MandelbrotArea.SurgeryAreaRealIntegral
 import MandelbrotArea.SurgeryAreaRealDirection
@@ -2208,6 +2221,41 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.AreaMoments.average
+#check Periods.Surgery.AreaMoments.mean_conj
+#check Periods.Surgery.AreaMoments.first_fourier
+#check Periods.Surgery.AreaMoments.pairing_cont
+#check Periods.Surgery.AreaMoments.pairing_mean
+#check Periods.Surgery.AreaMoments.inner_eq
+#check Periods.Surgery.AreaMoments.pairing_small
+#check Periods.Surgery.AreaMoments.pull_analytic
+#check Periods.Surgery.AreaMoments.jacobian
+#check Periods.Surgery.AreaMoments.parameter_has
+#check Periods.Surgery.AreaMoments.integral_pull
+#check Periods.Surgery.AreaMoments.pull_integrable
+#check Periods.Surgery.AreaMoments.pairing_disk
+#check Periods.Surgery.AreaMoments.pull_data
+#check Periods.Surgery.AreaMoments.cardioid_quadrature
+#check Periods.Surgery.AreaMoments.disk_exhaust
+#check Periods.Surgery.AreaMoments.affine_image
+#check Periods.Surgery.AreaMoments.affine_inj
+#check Periods.Surgery.AreaMoments.affine_deriv
+#check Periods.Surgery.AreaMoments.ball_quadrature
+#check Periods.Surgery.AreaMoments.response_an
+#check Periods.Surgery.AreaMoments.jet
+#check Periods.Surgery.AreaMoments.cardioid_response
+#check Periods.Surgery.AreaMoments.bulb_quadrature
+#check Periods.Surgery.AreaMoments.core_in
+#check Periods.Surgery.AreaMoments.core_quadrature
+#check Periods.Surgery.AreaMoments.bulb_response
+#check Periods.Surgery.AreaMoments.core_response
+#check Periods.Surgery.AreaMoments.attracting_bound
+#check Periods.Surgery.AreaMoments.id_integrable
+#check Periods.Surgery.AreaMoments.first_moment
+#check Periods.Surgery.AreaMoments.higher_moment
+#check Periods.Surgery.AreaMoments.first_real
+#check Periods.Surgery.AreaMoments.core_derivative
+#check Periods.Surgery.AreaMoments.moment_remaining
 #check Periods.Surgery.AreaReal.critical_conj
 #check Periods.Surgery.AreaReal.row_conj
 #check Periods.Surgery.AreaReal.velocity_conj
@@ -9520,6 +9568,41 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.AreaMoments.average
+#print axioms Periods.Surgery.AreaMoments.mean_conj
+#print axioms Periods.Surgery.AreaMoments.first_fourier
+#print axioms Periods.Surgery.AreaMoments.pairing_cont
+#print axioms Periods.Surgery.AreaMoments.pairing_mean
+#print axioms Periods.Surgery.AreaMoments.inner_eq
+#print axioms Periods.Surgery.AreaMoments.pairing_small
+#print axioms Periods.Surgery.AreaMoments.pull_analytic
+#print axioms Periods.Surgery.AreaMoments.jacobian
+#print axioms Periods.Surgery.AreaMoments.parameter_has
+#print axioms Periods.Surgery.AreaMoments.integral_pull
+#print axioms Periods.Surgery.AreaMoments.pull_integrable
+#print axioms Periods.Surgery.AreaMoments.pairing_disk
+#print axioms Periods.Surgery.AreaMoments.pull_data
+#print axioms Periods.Surgery.AreaMoments.cardioid_quadrature
+#print axioms Periods.Surgery.AreaMoments.disk_exhaust
+#print axioms Periods.Surgery.AreaMoments.affine_image
+#print axioms Periods.Surgery.AreaMoments.affine_inj
+#print axioms Periods.Surgery.AreaMoments.affine_deriv
+#print axioms Periods.Surgery.AreaMoments.ball_quadrature
+#print axioms Periods.Surgery.AreaMoments.response_an
+#print axioms Periods.Surgery.AreaMoments.jet
+#print axioms Periods.Surgery.AreaMoments.cardioid_response
+#print axioms Periods.Surgery.AreaMoments.bulb_quadrature
+#print axioms Periods.Surgery.AreaMoments.core_in
+#print axioms Periods.Surgery.AreaMoments.core_quadrature
+#print axioms Periods.Surgery.AreaMoments.bulb_response
+#print axioms Periods.Surgery.AreaMoments.core_response
+#print axioms Periods.Surgery.AreaMoments.attracting_bound
+#print axioms Periods.Surgery.AreaMoments.id_integrable
+#print axioms Periods.Surgery.AreaMoments.first_moment
+#print axioms Periods.Surgery.AreaMoments.higher_moment
+#print axioms Periods.Surgery.AreaMoments.first_real
+#print axioms Periods.Surgery.AreaMoments.core_derivative
+#print axioms Periods.Surgery.AreaMoments.moment_remaining
 #print axioms Periods.Surgery.AreaReal.critical_conj
 #print axioms Periods.Surgery.AreaReal.row_conj
 #print axioms Periods.Surgery.AreaReal.velocity_conj
