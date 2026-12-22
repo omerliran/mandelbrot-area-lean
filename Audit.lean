@@ -23,6 +23,7 @@ import MandelbrotArea.HankelEndpoint
 import MandelbrotArea.HeightAreas
 import MandelbrotArea.InfiniteReturnsNullCriteria
 import MandelbrotArea.InfiniteSatellites
+import MandelbrotArea.InverseBranchNull
 import MandelbrotArea.LauricellaRadial
 import MandelbrotArea.LocalCubicAbundance
 import MandelbrotArea.LocalCubicLapTwice
@@ -148,5 +149,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 8084 do throwError "Expected 8084 project modules, checked {found}"
+  unless found == 8085 do throwError "Expected 8085 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"
