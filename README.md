@@ -10,6 +10,8 @@ The [swarm proof directory](swarm/README.md) contains the checker version, twelv
 
 [Pointwise coverage from shrinking copies](Distortion.md#pointwise-coverage-from-shrinking-copies). Lean proves coverage and infinitely many bounded component scores under weaker forward distortion and marking assumptions. Existence of these copies at every infinite return is open.
 
+[Near-opposite orbit points and derivative growth](Surgery.md#near-opposite-orbit-points-and-derivative-growth). A power bound on how closely two orbit points approach negatives of one another implies uniform subexponential derivative growth on the closed postcritical set. This gives coverage under the rapid drop hypothesis.
+
 [A geometric outer expansion for the area](AtOne.md#a-geometric-outer-expansion-for-the-area). The new multiplier splits the endpoint into nonnegative terms. Each takes at least 2/π of what remains. Each individual term still needs infinitely many Taylor degrees.
 
 [A strict contraction from the moment series](AtOne.md#a-strict-contraction-from-the-moment-series). The reciprocal is well-defined throughout the disk. Its nonconstant part contracts every finite coefficient norm, and an exact normalized sum survives the infinite limit.

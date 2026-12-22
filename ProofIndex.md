@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,027 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,036 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,070 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,053 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1502,6 +1502,23 @@ These 37,027 theorem names come from the Lean environment used by [Audit.lean](A
 * [OrbitEnclosure](MandelbrotArea/OrbitEnclosure.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `FirstHit.complement` `near_encounter` `pull_size` `return_offset`
 * [OrbitEncounter](MandelbrotArea/OrbitEncounter.lean) **`MandelbrotArea.Periods.Renorm.Visits.FirstHit.`** `encounter` `pull_stops`
 * [OrbitFactors](MandelbrotArea/OrbitFactors.lean) **`MandelbrotArea.Periods.Susceptibility.`** `Vanishes.difference` `along` `segment`
+* [OrbitFoldBackward](MandelbrotArea/OrbitFoldBackward.lean) **`MandelbrotArea.Periods.OrbitFold.Control.`** `backward`
+* [OrbitFoldBlock](MandelbrotArea/OrbitFoldBlock.lean) **`MandelbrotArea.Periods.OrbitFold.`** `bound` `first`
+* [OrbitFoldClosed](MandelbrotArea/OrbitFoldClosed.lean) **`MandelbrotArea.Periods.OrbitFold.`** `on_closure`
+* [OrbitFoldColor](MandelbrotArea/OrbitFoldColor.lean) **`MandelbrotArea.Periods.OrbitFold.`** `collide` `coloring`
+* [OrbitFoldControl](MandelbrotArea/OrbitFoldControl.lean) **`MandelbrotArea.Periods.OrbitFold.Control.`** `base` `coeff` `delta` `loss` `radius` `returns` `room` `shorten` `slack` `small` `upper`
+* [OrbitFoldCoverage](MandelbrotArea/OrbitFoldCoverage.lean) **`MandelbrotArea.Periods.OrbitFold.`** `Ceiling.from_zero` `collisions` `coverage`
+* [OrbitFoldForced](MandelbrotArea/OrbitFoldForced.lean) **`MandelbrotArea.Periods.OrbitFold.Control.`** `forced`
+* [OrbitFoldGap](MandelbrotArea/OrbitFoldGap.lean) **`MandelbrotArea.Periods.OrbitFold.`** `gap` `shift` `start_mem`
+* [OrbitFoldImprove](MandelbrotArea/OrbitFoldImprove.lean) **`MandelbrotArea.Periods.OrbitFold.`** `Separated.tail` `Tail.uniform` `improve`
+* [OrbitFoldIterate](MandelbrotArea/OrbitFoldIterate.lean) **`MandelbrotArea.Periods.OrbitFold.`** `ceilings` `small_power`
+* [OrbitFoldLate](MandelbrotArea/OrbitFoldLate.lean) **`MandelbrotArea.Periods.OrbitFold.`** `late` `too_many`
+* [OrbitFoldMature](MandelbrotArea/OrbitFoldMature.lean) **`MandelbrotArea.Periods.OrbitFold.Control.`** `mature`
+* [OrbitFoldOne](MandelbrotArea/OrbitFoldOne.lean) **`MandelbrotArea.Periods.OrbitFold.`** `retain` `step_eq`
+* [OrbitFoldRadius](MandelbrotArea/OrbitFoldRadius.lean) **`MandelbrotArea.Periods.OrbitFold.Control.`** `recover`
+* [OrbitFoldRecord](MandelbrotArea/OrbitFoldRecord.lean) **`MandelbrotArea.Periods.OrbitFold.`** `record_le` `records.eq_1`
+* [OrbitFoldSegment](MandelbrotArea/OrbitFoldSegment.lean) **`MandelbrotArea.Periods.OrbitFold.`** `change` `initial` `next` `score.eq_1`
+* [OrbitFoldSuffix](MandelbrotArea/OrbitFoldSuffix.lean) **`MandelbrotArea.Periods.OrbitFold.`** `floor` `suffix`
 * [OrbitInverse](MandelbrotArea/OrbitInverse.lean) **`MandelbrotArea.Periods.Renorm.Contraction.Carve.Clearance.`** `Flight.inverse` `Flight.inverse_trace` `Flight.separates` `inverse_on_trace`
 * [OrbitLimits](MandelbrotArea/OrbitLimits.lean) **`MandelbrotArea.Periods.Renorm.Envelope.`** `bridge` `distinct_interior` `in_towers` `limit_boundary` `separated_hits`
 * [OrbitMarks](MandelbrotArea/OrbitMarks.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Marked.Based.`** `base` `compare` `compare_small` `diff` `hol` `off` `param_size` `parameter` `pos` `pull` `sep` `width`

@@ -12,6 +12,23 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.OrbitFoldRecord
+import MandelbrotArea.OrbitFoldBlock
+import MandelbrotArea.OrbitFoldSegment
+import MandelbrotArea.OrbitFoldSuffix
+import MandelbrotArea.OrbitFoldOne
+import MandelbrotArea.OrbitFoldControl
+import MandelbrotArea.OrbitFoldRadius
+import MandelbrotArea.OrbitFoldBackward
+import MandelbrotArea.OrbitFoldGap
+import MandelbrotArea.OrbitFoldMature
+import MandelbrotArea.OrbitFoldColor
+import MandelbrotArea.OrbitFoldLate
+import MandelbrotArea.OrbitFoldForced
+import MandelbrotArea.OrbitFoldImprove
+import MandelbrotArea.OrbitFoldIterate
+import MandelbrotArea.OrbitFoldCoverage
+import MandelbrotArea.OrbitFoldClosed
 import MandelbrotArea.FaberProjectWeights
 import MandelbrotArea.FaberProjectTail
 import MandelbrotArea.FaberProjectGradient
@@ -2403,6 +2420,38 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.OrbitFold.record_le
+#check Periods.OrbitFold.first
+#check Periods.OrbitFold.bound
+#check Periods.OrbitFold.next
+#check Periods.OrbitFold.initial
+#check Periods.OrbitFold.change
+#check Periods.OrbitFold.suffix
+#check Periods.OrbitFold.floor
+#check Periods.OrbitFold.step_eq
+#check Periods.OrbitFold.retain
+#check Periods.OrbitFold.Control.base
+#check Periods.OrbitFold.Control.shorten
+#check Periods.OrbitFold.Control.recover
+#check Periods.OrbitFold.Control.backward
+#check Periods.OrbitFold.start_mem
+#check Periods.OrbitFold.shift
+#check Periods.OrbitFold.gap
+#check Periods.OrbitFold.Control.mature
+#check Periods.OrbitFold.coloring
+#check Periods.OrbitFold.collide
+#check Periods.OrbitFold.too_many
+#check Periods.OrbitFold.late
+#check Periods.OrbitFold.Control.forced
+#check Periods.OrbitFold.Separated.tail
+#check Periods.OrbitFold.Tail.uniform
+#check Periods.OrbitFold.improve
+#check Periods.OrbitFold.small_power
+#check Periods.OrbitFold.ceilings
+#check Periods.OrbitFold.Ceiling.from_zero
+#check Periods.OrbitFold.coverage
+#check Periods.OrbitFold.collisions
+#check Periods.OrbitFold.on_closure
 #check Faber.BergmanProjection.weight_pos
 #check Faber.BergmanProjection.diff_sum
 #check Faber.BergmanProjection.shifted
@@ -10268,6 +10317,38 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.OrbitFold.record_le
+#print axioms Periods.OrbitFold.first
+#print axioms Periods.OrbitFold.bound
+#print axioms Periods.OrbitFold.next
+#print axioms Periods.OrbitFold.initial
+#print axioms Periods.OrbitFold.change
+#print axioms Periods.OrbitFold.suffix
+#print axioms Periods.OrbitFold.floor
+#print axioms Periods.OrbitFold.step_eq
+#print axioms Periods.OrbitFold.retain
+#print axioms Periods.OrbitFold.Control.base
+#print axioms Periods.OrbitFold.Control.shorten
+#print axioms Periods.OrbitFold.Control.recover
+#print axioms Periods.OrbitFold.Control.backward
+#print axioms Periods.OrbitFold.start_mem
+#print axioms Periods.OrbitFold.shift
+#print axioms Periods.OrbitFold.gap
+#print axioms Periods.OrbitFold.Control.mature
+#print axioms Periods.OrbitFold.coloring
+#print axioms Periods.OrbitFold.collide
+#print axioms Periods.OrbitFold.too_many
+#print axioms Periods.OrbitFold.late
+#print axioms Periods.OrbitFold.Control.forced
+#print axioms Periods.OrbitFold.Separated.tail
+#print axioms Periods.OrbitFold.Tail.uniform
+#print axioms Periods.OrbitFold.improve
+#print axioms Periods.OrbitFold.small_power
+#print axioms Periods.OrbitFold.ceilings
+#print axioms Periods.OrbitFold.Ceiling.from_zero
+#print axioms Periods.OrbitFold.coverage
+#print axioms Periods.OrbitFold.collisions
+#print axioms Periods.OrbitFold.on_closure
 #print axioms Faber.BergmanProjection.weight_pos
 #print axioms Faber.BergmanProjection.diff_sum
 #print axioms Faber.BergmanProjection.shifted

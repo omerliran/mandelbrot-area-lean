@@ -5,6 +5,64 @@ namespace is `MandelbrotArea.Periods.Surgery`. The symbols $R$ and $r$
 are the dynamical pullback scale and the fixed source radius in the
 [parameter chart criterion](MandelbrotArea/DistortionData.lean), respectively.
 
+## Near-opposite orbit points and derivative growth
+
+Write $P_i=f_c^i(c)$, $D_i=(f_c^i)'(c)$ and $K$ for the closure of the orbit
+of 0. Suppose $c$ is infinitely renormalizable in the sense of **InfiniteReturns**.
+Consider the following [condition on pairs](MandelbrotArea/OrbitFoldImprove.lean).
+There are $k\in\mathbb N$ and $\delta>0$ such that for each fixed $\ell>0$,
+eventually in $i$,
+
+$$
+ |P_i+P_{i+\ell}|\ \ge\ \delta |P_i|^k .
+$$
+
+The starting index may depend on $\ell$. Lean proves that this condition implies
+[uniform subexponential growth](MandelbrotArea/OrbitFoldClosed.lean) on $K$,
+
+$$
+ \forall L>1\ \exists B\ge1\ \forall x\in K,\ m\ge0,\quad
+ |(f_c^m)'(x)|\le B L^m.
+$$
+
+Here is how the proof improves a bound $B(au)^m$ to one with base $av$.
+Take $1<v<u$ with $v u^{k+1}\le a$. Start at any offset $i$ and mark the
+weak running maxima of $|D_{i+n}|/a^n$. At a mark, all suffixes have
+derivative at least $a$ to the power of their length. In particular the
+point $m+1$ steps earlier has [modulus at least](MandelbrotArea/OrbitFoldSuffix.lean)
+$1/(2Bu^m)$. Fix $R>0$ with
+
+$$
+ vR\le (v-1)\delta (2B)^{-k-1}.
+$$
+
+Compare this orbit with its translate by $\ell$. If the points at a mark
+are within $R$, then $m$ steps earlier the distance is at most
+$R/u^{(k+1)m}$ for as long as the pair condition applies. Indeed the exact
+one-step distance factor is $|x+y|$. The bound on the distance one step
+later and the lower bound on $|x|$ give
+$v|x-y|\le(v-1)|x|$, hence $2|x|\le v|x+y|$. Multiplying these comparisons
+[backwards](MandelbrotArea/OrbitFoldBackward.lean) costs at most $v^m$,
+which the suffix growth absorbs.
+
+Cover $K$ by $M$ balls of radius $R/2$, then take $p$ with $4^M\le v^p$.
+For $1\le\ell\le p$ the return distance on $K$ has a [positive minimum](MandelbrotArea/OrbitFoldGap.lean)
+since $K$ contains no periodic points. Thus after a finite initial interval,
+two marks in one block of length $p$ cannot occupy the same ball.
+Only a [fixed number of preceding steps](MandelbrotArea/OrbitFoldMature.lean)
+need to be checked. The running maximum can grow by at most 4 at each
+mark, giving the [improved bound](MandelbrotArea/OrbitFoldLate.lean).
+[Iteration](MandelbrotArea/OrbitFoldIterate.lean) from base 4 gives every
+base $L>1$.
+
+The [coverage consequence](MandelbrotArea/OrbitFoldCoverage.lean) assumes
+infinitely many shielded returns $j$ at which the nearest-center distance
+drops by a fixed factor by some time $n$ with $L^{n-j}|P_j|$ bounded.
+Under this assumption, failure of coverage forces, for **every** $k,\delta$,
+some fixed positive lag with infinitely many violations of the pair
+condition. The proof leaves open both the exclusion of such pairs and
+the case without these drops.
+
 ## A square root rate for parameter disks
 
 For almost every $c\in M$, for **every** $\varepsilon>0$ and all sufficiently
