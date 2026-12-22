@@ -10,6 +10,8 @@ The [swarm proof directory](swarm/README.md) contains the checker version, twelv
 
 [Pointwise coverage from shrinking copies](Distortion.md#pointwise-coverage-from-shrinking-copies). Lean proves coverage and infinitely many bounded component scores under weaker forward distortion and marking assumptions. Existence of these copies at every infinite return is open.
 
+[The square root at the endpoint](AtOne.md#the-square-root-at-the-endpoint). Evaluating the finite layer polynomials at one gives the reciprocal dynamical product. An explicit correction recovers the exterior derivative through any prescribed degree.
+
 [Central returns and the inverse map](Surgery.md#central-returns-and-the-inverse-map). The power bound on pairs is equivalent to a Hölder inverse on the closed orbit. Failure of subexponential growth forces arbitrarily large losses in separation compared with the preceding central radius.
 
 [Near-opposite orbit points and derivative growth](Surgery.md#near-opposite-orbit-points-and-derivative-growth). A power bound on how closely two orbit points approach negatives of one another implies uniform subexponential derivative growth on the closed postcritical set. This gives coverage under the rapid drop hypothesis.

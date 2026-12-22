@@ -5,6 +5,38 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## The square root at the endpoint
+
+Use $C=z\Psi$, $A_n=z^{2^n}P_n(C/z)$ and $h_n=2^{n+1}-1$.
+For the [finite polynomials](#a-finite-calculation-at-each-positive-taylor-degree)
+$R_i$ with $R_0=1$, define formal series
+$$
+ E(z)=\sum_{i\ge0}R_i(1)z^i,\qquad
+ D_n(z)=\sum_{j\ge0}(1-2j)B_j(z)z^{j h_n}.
+$$
+The [product identity](MandelbrotArea/FaberEdgeCorner.lean) is
+$$
+ E^2=D_0,\qquad
+ E^2\prod_{j<n} A_j=D_n=1+\tfrac12 z^{h_n}+O(z^{h_n+1}).
+$$
+Indeed in the layer square identity the factor $1-j$ kills the
+linear term. The surviving even terms give
+[$A_n D_n=D_{n+1}$](MandelbrotArea/FaberEdgeProduct.lean).
+[Summation by parts](MandelbrotArea/FaberEdgeValue.lean) evaluates
+the square of the polynomial series at one coefficient by coefficient.
+
+Write $V=C-zC'$. The normalized derivatives
+$U_n=A_n-2^{-n}zA_n'$ satisfy $U_0=V$ and
+$U_{n+1}=A_n U_n+2^{-n-1} z^{h_n}V$.
+Thus [Lean proves](MandelbrotArea/FaberEdgeVelocity.lean)
+$$
+ V\left(E^{-2}+\sum_{j<n}\frac{z^{h_j}}{2^{j+1} D_{j+1}}\right)
+ \equiv 1\pmod {z^{h_n}} .
+$$
+These are formal identities. The evaluation at one takes place on
+finite polynomials. Although $[z^{m+1}]V=-m b_m$, the identity does
+not evaluate the full weighted square sum $F(1)=\sum m|b_m|^2$.
+
 ## A geometric outer expansion for the area
 
 Use the [reciprocal contraction](#a-strict-contraction-from-the-moment-series)

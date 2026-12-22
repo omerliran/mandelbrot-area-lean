@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,094 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,068 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,140 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,081 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -675,6 +675,19 @@ These 37,094 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberDynamicalSeries](MandelbrotArea/FaberDynamicalSeries.lean) **`MandelbrotArea.Faber.Dynamical.`** `coefficients` `even` `odd` `uniqueness`
 * [FaberDynamicalSet](MandelbrotArea/FaberDynamicalSet.lean) **`MandelbrotArea.Faber.Dynamical.`** `area.eq_1` `at_one` `height.eq_1` `insideSet_eq` `julia_series`
 * [FaberDynamicalSub](MandelbrotArea/FaberDynamicalSub.lean) **`MandelbrotArea.Faber.Dynamical.`** `compose_square`
+* [FaberEdgeCorner](MandelbrotArea/FaberEdgeCorner.lean) **`MandelbrotArea.Faber.Edge.`** `corner.eq_1` `corner_zero` `product` `square`
+* [FaberEdgeEuler](MandelbrotArea/FaberEdgeEuler.lean) **`MandelbrotArea.Faber.Edge.`** `monomial` `orbitEuler.eq_1` `orbitEuler_step` `orbitEuler_zero` `shift_degree`
+* [FaberEdgeFirst](MandelbrotArea/FaberEdgeFirst.lean) **`MandelbrotArea.Faber.Edge.`** `first_omitted`
+* [FaberEdgeInvert](MandelbrotArea/FaberEdgeInvert.lean) **`MandelbrotArea.Faber.Edge.`** `coefficient_one` `inverse_product` `steps`
+* [FaberEdgePair](MandelbrotArea/FaberEdgePair.lean) **`MandelbrotArea.Faber.Edge.`** `advance` `joined`
+* [FaberEdgeProduct](MandelbrotArea/FaberEdgeProduct.lean) **`MandelbrotArea.Faber.Edge.`** `high_product` `paired_cut` `step`
+* [FaberEdgeResponse](MandelbrotArea/FaberEdgeResponse.lean) **`MandelbrotArea.Faber.Edge.`** `response.eq_1` `response_initial` `response_step` `response_zero`
+* [FaberEdgeSum](MandelbrotArea/FaberEdgeSum.lean) **`MandelbrotArea.Faber.Edge.`** `by_parts` `moment.eq_1` `single`
+* [FaberEdgeTail](MandelbrotArea/FaberEdgeTail.lean) **`MandelbrotArea.Faber.Edge.`** `big` `cut` `cut_plain` `enough` `flow.eq_1` `flow_one` `partialFlux.eq_1`
+* [FaberEdgeUnroll](MandelbrotArea/FaberEdgeUnroll.lean) **`MandelbrotArea.Faber.Edge.`** `atOne.eq_1` `at_one_mul` `beyond` `enough_poly`
+* [FaberEdgeValue](MandelbrotArea/FaberEdgeValue.lean) **`MandelbrotArea.Faber.Edge.`** `at_one_square` `moment_right` `value`
+* [FaberEdgeVelocity](MandelbrotArea/FaberEdgeVelocity.lean) **`MandelbrotArea.Faber.Edge.`** `corrected.eq_1` `corrected_exact` `velocity`
+* [FaberEdgeWeight](MandelbrotArea/FaberEdgeWeight.lean) **`MandelbrotArea.Faber.Edge.`** `pair.eq_1` `swap` `symmetric` `weighted.eq_1`
 * [FaberExchangeActual](MandelbrotArea/FaberExchangeActual.lean) **`MandelbrotArea.Faber.Exchange.`** `coordinates` `normalized_eq` `plain_eq` `raw`
 * [FaberExchangeEntry](MandelbrotArea/FaberExchangeEntry.lean) **`MandelbrotArea.Faber.Exchange.`** `entry` `matrix` `table.eq_1`
 * [FaberExchangeEven](MandelbrotArea/FaberExchangeEven.lean) **`MandelbrotArea.Faber.Exchange.`** `evens` `split`

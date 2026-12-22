@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberEdgeWeight
+import MandelbrotArea.FaberEdgePair
+import MandelbrotArea.FaberEdgeTail
+import MandelbrotArea.FaberEdgeProduct
+import MandelbrotArea.FaberEdgeInvert
+import MandelbrotArea.FaberEdgeFirst
+import MandelbrotArea.FaberEdgeSum
+import MandelbrotArea.FaberEdgeValue
+import MandelbrotArea.FaberEdgeUnroll
+import MandelbrotArea.FaberEdgeCorner
+import MandelbrotArea.FaberEdgeEuler
+import MandelbrotArea.FaberEdgeResponse
+import MandelbrotArea.FaberEdgeVelocity
 import MandelbrotArea.FoldResidueOff
 import MandelbrotArea.FoldResiduePeriod
 import MandelbrotArea.FoldResiduePower
@@ -2435,6 +2448,42 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Edge.swap
+#check Faber.Edge.symmetric
+#check Faber.Edge.advance
+#check Faber.Edge.joined
+#check Faber.Edge.big
+#check Faber.Edge.enough
+#check Faber.Edge.cut
+#check Faber.Edge.cut_plain
+#check Faber.Edge.flow_one
+#check Faber.Edge.high_product
+#check Faber.Edge.paired_cut
+#check Faber.Edge.step
+#check Faber.Edge.steps
+#check Faber.Edge.coefficient_one
+#check Faber.Edge.inverse_product
+#check Faber.Edge.first_omitted
+#check Faber.Edge.by_parts
+#check Faber.Edge.single
+#check Faber.Edge.moment_right
+#check Faber.Edge.value
+#check Faber.Edge.at_one_square
+#check Faber.Edge.beyond
+#check Faber.Edge.enough_poly
+#check Faber.Edge.at_one_mul
+#check Faber.Edge.corner_zero
+#check Faber.Edge.square
+#check Faber.Edge.product
+#check Faber.Edge.orbitEuler_zero
+#check Faber.Edge.monomial
+#check Faber.Edge.shift_degree
+#check Faber.Edge.orbitEuler_step
+#check Faber.Edge.response_zero
+#check Faber.Edge.response_step
+#check Faber.Edge.response_initial
+#check Faber.Edge.corrected_exact
+#check Faber.Edge.velocity
 #check Periods.FoldResidue.off
 #check Periods.FoldResidue.tile_gap
 #check Periods.FoldResidue.fences
@@ -10356,6 +10405,42 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Edge.swap
+#print axioms Faber.Edge.symmetric
+#print axioms Faber.Edge.advance
+#print axioms Faber.Edge.joined
+#print axioms Faber.Edge.big
+#print axioms Faber.Edge.enough
+#print axioms Faber.Edge.cut
+#print axioms Faber.Edge.cut_plain
+#print axioms Faber.Edge.flow_one
+#print axioms Faber.Edge.high_product
+#print axioms Faber.Edge.paired_cut
+#print axioms Faber.Edge.step
+#print axioms Faber.Edge.steps
+#print axioms Faber.Edge.coefficient_one
+#print axioms Faber.Edge.inverse_product
+#print axioms Faber.Edge.first_omitted
+#print axioms Faber.Edge.by_parts
+#print axioms Faber.Edge.single
+#print axioms Faber.Edge.moment_right
+#print axioms Faber.Edge.value
+#print axioms Faber.Edge.at_one_square
+#print axioms Faber.Edge.beyond
+#print axioms Faber.Edge.enough_poly
+#print axioms Faber.Edge.at_one_mul
+#print axioms Faber.Edge.corner_zero
+#print axioms Faber.Edge.square
+#print axioms Faber.Edge.product
+#print axioms Faber.Edge.orbitEuler_zero
+#print axioms Faber.Edge.monomial
+#print axioms Faber.Edge.shift_degree
+#print axioms Faber.Edge.orbitEuler_step
+#print axioms Faber.Edge.response_zero
+#print axioms Faber.Edge.response_step
+#print axioms Faber.Edge.response_initial
+#print axioms Faber.Edge.corrected_exact
+#print axioms Faber.Edge.velocity
 #print axioms Periods.FoldResidue.off
 #print axioms Periods.FoldResidue.tile_gap
 #print axioms Periods.FoldResidue.fences
