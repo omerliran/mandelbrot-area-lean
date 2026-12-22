@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryCircuitRatioBase
+import MandelbrotArea.SurgeryCircuitRatioCycles
+import MandelbrotArea.SurgeryCircuitRatioLeading
+import MandelbrotArea.SurgeryCircuitRatioPolar
+import MandelbrotArea.SurgeryCircuitRatioDisk
+import MandelbrotArea.SurgeryCircuitRatioJensen
+import MandelbrotArea.SurgeryCircuitRatioSquare
+import MandelbrotArea.SurgeryCircuitRatioRadial
+import MandelbrotArea.SurgeryCircuitRatioCircle
+import MandelbrotArea.SurgeryCircuitRatioPrice
+import MandelbrotArea.SurgeryCircuitRatioReturn
+import MandelbrotArea.SurgeryCircuitRatioScore
+import MandelbrotArea.SurgeryCircuitRatioCoverage
 import MandelbrotArea.SurgeryModulusMin
 import MandelbrotArea.SurgeryModulusAnnulus
 import MandelbrotArea.SurgeryModulusDyadic
@@ -2126,6 +2139,34 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.CircuitRatio.analytic
+#check Periods.Surgery.CircuitRatio.factor
+#check Periods.Surgery.CircuitRatio.one_step
+#check Periods.Surgery.CircuitRatio.squares
+#check Periods.Surgery.CircuitRatio.matching
+#check Periods.Surgery.CircuitRatio.extend
+#check Periods.Surgery.CircuitRatio.leading
+#check Periods.Surgery.CircuitRatio.angle
+#check Periods.Surgery.CircuitRatio.polar_zero
+#check Periods.Surgery.CircuitRatio.disk
+#check Periods.Surgery.CircuitRatio.radial_int
+#check Periods.Surgery.CircuitRatio.disk_mono
+#check Periods.Surgery.CircuitRatio.discard
+#check Periods.Surgery.CircuitRatio.disk_sq
+#check Periods.Surgery.CircuitRatio.radial
+#check Periods.Surgery.CircuitRatio.circle
+#check Periods.Surgery.CircuitRatio.growth_cont
+#check Periods.Surgery.CircuitRatio.exp_growth
+#check Periods.Surgery.CircuitRatio.growth_nonneg
+#check Periods.Surgery.CircuitRatio.leading_mass
+#check Periods.Surgery.CircuitRatio.price
+#check Periods.Surgery.CircuitRatio.cost_cont
+#check Periods.Surgery.CircuitRatio.orbit_price
+#check Periods.Surgery.CircuitRatio.score_bound
+#check Periods.Surgery.CircuitRatio.root_score
+#check Periods.Surgery.CircuitRatio.score_escape
+#check Periods.Surgery.CircuitRatio.blowup
+#check Periods.Surgery.CircuitRatio.coverage
 #check Periods.Susceptibility.Phase.Blocks.KernelModulus.price_pos
 #check Periods.Susceptibility.Phase.Blocks.KernelModulus.compare
 #check Periods.Susceptibility.Phase.Blocks.KernelModulus.cost
@@ -9221,6 +9262,34 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.CircuitRatio.analytic
+#print axioms Periods.Surgery.CircuitRatio.factor
+#print axioms Periods.Surgery.CircuitRatio.one_step
+#print axioms Periods.Surgery.CircuitRatio.squares
+#print axioms Periods.Surgery.CircuitRatio.matching
+#print axioms Periods.Surgery.CircuitRatio.extend
+#print axioms Periods.Surgery.CircuitRatio.leading
+#print axioms Periods.Surgery.CircuitRatio.angle
+#print axioms Periods.Surgery.CircuitRatio.polar_zero
+#print axioms Periods.Surgery.CircuitRatio.disk
+#print axioms Periods.Surgery.CircuitRatio.radial_int
+#print axioms Periods.Surgery.CircuitRatio.disk_mono
+#print axioms Periods.Surgery.CircuitRatio.discard
+#print axioms Periods.Surgery.CircuitRatio.disk_sq
+#print axioms Periods.Surgery.CircuitRatio.radial
+#print axioms Periods.Surgery.CircuitRatio.circle
+#print axioms Periods.Surgery.CircuitRatio.growth_cont
+#print axioms Periods.Surgery.CircuitRatio.exp_growth
+#print axioms Periods.Surgery.CircuitRatio.growth_nonneg
+#print axioms Periods.Surgery.CircuitRatio.leading_mass
+#print axioms Periods.Surgery.CircuitRatio.price
+#print axioms Periods.Surgery.CircuitRatio.cost_cont
+#print axioms Periods.Surgery.CircuitRatio.orbit_price
+#print axioms Periods.Surgery.CircuitRatio.score_bound
+#print axioms Periods.Surgery.CircuitRatio.root_score
+#print axioms Periods.Surgery.CircuitRatio.score_escape
+#print axioms Periods.Surgery.CircuitRatio.blowup
+#print axioms Periods.Surgery.CircuitRatio.coverage
 #print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.price_pos
 #print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.compare
 #print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.cost

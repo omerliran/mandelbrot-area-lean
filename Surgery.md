@@ -5,6 +5,54 @@ namespace is `MandelbrotArea.Periods.Surgery`. The symbols $R$ and $r$
 are the dynamical pullback scale and the fixed source radius in the
 [parameter chart criterion](MandelbrotArea/DistortionData.lean), respectively.
 
+## Two returns and logarithmic disk means
+
+Write $Q_j(z)=f_z^{\circ j}(0)$, so Lean's `critical n` is $Q_{n+1}$.
+For a noncenter $c$, let $a$ be a root of $Q_r$, let $s=mr$ with
+$m,r\ge1$, and let $H$ be the component centered at $a$.
+Write $J$ for the modulus of the derivative of the multiplier at $a$.
+For $R\ge |c-a|+\rho$ with $\rho>0$, Lean proves
+$$
+ \pi\rho^2 \frac{s}{\mathrm{period}(H)}
+ \left(\log(\rho J)-\frac12\right)
+ \le \int_{B(c,R)}
+ \log\max\left(1,\frac{|Q_r(z)|^2}{|Q_r(c)|^2},
+ \frac{|Q_{r+s}(z)^2-Q_s(z)^2|}{|Q_r(c)|^2}\right)\,dA(z).
+$$
+In particular, $m=1$ requires only $Q_r$ and $Q_{2r}$.
+The [estimate](MandelbrotArea/SurgeryCircuitRatioReturn.lean) allows
+the true period to be a proper divisor of $r$.
+
+* [Subtracting squares](MandelbrotArea/SurgeryCircuitRatioBase.lean)
+  gives $Q_{r+s}^2-Q_s^2=Q_r^2 G$ where
+  $G=\prod_{i=1}^s (Q_{r+i}+Q_i)$ is entire.
+  [Through a full orbit](MandelbrotArea/SurgeryCircuitRatioCycles.lean)
+  the intermediate factors specialize at $a$ to dynamical derivatives.
+  If $k=s/\mathrm{period}(H)$, then
+  [exactly](MandelbrotArea/SurgeryCircuitRatioLeading.lean)
+  $G(z)=(z-a)^k g(z)$ with $|g(a)|=J^k$.
+* On circles about $a$ the mean of $\log^+|G|$ is at least
+  [$k\log(tJ)$](MandelbrotArea/SurgeryCircuitRatioCircle.lean) at radius $t$.
+  [Polar integration](MandelbrotArea/SurgeryCircuitRatioPolar.lean)
+  with [squared radius](MandelbrotArea/SurgeryCircuitRatioSquare.lean)
+  gives the [exact loss](MandelbrotArea/SurgeryCircuitRatioRadial.lean)
+  of $1/2$ inside the parentheses.
+* Enlarge the disk to $B(c,R)$ and multiply by $F=Q_r^2/Q_r(c)^2$.
+  Since $F(c)=1$, [Jensen comparison](MandelbrotArea/SurgeryCircuitRatioJensen.lean)
+  on each circle about $c$ and [integration](MandelbrotArea/SurgeryCircuitRatioDisk.lean)
+  give $\int\log^+|G|\le\int\log\max(1,|F|,|FG|)$.
+  The [general estimate](MandelbrotArea/SurgeryCircuitRatioPrice.lean)
+  requires no division at individual zeros of $F$.
+
+If $|c-a|\le B\rho$ and the right side is at most $\pi\rho^2 m K$,
+for fixed $B>0$, $K\ge0$, then
+[$|c-a|J\le B\exp(K+1/2)$](MandelbrotArea/SurgeryCircuitRatioScore.lean).
+[Coverage follows](MandelbrotArea/SurgeryCircuitRatioCoverage.lean)
+if such roots occur arbitrarily close to $c$. Failure forces the
+normalized integrals to diverge uniformly as $a\to c$ for each fixed
+$B$, even when $m$ varies. Existence of the required roots and control
+of these integrals for all infinitely renormalizable parameters are open.
+
 ## Unconditional dynamical estimates
 
 Write $f_c(z)=z^2+c$, $D_j=(f_c^j)'(c)$. For an infinitely renormalizable

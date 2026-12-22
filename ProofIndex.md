@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,120 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,759 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,151 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,772 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6134,6 +6134,19 @@ These 36,120 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryCircuitPrefix](MandelbrotArea/SurgeryCircuitPrefix.lean) **`MandelbrotArea.Periods.Surgery.Circuit.`** `exp_power` `prefix_bound` `span`
 * [SurgeryCircuitProjection](MandelbrotArea/SurgeryCircuitProjection.lean) **`MandelbrotArea.Periods.Surgery.Circuit.`** `price_bound` `radial_disk` `radial_ratio`
 * [SurgeryCircuitQuotient](MandelbrotArea/SurgeryCircuitQuotient.lean) **`MandelbrotArea.Periods.Surgery.Circuit.`** `arc` `divide`
+* [SurgeryCircuitRatioBase](MandelbrotArea/SurgeryCircuitRatioBase.lean) **`MandelbrotArea.Periods.Surgery.CircuitRatio.`** `analytic` `bridge.eq_1` `bridge.eq_2` `bridge.eq_def` `factor` `one_step` `squares`
+* [SurgeryCircuitRatioCircle](MandelbrotArea/SurgeryCircuitRatioCircle.lean) **`MandelbrotArea.Periods.Surgery.CircuitRatio.`** `circle`
+* [SurgeryCircuitRatioCoverage](MandelbrotArea/SurgeryCircuitRatioCoverage.lean) **`MandelbrotArea.Periods.Surgery.CircuitRatio.`** `blowup` `coverage` `score_escape`
+* [SurgeryCircuitRatioCycles](MandelbrotArea/SurgeryCircuitRatioCycles.lean) **`MandelbrotArea.Periods.Surgery.CircuitRatio.`** `extend` `matching`
+* [SurgeryCircuitRatioDisk](MandelbrotArea/SurgeryCircuitRatioDisk.lean) **`MandelbrotArea.Periods.Surgery.CircuitRatio.`** `disk` `disk_mono` `radial_int`
+* [SurgeryCircuitRatioJensen](MandelbrotArea/SurgeryCircuitRatioJensen.lean) **`MandelbrotArea.Periods.Surgery.CircuitRatio.`** `discard`
+* [SurgeryCircuitRatioLeading](MandelbrotArea/SurgeryCircuitRatioLeading.lean) **`MandelbrotArea.Periods.Surgery.CircuitRatio.`** `leading`
+* [SurgeryCircuitRatioPolar](MandelbrotArea/SurgeryCircuitRatioPolar.lean) **`MandelbrotArea.Periods.Surgery.CircuitRatio.`** `angle` `polar_zero`
+* [SurgeryCircuitRatioPrice](MandelbrotArea/SurgeryCircuitRatioPrice.lean) **`MandelbrotArea.Periods.Surgery.CircuitRatio.`** `exp_growth` `growth_cont` `growth_nonneg` `leading_mass` `price`
+* [SurgeryCircuitRatioRadial](MandelbrotArea/SurgeryCircuitRatioRadial.lean) **`MandelbrotArea.Periods.Surgery.CircuitRatio.`** `radial`
+* [SurgeryCircuitRatioReturn](MandelbrotArea/SurgeryCircuitRatioReturn.lean) **`MandelbrotArea.Periods.Surgery.CircuitRatio.`** `cost_cont` `orbit_price`
+* [SurgeryCircuitRatioScore](MandelbrotArea/SurgeryCircuitRatioScore.lean) **`MandelbrotArea.Periods.Surgery.CircuitRatio.`** `root_score` `score_bound`
+* [SurgeryCircuitRatioSquare](MandelbrotArea/SurgeryCircuitRatioSquare.lean) **`MandelbrotArea.Periods.Surgery.CircuitRatio.`** `disk_sq`
 * [SurgeryCircuitTail](MandelbrotArea/SurgeryCircuitTail.lean) **`MandelbrotArea.Periods.Surgery.Circuit.`** `Gap.positive` `Gap.space` `Gap.split` `tail_bound` `uniform`
 * [SurgeryCircuitThreshold](MandelbrotArea/SurgeryCircuitThreshold.lean) **`MandelbrotArea.Periods.Surgery.Circuit.`** `premium.eq_1` `premium_one` `threshold.eq_1` `threshold_budget` `threshold_lt` `threshold_one`
 * [SurgeryClopen](MandelbrotArea/SurgeryClopen.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `component_meets` `lift` `source`
