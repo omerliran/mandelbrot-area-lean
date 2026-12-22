@@ -10,6 +10,8 @@ two independent ways to recover the exact sum.
 
 [Pointwise coverage from shrinking copies](Distortion.md#pointwise-coverage-from-shrinking-copies). Lean proves coverage and infinitely many bounded component scores under weaker forward distortion and marking assumptions. Existence of these copies at every infinite return is open.
 
+[A strict contraction from the moment series](AtOne.md#a-strict-contraction-from-the-moment-series). The reciprocal is well-defined throughout the disk. Its nonconstant part contracts every finite coefficient norm, and an exact normalized sum survives the infinite limit.
+
 [Finite evaluation of every shifted correlation](AtOne.md#finite-evaluation-of-every-shifted-correlation). Each shift of the positive Taylor degrees sums to a polynomial moment. Lean proves a two-sided estimate for every finite Toeplitz matrix and a joint bound on the moment and exterior series.
 
 [A square root rate for parameter disks](Surgery.md#a-square-root-rate-for-parameter-disks). At almost every parameter in M, any positive multiple of the square root of time eventually bounds the logarithmic depth of the nearest center. The same estimate controls parameter derivatives of every order.

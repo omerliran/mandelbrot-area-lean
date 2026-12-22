@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,922 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,012 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,988 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,027 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -725,6 +725,21 @@ These 36,922 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberHarmonicSaturation](MandelbrotArea/FaberHarmonicSaturation.lean) **`MandelbrotArea.Faber.Harmonic.`** `filled.eq_1` `identity` `saturation` `small_orbit`
 * [FaberHarmonicSpokes](MandelbrotArea/FaberHarmonicSpokes.lean) **`MandelbrotArea.Faber.Harmonic.`** `finite` `radial_energy` `radius_pos` `speed.eq_1` `speed_measurable` `sub`
 * [FaberHarmonicTrace](MandelbrotArea/FaberHarmonicTrace.lean) **`MandelbrotArea.Faber.Harmonic.`** `term_le` `trace_bounds` `trace_le` `trace_limit` `trace_measurable` `trace_nonneg` `trace_series`
+* [FaberInverseCompare](MandelbrotArea/FaberInverseCompare.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `comparison` `split_transform` `square_norm`
+* [FaberInverseDisk](MandelbrotArea/FaberInverseDisk.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `disk` `strict` `value_bound`
+* [FaberInverseEnergy](MandelbrotArea/FaberInverseEnergy.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `add_back` `add_norm` `balance` `control` `filtered.eq_1` `positive` `sectionEnergy.eq_1`
+* [FaberInverseEvaluate](MandelbrotArea/FaberInverseEvaluate.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `power_summable` `power_value` `product_value` `value.eq_1` `value_one`
+* [FaberInverseFilter](MandelbrotArea/FaberInverseFilter.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `coeffs.eq_1` `echo_coefficient` `high.eq_1` `multiply`
+* [FaberInverseFinite](MandelbrotArea/FaberInverseFinite.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `all_squares` `charge.eq_1` `charge_nonneg` `square_sum` `subtract`
+* [FaberInverseJoint](MandelbrotArea/FaberInverseJoint.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `inverse_bound` `projected_total` `simultaneous`
+* [FaberInverseLaw](MandelbrotArea/FaberInverseLaw.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `decompose` `exact_sum` `no_escape`
+* [FaberInverseMoments](MandelbrotArea/FaberInverseMoments.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `constant_form` `mean_energy` `mean_squares` `series_sum`
+* [FaberInverseRegion](MandelbrotArea/FaberInverseRegion.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `circle` `identity` `nonzero`
+* [FaberInverseSchur](MandelbrotArea/FaberInverseSchur.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `contraction` `difference` `factor.eq_1` `factor_bounds` `filtered_nonneg` `power`
+* [FaberInverseSeries](MandelbrotArea/FaberInverseSeries.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `cancel` `cancel_next` `inv_zero` `inverse.eq_1` `origin` `recursion` `series.eq_1`
+* [FaberInverseStable](MandelbrotArea/FaberInverseStable.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `bound` `initial` `piece_nonneg` `stable` `summable`
+* [FaberInverseTail](MandelbrotArea/FaberInverseTail.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `bound_part` `nonneg` `remaining` `tail_bound`
+* [FaberInverseTerms](MandelbrotArea/FaberInverseTerms.lean) **`MandelbrotArea.Faber.ReciprocalRow.`** `convergence` `high_bound` `individual` `unit_energy`
 * [FaberLacunaryBinomial](MandelbrotArea/FaberLacunaryBinomial.lean) **`MandelbrotArea.Faber.Lacunary.`** `binomial_silent` `binomial_step` `vacant`
 * [FaberLacunaryCentral](MandelbrotArea/FaberLacunaryCentral.lean) **`MandelbrotArea.Faber.Lacunary.`** `Form.central_mul` `cascade_factor` `form_A` `form_X`
 * [FaberLacunaryCoefficient](MandelbrotArea/FaberLacunaryCoefficient.lean) **`MandelbrotArea.Faber.Lacunary.`** `radical_binom`

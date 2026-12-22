@@ -12,6 +12,21 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberInverseSeries
+import MandelbrotArea.FaberInverseFinite
+import MandelbrotArea.FaberInverseStable
+import MandelbrotArea.FaberInverseCompare
+import MandelbrotArea.FaberInverseTail
+import MandelbrotArea.FaberInverseLaw
+import MandelbrotArea.FaberInverseFilter
+import MandelbrotArea.FaberInverseEnergy
+import MandelbrotArea.FaberInverseSchur
+import MandelbrotArea.FaberInverseTerms
+import MandelbrotArea.FaberInverseEvaluate
+import MandelbrotArea.FaberInverseDisk
+import MandelbrotArea.FaberInverseMoments
+import MandelbrotArea.FaberInverseRegion
+import MandelbrotArea.FaberInverseJoint
 import MandelbrotArea.FaberSliceEdge
 import MandelbrotArea.FaberSliceShiftEdge
 import MandelbrotArea.FaberSliceMean
@@ -2379,6 +2394,63 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.ReciprocalRow.origin
+#check Faber.ReciprocalRow.recursion
+#check Faber.ReciprocalRow.inv_zero
+#check Faber.ReciprocalRow.cancel
+#check Faber.ReciprocalRow.cancel_next
+#check Faber.ReciprocalRow.subtract
+#check Faber.ReciprocalRow.charge_nonneg
+#check Faber.ReciprocalRow.square_sum
+#check Faber.ReciprocalRow.all_squares
+#check Faber.ReciprocalRow.stable
+#check Faber.ReciprocalRow.piece_nonneg
+#check Faber.ReciprocalRow.initial
+#check Faber.ReciprocalRow.bound
+#check Faber.ReciprocalRow.summable
+#check Faber.ReciprocalRow.split_transform
+#check Faber.ReciprocalRow.square_norm
+#check Faber.ReciprocalRow.comparison
+#check Faber.ReciprocalRow.nonneg
+#check Faber.ReciprocalRow.remaining
+#check Faber.ReciprocalRow.bound_part
+#check Faber.ReciprocalRow.tail_bound
+#check Faber.ReciprocalRow.decompose
+#check Faber.ReciprocalRow.no_escape
+#check Faber.ReciprocalRow.exact_sum
+#check Faber.ReciprocalRow.multiply
+#check Faber.ReciprocalRow.echo_coefficient
+#check Faber.ReciprocalRow.add_norm
+#check Faber.ReciprocalRow.add_back
+#check Faber.ReciprocalRow.balance
+#check Faber.ReciprocalRow.positive
+#check Faber.ReciprocalRow.control
+#check Faber.ReciprocalRow.factor_bounds
+#check Faber.ReciprocalRow.contraction
+#check Faber.ReciprocalRow.power
+#check Faber.ReciprocalRow.filtered_nonneg
+#check Faber.ReciprocalRow.difference
+#check Faber.ReciprocalRow.unit_energy
+#check Faber.ReciprocalRow.individual
+#check Faber.ReciprocalRow.high_bound
+#check Faber.ReciprocalRow.convergence
+#check Faber.ReciprocalRow.product_value
+#check Faber.ReciprocalRow.value_one
+#check Faber.ReciprocalRow.power_summable
+#check Faber.ReciprocalRow.power_value
+#check Faber.ReciprocalRow.value_bound
+#check Faber.ReciprocalRow.disk
+#check Faber.ReciprocalRow.strict
+#check Faber.ReciprocalRow.constant_form
+#check Faber.ReciprocalRow.mean_energy
+#check Faber.ReciprocalRow.mean_squares
+#check Faber.ReciprocalRow.series_sum
+#check Faber.ReciprocalRow.identity
+#check Faber.ReciprocalRow.nonzero
+#check Faber.ReciprocalRow.circle
+#check Faber.ReciprocalRow.simultaneous
+#check Faber.ReciprocalRow.inverse_bound
+#check Faber.ReciprocalRow.projected_total
 #check Faber.Slice.edge
 #check Faber.Slice.shift_edge
 #check Faber.Slice.origin_entry
@@ -10155,6 +10227,63 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.ReciprocalRow.origin
+#print axioms Faber.ReciprocalRow.recursion
+#print axioms Faber.ReciprocalRow.inv_zero
+#print axioms Faber.ReciprocalRow.cancel
+#print axioms Faber.ReciprocalRow.cancel_next
+#print axioms Faber.ReciprocalRow.subtract
+#print axioms Faber.ReciprocalRow.charge_nonneg
+#print axioms Faber.ReciprocalRow.square_sum
+#print axioms Faber.ReciprocalRow.all_squares
+#print axioms Faber.ReciprocalRow.stable
+#print axioms Faber.ReciprocalRow.piece_nonneg
+#print axioms Faber.ReciprocalRow.initial
+#print axioms Faber.ReciprocalRow.bound
+#print axioms Faber.ReciprocalRow.summable
+#print axioms Faber.ReciprocalRow.split_transform
+#print axioms Faber.ReciprocalRow.square_norm
+#print axioms Faber.ReciprocalRow.comparison
+#print axioms Faber.ReciprocalRow.nonneg
+#print axioms Faber.ReciprocalRow.remaining
+#print axioms Faber.ReciprocalRow.bound_part
+#print axioms Faber.ReciprocalRow.tail_bound
+#print axioms Faber.ReciprocalRow.decompose
+#print axioms Faber.ReciprocalRow.no_escape
+#print axioms Faber.ReciprocalRow.exact_sum
+#print axioms Faber.ReciprocalRow.multiply
+#print axioms Faber.ReciprocalRow.echo_coefficient
+#print axioms Faber.ReciprocalRow.add_norm
+#print axioms Faber.ReciprocalRow.add_back
+#print axioms Faber.ReciprocalRow.balance
+#print axioms Faber.ReciprocalRow.positive
+#print axioms Faber.ReciprocalRow.control
+#print axioms Faber.ReciprocalRow.factor_bounds
+#print axioms Faber.ReciprocalRow.contraction
+#print axioms Faber.ReciprocalRow.power
+#print axioms Faber.ReciprocalRow.filtered_nonneg
+#print axioms Faber.ReciprocalRow.difference
+#print axioms Faber.ReciprocalRow.unit_energy
+#print axioms Faber.ReciprocalRow.individual
+#print axioms Faber.ReciprocalRow.high_bound
+#print axioms Faber.ReciprocalRow.convergence
+#print axioms Faber.ReciprocalRow.product_value
+#print axioms Faber.ReciprocalRow.value_one
+#print axioms Faber.ReciprocalRow.power_summable
+#print axioms Faber.ReciprocalRow.power_value
+#print axioms Faber.ReciprocalRow.value_bound
+#print axioms Faber.ReciprocalRow.disk
+#print axioms Faber.ReciprocalRow.strict
+#print axioms Faber.ReciprocalRow.constant_form
+#print axioms Faber.ReciprocalRow.mean_energy
+#print axioms Faber.ReciprocalRow.mean_squares
+#print axioms Faber.ReciprocalRow.series_sum
+#print axioms Faber.ReciprocalRow.identity
+#print axioms Faber.ReciprocalRow.nonzero
+#print axioms Faber.ReciprocalRow.circle
+#print axioms Faber.ReciprocalRow.simultaneous
+#print axioms Faber.ReciprocalRow.inverse_bound
+#print axioms Faber.ReciprocalRow.projected_total
 #print axioms Faber.Slice.edge
 #print axioms Faber.Slice.shift_edge
 #print axioms Faber.Slice.origin_entry

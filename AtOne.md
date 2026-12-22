@@ -5,6 +5,60 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## A strict contraction from the moment series
+
+Let $\Omega(z)=\sum_{q\ge0}m_q z^q$ use the
+[exact shifted moments](#finite-evaluation-of-every-shifted-correlation).
+Write $r=1/\Omega$, $h=1-r$ and $\eta=1-2/\pi$.
+For a formal series $U$ put
+$E_d(U)=\sum_{0\le j<d}|[z^j]U|^2$ and let $[U]_{<d}$ denote truncation.
+The [finite identity](MandelbrotArea/FaberInverseEnergy.lean) and
+[contraction](MandelbrotArea/FaberInverseSchur.lean) hold for every $U$ and $d$.
+$$
+ \boxed{\quad Q([rU]_{<d})+E_d(hU)=E_d(U),\qquad
+ E_d(h^k U)\le\eta^k E_d(U)\quad(k\ge0).\quad}
+$$
+The earlier terms in the Toeplitz form with multiplier $[rU]_{<d}$
+are exactly the coefficients of $hU$ below $d$. Completing the square
+gives the identity. Projection onto the constant column gives
+$E_d(hU)\le(\pi/2-1)Q([rU]_{<d})$, which yields the strict contraction.
+
+### An analytic consequence
+
+The [moment square sum](MandelbrotArea/FaberInverseMoments.lean)
+converges, with partial sums bounded by $\pi/2$.
+Each coefficient of $h^k$ is at most $\eta^{k/2}$ in modulus.
+For $|z|<1$, [multiplying the convergent series](MandelbrotArea/FaberInverseEvaluate.lean)
+gives $|h(z)|^k\le\eta^{k/2}/(1-|z|)$ for every $k$.
+Consequently [the inverse exists](MandelbrotArea/FaberInverseRegion.lean)
+throughout the disk and
+$$
+ \Omega(z)\ne0,\qquad |1-1/\Omega(z)|\le\sqrt{1-2/\pi}<1 .
+$$
+
+### No loss at large degrees
+
+With $A_n$ from the polynomial multiplier calculation set
+$P_n=A_n([r]_{<n+1})$ and $r_i=[z^i]r$.
+The [exact normalization](MandelbrotArea/FaberInverseLaw.lean) and
+[joint projection](MandelbrotArea/FaberInverseJoint.lean) give
+$$
+ \sum_{n\ge0}(|r_{n+1}|^2+P_n)=1,\qquad
+ \sum_{n\ge0}|r_{n+1}|^2\le\eta,\qquad
+ \frac\pi8\sum_{n\ge0}|[z^n]rb|^2\le\sum_n P_n.
+$$
+Here $b(z)=\sum b_n z^n$ is the exterior remainder.
+Pointwise stabilization of the terms alone would give only an inequality.
+To justify equality, first apply the finite identity with $U=1$.
+The defect is the tail of the filtered norm beyond the cutoff.
+For any fixed shorter prefix, the [uniform estimate](MandelbrotArea/FaberInverseTail.lean)
+controls that defect by twice the tail for the shorter prefix plus
+$2(2\pi-2)$ times the omitted square mass of $r$.
+Take the long cutoff to infinity, then the short one.
+
+This evaluates the full inverse normalization. The single exterior
+column still needs the Dirichlet weight for the endpoint.
+
 ## Finite evaluation of every shifted correlation
 
 Use the polynomials $R_i$, coefficients $w_{ia}$ and Gram entries $Q_{ij}$

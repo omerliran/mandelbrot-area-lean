@@ -1,0 +1,127 @@
+module
+
+public import MandelbrotArea.FaberInverseRegion
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.Normed.Group.InfiniteSum
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.MeasureTheory.Integral.Average
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import Mathlib.MeasureTheory.Group.Integral
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Mathlib.Analysis.Complex.Schwarz
+import Mathlib.Tactic.GCongr
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Complex.MeanValue
+import Mathlib.Analysis.Analytic.Constructions
+
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Ray.Misc.Complex
+import Ray.Koebe.DiskArea
+
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Complex.CauchyIntegral
+
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+
+public import Ray.Multibrot.Tail
+public import Ray.Koebe.Gronwall
+public import Ray.Multibrot.RayBound
+public import Ray.Multibrot.Rinv
+public import Ray.Dynamics.Postcritical
+public import Ray.Multibrot.Postcritical
+public import MandelbrotArea.RayMotion
+
+import Mathlib.Analysis.Normed.Group.Tannery
+
+public import Mathlib.RingTheory.PowerSeries.Derivative
+
+public import Mathlib.Analysis.Real.Pi.Wallis
+
+/-!
+# Normalization and the joint projection after inversion
+-/
+
+open Set Filter Function Metric MeasureTheory
+open scoped Topology Real ComplexConjugate
+
+namespace MandelbrotArea.Faber
+noncomputable section
+
+variable {f g h u v P Q : ℂ → ℂ} {n j k m i d l : ℕ}
+  {z w b c : ℂ} {R r s : ℝ} {S : Set ℂ}
+
+open Complex (I)
+variable {x : ℝ × ℝ}
+
+open Passage Periods.RadialSum.Affine.Quadratic.Reciprocal.Moments.Inversion
+
+variable {ρ : ℕ → ℝ}
+open Periods.RadialSum.Affine.Quadratic (coefficient_scale)
+open Periods.RadialSum.Affine.Quadratic.Reciprocal (energy_series energy)
+open Periods (critical critical_entire)
+open Finset (range)
+namespace ReciprocalRow
+open Slice
+open Real (circleAverage)
+open Periods.RadialSum.TracePair.Rotation (cross)
+open scoped ENNReal
+variable {t y : ℂ} {B F : ℂ → ℂ} {θ : ℝ} {q : ℕ}
+
+open Grunsky (plan canonical)
+local notation "cf" => PowerSeries.coeff
+local notation "PS" => PowerSeries ℂ
+open PowerSeries
+variable {U V W : PS}
+
+
+@[expose] public def exteriorTerm (n : ℕ) := output (range (n+1)) inverse n
+
+public theorem simultaneous (n : ℕ) :
+    charge n ≤ piece n * (π/2-1) ∧
+    beta * ‖exteriorTerm n‖^2 ≤ piece n ∧
+    ‖-inverse (n+1)+(beta:ℂ)*exteriorTerm n‖^2 ≤
+      (piece n-beta*‖exteriorTerm n‖^2)*(π/2-1-beta) := by
+  have a := echo_bound (range (n+1)) inverse n
+  have b := ellipse (range (n+1)) inverse n
+  rw [cancel_next le_rfl,norm_neg] at a
+  rw [cancel_next le_rfl] at b
+  exact ⟨a,dominance _ _ _,b⟩
+
+public theorem inverse_bound : ∑' n, charge n ≤ 1-2/π := by
+  have t := square_sum.tsum_le_tsum (fun i ↦ (simultaneous i).1)
+    (summable.mul_right (π/2-1))
+  rw [tsum_mul_right] at t
+  rw [le_sub_comm,div_le_iff₀ Real.pi_pos]
+  linarith only [t,congrArg (· * (π/2-1)) no_escape]
+
+public theorem projected_total :
+    ∑' n, beta*‖exteriorTerm n‖^2 ≤ 1 - ∑' n, charge n := by
+  have h (i : ℕ) := (simultaneous i).2.1
+  have p : 0 ≤ beta := by rw [beta];positivity
+  have u := summable.of_nonneg_of_le (fun i ↦ mul_nonneg p (sq_nonneg _)) h
+  exact (u.tsum_le_tsum h summable).trans_eq (sub_eq_zero.mp no_escape).symm
+end ReciprocalRow
+end
+end MandelbrotArea.Faber
