@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,571 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,913 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,615 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,924 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -675,6 +675,17 @@ These 36,571 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberDynamicalSeries](MandelbrotArea/FaberDynamicalSeries.lean) **`MandelbrotArea.Faber.Dynamical.`** `coefficients` `even` `odd` `uniqueness`
 * [FaberDynamicalSet](MandelbrotArea/FaberDynamicalSet.lean) **`MandelbrotArea.Faber.Dynamical.`** `area.eq_1` `at_one` `height.eq_1` `insideSet_eq` `julia_series`
 * [FaberDynamicalSub](MandelbrotArea/FaberDynamicalSub.lean) **`MandelbrotArea.Faber.Dynamical.`** `compose_square`
+* [FaberExchangeActual](MandelbrotArea/FaberExchangeActual.lean) **`MandelbrotArea.Faber.Exchange.`** `coordinates` `normalized_eq` `plain_eq` `raw`
+* [FaberExchangeEntry](MandelbrotArea/FaberExchangeEntry.lean) **`MandelbrotArea.Faber.Exchange.`** `entry` `matrix` `table.eq_1`
+* [FaberExchangeEven](MandelbrotArea/FaberExchangeEven.lean) **`MandelbrotArea.Faber.Exchange.`** `evens` `split`
+* [FaberExchangeGap](MandelbrotArea/FaberExchangeGap.lean) **`MandelbrotArea.Faber.Exchange.`** `even` `gap` `lift.eq_1` `odd` `origin` `pair` `source.eq_1`
+* [FaberExchangeMap](MandelbrotArea/FaberExchangeMap.lean) **`MandelbrotArea.Faber.Exchange.`** `block.eq_1` `block_map` `canonical_map` `chart.eq_1` `plan_map` `table_eq`
+* [FaberExchangeNormalize](MandelbrotArea/FaberExchangeNormalize.lean) **`MandelbrotArea.Faber.Exchange.`** `block_scale` `chart_scale` `expands` `normalized.eq_1` `plain.eq_1`
+* [FaberExchangeOdd](MandelbrotArea/FaberExchangeOdd.lean) **`MandelbrotArea.Faber.Exchange.`** `product` `restrict_odd`
+* [FaberExchangeParity](MandelbrotArea/FaberExchangeParity.lean) **`MandelbrotArea.Faber.Exchange.`** `even_zero` `parity` `source_parity`
+* [FaberExchangeRecover](MandelbrotArea/FaberExchangeRecover.lean) **`MandelbrotArea.Faber.Exchange.`** `compress` `diagonal.eq_1` `exterior` `recover` `velocity`
+* [FaberExchangeScale](MandelbrotArea/FaberExchangeScale.lean) **`MandelbrotArea.Faber.Exchange.`** `canonical_scale` `plan_scale` `rescale_const`
+* [FaberExchangeTaylor](MandelbrotArea/FaberExchangeTaylor.lean) **`MandelbrotArea.Faber.Exchange.`** `combined` `holomorphic` `taylor_block` `taylor_normalized`
 * [FaberExhaust](MandelbrotArea/FaberExhaust.lean) **`MandelbrotArea.Faber.`** `Row.pair_limit` `disk_integral` `exhaust` `main_limit`
 * [FaberExterior](MandelbrotArea/FaberExterior.lean) **`MandelbrotArea.Faber.`** `exterior_bound` `exterior_large` `reciprocal`
 * [FaberField](MandelbrotArea/FaberField.lean) **`MandelbrotArea.Faber.`** `coord` `field`

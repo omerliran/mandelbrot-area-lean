@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberExchangeGap
+import MandelbrotArea.FaberExchangeEven
+import MandelbrotArea.FaberExchangeEntry
+import MandelbrotArea.FaberExchangeRecover
+import MandelbrotArea.FaberExchangeMap
+import MandelbrotArea.FaberExchangeScale
+import MandelbrotArea.FaberExchangeTaylor
+import MandelbrotArea.FaberExchangeNormalize
+import MandelbrotArea.FaberExchangeActual
+import MandelbrotArea.FaberExchangeParity
+import MandelbrotArea.FaberExchangeOdd
 import MandelbrotArea.FaberGrunskyBuild
 import MandelbrotArea.FaberGrunskyMatch
 import MandelbrotArea.FaberGrunskyRow
@@ -2280,6 +2291,42 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Exchange.even
+#check Faber.Exchange.odd
+#check Faber.Exchange.origin
+#check Faber.Exchange.gap
+#check Faber.Exchange.pair
+#check Faber.Exchange.evens
+#check Faber.Exchange.split
+#check Faber.Exchange.entry
+#check Faber.Exchange.matrix
+#check Faber.Exchange.compress
+#check Faber.Exchange.recover
+#check Faber.Exchange.velocity
+#check Faber.Exchange.exterior
+#check Faber.Exchange.plan_map
+#check Faber.Exchange.canonical_map
+#check Faber.Exchange.block_map
+#check Faber.Exchange.table_eq
+#check Faber.Exchange.rescale_const
+#check Faber.Exchange.plan_scale
+#check Faber.Exchange.canonical_scale
+#check Faber.Exchange.combined
+#check Faber.Exchange.holomorphic
+#check Faber.Exchange.taylor_block
+#check Faber.Exchange.taylor_normalized
+#check Faber.Exchange.chart_scale
+#check Faber.Exchange.block_scale
+#check Faber.Exchange.expands
+#check Faber.Exchange.coordinates
+#check Faber.Exchange.raw
+#check Faber.Exchange.plain_eq
+#check Faber.Exchange.normalized_eq
+#check Faber.Exchange.source_parity
+#check Faber.Exchange.parity
+#check Faber.Exchange.even_zero
+#check Faber.Exchange.restrict_odd
+#check Faber.Exchange.product
 #check Faber.Grunsky.poly_entire
 #check Faber.Grunsky.front_analytic
 #check Faber.Grunsky.expression
@@ -9764,6 +9811,42 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Exchange.even
+#print axioms Faber.Exchange.odd
+#print axioms Faber.Exchange.origin
+#print axioms Faber.Exchange.gap
+#print axioms Faber.Exchange.pair
+#print axioms Faber.Exchange.evens
+#print axioms Faber.Exchange.split
+#print axioms Faber.Exchange.entry
+#print axioms Faber.Exchange.matrix
+#print axioms Faber.Exchange.compress
+#print axioms Faber.Exchange.recover
+#print axioms Faber.Exchange.velocity
+#print axioms Faber.Exchange.exterior
+#print axioms Faber.Exchange.plan_map
+#print axioms Faber.Exchange.canonical_map
+#print axioms Faber.Exchange.block_map
+#print axioms Faber.Exchange.table_eq
+#print axioms Faber.Exchange.rescale_const
+#print axioms Faber.Exchange.plan_scale
+#print axioms Faber.Exchange.canonical_scale
+#print axioms Faber.Exchange.combined
+#print axioms Faber.Exchange.holomorphic
+#print axioms Faber.Exchange.taylor_block
+#print axioms Faber.Exchange.taylor_normalized
+#print axioms Faber.Exchange.chart_scale
+#print axioms Faber.Exchange.block_scale
+#print axioms Faber.Exchange.expands
+#print axioms Faber.Exchange.coordinates
+#print axioms Faber.Exchange.raw
+#print axioms Faber.Exchange.plain_eq
+#print axioms Faber.Exchange.normalized_eq
+#print axioms Faber.Exchange.source_parity
+#print axioms Faber.Exchange.parity
+#print axioms Faber.Exchange.even_zero
+#print axioms Faber.Exchange.restrict_odd
+#print axioms Faber.Exchange.product
 #print axioms Faber.Grunsky.poly_entire
 #print axioms Faber.Grunsky.front_analytic
 #print axioms Faber.Grunsky.expression

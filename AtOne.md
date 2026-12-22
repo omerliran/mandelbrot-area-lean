@@ -5,6 +5,55 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Reconstruction from one dynamical row
+
+Use the odd indices of the [Grunsky matrix](#the-grunsky-matrix-and-its-unweighted-product)
+of the inverse dynamical Böttcher map. Write
+$$
+ G_{jl}(c)=G^{\rm dyn}_{2j+1,\,2l+1}(c),\qquad
+ T_{jl}(z)=z^{j+l+1}G_{jl}(\Psi(z)).
+$$
+Each $G_{jl}$ is polynomial in $c$.
+[The functions $T_{jl}$](MandelbrotArea/FaberExchangeNormalize.lean)
+extend holomorphically through $0$ and their
+[Taylor series](MandelbrotArea/FaberExchangeTaylor.lean) are given by
+formal polynomial operations. On the punctured disk these are also the
+[actual Grunsky entries](MandelbrotArea/FaberExchangeActual.lean)
+of the dynamical chart scaled by $a$ with $a^2=z$.
+
+Write $d=2^n$, $N=d(2j+1)$, $h=2d-1$ and $S=1-zC'/C$ for $C=z\Psi$.
+For $i\ge0$ define a finite diagonal
+$$
+ D(U,n,j,i)=\sum_{0\le l\le i/h}[z^{i-hl}]\, U(z)T_{jl}(z),
+$$
+and take it to be zero for $i<0$. Then
+[the two reconstructions](MandelbrotArea/FaberExchangeRecover.lean) are
+$$
+ s_N=-D(S,n,j,j+1-d),\qquad
+ N b_N=D(SC,n,j,j+2-d).
+$$
+Here $s_N=[z^N]S$ and $b_N=[z^{N+1}]C$. The negative-index cases use
+the [gap result](#gaps-and-their-first-nonzero-terms). Thus each odd
+part $2j+1$ uses **one row**, across every possible power of two.
+
+### Why these entries appear
+
+In the [triangular construction](#recovering-high-indices-from-lower-degrees)
+put $y=t^2$. The kernel with prescribed low coefficients $v_0,\ldots,v_q$
+annihilates every matched polynomial at the required coefficient.
+The principal part of the normalized degree $2j+1$ polynomial is just
+$t^{-2j-1}$. [Isolating the endpoints](MandelbrotArea/FaberExchangeEntry.lean)
+therefore gives the kernel coefficient
+$-\sum_{l=0}^q v_{q-l}T_{jl}$. Take $v_{q-l}=z^{hl}$.
+
+[The odd block by itself](MandelbrotArea/FaberExchangeOdd.lean)
+satisfies $\sum_i \overline{G_{ji}(c)}G_{il}(c)=\mathbf 1_{j=l}$
+at almost every landing angle, since all opposite-parity entries
+vanish. This pointwise identity sums over the full column index.
+The reconstruction uses a truncated diagonal with a different Taylor
+index at each column. Its squared norm has not been evaluated in
+closed form.
+
 ## The Grunsky matrix and its unweighted product
 
 Let $g(z)=f(z)/z$ with $f(0)=1$. For $d\ge1$ construct the polynomial
