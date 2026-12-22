@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,151 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,772 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,164 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,778 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6127,6 +6127,12 @@ These 36,151 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryCircuitGap](MandelbrotArea/SurgeryCircuitGap.lean) **`MandelbrotArea.Periods.Surgery.Circuit.`** `Gap.sphere_subset` `card_le_mass` `vacant`
 * [SurgeryCircuitHarnack](MandelbrotArea/SurgeryCircuitHarnack.lean) **`MandelbrotArea.Periods.Surgery.Circuit.`** `Gap.compare` `Gap.maximum` `budget.eq_1` `budget_upper`
 * [SurgeryCircuitInterior](MandelbrotArea/SurgeryCircuitInterior.lean) **`MandelbrotArea.Periods.Surgery.Circuit.`** `cumulative` `half` `inner` `testRadius.eq_1` `valid`
+* [SurgeryCircuitJetBill](MandelbrotArea/SurgeryCircuitJetBill.lean) **`MandelbrotArea.Periods.Surgery.CircuitJet.`** `bill_cont` `find` `first_find`
+* [SurgeryCircuitJetCoverage](MandelbrotArea/SurgeryCircuitJetCoverage.lean) **`MandelbrotArea.Periods.Surgery.CircuitJet.`** `by_slope` `two_returns`
+* [SurgeryCircuitJetIntegrate](MandelbrotArea/SurgeryCircuitJetIntegrate.lean) **`MandelbrotArea.Periods.Surgery.CircuitJet.`** `integrate` `rescale`
+* [SurgeryCircuitJetLog](MandelbrotArea/SurgeryCircuitJetLog.lean) **`MandelbrotArea.Periods.Surgery.CircuitJet.`** `omission`
+* [SurgeryCircuitJetReal](MandelbrotArea/SurgeryCircuitJetReal.lean) **`MandelbrotArea.Periods.Surgery.CircuitJet.`** `mode`
+* [SurgeryCircuitJetWitness](MandelbrotArea/SurgeryCircuitJetWitness.lean) **`MandelbrotArea.Periods.Surgery.`** `CircuitJet.first` `CircuitJet.pull.eq_1` `CircuitJet.witness` `logarithmic.eq_1`
 * [SurgeryCircuitLift](MandelbrotArea/SurgeryCircuitLift.lean) **`MandelbrotArea.Periods.Surgery.Circuit.`** `comparison` `lift`
 * [SurgeryCircuitMultiplier](MandelbrotArea/SurgeryCircuitMultiplier.lean) **`MandelbrotArea.Periods.Surgery.Circuit.`** `multiplier`
 * [SurgeryCircuitOutside](MandelbrotArea/SurgeryCircuitOutside.lean) **`MandelbrotArea.Periods.Surgery.Circuit.`** `Gap.nonzero` `Gap.sphere` `mem_near` `near.eq_1` `near_lower` `near_sub` `nonvanishing` `outer.eq_1` `outer_analytic` `outer_base`

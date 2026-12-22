@@ -5,6 +5,44 @@ namespace is `MandelbrotArea.Periods.Surgery`. The symbols $R$ and $r$
 are the dynamical pullback scale and the fixed source radius in the
 [parameter chart criterion](MandelbrotArea/DistortionData.lean), respectively.
 
+## A root test at the observation point
+
+The nearby root in the two-return bound can itself be certified by a
+logarithmic derivative at $c$. Write $Q_r(z)=f_z^{\circ r}(0)$ and put
+$$
+ L_r(c,R)=\frac1{\pi R^2}\int_{B(c,R)}
+             2\log^+\frac{|Q_r(z)|}{|Q_r(c)|}\,dA(z).
+$$
+For $Q_r(c)\ne0$ and $R>0$,
+[the first derivative test](MandelbrotArea/SurgeryCircuitJetBill.lean) is
+$$
+ R |Q_r'(c)| / |Q_r(c)| > 3 L_r(c,R)
+ \quad\Longrightarrow\quad \exists a\in B(c,R),\quad Q_r(a)=0.
+$$
+
+More generally, let $F(w)=Q_r(c+Rw)$ and
+$b_m=[w^m]F'(w)/F(w)$. If the disk contains no root, then
+[for every $m\ge0$](MandelbrotArea/SurgeryCircuitJetLog.lean)
+$$
+ |b_m|\le (m+1)(m+3)L_r(c,R).
+$$
+Indeed, $g=\log F-\log F(0)$ exists on the open unit disk and has
+zero mean on every concentric inner circle. Its real part therefore
+has equal positive and negative integrals. The [positive frequency](MandelbrotArea/SurgeryCircuitJetReal.lean)
+of $2\operatorname{Re}g$ at $m+1$ gives the corresponding coefficient
+of $g$. [Radial integration](MandelbrotArea/SurgeryCircuitJetIntegrate.lean)
+gives the factor $m+3$, and differentiating gives $m+1$.
+[The contrapositive](MandelbrotArea/SurgeryCircuitJetWitness.lean)
+works for any entire function with a continuous majorant of this type.
+
+For $c$ outside the centers, take arbitrarily small $R>0$ and possibly
+varying $r$ and $m$ violating this coefficient bound. Suppose the
+two-return integral below at radius $2R$ and $s=r$ is at most $\pi R^2 K$
+for a fixed $K\ge0$. Then [coverage holds](MandelbrotArea/SurgeryCircuitJetCoverage.lean).
+The hypotheses involve no chosen center, no control of derivatives over
+a neighborhood, and no dynamical neighborhood of the critical value.
+They still have to be established for the parameters of interest.
+
 ## Two returns and logarithmic disk means
 
 Write $Q_j(z)=f_z^{\circ j}(0)$, so Lean's `critical n` is $Q_{n+1}$.

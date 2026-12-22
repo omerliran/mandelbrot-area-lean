@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryCircuitJetReal
+import MandelbrotArea.SurgeryCircuitJetIntegrate
+import MandelbrotArea.SurgeryCircuitJetLog
+import MandelbrotArea.SurgeryCircuitJetWitness
+import MandelbrotArea.SurgeryCircuitJetBill
+import MandelbrotArea.SurgeryCircuitJetCoverage
 import MandelbrotArea.SurgeryCircuitRatioBase
 import MandelbrotArea.SurgeryCircuitRatioCycles
 import MandelbrotArea.SurgeryCircuitRatioLeading
@@ -2139,6 +2145,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.CircuitJet.mode
+#check Periods.Surgery.CircuitJet.integrate
+#check Periods.Surgery.CircuitJet.rescale
+#check Periods.Surgery.CircuitJet.omission
+#check Periods.Surgery.CircuitJet.first
+#check Periods.Surgery.CircuitJet.witness
+#check Periods.Surgery.CircuitJet.bill_cont
+#check Periods.Surgery.CircuitJet.find
+#check Periods.Surgery.CircuitJet.first_find
+#check Periods.Surgery.CircuitJet.two_returns
+#check Periods.Surgery.CircuitJet.by_slope
 #check Periods.Surgery.CircuitRatio.analytic
 #check Periods.Surgery.CircuitRatio.factor
 #check Periods.Surgery.CircuitRatio.one_step
@@ -9262,6 +9279,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.CircuitJet.mode
+#print axioms Periods.Surgery.CircuitJet.integrate
+#print axioms Periods.Surgery.CircuitJet.rescale
+#print axioms Periods.Surgery.CircuitJet.omission
+#print axioms Periods.Surgery.CircuitJet.first
+#print axioms Periods.Surgery.CircuitJet.witness
+#print axioms Periods.Surgery.CircuitJet.bill_cont
+#print axioms Periods.Surgery.CircuitJet.find
+#print axioms Periods.Surgery.CircuitJet.first_find
+#print axioms Periods.Surgery.CircuitJet.two_returns
+#print axioms Periods.Surgery.CircuitJet.by_slope
 #print axioms Periods.Surgery.CircuitRatio.analytic
 #print axioms Periods.Surgery.CircuitRatio.factor
 #print axioms Periods.Surgery.CircuitRatio.one_step
