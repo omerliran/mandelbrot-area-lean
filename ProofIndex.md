@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,434 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,869 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,460 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,880 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6640,6 +6640,17 @@ These 36,434 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryMassLiftRate](MandelbrotArea/SurgeryMassLiftRate.lean) **`MandelbrotArea.Periods.Surgery.MassLift.`** `rate` `tube`
 * [SurgeryMassLiftStation](MandelbrotArea/SurgeryMassLiftStation.lean) **`MandelbrotArea.Periods.Surgery.MassLift.`** `flow` `station`
 * [SurgeryMean](MandelbrotArea/SurgeryMean.lean) **`MandelbrotArea.Periods.Surgery.Mean.`** `disk` `integrable` `polar` `real`
+* [SurgeryMeanReturnBill](MandelbrotArea/SurgeryMeanReturnBill.lean) **`MandelbrotArea.Periods.Surgery.MeanReturn.`** `exp_one_pow` `integral_fixed` `majorant`
+* [SurgeryMeanReturnChart](MandelbrotArea/SurgeryMeanReturnChart.lean) **`MandelbrotArea.Periods.Surgery.MeanReturn.`** `all_multiples` `half_image`
+* [SurgeryMeanReturnCost](MandelbrotArea/SurgeryMeanReturnCost.lean) **`MandelbrotArea.Periods.Surgery.MeanReturn.`** `expense_cont` `expense_integrable` `lower` `price`
+* [SurgeryMeanReturnEdge](MandelbrotArea/SurgeryMeanReturnEdge.lean) **`MandelbrotArea.Periods.Surgery.MeanReturn.`** `edge`
+* [SurgeryMeanReturnHit](MandelbrotArea/SurgeryMeanReturnHit.lean) **`MandelbrotArea.Periods.Surgery.MeanReturn.`** `locate` `score_of_zero`
+* [SurgeryMeanReturnMaximum](MandelbrotArea/SurgeryMeanReturnMaximum.lean) **`MandelbrotArea.Periods.Surgery.MeanReturn.`** `peak` `steep`
+* [SurgeryMeanReturnMean](MandelbrotArea/SurgeryMeanReturnMean.lean) **`MandelbrotArea.Periods.Surgery.MeanReturn.`** `budget_of_multiples` `expense.eq_1` `mean`
+* [SurgeryMeanReturnPromise](MandelbrotArea/SurgeryMeanReturnPromise.lean) **`MandelbrotArea.Periods.Surgery.MeanReturn.`** `promise`
+* [SurgeryMeanReturnReverse](MandelbrotArea/SurgeryMeanReturnReverse.lean) **`MandelbrotArea.Periods.Surgery.MeanReturn.`** `equivalence` `of_scores` `radius_le`
+* [SurgeryMeanReturnScales](MandelbrotArea/SurgeryMeanReturnScales.lean) **`MandelbrotArea.Periods.Surgery.MeanReturn.`** `Scales.mono` `coverage` `scores`
+* [SurgeryMeanReturnSignal](MandelbrotArea/SurgeryMeanReturnSignal.lean) **`MandelbrotArea.Periods.Surgery.MeanReturn.Signal.`** `find_component` `zero`
 * [SurgeryMirror](MandelbrotArea/SurgeryMirror.lean) **`MandelbrotArea.Periods.Surgery.Mirror.`** `agree` `conjugate_det` `conjugate_dilation` `exterior_bound` `exterior_det` `inside.eq_1` `inside_deriv` `inside_det` `inside_inj` `norm_inside` `norm_outside` `outside.eq_1` `outside_det` `outside_diff` `outside_dilation` `outside_inj` `outside_slope` `reciprocal.eq_1` `reciprocal_deriv`
 * [SurgeryMobile](MandelbrotArea/SurgeryMobile.lean) **`MandelbrotArea.Periods.Surgery.Tower.mobile.`** `big` `charts` `coverage` `price`
 * [SurgeryMobius](MandelbrotArea/SurgeryMobius.lean) **`MandelbrotArea.Periods.Surgery.Induced.`** `disk_gap` `unit_sum`

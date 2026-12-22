@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryMeanReturnCost
+import MandelbrotArea.SurgeryMeanReturnHit
+import MandelbrotArea.SurgeryMeanReturnEdge
+import MandelbrotArea.SurgeryMeanReturnBill
+import MandelbrotArea.SurgeryMeanReturnMaximum
+import MandelbrotArea.SurgeryMeanReturnSignal
+import MandelbrotArea.SurgeryMeanReturnChart
+import MandelbrotArea.SurgeryMeanReturnMean
+import MandelbrotArea.SurgeryMeanReturnPromise
+import MandelbrotArea.SurgeryMeanReturnScales
+import MandelbrotArea.SurgeryMeanReturnReverse
 import MandelbrotArea.SurgeryJetCutRemove
 import MandelbrotArea.SurgeryJetCutCorrection
 import MandelbrotArea.SurgeryJetCutExtract
@@ -2236,6 +2247,31 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.MeanReturn.expense_cont
+#check Periods.Surgery.MeanReturn.expense_integrable
+#check Periods.Surgery.MeanReturn.lower
+#check Periods.Surgery.MeanReturn.price
+#check Periods.Surgery.MeanReturn.locate
+#check Periods.Surgery.MeanReturn.score_of_zero
+#check Periods.Surgery.MeanReturn.edge
+#check Periods.Surgery.MeanReturn.exp_one_pow
+#check Periods.Surgery.MeanReturn.integral_fixed
+#check Periods.Surgery.MeanReturn.majorant
+#check Periods.Surgery.MeanReturn.peak
+#check Periods.Surgery.MeanReturn.steep
+#check Periods.Surgery.MeanReturn.Signal.zero
+#check Periods.Surgery.MeanReturn.Signal.find_component
+#check Periods.Surgery.MeanReturn.half_image
+#check Periods.Surgery.MeanReturn.all_multiples
+#check Periods.Surgery.MeanReturn.mean
+#check Periods.Surgery.MeanReturn.budget_of_multiples
+#check Periods.Surgery.MeanReturn.promise
+#check Periods.Surgery.MeanReturn.Scales.mono
+#check Periods.Surgery.MeanReturn.scores
+#check Periods.Surgery.MeanReturn.coverage
+#check Periods.Surgery.MeanReturn.radius_le
+#check Periods.Surgery.MeanReturn.of_scores
+#check Periods.Surgery.MeanReturn.equivalence
 #check Periods.Surgery.JetCut.primitive_an
 #check Periods.Surgery.JetCut.base
 #check Periods.Surgery.JetCut.primitive_coeff
@@ -9612,6 +9648,31 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.MeanReturn.expense_cont
+#print axioms Periods.Surgery.MeanReturn.expense_integrable
+#print axioms Periods.Surgery.MeanReturn.lower
+#print axioms Periods.Surgery.MeanReturn.price
+#print axioms Periods.Surgery.MeanReturn.locate
+#print axioms Periods.Surgery.MeanReturn.score_of_zero
+#print axioms Periods.Surgery.MeanReturn.edge
+#print axioms Periods.Surgery.MeanReturn.exp_one_pow
+#print axioms Periods.Surgery.MeanReturn.integral_fixed
+#print axioms Periods.Surgery.MeanReturn.majorant
+#print axioms Periods.Surgery.MeanReturn.peak
+#print axioms Periods.Surgery.MeanReturn.steep
+#print axioms Periods.Surgery.MeanReturn.Signal.zero
+#print axioms Periods.Surgery.MeanReturn.Signal.find_component
+#print axioms Periods.Surgery.MeanReturn.half_image
+#print axioms Periods.Surgery.MeanReturn.all_multiples
+#print axioms Periods.Surgery.MeanReturn.mean
+#print axioms Periods.Surgery.MeanReturn.budget_of_multiples
+#print axioms Periods.Surgery.MeanReturn.promise
+#print axioms Periods.Surgery.MeanReturn.Scales.mono
+#print axioms Periods.Surgery.MeanReturn.scores
+#print axioms Periods.Surgery.MeanReturn.coverage
+#print axioms Periods.Surgery.MeanReturn.radius_le
+#print axioms Periods.Surgery.MeanReturn.of_scores
+#print axioms Periods.Surgery.MeanReturn.equivalence
 #print axioms Periods.Surgery.JetCut.primitive_an
 #print axioms Periods.Surgery.JetCut.base
 #print axioms Periods.Surgery.JetCut.primitive_coeff

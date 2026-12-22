@@ -5,6 +5,55 @@ namespace is `MandelbrotArea.Periods.Surgery`. The symbols $R$ and $r$
 are the dynamical pullback scale and the fixed source radius in the
 [parameter chart criterion](MandelbrotArea/DistortionData.lean), respectively.
 
+## First derivatives at shrinking scales
+
+Put $D_n(z)=(f_z^n)'(z)$, where $f_z(w)=w^2+z$ and the prime is a
+spatial derivative. In $D_n'(x)$ the differentiation is with respect to
+the **parameter**. Write $I_n(x,R)=\int_{B(x,R)}\log^+|D_n(z)|\,dA(z)$.
+
+For $c$ outside the attracting locus, the following are
+[equivalent](MandelbrotArea/SurgeryMeanReturnReverse.lean).
+
+1. Infinitely many attracting components have bounded score
+   $|c-a|^2J^2$ for one common bound. Here $a$ is the center and $J$
+   the modulus of the multiplier derivative there.
+2. For some $B>0$ there are arbitrarily small $R>0$, points
+   $|x-c|\le BR$ and integers $n$ satisfying
+   [three tests](MandelbrotArea/SurgeryMeanReturnSignal.lean)
+   $$
+      |D_n(x)|\ge 1/4096,\qquad
+      R|D_n'(x)|>108|D_n(x)|,\qquad I_n(x,R)\le 6\pi R^2,
+   $$
+   together with the following [mean bounds](MandelbrotArea/SurgeryMeanReturnHit.lean).
+   For each $1\le q\le n$ there is an integer $k\ge1$ with
+   $I_{qk}(x,2R)\le24 k\pi R^2$.
+
+For sufficiency one can replace $24$ by any fixed $K$.
+[Coverage follows](MandelbrotArea/SurgeryMeanReturnScales.lean) at
+every noncenter with such witnesses. This is a characterization of
+bounded scores, a sufficient condition for coverage. Existence of the
+witnesses at every infinitely renormalizable parameter remains open.
+
+### Why the first derivative suffices
+
+The logarithmic majorant $2(12+\log^+|D_n|)$ has average at most $36$
+on the first disk. The derivative test forces a zero $a$ there.
+Its exact period $q$ can be any integer from $1$ to $n$. The Taylor
+coefficient of order $k$ at $a$ of $D_{qk}$ has modulus $J^k$, with all
+lower coefficients zero. Thus
+[the larger disk pays at least](MandelbrotArea/SurgeryMeanReturnCost.lean)
+$k\pi R^2(\log(RJ)-1/2)$, giving a uniform bound on $|c-a|J$.
+
+Conversely take $n$ equal to the component period and $RJ=1/32$.
+[Every multiple](MandelbrotArea/SurgeryMeanReturnChart.lean) satisfies
+$|D_{nk}|\le64$ on $B(a,4R)$, by the multiplier half disk and Koebe's
+quarter theorem. Thus $k=n$ works simultaneously for all candidate
+periods. To pick $x$, maximize $|D_n(z)/(z-a)|$ on $|z-a|=R/128$.
+The maximum is at least $J$ by analytic continuation across $a$.
+[The inward slope](MandelbrotArea/SurgeryMeanReturnEdge.lean)
+at this maximum gives $|D_n'(x)|\ge128|D_n(x)|/R$.
+This yields [all three tests at once](MandelbrotArea/SurgeryMeanReturnPromise.lean).
+
 ## Finite logarithmic detection at every radius
 
 Take any entire function $f$ with $f(c)\ne0$, a radius $R>0$ and
