@@ -5,6 +5,53 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Exact positive-degree mass of every row
+
+Let $t_{jk,i}$ be the [Taylor array](#orthogonality-of-the-shifted-dynamical-rows).
+All row products restricted to **positive** Taylor degrees have closed
+evaluations. Put
+$$
+ p_j=4^{-j}\binom{2j}j,\quad J_j=2j+1,\quad
+ H_j=\sum_{r=0}^j p_r^2,\qquad
+ L_j=\sum_{r=0}^{j-1}\frac{H_r}{(r+1)J_r}.
+$$
+For $D_{jl}=\sum_{k\ge0,i\ge1}t_{kl,i}\overline{t_{jk,i}}$,
+[Lean proves](MandelbrotArea/FaberRadicalPeel.lean)
+$$
+ \boxed{\displaystyle
+ D_{jj}=\frac2\pi\left(L_j+\frac{H_j}{J_j}\right),\qquad
+ D_{jl}=\frac{J_j p_j p_l}{\pi(l-j)}
+ \left(\frac{H_j}{J_j p_j^2}-\frac{H_l}{J_l p_l^2}\right)\quad(j\ne l).}
+$$
+Thus [the weighted square mass](MandelbrotArea/FaberRadicalMass.lean)
+$\sum_{k\ge0,i\ge1}(2k+1)|t_{jk,i}|^2$ equals $J_j D_{jj}$.
+For $j=0$ it is exactly **$2/\pi$**. This sum includes all columns.
+The index-dependent selection in the exterior area series remains open.
+
+### Calculation of the constant term
+
+At zero the reciprocal dynamical chart has numerator $A=\sqrt{1-X^2}$.
+Since $A^2+X^2=1$, a matched polynomial of degree $2j+1$,
+multiplied by $X^{2j+1}$, can be written in the corresponding basis
+for degree $2j+3$. [Uniqueness](MandelbrotArea/FaberRadicalUnique.lean)
+and removal of the one new unwanted coefficient give the
+[recursion](MandelbrotArea/FaberRadicalStep.lean)
+$t_{j+1,k,0}=t_{j,k+1,0}-t_{j,0,0}t_{0,k,0}$. It yields
+[the explicit matrix](MandelbrotArea/FaberRadicalCauchy.lean)
+$$
+ t_{jk,0}=-\frac{J_j p_j p_k}{2(j+k+1)}.
+$$
+For unequal indices, partial fractions reduce its product to
+[the first sum](MandelbrotArea/FaberRadicalMoment.lean)
+$$
+ \sum_{k\ge0}\frac{J_j^2p_j^2p_k^2}{4(k+j+1)}=\frac{H_j}{\pi}.
+$$
+The telescoping difference in $k$ uses $k^2p_k^2/(k+j)$, which
+tends to $1/\pi$ by [Wallis' product](MandelbrotArea/FaberRadicalWallis.lean).
+For [the diagonal](MandelbrotArea/FaberRadicalDiagonal.lean)
+a second difference uses $k^2p_k^2/(k+j)^2$, tending to zero.
+Subtracting the constant products from the full array gives the result.
+
 ## Orthogonality of the shifted dynamical rows
 
 For $t_{jk,i}=[z^i]T_{jk}(z)$ from the

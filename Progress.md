@@ -10,6 +10,8 @@ two independent ways to recover the exact sum.
 
 [Pointwise coverage from shrinking copies](Distortion.md#pointwise-coverage-from-shrinking-copies). Lean proves coverage and infinitely many bounded component scores under weaker forward distortion and marking assumptions. Existence of these copies at every infinite return is open.
 
+[Exact positive-degree mass of every row](AtOne.md#exact-positive-degree-mass-of-every-row). All positive Taylor degrees together give a finite binomial expression divided by π for each pair of rows. In the first row the weighted mass is 2/π.
+
 [Orthogonality of the shifted dynamical rows](AtOne.md#orthogonality-of-the-shifted-dynamical-rows). The full Taylor arrays of any two odd Grunsky rows satisfy an absolutely convergent correlation identity at every relative shift.
 
 [Reconstruction from one dynamical row](AtOne.md#reconstruction-from-one-dynamical-row). For each odd part of an index, one Grunsky row yields all logarithmic and exterior coefficients across powers of two. The odd block has an entrywise inverse at almost every landing angle.

@@ -12,6 +12,20 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberRadicalWallis
+import MandelbrotArea.FaberRadicalHull
+import MandelbrotArea.FaberRadicalUnique
+import MandelbrotArea.FaberRadicalBase
+import MandelbrotArea.FaberRadicalStep
+import MandelbrotArea.FaberRadicalCauchy
+import MandelbrotArea.FaberRadicalLimits
+import MandelbrotArea.FaberRadicalSums
+import MandelbrotArea.FaberRadicalMoment
+import MandelbrotArea.FaberRadicalSecond
+import MandelbrotArea.FaberRadicalDiagonal
+import MandelbrotArea.FaberRadicalOff
+import MandelbrotArea.FaberRadicalPeel
+import MandelbrotArea.FaberRadicalMass
 import MandelbrotArea.FaberHardyPartial
 import MandelbrotArea.FaberHardyAbel
 import MandelbrotArea.FaberHardyRim
@@ -2304,6 +2318,51 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Bernoulli.p_zero
+#check Faber.Bernoulli.p_pos
+#check Faber.Bernoulli.p_succ
+#check Faber.Bernoulli.product
+#check Faber.Bernoulli.limit
+#check Faber.Bernoulli.neutral
+#check Faber.Bernoulli.model
+#check Faber.Bernoulli.Hull.sub
+#check Faber.Bernoulli.Hull.mul
+#check Faber.Bernoulli.Hull.shift
+#check Faber.Bernoulli.Hull.raise
+#check Faber.Bernoulli.Hull.kill
+#check Faber.Bernoulli.Hull.canonical_eq
+#check Faber.Bernoulli.last
+#check Faber.Bernoulli.base_zero
+#check Faber.Bernoulli.base_square
+#check Faber.Bernoulli.baseline
+#check Faber.Bernoulli.base_odd
+#check Faber.Bernoulli.first_row
+#check Faber.Bernoulli.advance
+#check Faber.Bernoulli.next
+#check Faber.Bernoulli.value_step
+#check Faber.Bernoulli.inv_coeff
+#check Faber.Bernoulli.initial
+#check Faber.Bernoulli.cauchy
+#check Faber.Bernoulli.p_limit
+#check Faber.Bernoulli.flux_limit
+#check Faber.Bernoulli.correction_limit
+#check Faber.Bernoulli.telescope
+#check Faber.Bernoulli.moment_zero
+#check Faber.Bernoulli.moment_step
+#check Faber.Bernoulli.moment_nonneg
+#check Faber.Bernoulli.moment_sum
+#check Faber.Bernoulli.constantMass_nonneg
+#check Faber.Bernoulli.augmented_nonneg
+#check Faber.Bernoulli.upper
+#check Faber.Bernoulli.lower
+#check Faber.Bernoulli.augmented_sum
+#check Faber.Bernoulli.diagonal_sum
+#check Faber.Bernoulli.split
+#check Faber.Bernoulli.low
+#check Faber.Bernoulli.peel
+#check Faber.Bernoulli.positive
+#check Faber.Bernoulli.weighted
+#check Faber.Bernoulli.first
 #check Faber.Hardy.square
 #check Faber.Hardy.paired
 #check Faber.Hardy.disk
@@ -9860,6 +9919,51 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Bernoulli.p_zero
+#print axioms Faber.Bernoulli.p_pos
+#print axioms Faber.Bernoulli.p_succ
+#print axioms Faber.Bernoulli.product
+#print axioms Faber.Bernoulli.limit
+#print axioms Faber.Bernoulli.neutral
+#print axioms Faber.Bernoulli.model
+#print axioms Faber.Bernoulli.Hull.sub
+#print axioms Faber.Bernoulli.Hull.mul
+#print axioms Faber.Bernoulli.Hull.shift
+#print axioms Faber.Bernoulli.Hull.raise
+#print axioms Faber.Bernoulli.Hull.kill
+#print axioms Faber.Bernoulli.Hull.canonical_eq
+#print axioms Faber.Bernoulli.last
+#print axioms Faber.Bernoulli.base_zero
+#print axioms Faber.Bernoulli.base_square
+#print axioms Faber.Bernoulli.baseline
+#print axioms Faber.Bernoulli.base_odd
+#print axioms Faber.Bernoulli.first_row
+#print axioms Faber.Bernoulli.advance
+#print axioms Faber.Bernoulli.next
+#print axioms Faber.Bernoulli.value_step
+#print axioms Faber.Bernoulli.inv_coeff
+#print axioms Faber.Bernoulli.initial
+#print axioms Faber.Bernoulli.cauchy
+#print axioms Faber.Bernoulli.p_limit
+#print axioms Faber.Bernoulli.flux_limit
+#print axioms Faber.Bernoulli.correction_limit
+#print axioms Faber.Bernoulli.telescope
+#print axioms Faber.Bernoulli.moment_zero
+#print axioms Faber.Bernoulli.moment_step
+#print axioms Faber.Bernoulli.moment_nonneg
+#print axioms Faber.Bernoulli.moment_sum
+#print axioms Faber.Bernoulli.constantMass_nonneg
+#print axioms Faber.Bernoulli.augmented_nonneg
+#print axioms Faber.Bernoulli.upper
+#print axioms Faber.Bernoulli.lower
+#print axioms Faber.Bernoulli.augmented_sum
+#print axioms Faber.Bernoulli.diagonal_sum
+#print axioms Faber.Bernoulli.split
+#print axioms Faber.Bernoulli.low
+#print axioms Faber.Bernoulli.peel
+#print axioms Faber.Bernoulli.positive
+#print axioms Faber.Bernoulli.weighted
+#print axioms Faber.Bernoulli.first
 #print axioms Faber.Hardy.square
 #print axioms Faber.Hardy.paired
 #print axioms Faber.Hardy.disk

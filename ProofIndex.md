@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,658 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,937 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,718 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,951 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -847,6 +847,20 @@ These 36,658 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberPullRegular](MandelbrotArea/FaberPullRegular.lean) **`MandelbrotArea.Faber.Pull.`** `Regular.cost_eq` `Regular.cost_le` `Regular.cost_sum` `Regular.free` `Regular.le_total` `Regular.mem` `Regular.ne` `Regular.pos` `Regular.sum` `Regular.total_pos` `Regular.weight_pos` `typical`
 * [FaberPullStretch](MandelbrotArea/FaberPullStretch.lean) **`MandelbrotArea.Faber.Pull.`** `forward_growth` `from_frame` `reverse_growth`
 * [FaberPullWeight](MandelbrotArea/FaberPullWeight.lean) **`MandelbrotArea.Faber.Pull.`** `geometric_upper` `weight.eq_1` `weight_nonneg` `weight_sum`
+* [FaberRadicalBase](MandelbrotArea/FaberRadicalBase.lean) **`MandelbrotArea.Faber.Bernoulli.`** `base.eq_1` `base_odd` `base_square` `base_zero` `baseline` `first_row`
+* [FaberRadicalCauchy](MandelbrotArea/FaberRadicalCauchy.lean) **`MandelbrotArea.Faber.Bernoulli.`** `cauchy` `initial` `inv_coeff` `value.eq_1` `value_step`
+* [FaberRadicalDiagonal](MandelbrotArea/FaberRadicalDiagonal.lean) **`MandelbrotArea.Faber.Bernoulli.`** `augmented.eq_1` `augmented_sum` `diagonal_sum` `running.eq_1` `tailMass.eq_1`
+* [FaberRadicalHull](MandelbrotArea/FaberRadicalHull.lean) **`MandelbrotArea.Faber.Bernoulli.`** `Hull.eq_1` `Hull.eq_2` `Hull.eq_def` `Hull.mul` `Hull.raise` `Hull.shift` `Hull.sub` `model` `neutral`
+* [FaberRadicalLimits](MandelbrotArea/FaberRadicalLimits.lean) **`MandelbrotArea.Faber.Bernoulli.`** `correction.eq_1` `correction_limit` `flux.eq_1` `flux_limit` `p_limit`
+* [FaberRadicalMass](MandelbrotArea/FaberRadicalMass.lean) **`MandelbrotArea.Faber.Bernoulli.`** `first` `weighted`
+* [FaberRadicalMoment](MandelbrotArea/FaberRadicalMoment.lean) **`MandelbrotArea.Faber.Bernoulli.`** `moment_nonneg` `moment_sum` `partialSquare.eq_1`
+* [FaberRadicalOff](MandelbrotArea/FaberRadicalOff.lean) **`MandelbrotArea.Faber.Bernoulli.`** `bilinear.eq_1` `low` `split`
+* [FaberRadicalPeel](MandelbrotArea/FaberRadicalPeel.lean) **`MandelbrotArea.Faber.Bernoulli.`** `peel` `positive`
+* [FaberRadicalSecond](MandelbrotArea/FaberRadicalSecond.lean) **`MandelbrotArea.Faber.Bernoulli.`** `augmented_nonneg` `constantMass.eq_1` `constantMass_nonneg` `lower` `upper`
+* [FaberRadicalStep](MandelbrotArea/FaberRadicalStep.lean) **`MandelbrotArea.Faber.Bernoulli.`** `advance` `next`
+* [FaberRadicalSums](MandelbrotArea/FaberRadicalSums.lean) **`MandelbrotArea.Faber.Bernoulli.`** `moment.eq_1` `moment_step` `moment_zero` `telescope`
+* [FaberRadicalUnique](MandelbrotArea/FaberRadicalUnique.lean) **`MandelbrotArea.Faber.Bernoulli.`** `Hull.canonical_eq` `Hull.kill` `last`
+* [FaberRadicalWallis](MandelbrotArea/FaberRadicalWallis.lean) **`MandelbrotArea.Faber.Bernoulli.`** `limit` `p.eq_1` `p_pos` `p_succ` `p_zero` `product`
 * [FaberReturnArc](MandelbrotArea/FaberReturnArc.lean) **`MandelbrotArea.Faber.Return.`** `arc.eq_1` `arc_average` `arc_measure` `clip.eq_1` `integrable_const` `kernel.eq_1` `kernel_integrable` `kernel_integral` `kernel_norm_bound`
 * [FaberReturnBound](MandelbrotArea/FaberReturnBound.lean) **`MandelbrotArea.Faber.Return.`** `green_sum` `on_circle` `single.eq_1` `single_bound` `single_integrable`
 * [FaberReturnBoundary](MandelbrotArea/FaberReturnBoundary.lean) **`MandelbrotArea.Faber.Return.`** `along_continuous` `along_integrable` `along_limit` `boundary_limit` `compact` `safe_approach` `safe_critical` `safe_exterior` `safe_land`
