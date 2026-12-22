@@ -12,6 +12,21 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FoldResidueOff
+import MandelbrotArea.FoldResiduePeriod
+import MandelbrotArea.FoldResiduePower
+import MandelbrotArea.FoldResidueDense
+import MandelbrotArea.FoldResidueBoth
+import MandelbrotArea.FoldResidueEquivalence
+import MandelbrotArea.FoldResidueFocus
+import MandelbrotArea.FoldResidueTerminal
+import MandelbrotArea.FoldResidueBridge
+import MandelbrotArea.FoldResidueSets
+import MandelbrotArea.FoldResidueFence
+import MandelbrotArea.FoldResidueRadius
+import MandelbrotArea.FoldResidueMinimum
+import MandelbrotArea.FoldResidueCollapse
+import MandelbrotArea.FoldResidueShrinking
 import MandelbrotArea.OrbitFoldRecord
 import MandelbrotArea.OrbitFoldBlock
 import MandelbrotArea.OrbitFoldSegment
@@ -2420,6 +2435,30 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.FoldResidue.off
+#check Periods.FoldResidue.tile_gap
+#check Periods.FoldResidue.fences
+#check Periods.FoldResidue.factor
+#check Periods.FoldResidue.Reverse.separated
+#check Periods.FoldResidue.dense_tail
+#check Periods.FoldResidue.all_lags
+#check Periods.FoldResidue.closed_pairs
+#check Periods.FoldResidue.reverse
+#check Periods.FoldResidue.equivalence
+#check Periods.FoldResidue.focus
+#check Periods.FoldResidue.terminal
+#check Periods.FoldResidue.Active.pass
+#check Periods.FoldResidue.obstruction
+#check Periods.FoldResidue.Bridges.sufficient
+#check Periods.FoldResidue.parts
+#check Periods.FoldResidue.peak_iff
+#check Periods.FoldResidue.fence_iff
+#check Periods.FoldResidue.radius_attained
+#check Periods.FoldResidue.separation_attained
+#check Periods.FoldResidue.collapse
+#check Periods.FoldResidue.coverage_or_collapse
+#check Periods.FoldResidue.small
+#check Periods.FoldResidue.vanishing
 #check Periods.OrbitFold.record_le
 #check Periods.OrbitFold.first
 #check Periods.OrbitFold.bound
@@ -10317,6 +10356,30 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.FoldResidue.off
+#print axioms Periods.FoldResidue.tile_gap
+#print axioms Periods.FoldResidue.fences
+#print axioms Periods.FoldResidue.factor
+#print axioms Periods.FoldResidue.Reverse.separated
+#print axioms Periods.FoldResidue.dense_tail
+#print axioms Periods.FoldResidue.all_lags
+#print axioms Periods.FoldResidue.closed_pairs
+#print axioms Periods.FoldResidue.reverse
+#print axioms Periods.FoldResidue.equivalence
+#print axioms Periods.FoldResidue.focus
+#print axioms Periods.FoldResidue.terminal
+#print axioms Periods.FoldResidue.Active.pass
+#print axioms Periods.FoldResidue.obstruction
+#print axioms Periods.FoldResidue.Bridges.sufficient
+#print axioms Periods.FoldResidue.parts
+#print axioms Periods.FoldResidue.peak_iff
+#print axioms Periods.FoldResidue.fence_iff
+#print axioms Periods.FoldResidue.radius_attained
+#print axioms Periods.FoldResidue.separation_attained
+#print axioms Periods.FoldResidue.collapse
+#print axioms Periods.FoldResidue.coverage_or_collapse
+#print axioms Periods.FoldResidue.small
+#print axioms Periods.FoldResidue.vanishing
 #print axioms Periods.OrbitFold.record_le
 #print axioms Periods.OrbitFold.first
 #print axioms Periods.OrbitFold.bound

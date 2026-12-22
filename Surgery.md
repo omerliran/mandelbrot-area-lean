@@ -5,6 +5,68 @@ namespace is `MandelbrotArea.Periods.Surgery`. The symbols $R$ and $r$
 are the dynamical pullback scale and the fixed source radius in the
 [parameter chart criterion](MandelbrotArea/DistortionData.lean), respectively.
 
+## Central returns and the inverse map
+
+Let $K$ be the closed orbit of zero and $P_i=f_c^i(c)$, with
+**InfiniteReturns** as below. The [power bound on pairs](#near-opposite-orbit-points-and-derivative-growth)
+has a geometric meaning. Lean proves [equivalence](MandelbrotArea/FoldResidueEquivalence.lean)
+of the following three conditions, allowing the integer power and positive
+constant to change.
+
+* For each fixed lag, $|P_i+P_{i+\ell}|\ge\delta |P_i|^k$ for all
+  sufficiently large $i$. The same $k,\delta$ work for every $\ell>0$.
+* The same bound holds for every $i$ and every $\ell>0$.
+* $f_c$ has a Hölder continuous inverse on $K$. The precise inequality is
+  $r|x-y|^{m+1}\le |f_c(x)-f_c(y)|$ for all $x,y\in K$ and some $r>0$.
+
+Returns arbitrarily close to zero imply that [every tail is dense](MandelbrotArea/FoldResidueDense.lean)
+in $K$. Thus a bound for a fixed lag extends to $x,f_c^\ell(x)$.
+Apply it first at $x=P_i$ and let $\ell$ vary, then use density a second
+time to get the [bound on $K$ times $K$](MandelbrotArea/FoldResidueBoth.lean).
+Use both orders of the pair and factor the difference of squares.
+For the [converse](MandelbrotArea/FoldResiduePower.lean), split into
+$|x|\le |x-y|$ and its complement.
+
+### A test using two successive scales
+
+For each period $q$ of a level define $C_q$ and $T_q$ as the closures of
+the sets of $P_i$ with $q\mid i+1$ and $q\nmid i+1$, respectively.
+Both quantities
+
+$$
+ R_q=\max_{x\in C_q}|x|,\qquad
+ s_q=\min_{x\in T_q,\,y\in K}|x+y|
+$$
+
+are [attained](MandelbrotArea/FoldResidueRadius.lean) and
+[strictly positive](MandelbrotArea/FoldResidueMinimum.lean).
+Indeed, away from the central residue an image has a unique preimage
+in $K$. Compactness of the finitely many noncentral parts gives a
+common threshold. In particular, $|P_i+P_j|<s_q$ forces both
+$i+1$ and $j+1$ to be multiples of $q$.
+
+If uniform subexponential growth fails, then for **every** $k$ and
+$\varepsilon>0$ there are arbitrarily large periods $q$ such that
+
+$$
+ s_p<\varepsilon R_q^k\qquad\text{for every larger period }p .
+$$
+
+To prove this, start at any prescribed level. Shrink the coefficient
+of the power bound so its violations must have both visit times divisible
+by that level's period. A [single positive lag](MandelbrotArea/FoldResidueFocus.lean)
+realizes infinitely many violations. Only divisors of that lag can be
+common periods for both visit times. Take the [largest such period](MandelbrotArea/FoldResidueTerminal.lean)
+still carrying infinitely many violations. A larger $p$ with the reverse
+inequality would capture all those violations, contradicting maximality.
+
+Lean also derives this [conclusion from failure of coverage under rapid
+drops](MandelbrotArea/FoldResidueCollapse.lean). This comparison by itself
+leaves a real limitation. The [separations tend to zero](MandelbrotArea/FoldResidueShrinking.lean)
+along the periods, so ruling out the displayed conclusion would also
+require $R_q\to0$. No such shrinkage is assumed in the inverse-map
+criterion above.
+
 ## Near-opposite orbit points and derivative growth
 
 Write $P_i=f_c^i(c)$, $D_i=(f_c^i)'(c)$ and $K$ for the closure of the orbit

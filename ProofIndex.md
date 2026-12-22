@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,070 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,053 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,094 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,068 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1037,6 +1037,21 @@ These 37,070 theorem names come from the Lean environment used by [Audit.lean](A
 * [FoldOpen](MandelbrotArea/FoldOpen.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Folds.Chart.`** `branched`
 * [FoldRadius](MandelbrotArea/FoldRadius.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Folds.`** `Chart.radius` `bounded` `inset` `loss_one`
 * [FoldRanges](MandelbrotArea/FoldRanges.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Folds.`** `concentrated` `log_range` `separated_range`
+* [FoldResidueBoth](MandelbrotArea/FoldResidueBoth.lean) **`MandelbrotArea.Periods.FoldResidue.`** `closed_pairs`
+* [FoldResidueBridge](MandelbrotArea/FoldResidueBridge.lean) **`MandelbrotArea.Periods.FoldResidue.`** `Bridges.sufficient` `obstruction`
+* [FoldResidueCollapse](MandelbrotArea/FoldResidueCollapse.lean) **`MandelbrotArea.Periods.FoldResidue.`** `collapse` `coverage_or_collapse`
+* [FoldResidueDense](MandelbrotArea/FoldResidueDense.lean) **`MandelbrotArea.Periods.FoldResidue.`** `all_lags` `dense_tail`
+* [FoldResidueEquivalence](MandelbrotArea/FoldResidueEquivalence.lean) **`MandelbrotArea.Periods.FoldResidue.`** `equivalence` `reverse`
+* [FoldResidueFence](MandelbrotArea/FoldResidueFence.lean) **`MandelbrotArea.Periods.FoldResidue.`** `fence_iff`
+* [FoldResidueFocus](MandelbrotArea/FoldResidueFocus.lean) **`MandelbrotArea.Periods.FoldResidue.`** `focus`
+* [FoldResidueMinimum](MandelbrotArea/FoldResidueMinimum.lean) **`MandelbrotArea.Periods.FoldResidue.`** `separation_attained`
+* [FoldResidueOff](MandelbrotArea/FoldResidueOff.lean) **`MandelbrotArea.Periods.FoldResidue.`** `off` `tile_gap`
+* [FoldResiduePeriod](MandelbrotArea/FoldResiduePeriod.lean) **`MandelbrotArea.Periods.FoldResidue.`** `fences`
+* [FoldResiduePower](MandelbrotArea/FoldResiduePower.lean) **`MandelbrotArea.Periods.FoldResidue.`** `Reverse.separated` `factor`
+* [FoldResidueRadius](MandelbrotArea/FoldResidueRadius.lean) **`MandelbrotArea.Periods.FoldResidue.`** `radius_attained`
+* [FoldResidueSets](MandelbrotArea/FoldResidueSets.lean) **`MandelbrotArea.Periods.FoldResidue.`** `parts` `peak_iff`
+* [FoldResidueShrinking](MandelbrotArea/FoldResidueShrinking.lean) **`MandelbrotArea.Periods.FoldResidue.`** `small` `vanishing`
+* [FoldResidueTerminal](MandelbrotArea/FoldResidueTerminal.lean) **`MandelbrotArea.Periods.FoldResidue.`** `Active.pass` `terminal`
 * [FoldSpacing](MandelbrotArea/FoldSpacing.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Folds.`** `Choice.estimate` `Choice.inject` `Choice.spacing` `cost_one` `regular_estimate` `separation`
 * [FoldVisits](MandelbrotArea/FoldVisits.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Folds.`** `Encounter.early` `Encounter.next` `chart` `occurrence` `sparse_of_visits`
 * [FormalCycle](MandelbrotArea/FormalCycle.lean) **`MandelbrotArea.Periods.Susceptibility.`** `contribution` `contribution_low` `contribution_step` `remove.eq_1` `remove_constant` `remove_low` `remove_step` `skips`

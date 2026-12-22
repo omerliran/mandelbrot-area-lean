@@ -17,6 +17,7 @@ import MandelbrotArea.ExceptionalIntegral
 import MandelbrotArea.FaberChartCertificate
 import MandelbrotArea.FaberProjectArea
 import MandelbrotArea.FatouCore
+import MandelbrotArea.FoldResidueShrinking
 import MandelbrotArea.GenericCoverage
 import MandelbrotArea.HankelEndpoint
 import MandelbrotArea.HeightAreas
@@ -28,7 +29,6 @@ import MandelbrotArea.LocalCubicRateCoverage
 import MandelbrotArea.LocalCubicTargetCoverage
 import MandelbrotArea.MissedReturns
 import MandelbrotArea.OptimalSublevel
-import MandelbrotArea.OrbitFoldClosed
 import MandelbrotArea.PairedCoverage
 import MandelbrotArea.ParameterLossJets
 import MandelbrotArea.PassageTest
@@ -145,5 +145,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 8053 do throwError "Expected 8053 project modules, checked {found}"
+  unless found == 8068 do throwError "Expected 8068 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"
