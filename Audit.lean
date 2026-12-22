@@ -34,6 +34,7 @@ import MandelbrotArea.ParameterLossJets
 import MandelbrotArea.PassageTest
 import MandelbrotArea.PerturbCriterion
 import MandelbrotArea.PerturbTest
+import MandelbrotArea.PrecriticalLandingsBridge
 import MandelbrotArea.PrincipalNestCascade
 import MandelbrotArea.PushInverseFind
 import MandelbrotArea.PushObstruction
@@ -145,5 +146,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 8081 do throwError "Expected 8081 project modules, checked {found}"
+  unless found == 8082 do throwError "Expected 8082 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"
