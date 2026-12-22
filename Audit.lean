@@ -95,6 +95,7 @@ import MandelbrotArea.QuadTransferKoebeCauchyHarnackPeerBridge
 import MandelbrotArea.QuadTransferKoebeDensityNullBridge
 import MandelbrotArea.QuadTransferKoebeGainMarginBridge
 import MandelbrotArea.QuadTransferKoebeHiddenLandingDiskBridge
+import MandelbrotArea.QuadTransferKoebeHiddenShellPrefixBridge
 import MandelbrotArea.QuadTransferKoebeLipschitzSupplyBridge
 import MandelbrotArea.QuadTransferKoebeMultiScalePerturbBridge
 import MandelbrotArea.QuadTransferKoebeStrictInteriorShellBridge
@@ -281,5 +282,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 8217 do throwError "Expected 8217 project modules, checked {found}"
+  unless found == 8218 do throwError "Expected 8218 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"
