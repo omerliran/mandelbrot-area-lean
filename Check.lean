@@ -12,6 +12,22 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberSliceBand
+import MandelbrotArea.FaberSliceSquare
+import MandelbrotArea.FaberSliceCancel
+import MandelbrotArea.FaberSliceDegree
+import MandelbrotArea.FaberSliceHead
+import MandelbrotArea.FaberSliceRoot
+import MandelbrotArea.FaberSliceEnds
+import MandelbrotArea.FaberSliceFlux
+import MandelbrotArea.FaberSliceGram
+import MandelbrotArea.FaberSlicePair
+import MandelbrotArea.FaberSliceShift
+import MandelbrotArea.FaberSliceFinite
+import MandelbrotArea.FaberSliceProduct
+import MandelbrotArea.FaberSliceTotal
+import MandelbrotArea.FaberSliceStrict
+import MandelbrotArea.FaberSliceArea
 import MandelbrotArea.FaberRadicalWallis
 import MandelbrotArea.FaberRadicalHull
 import MandelbrotArea.FaberRadicalUnique
@@ -2318,6 +2334,58 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Slice.slice_coeff
+#check Faber.Slice.entry_coeff
+#check Faber.Slice.factor
+#check Faber.Slice.band_zero
+#check Faber.Slice.poly_zero
+#check Faber.Slice.poly_start
+#check Faber.Slice.across
+#check Faber.Slice.even
+#check Faber.Slice.odd
+#check Faber.Slice.band_square
+#check Faber.Slice.reduced_square
+#check Faber.Slice.sum_shift
+#check Faber.Slice.sum_mono
+#check Faber.Slice.sum_right
+#check Faber.Slice.vanishing
+#check Faber.Slice.product_degree
+#check Faber.Slice.degree
+#check Faber.Slice.leading
+#check Faber.Slice.denom
+#check Faber.Slice.unit_root
+#check Faber.Slice.root_succ
+#check Faber.Slice.radical_root
+#check Faber.Slice.top_ne
+#check Faber.Slice.p_mono
+#check Faber.Slice.pair_limit
+#check Faber.Slice.scaled_limit
+#check Faber.Slice.flow_succ
+#check Faber.Slice.flow_value
+#check Faber.Slice.diff_flow
+#check Faber.Slice.diff_primitive
+#check Faber.Slice.flow_limit
+#check Faber.Slice.primitive_limit
+#check Faber.Slice.gram_symm
+#check Faber.Slice.gap
+#check Faber.Slice.positive_tail
+#check Faber.Slice.pair
+#check Faber.Slice.ordered
+#check Faber.Slice.gram_sum
+#check Faber.Slice.expansion
+#check Faber.Slice.entry
+#check Faber.Slice.translated
+#check Faber.Slice.cross
+#check Faber.Slice.mass
+#check Faber.Slice.cost_nonneg
+#check Faber.Slice.total
+#check Faber.Slice.bound
+#check Faber.Slice.cost_pos
+#check Faber.Slice.coordinate
+#check Faber.Slice.exterior
+#check Faber.Slice.term
+#check Faber.Slice.expectation
+#check Faber.Slice.area
 #check Faber.Bernoulli.p_zero
 #check Faber.Bernoulli.p_pos
 #check Faber.Bernoulli.p_succ
@@ -9919,6 +9987,58 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Slice.slice_coeff
+#print axioms Faber.Slice.entry_coeff
+#print axioms Faber.Slice.factor
+#print axioms Faber.Slice.band_zero
+#print axioms Faber.Slice.poly_zero
+#print axioms Faber.Slice.poly_start
+#print axioms Faber.Slice.across
+#print axioms Faber.Slice.even
+#print axioms Faber.Slice.odd
+#print axioms Faber.Slice.band_square
+#print axioms Faber.Slice.reduced_square
+#print axioms Faber.Slice.sum_shift
+#print axioms Faber.Slice.sum_mono
+#print axioms Faber.Slice.sum_right
+#print axioms Faber.Slice.vanishing
+#print axioms Faber.Slice.product_degree
+#print axioms Faber.Slice.degree
+#print axioms Faber.Slice.leading
+#print axioms Faber.Slice.denom
+#print axioms Faber.Slice.unit_root
+#print axioms Faber.Slice.root_succ
+#print axioms Faber.Slice.radical_root
+#print axioms Faber.Slice.top_ne
+#print axioms Faber.Slice.p_mono
+#print axioms Faber.Slice.pair_limit
+#print axioms Faber.Slice.scaled_limit
+#print axioms Faber.Slice.flow_succ
+#print axioms Faber.Slice.flow_value
+#print axioms Faber.Slice.diff_flow
+#print axioms Faber.Slice.diff_primitive
+#print axioms Faber.Slice.flow_limit
+#print axioms Faber.Slice.primitive_limit
+#print axioms Faber.Slice.gram_symm
+#print axioms Faber.Slice.gap
+#print axioms Faber.Slice.positive_tail
+#print axioms Faber.Slice.pair
+#print axioms Faber.Slice.ordered
+#print axioms Faber.Slice.gram_sum
+#print axioms Faber.Slice.expansion
+#print axioms Faber.Slice.entry
+#print axioms Faber.Slice.translated
+#print axioms Faber.Slice.cross
+#print axioms Faber.Slice.mass
+#print axioms Faber.Slice.cost_nonneg
+#print axioms Faber.Slice.total
+#print axioms Faber.Slice.bound
+#print axioms Faber.Slice.cost_pos
+#print axioms Faber.Slice.coordinate
+#print axioms Faber.Slice.exterior
+#print axioms Faber.Slice.term
+#print axioms Faber.Slice.expectation
+#print axioms Faber.Slice.area
 #print axioms Faber.Bernoulli.p_zero
 #print axioms Faber.Bernoulli.p_pos
 #print axioms Faber.Bernoulli.p_succ

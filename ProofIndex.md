@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,718 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,951 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,781 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,967 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -894,6 +894,22 @@ These 36,718 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberShiftPair](MandelbrotArea/FaberShiftPair.lean) **`MandelbrotArea.Faber.Shifts.`** `lag.eq_1` `lag_abs` `lag_summable`
 * [FaberShiftRadial](MandelbrotArea/FaberShiftRadial.lean) **`MandelbrotArea.Faber.Shifts.`** `energy_limit` `tone_limit`
 * [FaberShiftTail](MandelbrotArea/FaberShiftTail.lean) **`MandelbrotArea.Faber.Shifts.`** `mode_zero` `residual_le`
+* [FaberSliceArea](MandelbrotArea/FaberSliceArea.lean) **`MandelbrotArea.Faber.Slice.`** `area` `expectation` `ratio.eq_1` `term`
+* [FaberSliceBand](MandelbrotArea/FaberSliceBand.lean) **`MandelbrotArea.Faber.Slice.`** `across` `band_zero` `entry_coeff` `factor` `poly.eq_1` `poly_start` `poly_zero` `slice_coeff`
+* [FaberSliceCancel](MandelbrotArea/FaberSliceCancel.lean) **`MandelbrotArea.Faber.Slice.`** `reduced_square` `sum_mono` `sum_right` `sum_shift` `vanishing`
+* [FaberSliceDegree](MandelbrotArea/FaberSliceDegree.lean) **`MandelbrotArea.Faber.Slice.`** `degree` `product_degree`
+* [FaberSliceEnds](MandelbrotArea/FaberSliceEnds.lean) **`MandelbrotArea.Faber.Slice.`** `p_mono` `pair_limit` `scaled_limit`
+* [FaberSliceFinite](MandelbrotArea/FaberSliceFinite.lean) **`MandelbrotArea.Faber.Slice.`** `entry` `expansion` `weight.eq_1`
+* [FaberSliceFlux](MandelbrotArea/FaberSliceFlux.lean) **`MandelbrotArea.Faber.Slice.`** `diff_flow` `diff_primitive` `flow.eq_1` `flow_limit` `flow_succ` `flow_value` `primitive.eq_1` `primitive_limit`
+* [FaberSliceGram](MandelbrotArea/FaberSliceGram.lean) **`MandelbrotArea.Faber.Slice.`** `gap` `gram.eq_1` `gram_symm` `positive_tail`
+* [FaberSliceHead](MandelbrotArea/FaberSliceHead.lean) **`MandelbrotArea.Faber.Slice.`** `leading`
+* [FaberSlicePair](MandelbrotArea/FaberSlicePair.lean) **`MandelbrotArea.Faber.Slice.`** `pair`
+* [FaberSliceProduct](MandelbrotArea/FaberSliceProduct.lean) **`MandelbrotArea.Faber.Slice.`** `cross` `form.eq_1` `translated`
+* [FaberSliceRoot](MandelbrotArea/FaberSliceRoot.lean) **`MandelbrotArea.Faber.Slice.`** `denom` `radical_root` `root.eq_1` `root_succ` `top_ne` `unit_root`
+* [FaberSliceShift](MandelbrotArea/FaberSliceShift.lean) **`MandelbrotArea.Faber.Slice.`** `gram_sum` `ordered` `slide.eq_1`
+* [FaberSliceSquare](MandelbrotArea/FaberSliceSquare.lean) **`MandelbrotArea.Faber.Slice.`** `band_square` `even` `odd` `right.eq_1`
+* [FaberSliceStrict](MandelbrotArea/FaberSliceStrict.lean) **`MandelbrotArea.Faber.Slice.`** `bound` `coordinate` `cost_pos` `exterior`
+* [FaberSliceTotal](MandelbrotArea/FaberSliceTotal.lean) **`MandelbrotArea.Faber.Slice.`** `cost.eq_1` `cost_nonneg` `mass` `total`
 * [FaberSymbolArea](MandelbrotArea/FaberSymbolArea.lean) **`MandelbrotArea.Faber.Symbol.`** `area` `contraction.eq_1` `slope.eq_1` `slope.eq_2`
 * [FaberSymbolBergman](MandelbrotArea/FaberSymbolBergman.lean) **`MandelbrotArea.Faber.Symbol.`** `cost_pos` `diskCost.eq_1` `disk_multiply` `scaled_cost` `wt_anti` `wt_nonneg`
 * [FaberSymbolBound](MandelbrotArea/FaberSymbolBound.lean) **`MandelbrotArea.Faber.Symbol.`** `bound` `paired_limit`

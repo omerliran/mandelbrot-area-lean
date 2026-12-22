@@ -10,6 +10,8 @@ two independent ways to recover the exact sum.
 
 [Pointwise coverage from shrinking copies](Distortion.md#pointwise-coverage-from-shrinking-copies). Lean proves coverage and infinitely many bounded component scores under weaker forward distortion and marking assumptions. Existence of these copies at every infinite return is open.
 
+[A finite calculation at each positive Taylor degree](AtOne.md#a-finite-calculation-at-each-positive-taylor-degree). Factoring out a universal square root gives an exact finite Gram formula for each pair of degrees. The normalized diagonal sums to one and yields an expectation for the area.
+
 [Exact positive-degree mass of every row](AtOne.md#exact-positive-degree-mass-of-every-row). All positive Taylor degrees together give a finite binomial expression divided by π for each pair of rows. In the first row the weighted mass is 2/π.
 
 [Orthogonality of the shifted dynamical rows](AtOne.md#orthogonality-of-the-shifted-dynamical-rows). The full Taylor arrays of any two odd Grunsky rows satisfy an absolutely convergent correlation identity at every relative shift.

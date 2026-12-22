@@ -5,6 +5,75 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## A finite calculation at each positive Taylor degree
+
+Use $B(y,z)=\sum_{\ell\ge0} B_\ell(z)y^\ell$ from the
+[block identity](#all-coefficient-blocks-in-a-dyadic-row), with
+$B_0=1$, $B_1=-C/2$ and $B(y,0)=\sqrt{1-y}$. Every positive
+parameter degree $i$ satisfies
+$$
+ [z^i]B(y,z)=\sqrt{1-y}\,R_i(y),\qquad
+ R_i(y)=\sum_{a=0}^{2i-2} w_{ia}y^{a+1}.
+$$
+The [degree is exactly $2i-1$](MandelbrotArea/FaberSliceRoot.lean).
+Put
+$$
+ G_{ab}=\frac{2(2a+2b+3)}{1-4(a-b)^2},\qquad
+ Q_{ij}=\sum_{a=0}^{2i-2}\sum_{b=0}^{2j-2}w_{ia}\overline{w_{jb}}\,G_{ab}.
+$$
+For all $i,j>0$, [the infinite column sum](MandelbrotArea/FaberSliceProduct.lean)
+equals the following finite expression.
+$$
+ \sum_{k\ge0}(2k+1)[z^i]B_{k+1}(z)\,\overline{[z^j]B_{k+1}(z)}
+     = Q_{ij}/\pi .
+$$
+
+### A normalized distribution for the endpoint
+
+Let $p_n=\operatorname{Re} Q_{n+1,n+1}/2$ for $n\ge0$.
+Each $p_n$ is [strictly positive](MandelbrotArea/FaberSliceStrict.lean),
+even at a vanishing exterior coefficient.
+The [positive-degree mass $2/\pi$](#exact-positive-degree-mass-of-every-row)
+and the new finite evaluation give [the normalization](MandelbrotArea/FaberSliceTotal.lean)
+$\sum_{n\ge0}p_n=1$. The [endpoint and area identities](MandelbrotArea/FaberSliceArea.lean)
+are
+$$
+ \boxed{\displaystyle
+ r_n=\frac{4n|w_{n+1,0}|^2}{p_n},\qquad
+ F(1)=\sum_{n\ge0}p_n r_n,\qquad
+ \frac{|M|}{\pi}=\sum_{n\ge0}p_n(1-r_n).}
+$$
+Indeed $w_{n+1,0}=-b_n/2$. The two series converge absolutely.
+There is no assumption that $r_n\le1$. A closed evaluation of the
+expectation is still needed.
+
+### Why the calculation terminates
+
+Write $R_0=1$ and $C_i=[z^i]C$. Comparing parameter coefficients in
+$B(y,z)^2=B(zy^2,z)-yC(z)$ gives
+$$
+ (1-y)\sum_{h=0}^i R_h R_{i-h}
+  =\sum_{k=0}^i y^{2k}[z^{i-k}]B_k(z)-y C_i.
+$$
+The right hand side vanishes at one by $B(z,z)=C(z)$.
+[Partial sums of its coefficients](MandelbrotArea/FaberSliceCancel.lean)
+therefore vanish from index $2i$ on. Induction on $i$ gives
+[the degree bound](MandelbrotArea/FaberSliceDegree.lean) and
+$2[y^{2i-1}]R_i=-[y^i]\sqrt{1-y}$.
+
+For the Gram formula put $s_n=[y^n]\sqrt{1-y}$, extended by zero
+to negative indices. At separation $d\ge0$ use
+$X_n=4n(n+d)s_ns_{n+d}$, $Y_n=(4n+2d-3)X_n$. The
+[telescoping identities](MandelbrotArea/FaberSliceFlux.lean) are
+$$
+ X_{n+1}-X_n=(1-4n-2d)s_ns_{n+d},\quad
+ Y_{n+1}-Y_n=(1-4d^2)s_ns_{n+d}.
+$$
+The limits are $0$ and $4/\pi$, respectively.
+Thus [the translated square-root sum](MandelbrotArea/FaberSliceShift.lean)
+$\sum_{k\ge0}(2k+1)s_{k-a}s_{k-b}$ is $G_{ab}/\pi$.
+The remaining expansion has only finitely many terms.
+
 ## Exact positive-degree mass of every row
 
 Let $t_{jk,i}$ be the [Taylor array](#orthogonality-of-the-shifted-dynamical-rows).
