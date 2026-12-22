@@ -20,6 +20,36 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## Area variation to every order
+
+Write $J(e,c)=\sum_{j\ge0}a_j(c)e^j$ as below. For $S\subset H$
+measurable define $B(S)=\int_S\sum_j |a_j|^2\,dA$ and
+$$
+ T_n(e,S)=\int_S \operatorname{Re}\sum_{j=0}^n
+ a_j(c)e^j\overline{a_{n-j}(c)e^{n-j}}\,dA(c).
+$$
+For every atlas and $|e|<1$ the [area series](MandelbrotArea/SurgeryAreaSeriesSum.lean)
+sums to $|h_e(S)|$. In fact $|T_n(e,S)|\le B(S)|e|^n$ since
+[reflection](MandelbrotArea/SurgeryAreaSeriesPair.lean) pairs the
+terms indexed by $j$ and $n-j$. For any countable disjoint family
+of measurable pieces $S_i\subset H$ the [total absolute error](MandelbrotArea/SurgeryAreaSeriesTail.lean) satisfies
+$$
+ \sum_i\left| |h_e(S_i)|-\sum_{j=0}^{n-1}T_j(e,S_i)\right|
+ \le 16\pi\,\frac{|e|^n}{1-|e|}.
+$$
+This estimate also applies to the single piece $H$.
+
+In particular $T_0=|S|$ and
+$T_1=2\operatorname{Re}(e\int_S a_1\,dA)$.
+Taking $n=2$ proves [real Fréchet differentiability](MandelbrotArea/SurgeryAreaSeriesDifferential.lean).
+In the [physical quartic coordinate](MandelbrotArea/SurgeryAreaSeriesQuartic.lean)
+$t=e/131072$ the derivative at zero sends a direction $\xi$ to
+$$
+  2\operatorname{Re}\left(\xi\int_S W'(c)\,dA(c)\right).
+$$
+This controls the variation of the selected images. It leaves the
+initial area $|H|$ and the contribution of $M\setminus H$ open.
+
 ## Integrating the quartic response up to the boundary
 
 For every admissible atlas write

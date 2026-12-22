@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryAreaSeriesKernel
+import MandelbrotArea.SurgeryAreaSeriesPair
+import MandelbrotArea.SurgeryAreaSeriesDensity
+import MandelbrotArea.SurgeryAreaSeriesSum
+import MandelbrotArea.SurgeryAreaSeriesTail
+import MandelbrotArea.SurgeryAreaSeriesLinear
+import MandelbrotArea.SurgeryAreaSeriesDifferential
+import MandelbrotArea.SurgeryAreaSeriesQuartic
 import MandelbrotArea.SurgeryEnergyAngle
 import MandelbrotArea.SurgeryEnergyMass
 import MandelbrotArea.SurgeryEnergyCoeffs
@@ -2193,6 +2201,29 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.AreaSeries.steps
+#check Periods.Surgery.AreaSeries.jacobian_series
+#check Periods.Surgery.AreaSeries.part_zero
+#check Periods.Surgery.AreaSeries.part_one
+#check Periods.Surgery.AreaSeries.reflection
+#check Periods.Surgery.AreaSeries.part_le
+#check Periods.Surgery.AreaSeries.cap_nonneg
+#check Periods.Surgery.AreaSeries.cap_le
+#check Periods.Surgery.AreaSeries.part_continuous
+#check Periods.Surgery.AreaSeries.part_integrable
+#check Periods.Surgery.AreaSeries.part_norm
+#check Periods.Surgery.AreaSeries.term_le
+#check Periods.Surgery.AreaSeries.area_series
+#check Periods.Surgery.AreaSeries.term_zero
+#check Periods.Surgery.AreaSeries.remainder
+#check Periods.Surgery.AreaSeries.cap_additive
+#check Periods.Surgery.AreaSeries.family_error
+#check Periods.Surgery.AreaSeries.linear_apply
+#check Periods.Surgery.AreaSeries.term_one
+#check Periods.Surgery.AreaSeries.error_two
+#check Periods.Surgery.AreaSeries.area_derivative
+#check Periods.Surgery.AreaSeries.quartic_integral
+#check Periods.Surgery.AreaSeries.quartic_derivative
 #check Periods.Surgery.TimeEnergy.disk
 #check Periods.Surgery.TimeEnergy.along_cont
 #check Periods.Surgery.TimeEnergy.along_sum
@@ -9459,6 +9490,29 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.AreaSeries.steps
+#print axioms Periods.Surgery.AreaSeries.jacobian_series
+#print axioms Periods.Surgery.AreaSeries.part_zero
+#print axioms Periods.Surgery.AreaSeries.part_one
+#print axioms Periods.Surgery.AreaSeries.reflection
+#print axioms Periods.Surgery.AreaSeries.part_le
+#print axioms Periods.Surgery.AreaSeries.cap_nonneg
+#print axioms Periods.Surgery.AreaSeries.cap_le
+#print axioms Periods.Surgery.AreaSeries.part_continuous
+#print axioms Periods.Surgery.AreaSeries.part_integrable
+#print axioms Periods.Surgery.AreaSeries.part_norm
+#print axioms Periods.Surgery.AreaSeries.term_le
+#print axioms Periods.Surgery.AreaSeries.area_series
+#print axioms Periods.Surgery.AreaSeries.term_zero
+#print axioms Periods.Surgery.AreaSeries.remainder
+#print axioms Periods.Surgery.AreaSeries.cap_additive
+#print axioms Periods.Surgery.AreaSeries.family_error
+#print axioms Periods.Surgery.AreaSeries.linear_apply
+#print axioms Periods.Surgery.AreaSeries.term_one
+#print axioms Periods.Surgery.AreaSeries.error_two
+#print axioms Periods.Surgery.AreaSeries.area_derivative
+#print axioms Periods.Surgery.AreaSeries.quartic_integral
+#print axioms Periods.Surgery.AreaSeries.quartic_derivative
 #print axioms Periods.Surgery.TimeEnergy.disk
 #print axioms Periods.Surgery.TimeEnergy.along_cont
 #print axioms Periods.Surgery.TimeEnergy.along_sum
