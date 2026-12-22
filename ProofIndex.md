@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,988 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,027 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,027 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,036 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -828,6 +828,15 @@ These 36,988 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberProfileSigned](MandelbrotArea/FaberProfileSigned.lean) **`MandelbrotArea.Faber.Profile.`** `all_orbits` `allowed` `signedWeight.eq_1` `signed_limit` `signed_row`
 * [FaberProfileTotal](MandelbrotArea/FaberProfileTotal.lean) **`MandelbrotArea.Faber.Profile.`** `field.eq_1` `field_hasSum` `field_integrable` `orbitCost.eq_1` `response_integral` `split_bound` `split_sum` `sum_norm` `sum_orbit` `totalNorm.eq_1` `totalOrbit.eq_1`
 * [FaberProfileTypical](MandelbrotArea/FaberProfileTypical.lean) **`MandelbrotArea.Faber.Profile.`** `field_continuous` `response_bound` `typical`
+* [FaberProjectArea](MandelbrotArea/FaberProjectArea.lean) **`MandelbrotArea.Faber.BergmanProjection.`** `after` `area` `area_error` `captured` `error.eq_1` `relative`
+* [FaberProjectError](MandelbrotArea/FaberProjectError.lean) **`MandelbrotArea.Faber.BergmanProjection.`** `error_sum` `geometric` `one_step`
+* [FaberProjectFinite](MandelbrotArea/FaberProjectFinite.lean) **`MandelbrotArea.Faber.BergmanProjection.`** `finite` `high_dvd` `triangular` `vanishes`
+* [FaberProjectGradient](MandelbrotArea/FaberProjectGradient.lean) **`MandelbrotArea.Faber.BergmanProjection.`** `bergman` `count_sections` `endpoint` `gradient.eq_1`
+* [FaberProjectJoint](MandelbrotArea/FaberProjectJoint.lean) **`MandelbrotArea.Faber.BergmanProjection.`** `array` `column` `layer_nonneg` `total`
+* [FaberProjectPower](MandelbrotArea/FaberProjectPower.lean) **`MandelbrotArea.Faber.BergmanProjection.`** `residual` `sum_order` `tail` `valueAt.eq_1` `value_nonneg`
+* [FaberProjectRate](MandelbrotArea/FaberProjectRate.lean) **`MandelbrotArea.Faber.BergmanProjection.`** `innerTail.eq_1` `rate` `tail_factor` `tends_zero`
+* [FaberProjectTail](MandelbrotArea/FaberProjectTail.lean) **`MandelbrotArea.Faber.BergmanProjection.`** `allocation.eq_1` `costAt.eq_1` `cutoff` `fixed` `nonneg`
+* [FaberProjectWeights](MandelbrotArea/FaberProjectWeights.lean) **`MandelbrotArea.Faber.BergmanProjection.`** `diff_sum` `shifted` `weight.eq_1` `weight_pos`
 * [FaberPullAlternative](MandelbrotArea/FaberPullAlternative.lean) **`MandelbrotArea.Faber.Pull.`** `alternative` `proceed`
 * [FaberPullAreaCloud](MandelbrotArea/FaberPullAreaCloud.lean) **`MandelbrotArea.Faber.Pull.`** `cloud_bound` `cloud_finite` `good_image`
 * [FaberPullAreaEscape](MandelbrotArea/FaberPullAreaEscape.lean) **`MandelbrotArea.Faber.Pull.`** `Branch.bound` `Branch.deriv_upper` `before`

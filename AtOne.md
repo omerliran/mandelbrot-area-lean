@@ -5,6 +5,50 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## A geometric outer expansion for the area
+
+Use the [reciprocal contraction](#a-strict-contraction-from-the-moment-series)
+with $U=b'$, where $b(z)=\sum_{j\ge0}b_j z^j$ is the exterior remainder.
+Put $w_d=1/(d+1)-1/(d+2)$ and
+$$
+ A_{dk}=w_d Q([r h^k U]_{<d+1}),\qquad
+ L_k=\sum_{d\ge k} A_{dk}.
+$$
+Here $Q$ is the [Toeplitz form](#finite-evaluation-of-every-shifted-correlation),
+$r=1/\Omega$, $h=1-r$. Each $A_{dk}$ has a finite formula, is
+nonnegative, and [vanishes for $k>d$](MandelbrotArea/FaberProjectFinite.lean).
+The [two-index sum](MandelbrotArea/FaberProjectJoint.lean) is absolutely convergent.
+$$
+ F(1)=\sum_{k\ge0}L_k,\qquad |M|=\pi\left(1-\sum_{k\ge0}L_k\right).
+$$
+For $D_k=F(1)-\sum_{j<k}L_j$ and $\eta=1-2/\pi$ the
+[relative contribution](MandelbrotArea/FaberProjectArea.lean) and
+[error rate](MandelbrotArea/FaberProjectRate.lean) are
+$$
+ \boxed{\quad \frac{2}{\pi}D_k\le L_k\le D_k,\qquad
+ 0\le D_{k+1}\le\eta D_k,\qquad D_k=o(\eta^k).\quad}
+$$
+
+### Derivation
+
+Write $E_d(V)=\sum_{0\le i<d}|[z^i]V|^2$.
+In the [derivative calculation](MandelbrotArea/FaberProjectGradient.lean)
+a fixed coefficient in position $i$ has total weight
+$\sum_{d\ge i}w_d=1/(i+1)$, so
+$\sum_d w_d E_{d+1}(b')=\sum_n n|b_n|^2=F(1)$.
+The [finite telescoping identity](MandelbrotArea/FaberProjectPower.lean)
+then gives the exact remainder
+$$
+ D_k=\sum_{d\ge k} w_d E_{d+1}(h^k b')
+ \le \eta^k \sum_{d\ge k} w_d E_{d+1}(b').
+$$
+The last tail tends to zero. Applying the same contraction once to
+the exact remainder proves the relative estimate.
+
+The geometric control is in $k$. For fixed $k$ the sum over $d$
+still involves unbounded Taylor degrees. This leaves the finite
+evaluation of the area unresolved.
+
 ## A strict contraction from the moment series
 
 Let $\Omega(z)=\sum_{q\ge0}m_q z^q$ use the

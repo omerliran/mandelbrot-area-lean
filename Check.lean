@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberProjectWeights
+import MandelbrotArea.FaberProjectTail
+import MandelbrotArea.FaberProjectGradient
+import MandelbrotArea.FaberProjectPower
+import MandelbrotArea.FaberProjectFinite
+import MandelbrotArea.FaberProjectJoint
+import MandelbrotArea.FaberProjectError
+import MandelbrotArea.FaberProjectRate
+import MandelbrotArea.FaberProjectArea
 import MandelbrotArea.FaberInverseSeries
 import MandelbrotArea.FaberInverseFinite
 import MandelbrotArea.FaberInverseStable
@@ -2394,6 +2403,38 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.BergmanProjection.weight_pos
+#check Faber.BergmanProjection.diff_sum
+#check Faber.BergmanProjection.shifted
+#check Faber.BergmanProjection.nonneg
+#check Faber.BergmanProjection.fixed
+#check Faber.BergmanProjection.cutoff
+#check Faber.BergmanProjection.count_sections
+#check Faber.BergmanProjection.bergman
+#check Faber.BergmanProjection.endpoint
+#check Faber.BergmanProjection.value_nonneg
+#check Faber.BergmanProjection.tail
+#check Faber.BergmanProjection.residual
+#check Faber.BergmanProjection.sum_order
+#check Faber.BergmanProjection.high_dvd
+#check Faber.BergmanProjection.vanishes
+#check Faber.BergmanProjection.triangular
+#check Faber.BergmanProjection.finite
+#check Faber.BergmanProjection.array
+#check Faber.BergmanProjection.column
+#check Faber.BergmanProjection.total
+#check Faber.BergmanProjection.layer_nonneg
+#check Faber.BergmanProjection.error_sum
+#check Faber.BergmanProjection.one_step
+#check Faber.BergmanProjection.geometric
+#check Faber.BergmanProjection.tends_zero
+#check Faber.BergmanProjection.tail_factor
+#check Faber.BergmanProjection.rate
+#check Faber.BergmanProjection.area
+#check Faber.BergmanProjection.captured
+#check Faber.BergmanProjection.relative
+#check Faber.BergmanProjection.after
+#check Faber.BergmanProjection.area_error
 #check Faber.ReciprocalRow.origin
 #check Faber.ReciprocalRow.recursion
 #check Faber.ReciprocalRow.inv_zero
@@ -10227,6 +10268,38 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.BergmanProjection.weight_pos
+#print axioms Faber.BergmanProjection.diff_sum
+#print axioms Faber.BergmanProjection.shifted
+#print axioms Faber.BergmanProjection.nonneg
+#print axioms Faber.BergmanProjection.fixed
+#print axioms Faber.BergmanProjection.cutoff
+#print axioms Faber.BergmanProjection.count_sections
+#print axioms Faber.BergmanProjection.bergman
+#print axioms Faber.BergmanProjection.endpoint
+#print axioms Faber.BergmanProjection.value_nonneg
+#print axioms Faber.BergmanProjection.tail
+#print axioms Faber.BergmanProjection.residual
+#print axioms Faber.BergmanProjection.sum_order
+#print axioms Faber.BergmanProjection.high_dvd
+#print axioms Faber.BergmanProjection.vanishes
+#print axioms Faber.BergmanProjection.triangular
+#print axioms Faber.BergmanProjection.finite
+#print axioms Faber.BergmanProjection.array
+#print axioms Faber.BergmanProjection.column
+#print axioms Faber.BergmanProjection.total
+#print axioms Faber.BergmanProjection.layer_nonneg
+#print axioms Faber.BergmanProjection.error_sum
+#print axioms Faber.BergmanProjection.one_step
+#print axioms Faber.BergmanProjection.geometric
+#print axioms Faber.BergmanProjection.tends_zero
+#print axioms Faber.BergmanProjection.tail_factor
+#print axioms Faber.BergmanProjection.rate
+#print axioms Faber.BergmanProjection.area
+#print axioms Faber.BergmanProjection.captured
+#print axioms Faber.BergmanProjection.relative
+#print axioms Faber.BergmanProjection.after
+#print axioms Faber.BergmanProjection.area_error
 #print axioms Faber.ReciprocalRow.origin
 #print axioms Faber.ReciprocalRow.recursion
 #print axioms Faber.ReciprocalRow.inv_zero
