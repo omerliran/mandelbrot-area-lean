@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,460 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,880 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,483 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,889 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6564,6 +6564,15 @@ These 36,460 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryIntervalVanish](MandelbrotArea/SurgeryIntervalVanish.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `bounded` `discrepancy.eq_1` `vanish`
 * [SurgeryIntervalVertex](MandelbrotArea/SurgeryIntervalVertex.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `backward` `shifted_le` `vertex`
 * [SurgeryIntervalWitness](MandelbrotArea/SurgeryIntervalWitness.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `Witness.big` `Witness.late` `Witness.separate` `Witness.small` `cheap` `cost_floor` `right_floor`
+* [SurgeryIsolatedCauchy](MandelbrotArea/SurgeryIsolatedCauchy.lean) **`MandelbrotArea.Periods.Surgery.Isolated.`** `low_of_sphere`
+* [SurgeryIsolatedGrid](MandelbrotArea/SurgeryIsolatedGrid.lean) **`MandelbrotArea.Periods.Surgery.Isolated.`** `aperture` `grid.eq_1` `grid_close` `place.eq_1` `point.eq_1` `rounding` `snap.eq_1` `snap_close`
+* [SurgeryIsolatedInfinite](MandelbrotArea/SurgeryIsolatedInfinite.lean) **`MandelbrotArea.Periods.Surgery.Isolated.`** `Repeat.coverage` `Repeat.scores` `equivalent`
+* [SurgeryIsolatedNet](MandelbrotArea/SurgeryIsolatedNet.lean) **`MandelbrotArea.Periods.Surgery.Isolated.`** `finite_directions` `fixed_grid`
+* [SurgeryIsolatedRegion](MandelbrotArea/SurgeryIsolatedRegion.lean) **`MandelbrotArea.Periods.Surgery.Isolated.`** `region`
+* [SurgeryIsolatedRepeat](MandelbrotArea/SurgeryIsolatedRepeat.lean) **`MandelbrotArea.Periods.Surgery.Isolated.`** `repeat_of_scores`
+* [SurgeryIsolatedStep](MandelbrotArea/SurgeryIsolatedStep.lean) **`MandelbrotArea.Periods.Surgery.Isolated.`** `choose` `step_limit` `step_pos`
+* [SurgeryIsolatedSums](MandelbrotArea/SurgeryIsolatedSums.lean) **`MandelbrotArea.Periods.Surgery.Isolated.Low.`** `price` `sphere`
+* [SurgeryIsolatedTrial](MandelbrotArea/SurgeryIsolatedTrial.lean) **`MandelbrotArea.Periods.Surgery.Isolated.Trial.`** `component` `root`
 * [SurgeryJetCutBound](MandelbrotArea/SurgeryJetCutBound.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `geometric` `primitive_bound`
 * [SurgeryJetCutCorrection](MandelbrotArea/SurgeryJetCutCorrection.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `corrected.eq_1` `corrected_an` `corrected_zero` `slope_id`
 * [SurgeryJetCutCut](MandelbrotArea/SurgeryJetCutCut.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `stop`

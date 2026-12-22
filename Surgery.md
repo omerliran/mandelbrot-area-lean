@@ -5,6 +5,50 @@ namespace is `MandelbrotArea.Periods.Surgery`. The symbols $R$ and $r$
 are the dynamical pullback scale and the fixed source radius in the
 [parameter chart criterion](MandelbrotArea/DistortionData.lean), respectively.
 
+## One fixed offset on a dyadic grid
+
+Write $R=2^{-j}$, round each coordinate of $c$ down to the mesh
+$R/8$, and add $(u+iv)R/8$ to get $x$. Use
+$Q_{n+1}(z)=f_z^{n+1}(0)$ and $D_{n+1}(z)=(f_z^{n+1})'(z)$.
+At this one dyadic point, [test](MandelbrotArea/SurgeryIsolatedTrial.lean)
+the following two conditions for a single $n\ge0$.
+
+* Either $Q_{n+1}(x)=0$ or the [finite power sum test](MandelbrotArea/ContactDivision.lean)
+  passes. Explicitly, form $b_k=[t^k]Q_{n+1}'(x-t)/Q_{n+1}(x-t)$ by
+  polynomial division. For some $1\le i\le4\cdot 2^n$, with $m=(n+2)i$,
+  require $R^m |b_{m-1}|>2^n$.
+* For every coefficient $d_k=[t^k]D_{n+1}(x-t)$ through the degree of
+  the polynomial, require $(4R)^k |d_k|\le64$.
+
+Once $j,u,v,n$ and the two cell indices are specified, all comparisons
+can be squared and use only rational arithmetic. The test has no disk
+integrals, auxiliary return times or preassigned exact period.
+
+For every $c$ outside the attracting locus, [Lean proves](MandelbrotArea/SurgeryIsolatedInfinite.lean)
+that infinitely many bounded scores are equivalent to the existence of
+**one pair of integers** $(u,v)$ such that for infinitely many $j$
+there is an $n$ passing both tests. This suffices for coverage.
+The integer $n$ may vary with $j$. There is no bound here on how
+soon a passing level must occur, and the result does not prove
+recurrence of this test from infinite renormalizability.
+
+### Both directions
+
+The first test locates a center $a$ within $R$ of $x$. Its exact period
+divides $n+1$. The second test [bounds](MandelbrotArea/SurgeryIsolatedSums.lean)
+$|D_{n+1}|$ by $128$ on $|z-x|=2R$, so the multiple-period estimate
+gives $RJ\le86$. At fixed offset this bounds $|c-a|J$.
+
+Conversely, [every point](MandelbrotArea/SurgeryIsolatedRegion.lean)
+with $|x-a|\le R/2$ works when $RJ\le1/40$ and $n+1$ is the period.
+The power sum test handles ties between nearest roots.
+[Cauchy's estimate](MandelbrotArea/SurgeryIsolatedCauchy.lean) on the
+circle of radius $4R$ gives the coefficient bounds. Choose $j$ with
+$1/80\le RJ\le1/40$ at centers approaching $c$. A score bound $C$
+gives $|c-a|\le80\sqrt C R$. A [finite set of offsets](MandelbrotArea/SurgeryIsolatedNet.lean)
+then suffices at all levels. [One of them recurs](MandelbrotArea/SurgeryIsolatedRepeat.lean)
+at arbitrarily fine scales.
+
 ## First derivatives at shrinking scales
 
 Put $D_n(z)=(f_z^n)'(z)$, where $f_z(w)=w^2+z$ and the prime is a

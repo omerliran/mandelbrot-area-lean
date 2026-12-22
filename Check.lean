@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryIsolatedSums
+import MandelbrotArea.SurgeryIsolatedCauchy
+import MandelbrotArea.SurgeryIsolatedTrial
+import MandelbrotArea.SurgeryIsolatedRegion
+import MandelbrotArea.SurgeryIsolatedGrid
+import MandelbrotArea.SurgeryIsolatedNet
+import MandelbrotArea.SurgeryIsolatedStep
+import MandelbrotArea.SurgeryIsolatedRepeat
+import MandelbrotArea.SurgeryIsolatedInfinite
 import MandelbrotArea.SurgeryMeanReturnCost
 import MandelbrotArea.SurgeryMeanReturnHit
 import MandelbrotArea.SurgeryMeanReturnEdge
@@ -2247,6 +2256,25 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.Isolated.Low.price
+#check Periods.Surgery.Isolated.Low.sphere
+#check Periods.Surgery.Isolated.low_of_sphere
+#check Periods.Surgery.Isolated.Trial.root
+#check Periods.Surgery.Isolated.Trial.component
+#check Periods.Surgery.Isolated.region
+#check Periods.Surgery.Isolated.rounding
+#check Periods.Surgery.Isolated.snap_close
+#check Periods.Surgery.Isolated.grid_close
+#check Periods.Surgery.Isolated.aperture
+#check Periods.Surgery.Isolated.finite_directions
+#check Periods.Surgery.Isolated.fixed_grid
+#check Periods.Surgery.Isolated.step_pos
+#check Periods.Surgery.Isolated.step_limit
+#check Periods.Surgery.Isolated.choose
+#check Periods.Surgery.Isolated.repeat_of_scores
+#check Periods.Surgery.Isolated.Repeat.scores
+#check Periods.Surgery.Isolated.Repeat.coverage
+#check Periods.Surgery.Isolated.equivalent
 #check Periods.Surgery.MeanReturn.expense_cont
 #check Periods.Surgery.MeanReturn.expense_integrable
 #check Periods.Surgery.MeanReturn.lower
@@ -9648,6 +9676,25 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.Isolated.Low.price
+#print axioms Periods.Surgery.Isolated.Low.sphere
+#print axioms Periods.Surgery.Isolated.low_of_sphere
+#print axioms Periods.Surgery.Isolated.Trial.root
+#print axioms Periods.Surgery.Isolated.Trial.component
+#print axioms Periods.Surgery.Isolated.region
+#print axioms Periods.Surgery.Isolated.rounding
+#print axioms Periods.Surgery.Isolated.snap_close
+#print axioms Periods.Surgery.Isolated.grid_close
+#print axioms Periods.Surgery.Isolated.aperture
+#print axioms Periods.Surgery.Isolated.finite_directions
+#print axioms Periods.Surgery.Isolated.fixed_grid
+#print axioms Periods.Surgery.Isolated.step_pos
+#print axioms Periods.Surgery.Isolated.step_limit
+#print axioms Periods.Surgery.Isolated.choose
+#print axioms Periods.Surgery.Isolated.repeat_of_scores
+#print axioms Periods.Surgery.Isolated.Repeat.scores
+#print axioms Periods.Surgery.Isolated.Repeat.coverage
+#print axioms Periods.Surgery.Isolated.equivalent
 #print axioms Periods.Surgery.MeanReturn.expense_cont
 #print axioms Periods.Surgery.MeanReturn.expense_integrable
 #print axioms Periods.Surgery.MeanReturn.lower

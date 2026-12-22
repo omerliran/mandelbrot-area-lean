@@ -38,6 +38,8 @@ two independent ways to recover the exact sum.
 
 [Exact quadrature for the first two periods](Periodic.md#exact-quadrature-for-the-first-two-periods). All integrable holomorphic moments of the main cardioid and period-two disk reduce to three evaluations. Their combined signed area derivative in real quartic time is $-3\pi/8$.
 
+[One fixed offset on a dyadic grid](Surgery.md#one-fixed-offset-on-a-dyadic-grid). A fixed pair of integers and a single return time per successful level suffice to characterize infinitely many bounded scores outside the attracting locus. Each test uses finite polynomial arithmetic.
+
 [First derivatives at shrinking scales](Surgery.md#first-derivatives-at-shrinking-scales). Infinitely many bounded scores are equivalent outside the attracting locus to first derivative and logarithmic mean tests, with fixed absolute thresholds. Existence of such scales in general remains open.
 
 [Finite logarithmic detection at every radius](Surgery.md#finite-logarithmic-detection-at-every-radius). A logarithmic disk average bounds the number of coefficients needed to detect a nearby zero. The proof works for entire functions with any fixed margin between the detection and exclusion disks.
