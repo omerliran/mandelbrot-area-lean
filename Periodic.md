@@ -20,6 +20,41 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## Holomorphic response on the full interior
+
+Write $Q_i(c)=f_c^i(c)$ in this section. Let $U$ be any open subset of
+$M$. Choose $g_{c,n}$ holomorphic in the disk of radius five, continuous
+on its closure and bounded by $B$ on its circle for $c\in U$.
+Assume only that $g_{c,n}(Q_i(c))$ is holomorphic in $c$ for all $n,i$.
+Then for each $i$ the parameter function
+$$
+ R_i(c)=\sum_{n\ge0} r_{n,i}(c),\qquad
+ r_{n,i}(c)=(A_c^n g_{c,n})(Q_i(c))
+$$
+is [holomorphic on $U$](MandelbrotArea/SurgeryResponseSeries.lean),
+and differentiation is valid term by term. On every closed disk
+$\overline B(c,R)\subset U$, $R>0$, the [absolute bound](MandelbrotArea/SurgeryResponseCauchy.lean) is
+$$
+ \sum_n |r_{n,i}'(c)| \le 35840 B/R.
+$$
+
+Division by $2Q_i(c)$ in the recurrence is harmless even at a center.
+The [logarithmic modulus](MandelbrotArea/SurgeryResponseZero.lean)
+controls the term uniformly as $Q_i(c)$ tends to zero. The value
+there is zero, so the singularity is [removable](MandelbrotArea/SurgeryResponseRows.lean).
+Every finite partial sum is bounded by $35840B$.
+[Local uniform convergence](MandelbrotArea/SurgeryResponseCompact.lean)
+follows from the Schwarz estimate and pointwise convergence. Applying
+Cauchy's inequality after aligning the phases of the finitely many
+derivatives gives the displayed bound.
+
+Take $g_{c,n}(z)=(z-c)^2$ and $i=0$. Then
+[$W(c)=-R_0(c)$](MandelbrotArea/SurgeryResponseQuartic.lean)
+is holomorphic throughout $\operatorname{int}M$, whether or not every
+interior component is attracting. This derivative formula is local.
+It does not justify integrating the series over an infinite union of
+components right up to their boundaries.
+
 ## Realizing the velocity by analytic curves
 
 For $c$ with an attracting cycle of exact period $p$, let $x$ be

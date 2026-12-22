@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,230 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,803 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,251 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,809 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6795,6 +6795,12 @@ These 36,230 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryResidualProductShort](MandelbrotArea/SurgeryResidualProductShort.lean) **`MandelbrotArea.Periods.Surgery.ResidualProduct.`** `Short.after` `Short.early` `Short.low` `Short.witness` `short`
 * [SurgeryResidualProductSuffix](MandelbrotArea/SurgeryResidualProductSuffix.lean) **`MandelbrotArea.Periods.Surgery.ResidualProduct.`** `suffix`
 * [SurgeryResidualProductTiming](MandelbrotArea/SurgeryResidualProductTiming.lean) **`MandelbrotArea.Periods.Surgery.ResidualProduct.`** `timing`
+* [SurgeryResponseCauchy](MandelbrotArea/SurgeryResponseCauchy.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.`** `derivative_sum` `total`
+* [SurgeryResponseCompact](MandelbrotArea/SurgeryResponseCompact.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TestResponse.`** `local_limit`
+* [SurgeryResponseQuartic](MandelbrotArea/SurgeryResponseQuartic.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TestResponse.`** `derivative_series` `derivative_total` `holomorphic` `tests` `velocity_formula`
+* [SurgeryResponseRows](MandelbrotArea/SurgeryResponseRows.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TestResponse.`** `row_analytic`
+* [SurgeryResponseSeries](MandelbrotArea/SurgeryResponseSeries.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.`** `absolute` `analytic` `differentiate` `family` `holomorphic` `limit` `op` `partial` `row` `small`
+* [SurgeryResponseZero](MandelbrotArea/SurgeryResponseZero.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.TestResponse.`** `near` `regular_zero`
 * [SurgeryRestriction](MandelbrotArea/SurgeryRestriction.lean) **`MandelbrotArea.Periods.Surgery.Perturb.`** `proper` `restriction` `smaller_square`
 * [SurgeryReturnFrames](MandelbrotArea/SurgeryReturnFrames.lean) **`MandelbrotArea.Periods.Surgery.Tower.`** `Gate.charge` `Gate.frequent` `Gate.rounded` `Gate.rounded_zero` `center_zero` `frequent`
 * [SurgeryRootFloorAccess](MandelbrotArea/SurgeryRootFloorAccess.lean) **`MandelbrotArea.Periods.Surgery.RootFloor.`** `access_choice` `access_eventual`

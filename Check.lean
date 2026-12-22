@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryResponseZero
+import MandelbrotArea.SurgeryResponseRows
+import MandelbrotArea.SurgeryResponseCompact
+import MandelbrotArea.SurgeryResponseSeries
+import MandelbrotArea.SurgeryResponseCauchy
+import MandelbrotArea.SurgeryResponseQuartic
 import MandelbrotArea.SurgeryDeformImplicit
 import MandelbrotArea.SurgeryDeformLaw
 import MandelbrotArea.SurgeryDeformAnalytic
@@ -2170,6 +2176,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.near
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.regular_zero
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.row_analytic
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.local_limit
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.row
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.absolute
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.partial
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.limit
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.holomorphic
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.differentiate
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.derivative_sum
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.total
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.tests
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.velocity_formula
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.holomorphic
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.derivative_series
+#check Periods.Susceptibility.Phase.Blocks.TestResponse.derivative_total
 #check Periods.Susceptibility.Phase.Blocks.KernelModulus.vary
 #check Periods.Susceptibility.Phase.Blocks.KernelModulus.origin_packet
 #check Periods.Susceptibility.Phase.Blocks.KernelModulus.origin_phase
@@ -9361,6 +9384,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.near
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.regular_zero
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.row_analytic
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.local_limit
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.row
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.absolute
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.partial
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.limit
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.holomorphic
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.differentiate
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.derivative_sum
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.Tests.total
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.tests
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.velocity_formula
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.holomorphic
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.derivative_series
+#print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.derivative_total
 #print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.vary
 #print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.origin_packet
 #print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.origin_phase
