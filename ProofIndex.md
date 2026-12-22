@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,342 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,834 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,365 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,841 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6018,6 +6018,13 @@ These 36,342 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryApproachShrink](MandelbrotArea/SurgeryApproachShrink.lean) **`MandelbrotArea.Periods.Surgery.Approach.`** `no_fixed` `radius.eq_1` `shrink`
 * [SurgeryApproachTransfer](MandelbrotArea/SurgeryApproachTransfer.lean) **`MandelbrotArea.Periods.Surgery.Approach.`** `omission` `radial_transfer` `split` `transfer` `univalent`
 * [SurgeryAreaFactor](MandelbrotArea/SurgeryAreaFactor.lean) `ContinuousLinearMap.det.eq_1` `MandelbrotArea.Periods.Surgery.Lower.distortion` `MandelbrotArea.Periods.Surgery.Lower.injective` `MandelbrotArea.Periods.Surgery.Lower.surjective` `MandelbrotArea.Periods.Surgery.crossing` `MandelbrotArea.Periods.Surgery.det_plane` `MandelbrotArea.Periods.Surgery.quarter_crossing` `MandelbrotArea.Periods.Surgery.real_columns`
+* [SurgeryAreaRealDirection](MandelbrotArea/SurgeryAreaRealDirection.lean) **`MandelbrotArea.Periods.Surgery.AreaReal.`** `full_derivative` `imaginary_stationary` `moment_eq`
+* [SurgeryAreaRealGradient](MandelbrotArea/SurgeryAreaRealGradient.lean) **`MandelbrotArea.Periods.Surgery.AreaReal.`** `bulb_deriv` `cardioid_deriv`
+* [SurgeryAreaRealIntegral](MandelbrotArea/SurgeryAreaRealIntegral.lean) **`MandelbrotArea.Periods.Surgery.AreaReal.`** `quartic_real` `real_integral` `reflected` `symmetric`
+* [SurgeryAreaRealMirror](MandelbrotArea/SurgeryAreaRealMirror.lean) **`MandelbrotArea.Periods.Surgery.AreaReal.`** `critical_conj` `derivative_conj` `row_conj` `velocity_conj`
+* [SurgeryAreaRealOne](MandelbrotArea/SurgeryAreaRealOne.lean) **`MandelbrotArea.Periods.Surgery.AreaReal.`** `bulb_in` `cardioid_in` `cardioid_mark` `cardioid_value` `parameter_deriv`
+* [SurgeryAreaRealSolve](MandelbrotArea/SurgeryAreaRealSolve.lean) **`MandelbrotArea.Periods.Surgery.AreaReal.`** `determine` `fixed` `probe_deriv`
+* [SurgeryAreaRealTwo](MandelbrotArea/SurgeryAreaRealTwo.lean) **`MandelbrotArea.Periods.Surgery.AreaReal.`** `bulb_value` `two_cycle`
 * [SurgeryAreaSeriesDensity](MandelbrotArea/SurgeryAreaSeriesDensity.lean) **`MandelbrotArea.Periods.Surgery.AreaSeries.`** `cap.eq_1` `cap_le` `cap_nonneg` `part_continuous` `part_integrable` `part_norm`
 * [SurgeryAreaSeriesDifferential](MandelbrotArea/SurgeryAreaSeriesDifferential.lean) **`MandelbrotArea.Periods.Surgery.AreaSeries.`** `area_derivative`
 * [SurgeryAreaSeriesKernel](MandelbrotArea/SurgeryAreaSeriesKernel.lean) **`MandelbrotArea.Periods.Surgery.AreaSeries.`** `jacobian_series` `part.eq_1` `part_one` `part_zero` `step.eq_1` `steps`

@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryAreaRealMirror
+import MandelbrotArea.SurgeryAreaRealIntegral
+import MandelbrotArea.SurgeryAreaRealDirection
+import MandelbrotArea.SurgeryAreaRealSolve
+import MandelbrotArea.SurgeryAreaRealTwo
+import MandelbrotArea.SurgeryAreaRealOne
+import MandelbrotArea.SurgeryAreaRealGradient
 import MandelbrotArea.SurgeryAreaSeriesKernel
 import MandelbrotArea.SurgeryAreaSeriesPair
 import MandelbrotArea.SurgeryAreaSeriesDensity
@@ -2201,6 +2208,29 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.AreaReal.critical_conj
+#check Periods.Surgery.AreaReal.row_conj
+#check Periods.Surgery.AreaReal.velocity_conj
+#check Periods.Surgery.AreaReal.derivative_conj
+#check Periods.Surgery.AreaReal.reflected
+#check Periods.Surgery.AreaReal.symmetric
+#check Periods.Surgery.AreaReal.real_integral
+#check Periods.Surgery.AreaReal.quartic_real
+#check Periods.Surgery.AreaReal.moment_eq
+#check Periods.Surgery.AreaReal.full_derivative
+#check Periods.Surgery.AreaReal.imaginary_stationary
+#check Periods.Surgery.AreaReal.probe_deriv
+#check Periods.Surgery.AreaReal.determine
+#check Periods.Surgery.AreaReal.fixed
+#check Periods.Surgery.AreaReal.two_cycle
+#check Periods.Surgery.AreaReal.bulb_value
+#check Periods.Surgery.AreaReal.cardioid_mark
+#check Periods.Surgery.AreaReal.parameter_deriv
+#check Periods.Surgery.AreaReal.cardioid_value
+#check Periods.Surgery.AreaReal.cardioid_in
+#check Periods.Surgery.AreaReal.bulb_in
+#check Periods.Surgery.AreaReal.bulb_deriv
+#check Periods.Surgery.AreaReal.cardioid_deriv
 #check Periods.Surgery.AreaSeries.steps
 #check Periods.Surgery.AreaSeries.jacobian_series
 #check Periods.Surgery.AreaSeries.part_zero
@@ -9490,6 +9520,29 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.AreaReal.critical_conj
+#print axioms Periods.Surgery.AreaReal.row_conj
+#print axioms Periods.Surgery.AreaReal.velocity_conj
+#print axioms Periods.Surgery.AreaReal.derivative_conj
+#print axioms Periods.Surgery.AreaReal.reflected
+#print axioms Periods.Surgery.AreaReal.symmetric
+#print axioms Periods.Surgery.AreaReal.real_integral
+#print axioms Periods.Surgery.AreaReal.quartic_real
+#print axioms Periods.Surgery.AreaReal.moment_eq
+#print axioms Periods.Surgery.AreaReal.full_derivative
+#print axioms Periods.Surgery.AreaReal.imaginary_stationary
+#print axioms Periods.Surgery.AreaReal.probe_deriv
+#print axioms Periods.Surgery.AreaReal.determine
+#print axioms Periods.Surgery.AreaReal.fixed
+#print axioms Periods.Surgery.AreaReal.two_cycle
+#print axioms Periods.Surgery.AreaReal.bulb_value
+#print axioms Periods.Surgery.AreaReal.cardioid_mark
+#print axioms Periods.Surgery.AreaReal.parameter_deriv
+#print axioms Periods.Surgery.AreaReal.cardioid_value
+#print axioms Periods.Surgery.AreaReal.cardioid_in
+#print axioms Periods.Surgery.AreaReal.bulb_in
+#print axioms Periods.Surgery.AreaReal.bulb_deriv
+#print axioms Periods.Surgery.AreaReal.cardioid_deriv
 #print axioms Periods.Surgery.AreaSeries.steps
 #print axioms Periods.Surgery.AreaSeries.jacobian_series
 #print axioms Periods.Surgery.AreaSeries.part_zero

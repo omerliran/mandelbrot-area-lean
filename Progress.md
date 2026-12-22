@@ -36,6 +36,8 @@ two independent ways to recover the exact sum.
 
 [A root test at the observation point](Surgery.md#a-root-test-at-the-observation-point). A single scaled logarithmic derivative or higher Taylor coefficient can certify the nearby root using the one-return disk integral. The two-return coverage criterion then needs only data based at the parameter under study.
 
+[Symmetry and the first two response functions](Periodic.md#symmetry-and-the-first-two-response-functions). The signed response on the entire attracting locus is real. On the main cardioid and the period-two disk both the response and its derivative have explicit polynomial formulas in multiplier coordinates.
+
 [Area variation to every order](Periodic.md#area-variation-to-every-order). The moving areas of countably many disjoint pieces admit a common error bound after any truncation. The first derivative in physical quartic time is the signed integral of the response derivative.
 
 [Integrating the quartic response up to the boundary](Periodic.md#integrating-the-quartic-response-up-to-the-boundary). The derivative of the quartic velocity belongs to both $L^1$ and $L^2$ across all periods. A single integrable function bounds the squared Taylor coefficients in aggregate.

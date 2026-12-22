@@ -20,6 +20,33 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## Symmetry and the first two response functions
+
+[Reflection of the orbit recurrence](MandelbrotArea/SurgeryAreaRealMirror.lean)
+gives $W'(\bar c)=\overline{W'(c)}$. Since conjugation preserves
+area and the attracting set, the [integral](MandelbrotArea/SurgeryAreaRealIntegral.lean)
+$J_H=\int_H W'(c)\,dA(c)$ is real. In physical quartic time
+the [full area differential](MandelbrotArea/SurgeryAreaRealDirection.lean)
+is $\xi\mapsto 2J_H\operatorname{Re}\xi$. Hence the imaginary
+direction has zero first variation.
+
+Put $P(u)=u/2-u^2/4$. The marked orbit calculation gives
+$$
+ \begin{aligned}
+ W(P(u))&=3(u/2)^4-2(u/2)^3, & W'(P(u))&=-6(u/2)^2 && (|u|<1),\\
+ W(c)&=1+3c+3c^2, & W'(c)&=3+6c && (|c+1|<1/4).
+ \end{aligned}
+$$
+For the [fixed point](MandelbrotArea/SurgeryAreaRealSolve.lean)
+$x=u/2$, take phase velocity $-2x^3$.
+For [period two](MandelbrotArea/SurgeryAreaRealTwo.lean), use
+$c=-1-x-x^2$ and phase velocity $(2c+1)x$.
+Both choices solve the coupled linearized phase and multiplier
+equations. Uniqueness therefore identifies the parameter velocity.
+The [derivatives](MandelbrotArea/SurgeryAreaRealGradient.lean) follow by
+differentiation on the open disks. No division by the cycle
+multiplier is required, including at the centers.
+
 ## Area variation to every order
 
 Write $J(e,c)=\sum_{j\ge0}a_j(c)e^j$ as below. For $S\subset H$
