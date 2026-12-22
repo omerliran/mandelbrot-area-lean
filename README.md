@@ -10,6 +10,8 @@ The [swarm proof directory](swarm/README.md) contains the checker version, twelv
 
 [Pointwise coverage from shrinking copies](Distortion.md#pointwise-coverage-from-shrinking-copies). Lean proves coverage and infinitely many bounded component scores under weaker forward distortion and marking assumptions. Existence of these copies at every infinite return is open.
 
+[A rate for distance to the nearest center](Surgery.md#a-rate-for-distance-to-the-nearest-center). A local count of 3n+2 across all periods through n gives two almost-everywhere logarithmic rates and a comparison with the finite escape radius.
+
 [A finite calculation at each positive Taylor degree](AtOne.md#a-finite-calculation-at-each-positive-taylor-degree). Factoring out a universal square root gives an exact finite Gram formula for each pair of degrees. The normalized diagonal sums to one and yields an expectation for the area.
 
 [Exact positive-degree mass of every row](AtOne.md#exact-positive-degree-mass-of-every-row). All positive Taylor degrees together give a finite binomial expression divided by π for each pair of rows. In the first row the weighted mass is 2/π.

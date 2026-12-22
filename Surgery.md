@@ -5,6 +5,61 @@ namespace is `MandelbrotArea.Periods.Surgery`. The symbols $R$ and $r$
 are the dynamical pullback scale and the fixed source radius in the
 [parameter chart criterion](MandelbrotArea/DistortionData.lean), respectively.
 
+## A rate for distance to the nearest center
+
+For $n\ge1$, let $d_n(c)$ be distance to the nearest center of period
+at most $n$ and write
+$$
+ R_n(c)=\operatorname{dist}\!\left(c,\{z:\exists i\le n,\ |f_z^i(z)|>3\}\right).
+$$
+For planar almost every $c$ in $M$, put $h_n=\log^+(1/d_n(c))$.
+The [new estimates](MandelbrotArea/ParameterWindowSummable.lean) are
+$$
+ \boxed{\displaystyle
+ R_n(c)\le 9(n+1)^2d_n(c)\quad(n\text{ large}),\qquad
+ \frac{h_n^3}{n^2}\longrightarrow0,\qquad
+ \sum_{n\ge1}\left(\frac{h_n}{n}\right)^3<\infty.}
+$$
+The count below is pointwise. The rates may exclude a null set.
+Any positive-area family of infinitely renormalizable parameters
+would have to satisfy both rates almost everywhere.
+
+### The local count
+
+At any $x$, if $5r\le R_n(x)$, then $B(x,r)$ contains at most
+[**$3n+2$ distinct centers**](MandelbrotArea/ParameterWindowCount.lean)
+of periods through $n$. When at least two are present, take one $a$
+of largest period $p$, with multiplier derivative of modulus $J$.
+The component at $a$ contains $B(a,1/(4J))$. A second center within
+$2r$ gives $8rJ\ge1$. On the circle of radius $4r$ about $a$ the
+spatial derivative of the $p$-fold iterate at the critical value
+is bounded by $6^p$. Each of the other $m-1$ centers is a zero
+in the half disk. The [disk product](MandelbrotArea/ParameterWindowLocal.lean)
+gives $4rJ\,2^{m-1}\le6^p$.
+
+### Area and the rate
+
+Use disks of radius $R_n(a)/8$ about the centers $a$. The radius
+function is 1-Lipschitz, so at any covered point $x$ the contributing
+centers are within $R_n(x)/5$. All disks lie in $B(0,3)$.
+[Integrating the overlap](MandelbrotArea/ParameterWindowVolume.lean)
+bounds the sum of their areas by $9\pi(3n+2)$. After shrinking the radii
+by $s\in[0,1]$, the union has area at most $9\pi(3n+2)s^2$.
+Outside it every center of period at most $n$ is at distance
+$\ge sR_n(x)/9$. [Borel-Cantelli](MandelbrotArea/ParameterWindowAlmost.lean)
+works for any horizons $n_i$ and factors $s_i$ with
+$\sum_i (3n_i+2)s_i^2<\infty$. Take $s_n=(n+1)^{-2}$.
+
+The [controlled parameter disks](MandelbrotArea/Shells.lean)
+give $R_n\ge\delta\prod_{i<n}(1-a_i)$ with $\sum_i a_i^3<\infty$,
+$0\le a_i\le1/2$. Taking logs and absorbing the polynomial loss
+into harmonic sums gives [a nonnegative sequence](MandelbrotArea/ParameterWindowEnvelope.lean)
+$b\in\ell^3$ with $h_n\le\sum_{i<n}b_i$ eventually.
+A [cubic Hardy inequality](MandelbrotArea/ParameterWindowAverage.lean)
+and the vanishing cubic mean yield the two rates.
+They leave open the area and number of components at the allowed
+distances.
+
 ## One fixed offset on a dyadic grid
 
 Write $R=2^{-j}$, round each coordinate of $c$ down to the mesh

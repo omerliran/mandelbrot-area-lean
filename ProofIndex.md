@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,781 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,967 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,823 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,981 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1536,6 +1536,20 @@ These 36,781 theorem names come from the Lean environment used by [Audit.lean](A
 * [ParabolicValue](MandelbrotArea/ParabolicValue.lean) **`MandelbrotArea.Periods.NeutralCycle.Orbit.`** `first` `simple_transfer` `sum_ne`
 * [ParameterCurvature](MandelbrotArea/ParameterCurvature.lean) **`MandelbrotArea.Periods.ReturnJet.`** `identity` `marked_derivative` `parameter_le` `universal`
 * [ParameterDisk](MandelbrotArea/ParameterDisk.lean) **`MandelbrotArea.Periods.Renorm.`** `Charts.avoids` `Charts.dyn_perturbed` `Charts.parameter_disk` `Charts.reaches_half` `Charts.target_pos` `Protected.Rp` `Protected.bound` `Protected.derivative` `Protected.first` `Protected.rp` `allowed.eq_1`
+* [ParameterWindowAlmost](MandelbrotArea/ParameterWindowAlmost.lean) **`MandelbrotArea.Periods.Window.`** `comparison` `polynomial`
+* [ParameterWindowAverage](MandelbrotArea/ParameterWindowAverage.lean) **`MandelbrotArea.Periods.Window.`** `hardy`
+* [ParameterWindowCenter](MandelbrotArea/ParameterWindowCenter.lean) **`MandelbrotArea.Periods.Window.`** `apart` `dyn_bound` `injective` `inside` `member`
+* [ParameterWindowCompare](MandelbrotArea/ParameterWindowCompare.lean) **`MandelbrotArea.Periods.Window.`** `controlled` `decreasing` `safe`
+* [ParameterWindowCount](MandelbrotArea/ParameterWindowCount.lean) **`MandelbrotArea.Periods.Window.`** `count`
+* [ParameterWindowDisks](MandelbrotArea/ParameterWindowDisks.lean) **`MandelbrotArea.Periods.Window.`** `contained` `family_iff` `interior` `overlap`
+* [ParameterWindowEnvelope](MandelbrotArea/ParameterWindowEnvelope.lean) **`MandelbrotArea.Periods.Window.`** `absorb` `combine` `envelope_ae`
+* [ParameterWindowHardy](MandelbrotArea/ParameterWindowHardy.lean) **`MandelbrotArea.Periods.Window.`** `decay` `increment` `step` `young`
+* [ParameterWindowLocal](MandelbrotArea/ParameterWindowLocal.lean) **`MandelbrotArea.Periods.Window.`** `local_product`
+* [ParameterWindowLog](MandelbrotArea/ParameterWindowLog.lean) **`MandelbrotArea.Periods.Window.`** `depth.eq_1` `harmonic_log` `major`
+* [ParameterWindowRadius](MandelbrotArea/ParameterWindowRadius.lean) **`MandelbrotArea.Periods.Window.`** `bounded` `compare` `includes` `outside` `size_mono` `size_nonneg` `size_upper`
+* [ParameterWindowScale](MandelbrotArea/ParameterWindowScale.lean) **`MandelbrotArea.Periods.Window.`** `area` `avoid` `disk.eq_1`
+* [ParameterWindowSummable](MandelbrotArea/ParameterWindowSummable.lean) **`MandelbrotArea.Periods.Window.`** `Envelope.rate` `Envelope.summable` `conclusions`
+* [ParameterWindowVolume](MandelbrotArea/ParameterWindowVolume.lean) **`MandelbrotArea.Periods.Window.`** `budget` `point`
 * [Parapuzzle](MandelbrotArea/Parapuzzle.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `M_subset_paramEquipotential` `bottcher_paramPath` `continuousAt_paramPath` `continuousOn_paramRayCurve` `continuous_paramPotential` `isBounded_paramEquipotential` `isBounded_parapuzzlePiece` `isClosed_closedParamRay` `isClosed_paramRayGraph` `isCompact_closedParamRay` `isCompact_paramPotential_ge` `isOpen_paramCutDomain` `isOpen_paramEquipotential` `isOpen_parapuzzlePiece` `mem_parapuzzlePiece_self` `paramCutDomain_antitone` `paramEquipotential_mono` `paramPath_coe` `paramPath_inj` `paramPath_not_mem_multibrot` `paramPotential.eq_1` `paramPotential_eq_one_of_mem_M` `paramPotential_eq_value` `paramPotential_le_one` `paramPotential_paramPath` `paramPotential_pos` `paramRayCurve.eq_1` `paramRayGraph.eq_1` `paramRayGraph_mono` `parapuzzlePiece_antitone` `parapuzzlePiece_laminar` `parapuzzlePiece_subset_domain` `parapuzzlePiece_subset_equipotential` `shrinks_of_iInter_closure_eq_singleton` `tendsto_paramPotential_cobounded` `volume_eq_zero_of_uniform_parapuzzle_density` `volume_paramEquipotential_ne_top` `volume_parapuzzlePiece_ne_top`
 * [ParentArc](MandelbrotArea/ParentArc.lean) **`MandelbrotArea.Periods.NeutralCycle.`** `Drop.parent` `exact_component` `exact_layer` `exact_nearby` `inner_value`
 * [ParityCancellation](MandelbrotArea/ParityCancellation.lean) **`MandelbrotArea.AlternatingZeta.`** `absolute` `amount.eq_1` `lower` `nonnegative` `parity` `scale.eq_1` `sieve` `upper`

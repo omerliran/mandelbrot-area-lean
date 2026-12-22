@@ -12,6 +12,20 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ParameterWindowRadius
+import MandelbrotArea.ParameterWindowCenter
+import MandelbrotArea.ParameterWindowLocal
+import MandelbrotArea.ParameterWindowCount
+import MandelbrotArea.ParameterWindowDisks
+import MandelbrotArea.ParameterWindowVolume
+import MandelbrotArea.ParameterWindowScale
+import MandelbrotArea.ParameterWindowAlmost
+import MandelbrotArea.ParameterWindowCompare
+import MandelbrotArea.ParameterWindowLog
+import MandelbrotArea.ParameterWindowEnvelope
+import MandelbrotArea.ParameterWindowHardy
+import MandelbrotArea.ParameterWindowAverage
+import MandelbrotArea.ParameterWindowSummable
 import MandelbrotArea.FaberSliceBand
 import MandelbrotArea.FaberSliceSquare
 import MandelbrotArea.FaberSliceCancel
@@ -2334,6 +2348,46 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Window.outside
+#check Periods.Window.size_nonneg
+#check Periods.Window.compare
+#check Periods.Window.size_mono
+#check Periods.Window.size_upper
+#check Periods.Window.includes
+#check Periods.Window.bounded
+#check Periods.Window.injective
+#check Periods.Window.inside
+#check Periods.Window.member
+#check Periods.Window.apart
+#check Periods.Window.dyn_bound
+#check Periods.Window.local_product
+#check Periods.Window.count
+#check Periods.Window.family_iff
+#check Periods.Window.contained
+#check Periods.Window.interior
+#check Periods.Window.overlap
+#check Periods.Window.point
+#check Periods.Window.budget
+#check Periods.Window.area
+#check Periods.Window.avoid
+#check Periods.Window.comparison
+#check Periods.Window.polynomial
+#check Periods.Window.decreasing
+#check Periods.Window.safe
+#check Periods.Window.controlled
+#check Periods.Window.harmonic_log
+#check Periods.Window.major
+#check Periods.Window.combine
+#check Periods.Window.absorb
+#check Periods.Window.envelope_ae
+#check Periods.Window.increment
+#check Periods.Window.young
+#check Periods.Window.decay
+#check Periods.Window.step
+#check Periods.Window.hardy
+#check Periods.Window.Envelope.summable
+#check Periods.Window.Envelope.rate
+#check Periods.Window.conclusions
 #check Faber.Slice.slice_coeff
 #check Faber.Slice.entry_coeff
 #check Faber.Slice.factor
@@ -9987,6 +10041,46 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Window.outside
+#print axioms Periods.Window.size_nonneg
+#print axioms Periods.Window.compare
+#print axioms Periods.Window.size_mono
+#print axioms Periods.Window.size_upper
+#print axioms Periods.Window.includes
+#print axioms Periods.Window.bounded
+#print axioms Periods.Window.injective
+#print axioms Periods.Window.inside
+#print axioms Periods.Window.member
+#print axioms Periods.Window.apart
+#print axioms Periods.Window.dyn_bound
+#print axioms Periods.Window.local_product
+#print axioms Periods.Window.count
+#print axioms Periods.Window.family_iff
+#print axioms Periods.Window.contained
+#print axioms Periods.Window.interior
+#print axioms Periods.Window.overlap
+#print axioms Periods.Window.point
+#print axioms Periods.Window.budget
+#print axioms Periods.Window.area
+#print axioms Periods.Window.avoid
+#print axioms Periods.Window.comparison
+#print axioms Periods.Window.polynomial
+#print axioms Periods.Window.decreasing
+#print axioms Periods.Window.safe
+#print axioms Periods.Window.controlled
+#print axioms Periods.Window.harmonic_log
+#print axioms Periods.Window.major
+#print axioms Periods.Window.combine
+#print axioms Periods.Window.absorb
+#print axioms Periods.Window.envelope_ae
+#print axioms Periods.Window.increment
+#print axioms Periods.Window.young
+#print axioms Periods.Window.decay
+#print axioms Periods.Window.step
+#print axioms Periods.Window.hardy
+#print axioms Periods.Window.Envelope.summable
+#print axioms Periods.Window.Envelope.rate
+#print axioms Periods.Window.conclusions
 #print axioms Faber.Slice.slice_coeff
 #print axioms Faber.Slice.entry_coeff
 #print axioms Faber.Slice.factor
