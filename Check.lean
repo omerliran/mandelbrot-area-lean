@@ -12,6 +12,23 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberSliceEdge
+import MandelbrotArea.FaberSliceShiftEdge
+import MandelbrotArea.FaberSliceMean
+import MandelbrotArea.FaberSliceCorrelation
+import MandelbrotArea.FaberSliceDelay
+import MandelbrotArea.FaberSliceLag
+import MandelbrotArea.FaberSliceFilter
+import MandelbrotArea.FaberSliceSpectrum
+import MandelbrotArea.FaberSliceProjection
+import MandelbrotArea.FaberSliceSchwarz
+import MandelbrotArea.FaberSliceTest
+import MandelbrotArea.FaberSliceScalar
+import MandelbrotArea.FaberSliceEllipse
+import MandelbrotArea.FaberSliceTriangle
+import MandelbrotArea.FaberSliceToeplitz
+import MandelbrotArea.FaberSliceBound
+import MandelbrotArea.FaberSliceUniform
 import MandelbrotArea.ParameterLossCharge
 import MandelbrotArea.ParameterLossBudget
 import MandelbrotArea.ParameterLossAll
@@ -2362,6 +2379,50 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Slice.edge
+#check Faber.Slice.shift_edge
+#check Faber.Slice.origin_entry
+#check Faber.Slice.edge_entry
+#check Faber.Slice.initial_pair
+#check Faber.Slice.by_degree
+#check Faber.Slice.diagonal
+#check Faber.Slice.positive_shift
+#check Faber.Slice.correlations
+#check Faber.Slice.hermitian
+#check Faber.Slice.reflect_lag
+#check Faber.Slice.direct
+#check Faber.Slice.both
+#check Faber.Slice.sum_lag
+#check Faber.Slice.portion_sum
+#check Faber.Slice.portion_total
+#check Faber.Slice.portion_nonneg
+#check Faber.Slice.spectrum
+#check Faber.Slice.entry_zero
+#check Faber.Slice.leading_output
+#check Faber.Slice.dominance
+#check Faber.Slice.cumulative
+#check Faber.Slice.projection
+#check Faber.Slice.definite
+#check Faber.Slice.schwarz
+#check Faber.Slice.density_nonneg
+#check Faber.Slice.base_mass
+#check Faber.Slice.filtered_mass
+#check Faber.Slice.stream_base
+#check Faber.Slice.echo_sum
+#check Faber.Slice.echo_bound
+#check Faber.Slice.base_zero
+#check Faber.Slice.transform_zero
+#check Faber.Slice.corner
+#check Faber.Slice.ellipse
+#check Faber.Slice.split_covariance
+#check Faber.Slice.earlier_zero
+#check Faber.Slice.earlier_succ
+#check Faber.Slice.expand
+#check Faber.Slice.scalar_cost
+#check Faber.Slice.pair_sq
+#check Faber.Slice.finite_coercive
+#check Faber.Slice.bounds
+#check Faber.Slice.uniform
 #check Periods.Loss.measurable
 #check Periods.Loss.toll_nonneg
 #check Periods.Loss.cost_nonneg
@@ -10094,6 +10155,50 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Slice.edge
+#print axioms Faber.Slice.shift_edge
+#print axioms Faber.Slice.origin_entry
+#print axioms Faber.Slice.edge_entry
+#print axioms Faber.Slice.initial_pair
+#print axioms Faber.Slice.by_degree
+#print axioms Faber.Slice.diagonal
+#print axioms Faber.Slice.positive_shift
+#print axioms Faber.Slice.correlations
+#print axioms Faber.Slice.hermitian
+#print axioms Faber.Slice.reflect_lag
+#print axioms Faber.Slice.direct
+#print axioms Faber.Slice.both
+#print axioms Faber.Slice.sum_lag
+#print axioms Faber.Slice.portion_sum
+#print axioms Faber.Slice.portion_total
+#print axioms Faber.Slice.portion_nonneg
+#print axioms Faber.Slice.spectrum
+#print axioms Faber.Slice.entry_zero
+#print axioms Faber.Slice.leading_output
+#print axioms Faber.Slice.dominance
+#print axioms Faber.Slice.cumulative
+#print axioms Faber.Slice.projection
+#print axioms Faber.Slice.definite
+#print axioms Faber.Slice.schwarz
+#print axioms Faber.Slice.density_nonneg
+#print axioms Faber.Slice.base_mass
+#print axioms Faber.Slice.filtered_mass
+#print axioms Faber.Slice.stream_base
+#print axioms Faber.Slice.echo_sum
+#print axioms Faber.Slice.echo_bound
+#print axioms Faber.Slice.base_zero
+#print axioms Faber.Slice.transform_zero
+#print axioms Faber.Slice.corner
+#print axioms Faber.Slice.ellipse
+#print axioms Faber.Slice.split_covariance
+#print axioms Faber.Slice.earlier_zero
+#print axioms Faber.Slice.earlier_succ
+#print axioms Faber.Slice.expand
+#print axioms Faber.Slice.scalar_cost
+#print axioms Faber.Slice.pair_sq
+#print axioms Faber.Slice.finite_coercive
+#print axioms Faber.Slice.bounds
+#print axioms Faber.Slice.uniform
 #print axioms Periods.Loss.measurable
 #print axioms Periods.Loss.toll_nonneg
 #print axioms Periods.Loss.cost_nonneg

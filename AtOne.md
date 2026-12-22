@@ -5,6 +5,71 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Finite evaluation of every shifted correlation
+
+Use the polynomials $R_i$, coefficients $w_{ia}$ and Gram entries $Q_{ij}$
+in the [finite degree calculation](#a-finite-calculation-at-each-positive-taylor-degree).
+For **every** $q\ge0$ the [correlation theorem](MandelbrotArea/FaberSliceCorrelation.lean)
+gives the absolutely convergent identity
+$$
+ \boxed{\displaystyle \frac12\sum_{i\ge1}Q_{i+q,i}=m_q,\qquad
+ m_0=1,\quad m_q=\sum_{a=0}^{2q-2}\frac{w_{qa}}{2a+3}\quad(q>0).}
+$$
+The finite sum is the polynomial moment $\int_0^1 R_q(t^2)\,dt$.
+The proof uses the finite formula for the moment.
+At positive shifts the full Taylor correlation is zero.
+Its degree-zero term uses
+$$
+ \sum_{k\ge a}(2k+1)s_{k-a}s_{k+1}=-\frac{2}{\pi(2a+3)},
+ \qquad s_j=[y^j]\sqrt{1-y},
+$$
+by a [telescoping difference](MandelbrotArea/FaberSliceEdge.lean)
+and [translation](MandelbrotArea/FaberSliceShiftEdge.lean).
+This evaluates the removed term and leaves the positive degrees above.
+
+### A polynomial multiplier
+
+Take any complex polynomial $p(z)=\sum_{i\in I}p_i z^i$ for a finite
+set $I$. Use the Hermitian matrix with $T_{ij}=m_{j-i}$ for $i\le j$
+and put $Q(p)=\operatorname{Re}\sum_{i,j\in I}p_i\overline{p_j}T_{ij}$,
+$P(p)=\sum_{i\in I}|p_i|^2$. Let
+$$
+ V_k(z)=\frac{B_{k+1}(z)-B_{k+1}(0)}{z},\qquad
+ A_n(p)=\frac\pi2\sum_{k\ge0}(2k+1)|[z^n]pV_k|^2 .
+$$
+Each [individual mass](MandelbrotArea/FaberSliceFilter.lean)
+has the finite expression
+$\frac12\operatorname{Re}\sum_{i,j\in I,\ i,j\le n}
+p_i\overline{p_j}Q_{n+1-i,n+1-j}$.
+[Both indices together](MandelbrotArea/FaberSliceSpectrum.lean)
+give $\sum_{n\ge0} A_n(p)=Q(p)$.
+
+### Simultaneous estimates
+
+Let $b(z)=\sum_{j\ge0} b_j z^j=(C(z)-1)/z$,
+$\Omega(z)=\sum_{j\ge0} m_j z^j$,
+$u_n=[z^n]pb$, $e_n=[z^{n+1}]p(\Omega-1)$,
+$\beta=\pi/8$ and $D=\pi/2-1$.
+Projection onto [the first coordinate](MandelbrotArea/FaberSliceProjection.lean)
+and [the constant column](MandelbrotArea/FaberSliceScalar.lean) gives
+$$
+ \beta|u_n|^2\le A_n(p),\qquad |e_n|^2\le D A_n(p).
+$$
+[Removing the first coordinate before projecting](MandelbrotArea/FaberSliceEllipse.lean)
+yields the stronger joint constraint
+$$
+ |e_n+\beta u_n|^2 \le (D-\beta)(A_n(p)-\beta|u_n|^2).
+$$
+Since $Q(p)=P(p)+2\operatorname{Re}\sum_{j\ge1} e_{j-1}\overline{p_j}$,
+Cauchy-Schwarz gives [bounds uniform in the degree and support](MandelbrotArea/FaberSliceUniform.lean)
+$$
+ (Q(p)-P(p))^2\le (2\pi-4)Q(p)P(p),\qquad
+ \frac{P(p)}{2\pi-2}\le Q(p)\le (2\pi-2)P(p).
+$$
+These identities evaluate a full norm for every polynomial multiplier.
+Recovering the factor $n$ on the single column $|b_n|^2$ still requires
+additional information.
+
 ## A finite calculation at each positive Taylor degree
 
 Use $B(y,z)=\sum_{\ell\ge0} B_\ell(z)y^\ell$ from the
