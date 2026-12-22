@@ -48,6 +48,7 @@ import MandelbrotArea.PushRingPowers
 import MandelbrotArea.QuadHighPower
 import MandelbrotArea.QuadTransferDensityNull
 import MandelbrotArea.QuadTransferFoldDuality
+import MandelbrotArea.QuadTransferGuidedBridge
 import MandelbrotArea.QuadTransferLyapunovNull
 import MandelbrotArea.QuadTransferWeightExplosion
 import MandelbrotArea.QuarticEquation
@@ -158,5 +159,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 8094 do throwError "Expected 8094 project modules, checked {found}"
+  unless found == 8095 do throwError "Expected 8095 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"
