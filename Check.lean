@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryHybridPower
+import MandelbrotArea.SurgeryHybridMarked
+import MandelbrotArea.SurgeryHybridInverse
+import MandelbrotArea.SurgeryHybridRigidity
+import MandelbrotArea.SurgeryHybridTransfer
+import MandelbrotArea.SurgeryHybridArea
+import MandelbrotArea.SurgeryHybridBasin
+import MandelbrotArea.SurgeryHybridConformal
+import MandelbrotArea.SurgeryHybridFamily
 import MandelbrotArea.SurgeryCircuitJetReal
 import MandelbrotArea.SurgeryCircuitJetIntegrate
 import MandelbrotArea.SurgeryCircuitJetLog
@@ -2145,6 +2154,33 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.Hybrid.power_section
+#check Periods.Surgery.Hybrid.Carries.mem
+#check Periods.Surgery.Hybrid.Carries.positive
+#check Periods.Surgery.Hybrid.Carries.unique
+#check Periods.Surgery.Hybrid.Carries.repeat
+#check Periods.Surgery.Hybrid.standard
+#check Periods.Surgery.Hybrid.coord_mem
+#check Periods.Surgery.Hybrid.coord_an
+#check Periods.Surgery.Hybrid.coord_value
+#check Periods.Surgery.Hybrid.power_value
+#check Periods.Surgery.Hybrid.zero_mark
+#check Periods.Surgery.Hybrid.contain
+#check Periods.Surgery.Hybrid.rigidity
+#check Periods.Surgery.Hybrid.chart_mem
+#check Periods.Surgery.Hybrid.chart_an
+#check Periods.Surgery.Hybrid.chart_inj
+#check Periods.Surgery.Hybrid.Transfer.chart
+#check Periods.Surgery.Hybrid.Transfer.component
+#check Periods.Surgery.Hybrid.area
+#check Periods.Surgery.Hybrid.center_scale
+#check Periods.Surgery.Hybrid.Transfer.measure
+#check Periods.Surgery.Hybrid.basin
+#check Periods.Surgery.Hybrid.ConformalOnFilled.iter
+#check Periods.Surgery.Hybrid.ConformalOnFilled.carry
+#check Periods.Surgery.Hybrid.from_image
+#check Periods.Surgery.Hybrid.transfer
+#check Periods.Surgery.Hybrid.family
 #check Periods.Surgery.CircuitJet.mode
 #check Periods.Surgery.CircuitJet.integrate
 #check Periods.Surgery.CircuitJet.rescale
@@ -9279,6 +9315,33 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.Hybrid.power_section
+#print axioms Periods.Surgery.Hybrid.Carries.mem
+#print axioms Periods.Surgery.Hybrid.Carries.positive
+#print axioms Periods.Surgery.Hybrid.Carries.unique
+#print axioms Periods.Surgery.Hybrid.Carries.repeat
+#print axioms Periods.Surgery.Hybrid.standard
+#print axioms Periods.Surgery.Hybrid.coord_mem
+#print axioms Periods.Surgery.Hybrid.coord_an
+#print axioms Periods.Surgery.Hybrid.coord_value
+#print axioms Periods.Surgery.Hybrid.power_value
+#print axioms Periods.Surgery.Hybrid.zero_mark
+#print axioms Periods.Surgery.Hybrid.contain
+#print axioms Periods.Surgery.Hybrid.rigidity
+#print axioms Periods.Surgery.Hybrid.chart_mem
+#print axioms Periods.Surgery.Hybrid.chart_an
+#print axioms Periods.Surgery.Hybrid.chart_inj
+#print axioms Periods.Surgery.Hybrid.Transfer.chart
+#print axioms Periods.Surgery.Hybrid.Transfer.component
+#print axioms Periods.Surgery.Hybrid.area
+#print axioms Periods.Surgery.Hybrid.center_scale
+#print axioms Periods.Surgery.Hybrid.Transfer.measure
+#print axioms Periods.Surgery.Hybrid.basin
+#print axioms Periods.Surgery.Hybrid.ConformalOnFilled.iter
+#print axioms Periods.Surgery.Hybrid.ConformalOnFilled.carry
+#print axioms Periods.Surgery.Hybrid.from_image
+#print axioms Periods.Surgery.Hybrid.transfer
+#print axioms Periods.Surgery.Hybrid.family
 #print axioms Periods.Surgery.CircuitJet.mode
 #print axioms Periods.Surgery.CircuitJet.integrate
 #print axioms Periods.Surgery.CircuitJet.rescale

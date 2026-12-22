@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,164 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,778 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,191 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,787 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6470,6 +6470,15 @@ These 36,164 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryHorizonRecenter](MandelbrotArea/SurgeryHorizonRecenter.lean) **`MandelbrotArea.Periods.Surgery.Horizon.`** `recenter` `room`
 * [SurgeryHorizonSpeed](MandelbrotArea/SurgeryHorizonSpeed.lean) **`MandelbrotArea.Periods.Surgery.Horizon.`** `log_cost` `relative_speed`
 * [SurgeryHorizonTransport](MandelbrotArea/SurgeryHorizonTransport.lean) **`MandelbrotArea.Periods.Surgery.Horizon.`** `orbit` `precritical` `return_ne` `transport`
+* [SurgeryHybridArea](MandelbrotArea/SurgeryHybridArea.lean) **`MandelbrotArea.Periods.Surgery.Hybrid.`** `Transfer.measure` `area` `center_scale`
+* [SurgeryHybridBasin](MandelbrotArea/SurgeryHybridBasin.lean) **`MandelbrotArea.Periods.Surgery.Hybrid.`** `basin`
+* [SurgeryHybridConformal](MandelbrotArea/SurgeryHybridConformal.lean) **`MandelbrotArea.Periods.Surgery.Hybrid.ConformalOnFilled.`** `carry` `iter`
+* [SurgeryHybridFamily](MandelbrotArea/SurgeryHybridFamily.lean) **`MandelbrotArea.Periods.Surgery.Hybrid.`** `family` `from_image` `transfer`
+* [SurgeryHybridInverse](MandelbrotArea/SurgeryHybridInverse.lean) **`MandelbrotArea.Periods.Surgery.Hybrid.`** `coord_an` `coord_mem` `coord_value` `power_value` `zero_mark`
+* [SurgeryHybridMarked](MandelbrotArea/SurgeryHybridMarked.lean) **`MandelbrotArea.Periods.Surgery.Hybrid.`** `Carries.mem` `Carries.positive` `Carries.repeat` `Carries.unique` `standard`
+* [SurgeryHybridPower](MandelbrotArea/SurgeryHybridPower.lean) **`MandelbrotArea.Periods.Surgery.Hybrid.`** `power_section`
+* [SurgeryHybridRigidity](MandelbrotArea/SurgeryHybridRigidity.lean) **`MandelbrotArea.Periods.Surgery.Hybrid.`** `contain` `rigidity`
+* [SurgeryHybridTransfer](MandelbrotArea/SurgeryHybridTransfer.lean) **`MandelbrotArea.Periods.Surgery.Hybrid.`** `Transfer.chart` `Transfer.component` `chart_an` `chart_inj` `chart_mem`
 * [SurgeryImplicit](MandelbrotArea/SurgeryImplicit.lean) **`MandelbrotArea.Periods.Surgery.`** `Mark.bound` `Mark.derivative` `Mark.differential` `Mark.distortion` `Mark.error` `Mark.graph` `Mark.joint` `Mark.parameter` `Mark.regular` `slice.eq_1`
 * [SurgeryInducedBound](MandelbrotArea/SurgeryInducedBound.lean) **`MandelbrotArea.Periods.Surgery.Induced.`** `Track.bound` `Track.first` `Track.nearest` `theta.eq_1`
 * [SurgeryInducedCharge](MandelbrotArea/SurgeryInducedCharge.lean) **`MandelbrotArea.Periods.Surgery.Induced.Track.`** `charge` `segment`

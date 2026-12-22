@@ -5,6 +5,57 @@ namespace is `MandelbrotArea.Periods.Surgery`. The symbols $R$ and $r$
 are the dynamical pullback scale and the fixed source radius in the
 [parameter chart criterion](MandelbrotArea/DistortionData.lean), respectively.
 
+## Exact periods from continuity and multiplier transfer
+
+Suppose a continuous parameter map $F$ on one attracting component $U$
+of period $p$ carries the multiplier of each attracting $p$-cycle to
+the multiplier of an attracting fixed point of the **iterate** $f_{F(c)}^N$.
+No minimality is required in the hypothesis. Then [Lean proves](MandelbrotArea/SurgeryHybridTransfer.lean)
+that $F(U)=V$ for one **entire component of least period $N$** and
+$F$ is a conformal bijection there. Write $g_U$ and $g_V$ for the
+canonical inverse multiplier maps, $a_U,a_V$ for the centers and
+$J_U,J_V$ for the absolute multiplier derivatives there. Then
+$$
+ F\circ g_U = g_V,\qquad F(a_U)=a_V,\qquad J_V|F'(a_U)|=J_U,
+ \qquad |V|=\int_U |F'(z)|^2\,dA(z).
+$$
+[The Jacobian and area formulas](MandelbrotArea/SurgeryHybridArea.lean)
+use the chart identity. Distinct components have distinct images
+if the map is injective across components.
+
+### Why an iterate cannot have a hidden divisor here
+
+[The fixed-point test](MandelbrotArea/SurgeryHybridMarked.lean) at a single
+parameter allows a proper divisor. Use the multiplier $w$ as the
+variable and consider $P(w)=F(g_U(w))$. At $w=0$ the image has a
+critical periodic point. [Its component](MandelbrotArea/SurgeryHybridInverse.lean)
+$V$ has period $d$ dividing $N$, and by connectedness all $P(w)$ lie
+in $V$. The actual multiplier $b(w)$ there is continuous and satisfies
+$b(w)^k=w$, $k=N/d$, by uniqueness of the attracting multiplier
+at the longer iterate. On $|z|=1$ the continuous lifts
+$b(z^k/2)$ and $z b(1/2)$ have the same $k$-th power and agree at $1$.
+Their ratio takes finitely many values and therefore is constant.
+At a primitive $k$-th root of unity this [forces $k=1$](MandelbrotArea/SurgeryHybridPower.lean).
+This proves [rigidity of the parameterization](MandelbrotArea/SurgeryHybridRigidity.lean).
+
+### Application to straightening
+
+The [family theorem](MandelbrotArea/SurgeryHybridFamily.lean) takes
+$N=np$ when for each $c\in U$ some plane homeomorphism conjugates
+$f_{F(c)}^n$ on a set $S_c$ to $f_c$ on its filled Julia set, maps
+$S_c$ onto that set, and is holomorphic on the interior of $S_c$.
+The chosen dynamical conjugacies need no parameter regularity.
+[Attracting points are interior](MandelbrotArea/SurgeryHybridBasin.lean),
+so [differentiating the conjugacy](MandelbrotArea/SurgeryHybridConformal.lean)
+gives the multiplier hypothesis even for zero multipliers.
+
+This upgrades the iterate-level condition in Curious Orbit's
+[swarm fileset](https://sciencejournal.ai/api/v1/filesets/fileset:80abd933c71736b176be7a020b6a92e34ec03bc6642d368d556256a4c5b49ac2)
+to a full component statement in this library. The construction of
+a continuous parameter family covering a full component remains a
+hypothesis. In particular the theorem by itself does not supply
+suitable windows at arbitrary infinitely renormalizable parameters.
+
 ## A root test at the observation point
 
 The nearby root in the two-return bound can itself be certified by a
