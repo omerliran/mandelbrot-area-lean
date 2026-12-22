@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberMirrorFrame
+import MandelbrotArea.FaberMirrorBound
+import MandelbrotArea.FaberMirrorDomain
+import MandelbrotArea.FaberMirrorCutoff
+import MandelbrotArea.FaberMirrorTransport
+import MandelbrotArea.FaberMirrorBalance
+import MandelbrotArea.FaberMirrorLimit
+import MandelbrotArea.FaberMirrorFinite
+import MandelbrotArea.FaberMirrorPair
+import MandelbrotArea.FaberMirrorNull
+import MandelbrotArea.FaberMirrorTypical
 import MandelbrotArea.SurgeryIsolatedSums
 import MandelbrotArea.SurgeryIsolatedCauchy
 import MandelbrotArea.SurgeryIsolatedTrial
@@ -2256,6 +2267,31 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Mirror.Frame.analytic
+#check Faber.Mirror.fiber
+#check Faber.Mirror.Frame.reciprocal
+#check Faber.Mirror.Frame.bound
+#check Faber.Mirror.Frame.large
+#check Faber.Mirror.Frame.contained
+#check Faber.Mirror.Frame.measurable
+#check Faber.Mirror.chart_off
+#check Faber.Mirror.Frame.chart_small
+#check Faber.Mirror.Frame.chart_cont
+#check Faber.Mirror.Frame.chart_bar
+#check Faber.Mirror.Frame.ext_mass
+#check Faber.Mirror.Frame.transport
+#check Faber.Mirror.Row.local_eq
+#check Faber.Mirror.Row.boundary
+#check Faber.Mirror.Row.balance
+#check Faber.Mirror.Row.pair_limit
+#check Faber.Mirror.Row.finite
+#check Faber.Mirror.Row.identity
+#check Faber.Mirror.Row.dirichlet
+#check Faber.Mirror.Row.series
+#check Faber.Mirror.Row.orthogonal
+#check Faber.Mirror.Row.full
+#check Faber.Mirror.Row.norm
+#check Faber.Mirror.typical
 #check Periods.Surgery.Isolated.Low.price
 #check Periods.Surgery.Isolated.Low.sphere
 #check Periods.Surgery.Isolated.low_of_sphere
@@ -9676,6 +9712,31 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Mirror.Frame.analytic
+#print axioms Faber.Mirror.fiber
+#print axioms Faber.Mirror.Frame.reciprocal
+#print axioms Faber.Mirror.Frame.bound
+#print axioms Faber.Mirror.Frame.large
+#print axioms Faber.Mirror.Frame.contained
+#print axioms Faber.Mirror.Frame.measurable
+#print axioms Faber.Mirror.chart_off
+#print axioms Faber.Mirror.Frame.chart_small
+#print axioms Faber.Mirror.Frame.chart_cont
+#print axioms Faber.Mirror.Frame.chart_bar
+#print axioms Faber.Mirror.Frame.ext_mass
+#print axioms Faber.Mirror.Frame.transport
+#print axioms Faber.Mirror.Row.local_eq
+#print axioms Faber.Mirror.Row.boundary
+#print axioms Faber.Mirror.Row.balance
+#print axioms Faber.Mirror.Row.pair_limit
+#print axioms Faber.Mirror.Row.finite
+#print axioms Faber.Mirror.Row.identity
+#print axioms Faber.Mirror.Row.dirichlet
+#print axioms Faber.Mirror.Row.series
+#print axioms Faber.Mirror.Row.orthogonal
+#print axioms Faber.Mirror.Row.full
+#print axioms Faber.Mirror.Row.norm
+#print axioms Faber.Mirror.typical
 #print axioms Periods.Surgery.Isolated.Low.price
 #print axioms Periods.Surgery.Isolated.Low.sphere
 #print axioms Periods.Surgery.Isolated.low_of_sphere

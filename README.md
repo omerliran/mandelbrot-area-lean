@@ -10,6 +10,8 @@ The [swarm proof directory](swarm/README.md) contains the checker version, twelv
 
 [Pointwise coverage from shrinking copies](Distortion.md#pointwise-coverage-from-shrinking-copies). Lean proves coverage and infinitely many bounded component scores under weaker forward distortion and marking assumptions. Existence of these copies at every infinite return is open.
 
+[Orthogonality on the dynamical fibers](AtOne.md#orthogonality-on-the-dynamical-fibers). Lean proves the mixed coefficient identity for general normalized exterior maps. At almost every parameter landing angle it yields orthogonal rows simultaneously for all degrees on the dynamical plane.
+
 [Recovering high indices from lower degrees](AtOne.md#recovering-high-indices-from-lower-degrees). Lean proves a common coefficient identity for every odd multiple of a power of two. A finite triangular construction gives both the logarithmic velocity and the exterior area coefficients.
 
 [Gaps and their first nonzero terms](AtOne.md#gaps-and-their-first-nonzero-terms). Lean locates the first nonzero logarithmic velocity coefficient on each class of odd multiples of a power of two. The values are scaled central binomial coefficients.

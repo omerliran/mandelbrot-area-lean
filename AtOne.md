@@ -5,6 +5,45 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Orthogonality on the dynamical fibers
+
+For almost every parameter angle let $c$ be its landing point and
+$g$ the inverse dynamical Böttcher map of $f_c$ on the punctured
+unit disk, with $g(z)\sim 1/z$ at zero. Suppose $P_d$ is an entire
+function with $P_d(g(z))=z^{-d}+u_d(z)$, where $d>0$ and $u_d$
+is holomorphic on the full disk. Write $r_{d,j}=[z^j]u_d$.
+[Simultaneously for all such pairs](MandelbrotArea/FaberMirrorTypical.lean),
+$$
+  \sum_{j\ge1} j \overline{r_{d,j}}r_{m,j}=m\,\mathbf 1_{d=m}.
+$$
+The series is absolutely convergent. In particular, after normalization
+by $\sqrt{j/d}$ the coefficient rows are orthonormal.
+
+### The area term before taking typical angles
+
+For an injective exterior map $g$ omitting zero with this pole
+normalization, let $K$ be its omitted region.
+[The mixed identity](MandelbrotArea/FaberMirrorPair.lean) for $d\ge m>0$ is
+$$
+ \sum_{j\ge1}j\overline{r_{d,j}}r_{m,j}
+ + \frac1\pi\int_K \overline{P_d'(w)}P_m'(w)\,dA(w)
+ =m\,\mathbf 1_{d=m}.
+$$
+Koebe applied to $1/g$ bounds $K$ by the radius-four disk.
+[Pulling back the cutoff form](MandelbrotArea/FaberMirrorTransport.lean)
+gives an integrable term on the disk.
+[Green's identity](MandelbrotArea/FaberMirrorBalance.lean) on circles
+approaching the boundary and [passage to the limit](MandelbrotArea/FaberMirrorLimit.lean)
+give the integral pairing. First applying it to a row paired with itself
+proves finite Dirichlet energy. Polarized Parseval then gives the series.
+
+[On each connected dynamical fiber](MandelbrotArea/FaberMirrorFrame.lean)
+the omitted set is exactly the filled Julia set. Its area vanishes at
+[almost every landing angle](MandelbrotArea/FaberPullInteriorIdentity.lean).
+This removes the integral for all rows on a common full-measure set.
+The omitted region of the parameter map is $M$ itself, so this
+argument does not remove its area term.
+
 ## Recovering high indices from lower degrees
 
 Keep the [gap notation](#gaps-and-their-first-nonzero-terms), put

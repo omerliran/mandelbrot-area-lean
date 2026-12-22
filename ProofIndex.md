@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,483 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,889 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,516 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,900 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -720,6 +720,17 @@ These 36,483 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberLayersWindow](MandelbrotArea/FaberLayersWindow.lean) **`MandelbrotArea.Faber.Layers.`** `block_error` `block_limit` `sq_distance`
 * [FaberMass](MandelbrotArea/FaberMass.lean) **`MandelbrotArea.Faber.`** `ext_mass` `on_set`
 * [FaberMean](MandelbrotArea/FaberMean.lean) **`MandelbrotArea.Faber.`** `circle` `mean` `mean_pair`
+* [FaberMirrorBalance](MandelbrotArea/FaberMirrorBalance.lean) **`MandelbrotArea.Faber.Mirror.Row.`** `analytic` `balance` `boundary` `entire` `expand` `local_eq` `pos`
+* [FaberMirrorBound](MandelbrotArea/FaberMirrorBound.lean) **`MandelbrotArea.Faber.Mirror.Frame.`** `bound` `reciprocal`
+* [FaberMirrorCutoff](MandelbrotArea/FaberMirrorCutoff.lean) **`MandelbrotArea.Faber.Mirror.`** `Frame.chart_bar` `Frame.chart_cont` `Frame.chart_small` `chart.eq_1` `chart_off`
+* [FaberMirrorDomain](MandelbrotArea/FaberMirrorDomain.lean) **`MandelbrotArea.Faber.Mirror.Frame.`** `contained` `large` `measurable`
+* [FaberMirrorFinite](MandelbrotArea/FaberMirrorFinite.lean) **`MandelbrotArea.Faber.Mirror.Row.`** `finite`
+* [FaberMirrorFrame](MandelbrotArea/FaberMirrorFrame.lean) **`MandelbrotArea.Faber.Mirror.`** `Frame.analytic` `Frame.inj` `Frame.numerator` `fiber`
+* [FaberMirrorLimit](MandelbrotArea/FaberMirrorLimit.lean) **`MandelbrotArea.Faber.Mirror.Row.`** `pair_limit`
+* [FaberMirrorNull](MandelbrotArea/FaberMirrorNull.lean) **`MandelbrotArea.Faber.Mirror.Row.`** `full` `norm` `orthogonal`
+* [FaberMirrorPair](MandelbrotArea/FaberMirrorPair.lean) **`MandelbrotArea.Faber.Mirror.Row.`** `dirichlet` `identity` `series`
+* [FaberMirrorTransport](MandelbrotArea/FaberMirrorTransport.lean) **`MandelbrotArea.Faber.Mirror.`** `Frame.ext_mass` `Frame.transport` `region.eq_1`
+* [FaberMirrorTypical](MandelbrotArea/FaberMirrorTypical.lean) **`MandelbrotArea.Faber.Mirror.`** `typical`
 * [FaberMix](MandelbrotArea/FaberMix.lean) **`MandelbrotArea.Faber.`** `Dirichlet.mix` `mix_coeff` `mix_deriv`
 * [FaberNoiseAverage](MandelbrotArea/FaberNoiseAverage.lean) **`MandelbrotArea.Faber.Noise.`** `averaged` `radial`
 * [FaberNoiseBoundary](MandelbrotArea/FaberNoiseBoundary.lean) **`MandelbrotArea.Faber.Noise.`** `domain_compact` `domain_inside` `domain_limit` `pass` `pass_circle`
