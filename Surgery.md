@@ -5,6 +5,50 @@ namespace is `MandelbrotArea.Periods.Surgery`. The symbols $R$ and $r$
 are the dynamical pullback scale and the fixed source radius in the
 [parameter chart criterion](MandelbrotArea/DistortionData.lean), respectively.
 
+## Finite logarithmic detection at every radius
+
+Take any entire function $f$ with $f(c)\ne0$, a radius $R>0$ and
+$F(w)=f(c+Rw)$. Let $b_j=[w^j]F'(w)/F(w)$, and take any $L\ge0$ with
+$$
+ \int_{B(c,R)}2\log^+\frac{|f(z)|}{|f(c)|}\,dA(z)\le\pi R^2 L .
+$$
+The [test](MandelbrotArea/SurgeryJetCutIff.lean)
+$|b_j|>(j+1)(j+3)L$ succeeds for some $j$ if and only if the
+open disk contains a zero. It admits the following
+[finite cutoff](MandelbrotArea/SurgeryJetCutDisk.lean).
+If a zero is at distance at most $tR$, take any $t<s<1$ and
+any natural number $N$ satisfying
+$$
+ 1+\frac{7L}{2(1-s)^2} < (N+1)(1-t/s).
+$$
+Then some $j<N$ succeeds. In particular, for any critical return
+polynomial and $t=1/2$, [the first](MandelbrotArea/SurgeryJetCutReturn.lean)
+$\lceil 3+168 L\rceil$ coefficients suffice. This is a test with a
+margin. Absence of a signal among these coefficients excludes a
+zero in the closed half disk. A signal certifies a zero somewhere in
+the full open disk.
+
+### Proof
+
+On $|w|\le s$ the [disk integral estimate](MandelbrotArea/SurgeryJetCutSphere.lean)
+gives $|F(w)|\le |F(0)|\exp(L/(2(1-s)^2))$. Subtract the integrated
+logarithmic Taylor polynomial in the exponent, defining
+$$
+ T(w)=\sum_{j<N}\frac{b_j w^{j+1}}{j+1},\qquad
+ E(w)=F(w)\exp(-T(w)).
+$$
+If there is no signal then $|T(w)|\le3L/(1-s)^2$ there.
+The [product rule](MandelbrotArea/SurgeryJetCutExtract.lean) shows
+$E-F(0)$ vanishes to order at least $N+1$. The
+[higher Schwarz estimate](MandelbrotArea/SurgeryJetCutLoss.lean)
+at a zero in the closed $t$ disk gives
+$$
+ 1\le (1+\exp(7L/(2(1-s)^2))) (t/s)^{N+1},
+$$
+contradicting the cutoff. There is no factor depending on the degree
+or number of zeros. The existence of sufficiently controlled disks
+at all infinitely renormalizable parameters remains open.
+
 ## Exact periods from continuity and multiplier transfer
 
 Suppose a continuous parameter map $F$ on one attracting component $U$

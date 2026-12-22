@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,403 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,854 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,434 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,869 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6564,6 +6564,21 @@ These 36,403 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryIntervalVanish](MandelbrotArea/SurgeryIntervalVanish.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `bounded` `discrepancy.eq_1` `vanish`
 * [SurgeryIntervalVertex](MandelbrotArea/SurgeryIntervalVertex.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `backward` `shifted_le` `vertex`
 * [SurgeryIntervalWitness](MandelbrotArea/SurgeryIntervalWitness.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.`** `Witness.big` `Witness.late` `Witness.separate` `Witness.small` `cheap` `cost_floor` `right_floor`
+* [SurgeryJetCutBound](MandelbrotArea/SurgeryJetCutBound.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `geometric` `primitive_bound`
+* [SurgeryJetCutCorrection](MandelbrotArea/SurgeryJetCutCorrection.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `corrected.eq_1` `corrected_an` `corrected_zero` `slope_id`
+* [SurgeryJetCutCut](MandelbrotArea/SurgeryJetCutCut.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `stop`
+* [SurgeryJetCutDisk](MandelbrotArea/SurgeryJetCutDisk.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `complete` `pull_an` `pull_witness`
+* [SurgeryJetCutExtract](MandelbrotArea/SurgeryJetCutExtract.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `residual_coeff` `zeros_first`
+* [SurgeryJetCutIff](MandelbrotArea/SurgeryJetCutIff.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `iff_zero`
+* [SurgeryJetCutInterior](MandelbrotArea/SurgeryJetCutInterior.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `log_inside`
+* [SurgeryJetCutLocal](MandelbrotArea/SurgeryJetCutLocal.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `log_point`
+* [SurgeryJetCutLoss](MandelbrotArea/SurgeryJetCutLoss.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `high` `shift_zero`
+* [SurgeryJetCutPeak](MandelbrotArea/SurgeryJetCutPeak.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `finite_peak`
+* [SurgeryJetCutRemove](MandelbrotArea/SurgeryJetCutRemove.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `base` `primitive.eq_1` `primitive_an` `primitive_coeff` `primitive_diff`
+* [SurgeryJetCutReturn](MandelbrotArea/SurgeryJetCutReturn.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `bill_spec` `half_disk` `return_iff`
+* [SurgeryJetCutShape](MandelbrotArea/SurgeryJetCutShape.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `residual_size`
+* [SurgeryJetCutSound](MandelbrotArea/SurgeryJetCutSound.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `budget_exists` `detects`
+* [SurgeryJetCutSphere](MandelbrotArea/SurgeryJetCutSphere.lean) **`MandelbrotArea.Periods.Surgery.JetCut.`** `radius_pull` `sphere_bound`
 * [SurgeryLanding](MandelbrotArea/SurgeryLanding.lean) **`MandelbrotArea.Periods.Surgery.Tower.`** `Frame.divides` `Frame.lands` `central_point` `return_iff`
 * [SurgeryLast](MandelbrotArea/SurgeryLast.lean) **`MandelbrotArea.Periods.Surgery.`** `Along.charge` `Along.graph` `Along.joint` `Along.mark` `Along.parameter` `Along.regular` `Along.slice_comp` `Last.bound` `Sheets.estimate` `Sheets.mk.inj` `Sheets.mk.injEq` `Sheets.mk.sizeOf_spec` `Sheets.nonneg` `Sheets.one_le`
 * [SurgeryLastDiskChain](MandelbrotArea/SurgeryLastDiskChain.lean) **`MandelbrotArea.Periods.Surgery.LastDisk.`** `Failure.products` `chain` `offset`

@@ -38,6 +38,8 @@ The [swarm proof directory](swarm/README.md) contains the checker version, twelv
 
 [Exact quadrature for the first two periods](Periodic.md#exact-quadrature-for-the-first-two-periods). All integrable holomorphic moments of the main cardioid and period-two disk reduce to three evaluations. Their combined signed area derivative in real quartic time is $-3\pi/8$.
 
+[Finite logarithmic detection at every radius](Surgery.md#finite-logarithmic-detection-at-every-radius). A logarithmic disk average bounds the number of coefficients needed to detect a nearby zero. The proof works for entire functions with any fixed margin between the detection and exclusion disks.
+
 [Symmetry and the first two response functions](Periodic.md#symmetry-and-the-first-two-response-functions). The signed response on the entire attracting locus is real. On the main cardioid and the period-two disk both the response and its derivative have explicit polynomial formulas in multiplier coordinates.
 
 [Area variation to every order](Periodic.md#area-variation-to-every-order). The moving areas of countably many disjoint pieces admit a common error bound after any truncation. The first derivative in physical quartic time is the signed integral of the response derivative.

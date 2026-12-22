@@ -12,6 +12,21 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryJetCutRemove
+import MandelbrotArea.SurgeryJetCutCorrection
+import MandelbrotArea.SurgeryJetCutExtract
+import MandelbrotArea.SurgeryJetCutLoss
+import MandelbrotArea.SurgeryJetCutBound
+import MandelbrotArea.SurgeryJetCutLocal
+import MandelbrotArea.SurgeryJetCutInterior
+import MandelbrotArea.SurgeryJetCutSphere
+import MandelbrotArea.SurgeryJetCutShape
+import MandelbrotArea.SurgeryJetCutPeak
+import MandelbrotArea.SurgeryJetCutCut
+import MandelbrotArea.SurgeryJetCutDisk
+import MandelbrotArea.SurgeryJetCutSound
+import MandelbrotArea.SurgeryJetCutIff
+import MandelbrotArea.SurgeryJetCutReturn
 import MandelbrotArea.SurgeryMomentsAngle
 import MandelbrotArea.SurgeryMomentsWeight
 import MandelbrotArea.SurgeryMomentsInner
@@ -2221,6 +2236,35 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.JetCut.primitive_an
+#check Periods.Surgery.JetCut.base
+#check Periods.Surgery.JetCut.primitive_coeff
+#check Periods.Surgery.JetCut.primitive_diff
+#check Periods.Surgery.JetCut.corrected_an
+#check Periods.Surgery.JetCut.corrected_zero
+#check Periods.Surgery.JetCut.slope_id
+#check Periods.Surgery.JetCut.zeros_first
+#check Periods.Surgery.JetCut.residual_coeff
+#check Periods.Surgery.JetCut.shift_zero
+#check Periods.Surgery.JetCut.high
+#check Periods.Surgery.JetCut.geometric
+#check Periods.Surgery.JetCut.primitive_bound
+#check Periods.Surgery.JetCut.log_point
+#check Periods.Surgery.JetCut.log_inside
+#check Periods.Surgery.JetCut.radius_pull
+#check Periods.Surgery.JetCut.sphere_bound
+#check Periods.Surgery.JetCut.residual_size
+#check Periods.Surgery.JetCut.finite_peak
+#check Periods.Surgery.JetCut.stop
+#check Periods.Surgery.JetCut.pull_an
+#check Periods.Surgery.JetCut.pull_witness
+#check Periods.Surgery.JetCut.complete
+#check Periods.Surgery.JetCut.detects
+#check Periods.Surgery.JetCut.budget_exists
+#check Periods.Surgery.JetCut.iff_zero
+#check Periods.Surgery.JetCut.bill_spec
+#check Periods.Surgery.JetCut.return_iff
+#check Periods.Surgery.JetCut.half_disk
 #check Periods.Surgery.AreaMoments.average
 #check Periods.Surgery.AreaMoments.mean_conj
 #check Periods.Surgery.AreaMoments.first_fourier
@@ -9568,6 +9612,35 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.JetCut.primitive_an
+#print axioms Periods.Surgery.JetCut.base
+#print axioms Periods.Surgery.JetCut.primitive_coeff
+#print axioms Periods.Surgery.JetCut.primitive_diff
+#print axioms Periods.Surgery.JetCut.corrected_an
+#print axioms Periods.Surgery.JetCut.corrected_zero
+#print axioms Periods.Surgery.JetCut.slope_id
+#print axioms Periods.Surgery.JetCut.zeros_first
+#print axioms Periods.Surgery.JetCut.residual_coeff
+#print axioms Periods.Surgery.JetCut.shift_zero
+#print axioms Periods.Surgery.JetCut.high
+#print axioms Periods.Surgery.JetCut.geometric
+#print axioms Periods.Surgery.JetCut.primitive_bound
+#print axioms Periods.Surgery.JetCut.log_point
+#print axioms Periods.Surgery.JetCut.log_inside
+#print axioms Periods.Surgery.JetCut.radius_pull
+#print axioms Periods.Surgery.JetCut.sphere_bound
+#print axioms Periods.Surgery.JetCut.residual_size
+#print axioms Periods.Surgery.JetCut.finite_peak
+#print axioms Periods.Surgery.JetCut.stop
+#print axioms Periods.Surgery.JetCut.pull_an
+#print axioms Periods.Surgery.JetCut.pull_witness
+#print axioms Periods.Surgery.JetCut.complete
+#print axioms Periods.Surgery.JetCut.detects
+#print axioms Periods.Surgery.JetCut.budget_exists
+#print axioms Periods.Surgery.JetCut.iff_zero
+#print axioms Periods.Surgery.JetCut.bill_spec
+#print axioms Periods.Surgery.JetCut.return_iff
+#print axioms Periods.Surgery.JetCut.half_disk
 #print axioms Periods.Surgery.AreaMoments.average
 #print axioms Periods.Surgery.AreaMoments.mean_conj
 #print axioms Periods.Surgery.AreaMoments.first_fourier
