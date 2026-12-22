@@ -20,6 +20,37 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## One quartic motion for every period
+
+Let $H$ be the union of the attracting components. There is a single
+[atlas](MandelbrotArea/SurgeryAtlasLaw.lean) for
+$$
+ z\longmapsto z^2+a+(e/131072)z^4,\qquad |e|<1.
+$$
+For $c\in H$ let $a=h_e(c)$ be the parameter with the same multiplier
+and component label. This [motion](MandelbrotArea/SurgeryAtlasBase.lean)
+starts at the identity, is jointly holomorphic on $\mathbb D\times H$,
+is injective in space, and satisfies $|h_e(c)|\le4$. The time scale
+forces an error at most $1/8$ throughout the bidisk of radius $128$
+in $(a,z^2)$. It is a sufficient scale.
+
+For $J(e,c)=\partial_c h_e(c)$ the [mixed derivatives](MandelbrotArea/SurgeryAtlasGradient.lean)
+commute. The continuation of the marked cycle in each
+[label](MandelbrotArea/SurgeryAtlasLabel.lean) and the orbit
+calculation give [both identities](MandelbrotArea/SurgeryAtlasSpeed.lean)
+$$
+ 131072\,\partial_e h_0(c)=W(c),\qquad
+ 131072\,\partial_e J(0,c)=W'(c).
+$$
+Here the notation $\partial_e h_0$ means differentiation at $e=0$.
+For every measurable $S\subset H$, the [area formula](MandelbrotArea/SurgeryAtlasEnergy.lean) yields
+$$
+ |h_e(S)|=\int_S |J(e,c)|^2\,dA(c),\qquad
+ \int_H |J(e,c)|^2\,dA(c)\le16\pi.
+$$
+The bound uses disjointness across periods and labels. No hypothesis
+on the area of the complement of $H$ in $M$ enters.
+
 ## Holomorphic response on the full interior
 
 Write $Q_i(c)=f_c^i(c)$ in this section. Let $U$ be any open subset of

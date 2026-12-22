@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,251 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,809 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,282 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,817 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6018,6 +6018,14 @@ These 36,251 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryApproachShrink](MandelbrotArea/SurgeryApproachShrink.lean) **`MandelbrotArea.Periods.Surgery.Approach.`** `no_fixed` `radius.eq_1` `shrink`
 * [SurgeryApproachTransfer](MandelbrotArea/SurgeryApproachTransfer.lean) **`MandelbrotArea.Periods.Surgery.Approach.`** `omission` `radial_transfer` `split` `transfer` `univalent`
 * [SurgeryAreaFactor](MandelbrotArea/SurgeryAreaFactor.lean) `ContinuousLinearMap.det.eq_1` `MandelbrotArea.Periods.Surgery.Lower.distortion` `MandelbrotArea.Periods.Surgery.Lower.injective` `MandelbrotArea.Periods.Surgery.Lower.surjective` `MandelbrotArea.Periods.Surgery.crossing` `MandelbrotArea.Periods.Surgery.det_plane` `MandelbrotArea.Periods.Surgery.quarter_crossing` `MandelbrotArea.Periods.Surgery.real_columns`
+* [SurgeryAtlasAnalytic](MandelbrotArea/SurgeryAtlasAnalytic.lean) **`MandelbrotArea.Periods.Surgery.AtlasMotion.`** `analytic` `slice` `speed_analytic` `speed_eq` `time`
+* [SurgeryAtlasBase](MandelbrotArea/SurgeryAtlasBase.lean) **`MandelbrotArea.Periods.Surgery.AtlasMotion.`** `injective` `label_of` `move.eq_1` `move_loc` `on_component` `size` `start`
+* [SurgeryAtlasCurve](MandelbrotArea/SurgeryAtlasCurve.lean) **`MandelbrotArea.Periods.Surgery.AtlasMotion.`** `curve_speed`
+* [SurgeryAtlasEnergy](MandelbrotArea/SurgeryAtlasEnergy.lean) **`MandelbrotArea.Periods.Surgery.AtlasMotion.`** `bound` `image_area` `image_real`
+* [SurgeryAtlasGradient](MandelbrotArea/SurgeryAtlasGradient.lean) **`MandelbrotArea.Periods.Surgery.AtlasMotion.`** `slopeAt.eq_1` `slope_analytic` `slope_deriv` `slope_eq` `slope_time` `slope_zero`
+* [SurgeryAtlasLabel](MandelbrotArea/SurgeryAtlasLabel.lean) **`MandelbrotArea.Periods.Surgery.AtlasMotion.`** `label_speed` `mark_time`
+* [SurgeryAtlasLaw](MandelbrotArea/SurgeryAtlasLaw.lean) **`MandelbrotArea.Periods.Surgery.AtlasMotion.`** `atlas` `base` `explicit_map` `quarticFamily.eq_1` `small`
+* [SurgeryAtlasSpeed](MandelbrotArea/SurgeryAtlasSpeed.lean) **`MandelbrotArea.Periods.Surgery.AtlasMotion.`** `slope_quartic` `speed_quartic`
 * [SurgeryAttachAngle](MandelbrotArea/SurgeryAttachAngle.lean) **`MandelbrotArea.Periods.Surgery.Attach.`** `angle` `angle_size` `chord` `direction` `dyadic` `odd_angle`
 * [SurgeryAttachCenter](MandelbrotArea/SurgeryAttachCenter.lean) **`MandelbrotArea.Periods.Surgery.Attach.`** `center_bound` `center_root` `speed_depth`
 * [SurgeryAttachChild](MandelbrotArea/SurgeryAttachChild.lean) **`MandelbrotArea.Periods.Surgery.Attach.`** `child` `child_period` `fraction`

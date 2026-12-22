@@ -36,6 +36,8 @@ two independent ways to recover the exact sum.
 
 [A root test at the observation point](Surgery.md#a-root-test-at-the-observation-point). A single scaled logarithmic derivative or higher Taylor coefficient can certify the nearby root using the one-return disk integral. The two-return coverage criterion then needs only data based at the parameter under study.
 
+[One quartic motion for every period](Periodic.md#one-quartic-motion-for-every-period). A common time disk realizes the response series on the entire attracting set. Disjointness gives a uniform integral bound on the squared spatial derivative.
+
 [Holomorphic response on the full interior](Periodic.md#holomorphic-response-on-the-full-interior). The quartic velocity extends to the entire interior of the Mandelbrot set, with locally uniform convergence and an absolute derivative bound. No assumption about hyperbolicity of the interior is needed.
 
 [Realizing the velocity by analytic curves](Periodic.md#realizing-the-velocity-by-analytic-curves). For every attracting cycle, Lean constructs a holomorphic motion of its parameter and phase point at constant multiplier for an explicit perturbation, including the quartic family.

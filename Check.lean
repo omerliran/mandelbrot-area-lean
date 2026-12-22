@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryAtlasBase
+import MandelbrotArea.SurgeryAtlasAnalytic
+import MandelbrotArea.SurgeryAtlasGradient
+import MandelbrotArea.SurgeryAtlasEnergy
+import MandelbrotArea.SurgeryAtlasLaw
+import MandelbrotArea.SurgeryAtlasCurve
+import MandelbrotArea.SurgeryAtlasLabel
+import MandelbrotArea.SurgeryAtlasSpeed
 import MandelbrotArea.SurgeryResponseZero
 import MandelbrotArea.SurgeryResponseRows
 import MandelbrotArea.SurgeryResponseCompact
@@ -2176,6 +2184,34 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Surgery.AtlasMotion.move_loc
+#check Periods.Surgery.AtlasMotion.start
+#check Periods.Surgery.AtlasMotion.label_of
+#check Periods.Surgery.AtlasMotion.injective
+#check Periods.Surgery.AtlasMotion.size
+#check Periods.Surgery.AtlasMotion.on_component
+#check Periods.Surgery.AtlasMotion.analytic
+#check Periods.Surgery.AtlasMotion.slice
+#check Periods.Surgery.AtlasMotion.time
+#check Periods.Surgery.AtlasMotion.speed_eq
+#check Periods.Surgery.AtlasMotion.speed_analytic
+#check Periods.Surgery.AtlasMotion.slope_eq
+#check Periods.Surgery.AtlasMotion.slope_analytic
+#check Periods.Surgery.AtlasMotion.slope_time
+#check Periods.Surgery.AtlasMotion.slope_zero
+#check Periods.Surgery.AtlasMotion.slope_deriv
+#check Periods.Surgery.AtlasMotion.image_area
+#check Periods.Surgery.AtlasMotion.image_real
+#check Periods.Surgery.AtlasMotion.bound
+#check Periods.Surgery.AtlasMotion.base
+#check Periods.Surgery.AtlasMotion.small
+#check Periods.Surgery.AtlasMotion.explicit_map
+#check Periods.Surgery.AtlasMotion.atlas
+#check Periods.Surgery.AtlasMotion.curve_speed
+#check Periods.Surgery.AtlasMotion.mark_time
+#check Periods.Surgery.AtlasMotion.label_speed
+#check Periods.Surgery.AtlasMotion.speed_quartic
+#check Periods.Surgery.AtlasMotion.slope_quartic
 #check Periods.Susceptibility.Phase.Blocks.TestResponse.near
 #check Periods.Susceptibility.Phase.Blocks.TestResponse.regular_zero
 #check Periods.Susceptibility.Phase.Blocks.TestResponse.row_analytic
@@ -9384,6 +9420,34 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Surgery.AtlasMotion.move_loc
+#print axioms Periods.Surgery.AtlasMotion.start
+#print axioms Periods.Surgery.AtlasMotion.label_of
+#print axioms Periods.Surgery.AtlasMotion.injective
+#print axioms Periods.Surgery.AtlasMotion.size
+#print axioms Periods.Surgery.AtlasMotion.on_component
+#print axioms Periods.Surgery.AtlasMotion.analytic
+#print axioms Periods.Surgery.AtlasMotion.slice
+#print axioms Periods.Surgery.AtlasMotion.time
+#print axioms Periods.Surgery.AtlasMotion.speed_eq
+#print axioms Periods.Surgery.AtlasMotion.speed_analytic
+#print axioms Periods.Surgery.AtlasMotion.slope_eq
+#print axioms Periods.Surgery.AtlasMotion.slope_analytic
+#print axioms Periods.Surgery.AtlasMotion.slope_time
+#print axioms Periods.Surgery.AtlasMotion.slope_zero
+#print axioms Periods.Surgery.AtlasMotion.slope_deriv
+#print axioms Periods.Surgery.AtlasMotion.image_area
+#print axioms Periods.Surgery.AtlasMotion.image_real
+#print axioms Periods.Surgery.AtlasMotion.bound
+#print axioms Periods.Surgery.AtlasMotion.base
+#print axioms Periods.Surgery.AtlasMotion.small
+#print axioms Periods.Surgery.AtlasMotion.explicit_map
+#print axioms Periods.Surgery.AtlasMotion.atlas
+#print axioms Periods.Surgery.AtlasMotion.curve_speed
+#print axioms Periods.Surgery.AtlasMotion.mark_time
+#print axioms Periods.Surgery.AtlasMotion.label_speed
+#print axioms Periods.Surgery.AtlasMotion.speed_quartic
+#print axioms Periods.Surgery.AtlasMotion.slope_quartic
 #print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.near
 #print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.regular_zero
 #print axioms Periods.Susceptibility.Phase.Blocks.TestResponse.row_analytic
