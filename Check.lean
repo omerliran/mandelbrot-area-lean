@@ -12,6 +12,20 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ParameterLossCharge
+import MandelbrotArea.ParameterLossBudget
+import MandelbrotArea.ParameterLossAll
+import MandelbrotArea.ParameterLossRadius
+import MandelbrotArea.ParameterLossStep
+import MandelbrotArea.ParameterLossCut
+import MandelbrotArea.ParameterLossSavings
+import MandelbrotArea.ParameterLossBase
+import MandelbrotArea.ParameterLossTail
+import MandelbrotArea.ParameterLossZero
+import MandelbrotArea.ParameterLossGrowth
+import MandelbrotArea.ParameterLossNearest
+import MandelbrotArea.ParameterLossEscape
+import MandelbrotArea.ParameterLossJets
 import MandelbrotArea.ParameterWindowRadius
 import MandelbrotArea.ParameterWindowCenter
 import MandelbrotArea.ParameterWindowLocal
@@ -2348,6 +2362,45 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Loss.measurable
+#check Periods.Loss.toll_nonneg
+#check Periods.Loss.cost_nonneg
+#check Periods.Loss.cost_measurable
+#check Periods.Loss.toll_bound
+#check Periods.Loss.geometric
+#check Periods.Loss.cost_bound
+#check Periods.Loss.normalized_nonneg
+#check Periods.Loss.normalized_bound
+#check Periods.Loss.sum_cost
+#check Periods.Loss.avoid_one
+#check Periods.Loss.positive
+#check Periods.Loss.cap_small
+#check Periods.Loss.cap_le
+#check Periods.Loss.half
+#check Periods.Loss.shrink
+#check Periods.Loss.level_nonneg
+#check Periods.Loss.log_step
+#check Periods.Loss.step
+#check Periods.Loss.accumulate
+#check Periods.Loss.shift
+#check Periods.Loss.later
+#check Periods.Loss.choose_power
+#check Periods.Loss.rescale
+#check Periods.Loss.majorize
+#check Periods.Loss.diff
+#check Periods.Loss.shift_bound
+#check Periods.Loss.telescope
+#check Periods.Loss.root_atTop
+#check Periods.Loss.decays
+#check Periods.Loss.growth
+#check Periods.Loss.correction
+#check Periods.Loss.transfer
+#check Periods.Loss.nearest
+#check Periods.Loss.recover
+#check Periods.Loss.uniform
+#check Periods.Loss.clear
+#check Periods.Loss.jets
+#check Periods.Loss.disks
 #check Periods.Window.outside
 #check Periods.Window.size_nonneg
 #check Periods.Window.compare
@@ -10041,6 +10094,45 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Loss.measurable
+#print axioms Periods.Loss.toll_nonneg
+#print axioms Periods.Loss.cost_nonneg
+#print axioms Periods.Loss.cost_measurable
+#print axioms Periods.Loss.toll_bound
+#print axioms Periods.Loss.geometric
+#print axioms Periods.Loss.cost_bound
+#print axioms Periods.Loss.normalized_nonneg
+#print axioms Periods.Loss.normalized_bound
+#print axioms Periods.Loss.sum_cost
+#print axioms Periods.Loss.avoid_one
+#print axioms Periods.Loss.positive
+#print axioms Periods.Loss.cap_small
+#print axioms Periods.Loss.cap_le
+#print axioms Periods.Loss.half
+#print axioms Periods.Loss.shrink
+#print axioms Periods.Loss.level_nonneg
+#print axioms Periods.Loss.log_step
+#print axioms Periods.Loss.step
+#print axioms Periods.Loss.accumulate
+#print axioms Periods.Loss.shift
+#print axioms Periods.Loss.later
+#print axioms Periods.Loss.choose_power
+#print axioms Periods.Loss.rescale
+#print axioms Periods.Loss.majorize
+#print axioms Periods.Loss.diff
+#print axioms Periods.Loss.shift_bound
+#print axioms Periods.Loss.telescope
+#print axioms Periods.Loss.root_atTop
+#print axioms Periods.Loss.decays
+#print axioms Periods.Loss.growth
+#print axioms Periods.Loss.correction
+#print axioms Periods.Loss.transfer
+#print axioms Periods.Loss.nearest
+#print axioms Periods.Loss.recover
+#print axioms Periods.Loss.uniform
+#print axioms Periods.Loss.clear
+#print axioms Periods.Loss.jets
+#print axioms Periods.Loss.disks
 #print axioms Periods.Window.outside
 #print axioms Periods.Window.size_nonneg
 #print axioms Periods.Window.compare

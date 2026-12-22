@@ -5,6 +5,75 @@ namespace is `MandelbrotArea.Periods.Surgery`. The symbols $R$ and $r$
 are the dynamical pullback scale and the fixed source radius in the
 [parameter chart criterion](MandelbrotArea/DistortionData.lean), respectively.
 
+## A square root rate for parameter disks
+
+For almost every $c\in M$, for **every** $\varepsilon>0$ and all sufficiently
+large $n$, the entire closed disk of radius $\exp(-\varepsilon\sqrt n)$
+around $c$ has $|P_i|\le3$ for $i\le n$ and $P_i\ne0$ for $i<n$, where
+$P_i(c)=f_c^i(c)$. In particular this disk contains no center of period
+at most $n$. Simultaneously, for **all** $j\ge0$ and $i\le n$,
+
+$$
+ |P_i^{(j)}(c)|\le 3j!\exp(j\varepsilon\sqrt n).
+$$
+
+These are [parameter derivatives](MandelbrotArea/ParameterLossJets.lean).
+The proof applies on $M$ without restricting to either the interior
+or the boundary. The null exceptional set is independent of $\varepsilon$.
+There is no conclusion here about which individual infinitely
+renormalizable points belong to that set.
+
+### Paying for a change of radius
+
+Put $L_n=-\log\min(1/4,R_n)$ with the escape radius $R_n$ defined below.
+Write $T_n$ for the [shell](MandelbrotArea/Shells.lean) at time $n+1$.
+The shells have finite total area. Let $E_k(T)$ be the union of disks
+obtained by dilating disks of radius at most one in $T$ by $256\cdot 2^k$.
+Up to a universal factor the area is at most $4^k|T|$.
+The [disk estimate](MandelbrotArea/ParameterLossRadius.lean) implies
+$L_{n+1}-L_n\le2\cdot 2^{-k}$ when $c\notin E_k(T_n)$ and $k\ge1$.
+Almost every $c$ avoids $E_1(T_n)$ eventually. At those times,
+[induction on the cutoff](MandelbrotArea/ParameterLossStep.lean) gives
+for every $m\ge1$
+
+$$
+ L_{n+1}-L_n\le 2\cdot 2^{-m}+2 C_m(T_n,c),\qquad
+ C_m(T,c)=\sum_{k=0}^m 2^{-k}\mathbf 1_{E_k(T)}(c).
+$$
+
+### Varying the cutoff
+
+The key [integral estimate](MandelbrotArea/ParameterLossBudget.lean) is
+$\int 2^{-m} C_m(T,c)\,dA(c)\le2\cdot 1024^2|T|$ uniformly in $m$.
+Thus for any prescribed $m_n$, the normalized costs have
+[finite sum almost everywhere](MandelbrotArea/ParameterLossAll.lean).
+For each integer $q\ge1$ choose
+$2^{-m_n}\le1/(q\sqrt{n+1})\le2\cdot 2^{-m_n}$.
+On a common full measure subset of $M$ each $q$ then has a
+[summable nonnegative error](MandelbrotArea/ParameterLossSavings.lean)
+$e_i$ satisfying, eventually,
+
+$$
+ L_{i+1}-L_i\le\frac{2}{q\sqrt{i+1}}+\sqrt{i+1}\,e_i.
+$$
+
+[Summing](MandelbrotArea/ParameterLossTail.lean) from any sufficiently
+late $m$ to $n-1$ gives
+$L_n\le L_m+4\sqrt n/q+\sqrt n\sum_{i\ge m}e_i$.
+First take $q$ large, then make the tail small, then take $n$ large.
+It follows that [the log loss](MandelbrotArea/ParameterLossGrowth.lean)
+and [the nearest center depth](MandelbrotArea/ParameterLossNearest.lean)
+both satisfy
+
+$$
+ L_n=o(\sqrt n),\qquad h_n=o(\sqrt n).
+$$
+
+The second assertion uses the polynomial comparison below.
+The [zero-free disk](MandelbrotArea/ParameterLossEscape.lean) and
+Cauchy inequalities give the uniform statements above. This does not
+establish the lower bound on attracting area required for coverage.
+
 ## A rate for distance to the nearest center
 
 For $n\ge1$, let $d_n(c)$ be distance to the nearest center of period

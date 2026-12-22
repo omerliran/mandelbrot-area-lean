@@ -10,6 +10,8 @@ The [swarm proof directory](swarm/README.md) contains the checker version, twelv
 
 [Pointwise coverage from shrinking copies](Distortion.md#pointwise-coverage-from-shrinking-copies). Lean proves coverage and infinitely many bounded component scores under weaker forward distortion and marking assumptions. Existence of these copies at every infinite return is open.
 
+[A square root rate for parameter disks](Surgery.md#a-square-root-rate-for-parameter-disks). At almost every parameter in M, any positive multiple of the square root of time eventually bounds the logarithmic depth of the nearest center. The same estimate controls parameter derivatives of every order.
+
 [A rate for distance to the nearest center](Surgery.md#a-rate-for-distance-to-the-nearest-center). A local count of 3n+2 across all periods through n gives two almost-everywhere logarithmic rates and a comparison with the finite escape radius.
 
 [A finite calculation at each positive Taylor degree](AtOne.md#a-finite-calculation-at-each-positive-taylor-degree). Factoring out a universal square root gives an exact finite Gram formula for each pair of degrees. The normalized diagonal sums to one and yields an expectation for the area.

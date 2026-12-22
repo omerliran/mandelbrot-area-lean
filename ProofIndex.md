@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,823 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,981 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,865 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,995 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1536,6 +1536,20 @@ These 36,823 theorem names come from the Lean environment used by [Audit.lean](A
 * [ParabolicValue](MandelbrotArea/ParabolicValue.lean) **`MandelbrotArea.Periods.NeutralCycle.Orbit.`** `first` `simple_transfer` `sum_ne`
 * [ParameterCurvature](MandelbrotArea/ParameterCurvature.lean) **`MandelbrotArea.Periods.ReturnJet.`** `identity` `marked_derivative` `parameter_le` `universal`
 * [ParameterDisk](MandelbrotArea/ParameterDisk.lean) **`MandelbrotArea.Periods.Renorm.`** `Charts.avoids` `Charts.dyn_perturbed` `Charts.parameter_disk` `Charts.reaches_half` `Charts.target_pos` `Protected.Rp` `Protected.bound` `Protected.derivative` `Protected.first` `Protected.rp` `allowed.eq_1`
+* [ParameterLossAll](MandelbrotArea/ParameterLossAll.lean) **`MandelbrotArea.Periods.Loss.`** `avoid_one` `sum_cost`
+* [ParameterLossBase](MandelbrotArea/ParameterLossBase.lean) **`MandelbrotArea.Periods.Loss.`** `diff` `shift_bound`
+* [ParameterLossBudget](MandelbrotArea/ParameterLossBudget.lean) **`MandelbrotArea.Periods.Loss.`** `cost.eq_1` `cost_bound` `geometric` `normalized.eq_1` `normalized_bound` `normalized_nonneg`
+* [ParameterLossCharge](MandelbrotArea/ParameterLossCharge.lean) **`MandelbrotArea.Periods.Loss.`** `cost_measurable` `cost_nonneg` `measurable` `toll.eq_1` `toll_bound` `toll_nonneg`
+* [ParameterLossCut](MandelbrotArea/ParameterLossCut.lean) **`MandelbrotArea.Periods.Loss.`** `choose_power` `later` `shift`
+* [ParameterLossEscape](MandelbrotArea/ParameterLossEscape.lean) **`MandelbrotArea.Periods.Loss.`** `clear` `recover` `uniform`
+* [ParameterLossGrowth](MandelbrotArea/ParameterLossGrowth.lean) **`MandelbrotArea.Periods.Loss.`** `correction` `growth`
+* [ParameterLossJets](MandelbrotArea/ParameterLossJets.lean) **`MandelbrotArea.Periods.Loss.`** `disks` `jets`
+* [ParameterLossNearest](MandelbrotArea/ParameterLossNearest.lean) **`MandelbrotArea.Periods.Loss.`** `nearest` `transfer`
+* [ParameterLossRadius](MandelbrotArea/ParameterLossRadius.lean) **`MandelbrotArea.Periods.Loss.`** `cap_le` `cap_small` `half` `positive` `shrink`
+* [ParameterLossSavings](MandelbrotArea/ParameterLossSavings.lean) **`MandelbrotArea.Periods.Loss.`** `majorize` `rescale`
+* [ParameterLossStep](MandelbrotArea/ParameterLossStep.lean) **`MandelbrotArea.Periods.Loss.`** `accumulate` `level_nonneg` `log_step` `step`
+* [ParameterLossTail](MandelbrotArea/ParameterLossTail.lean) **`MandelbrotArea.Periods.Loss.`** `telescope`
+* [ParameterLossZero](MandelbrotArea/ParameterLossZero.lean) **`MandelbrotArea.Periods.Loss.`** `decays` `root_atTop`
 * [ParameterWindowAlmost](MandelbrotArea/ParameterWindowAlmost.lean) **`MandelbrotArea.Periods.Window.`** `comparison` `polynomial`
 * [ParameterWindowAverage](MandelbrotArea/ParameterWindowAverage.lean) **`MandelbrotArea.Periods.Window.`** `hardy`
 * [ParameterWindowCenter](MandelbrotArea/ParameterWindowCenter.lean) **`MandelbrotArea.Periods.Window.`** `apart` `dyn_bound` `injective` `inside` `member`
