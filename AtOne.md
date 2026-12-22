@@ -5,6 +5,50 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## The Grunsky matrix and its unweighted product
+
+Let $g(z)=f(z)/z$ with $f(0)=1$. For $d\ge1$ construct the polynomial
+$P_d$ without constant term for which $P_d(g(z))$ has principal part
+$z^{-d}$. Write $G_{dj}=[z^j]P_d(g(z))$ for $j\ge1$.
+
+### From formal symmetry to the product
+
+[Triangular matching](MandelbrotArea/FaberGrunskyBuild.lean)
+starts with $w^d$ and uses smaller powers of $w$ to cancel successive
+negative coefficients. [The same recursion](MandelbrotArea/FaberGrunskyCompare.lean)
+works in formal series over a characteristic-zero domain. The residue
+of $P_d'(g)g'P_m(g)$ is zero because this is a polynomial in $g$
+times $g'$. In the formal proof we
+[clear the pole and differentiate](MandelbrotArea/FaberGrunskyZero.lean)
+without adjoining any antiderivative. Only two coefficients survive,
+giving [the symmetry](MandelbrotArea/FaberGrunskySymmetry.lean)
+$$
+ mG_{dm}=dG_{md}.
+$$
+
+On almost every dynamical fiber at a landing angle,
+[the weighted orthogonality](#orthogonality-on-the-dynamical-fibers)
+therefore gives the [unweighted product identity](MandelbrotArea/FaberGrunskyProduct.lean)
+$$
+ \sum_{j\ge1}\overline{G_{dj}}G_{jm}=\mathbf 1_{d=m}.
+$$
+All sums are absolutely convergent entry by entry. The conjugation in
+this equation is entrywise. No assertion about an inverse on unweighted
+$\ell^2$ is needed.
+
+### The parameter map
+
+For $f=C=z\Psi$, the [correction](MandelbrotArea/FaberGrunskyDefect.lean)
+to this identity is the omitted-set integral. For $d\ge m\ge1$,
+$$
+ \mathbf 1_{d=m}-\sum_{j\ge1}\overline{G_{dj}}G_{jm}
+   =\frac1{\pi m}\int_M\overline{P_d'(w)}P_m'(w)\,dA(w).
+$$
+In particular [the first diagonal difference is $|M|/\pi$](MandelbrotArea/FaberGrunskyArea.lean).
+Since $G_{1j}=[z^{j+1}]C$ and $G_{j1}=jG_{1j}$,
+this entry agrees with the exterior area identity. A finite evaluation
+of this difference remains open.
+
 ## Orthogonality on the dynamical fibers
 
 For almost every parameter angle let $c$ be its landing point and

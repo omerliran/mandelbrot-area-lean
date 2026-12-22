@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberGrunskyBuild
+import MandelbrotArea.FaberGrunskyMatch
+import MandelbrotArea.FaberGrunskyRow
+import MandelbrotArea.FaberGrunskyUnit
+import MandelbrotArea.FaberGrunskyEuler
+import MandelbrotArea.FaberGrunskyVanish
+import MandelbrotArea.FaberGrunskyFit
+import MandelbrotArea.FaberGrunskyZero
+import MandelbrotArea.FaberGrunskySymmetry
+import MandelbrotArea.FaberGrunskyCompare
+import MandelbrotArea.FaberGrunskyProduct
+import MandelbrotArea.FaberGrunskyDefect
+import MandelbrotArea.FaberGrunskyArea
 import MandelbrotArea.FaberMirrorFrame
 import MandelbrotArea.FaberMirrorBound
 import MandelbrotArea.FaberMirrorDomain
@@ -2267,6 +2280,45 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Grunsky.poly_entire
+#check Faber.Grunsky.front_analytic
+#check Faber.Grunsky.expression
+#check Faber.Grunsky.next
+#check Faber.Grunsky.prescribed
+#check Faber.Grunsky.residual_coeff
+#check Faber.Grunsky.row
+#check Faber.Grunsky.unit
+#check Faber.Grunsky.julia_analytic
+#check Faber.Grunsky.typical_inner
+#check Faber.Grunsky.diff_coeff
+#check Faber.Grunsky.diff_add
+#check Faber.Grunsky.diff_mul
+#check Faber.Grunsky.diff_shift
+#check Faber.Grunsky.power_rule
+#check Faber.Grunsky.vanishes
+#check Faber.Grunsky.plan_start
+#check Faber.Grunsky.head
+#check Faber.Grunsky.first
+#check Faber.Grunsky.vanishes_left
+#check Faber.Grunsky.residue
+#check Faber.Grunsky.residue_zero
+#check Faber.Grunsky.endpoints
+#check Faber.Grunsky.symmetry
+#check Faber.Grunsky.origin_power
+#check Faber.Grunsky.origin_plan
+#check Faber.Grunsky.analytic_symmetry
+#check Faber.Grunsky.zero_row
+#check Faber.Grunsky.transpose
+#check Faber.Grunsky.product
+#check Faber.Grunsky.inverse
+#check Faber.Grunsky.typical_inverse
+#check Faber.Grunsky.defect
+#check Faber.Grunsky.parameter
+#check Faber.Grunsky.order_one
+#check Faber.Grunsky.first_row
+#check Faber.Grunsky.first_column
+#check Faber.Grunsky.parameter_product
+#check Faber.Grunsky.area
 #check Faber.Mirror.Frame.analytic
 #check Faber.Mirror.fiber
 #check Faber.Mirror.Frame.reciprocal
@@ -9712,6 +9764,45 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Grunsky.poly_entire
+#print axioms Faber.Grunsky.front_analytic
+#print axioms Faber.Grunsky.expression
+#print axioms Faber.Grunsky.next
+#print axioms Faber.Grunsky.prescribed
+#print axioms Faber.Grunsky.residual_coeff
+#print axioms Faber.Grunsky.row
+#print axioms Faber.Grunsky.unit
+#print axioms Faber.Grunsky.julia_analytic
+#print axioms Faber.Grunsky.typical_inner
+#print axioms Faber.Grunsky.diff_coeff
+#print axioms Faber.Grunsky.diff_add
+#print axioms Faber.Grunsky.diff_mul
+#print axioms Faber.Grunsky.diff_shift
+#print axioms Faber.Grunsky.power_rule
+#print axioms Faber.Grunsky.vanishes
+#print axioms Faber.Grunsky.plan_start
+#print axioms Faber.Grunsky.head
+#print axioms Faber.Grunsky.first
+#print axioms Faber.Grunsky.vanishes_left
+#print axioms Faber.Grunsky.residue
+#print axioms Faber.Grunsky.residue_zero
+#print axioms Faber.Grunsky.endpoints
+#print axioms Faber.Grunsky.symmetry
+#print axioms Faber.Grunsky.origin_power
+#print axioms Faber.Grunsky.origin_plan
+#print axioms Faber.Grunsky.analytic_symmetry
+#print axioms Faber.Grunsky.zero_row
+#print axioms Faber.Grunsky.transpose
+#print axioms Faber.Grunsky.product
+#print axioms Faber.Grunsky.inverse
+#print axioms Faber.Grunsky.typical_inverse
+#print axioms Faber.Grunsky.defect
+#print axioms Faber.Grunsky.parameter
+#print axioms Faber.Grunsky.order_one
+#print axioms Faber.Grunsky.first_row
+#print axioms Faber.Grunsky.first_column
+#print axioms Faber.Grunsky.parameter_product
+#print axioms Faber.Grunsky.area
 #print axioms Faber.Mirror.Frame.analytic
 #print axioms Faber.Mirror.fiber
 #print axioms Faber.Mirror.Frame.reciprocal

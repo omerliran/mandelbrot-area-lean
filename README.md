@@ -10,6 +10,8 @@ The [swarm proof directory](swarm/README.md) contains the checker version, twelv
 
 [Pointwise coverage from shrinking copies](Distortion.md#pointwise-coverage-from-shrinking-copies). Lean proves coverage and infinitely many bounded component scores under weaker forward distortion and marking assumptions. Existence of these copies at every infinite return is open.
 
+[The Grunsky matrix and its unweighted product](AtOne.md#the-grunsky-matrix-and-its-unweighted-product). A formal residue argument gives the transpose symmetry in all degrees. The unweighted product is the identity on typical Julia fibers. Its first diagonal difference on the parameter plane equals $|M|/\pi$.
+
 [Orthogonality on the dynamical fibers](AtOne.md#orthogonality-on-the-dynamical-fibers). Lean proves the mixed coefficient identity for general normalized exterior maps. At almost every parameter landing angle it yields orthogonal rows simultaneously for all degrees on the dynamical plane.
 
 [Recovering high indices from lower degrees](AtOne.md#recovering-high-indices-from-lower-degrees). Lean proves a common coefficient identity for every odd multiple of a power of two. A finite triangular construction gives both the logarithmic velocity and the exterior area coefficients.

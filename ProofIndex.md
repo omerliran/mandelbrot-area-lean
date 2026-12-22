@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,516 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,900 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,571 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,913 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -680,6 +680,19 @@ These 36,516 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberField](MandelbrotArea/FaberField.lean) **`MandelbrotArea.Faber.`** `coord` `field`
 * [FaberFinite](MandelbrotArea/FaberFinite.lean) **`MandelbrotArea.Faber.`** `Row.finite` `density.eq_1` `density_cont` `norm_self` `pair_self` `pairing.eq_1`
 * [FaberGreen](MandelbrotArea/FaberGreen.lean) **`MandelbrotArea.Faber.`** `angular.eq_1` `bar_cont` `ends` `flux` `green` `radial.eq_1`
+* [FaberGrunskyArea](MandelbrotArea/FaberGrunskyArea.lean) **`MandelbrotArea.Faber.Grunsky.`** `area` `first_column` `first_row` `order_one` `parameter_product`
+* [FaberGrunskyBuild](MandelbrotArea/FaberGrunskyBuild.lean) **`MandelbrotArea.Faber.Grunsky.`** `expression` `front.eq_1` `front.eq_2` `front.eq_def` `front_analytic` `poly.eq_1` `poly.eq_2` `poly.eq_def` `poly_entire`
+* [FaberGrunskyCompare](MandelbrotArea/FaberGrunskyCompare.lean) **`MandelbrotArea.Faber.Grunsky.`** `analytic_symmetry` `canonical.eq_1` `origin_plan` `origin_power`
+* [FaberGrunskyDefect](MandelbrotArea/FaberGrunskyDefect.lean) **`MandelbrotArea.Faber.Grunsky.`** `defect` `parameter`
+* [FaberGrunskyEuler](MandelbrotArea/FaberGrunskyEuler.lean) **`MandelbrotArea.Faber.Grunsky.`** `diffAt.eq_1` `diff_add` `diff_coeff` `diff_mul` `diff_shift`
+* [FaberGrunskyFit](MandelbrotArea/FaberGrunskyFit.lean) **`MandelbrotArea.Faber.Grunsky.`** `first` `head` `lower.eq_1` `plan.eq_1` `plan.eq_2` `plan.eq_def` `plan_start`
+* [FaberGrunskyMatch](MandelbrotArea/FaberGrunskyMatch.lean) **`MandelbrotArea.Faber.Grunsky.`** `next` `prescribed` `update.eq_1`
+* [FaberGrunskyProduct](MandelbrotArea/FaberGrunskyProduct.lean) **`MandelbrotArea.Faber.Grunsky.`** `inverse` `matrix.eq_1` `product` `transpose` `typical_inverse` `zero_row`
+* [FaberGrunskyRow](MandelbrotArea/FaberGrunskyRow.lean) **`MandelbrotArea.Faber.Grunsky.`** `principal.eq_1` `residual.eq_1` `residual_coeff` `row`
+* [FaberGrunskySymmetry](MandelbrotArea/FaberGrunskySymmetry.lean) **`MandelbrotArea.Faber.Grunsky.`** `endpoints` `symmetry`
+* [FaberGrunskyUnit](MandelbrotArea/FaberGrunskyUnit.lean) **`MandelbrotArea.Faber.Grunsky.`** `julia_analytic` `typical_inner` `unit`
+* [FaberGrunskyVanish](MandelbrotArea/FaberGrunskyVanish.lean) **`MandelbrotArea.Faber.Grunsky.`** `power_rule` `vanishes`
+* [FaberGrunskyZero](MandelbrotArea/FaberGrunskyZero.lean) **`MandelbrotArea.Faber.Grunsky.`** `residue` `residue_zero` `vanishes_left`
 * [FaberHarmonicBoundary](MandelbrotArea/FaberHarmonicBoundary.lean) **`MandelbrotArea.Faber.Harmonic.`** `boundary` `land_frontier` `land_mem` `membership` `potential_ray`
 * [FaberHarmonicExchange](MandelbrotArea/FaberHarmonicExchange.lean) **`MandelbrotArea.Faber.Harmonic.`** `angular_identity` `angular_total` `difference` `filled_integrable` `filled_mass` `integrals`
 * [FaberHarmonicLanding](MandelbrotArea/FaberHarmonicLanding.lean) **`MandelbrotArea.Faber.Harmonic.`** `landing` `near_edge` `recovery`
