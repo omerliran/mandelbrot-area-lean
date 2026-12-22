@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,615 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,924 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,658 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,937 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -704,6 +704,19 @@ These 36,615 theorem names come from the Lean environment used by [Audit.lean](A
 * [FaberGrunskyUnit](MandelbrotArea/FaberGrunskyUnit.lean) **`MandelbrotArea.Faber.Grunsky.`** `julia_analytic` `typical_inner` `unit`
 * [FaberGrunskyVanish](MandelbrotArea/FaberGrunskyVanish.lean) **`MandelbrotArea.Faber.Grunsky.`** `power_rule` `vanishes`
 * [FaberGrunskyZero](MandelbrotArea/FaberGrunskyZero.lean) **`MandelbrotArea.Faber.Grunsky.`** `residue` `residue_zero` `vanishes_left`
+* [FaberHardyAbel](MandelbrotArea/FaberHardyAbel.lean) **`MandelbrotArea.Faber.Hardy.`** `angular` `full`
+* [FaberHardyAngular](MandelbrotArea/FaberHardyAngular.lean) **`MandelbrotArea.Faber.Hardy.`** `integral_total` `kernel_integrals` `mode`
+* [FaberHardyArray](MandelbrotArea/FaberHardyArray.lean) **`MandelbrotArea.Faber.Hardy.`** `array` `cell_bound` `entry_bound`
+* [FaberHardyMass](MandelbrotArea/FaberHardyMass.lean) **`MandelbrotArea.Faber.Hardy.`** `cell.eq_1` `cell_identity` `cell_summable` `row` `row_summable`
+* [FaberHardyMean](MandelbrotArea/FaberHardyMean.lean) **`MandelbrotArea.Faber.Hardy.`** `edge_integral` `parseval`
+* [FaberHardyMixed](MandelbrotArea/FaberHardyMixed.lean) **`MandelbrotArea.Faber.Hardy.`** `coeff_entry` `coeff_transpose` `mixed`
+* [FaberHardyNorm](MandelbrotArea/FaberHardyNorm.lean) **`MandelbrotArea.Faber.Hardy.`** `massAt.eq_1` `row_total`
+* [FaberHardyPartial](MandelbrotArea/FaberHardyPartial.lean) **`MandelbrotArea.Faber.Hardy.`** `avg.eq_1` `disk` `paired` `square`
+* [FaberHardyPoint](MandelbrotArea/FaberHardyPoint.lean) **`MandelbrotArea.Faber.Hardy.`** `factor` `pointwise` `spin_cancel`
+* [FaberHardyRim](MandelbrotArea/FaberHardyRim.lean) **`MandelbrotArea.Faber.Hardy.`** `continuous_circle` `edge_bounded` `edge_limit`
+* [FaberHardyShift](MandelbrotArea/FaberHardyShift.lean) **`MandelbrotArea.Faber.Hardy.`** `rotate` `twist`
+* [FaberHardyTrace](MandelbrotArea/FaberHardyTrace.lean) **`MandelbrotArea.Faber.Hardy.`** `edge.eq_1` `edge_measurable` `rim.eq_1` `rim_measurable` `rim_norm` `rim_shift` `spin.eq_1` `unit_spin`
+* [FaberHardyTurn](MandelbrotArea/FaberHardyTurn.lean) **`MandelbrotArea.Faber.Hardy.`** `bounded` `kernel.eq_1` `transpose`
 * [FaberHarmonicBoundary](MandelbrotArea/FaberHarmonicBoundary.lean) **`MandelbrotArea.Faber.Harmonic.`** `boundary` `land_frontier` `land_mem` `membership` `potential_ray`
 * [FaberHarmonicExchange](MandelbrotArea/FaberHarmonicExchange.lean) **`MandelbrotArea.Faber.Harmonic.`** `angular_identity` `angular_total` `difference` `filled_integrable` `filled_mass` `integrals`
 * [FaberHarmonicLanding](MandelbrotArea/FaberHarmonicLanding.lean) **`MandelbrotArea.Faber.Harmonic.`** `landing` `near_edge` `recovery`

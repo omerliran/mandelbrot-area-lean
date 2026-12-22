@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FaberHardyPartial
+import MandelbrotArea.FaberHardyAbel
+import MandelbrotArea.FaberHardyRim
+import MandelbrotArea.FaberHardyMean
+import MandelbrotArea.FaberHardyTrace
+import MandelbrotArea.FaberHardyNorm
+import MandelbrotArea.FaberHardyTurn
+import MandelbrotArea.FaberHardyPoint
+import MandelbrotArea.FaberHardyAngular
+import MandelbrotArea.FaberHardyShift
+import MandelbrotArea.FaberHardyMixed
+import MandelbrotArea.FaberHardyMass
+import MandelbrotArea.FaberHardyArray
 import MandelbrotArea.FaberExchangeGap
 import MandelbrotArea.FaberExchangeEven
 import MandelbrotArea.FaberExchangeEntry
@@ -2291,6 +2304,42 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Faber.Hardy.square
+#check Faber.Hardy.paired
+#check Faber.Hardy.disk
+#check Faber.Hardy.full
+#check Faber.Hardy.angular
+#check Faber.Hardy.edge_limit
+#check Faber.Hardy.continuous_circle
+#check Faber.Hardy.edge_bounded
+#check Faber.Hardy.edge_integral
+#check Faber.Hardy.parseval
+#check Faber.Hardy.edge_measurable
+#check Faber.Hardy.rim_measurable
+#check Faber.Hardy.unit_spin
+#check Faber.Hardy.rim_norm
+#check Faber.Hardy.rim_shift
+#check Faber.Hardy.row_total
+#check Faber.Hardy.transpose
+#check Faber.Hardy.bounded
+#check Faber.Hardy.spin_cancel
+#check Faber.Hardy.factor
+#check Faber.Hardy.pointwise
+#check Faber.Hardy.kernel_integrals
+#check Faber.Hardy.mode
+#check Faber.Hardy.integral_total
+#check Faber.Hardy.twist
+#check Faber.Hardy.rotate
+#check Faber.Hardy.mixed
+#check Faber.Hardy.coeff_entry
+#check Faber.Hardy.coeff_transpose
+#check Faber.Hardy.cell_summable
+#check Faber.Hardy.cell_identity
+#check Faber.Hardy.row
+#check Faber.Hardy.row_summable
+#check Faber.Hardy.entry_bound
+#check Faber.Hardy.cell_bound
+#check Faber.Hardy.array
 #check Faber.Exchange.even
 #check Faber.Exchange.odd
 #check Faber.Exchange.origin
@@ -9811,6 +9860,42 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Faber.Hardy.square
+#print axioms Faber.Hardy.paired
+#print axioms Faber.Hardy.disk
+#print axioms Faber.Hardy.full
+#print axioms Faber.Hardy.angular
+#print axioms Faber.Hardy.edge_limit
+#print axioms Faber.Hardy.continuous_circle
+#print axioms Faber.Hardy.edge_bounded
+#print axioms Faber.Hardy.edge_integral
+#print axioms Faber.Hardy.parseval
+#print axioms Faber.Hardy.edge_measurable
+#print axioms Faber.Hardy.rim_measurable
+#print axioms Faber.Hardy.unit_spin
+#print axioms Faber.Hardy.rim_norm
+#print axioms Faber.Hardy.rim_shift
+#print axioms Faber.Hardy.row_total
+#print axioms Faber.Hardy.transpose
+#print axioms Faber.Hardy.bounded
+#print axioms Faber.Hardy.spin_cancel
+#print axioms Faber.Hardy.factor
+#print axioms Faber.Hardy.pointwise
+#print axioms Faber.Hardy.kernel_integrals
+#print axioms Faber.Hardy.mode
+#print axioms Faber.Hardy.integral_total
+#print axioms Faber.Hardy.twist
+#print axioms Faber.Hardy.rotate
+#print axioms Faber.Hardy.mixed
+#print axioms Faber.Hardy.coeff_entry
+#print axioms Faber.Hardy.coeff_transpose
+#print axioms Faber.Hardy.cell_summable
+#print axioms Faber.Hardy.cell_identity
+#print axioms Faber.Hardy.row
+#print axioms Faber.Hardy.row_summable
+#print axioms Faber.Hardy.entry_bound
+#print axioms Faber.Hardy.cell_bound
+#print axioms Faber.Hardy.array
 #print axioms Faber.Exchange.even
 #print axioms Faber.Exchange.odd
 #print axioms Faber.Exchange.origin

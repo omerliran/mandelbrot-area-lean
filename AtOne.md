@@ -5,6 +5,45 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+## Orthogonality of the shifted dynamical rows
+
+For $t_{jk,i}=[z^i]T_{jk}(z)$ from the
+[reconstruction](#reconstruction-from-one-dynamical-row), Lean proves
+[the two-index identity](MandelbrotArea/FaberHardyArray.lean)
+$$
+ \boxed{\displaystyle \sum_{k,i\ge0}t_{kl,i+q}\,\overline{t_{jk,i}}
+       =\mathbf 1_{j=l}\mathbf 1_{q=0}\qquad(q\ge0).}
+$$
+The series converges absolutely over the product index set.
+In particular the [square mass](MandelbrotArea/FaberHardyMass.lean) is
+$\sum_{k,i}(2k+1)|t_{jk,i}|^2=2j+1$. The earlier
+[single-row result](#orthogonality-of-all-shifts-of-the-coefficient-table)
+corresponds to $j=l=0$.
+
+### From boundary values to coefficients
+
+Let $R_{jk}(\theta)$ be the radial limit of $T_{jk}$ at
+$e^{i\theta}$. The powers $e^{i(j+k+1)\theta}$ in these limits
+[leave one phase independent of the summation index](MandelbrotArea/FaberHardyPoint.lean).
+Using the zero area of the dynamical filled Julia set for almost
+every landing angle gives
+$$
+ \sum_k R_{kl}(\theta)\,\overline{e^{iq\theta}R_{jk}(\theta)}
+   =\mathbf 1_{j=l}e^{-iq\theta}.
+$$
+The sum of the weighted square masses of the two rows is an
+[integrable majorant](MandelbrotArea/FaberHardyAngular.lean).
+For each fixed pair the [shifted Parseval identity](MandelbrotArea/FaberHardyShift.lean)
+follows by passage from circles inside the disk to the radial limits.
+At $l=j,q=0$, [transpose symmetry](MandelbrotArea/FaberHardyMixed.lean)
+turns the summands into nonnegative numbers after multiplication
+by $2j+1$. The resulting square masses now control the absolute
+sum for arbitrary $j,l,q$.
+
+This removes the need for a conditional interchange in these
+correlations. The area problem still selects one coefficient per row,
+whose index depends on the row and on the power of two.
+
 ## Reconstruction from one dynamical row
 
 Use the odd indices of the [Grunsky matrix](#the-grunsky-matrix-and-its-unweighted-product)

@@ -10,6 +10,8 @@ two independent ways to recover the exact sum.
 
 [Pointwise coverage from shrinking copies](Distortion.md#pointwise-coverage-from-shrinking-copies). Lean proves coverage and infinitely many bounded component scores under weaker forward distortion and marking assumptions. Existence of these copies at every infinite return is open.
 
+[Orthogonality of the shifted dynamical rows](AtOne.md#orthogonality-of-the-shifted-dynamical-rows). The full Taylor arrays of any two odd Grunsky rows satisfy an absolutely convergent correlation identity at every relative shift.
+
 [Reconstruction from one dynamical row](AtOne.md#reconstruction-from-one-dynamical-row). For each odd part of an index, one Grunsky row yields all logarithmic and exterior coefficients across powers of two. The odd block has an entrywise inverse at almost every landing angle.
 
 [The Grunsky matrix and its unweighted product](AtOne.md#the-grunsky-matrix-and-its-unweighted-product). A formal residue argument gives the transpose symmetry in all degrees. The unweighted product is the identity on typical Julia fibers. Its first diagonal difference on the parameter plane equals $|M|/\pi$.
