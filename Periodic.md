@@ -20,6 +20,73 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## Holomorphic tests along the whole orbit
+
+For $c\in M$ write $P_i=f_c^i(c)$ and put
+$$
+ (A_c g)(z)=\frac{g(z^2+c)-g(c)}{2z},\qquad (A_c g)(0)=0.
+$$
+This is an operator on functions, with no iterated inverse choices.
+Suppose each $g_i$ is holomorphic on $B(0,5)$, continuous on the
+closed disk, and $|g_i|\le B$ on its boundary. Define
+$$
+ b_i=\sum_{n\ge0}(A_c^n g_{i+n})(c),\qquad
+ Y_i=\sum_{n\ge1}(A_c^n g_{i+n})(P_i).
+$$
+Then [both series](MandelbrotArea/SurgeryHolomorphicAbsolute.lean)
+have absolute sum at most $35840B$ and
+[Lean proves](MandelbrotArea/SurgeryHolomorphicLift.lean)
+$$
+ g_i(P_i)= b_i+(TY)_i-Y_i .
+$$
+The hypotheses on $g_i$ are uniform, but the functions can change
+at every time. All terms use only the values of those functions on
+the critical orbit.
+
+### Finite-time error
+
+Let $D_i=(f_c^i)'(c)$. If $c$ is infinitely renormalizable,
+[telescoping gives](MandelbrotArea/SurgeryHolomorphicPrefix.lean)
+$$
+ \sum_{i=0}^N\frac{g_i(P_i)-b_i}{D_i}=-\frac{Y_N}{D_N}.
+$$
+For $B=1$ this is uniformly $o(W_N)$ by the previous
+[nonconcentration theorem](Surgery.md#no-concentration-of-reciprocal-derivatives).
+In particular, for a single $g$ all the $b_i$ are the same number
+$\Lambda_c(g)$. Every invariant functional in the
+[dual criterion](#a-dual-criterion-on-the-tail-of-the-orbit)
+[has value](MandelbrotArea/SurgeryHolomorphicScalar.lean)
+$\Lambda_c(g)$ on $g(P_i)$.
+
+### Return classes
+
+For any level of period $q$ take one such $g_j$ for each $j<q$.
+Now require only $|g_{i\bmod q}(P_i)|\le1$ on the orbit.
+The functions need no specified common bound on the circle.
+With class masses $A_r$ and optimal cost $b(c)$,
+[the resulting inequality](MandelbrotArea/SurgeryHolomorphicSharp.lean) is
+$$
+ b(c)\sum_{j<q}\left|\sum_{r<q}A_r
+    \sum_{r+n\equiv j\bmod q} (A_c^n g_j)(c)\right|\le1 .
+$$
+This includes every polynomial and allows arbitrary degrees.
+
+### Proof
+
+For $|w|=5$ take the [Cauchy transfers](#exact-bounded-corrections-for-cauchy-kernels)
+$h_n(i)$ with target $w$. Even if $P_i=0$, opposite preimages
+[cancel](MandelbrotArea/SurgeryHolomorphicSymmetry.lean) at positive depth.
+Thus applying the recurrence to Cauchy's integral formula gives
+$$
+ (A_c^n g)(P_i)=\frac1{2\pi\mathrm i}\oint_{|w|=5} h_n(i)g(w)\,dw .
+$$
+[This identity](MandelbrotArea/SurgeryHolomorphicFormula.lean) and
+[the finite sum estimate](MandelbrotArea/SurgeryHolomorphicFinite.lean)
+use $5\cdot1024(2+5)=35840$. The absolute bound justifies shifting
+the sum by one step. The return-class inequality follows from
+the sharp dual bound. It leaves open whether the sums can be
+arbitrarily large or whether coverage holds unconditionally.
+
 ## Exact bounded corrections for Cauchy kernels
 
 Write $P_i=f^i(c)$, $f(z)=z^2+c$, and

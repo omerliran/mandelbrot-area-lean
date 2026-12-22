@@ -34,6 +34,8 @@ two independent ways to recover the exact sum.
 
 [No common lower measure in all directions](AtOne.md#no-common-lower-measure-in-all-directions). Lean combines local slope comparisons across arbitrary open covers and proves that no nonzero positive measure on the parameter disk lies below every directional limit with first coordinate one.
 
+[Holomorphic tests along the whole orbit](Periodic.md#holomorphic-tests-along-the-whole-orbit). At every parameter in the Mandelbrot set a bounded correction transfers time-dependent holomorphic tests to divided differences at the critical value. For infinitely renormalizable parameters the prefix error is negligible relative to total weight.
+
 [Exact bounded corrections for Cauchy kernels](Periodic.md#exact-bounded-corrections-for-cauchy-kernels). Packing an entire inverse tree gives a bounded solution for arbitrary time weights and every parameter in the Mandelbrot set. The resulting rational tests constrain the optimal error in all return classes.
 
 [Strict cancellation on periodic rays](Periodic.md#strict-cancellation-on-periodic-rays). Lean proves that the optimal normalized error is strictly below one for every infinitely renormalizable parameter. The same argument gives a uniform gap for single rotation responses after multiplying by that error. Vanishing remains open.

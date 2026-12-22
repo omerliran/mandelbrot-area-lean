@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryHolomorphicSymmetry
+import MandelbrotArea.SurgeryHolomorphicContour
+import MandelbrotArea.SurgeryHolomorphicFormula
+import MandelbrotArea.SurgeryHolomorphicFinite
+import MandelbrotArea.SurgeryHolomorphicAbsolute
+import MandelbrotArea.SurgeryHolomorphicLift
+import MandelbrotArea.SurgeryHolomorphicUniversal
+import MandelbrotArea.SurgeryHolomorphicSharp
+import MandelbrotArea.SurgeryHolomorphicPrefix
+import MandelbrotArea.SurgeryHolomorphicScalar
 import MandelbrotArea.SurgeryCauchySeeds
 import MandelbrotArea.SurgeryCauchyRoom
 import MandelbrotArea.SurgeryCauchySeparation
@@ -2104,6 +2114,36 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.opposite
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.next_charge
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.row_zero
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.row_succ
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.relation
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.radius
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.continuous_charge
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.integrable
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.contour
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.combination
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.control
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.Family.nonneg
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.Family.change
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.absolute_sum
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.weighted
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.finite
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.sum_rows
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.omit_zero
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.tail_bound
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.reduction
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.value
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.zero
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.single
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.select
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.test_value
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.joint
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.telescope
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.small
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.prefix_scalar
+#check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.rigidity
 #check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.mem_nodes
 #check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.node_sum
 #check Periods.Susceptibility.Phase.Blocks.ExteriorKernel.growth_step
@@ -9134,6 +9174,36 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.opposite
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.next_charge
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.row_zero
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.row_succ
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.relation
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.radius
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.continuous_charge
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.integrable
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.contour
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.combination
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.control
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.Family.nonneg
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.Family.change
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.absolute_sum
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.weighted
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.finite
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.sum_rows
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.omit_zero
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.tail_bound
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.reduction
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.value
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.zero
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.single
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.select
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.test_value
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.joint
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.telescope
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.small
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.prefix_scalar
+#print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.rigidity
 #print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.mem_nodes
 #print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.node_sum
 #print axioms Periods.Susceptibility.Phase.Blocks.ExteriorKernel.growth_step

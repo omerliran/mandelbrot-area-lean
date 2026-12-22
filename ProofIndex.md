@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,044 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,737 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,080 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,747 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6422,6 +6422,16 @@ These 36,044 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryHalfProductTighten](MandelbrotArea/SurgeryHalfProductTighten.lean) **`MandelbrotArea.Periods.Surgery.HalfProduct.`** `latest` `tighten`
 * [SurgeryHalfProductWindow](MandelbrotArea/SurgeryHalfProductWindow.lean) **`MandelbrotArea.Periods.Surgery.HalfProduct.`** `Wide.inj` `extend`
 * [SurgeryHarnack](MandelbrotArea/SurgeryHarnack.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `harnack` `small_value`
+* [SurgeryHolomorphicAbsolute](MandelbrotArea/SurgeryHolomorphicAbsolute.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.HolomorphicTests.`** `Family.analytic` `Family.bound` `Family.change` `Family.nonneg` `absolute_sum` `finite` `weighted`
+* [SurgeryHolomorphicContour](MandelbrotArea/SurgeryHolomorphicContour.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.HolomorphicTests.`** `advance.eq_1` `continuous_charge` `radius` `relation` `row.eq_1` `row_succ` `row_zero`
+* [SurgeryHolomorphicFinite](MandelbrotArea/SurgeryHolomorphicFinite.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.HolomorphicTests.`** `combination` `control`
+* [SurgeryHolomorphicFormula](MandelbrotArea/SurgeryHolomorphicFormula.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.HolomorphicTests.`** `contour` `integrable`
+* [SurgeryHolomorphicLift](MandelbrotArea/SurgeryHolomorphicLift.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.HolomorphicTests.`** `omit_zero` `project.eq_1` `reduction` `sum_rows` `tail.eq_1` `tail_bound`
+* [SurgeryHolomorphicPrefix](MandelbrotArea/SurgeryHolomorphicPrefix.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.HolomorphicTests.`** `small` `telescope`
+* [SurgeryHolomorphicScalar](MandelbrotArea/SurgeryHolomorphicScalar.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.HolomorphicTests.`** `prefix_scalar` `rigidity`
+* [SurgeryHolomorphicSharp](MandelbrotArea/SurgeryHolomorphicSharp.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.HolomorphicTests.`** `joint` `select` `test_value`
+* [SurgeryHolomorphicSymmetry](MandelbrotArea/SurgeryHolomorphicSymmetry.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.HolomorphicTests.`** `next_charge` `opposite`
+* [SurgeryHolomorphicUniversal](MandelbrotArea/SurgeryHolomorphicUniversal.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.HolomorphicTests.`** `single` `value` `zero`
 * [SurgeryHorizonAnchor](MandelbrotArea/SurgeryHorizonAnchor.lean) **`MandelbrotArea.Periods.Surgery.Horizon.`** `Anchor.ends` `Anchor.lower` `Anchor.returns` `Model.returns` `anchor` `phase`
 * [SurgeryHorizonAvoid](MandelbrotArea/SurgeryHorizonAvoid.lean) **`MandelbrotArea.Periods.Surgery.Horizon.Model.`** `avoids` `close` `last`
 * [SurgeryHorizonBudget](MandelbrotArea/SurgeryHorizonBudget.lean) **`MandelbrotArea.Periods.Surgery.Horizon.`** `budget` `depth`
