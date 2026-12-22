@@ -12,6 +12,18 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryModulusMin
+import MandelbrotArea.SurgeryModulusAnnulus
+import MandelbrotArea.SurgeryModulusDyadic
+import MandelbrotArea.SurgeryModulusBody
+import MandelbrotArea.SurgeryModulusStep
+import MandelbrotArea.SurgeryModulusBudget
+import MandelbrotArea.SurgeryModulusIntegral
+import MandelbrotArea.SurgeryModulusDifference
+import MandelbrotArea.SurgeryModulusLog
+import MandelbrotArea.SurgeryModulusVector
+import MandelbrotArea.SurgeryModulusReturn
+import MandelbrotArea.SurgeryModulusSolve
 import MandelbrotArea.SurgeryHolomorphicSymmetry
 import MandelbrotArea.SurgeryHolomorphicContour
 import MandelbrotArea.SurgeryHolomorphicFormula
@@ -2114,6 +2126,41 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.price_pos
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.compare
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.cost
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.annulus
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.dyadic
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.contains
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.origin
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.forward
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.distance
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.different
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.critical_field
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.field_zero
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.center
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.recurrence
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.next_field
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.layer
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.pair
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.bound
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.cont
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.circle
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.formula
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.transfer
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.family
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.control_sum
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.log_bound
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.zero_vec
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.summable_diff
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.summable_vec
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.modulus
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.vanishes
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.error
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.terminal
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.full
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.equation
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.stationary
 #check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.opposite
 #check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.next_charge
 #check Periods.Susceptibility.Phase.Blocks.HolomorphicTests.row_zero
@@ -9174,6 +9221,41 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.price_pos
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.compare
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.cost
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.annulus
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.dyadic
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.contains
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.origin
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.forward
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.distance
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.different
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.critical_field
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.field_zero
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.center
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.recurrence
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.next_field
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.layer
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.pair
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.bound
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.cont
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.circle
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.formula
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.transfer
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.family
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.control_sum
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.log_bound
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.zero_vec
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.summable_diff
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.summable_vec
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.modulus
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.vanishes
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.error
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.terminal
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.full
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.equation
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.stationary
 #print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.opposite
 #print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.next_charge
 #print axioms Periods.Susceptibility.Phase.Blocks.HolomorphicTests.row_zero

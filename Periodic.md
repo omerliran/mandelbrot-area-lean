@@ -20,6 +20,62 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## A logarithmic modulus on the filled Julia set
+
+Keep the [divided differences](#holomorphic-tests-along-the-whole-orbit)
+$A_c$, functions $g_n$ bounded by $B$ on the circle and $c\in M$.
+The correction extends to every $x$ in the filled Julia set $K_c$ by
+$$
+ V(x)=\sum_{n\ge1}(A_c^n g_n)(x).
+$$
+It vanishes at zero. For $x,y\in K_c$, $0<\delta$, $m\ge0$ with
+$|x-y|\le\delta$ and $2^m\delta\ge7$,
+[Lean proves](MandelbrotArea/SurgeryModulusVector.lean)
+$$
+ |V(x)-V(y)|\le20480(m+1)\delta B .
+$$
+The estimate even holds for the [sum of the absolute differences](MandelbrotArea/SurgeryModulusLog.lean)
+over any finite set of indices, including index zero.
+When $g_n=g$ is independent of $n$, the
+[equation on all of $K_c$](MandelbrotArea/SurgeryModulusSolve.lean) is
+$$
+ g(f_c(x))+V(f_c(x))=\Lambda_c(g)+2xV(x).
+$$
+It is an infinitesimal equation. Existence of a family of parameter
+homeomorphisms does not follow from this identity alone.
+
+### At a critical return
+
+Assume now that $c$ is infinitely renormalizable.
+For $|P_i|\le\delta$ and $2^m\delta\ge7$ the
+[earlier prefix formula](#finite-time-error) now yields
+[the stronger error bound](MandelbrotArea/SurgeryModulusReturn.lean)
+$$
+ |D_{i+1}|\,\left|\sum_{j=0}^i
+     \frac{g_j(P_j)-b_j}{D_j}\right|
+ \le40960(m+1)\delta^2 B .
+$$
+Indeed $Y_i$ is $V(P_i)$ for the sequence starting at $g_i$.
+Compare with $V(0)$ and use $D_{i+1}=2P_i D_i$.
+There is no lower bound required on $|D_{i+1}|$.
+This controls the discrepancy, leaving the contribution from $b_j$ open.
+
+### Why only one logarithm
+
+For $|w|=5$ the inverse disks used for
+[Cauchy kernels](#packing-all-inverse-depths) omit the
+[whole filled Julia set](MandelbrotArea/SurgeryModulusBody.lean).
+A disk center $z$ contributes the difference of two kernels.
+Its modulus is [bounded by](MandelbrotArea/SurgeryModulusMin.lean)
+twice the sum, over distances $d=|z-x|,|z-y|$, of
+$\min(1/d,\delta/d^2)$. The disks with $d\le\delta$ cost
+at most $16\delta$ in the sum weighted by squared radii.
+[Each further dyadic annulus](MandelbrotArea/SurgeryModulusAnnulus.lean)
+costs at most $16\delta$ as well.
+[Summing all depths](MandelbrotArea/SurgeryModulusBudget.lean)
+and using the [integral formula](MandelbrotArea/SurgeryModulusIntegral.lean)
+proves the result. No regularity of the Julia set is used.
+
 ## Holomorphic tests along the whole orbit
 
 For $c\in M$ write $P_i=f_c^i(c)$ and put

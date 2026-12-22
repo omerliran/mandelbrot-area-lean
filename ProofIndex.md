@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,080 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,747 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,120 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,759 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6559,6 +6559,18 @@ These 36,080 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryMirror](MandelbrotArea/SurgeryMirror.lean) **`MandelbrotArea.Periods.Surgery.Mirror.`** `agree` `conjugate_det` `conjugate_dilation` `exterior_bound` `exterior_det` `inside.eq_1` `inside_deriv` `inside_det` `inside_inj` `norm_inside` `norm_outside` `outside.eq_1` `outside_det` `outside_diff` `outside_dilation` `outside_inj` `outside_slope` `reciprocal.eq_1` `reciprocal_deriv`
 * [SurgeryMobile](MandelbrotArea/SurgeryMobile.lean) **`MandelbrotArea.Periods.Surgery.Tower.mobile.`** `big` `charts` `coverage` `price`
 * [SurgeryMobius](MandelbrotArea/SurgeryMobius.lean) **`MandelbrotArea.Periods.Surgery.Induced.`** `disk_gap` `unit_sum`
+* [SurgeryModulusAnnulus](MandelbrotArea/SurgeryModulusAnnulus.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `annulus`
+* [SurgeryModulusBody](MandelbrotArea/SurgeryModulusBody.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `contains` `critical_field` `different` `distance` `field.eq_1` `field_zero` `forward` `origin`
+* [SurgeryModulusBudget](MandelbrotArea/SurgeryModulusBudget.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `bill.eq_1` `bound` `layer` `pair`
+* [SurgeryModulusDifference](MandelbrotArea/SurgeryModulusDifference.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `family` `transfer`
+* [SurgeryModulusDyadic](MandelbrotArea/SurgeryModulusDyadic.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `dyadic`
+* [SurgeryModulusIntegral](MandelbrotArea/SurgeryModulusIntegral.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `circle` `cont` `formula`
+* [SurgeryModulusLog](MandelbrotArea/SurgeryModulusLog.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `control_sum` `log_bound`
+* [SurgeryModulusMin](MandelbrotArea/SurgeryModulusMin.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `compare` `cost` `price.eq_1` `price_pos`
+* [SurgeryModulusReturn](MandelbrotArea/SurgeryModulusReturn.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `error` `terminal` `vanishes`
+* [SurgeryModulusSolve](MandelbrotArea/SurgeryModulusSolve.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `equation` `full` `stationary`
+* [SurgeryModulusStep](MandelbrotArea/SurgeryModulusStep.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `center` `next_field` `recurrence`
+* [SurgeryModulusVector](MandelbrotArea/SurgeryModulusVector.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `difference.eq_1` `modulus` `summable_diff` `summable_vec` `vector.eq_1` `zero_vec`
 * [SurgeryMotion](MandelbrotArea/SurgeryMotion.lean) **`MandelbrotArea.Periods.Surgery.Perturb.`** `analytic` `end_at` `initial` `joint` `moved.eq_1` `moved_base` `moved_step` `source_formula` `tube`
 * [SurgeryMovedInjective](MandelbrotArea/SurgeryMovedInjective.lean) **`MandelbrotArea.Periods.Surgery.Perturb.`** `injective` `paired` `separated`
 * [SurgeryMovingProductControl](MandelbrotArea/SurgeryMovingProductControl.lean) **`MandelbrotArea.Periods.Surgery.MovingProduct.`** `control` `weight_eq` `weight_pos`

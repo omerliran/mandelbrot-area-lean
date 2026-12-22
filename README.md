@@ -34,6 +34,8 @@ The [swarm proof directory](swarm/README.md) contains the checker version, twelv
 
 [No common lower measure in all directions](AtOne.md#no-common-lower-measure-in-all-directions). Lean combines local slope comparisons across arbitrary open covers and proves that no nonzero positive measure on the parameter disk lies below every directional limit with first coordinate one.
 
+[A logarithmic modulus on the filled Julia set](Periodic.md#a-logarithmic-modulus-on-the-filled-julia-set). The correction vanishes at zero and changes by at most a constant times distance times a logarithm. At a small return the terminal derivative times the prefix error is at most quadratic with one logarithmic loss.
+
 [Holomorphic tests along the whole orbit](Periodic.md#holomorphic-tests-along-the-whole-orbit). At every parameter in the Mandelbrot set a bounded correction transfers time-dependent holomorphic tests to divided differences at the critical value. For infinitely renormalizable parameters the prefix error is negligible relative to total weight.
 
 [Exact bounded corrections for Cauchy kernels](Periodic.md#exact-bounded-corrections-for-cauchy-kernels). Packing an entire inverse tree gives a bounded solution for arbitrary time weights and every parameter in the Mandelbrot set. The resulting rational tests constrain the optimal error in all return classes.
