@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 36,191 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,787 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 36,210 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 7,794 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -7360,6 +7360,13 @@ These 36,191 theorem names come from the Lean environment used by [Audit.lean](A
 * [SurgeryVariableDiskTransfer](MandelbrotArea/SurgeryVariableDiskTransfer.lean) **`MandelbrotArea.Periods.Surgery.VariableDisk.`** `transfer`
 * [SurgeryVariableDiskUnique](MandelbrotArea/SurgeryVariableDiskUnique.lean) **`MandelbrotArea.Periods.Surgery.VariableDisk.`** `unique`
 * [SurgeryVariableDiskWindow](MandelbrotArea/SurgeryVariableDiskWindow.lean) **`MandelbrotArea.Periods.Surgery.VariableDisk.`** `clear_mass` `low_floor` `low_mass`
+* [SurgeryVariationApprox](MandelbrotArea/SurgeryVariationApprox.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `approx.eq_1` `approx_bound` `small_radius`
+* [SurgeryVariationDifferential](MandelbrotArea/SurgeryVariationDifferential.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `differentiated` `regular_phase`
+* [SurgeryVariationDriven](MandelbrotArea/SurgeryVariationDriven.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `driven.eq_1` `driven.eq_2` `driven.eq_def` `solution`
+* [SurgeryVariationHolomorphic](MandelbrotArea/SurgeryVariationHolomorphic.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `analytic_vector` `approx_differentiable` `termwise` `uniform_deriv`
+* [SurgeryVariationLocal](MandelbrotArea/SurgeryVariationLocal.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `analytic_advance` `analytic_depth` `quotient`
+* [SurgeryVariationUniform](MandelbrotArea/SurgeryVariationUniform.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `uniform`
+* [SurgeryVariationUnique](MandelbrotArea/SurgeryVariationUnique.lean) **`MandelbrotArea.Periods.Susceptibility.Phase.Blocks.KernelModulus.`** `subtract` `velocity`
 * [SurgeryWall](MandelbrotArea/SurgeryWall.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `Passage.rim` `Passage.wall` `dyn_continuous` `room_open`
 * [SurgeryWallRange](MandelbrotArea/SurgeryWallRange.lean) **`MandelbrotArea.Periods.Surgery.Terminal.`** `retain` `wall_range`
 * [SurgeryWholeProductCoverage](MandelbrotArea/SurgeryWholeProductCoverage.lean) **`MandelbrotArea.Periods.Surgery.WholeProduct.`** `coverage` `obstruction`

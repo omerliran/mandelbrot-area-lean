@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SurgeryVariationApprox
+import MandelbrotArea.SurgeryVariationLocal
+import MandelbrotArea.SurgeryVariationUniform
+import MandelbrotArea.SurgeryVariationHolomorphic
+import MandelbrotArea.SurgeryVariationDifferential
+import MandelbrotArea.SurgeryVariationDriven
+import MandelbrotArea.SurgeryVariationUnique
 import MandelbrotArea.SurgeryHybridPower
 import MandelbrotArea.SurgeryHybridMarked
 import MandelbrotArea.SurgeryHybridInverse
@@ -2154,6 +2161,21 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.approx_bound
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.small_radius
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.quotient
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.analytic_advance
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.analytic_depth
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.uniform
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.approx_differentiable
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.analytic_vector
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.uniform_deriv
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.termwise
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.regular_phase
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.differentiated
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.solution
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.subtract
+#check Periods.Susceptibility.Phase.Blocks.KernelModulus.velocity
 #check Periods.Surgery.Hybrid.power_section
 #check Periods.Surgery.Hybrid.Carries.mem
 #check Periods.Surgery.Hybrid.Carries.positive
@@ -9315,6 +9337,21 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.approx_bound
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.small_radius
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.quotient
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.analytic_advance
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.analytic_depth
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.uniform
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.approx_differentiable
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.analytic_vector
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.uniform_deriv
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.termwise
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.regular_phase
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.differentiated
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.solution
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.subtract
+#print axioms Periods.Susceptibility.Phase.Blocks.KernelModulus.velocity
 #print axioms Periods.Surgery.Hybrid.power_section
 #print axioms Periods.Surgery.Hybrid.Carries.mem
 #print axioms Periods.Surgery.Hybrid.Carries.positive

@@ -36,6 +36,8 @@ two independent ways to recover the exact sum.
 
 [A root test at the observation point](Surgery.md#a-root-test-at-the-observation-point). A single scaled logarithmic derivative or higher Taylor coefficient can certify the nearby root using the one-return disk integral. The two-return coverage criterion then needs only data based at the parameter under study.
 
+[The unique velocity at constant multiplier](Periodic.md#the-unique-velocity-at-constant-multiplier). Lean proves uniform convergence on the filled Julia set and termwise differentiation on its interior. The resulting linearized cycle equations have a unique solution even at a center.
+
 [Exact periods from continuity and multiplier transfer](Surgery.md#exact-periods-from-continuity-and-multiplier-transfer). A continuous family preserving multipliers at a specified iterate maps each entire source component bijectively onto one of the predicted least period. Lean proves the area identity even without assuming an injective parameter map.
 
 [Two returns and logarithmic disk means](Surgery.md#two-returns-and-logarithmic-disk-means). Lean recovers the exact leading coefficient at a repeated center. Coverage follows if arbitrarily close roots satisfy a uniform integral estimate involving only the orbit at the return time and twice that time.

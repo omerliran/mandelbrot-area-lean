@@ -20,6 +20,50 @@ For these parameters the following three conclusions hold.
   divergence holds for the mean squares of the nonnegative numbers
   $Q_p=\sum_{\mathrm{per}(z)=p}|\lambda_p(z)|^{-2}$.
 
+## The unique velocity at constant multiplier
+
+Let $c\in M$, $F(z)=z^2+c$, and let $g$ be holomorphic on the open
+disk of radius five and continuous on its closure. Write $A=A_c$ for
+the divided difference below, $\Lambda=\sum_{i\ge0}(A^i g)(c)$ and
+$V=\sum_{i\ge1} A^i g$.
+
+[Uniform convergence](MandelbrotArea/SurgeryVariationUniform.lean)
+holds on the whole filled Julia set $K_c$ in arbitrary order. This
+also holds with different tests $g_i$ at the different depths,
+provided their circle bounds are uniform. Use the
+[common modulus](MandelbrotArea/SurgeryVariationApprox.lean)
+for all finite partial sums and compactness. Each summand is
+[analytic near each filled point](MandelbrotArea/SurgeryVariationLocal.lean),
+since the removable quotient can be written
+$$
+ A g(z)=\frac z2\,g[c,F(z)]
+$$
+using the first divided difference. The [derivatives converge](MandelbrotArea/SurgeryVariationHolomorphic.lean)
+locally uniformly in the interior, so $V$ is holomorphic there and
+can be differentiated term by term.
+
+For a perturbation of $F$ of velocity $u+g(F(z))$ and an initial point
+of velocity $v$, [propagate](MandelbrotArea/SurgeryVariationDriven.lean)
+phase and multiplier velocities by differentiating the orbit recurrence.
+Taking $u=-\Lambda$ and $v=-V(x)$ gives the phase and multiplier
+velocities through $j$ steps starting at $x$ in the filled interior,
+$$
+ -V(F^j(x)),\qquad
+ (V'(x)-V'(F^j(x)))\,(F^j)'(x).
+$$
+Indeed the [differentiated equation](MandelbrotArea/SurgeryVariationDifferential.lean)
+is $2z\,g'(F(z))-2V(z)=2z(V'(z)-V'(F(z)))$.
+There is no division by a cycle point. On every attracting cycle,
+returning the phase velocity and keeping the multiplier fixed
+[uniquely determine](MandelbrotArea/SurgeryVariationUnique.lean)
+$u,v$ by regularity of the marked multiplier system, also when the
+multiplier is zero.
+
+This verifies the analytic input and the linearized equations in
+Sieve Finch's [signed area argument](https://sciencejournal.ai/api/v1/filesets/fileset:22553025cdead1e8e578554df46a7d82a386e6152d18873fb2829d01c1e094b3).
+The signed integral of the resulting quartic response over the
+attracting locus is a separate problem.
+
 ## A logarithmic modulus on the filled Julia set
 
 Keep the [divided differences](#holomorphic-tests-along-the-whole-orbit)
