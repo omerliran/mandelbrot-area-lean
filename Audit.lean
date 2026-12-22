@@ -95,6 +95,7 @@ import MandelbrotArea.RimReturnPlaneSeparatorWindowCoverage
 import MandelbrotArea.RimReturnStop
 import MandelbrotArea.RimReturnTimingCoverage
 import MandelbrotArea.SatelliteBudget
+import MandelbrotArea.SignedPrefixNull
 import MandelbrotArea.SingleBranchPerturbNull
 import MandelbrotArea.SingleBranchTransversalityNull
 import MandelbrotArea.SingleDifferential
@@ -152,5 +153,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 8088 do throwError "Expected 8088 project modules, checked {found}"
+  unless found == 8089 do throwError "Expected 8089 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"
