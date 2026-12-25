@@ -460,3 +460,25 @@ The definition requires *holomorphic* disk charts that reduce the map to a squar
 * [Transport](MandelbrotArea/UniformizeTransport.lean) now gives every field of the quadratic-like restriction including compact containment, properness and the image of the full filled set.
 
 The remaining family steps include holomorphy with the dynamical coordinate held fixed, persistence under the transverse perturbation and the local analytic-fiber and continuity arguments. This theorem constructs the axis of the proposed two-variable family. It does not yet give null transfer.
+
+## Joint holomorphy and the transverse perturbation
+
+For a fixed return $F=Q_c^{n+1}$ define $F_s=H_sFH_s^{-1}$. Use the actual open subset of the parameter and dynamical planes given by $|s|<r$ and $H_s^{-1}(z)\in S$. The [joint holomorphy proof](MandelbrotArea/MovingGermTube.lean) works on this open set, where the base conjugacy is available. For all $t\in\mathbb C$ put
+$$
+ G(s,t,z)=F_s(z)+(1-s)\left(Q_{c+t}^{n+1}(z)-Q_c^{n+1}(z)\right)+st.
+$$
+[Lean verifies the formula](MandelbrotArea/MovingGermBlend.lean) and the three-variable analyticity. At $t=0$ it gives the central family. At $s=0$ it gives exactly the original return family and at $s=1$ it is $Q_{w+t}$ on $H_1 S$. The [critical point](MandelbrotArea/MovingGermCritical.lean) stays at zero throughout.
+
+The proof uses [joint continuity in both directions](MandelbrotArea/MovingGermJoint.lean) by a single local bound on the distortion of triples. Joint continuity of $F_s(z)$ and its holomorphy in $z$ yield [joint continuity of its vertical derivative](MandelbrotArea/MovingGermVertical.lean) by locally uniform convergence. At $(a,x)$ take $u=H_a^{-1}(x)$. Put $A(s)=H_s(u)$, $B(s)=H_s(Fu)$ and $D=F_a'(x)$. The [moving increment estimate](MandelbrotArea/MovingGermTangent.lean) gives
+$$
+ F_s(y)=B(s)+D(y-A(s))+o(|y-A(s)|).
+$$
+Since $A,B$ are analytic, this gives the joint derivative. [The general graph criterion](MandelbrotArea/MovingGermGraph.lean) only requires one such choice of $A,B$ through each point. The passage from differentiability to analyticity in two variables uses Ray's Osgood theorem.
+
+### Persistence plan
+
+What is left for the existence of quadratic-like restrictions is a local stability assertion at each $(s,0)$. In source and target disk coordinates $\phi,\psi$ from the central member, $u_p=\psi^{-1}G_p\phi$ is close to $z^2$ on any fixed smaller closed disk. Here $p$ ranges near the marked parameter, the critical point stays at zero and $u_p(0)=a_p$ can move. Take $r<R<R'<1$ so that $\psi(\{|z|<r^2\})$ already contains the closure of the original source. Divide $u_p-a_p$ by $z^2$, using two analytic divided differences. The quotient tends uniformly to one on the required disk by Schwarz estimates. Then
+$$
+ L_p(z)=z\sqrt{(u_p(z)-a_p)/z^2},\qquad u_p(z)=a_p+L_p(z)^2
+$$
+is close to the identity on the radius-$R'$ disk. It is injective on the radius-$R$ disk by the derivative bound. Its image contains the closed radius-$r$ disk by the index of the linear map on the outer circle. Hence the preimage of the target $\psi(a_p+\{|z|<r^2\})$ in the fixed buffer $\phi(\{|z|<R\})$ has exactly the required disk coordinates. Compact containment and openness in the total space use the margins. The remaining tasks include establishing this stability and the local regularity results for straightening.

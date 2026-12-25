@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.MovingGermTriple
+import MandelbrotArea.MovingGermJoint
+import MandelbrotArea.MovingGermVertical
+import MandelbrotArea.MovingGermTangent
+import MandelbrotArea.MovingGermGraph
+import MandelbrotArea.MovingGermTube
+import MandelbrotArea.MovingGermBlend
+import MandelbrotArea.MovingGermCritical
 import MandelbrotArea.UniformizePath
 import MandelbrotArea.UniformizeLift
 import MandelbrotArea.UniformizePair
@@ -2579,6 +2587,21 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.OrbitPatch.triples
+#check Periods.Parapuzzle.OrbitPatch.joint
+#check Periods.Parapuzzle.OrbitPatch.backward
+#check Periods.Parapuzzle.OrbitPatch.vertical
+#check Periods.Parapuzzle.OrbitPatch.remainder
+#check Periods.Parapuzzle.OrbitPatch.along
+#check Periods.Parapuzzle.OrbitPatch.open_tube
+#check Periods.Parapuzzle.OrbitPatch.slices
+#check Periods.Parapuzzle.OrbitPatch.holomorphic
+#check Periods.Parapuzzle.OrbitPatch.central
+#check Periods.Parapuzzle.OrbitPatch.initial
+#check Periods.Parapuzzle.OrbitPatch.terminal
+#check Periods.Parapuzzle.OrbitPatch.perturb_analytic
+#check Periods.Parapuzzle.OrbitPatch.ramified
+#check Periods.Parapuzzle.OrbitPatch.marked
 #check Periods.Parapuzzle.Extremal.Deformation.endpoints
 #check Periods.Parapuzzle.Extremal.Deformation.restrict
 #check Periods.Parapuzzle.Extremal.through
@@ -11048,6 +11071,21 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.OrbitPatch.triples
+#print axioms Periods.Parapuzzle.OrbitPatch.joint
+#print axioms Periods.Parapuzzle.OrbitPatch.backward
+#print axioms Periods.Parapuzzle.OrbitPatch.vertical
+#print axioms Periods.Parapuzzle.OrbitPatch.remainder
+#print axioms Periods.Parapuzzle.OrbitPatch.along
+#print axioms Periods.Parapuzzle.OrbitPatch.open_tube
+#print axioms Periods.Parapuzzle.OrbitPatch.slices
+#print axioms Periods.Parapuzzle.OrbitPatch.holomorphic
+#print axioms Periods.Parapuzzle.OrbitPatch.central
+#print axioms Periods.Parapuzzle.OrbitPatch.initial
+#print axioms Periods.Parapuzzle.OrbitPatch.terminal
+#print axioms Periods.Parapuzzle.OrbitPatch.perturb_analytic
+#print axioms Periods.Parapuzzle.OrbitPatch.ramified
+#print axioms Periods.Parapuzzle.OrbitPatch.marked
 #print axioms Periods.Parapuzzle.Extremal.Deformation.endpoints
 #print axioms Periods.Parapuzzle.Extremal.Deformation.restrict
 #print axioms Periods.Parapuzzle.Extremal.through

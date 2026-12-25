@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,770 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,212 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,787 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,220 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1524,6 +1524,14 @@ These 37,770 theorem names come from the Lean environment used by [Audit.lean](A
 * [MotionStep](MandelbrotArea/MotionStep.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.`** `Omits.ana` `Omits.ne` `Omits.nz` `log_scale` `relative_small` `scale_one` `scale_pos` `scale_succ` `step_pos` `step_small`
 * [MotionTravel](MandelbrotArea/MotionTravel.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.`** `span.eq_1` `span_covers` `span_nonneg` `split` `step.eq_1` `travel`
 * [MovingCluster](MandelbrotArea/MovingCluster.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Marked.`** `Based.all_marks` `Based.farther` `Based.grouped` `Based.nearer` `radius_sq`
+* [MovingGermBlend](MandelbrotArea/MovingGermBlend.lean) **`MandelbrotArea.Periods.Parapuzzle.OrbitPatch.`** `central` `initial` `perturb.eq_1` `perturb_analytic` `terminal`
+* [MovingGermCritical](MandelbrotArea/MovingGermCritical.lean) **`MandelbrotArea.Periods.Parapuzzle.OrbitPatch.`** `marked` `ramified`
+* [MovingGermGraph](MandelbrotArea/MovingGermGraph.lean) **`MandelbrotArea.Periods.Parapuzzle.OrbitPatch.`** `along`
+* [MovingGermJoint](MandelbrotArea/MovingGermJoint.lean) **`MandelbrotArea.Periods.Parapuzzle.OrbitPatch.`** `backward` `joint`
+* [MovingGermTangent](MandelbrotArea/MovingGermTangent.lean) **`MandelbrotArea.Periods.Parapuzzle.OrbitPatch.`** `remainder`
+* [MovingGermTriple](MandelbrotArea/MovingGermTriple.lean) **`MandelbrotArea.Periods.Parapuzzle.OrbitPatch.`** `triples`
+* [MovingGermTube](MandelbrotArea/MovingGermTube.lean) **`MandelbrotArea.Periods.Parapuzzle.OrbitPatch.`** `family.eq_1` `holomorphic` `open_tube` `slices`
+* [MovingGermVertical](MandelbrotArea/MovingGermVertical.lean) **`MandelbrotArea.Periods.Parapuzzle.OrbitPatch.`** `vertical`
 * [MovingMultiplier](MandelbrotArea/MovingMultiplier.lean) **`MandelbrotArea.Periods.NeutralCycle.`** `Moving.analytic` `Moving.frequent` `Moving.period` `Moving.pos` `Moving.varies` `Moving.varies_parameter` `Moving.varies_weight` `no_fixed_germ`
 * [MovingPair](MandelbrotArea/MovingPair.lean) **`MandelbrotArea.Schottky.`** `pair`
 * [MovingRadius](MandelbrotArea/MovingRadius.lean) **`MandelbrotArea.Periods.ReturnJet.`** `Pull.dst` `Pull.inside` `Pull.nested` `Pull.radius` `Pull.src` `Pull.tangent` `Pull.toCharts` `rebase` `rebase_radius`
