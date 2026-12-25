@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,725 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,199 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,770 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,212 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -8229,6 +8229,19 @@ These 37,725 theorem names come from the Lean environment used by [Audit.lean](A
 * [UniformReturn](MandelbrotArea/UniformReturn.lean) **`MandelbrotArea.Periods.Renorm.Contraction.Carve.`** `Visit.after` `Visit.near` `deep_visits` `level_return` `limit_pos` `uniform_return`
 * [UniformShrinking](MandelbrotArea/UniformShrinking.lean) **`MandelbrotArea.Periods.Renorm.Julia.`** `Shrinking.compact` `Shrinking.local_pull` `Shrinking.mem` `SmallPreimages.pull` `compact_shrinking` `finite_shrinking`
 * [Uniformization](MandelbrotArea/Uniformization.lean) **`MandelbrotArea.Periods.`** `Branch.onto` `center_unique` `component_center`
+* [UniformizeAxis](MandelbrotArea/UniformizeAxis.lean) **`MandelbrotArea.Periods.Parapuzzle.Extremal.`** `axis`
+* [UniformizeChange](MandelbrotArea/UniformizeChange.lean) **`MandelbrotArea.Periods.Parapuzzle.Extremal.`** `change`
+* [UniformizeCoordinates](MandelbrotArea/UniformizeCoordinates.lean) **`MandelbrotArea.Periods.Parapuzzle.Extremal.`** `coordinates` `moving_source`
+* [UniformizeDeck](MandelbrotArea/UniformizeDeck.lean) **`MandelbrotArea.Periods.Parapuzzle.Extremal.Pairing.`** `analytic` `center` `cont` `fiber` `fixed` `into` `local_inj` `sign` `twice`
+* [UniformizeDescend](MandelbrotArea/UniformizeDescend.lean) **`MandelbrotArea.Periods.Parapuzzle.Extremal.`** `Pairing.target` `descends`
+* [UniformizeFlip](MandelbrotArea/UniformizeFlip.lean) **`MandelbrotArea.Periods.Parapuzzle.Extremal.`** `involution`
+* [UniformizeLift](MandelbrotArea/UniformizeLift.lean) **`MandelbrotArea.Periods.Parapuzzle.Extremal.`** `root` `through` `unsquare`
+* [UniformizeOptimal](MandelbrotArea/UniformizeOptimal.lean) **`MandelbrotArea.Periods.Parapuzzle.Extremal.`** `optimal` `start`
+* [UniformizePair](MandelbrotArea/UniformizePair.lean) **`MandelbrotArea.Periods.Parapuzzle.Extremal.`** `Fixed.analytic` `Fixed.center` `Fixed.improve` `Fixed.inj` `Fixed.into` `turn`
+* [UniformizePath](MandelbrotArea/UniformizePath.lean) **`MandelbrotArea.Periods.Parapuzzle.Extremal.`** `Deformation.analytic` `Deformation.domain` `Deformation.encloses` `Deformation.endpoints` `Deformation.finish` `Deformation.fixed` `Deformation.inside` `Deformation.point` `Deformation.principal` `Deformation.radius` `Deformation.relation` `Deformation.restrict` `Deformation.start` `move.eq_1`
+* [UniformizeRiemann](MandelbrotArea/UniformizeRiemann.lean) **`MandelbrotArea.Periods.Parapuzzle.Extremal.`** `riemann`
+* [UniformizeSeparation](MandelbrotArea/UniformizeSeparation.lean) **`MandelbrotArea.Periods.Parapuzzle.Extremal.`** `distinct`
+* [UniformizeTransport](MandelbrotArea/UniformizeTransport.lean) **`MandelbrotArea.Periods.Parapuzzle.Extremal.`** `carries` `transport`
 * [UniqueOmission](MandelbrotArea/UniqueOmission.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.`** `Once.ana` `Once.bounds` `Once.hit` `Once.lift` `Once.nz` `Once.unique` `toll.eq_1` `toll_one` `winding.eq_1` `winding_ne`
 * [UnitBackground](MandelbrotArea/UnitBackground.lean) **`MandelbrotArea.PureZeta.`** `piece.eq_1` `piece_eq` `piece_pos` `piece_sum` `quota.eq_1` `quota_pos` `tail_zero` `telescope` `unit_mass`
 * [UnitIntegral](MandelbrotArea/UnitIntegral.lean) **`MandelbrotArea.AnalyticSum.Extension.`** `unit` `unit_complex`

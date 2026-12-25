@@ -4,9 +4,6 @@ import MandelbrotArea.BackwardExponent
 import MandelbrotArea.BackwardFailures
 import MandelbrotArea.CenterRecurrence
 import MandelbrotArea.ClockCoverage
-import MandelbrotArea.CollarGermInner
-import MandelbrotArea.CollarGermQuadratic
-import MandelbrotArea.CollarGermReturn
 import MandelbrotArea.CriticalRank
 import MandelbrotArea.CubicCarveCoverage
 import MandelbrotArea.CubicWindowTest
@@ -125,6 +122,7 @@ import MandelbrotArea.TransportCoverage
 import MandelbrotArea.TreeFilterCount
 import MandelbrotArea.TwinCoverage
 import MandelbrotArea.TwoSlopes
+import MandelbrotArea.UniformizePath
 
 open Lean Elab Command
 
@@ -147,5 +145,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 8199 do throwError "Expected 8199 project modules, checked {found}"
+  unless found == 8212 do throwError "Expected 8212 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

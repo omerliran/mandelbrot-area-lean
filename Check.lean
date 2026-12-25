@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.UniformizePath
+import MandelbrotArea.UniformizeLift
+import MandelbrotArea.UniformizePair
+import MandelbrotArea.UniformizeSeparation
+import MandelbrotArea.UniformizeOptimal
+import MandelbrotArea.UniformizeRiemann
+import MandelbrotArea.UniformizeFlip
+import MandelbrotArea.UniformizeDeck
+import MandelbrotArea.UniformizeDescend
+import MandelbrotArea.UniformizeChange
+import MandelbrotArea.UniformizeCoordinates
+import MandelbrotArea.UniformizeTransport
+import MandelbrotArea.UniformizeAxis
 import MandelbrotArea.CollarGermBuffer
 import MandelbrotArea.CollarGermAgree
 import MandelbrotArea.CollarGermMark
@@ -2566,6 +2579,28 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Extremal.Deformation.endpoints
+#check Periods.Parapuzzle.Extremal.Deformation.restrict
+#check Periods.Parapuzzle.Extremal.through
+#check Periods.Parapuzzle.Extremal.unsquare
+#check Periods.Parapuzzle.Extremal.root
+#check Periods.Parapuzzle.Extremal.turn
+#check Periods.Parapuzzle.Extremal.Fixed.improve
+#check Periods.Parapuzzle.Extremal.distinct
+#check Periods.Parapuzzle.Extremal.start
+#check Periods.Parapuzzle.Extremal.optimal
+#check Periods.Parapuzzle.Extremal.riemann
+#check Periods.Parapuzzle.Extremal.involution
+#check Periods.Parapuzzle.Extremal.Pairing.local_inj
+#check Periods.Parapuzzle.Extremal.Pairing.sign
+#check Periods.Parapuzzle.Extremal.descends
+#check Periods.Parapuzzle.Extremal.Pairing.target
+#check Periods.Parapuzzle.Extremal.change
+#check Periods.Parapuzzle.Extremal.moving_source
+#check Periods.Parapuzzle.Extremal.coordinates
+#check Periods.Parapuzzle.Extremal.carries
+#check Periods.Parapuzzle.Extremal.transport
+#check Periods.Parapuzzle.Extremal.axis
 #check Periods.Parapuzzle.Collar.Buffer.limit
 #check Periods.Parapuzzle.Collar.Buffer.upper
 #check Periods.Parapuzzle.Collar.Buffer.restrict
@@ -11013,6 +11048,28 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Extremal.Deformation.endpoints
+#print axioms Periods.Parapuzzle.Extremal.Deformation.restrict
+#print axioms Periods.Parapuzzle.Extremal.through
+#print axioms Periods.Parapuzzle.Extremal.unsquare
+#print axioms Periods.Parapuzzle.Extremal.root
+#print axioms Periods.Parapuzzle.Extremal.turn
+#print axioms Periods.Parapuzzle.Extremal.Fixed.improve
+#print axioms Periods.Parapuzzle.Extremal.distinct
+#print axioms Periods.Parapuzzle.Extremal.start
+#print axioms Periods.Parapuzzle.Extremal.optimal
+#print axioms Periods.Parapuzzle.Extremal.riemann
+#print axioms Periods.Parapuzzle.Extremal.involution
+#print axioms Periods.Parapuzzle.Extremal.Pairing.local_inj
+#print axioms Periods.Parapuzzle.Extremal.Pairing.sign
+#print axioms Periods.Parapuzzle.Extremal.descends
+#print axioms Periods.Parapuzzle.Extremal.Pairing.target
+#print axioms Periods.Parapuzzle.Extremal.change
+#print axioms Periods.Parapuzzle.Extremal.moving_source
+#print axioms Periods.Parapuzzle.Extremal.coordinates
+#print axioms Periods.Parapuzzle.Extremal.carries
+#print axioms Periods.Parapuzzle.Extremal.transport
+#print axioms Periods.Parapuzzle.Extremal.axis
 #print axioms Periods.Parapuzzle.Collar.Buffer.limit
 #print axioms Periods.Parapuzzle.Collar.Buffer.upper
 #print axioms Periods.Parapuzzle.Collar.Buffer.restrict
