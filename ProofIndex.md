@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,216 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,104 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,241 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,107 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -151,6 +151,9 @@ These 37,216 theorem names come from the Lean environment used by [Audit.lean](A
 
 ## C
 
+* [CaptureBranches](MandelbrotArea/CaptureBranches.lean) **`MandelbrotArea.Periods.Renorm.Capture.`** `Room.mono` `all_bound` `combine` `disk_affine` `homothety` `room_zero` `shrink` `shrink_into` `simultaneous` `source_bound`
+* [CaptureDensity](MandelbrotArea/CaptureDensity.lean) **`MandelbrotArea.Periods.Renorm.Capture.`** `ae_captured` `edge_image` `gap` `holes` `late` `pulled_hole` `thin`
+* [CaptureReturn](MandelbrotArea/CaptureReturn.lean) **`MandelbrotArea.Periods.Renorm.Capture.`** `before` `central` `disks` `forward` `individual` `lift_return` `parameter` `shift_free`
 * [CarvedBalance](MandelbrotArea/CarvedBalance.lean) **`MandelbrotArea.`** `Periods.Renorm.Contraction.Carve.Balance.eq_1` `Periods.Renorm.Contraction.Carve.Balance.initial` `Periods.Renorm.Contraction.Carve.Balance.lower` `Periods.Renorm.Contraction.Carve.Balance.next` `Periods.Renorm.Contraction.Carve.Chart.product` `Periods.Renorm.Contraction.Carve.limit.eq_1` `Periods.Renorm.Contraction.Carve.weight.eq_1` `Univalent.Cut.radius.eq_1`
 * [CarvedChart](MandelbrotArea/CarvedChart.lean) **`MandelbrotArea.Periods.Renorm.Contraction.Carve.Chart.`** `avoids` `base` `bound` `carve` `critical_slope` `critical_value` `earlier` `inner` `slope` `solves` `source` `target`
 * [CarvedDescent](MandelbrotArea/CarvedDescent.lean) **`MandelbrotArea.Periods.Renorm.Contraction.Carve.`** `Stage.clear` `follow` `must_visit` `trace.eq_1`

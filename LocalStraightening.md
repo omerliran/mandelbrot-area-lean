@@ -156,3 +156,29 @@ $$
  \sum_j |d_j(\sigma)|^2\le L^{1-\alpha}\left(\sum_j |d_j(0)|^2\right)^\alpha .
 $$
 Take the supremum over finite subcollections. Since $\sum_j |d_j(0)|^2\le25\sum_j r_j^2$ is arbitrarily small, the image of $E$ has area zero. This needs no measurable label set, global extension of the motion or general quasiconformal area theorem.
+
+### A uniform proof of the exit argument for formalization
+
+The following improvement to the preceding dynamical argument avoids phase charts and nested subsequences. Fix the return once. Write $X=J(f)\setminus\bigcup_{m\ge0} f^{-m}(K_0)$, a forward invariant set, and say an orbit at $x\in X$ avoids $A$ on scale $r>0$ if for some $n\ge0$ there is a holomorphic branch $g$ on the unit disk with $g(0)=x$, $f^n g(u)=f^n(x)+r u$ and image disjoint from $A$. All scales below are at most 1. Such branches have modulus bounded by 3, since the terminal disk is bounded by 3 and $|c|\le2$.
+
+1. There is a common positive scale for avoiding $K_0$. If $x\notin U$, use the identity branch. Otherwise iterate $F=f^q$ to the **last** point in $U$ before the first exit. That point lies in $\overline U\setminus F^{-1}(U)$, a compact subset of $V\setminus K_0$. A disk with one fixed radius therefore avoids $K_0$ and stays in $V$. Pull it back through $F$ in $U$. In the two disk coordinates this requires just a holomorphic square root on the unit disk, since the only critical value belongs to $K_0$. Each pullback still avoids $K_0$ by invariance.
+2. If $0<i<q$, then $0\notin K_i$. Indeed a preimage of 0 in $K_0$ at time $i$ would be an additional critical point of $F$, or give local degree at least four at 0. Work backwards from $K_q=K_0$. For $x$ near zero an identity branch misses $K_i$. Away from zero, take a branch avoiding $K_{i+1}$ at $f(x)$, shrink its argument by a fixed factor so its image misses $c=f(0)$, and lift by a single square root to $x$. This now misses $K_i$. Schwarz applied to $(g-g(0))/6$ justifies each uniform shrink. Finiteness gives a single scale for each individual label.
+3. Induct on the length of a list of labels. First avoid one label via a branch of length $n$ and radius $r$. At $f^n(x)$ avoid the remaining labels advanced by $n$ modulo $q$, using the induction hypothesis. Shrink this second disk by at most a fixed factor (for instance use $r/12$) to fit inside the target of the first. Composition still misses the first label, and misses the remaining ones by forward invariance of their union with the corresponding phase shift. This gives one radius for avoiding all $q$ sets. No separation assumption on different phases is needed.
+4. For every $N$, apply the result at $f^N(x)$. As the branch image misses the entire postcritical set, lift it back a further $N$ times. This gives univalent inverse disks of one fixed radius along unbounded times. Koebe quarter forces the radii of the images at $x$ to tend to zero, or a fixed neighborhood of the Julia point would avoid escape for arbitrarily many iterates. The escaping holes and density argument finish the proof as above.
+
+Uniformity is within one dynamical plane. The loss in step 3 grows with the number of phases. Nothing here gives a lower bound uniform over periods or parameters.
+
+## Lean result for a fixed return
+
+[CaptureDensity.ae_captured](MandelbrotArea/CaptureDensity.lean) proves the following statement for every $q>0$ and every quadratic-like restriction $F=f_c^q:U\to V$ with $0\in K(F,U)$.
+$$
+ \text{For planar almost every } x\in J(f_c),\quad
+ \exists m\ge0,\quad f_c^m(x)\in K(F,U).
+$$
+Here planar area is restricted to the original Julia set. In particular the implication remains valid if that Julia set has area zero. There is no condition on simple or crossed renormalization.
+
+* [Simultaneous avoidance](MandelbrotArea/CaptureBranches.lean) composes inverse disks for arbitrary lists of moving forbidden sets.
+* [The return proof](MandelbrotArea/CaptureReturn.lean) treats the central and shifted little filled sets. The theorem `disks` gives a common positive radius of inverse disks at arbitrarily late times for every bounded orbit that avoids $K(F,U)$ forever.
+* [The density argument](MandelbrotArea/CaptureDensity.lean) proves that no such Julia point is thick for the global filled set. The uniform proof immediately above gives the mathematical details.
+
+This discharges the dynamical capture step in the proposed no-constant-disk argument. It does not prove the whole straightening statement or measure zero in parameter space.

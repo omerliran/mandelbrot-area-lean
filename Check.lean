@@ -12,6 +12,9 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CaptureBranches
+import MandelbrotArea.CaptureReturn
+import MandelbrotArea.CaptureDensity
 import MandelbrotArea.SparseGrowthAlgebra
 import MandelbrotArea.SparseGrowthPolynomial
 import MandelbrotArea.SparseGrowthSum
@@ -2471,6 +2474,31 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Capture.disk_affine
+#check Periods.Renorm.Capture.room_zero
+#check Periods.Renorm.Capture.source_bound
+#check Periods.Renorm.Capture.all_bound
+#check Periods.Renorm.Capture.homothety
+#check Periods.Renorm.Capture.shrink
+#check Periods.Renorm.Capture.Room.mono
+#check Periods.Renorm.Capture.shrink_into
+#check Periods.Renorm.Capture.combine
+#check Periods.Renorm.Capture.simultaneous
+#check Periods.Renorm.Capture.lift_return
+#check Periods.Renorm.Capture.central
+#check Periods.Renorm.Capture.shift_free
+#check Periods.Renorm.Capture.forward
+#check Periods.Renorm.Capture.before
+#check Periods.Renorm.Capture.individual
+#check Periods.Renorm.Capture.parameter
+#check Periods.Renorm.Capture.disks
+#check Periods.Renorm.Capture.edge_image
+#check Periods.Renorm.Capture.gap
+#check Periods.Renorm.Capture.holes
+#check Periods.Renorm.Capture.late
+#check Periods.Renorm.Capture.pulled_hole
+#check Periods.Renorm.Capture.thin
+#check Periods.Renorm.Capture.ae_captured
 #check Periods.SparseGrowth.Slow.mono
 #check Periods.SparseGrowth.slow_const
 #check Periods.SparseGrowth.Slow.mul
@@ -10498,6 +10526,31 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Capture.disk_affine
+#print axioms Periods.Renorm.Capture.room_zero
+#print axioms Periods.Renorm.Capture.source_bound
+#print axioms Periods.Renorm.Capture.all_bound
+#print axioms Periods.Renorm.Capture.homothety
+#print axioms Periods.Renorm.Capture.shrink
+#print axioms Periods.Renorm.Capture.Room.mono
+#print axioms Periods.Renorm.Capture.shrink_into
+#print axioms Periods.Renorm.Capture.combine
+#print axioms Periods.Renorm.Capture.simultaneous
+#print axioms Periods.Renorm.Capture.lift_return
+#print axioms Periods.Renorm.Capture.central
+#print axioms Periods.Renorm.Capture.shift_free
+#print axioms Periods.Renorm.Capture.forward
+#print axioms Periods.Renorm.Capture.before
+#print axioms Periods.Renorm.Capture.individual
+#print axioms Periods.Renorm.Capture.parameter
+#print axioms Periods.Renorm.Capture.disks
+#print axioms Periods.Renorm.Capture.edge_image
+#print axioms Periods.Renorm.Capture.gap
+#print axioms Periods.Renorm.Capture.holes
+#print axioms Periods.Renorm.Capture.late
+#print axioms Periods.Renorm.Capture.pulled_hole
+#print axioms Periods.Renorm.Capture.thin
+#print axioms Periods.Renorm.Capture.ae_captured
 #print axioms Periods.SparseGrowth.Slow.mono
 #print axioms Periods.SparseGrowth.slow_const
 #print axioms Periods.SparseGrowth.Slow.mul
