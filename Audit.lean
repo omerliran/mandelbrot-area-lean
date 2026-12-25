@@ -9,7 +9,6 @@ import MandelbrotArea.CriticalRank
 import MandelbrotArea.CubicCarveCoverage
 import MandelbrotArea.CubicWindowTest
 import MandelbrotArea.DirectBoundary
-import MandelbrotArea.DiskIndexBranch
 import MandelbrotArea.DiskJetOscillation
 import MandelbrotArea.DistortionRim
 import MandelbrotArea.DistortionSurgery
@@ -122,6 +121,7 @@ import MandelbrotArea.ThirdBoundary
 import MandelbrotArea.TipCoverage
 import MandelbrotArea.TraceRowsProjection
 import MandelbrotArea.TransportCoverage
+import MandelbrotArea.TransversePullback
 import MandelbrotArea.TreeFilterCount
 import MandelbrotArea.TwinCoverage
 import MandelbrotArea.TwoSlopes
@@ -147,5 +147,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 8135 do throwError "Expected 8135 project modules, checked {found}"
+  unless found == 8143 do throwError "Expected 8143 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

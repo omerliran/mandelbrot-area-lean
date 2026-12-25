@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TransverseSlice
+import MandelbrotArea.TransverseAxis
+import MandelbrotArea.TransverseTube
+import MandelbrotArea.TransverseSelect
+import MandelbrotArea.TransverseTransport
+import MandelbrotArea.TransverseMatch
+import MandelbrotArea.TransverseInterpolate
+import MandelbrotArea.TransversePullback
 import MandelbrotArea.DiskIndexLift
 import MandelbrotArea.DiskIndexPower
 import MandelbrotArea.DiskIndexPerturb
@@ -2502,6 +2510,37 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.CutAt.vertical
+#check Periods.Parapuzzle.isolated_vertical
+#check Periods.Parapuzzle.Surface.slice
+#check Periods.Parapuzzle.Surface.at_pair
+#check Periods.Parapuzzle.Surface.positive
+#check Periods.Parapuzzle.near_rectangle
+#check Periods.Parapuzzle.Surface.stable_circle
+#check Periods.Parapuzzle.Axis.nonconstant
+#check Periods.Parapuzzle.Axis.positive_at_mark
+#check Periods.Parapuzzle.Axis.local_order
+#check Periods.Parapuzzle.Axis.transport_order
+#check Periods.Parapuzzle.Surface.one_solution
+#check Periods.Parapuzzle.Surface.tube_at
+#check Periods.Parapuzzle.Axis.only_of_simple
+#check Periods.Parapuzzle.Axis.simple_region
+#check Periods.Parapuzzle.Surface.confine
+#check Periods.Parapuzzle.Surface.continuous_choice
+#check Periods.Parapuzzle.Surface.inverse_slices
+#check Periods.Parapuzzle.NullAt.mono
+#check Periods.Parapuzzle.Axis.link
+#check Periods.Parapuzzle.Axis.transfer
+#check Periods.Parapuzzle.Represents.to_slice
+#check Periods.Parapuzzle.Represents.from_slice
+#check Periods.Parapuzzle.Represents.from_null
+#check Periods.Parapuzzle.Surface.injective_at
+#check Periods.Parapuzzle.Axis.only_of_injective
+#check Periods.Parapuzzle.Axis.transfer_translation
+#check Periods.Parapuzzle.Interpolates.null_at
+#check Periods.Parapuzzle.Interpolates.punctured
+#check Periods.Parapuzzle.countable_bad
+#check Periods.Parapuzzle.interpolation_pullback
 #check Periods.Parapuzzle.DiskIndex.Logged.mono
 #check Periods.Parapuzzle.DiskIndex.Logged.nonzero
 #check Periods.Parapuzzle.DiskIndex.Logged.congr
@@ -10656,6 +10695,37 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.CutAt.vertical
+#print axioms Periods.Parapuzzle.isolated_vertical
+#print axioms Periods.Parapuzzle.Surface.slice
+#print axioms Periods.Parapuzzle.Surface.at_pair
+#print axioms Periods.Parapuzzle.Surface.positive
+#print axioms Periods.Parapuzzle.near_rectangle
+#print axioms Periods.Parapuzzle.Surface.stable_circle
+#print axioms Periods.Parapuzzle.Axis.nonconstant
+#print axioms Periods.Parapuzzle.Axis.positive_at_mark
+#print axioms Periods.Parapuzzle.Axis.local_order
+#print axioms Periods.Parapuzzle.Axis.transport_order
+#print axioms Periods.Parapuzzle.Surface.one_solution
+#print axioms Periods.Parapuzzle.Surface.tube_at
+#print axioms Periods.Parapuzzle.Axis.only_of_simple
+#print axioms Periods.Parapuzzle.Axis.simple_region
+#print axioms Periods.Parapuzzle.Surface.confine
+#print axioms Periods.Parapuzzle.Surface.continuous_choice
+#print axioms Periods.Parapuzzle.Surface.inverse_slices
+#print axioms Periods.Parapuzzle.NullAt.mono
+#print axioms Periods.Parapuzzle.Axis.link
+#print axioms Periods.Parapuzzle.Axis.transfer
+#print axioms Periods.Parapuzzle.Represents.to_slice
+#print axioms Periods.Parapuzzle.Represents.from_slice
+#print axioms Periods.Parapuzzle.Represents.from_null
+#print axioms Periods.Parapuzzle.Surface.injective_at
+#print axioms Periods.Parapuzzle.Axis.only_of_injective
+#print axioms Periods.Parapuzzle.Axis.transfer_translation
+#print axioms Periods.Parapuzzle.Interpolates.null_at
+#print axioms Periods.Parapuzzle.Interpolates.punctured
+#print axioms Periods.Parapuzzle.countable_bad
+#print axioms Periods.Parapuzzle.interpolation_pullback
 #print axioms Periods.Parapuzzle.DiskIndex.Logged.mono
 #print axioms Periods.Parapuzzle.DiskIndex.Logged.nonzero
 #print axioms Periods.Parapuzzle.DiskIndex.Logged.congr

@@ -267,3 +267,19 @@ on a small punctured closed disk. This definition suffices for nonnegative indic
 * [Power.split](MandelbrotArea/DiskIndexBranch.lean) shows that every sufficiently close distinct target with positive indices over it has exactly $n$ preimages on the isolating disk, all simple. For the lower bound, [Power.root](MandelbrotArea/DiskIndexRoot.lean) constructs a continuous root of degree one. It attains all $n$ rotations of a root of each small nonzero number. Additivity and positivity then give equality. The same file on branching proves that a map injective over $E$ has index one at any positive-index point whose value is accumulated by $E$. Finally, if indices over $E$ are all positive, the nonsimple points there are isolated and countable.
 
 In this result $E$ can be very thin, and no condition is imposed on indices outside $E$. The application still requires continuity, isolation and the analytic or accumulation alternatives for the actual families.
+
+## Lean result on local interpolation
+
+[interpolation_pullback](MandelbrotArea/TransversePullback.lean) now proves the measure conclusion of the interpolation argument under explicit hypotheses. Let $f:X\to E$ for arbitrary plane subsets $X,E$, using an arbitrary extension of $f$ off $X$. At each $c\in X$ assume a family $B(s,t)$ with the following properties.
+
+1. It is continuous on a product $U\times V$ of connected plane domains, with $0,1\in U$ and $0\in V$. The mark is fixed, $B(s,0)=f(c)$. Near $t=0$, $B(0,t)\in E$ iff $c+t\in X$, and then it equals $f(c+t)$. At the other end $B(1,t)=f(c)+t$ whenever $B(1,t)\in E$ and $t$ is sufficiently small.
+2. The fibers over $E$ are cut out locally by holomorphic equations in $(s,t)$. On each fixed slice, $B(s,\cdot)$ is analytic over the interior of $E$. Every point mapping into $E$ is either a point of analyticity on the slice or in the closure of the preimage of the interior of $E$. This alternative includes constant slices mapping to the boundary.
+3. No open disk contained in $X$ has $f$ constant.
+
+Then for **every** planar null set $T$,
+$$
+  |X\cap f^{-1}(T)|=0.
+$$
+The hypotheses are [Surface](MandelbrotArea/TransverseSlice.lean) and [Interpolates](MandelbrotArea/TransverseInterpolate.lean). In particular they require neither inverse motions nor degree bounds. The proof constructs [an isolating disk](MandelbrotArea/TransverseTube.lean), [continuous inverse selections](MandelbrotArea/TransverseSelect.lean) and [transfer along the whole interpolation](MandelbrotArea/TransverseTransport.lean). The nonsimple points are handled by proving that failure of local injectivity relative to $X$ occurs only on a countable set. Different choices of the exterior extension are allowed in every chart.
+
+For the intended application $B$ is the extended straightening of $G_{s,t}$, $E=M$, and $X$ is the selected connectedness locus. Existence of these families with the stated properties and exclusion of a constant open disk for the original return family still require proof.
