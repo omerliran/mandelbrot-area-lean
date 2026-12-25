@@ -22,6 +22,7 @@ The two aims are to prove coverage for every infinitely renormalizable parameter
 
 ## Verified milestones
 
+* [Transferring derivative bounds from any initial fraction](Surgery.md#transferring-derivative-bounds-from-any-initial-fraction). Lean proves a finite choice between a bounded center score and a comparison of the two derivatives. The orbit sum in the comparison needs only an arbitrarily short initial fraction.
 * [Which geometric copies can exist](Distortion.md#which-geometric-copies-can-exist). For a noncenter, uniformly controlled geometric copies are equivalent to infinitely many bounded scores. Lean also proves coverage for a sequence with growing distortion at an explicit logarithmic rate.
 * [Pointwise coverage from shrinking copies](Distortion.md#pointwise-coverage-from-shrinking-copies). Lean proves coverage and infinitely many bounded component scores under weaker forward distortion and marking assumptions. Existence of these copies at every infinite return is open.
 * [The square root at the endpoint](AtOne.md#the-square-root-at-the-endpoint). Evaluating the finite layer polynomials at one gives the reciprocal dynamical product. An explicit correction recovers the exterior derivative through any prescribed degree.

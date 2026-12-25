@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,140 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,081 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,175 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,093 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6126,6 +6126,18 @@ These 37,140 theorem names come from the Lean environment used by [Audit.lean](A
 * [SparseCenters](MandelbrotArea/SparseCenters.lean) **`MandelbrotArea.Periods.CenterPotential.`** `contribution` `scarce` `scarce_ae`
 * [SparseCircle](MandelbrotArea/SparseCircle.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.FewHits.`** `fill`
 * [SparseDecay](MandelbrotArea/SparseDecay.lean) **`MandelbrotArea.Fabry.`** `consequence` `contraction_radius` `exponential`
+* [SparsePoleAnnulus](MandelbrotArea/SparsePoleAnnulus.lean) **`MandelbrotArea.Periods.SparsePole.`** `annulus` `smaller`
+* [SparsePoleBound](MandelbrotArea/SparsePoleBound.lean) **`MandelbrotArea.Periods.SparsePole.`** `compare` `frame_bound`
+* [SparsePoleExpansion](MandelbrotArea/SparsePoleExpansion.lean) **`MandelbrotArea.Periods.SparsePole.`** `depth_radius` `short`
+* [SparsePoleLower](MandelbrotArea/SparsePoleLower.lean) **`MandelbrotArea.Periods.SparsePole.`** `close_mono` `lower` `relative`
+* [SparsePoleNear](MandelbrotArea/SparsePoleNear.lean) **`MandelbrotArea.Periods.SparsePole.`** `close_factor` `close_product` `half` `radius`
+* [SparsePoleResidual](MandelbrotArea/SparsePoleResidual.lean) **`MandelbrotArea.Periods.SparsePole.`** `residual` `split` `tail_mass`
+* [SparsePoleSignal](MandelbrotArea/SparsePoleSignal.lean) **`MandelbrotArea.Periods.`** `Pushforward.Rings.error.eq_1` `SparsePole.error_identity` `SparsePole.frame_estimate`
+* [SparsePoleSpacing](MandelbrotArea/SparsePoleSpacing.lean) **`MandelbrotArea.Periods.SparsePole.`** `count` `separate`
+* [SparsePoleTail](MandelbrotArea/SparsePoleTail.lean) **`MandelbrotArea.Periods.SparsePole.`** `coverage` `late`
+* [SparsePoleToll](MandelbrotArea/SparsePoleToll.lean) **`MandelbrotArea.Periods.SparsePole.`** `toll.eq_1` `toll_nonneg` `window`
+* [SparsePoleVisits](MandelbrotArea/SparsePoleVisits.lean) **`MandelbrotArea.Periods.SparsePole.`** `inner_mass` `node_count` `sparse`
+* [SparsePoleWindow](MandelbrotArea/SparsePoleWindow.lean) **`MandelbrotArea.Periods.SparsePole.`** `close.eq_1` `dist_law` `far_product` `location` `mem_close` `small_scale`
 * [SparseProducts](MandelbrotArea/SparseProducts.lean) **`MandelbrotArea.Fabry.`** `factorial_bound` `prod_ratio` `two_sides`
 * [SparsePropagation](MandelbrotArea/SparsePropagation.lean) **`MandelbrotArea.Fabry.`** `block.eq_1` `propagate` `radial_dist` `radial_norm`
 * [SparseRuns](MandelbrotArea/SparseRuns.lean) **`MandelbrotArea.Periods.Renorm.Kneading.`** `criterion_sparse` `cutoff.eq_1` `gap_at` `single` `sparse`

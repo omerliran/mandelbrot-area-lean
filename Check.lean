@@ -12,6 +12,18 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SparsePoleNear
+import MandelbrotArea.SparsePoleWindow
+import MandelbrotArea.SparsePoleResidual
+import MandelbrotArea.SparsePoleLower
+import MandelbrotArea.SparsePoleAnnulus
+import MandelbrotArea.SparsePoleSignal
+import MandelbrotArea.SparsePoleBound
+import MandelbrotArea.SparsePoleVisits
+import MandelbrotArea.SparsePoleSpacing
+import MandelbrotArea.SparsePoleToll
+import MandelbrotArea.SparsePoleExpansion
+import MandelbrotArea.SparsePoleTail
 import MandelbrotArea.FaberEdgeWeight
 import MandelbrotArea.FaberEdgePair
 import MandelbrotArea.FaberEdgeTail
@@ -2448,6 +2460,38 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.SparsePole.half
+#check Periods.SparsePole.radius
+#check Periods.SparsePole.close_factor
+#check Periods.SparsePole.close_product
+#check Periods.SparsePole.mem_close
+#check Periods.SparsePole.location
+#check Periods.SparsePole.dist_law
+#check Periods.SparsePole.far_product
+#check Periods.SparsePole.small_scale
+#check Periods.SparsePole.tail_mass
+#check Periods.SparsePole.split
+#check Periods.SparsePole.residual
+#check Periods.SparsePole.close_mono
+#check Periods.SparsePole.relative
+#check Periods.SparsePole.lower
+#check Periods.SparsePole.smaller
+#check Periods.SparsePole.annulus
+#check Periods.SparsePole.error_identity
+#check Periods.SparsePole.frame_estimate
+#check Periods.SparsePole.frame_bound
+#check Periods.SparsePole.compare
+#check Periods.SparsePole.inner_mass
+#check Periods.SparsePole.node_count
+#check Periods.SparsePole.sparse
+#check Periods.SparsePole.separate
+#check Periods.SparsePole.count
+#check Periods.SparsePole.toll_nonneg
+#check Periods.SparsePole.window
+#check Periods.SparsePole.depth_radius
+#check Periods.SparsePole.short
+#check Periods.SparsePole.late
+#check Periods.SparsePole.coverage
 #check Faber.Edge.swap
 #check Faber.Edge.symmetric
 #check Faber.Edge.advance
@@ -10405,6 +10449,38 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.SparsePole.half
+#print axioms Periods.SparsePole.radius
+#print axioms Periods.SparsePole.close_factor
+#print axioms Periods.SparsePole.close_product
+#print axioms Periods.SparsePole.mem_close
+#print axioms Periods.SparsePole.location
+#print axioms Periods.SparsePole.dist_law
+#print axioms Periods.SparsePole.far_product
+#print axioms Periods.SparsePole.small_scale
+#print axioms Periods.SparsePole.tail_mass
+#print axioms Periods.SparsePole.split
+#print axioms Periods.SparsePole.residual
+#print axioms Periods.SparsePole.close_mono
+#print axioms Periods.SparsePole.relative
+#print axioms Periods.SparsePole.lower
+#print axioms Periods.SparsePole.smaller
+#print axioms Periods.SparsePole.annulus
+#print axioms Periods.SparsePole.error_identity
+#print axioms Periods.SparsePole.frame_estimate
+#print axioms Periods.SparsePole.frame_bound
+#print axioms Periods.SparsePole.compare
+#print axioms Periods.SparsePole.inner_mass
+#print axioms Periods.SparsePole.node_count
+#print axioms Periods.SparsePole.sparse
+#print axioms Periods.SparsePole.separate
+#print axioms Periods.SparsePole.count
+#print axioms Periods.SparsePole.toll_nonneg
+#print axioms Periods.SparsePole.window
+#print axioms Periods.SparsePole.depth_radius
+#print axioms Periods.SparsePole.short
+#print axioms Periods.SparsePole.late
+#print axioms Periods.SparsePole.coverage
 #print axioms Faber.Edge.swap
 #print axioms Faber.Edge.symmetric
 #print axioms Faber.Edge.advance

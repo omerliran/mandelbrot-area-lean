@@ -5,6 +5,66 @@ namespace is `MandelbrotArea.Periods.Surgery`. The symbols $R$ and $r$
 are the dynamical pullback scale and the fixed source radius in the
 [parameter chart criterion](MandelbrotArea/DistortionData.lean), respectively.
 
+## Transferring derivative bounds from any initial fraction
+
+Let $P_n=f_c^n(c)$, $D_n=(f_c^n)'(c)$, with $P'_n$ denoting
+the parameter derivative. Suppose `InfiniteReturns c`. Fix any integer $b\ge1$.
+There are constants $C,D>0$, independent of $c$, with the following
+[finite alternative](MandelbrotArea/SparsePoleExpansion.lean). For all
+$n,h\ge1$ with $n\le bh$, put
+$$
+ k=4\lceil\log_2(n+1)\rceil+2,\qquad
+ T_b(n)=(12k^4)^{b+1}2^{27}k n^2 .
+$$
+Either some attracting component of period in $(h,n]$ has
+squared score $|c-a|^2J^2\le D$, or
+$$
+ |D_n|\ \le\ C T_b(n) (1+|P'_n|)\left(1+\sum_{i<h}\frac{|D_i|}{|P_i|}\right).
+$$
+In particular, if `Ample c` fails, the inequality holds for
+[all sufficiently large $n$](MandelbrotArea/SparsePoleTail.lean) and
+**all** such $h$. There is no prescribed behavior of the remaining
+orbit, including how close it gets to zero. In the opposite direction,
+$|P'_n|\le(n+1)^4|D_n|$ by [the cubic estimate](MandelbrotArea/CubicCenter.lean).
+
+### Allowing poles near the critical value
+
+Choose $R\le1$ so that every point reaching zero before time $h$
+has distance greater than $C_0R$ from $c$. One may take
+$R=[2C_0(1+\sum_{i<h}|D_i|/|P_i|)]^{-1}$ by
+[the preimage bound](MandelbrotArea/SurgeryRootFloorPrefixCharge.lean).
+Consider the indices $j<n-1$ with $|P_j|^2\le R$.
+
+1. Any pair of these visits produces a preimage at distance
+   at most $C_0R$ of depth less than their time separation.
+   Hence there are [at most $b$ visits](MandelbrotArea/SparsePoleSpacing.lean).
+   If one has $|D_{j+1}|\le 8b$, the
+   [initial fraction test](MandelbrotArea/SurgeryRootFloorFraction.lean)
+   gives the component, for $C_0$ chosen large enough depending on $b$.
+   Otherwise $\sum_j|D_{j+1}|^{-1}\le1/8$ over these visits.
+2. [Choose a radius](MandelbrotArea/SparsePoleAnnulus.lean)
+   $r\ge R/(12k^4)^{b+1}$ with $6k^3r\le R$ such that each of the
+   noninitial poles $y=P_{j+1}$ of the finite transform
+   $H(z)=\sum_{i<n}D_i^{-1}/(z-P_i)$ lies at distance either
+   $\le r/(2k)$ or $\ge 6k^3r$ from $c$. An occupied annulus
+   uses up a visit, so one of $b+1$ annuli suffices.
+3. Use the [interpolation nodes from the escape estimate](EscapeMass.md#a-lower-bound-on-escaping-area)
+   with $r\le|v_i-c|\le2k^3r$. In the interpolant of $(z-c)H(z)$
+   at $c$, the pole at $c$ contributes one. Every other pole has
+   its coefficient multiplied by $\prod_i(c-v_i)/(y-v_i)$.
+   The absolute factor is at most $2^{-k}$ for a far pole and
+   [at most two](MandelbrotArea/SparsePoleNear.lean) for a near pole,
+   since $(1-1/(2k))^k\ge1/2$. The far poles cost at most
+   $(n+1)^4 2^{-k}\le1/4$. The near poles cost at most $2/8$.
+   This leaves [at least $1/2$](MandelbrotArea/SparsePoleLower.lean)
+   in absolute value.
+4. The [node estimates](MandelbrotArea/SparsePoleSignal.lean) now give
+   $r|D_n|\le2^{27}kn^2(1+|P'_n|)$, also immediate when $r|D_n|\le6$.
+   Substitute both radius bounds to obtain the inequality.
+
+The alternative does not prove that the component outcome occurs
+infinitely often.
+
 ## Central returns and the inverse map
 
 Let $K$ be the closed orbit of zero and $P_i=f_c^i(c)$, with
