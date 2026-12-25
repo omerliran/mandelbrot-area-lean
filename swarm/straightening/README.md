@@ -25,3 +25,5 @@ The stronger conclusion `Gluing.on_disk` uses the compact buffer in the actual r
 [Round.lean](Round.lean) constructs the moving gluing disks and smooth diffeomorphisms. For any connected central member of a fixed region, `Gluing.moving_frames` supplies exterior markings for nearby members, including escaping ones. The correcting diffeomorphism and its vertical derivative at every fixed label are holomorphic in the two parameters. This is one ingredient of `Corridor.Regularity`.
 
 [Solve.lean](Solve.lean) derives `Gluing.solve_frame` for a specified exterior marking. It constructs the normalized principal chart for the glued plane and identifies its monic centered quadratic directly at infinity.
+
+[Fixed.lean](Fixed.lean) constructs `Gluing.markings` with common support and distortion bounds. `Gluing.fixed_plane` solves the auxiliary Beltrami problem on a fixed source with holomorphic dependence on both parameters.

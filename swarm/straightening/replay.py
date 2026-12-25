@@ -67,6 +67,7 @@ def render(folder):
     units["Regular"] = (HERE / "Regular.lean").read_text(encoding="utf-8")
     units["Round"] = (HERE / "Round.lean").read_text(encoding="utf-8")
     units["Solve"] = (HERE / "Solve.lean").read_text(encoding="utf-8")
+    units["Fixed"] = (HERE / "Fixed.lean").read_text(encoding="utf-8")
     return units
 
 

@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,900 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,254 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,906 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,255 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1082,6 +1082,7 @@ These 37,900 theorem names come from the Lean environment used by [Audit.lean](A
 * [FirstLarge](MandelbrotArea/FirstLarge.lean) **`MandelbrotArea.Periods.Renorm.Contraction.`** `First.earlier` `First.fails` `First.pos` `First.rate` `First.visits` `First.wide` `Hit.wide` `first_large` `first_of_wide`
 * [FirstVisitLoss](MandelbrotArea/FirstVisitLoss.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `no_trap` `no_trap_at` `record_loss`
 * [FiveVariables](MandelbrotArea/FiveVariables.lean) **`MandelbrotArea.OrdinaryZeta.`** `basic.eq_1` `block_pos` `block_sum` `booster` `mass.eq_1` `off_zero` `on_zero` `pairedSum.eq_1` `prob.eq_1` `row.eq_1` `row_pos` `sqMass.eq_1` `summand.eq_1` `unit.eq_1` `unit_pos`
+* [FixedMotionJet](MandelbrotArea/FixedMotionJet.lean) **`MandelbrotArea.Periods.Parapuzzle.Drive.`** `Supported.fixed` `Supported.near` `Supported.point` `Supported.tangent` `axes` `supported`
 * [FlatDomain](MandelbrotArea/FlatDomain.lean) **`MandelbrotArea.Periods.Renorm.Window.`** `Good.disk_target` `Good.enters` `Good.flat_inj` `Good.inside` `Good.solve` `domain.eq_1` `domain_closure` `dst.eq_1` `factor_sq` `mem_domain` `return_maps` `src.eq_1` `src_bij` `target_iff`
 * [FlatTaylor](MandelbrotArea/FlatTaylor.lean) **`MandelbrotArea.Periods.Renorm.Window.`** `Good.taylor` `flat_dir`
 * [FoldAllowance](MandelbrotArea/FoldAllowance.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Folds.`** `Allowance.inject` `Allowance.separation` `Allowance.spacing` `scale_one`

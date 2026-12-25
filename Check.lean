@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FixedMotionJet
 import MandelbrotArea.MarkedPlaneEntire
 import MandelbrotArea.MarkedPlanePin
 import MandelbrotArea.MarkedPlaneExtension
@@ -2621,6 +2622,8 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Drive.supported
+#check Periods.Parapuzzle.Drive.axes
 #check Periods.Parapuzzle.Normalize.escape
 #check Periods.Parapuzzle.Normalize.entire
 #check Periods.Parapuzzle.Normalize.pin
@@ -11172,6 +11175,8 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Drive.supported
+#print axioms Periods.Parapuzzle.Drive.axes
 #print axioms Periods.Parapuzzle.Normalize.escape
 #print axioms Periods.Parapuzzle.Normalize.entire
 #print axioms Periods.Parapuzzle.Normalize.pin

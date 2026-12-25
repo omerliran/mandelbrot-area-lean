@@ -536,3 +536,13 @@ By [compact containment](MandelbrotArea/SeamLiftGuard.lean), $J_tS$ lies in $U_t
 For the [normalization](MandelbrotArea/MarkedPlaneEntire.lean), $g(H z)=H(z^2)$ holds near infinity. Thus $(g(w)-w^2-g(0))/w$ is entire after removing the singularity at zero and tends to zero at infinity by writing $w=H z$. Liouville gives $g(w)=w^2+g(0)$. The two preimages in the original degree-two chart map to opposite points. Taking them to the critical point gives [the pinning identity](MandelbrotArea/MarkedPlanePin.lean) $H(0)=0$. This identifies $g(0)=H(f(0))$.
 
 The resulting [model](MandelbrotArea/MarkedPlaneModel.lean) records both the hybrid chart and the global conjugacy with its normalization. This establishes existence with the chosen exterior for each parameter. Common bounds, regularity of the parameter labels and identification of the fibers are separate steps.
+
+## Two different Beltrami equations
+
+[Gluing.markings](swarm/straightening/Fixed.lean) makes the estimates uniform over an open neighborhood. For smooth frames $X,Y$ write $a_X=\partial X$ and $b_X=\bar\partial X$. The chain rule gives
+$$
+ \mu_{XY^{-1}}(Yz)=\frac{a_Yb_X-b_Ya_X}{\overline{a_Y}a_X-\overline{b_Y}b_X}.
+$$
+The denominator is the product of the positive Jacobian of $Y$ with the nonzero holomorphic derivative component of $XY^{-1}$ at $Yz$. Joint continuity of the derivatives and a common compact support give a common bound below one, first for $X=\Phi$, $Y=J_t$ and then for $X=J_t$, $Y=J_q$ locally at each $q$. The first pair gives uniformly controlled normalized global straightenings $H_t$. The second pair has the extra feature that the conjugates in the quotient are independent of $t$.
+
+For this second equation fix $q$ and its gluing disk $S_q=J_q S$. Put the coefficient of $J_t J_q^{-1}$ off $S_q$, pull back by the *fixed* first exit of $P_q$ on $S_q$, and set it to zero on the filled set. It is holomorphic in $t$ at every spatial point, including those on the boundaries of the exit levels. [Gluing.fixed_plane](swarm/straightening/Fixed.lean) applies Ahlfors–Bers on the coordinate lines and [Hartogs](MandelbrotArea/FixedMotionJet.lean) to obtain normalized auxiliary solutions $L_t$, holomorphic at each fixed label, with $L_q=\mathrm{id}$. The next problem is to compare $L_t$ with $H_t^{-1}H_q$ on an equal-label fiber. No holomorphic dependence for $H_t$ on the whole parameter neighborhood is asserted.
