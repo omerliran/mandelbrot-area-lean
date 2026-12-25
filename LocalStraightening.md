@@ -482,3 +482,17 @@ $$
  L_p(z)=z\sqrt{(u_p(z)-a_p)/z^2},\qquad u_p(z)=a_p+L_p(z)^2
 $$
 is close to the identity on the radius-$R'$ disk. It is injective on the radius-$R$ disk by the derivative bound. Its image contains the closed radius-$r$ disk by the index of the linear map on the outer circle. Hence the preimage of the target $\psi(a_p+\{|z|<r^2\})$ in the fixed buffer $\phi(\{|z|<R\})$ has exactly the required disk coordinates. Compact containment and openness in the total space use the margins. The remaining tasks include establishing this stability and the local regularity results for straightening.
+
+## A common target for all nearby parameters
+
+[Folding.persistence](MandelbrotArea/PerturbSquareFamily.lean) establishes stability and strengthens the preceding plan. Suppose $F_s:U\to V$ is quadratic-like and $0\in K(F_s,U)$. Near $\{s\}\times U$, suppose the family is continuous, holomorphic along the dynamical variable, and has $F_t'(0)=0$ for nearby parameters. The parameter space may be any topological space. Then a single open $W$ satisfies
+$$
+ K(F_s,U)\subset W\Subset U,\qquad J_t=W\cap F_t^{-1}U\Subset W,\qquad F_t:J_t\to U\ \text{quadratic-like}
+$$
+throughout a neighborhood of $s$. Both $W$ and $U$ are fixed. Joint continuity and dynamical analyticity hold on the closure of $W$ there.
+
+The [square coordinate](MandelbrotArea/PerturbSquareRoot.lean) is constructed by dividing twice with Schwarz estimates and inverting the square near one. The [index and derivative estimates](MandelbrotArea/PerturbSquareCover.lean) give coverage and injectivity. Thus the [whole preimage in the buffer](MandelbrotArea/PerturbSquareStability.lean) is one disk in these coordinates, separated from the outer circle. [Properness and the degree-two chart](MandelbrotArea/PerturbSquareRestore.lean) follow in the original plane.
+
+To obtain a common target, choose the margins so that the auxiliary moving target contains $\overline U$. The old source disk $U$ contains the new critical value since $F_s(0)\in U$. It also contains the whole new buffer. [Pull back that fixed disk](MandelbrotArea/CollarGermPull.lean) through the auxiliary cover using a lifted square root. The auxiliary target drops out of the preimage formula. At the center, $F_s(K)\subset U$ and the original square relation imply $K\subset W$.
+
+The next step is to apply the theorem along the analytic interpolation and compare the marked sets on overlaps. Continuity, analytic fibers and interior analyticity of the straightening labels are still needed.

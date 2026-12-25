@@ -32,23 +32,25 @@ variable {c x y z w a b : ℂ} {r R B C ε δ K A : ℝ} {U V S T E X : Set ℂ}
   {f g : ℂ → ℂ} {n m i k : ℕ}
 variable {ι : Type} [TopologicalSpace ι] {s : ι} {F G : ι → ℂ → ℂ} {J L : ι → Set ℂ}
 
-/-- Pull back the source itself. The new disk coordinate comes from
-factoring the inclusion through the old target and lifting the square. -/
-public theorem pull (d : QuadraticLike f U V) (l : f 0 ∈ U) :
-    QuadraticLike f (U ∩ f ⁻¹' U) U := by
-  have m := d.proper _ d.inside d.relatively_compact
-  have k : closure (U ∩ f ⁻¹' U) ⊆ U ∩ f ⁻¹' closure U :=
+/-- Pull a target disk containing the source back under the original
+cover. The square-root lift gives the source chart. -/
+public theorem retarget (d : QuadraticLike f U V) {τ : ℂ → ℂ}
+    (chart : DiskMap τ T) (o : IsOpen T) (c : IsCompact (closure T))
+    (w : U ⊆ T) (v : closure T ⊆ V) (l : f 0 ∈ T) :
+    QuadraticLike f (U ∩ f ⁻¹' T) T := by
+  have m := d.proper _ v c
+  have k : closure (U ∩ f ⁻¹' T) ⊆ U ∩ f ⁻¹' closure T :=
     closure_minimal (inter_subset_inter_right _ (preimage_mono subset_closure)) m.isClosed
-  have u : U ⊆ V := subset_closure.trans d.inside
-  refine ⟨d.analytic.continuousOn.isOpen_inter_preimage d.open_source d.open_source,
-    d.open_source,m.of_isClosed_subset isClosed_closure k,k.trans inter_subset_left,
+  have u : T ⊆ V := subset_closure.trans v
+  refine ⟨d.analytic.continuousOn.isOpen_inter_preimage d.open_source o,
+    o,m.of_isClosed_subset isClosed_closure k,k.trans (inter_subset_left.trans w),
     d.analytic.mono inter_subset_left,fun _ i ↦ i.2,?_,?_⟩
   · intro K p c
     rw [inter_assoc,← preimage_inter,inter_eq_self_of_subset_right p]
     exact d.proper K (p.trans u) c
   obtain ⟨φ,ψ,p,q,z,r⟩ := d.degree_two
-  obtain ⟨v,i,t⟩ := p.bij.surjOn l
-  obtain ⟨α,a,b,_⟩ := ReturnJet.rebase p i
+  obtain ⟨v,i,t⟩ := chart.bij.surjOn l
+  obtain ⟨α,a,b,_⟩ := ReturnJet.rebase chart i
   obtain ⟨g,j,h,y⟩ := ReturnJet.factor_chart q a.analytic (a.bij.mapsTo.mono_right u)
   have e : g 0 = 0 := by
     apply q.bij.injOn (h Charts.center_mem) Charts.center_mem
@@ -64,7 +66,7 @@ public theorem pull (d : QuadraticLike f U V) (l : f 0 ∈ U) :
     rintro x ⟨y',i',s'⟩
     change g y' = x^2 at s'
     exact disk_unsquare (s' ▸ h i')
-  have bij : BijOn φ D (U ∩ f ⁻¹' U) := by
+  have bij : BijOn φ D (U ∩ f ⁻¹' T) := by
     refine ⟨?_,p.bij.injOn.mono k',?_⟩
     · intro x hx
       refine ⟨p.bij.mapsTo (k' hx),?_⟩
@@ -81,6 +83,14 @@ public theorem pull (d : QuadraticLike f U V) (l : f 0 ∈ U) :
   · exact fun x hx ↦ (p.analytic _ (k' (p'.bij.mapsTo hx))).comp (p'.analytic _ hx)
   intro x hx
   rw [comp_apply,r _ (k' (p'.bij.mapsTo hx)),m' _ hx,y _ (disk_square hx)]
+
+
+/-- Pull back the source itself. The new disk coordinate comes from
+factoring the inclusion through the old target and lifting the square. -/
+public theorem pull (d : QuadraticLike f U V) (l : f 0 ∈ U) :
+    QuadraticLike f (U ∩ f ⁻¹' U) U := by
+  obtain ⟨_,_,p,_⟩ := d.degree_two
+  exact retarget d p d.open_source d.relatively_compact Subset.rfl d.inside l
 
 end Collar
 end

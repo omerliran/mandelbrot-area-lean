@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,787 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,220 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,807 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,231 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -262,7 +262,7 @@ These 37,787 theorem names come from the Lean environment used by [Audit.lean](A
 * [CollarGermBuffer](MandelbrotArea/CollarGermBuffer.lean) **`MandelbrotArea.Periods.Parapuzzle.Collar.Buffer.`** `compact` `inside` `joint` `limit` `restrict` `upper`
 * [CollarGermInner](MandelbrotArea/CollarGermInner.lean) **`MandelbrotArea.Periods.Parapuzzle.Collar.`** `inner` `layer.eq_1` `layer.eq_2` `layer.eq_def` `layer_bound` `layer_eq` `layers` `layers_survive`
 * [CollarGermMark](MandelbrotArea/CollarGermMark.lean) **`MandelbrotArea.Periods.Parapuzzle.Collar.`** `buffer_cut` `cut` `marks_cut` `same`
-* [CollarGermPull](MandelbrotArea/CollarGermPull.lean) **`MandelbrotArea.Periods.Parapuzzle.Collar.`** `pull`
+* [CollarGermPull](MandelbrotArea/CollarGermPull.lean) **`MandelbrotArea.Periods.Parapuzzle.Collar.`** `pull` `retarget`
 * [CollarGermQuadratic](MandelbrotArea/CollarGermQuadratic.lean) **`MandelbrotArea.Periods.Parapuzzle.Collar.`** `last` `ordinary_buffer` `ordinary_filled` `small`
 * [CollarGermReturn](MandelbrotArea/CollarGermReturn.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `Collar.first` `Outside.little.eq_1` `Outside.source.eq_1`
 * [CollisionGrowth](MandelbrotArea/CollisionGrowth.lean) **`MandelbrotArea.Periods.CenterCount.`** `Exact.boundary` `advance_collision` `collide_succ` `interior_cap` `on_boundary`
@@ -1872,6 +1872,17 @@ These 37,787 theorem names come from the Lean environment used by [Audit.lean](A
 * [PerturbSheet](MandelbrotArea/PerturbSheet.lean) **`MandelbrotArea.Periods.Perturbation.`** `Deformation.sheet` `Inside.same` `Sheet.analytic` `Sheet.inside` `Sheet.mk.inj` `Sheet.mk.injEq` `Sheet.mk.sizeOf_spec` `Sheet.periodic` `Sheet.weight` `mul_limit`
 * [PerturbSpikes](MandelbrotArea/PerturbSpikes.lean) **`MandelbrotArea.Periods.Perturbation.Weight.`** `analytic` `bound` `finite` `spike` `thin`
 * [PerturbSpirals](MandelbrotArea/PerturbSpirals.lean) **`MandelbrotArea.Periods.Perturbation.Spirals.`** `apart` `approach` `approximate` `avoid` `bound` `control` `cover` `distinct` `exception` `inject` `member` `zero`
+* [PerturbSquareCover](MandelbrotArea/PerturbSquareCover.lean) **`MandelbrotArea.Periods.Parapuzzle.Folding.`** `cover` `injective`
+* [PerturbSquareDivide](MandelbrotArea/PerturbSquareDivide.lean) **`MandelbrotArea.Periods.Parapuzzle.Folding.`** `divide` `root_at_one`
+* [PerturbSquareFamily](MandelbrotArea/PerturbSquareFamily.lean) **`MandelbrotArea.Periods.Parapuzzle.Folding.`** `persistence`
+* [PerturbSquareLock](MandelbrotArea/PerturbSquareLock.lean) **`MandelbrotArea.Periods.Parapuzzle.Folding.`** `lock` `retained`
+* [PerturbSquareNormalize](MandelbrotArea/PerturbSquareNormalize.lean) **`MandelbrotArea.Periods.Parapuzzle.Folding.`** `normal.eq_1` `ramification` `uniform`
+* [PerturbSquarePull](MandelbrotArea/PerturbSquarePull.lean) **`MandelbrotArea.Periods.Parapuzzle.Folding.`** `buffer` `change_chart` `proper`
+* [PerturbSquareRestore](MandelbrotArea/PerturbSquareRestore.lean) **`MandelbrotArea.Periods.Parapuzzle.Folding.`** `restore`
+* [PerturbSquareReturn](MandelbrotArea/PerturbSquareReturn.lean) **`MandelbrotArea.Periods.Parapuzzle.Folding.`** `return_map`
+* [PerturbSquareRoot](MandelbrotArea/PerturbSquareRoot.lean) **`MandelbrotArea.Periods.Parapuzzle.Folding.`** `square`
+* [PerturbSquareScale](MandelbrotArea/PerturbSquareScale.lean) **`MandelbrotArea.Periods.Parapuzzle.Folding.`** `invert` `translate`
+* [PerturbSquareStability](MandelbrotArea/PerturbSquareStability.lean) **`MandelbrotArea.Periods.Parapuzzle.Folding.`** `stable`
 * [PerturbStable](MandelbrotArea/PerturbStable.lean) **`MandelbrotArea.Periods.Perturbation.`** `Inside.early` `Moving.speed` `Moving.stable` `least` `within`
 * [PerturbStationary](MandelbrotArea/PerturbStationary.lean) **`MandelbrotArea.Periods.Perturbation.`** `Stationary.analytic` `Stationary.fixes` `Stationary.limit` `Stationary.regular` `Stationary.still` `first_order` `scale_difference`
 * [PerturbStrength](MandelbrotArea/PerturbStrength.lean) **`MandelbrotArea.Periods.Perturbation.Atlas.`** `coefficient.eq_1` `coefficient_analytic` `coefficient_zero` `inverse_orbit` `strength_continuous`

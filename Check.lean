@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PerturbSquareDivide
+import MandelbrotArea.PerturbSquareRoot
+import MandelbrotArea.PerturbSquareCover
+import MandelbrotArea.PerturbSquareScale
+import MandelbrotArea.PerturbSquareStability
+import MandelbrotArea.PerturbSquarePull
+import MandelbrotArea.PerturbSquareRestore
+import MandelbrotArea.PerturbSquareNormalize
+import MandelbrotArea.PerturbSquareLock
+import MandelbrotArea.PerturbSquareReturn
+import MandelbrotArea.PerturbSquareFamily
 import MandelbrotArea.MovingGermTriple
 import MandelbrotArea.MovingGermJoint
 import MandelbrotArea.MovingGermVertical
@@ -2587,6 +2598,25 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Collar.retarget
+#check Periods.Parapuzzle.Folding.divide
+#check Periods.Parapuzzle.Folding.root_at_one
+#check Periods.Parapuzzle.Folding.square
+#check Periods.Parapuzzle.Folding.injective
+#check Periods.Parapuzzle.Folding.cover
+#check Periods.Parapuzzle.Folding.translate
+#check Periods.Parapuzzle.Folding.invert
+#check Periods.Parapuzzle.Folding.stable
+#check Periods.Parapuzzle.Folding.change_chart
+#check Periods.Parapuzzle.Folding.buffer
+#check Periods.Parapuzzle.Folding.proper
+#check Periods.Parapuzzle.Folding.restore
+#check Periods.Parapuzzle.Folding.uniform
+#check Periods.Parapuzzle.Folding.ramification
+#check Periods.Parapuzzle.Folding.lock
+#check Periods.Parapuzzle.Folding.retained
+#check Periods.Parapuzzle.Folding.return_map
+#check Periods.Parapuzzle.Folding.persistence
 #check Periods.Parapuzzle.OrbitPatch.triples
 #check Periods.Parapuzzle.OrbitPatch.joint
 #check Periods.Parapuzzle.OrbitPatch.backward
@@ -11071,6 +11101,25 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Collar.retarget
+#print axioms Periods.Parapuzzle.Folding.divide
+#print axioms Periods.Parapuzzle.Folding.root_at_one
+#print axioms Periods.Parapuzzle.Folding.square
+#print axioms Periods.Parapuzzle.Folding.injective
+#print axioms Periods.Parapuzzle.Folding.cover
+#print axioms Periods.Parapuzzle.Folding.translate
+#print axioms Periods.Parapuzzle.Folding.invert
+#print axioms Periods.Parapuzzle.Folding.stable
+#print axioms Periods.Parapuzzle.Folding.change_chart
+#print axioms Periods.Parapuzzle.Folding.buffer
+#print axioms Periods.Parapuzzle.Folding.proper
+#print axioms Periods.Parapuzzle.Folding.restore
+#print axioms Periods.Parapuzzle.Folding.uniform
+#print axioms Periods.Parapuzzle.Folding.ramification
+#print axioms Periods.Parapuzzle.Folding.lock
+#print axioms Periods.Parapuzzle.Folding.retained
+#print axioms Periods.Parapuzzle.Folding.return_map
+#print axioms Periods.Parapuzzle.Folding.persistence
 #print axioms Periods.Parapuzzle.OrbitPatch.triples
 #print axioms Periods.Parapuzzle.OrbitPatch.joint
 #print axioms Periods.Parapuzzle.OrbitPatch.backward
