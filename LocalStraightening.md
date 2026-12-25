@@ -199,3 +199,23 @@ $$
 * [The contribution from the annulus](MandelbrotArea/FatouOrbitResidue.lean) to the transform at a boundary point is its area divided by the center minus the argument. The contribution from outside the component is holomorphic inside. Thus the boundary values have a meromorphic extension with just one simple pole, at the chosen center. Its coefficient has nonzero integral, or clearing the pole and applying the maximum principle gives a contradiction. For two distinct centers, take a linear combination of zero integral. The same argument after clearing both poles forces one nonzero residue to vanish.
 
 The argument gives no estimate on the **parameter** area of the set of maps with all periodic points repelling. In the constant-disk argument we still need the motion and rigidity steps.
+
+## Lean result on moving null sets
+
+[HolonomyNull.null_slices](MandelbrotArea/HolonomyNull.lean) proves this general form of the Lusin property. If $F(t,i)$ is holomorphic in $t$ on an open connected plane domain for each $i$ in an arbitrary label set $Z$, and for each $t$ the values are pairwise distinct, then
+$$
+   |F(a,Z)|=0 \quad\Longleftrightarrow\quad |F(b,Z)|=0
+$$
+for any two parameters in the domain. Neither measurability of $Z$ nor a uniform bound is required. The proof first handles bounded motions and then relabels and exhausts each smaller disk by subfamilies with bounded images.
+
+Here is a simplification of the finite packing argument. By [Schottky comparison](MandelbrotArea/HolonomyRatio.lean), chords $d_i$ marking the fourfold enlargements of disjoint disks satisfy a common [squared norm bound](MandelbrotArea/HolonomyTransport.lean) $\sum|d_i(t)|^2\le L$ on an inner parameter disk. Put $p_i=|d_i(b)|^2$. For any real $A$,
+$$
+ A p_i + p_i\log\frac{|d_i(t)|^2}{p_i}\le e^A |d_i(t)|^2.
+$$
+An identically zero chord contributes zero to both sides. Subtract the sum of the logarithmic terms from $L+1$. The result is positive harmonic by the inequality at $A=0$, with value $L+1$ at $b$. [Harnack](MandelbrotArea/HolonomyWeights.lean) gives the following bound if $a$ is the center and $b$ is in the concentric half-disk.
+$$
+ A\sum |d_i(b)|^2\le 2(L+1)+e^A\sum|d_i(a)|^2.
+$$
+It holds for every finite subfamily. Choose large $A$ first and then a sufficiently small open cover at the source. [The countable covering argument](MandelbrotArea/HolonomyCover.lean) allows zero chords for isolated labels.
+
+This proves the null-set step once the inverse graphs have been constructed. It does not assume or construct those graphs for a given family.

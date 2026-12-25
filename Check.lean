@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.HolonomyWeights
+import MandelbrotArea.HolonomyRatio
+import MandelbrotArea.HolonomyTransport
+import MandelbrotArea.HolonomyCover
+import MandelbrotArea.HolonomyNull
 import MandelbrotArea.FatouOrbitCluster
 import MandelbrotArea.FatouOrbitIdentity
 import MandelbrotArea.FatouOrbitSeparator
@@ -2484,6 +2489,16 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.weight_transfer
+#check Periods.Parapuzzle.ratioCost_ge
+#check Periods.Parapuzzle.ratioCost_pos
+#check Periods.Parapuzzle.HolomorphicMotion.ratio
+#check Periods.Parapuzzle.packing_bound
+#check Periods.Parapuzzle.BoundedHolomorphicMotion.chord_budget
+#check Periods.Parapuzzle.BoundedHolomorphicMotion.chord_transfer
+#check Periods.Parapuzzle.BoundedHolomorphicMotion.null_inner
+#check Periods.Parapuzzle.null_slices
+#check Periods.Parapuzzle.HolomorphicMotion.holonomy_null
 #check Periods.Renorm.Recurrence.Fatou.interior_aperiodic
 #check Periods.Renorm.Recurrence.Fatou.component_closed
 #check Periods.Renorm.Recurrence.Fatou.compact_return
@@ -10558,6 +10573,16 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.weight_transfer
+#print axioms Periods.Parapuzzle.ratioCost_ge
+#print axioms Periods.Parapuzzle.ratioCost_pos
+#print axioms Periods.Parapuzzle.HolomorphicMotion.ratio
+#print axioms Periods.Parapuzzle.packing_bound
+#print axioms Periods.Parapuzzle.BoundedHolomorphicMotion.chord_budget
+#print axioms Periods.Parapuzzle.BoundedHolomorphicMotion.chord_transfer
+#print axioms Periods.Parapuzzle.BoundedHolomorphicMotion.null_inner
+#print axioms Periods.Parapuzzle.null_slices
+#print axioms Periods.Parapuzzle.HolomorphicMotion.holonomy_null
 #print axioms Periods.Renorm.Recurrence.Fatou.interior_aperiodic
 #print axioms Periods.Renorm.Recurrence.Fatou.component_closed
 #print axioms Periods.Renorm.Recurrence.Fatou.compact_return
