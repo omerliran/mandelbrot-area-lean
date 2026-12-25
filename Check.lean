@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CenterGapBranch
+import MandelbrotArea.CenterGapCycles
+import MandelbrotArea.CenterGapPacking
+import MandelbrotArea.CenterGapTransport
+import MandelbrotArea.CenterGapRecurrence
+import MandelbrotArea.CenterGapCircle
+import MandelbrotArea.CenterGapUniform
 import MandelbrotArea.InfiniteCoverageDisks
 import MandelbrotArea.InfiniteCoverageContact
 import MandelbrotArea.InfiniteCoverageGroups
@@ -2680,6 +2687,31 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.CenterGap.Back.inj
+#check Periods.CenterGap.Back.slope
+#check Periods.CenterGap.Back.grow
+#check Periods.CenterGap.Back.covers
+#check Periods.CenterGap.Back.unique
+#check Periods.CenterGap.Back.step
+#check Periods.CenterGap.Back.fixed
+#check Periods.CenterGap.successor
+#check Periods.CenterGap.separated
+#check Periods.CenterGap.system
+#check Periods.CenterGap.quadratic_separation
+#check Periods.CenterGap.cycle_data
+#check Periods.CenterGap.packing
+#check Periods.CenterGap.Transport.Small.mono
+#check Periods.CenterGap.Transport.displacement
+#check Periods.CenterGap.Transport.Small.derivative
+#check Periods.CenterGap.Transport.Small.outer
+#check Periods.CenterGap.Transport.step
+#check Periods.CenterGap.Transport.chain
+#check Periods.CenterGap.transport
+#check Periods.CenterGap.near_identity
+#check Periods.CenterGap.circle_hit
+#check Periods.CenterGap.crowded
+#check Periods.CenterGap.uniform
+#check Periods.CenterGap.same_period
 #check Periods.Renorm.Coverage.excludes
 #check Periods.Renorm.Coverage.distinct
 #check Periods.Renorm.Coverage.positive
@@ -11398,6 +11430,31 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.CenterGap.Back.inj
+#print axioms Periods.CenterGap.Back.slope
+#print axioms Periods.CenterGap.Back.grow
+#print axioms Periods.CenterGap.Back.covers
+#print axioms Periods.CenterGap.Back.unique
+#print axioms Periods.CenterGap.Back.step
+#print axioms Periods.CenterGap.Back.fixed
+#print axioms Periods.CenterGap.successor
+#print axioms Periods.CenterGap.separated
+#print axioms Periods.CenterGap.system
+#print axioms Periods.CenterGap.quadratic_separation
+#print axioms Periods.CenterGap.cycle_data
+#print axioms Periods.CenterGap.packing
+#print axioms Periods.CenterGap.Transport.Small.mono
+#print axioms Periods.CenterGap.Transport.displacement
+#print axioms Periods.CenterGap.Transport.Small.derivative
+#print axioms Periods.CenterGap.Transport.Small.outer
+#print axioms Periods.CenterGap.Transport.step
+#print axioms Periods.CenterGap.Transport.chain
+#print axioms Periods.CenterGap.transport
+#print axioms Periods.CenterGap.near_identity
+#print axioms Periods.CenterGap.circle_hit
+#print axioms Periods.CenterGap.crowded
+#print axioms Periods.CenterGap.uniform
+#print axioms Periods.CenterGap.same_period
 #print axioms Periods.Renorm.Coverage.excludes
 #print axioms Periods.Renorm.Coverage.distinct
 #print axioms Periods.Renorm.Coverage.positive
