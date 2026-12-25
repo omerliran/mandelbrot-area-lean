@@ -12,6 +12,10 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.MomentDbarKernel
+import MandelbrotArea.MomentDbarMoments
+import MandelbrotArea.MomentDbarLinear
+import MandelbrotArea.MomentDbarPrincipal
 import MandelbrotArea.PlaneMotionTriple
 import MandelbrotArea.PlaneMotionPointwise
 import MandelbrotArea.PlaneMotionStepanov
@@ -2518,6 +2522,16 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.MomentDbar.kernel_bound
+#check Periods.Parapuzzle.MomentDbar.moment_kernel
+#check Periods.Parapuzzle.MomentDbar.moment_transform
+#check Periods.Parapuzzle.MomentDbar.split
+#check Periods.Parapuzzle.MomentDbar.complex_of_zero
+#check Periods.Parapuzzle.MomentDbar.normalized_moment
+#check Periods.Parapuzzle.MomentDbar.transform_db
+#check Periods.Parapuzzle.MomentDbar.principal_of_motion
+#check Periods.Parapuzzle.MomentDbar.PrincipalOn.conformal
+#check Periods.Parapuzzle.MomentDbar.PrincipalOn.displacement
 #check Periods.Parapuzzle.Motion.Joined.symm
 #check Periods.Parapuzzle.Motion.Joined.null_iff
 #check Periods.Parapuzzle.Motion.Joined.triples
@@ -10737,6 +10751,16 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.MomentDbar.kernel_bound
+#print axioms Periods.Parapuzzle.MomentDbar.moment_kernel
+#print axioms Periods.Parapuzzle.MomentDbar.moment_transform
+#print axioms Periods.Parapuzzle.MomentDbar.split
+#print axioms Periods.Parapuzzle.MomentDbar.complex_of_zero
+#print axioms Periods.Parapuzzle.MomentDbar.normalized_moment
+#print axioms Periods.Parapuzzle.MomentDbar.transform_db
+#print axioms Periods.Parapuzzle.MomentDbar.principal_of_motion
+#print axioms Periods.Parapuzzle.MomentDbar.PrincipalOn.conformal
+#print axioms Periods.Parapuzzle.MomentDbar.PrincipalOn.displacement
 #print axioms Periods.Parapuzzle.Motion.Joined.symm
 #print axioms Periods.Parapuzzle.Motion.Joined.null_iff
 #print axioms Periods.Parapuzzle.Motion.Joined.triples
