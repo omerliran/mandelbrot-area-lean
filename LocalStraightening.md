@@ -557,3 +557,19 @@ $$
 Lebesgue differentiation suffices. This avoids a continuous differentiability hypothesis on the Cauchy integral.
 
 [The joint proof](swarm/straightening/Spatial.lean) applies the result to the Beurling transform and uses the circle-moment calculation for the other component. The principal solution therefore satisfies the classical Beltrami equation almost everywhere. Two maps with the same coefficient have a complex-differentiable comparison almost everywhere, by the chain rule for the inverse at points where both real derivatives exist and null sets pull back. If the second map satisfies the geometric, bounded-displacement and null-pullback conditions of a change of charts, the square integral estimate forces the comparison to be a translation. Decay of both displacements at infinity makes the translation zero. The outstanding fiber step is to recover this coefficient for the comparison of two actual straightening charts with the same label.
+
+## The fixed-plane fiber test is now proved
+
+[Gluing.analytic_fibers](swarm/straightening/Fiber.lean) proves the equations field of [Corridor.Labels](MandelbrotArea/CommonDiskLabel.lean) for the same family of marked normalized straightenings constructed above. No continuity hypothesis on the label is used. For each nearby $q$ with $\chi(q)\in M$ and for $t$ close to $q$, put $A_t=J_t J_q^{-1}$ and let $L_t$ be the auxiliary solution on the fixed $q$ plane. [Gluing.fit_iff](swarm/straightening/Fiber.lean) gives
+$$
+ \chi(t)=\chi(q)\quad\Longleftrightarrow\quad
+ \begin{cases}
+ L_t(z)=A_t(z) & z\notin S_q,\\
+ L_t(P_q z)=P_t(L_t z) & z\in S_q .
+ \end{cases}
+$$
+For necessity, write both global straightening maps in their round exterior coordinates. Their values $u,v$ tend to the identity and intertwine squaring with the same quadratic. The difference satisfies $|u(z^2)-v(z^2)|=|u(z)-v(z)|\,|u(z)+v(z)|$, with the last factor at least one near infinity. [Backward induction](MandelbrotArea/ExteriorSquareFar.lean) gives equality there. Equality of squares propagates down each [closed ray](MandelbrotArea/ExteriorSquareRay.lean), since the two continuous branches never vanish and agree far out. Thus $Y=H_t^{-1}H_q$ agrees with $A_t$ on the exterior. It intertwines the returns inside. Its differential has the prescribed coefficient there by the chain rule and [induction over exit levels](MandelbrotArea/ExteriorSquarePull.lean), with exceptional null sets pulled back by regular local inverses. On the nonescaping set $Y$ is conformal almost everywhere by the two principal charts. Normalized uniqueness gives $Y=L_t$.
+
+Conversely, [Fits.equal](MandelbrotArea/ExteriorSquareTest.lean) proves that the equations carry the gluing disk and the filled set onto their counterparts. The degree-two local form pins the critical point and the hybrid comparison gives equality of labels. Finally [uniform distortion on complex lines](MandelbrotArea/ExteriorSquareJoint.lean) keeps all of the moving inner disk in the common buffer. A failed equation is therefore a [holomorphic separator](MandelbrotArea/ExteriorSquareCut.lean) on one fixed bidisk, exactly as required by CutAt.
+
+The remaining conditions here are continuity of the label and analyticity on vertical disks inside the connected locus. This result concerns the finite-renormalization reduction. It supplies neither a covering theorem for infinite renormalization nor an evaluation of the area.

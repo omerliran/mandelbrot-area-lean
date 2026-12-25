@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,924 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,259 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,948 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,265 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -668,6 +668,12 @@ These 37,924 theorem names come from the Lean environment used by [Audit.lean](A
 * [ExteriorCost](MandelbrotArea/ExteriorCost.lean) **`MandelbrotArea.Periods.Charge.`** `add` `finite` `mono` `nonneg` `ordinary` `plus` `restrict` `scale`
 * [ExteriorLifts](MandelbrotArea/ExteriorLifts.lean) **`MandelbrotArea.Periods.Renorm.Separation.`** `follow` `free_ball` `short_step` `stable_follow`
 * [ExteriorPick](MandelbrotArea/ExteriorPick.lean) **`MandelbrotArea.Periods.NeutralCycle.Pick.`** `defect` `exterior` `good` `interior` `pair` `swap.eq_1` `twice`
+* [ExteriorSquareCut](MandelbrotArea/ExteriorSquareCut.lean) **`MandelbrotArea.Periods.Parapuzzle.AccessPlane.`** `cut`
+* [ExteriorSquareFar](MandelbrotArea/ExteriorSquareFar.lean) **`MandelbrotArea.Periods.Parapuzzle.AccessPlane.`** `Branch.avoids` `Branch.continuous` `Branch.equation` `Branch.far` `Branch.normalized` `descend`
+* [ExteriorSquareJoint](MandelbrotArea/ExteriorSquareJoint.lean) **`MandelbrotArea.Periods.Parapuzzle.AccessPlane.`** `joint` `uniform` `uniform_lines`
+* [ExteriorSquarePull](MandelbrotArea/ExteriorSquarePull.lean) **`MandelbrotArea.Periods.Parapuzzle.AccessPlane.`** `back_ae` `through`
+* [ExteriorSquareRay](MandelbrotArea/ExteriorSquareRay.lean) **`MandelbrotArea.Periods.Parapuzzle.AccessPlane.`** `Branch.same` `agrees` `branch` `unround`
+* [ExteriorSquareTest](MandelbrotArea/ExteriorSquareTest.lean) **`MandelbrotArea.Periods.Parapuzzle.AccessPlane.`** `Fits.equal` `Fits.image` `Fits.inside` `Fits.maps` `Fits.out` `Fits.reverse` `carries` `equal_fits`
 
 ## F
 

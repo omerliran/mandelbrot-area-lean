@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ExteriorSquareFar
+import MandelbrotArea.ExteriorSquareRay
+import MandelbrotArea.ExteriorSquareTest
+import MandelbrotArea.ExteriorSquarePull
+import MandelbrotArea.ExteriorSquareJoint
+import MandelbrotArea.ExteriorSquareCut
 import MandelbrotArea.WeakSpatialTest
 import MandelbrotArea.WeakSpatialAffine
 import MandelbrotArea.WeakSpatialScale
@@ -2626,6 +2632,24 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.AccessPlane.descend
+#check Periods.Parapuzzle.AccessPlane.Branch.far
+#check Periods.Parapuzzle.AccessPlane.Branch.same
+#check Periods.Parapuzzle.AccessPlane.unround
+#check Periods.Parapuzzle.AccessPlane.branch
+#check Periods.Parapuzzle.AccessPlane.agrees
+#check Periods.Parapuzzle.AccessPlane.carries
+#check Periods.Parapuzzle.AccessPlane.Fits.reverse
+#check Periods.Parapuzzle.AccessPlane.Fits.maps
+#check Periods.Parapuzzle.AccessPlane.Fits.image
+#check Periods.Parapuzzle.AccessPlane.Fits.equal
+#check Periods.Parapuzzle.AccessPlane.equal_fits
+#check Periods.Parapuzzle.AccessPlane.back_ae
+#check Periods.Parapuzzle.AccessPlane.through
+#check Periods.Parapuzzle.AccessPlane.uniform
+#check Periods.Parapuzzle.AccessPlane.uniform_lines
+#check Periods.Parapuzzle.AccessPlane.joint
+#check Periods.Parapuzzle.AccessPlane.cut
 #check Periods.Parapuzzle.Spatial.part_le
 #check Periods.Parapuzzle.Spatial.tests
 #check Periods.Parapuzzle.Spatial.Test.compact
@@ -11190,6 +11214,24 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.AccessPlane.descend
+#print axioms Periods.Parapuzzle.AccessPlane.Branch.far
+#print axioms Periods.Parapuzzle.AccessPlane.Branch.same
+#print axioms Periods.Parapuzzle.AccessPlane.unround
+#print axioms Periods.Parapuzzle.AccessPlane.branch
+#print axioms Periods.Parapuzzle.AccessPlane.agrees
+#print axioms Periods.Parapuzzle.AccessPlane.carries
+#print axioms Periods.Parapuzzle.AccessPlane.Fits.reverse
+#print axioms Periods.Parapuzzle.AccessPlane.Fits.maps
+#print axioms Periods.Parapuzzle.AccessPlane.Fits.image
+#print axioms Periods.Parapuzzle.AccessPlane.Fits.equal
+#print axioms Periods.Parapuzzle.AccessPlane.equal_fits
+#print axioms Periods.Parapuzzle.AccessPlane.back_ae
+#print axioms Periods.Parapuzzle.AccessPlane.through
+#print axioms Periods.Parapuzzle.AccessPlane.uniform
+#print axioms Periods.Parapuzzle.AccessPlane.uniform_lines
+#print axioms Periods.Parapuzzle.AccessPlane.joint
+#print axioms Periods.Parapuzzle.AccessPlane.cut
 #print axioms Periods.Parapuzzle.Spatial.part_le
 #print axioms Periods.Parapuzzle.Spatial.tests
 #print axioms Periods.Parapuzzle.Spatial.Test.compact
