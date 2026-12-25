@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,885 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,250 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,900 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,254 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1499,6 +1499,10 @@ These 37,885 theorem names come from the Lean environment used by [Audit.lean](A
 * [MarkedGap](MandelbrotArea/MarkedGap.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Marked.`** `Based.quadratic_gap` `Based.slope` `gap_of_clear`
 * [MarkedPartition](MandelbrotArea/MarkedPartition.lean) **`MandelbrotArea.Periods.Renorm.Separation.`** `Split.append` `Split.brecOn` `Split.ends` `Split.gaps` `divide`
 * [MarkedPath](MandelbrotArea/MarkedPath.lean) **`MandelbrotArea.Rigidity.`** `Path.base` `Path.closed` `Path.control` `Path.free` `Path.near` `Path.parameter` `Path.pos` `Path.pull` `Path.small` `Path.small_base` `marks` `marks_apart` `meet` `other` `point.eq_1` `point_succ` `preimage_bound`
+* [MarkedPlaneEntire](MandelbrotArea/MarkedPlaneEntire.lean) **`MandelbrotArea.Periods.Parapuzzle.Normalize.`** `entire` `escape`
+* [MarkedPlaneExtension](MandelbrotArea/MarkedPlaneExtension.lean) **`MandelbrotArea.Periods.Parapuzzle.Normalize.`** `exterior` `outer.eq_1` `outside` `plane.eq_1` `plane_continuous` `progress` `seam`
+* [MarkedPlaneModel](MandelbrotArea/MarkedPlaneModel.lean) **`MandelbrotArea.Periods.Parapuzzle.Normalize.`** `Model.chart` `Model.normalized` `Model.relation` `model`
+* [MarkedPlanePin](MandelbrotArea/MarkedPlanePin.lean) **`MandelbrotArea.Periods.Parapuzzle.Normalize.`** `centered` `pin`
 * [MarkedPrefix](MandelbrotArea/MarkedPrefix.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Marked.Prefix.`** `approach` `contains` `end_disk` `far` `finish` `injective` `pos` `regular` `start`
 * [MarkedRadial](MandelbrotArea/MarkedRadial.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Marked.`** `area_limit` `mass_limit` `radial`
 * [MarkedSchwarz](MandelbrotArea/MarkedSchwarz.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Marked.Based.`** `schwarz`

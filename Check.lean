@@ -12,6 +12,10 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.MarkedPlaneEntire
+import MandelbrotArea.MarkedPlanePin
+import MandelbrotArea.MarkedPlaneExtension
+import MandelbrotArea.MarkedPlaneModel
 import MandelbrotArea.SeamLiftInverse
 import MandelbrotArea.SeamLiftNearest
 import MandelbrotArea.SeamLiftCutoff
@@ -2617,6 +2621,16 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Normalize.escape
+#check Periods.Parapuzzle.Normalize.entire
+#check Periods.Parapuzzle.Normalize.pin
+#check Periods.Parapuzzle.Normalize.centered
+#check Periods.Parapuzzle.Normalize.seam
+#check Periods.Parapuzzle.Normalize.plane_continuous
+#check Periods.Parapuzzle.Normalize.outside
+#check Periods.Parapuzzle.Normalize.progress
+#check Periods.Parapuzzle.Normalize.exterior
+#check Periods.Parapuzzle.Normalize.model
 #check Periods.Parapuzzle.Seam.local_lift
 #check Periods.Parapuzzle.Seam.nearest
 #check Periods.Parapuzzle.Seam.lift
@@ -11158,6 +11172,16 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Normalize.escape
+#print axioms Periods.Parapuzzle.Normalize.entire
+#print axioms Periods.Parapuzzle.Normalize.pin
+#print axioms Periods.Parapuzzle.Normalize.centered
+#print axioms Periods.Parapuzzle.Normalize.seam
+#print axioms Periods.Parapuzzle.Normalize.plane_continuous
+#print axioms Periods.Parapuzzle.Normalize.outside
+#print axioms Periods.Parapuzzle.Normalize.progress
+#print axioms Periods.Parapuzzle.Normalize.exterior
+#print axioms Periods.Parapuzzle.Normalize.model
 #print axioms Periods.Parapuzzle.Seam.local_lift
 #print axioms Periods.Parapuzzle.Seam.nearest
 #print axioms Periods.Parapuzzle.Seam.lift
