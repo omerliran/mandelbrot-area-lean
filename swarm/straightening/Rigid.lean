@@ -1,5 +1,5 @@
 import Fiber
-import MandelbrotArea.PlaneCoefficientPin
+import MandelbrotArea.AttractingLabelPath
 
 open Set Filter MeasureTheory Metric Function
 open scoped Topology ENNReal Real Classical ComplexConjugate
@@ -136,11 +136,13 @@ theorem invariant_square (B : BeltramiL2) (r : 0 < R)
   rw [pin_value l]
   exact l
 
-theorem rigid_change (c : Change G S) (m : Distorted G)
+/-- The principal solutions give a holomorphic disk through both
+labels, all on the same potential level. -/
+theorem path_change (c : Change G S) (m : Distorted G)
     (h : Tendsto (fun z ↦ G z - z) (cocompact ℂ) (𝓝 0))
     (r : 0 < R) (u : ∀ z ∉ closedBall (0:ℂ) R, DifferentiableAt ℂ G z)
-    (e : ∀ z, G (quad a z) = quad b (G z)) (d : a ∉ interior M ∨ b ∉ interior M) :
-    a = b := by
+    (e : ∀ z, G (quad a z) = quad b (G z)) :
+    Sink.Path a b := by
   obtain ⟨B,l,y⟩ := as_data m u
   obtain ⟨ρ,L,o,j,w,g,n⟩ := scaled_homeos B r y
   have t : (1:ℂ) ∈ ball (0:ℂ) ρ := mem_ball_zero_iff.mpr (by rwa [norm_one])
@@ -157,8 +159,16 @@ theorem rigid_change (c : Change G S) (m : Distorted G)
   rw [scale_one] at a₀
   have y₀ := reconstruct c m h r y (Eventually.of_forall fun z ↦ congrFun l z) a₀
   have i : L 1 a = b := by rw [y₀,pin_value e]
-  have f := rigid_disk ⟨g,n⟩ t k x (by rwa [i])
-  exact f.symm.trans i
+  refine ⟨ρ,fun z ↦ L z a,t,n a,g a,i,fun z l ↦ ?_⟩
+  obtain ⟨_,p₀⟩ := x z l
+  exact (Variation.preserves (k z l) (Variation.pin_origin (k z l)) p₀).symm
+
+theorem rigid_change (c : Change G S) (m : Distorted G)
+    (h : Tendsto (fun z ↦ G z - z) (cocompact ℂ) (𝓝 0))
+    (r : 0 < R) (u : ∀ z ∉ closedBall (0:ℂ) R, DifferentiableAt ℂ G z)
+    (e : ∀ z, G (quad a z) = quad b (G z)) (d : a ∉ interior M ∨ b ∉ interior M) :
+    a = b :=
+  (path_change c m h r u e).identify d
 
 end
 end MandelbrotArea.Periods.Parapuzzle.Gluing
@@ -167,3 +177,5 @@ end MandelbrotArea.Periods.Parapuzzle.Gluing
 #print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.reconstruct
 #print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.invariant_square
 #print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.rigid_change
+
+#print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.path_change

@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 38,022 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,282 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 38,047 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,295 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -46,6 +46,11 @@ These 38,022 theorem names come from the Lean environment used by [Audit.lean](A
 * [Atoms](MandelbrotArea/Atoms.lean) **`MandelbrotArea.Periods.`** `atom_pos` `atom_total` `order_pos` `share.eq_1` `share_nonneg` `share_summable` `share_total` `shares_summable`
 * [AttractDecay](MandelbrotArea/AttractDecay.lean) **`MandelbrotArea.Periods.Renorm.`** `attracts_decay` `dyn_add` `dyn_bound`
 * [Attracting](MandelbrotArea/Attracting.lean) **`MandelbrotArea.`** `critical_approach` `mem_of_attracting` `quad.eq_1` `quad_deriv`
+* [AttractingLabelCycle](MandelbrotArea/AttractingLabelCycle.lean) **`MandelbrotArea.Periods.Parapuzzle.Sink.`** `along` `chart` `marked` `read` `recover`
+* [AttractingLabelPath](MandelbrotArea/AttractingLabelPath.lean) **`MandelbrotArea.Periods.Parapuzzle.Sink.`** `Path.component` `Path.identify` `stay`
+* [AttractingLabelPersist](MandelbrotArea/AttractingLabelPersist.lean) **`MandelbrotArea.Periods.Parapuzzle.Sink.`** `persist`
+* [AttractingLabelSelect](MandelbrotArea/AttractingLabelSelect.lean) **`MandelbrotArea.Periods.Parapuzzle.Sink.`** `attracting_germ`
+* [AttractingLabelTrap](MandelbrotArea/AttractingLabelTrap.lean) **`MandelbrotArea.Periods.Parapuzzle.Sink.`** `stages` `steps` `trap`
 * [AttractingOrbit](MandelbrotArea/AttractingOrbit.lean) **`MandelbrotArea.Periods.CenterCount.`** `cycles` `injective_on_tail` `lower` `no_zero` `orbit_inj` `tail_compact`
 * [AttractingRay](MandelbrotArea/AttractingRay.lean) **`MandelbrotArea.Periods.NeutralCycle.`** `Expansion.base` `Expansion.direction` `Expansion.enters` `Expansion.rotation` `OnCycle.along` `OnCycle.attracts` `convex_step` `ray.eq_1` `ray_limit` `ray_ne`
 * [AutomaticLevels](MandelbrotArea/AutomaticLevels.lean) **`MandelbrotArea.Periods.Renorm.Envelope.`** `contact` `infinite_iff` `level` `return_iff`
@@ -131,6 +136,14 @@ These 38,022 theorem names come from the Lean environment used by [Audit.lean](A
 * [BoundaryLog](MandelbrotArea/BoundaryLog.lean) **`MandelbrotArea.LevelLog.`** `inverse`
 * [BoundaryPatch](MandelbrotArea/BoundaryPatch.lean) **`MandelbrotArea.Periods.CenterCount.`** `inner_disk` `patch`
 * [BoundaryPullbacks](MandelbrotArea/BoundaryPullbacks.lean) **`MandelbrotArea.Periods.Renorm.Contraction.Gate.`** `empty` `guard` `shrink_at`
+* [BoundarySliceArea](MandelbrotArea/BoundarySliceArea.lean) `Homeomorph.subRight.congr_simp` `MandelbrotArea.Periods.Parapuzzle.LevelLine.no_open`
+* [BoundarySliceBaire](MandelbrotArea/BoundarySliceBaire.lean) **`MandelbrotArea.Periods.Parapuzzle.LevelLine.`** `line`
+* [BoundarySliceCross](MandelbrotArea/BoundarySliceCross.lean) **`MandelbrotArea.Periods.Parapuzzle.LevelLine.`** `crossing`
+* [BoundarySliceLabels](MandelbrotArea/BoundarySliceLabels.lean) **`MandelbrotArea.Periods.Parapuzzle.LevelLine.`** `labels`
+* [BoundarySliceLight](MandelbrotArea/BoundarySliceLight.lean) **`MandelbrotArea.Periods.Parapuzzle.LevelLine.`** `distinct`
+* [BoundarySlicePositive](MandelbrotArea/BoundarySlicePositive.lean) **`MandelbrotArea.Periods.Parapuzzle.LevelLine.`** `inside` `stable`
+* [BoundarySliceSplit](MandelbrotArea/BoundarySliceSplit.lean) **`MandelbrotArea.Periods.Parapuzzle.LevelLine.`** `ends` `sign`
+* [BoundarySliceTurn](MandelbrotArea/BoundarySliceTurn.lean) **`MandelbrotArea.Periods.Parapuzzle.LevelLine.`** `rotate` `slit`
 * [BoundarySlope](MandelbrotArea/BoundarySlope.lean) **`MandelbrotArea.LevelLog.`** `boundary`
 * [BoundedLevels](MandelbrotArea/BoundedLevels.lean) **`MandelbrotArea.Periods.Renorm.Tip.`** `bounded.advance` `bounded_of` `fiber` `landing` `level_bound`
 * [BoundedRotation](MandelbrotArea/BoundedRotation.lean) **`MandelbrotArea.Periods.Renorm.Envelope.`** `central_bound` `rotation_bound` `small_radius` `two_points`

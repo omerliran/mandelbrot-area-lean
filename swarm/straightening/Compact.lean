@@ -166,15 +166,13 @@ lemma Marking.oriented (p : 0 < R) (d : Marking P W T S Φ J H₀ R k q) :
   have y : L 1 = H₀ q := by ext z;rw [v 1 a,scale_one,e]
   exact ⟨y ▸ b.oriented a,(normalized_data _ p s e).2.2.2⟩
 
-/-- Every ultralimit straightens the same glued plane. The invariance
-argument identifies its parameter as soon as either parameter lies
-outside the interior of M. -/
-theorem cluster_value (d : Region P D W T) (m : q ∈ D) (p : 0 < R) (i : 0 ≤ k) (j : k < 1)
+/-- The two labels are joined by a disk of constant potential. -/
+theorem cluster_path (d : Region P D W T) (m : q ∈ D) (p : 0 < R) (i : 0 ≤ k) (j : k < 1)
     (h : Marking P W T S Φ J H₀ R k q)
     (b : ∀ x, Marking P W T S Φ J H₀ R k (η x))
     {l : Ultrafilter ι₀} (t : Tendsto η (l : Filter ι₀) (𝓝 q)) :
     ∃ v : ℂ, Tendsto (fun x ↦ H₀ (η x) (P (η x) 0)) (l : Filter ι₀) (𝓝 v) ∧
-      (H₀ q (P q 0) ∉ interior M ∨ v ∉ interior M → H₀ q (P q 0) = v) := by
+      Sink.Path (H₀ q (P q 0)) v := by
   obtain ⟨r,C,ω,A,g,e⟩ := compact_disks p i j b
   obtain ⟨L,u,a⟩ := g.limit l
   obtain ⟨o,y⟩ := a 1 g.ends
@@ -185,7 +183,7 @@ theorem cluster_value (d : Region P D W T) (m : q ∈ D) (p : 0 < R) (i : 0 ≤ 
   obtain ⟨k₀,x⟩ := Temperate.pass (Y:=fun p ↦ (J p).toHomeomorph) (Φ:=Φ.toHomeomorph)
     (H₀:=H₀) (H₁:=L 1) d m s (s h.disk.critical) t
     (fun z ↦ (h.varying.point z).continuousAt) w n (fun i ↦ (b i).straight.relation)
-  refine ⟨_,k₀,fun l₀ ↦ ?_⟩
+  refine ⟨_,k₀,?_⟩
   have v : ∀ z ∉ closedBall (0:ℂ) R, DifferentiableAt ℂ (L 1) z :=
     Temperate.exterior (F:=fun x ↦ H₀ (η x)) w (fun i ↦ ((b i).oriented p).2) n
   obtain ⟨h₀,h₁⟩ := h.oriented p
@@ -194,15 +192,28 @@ theorem cluster_value (d : Region P D W T) (m : q ∈ D) (p : 0 < R) (i : 0 ≤ 
   have c₀ := relative_change h₀ b₀ h.straight.chart.principal.displacement ⟨_,o.displacement⟩
   have y₀ := Temperate.normalize (a:=L 1 (P q 0)) o.displacement
     ((Normalize.exterior h.disk h.far).mono fun z m ↦ by rw [← m];exact x z)
-  exact rigid_change c₀ (Variation.relative h₀ b₀)
+  exact path_change c₀ (Variation.relative h₀ b₀)
     (relative_limit h.straight.normalized y₀) r₀ v₀
-    (Temperate.conjugate h.straight.relation x) l₀
+    (Temperate.conjugate h.straight.relation x)
 
-/-- The local marked label has a unique cluster value whenever its
-value, or any of its cluster values, lies outside the interior of M. -/
-theorem marking_cluster (d : Region P D W T) (p : 0 < R) (i : 0 ≤ k) (j : k < 1)
+/-- Every ultralimit straightens the same glued plane. The invariance
+argument identifies its parameter as soon as either parameter lies
+outside the interior of M. -/
+theorem cluster_value (d : Region P D W T) (m : q ∈ D) (p : 0 < R) (i : 0 ≤ k) (j : k < 1)
+    (h : Marking P W T S Φ J H₀ R k q)
+    (b : ∀ x, Marking P W T S Φ J H₀ R k (η x))
+    {l : Ultrafilter ι₀} (t : Tendsto η (l : Filter ι₀) (𝓝 q)) :
+    ∃ v : ℂ, Tendsto (fun x ↦ H₀ (η x) (P (η x) 0)) (l : Filter ι₀) (𝓝 v) ∧
+      (H₀ q (P q 0) ∉ interior M ∨ v ∉ interior M → H₀ q (P q 0) = v) := by
+  obtain ⟨v,t,y⟩ := cluster_path d m p i j h b t
+  exact ⟨v,t,y.identify⟩
+
+/-- Retain the deformation disk for every cluster label. -/
+theorem marking_path (d : Region P D W T) (p : 0 < R) (i : 0 ≤ k) (j : k < 1)
     (h : ∀ᶠ t in 𝓝 q, t ∈ D ∧ Marking P W T S Φ J H₀ R k t) :
-    Temperate.Cluster (uncurry (label P H₀)) q := by
+    ∀ l : Ultrafilter (ℂ × ℂ), (l : Filter (ℂ × ℂ)) ≤ 𝓝 q → ∃ v : ℂ,
+      Tendsto (uncurry (label P H₀)) (l : Filter (ℂ × ℂ)) (𝓝 v) ∧
+        Sink.Path (uncurry (label P H₀) q) v := by
   intro l y
   let η := fun t ↦ if Marking P W T S Φ J H₀ R k t then t else q
   have b (x) : Marking P W T S Φ J H₀ R k (η x) := by
@@ -213,11 +224,21 @@ theorem marking_cluster (d : Region P D W T) (p : 0 < R) (i : 0 ≤ k) (j : k < 
   have e : id =ᶠ[↑l] η := (h.filter_mono y).mono
     fun t v ↦ (ite_eq_left v.2).symm
   have t : Tendsto η (↑l) (𝓝 q) := (tendsto_id.mono_left y).congr' e
-  obtain ⟨v,m,n⟩ := cluster_value d h.self_of_nhds.1 p i j h.self_of_nhds.2 b t
+  obtain ⟨v,m,n⟩ := cluster_path d h.self_of_nhds.1 p i j h.self_of_nhds.2 b t
   refine ⟨v,m.congr' ?_,n⟩
   filter_upwards [e] with z u
   rw [← u]
   rfl
+
+
+/-- The local marked label has a unique cluster value whenever its
+value, or any of its cluster values, lies outside the interior of M. -/
+theorem marking_cluster (d : Region P D W T) (p : 0 < R) (i : 0 ≤ k) (j : k < 1)
+    (h : ∀ᶠ t in 𝓝 q, t ∈ D ∧ Marking P W T S Φ J H₀ R k t) :
+    Temperate.Cluster (uncurry (label P H₀)) q := by
+  intro l y
+  obtain ⟨v,t,u⟩ := marking_path d p i j h l y
+  exact ⟨v,t,u.identify⟩
 
 theorem continuous_off (d : Region P D W T) (p : 0 < R) (i : 0 ≤ k) (j : k < 1)
     (h : ∀ᶠ t in 𝓝 q, t ∈ D ∧ Marking P W T S Φ J H₀ R k t)
@@ -249,3 +270,6 @@ end MandelbrotArea.Periods.Parapuzzle.Gluing
 #print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.marking_cluster
 #print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.continuous_off
 #print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.boundary_regular
+
+#print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.cluster_path
+#print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.marking_path

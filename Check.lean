@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.AttractingLabelPath
+import MandelbrotArea.AttractingLabelTrap
+import MandelbrotArea.AttractingLabelCycle
+import MandelbrotArea.AttractingLabelPersist
+import MandelbrotArea.AttractingLabelSelect
+import MandelbrotArea.BoundarySliceTurn
+import MandelbrotArea.BoundarySliceSplit
+import MandelbrotArea.BoundarySliceCross
+import MandelbrotArea.BoundarySliceBaire
+import MandelbrotArea.BoundarySliceLight
+import MandelbrotArea.BoundarySliceArea
+import MandelbrotArea.BoundarySlicePositive
+import MandelbrotArea.BoundarySliceLabels
 import MandelbrotArea.NormalFamilyControl
 import MandelbrotArea.NormalFamilyInject
 import MandelbrotArea.NormalFamilyLimit
@@ -2649,6 +2662,30 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Sink.Path.identify
+#check Periods.Parapuzzle.Sink.Path.component
+#check Periods.Parapuzzle.Sink.stay
+#check Periods.Parapuzzle.Sink.trap
+#check Periods.Parapuzzle.Sink.steps
+#check Periods.Parapuzzle.Sink.stages
+#check Periods.Parapuzzle.Sink.along
+#check Periods.Parapuzzle.Sink.read
+#check Periods.Parapuzzle.Sink.marked
+#check Periods.Parapuzzle.Sink.chart
+#check Periods.Parapuzzle.Sink.recover
+#check Periods.Parapuzzle.Sink.persist
+#check Periods.Parapuzzle.Sink.attracting_germ
+#check Periods.Parapuzzle.LevelLine.slit
+#check Periods.Parapuzzle.LevelLine.rotate
+#check Periods.Parapuzzle.LevelLine.ends
+#check Periods.Parapuzzle.LevelLine.sign
+#check Periods.Parapuzzle.LevelLine.crossing
+#check Periods.Parapuzzle.LevelLine.line
+#check Periods.Parapuzzle.LevelLine.distinct
+#check Periods.Parapuzzle.LevelLine.no_open
+#check Periods.Parapuzzle.LevelLine.inside
+#check Periods.Parapuzzle.LevelLine.stable
+#check Periods.Parapuzzle.LevelLine.labels
 #check Periods.Parapuzzle.Temperate.Control.size
 #check Periods.Parapuzzle.Temperate.Control.inverse
 #check Periods.Parapuzzle.Temperate.Control.continuous
@@ -11290,6 +11327,30 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Sink.Path.identify
+#print axioms Periods.Parapuzzle.Sink.Path.component
+#print axioms Periods.Parapuzzle.Sink.stay
+#print axioms Periods.Parapuzzle.Sink.trap
+#print axioms Periods.Parapuzzle.Sink.steps
+#print axioms Periods.Parapuzzle.Sink.stages
+#print axioms Periods.Parapuzzle.Sink.along
+#print axioms Periods.Parapuzzle.Sink.read
+#print axioms Periods.Parapuzzle.Sink.marked
+#print axioms Periods.Parapuzzle.Sink.chart
+#print axioms Periods.Parapuzzle.Sink.recover
+#print axioms Periods.Parapuzzle.Sink.persist
+#print axioms Periods.Parapuzzle.Sink.attracting_germ
+#print axioms Periods.Parapuzzle.LevelLine.slit
+#print axioms Periods.Parapuzzle.LevelLine.rotate
+#print axioms Periods.Parapuzzle.LevelLine.ends
+#print axioms Periods.Parapuzzle.LevelLine.sign
+#print axioms Periods.Parapuzzle.LevelLine.crossing
+#print axioms Periods.Parapuzzle.LevelLine.line
+#print axioms Periods.Parapuzzle.LevelLine.distinct
+#print axioms Periods.Parapuzzle.LevelLine.no_open
+#print axioms Periods.Parapuzzle.LevelLine.inside
+#print axioms Periods.Parapuzzle.LevelLine.stable
+#print axioms Periods.Parapuzzle.LevelLine.labels
 #print axioms Periods.Parapuzzle.Temperate.Control.size
 #print axioms Periods.Parapuzzle.Temperate.Control.inverse
 #print axioms Periods.Parapuzzle.Temperate.Control.continuous
