@@ -2,9 +2,11 @@ import Lean
 import MandelbrotArea.AlternatingAreas
 import MandelbrotArea.BackwardExponent
 import MandelbrotArea.BackwardFailures
-import MandelbrotArea.CenterDiskReturn
 import MandelbrotArea.CenterRecurrence
 import MandelbrotArea.ClockCoverage
+import MandelbrotArea.CollarGermInner
+import MandelbrotArea.CollarGermQuadratic
+import MandelbrotArea.CollarGermReturn
 import MandelbrotArea.CriticalRank
 import MandelbrotArea.CubicCarveCoverage
 import MandelbrotArea.CubicWindowTest
@@ -22,7 +24,6 @@ import MandelbrotArea.FoldResidueShrinking
 import MandelbrotArea.GenericCoverage
 import MandelbrotArea.HankelEndpoint
 import MandelbrotArea.HeightAreas
-import MandelbrotArea.HybridUniqueUnique
 import MandelbrotArea.InfiniteSatellites
 import MandelbrotArea.LauricellaRadial
 import MandelbrotArea.LocalCubicAbundance
@@ -121,7 +122,6 @@ import MandelbrotArea.ThirdBoundary
 import MandelbrotArea.TipCoverage
 import MandelbrotArea.TraceRowsProjection
 import MandelbrotArea.TransportCoverage
-import MandelbrotArea.TransverseCoverCovered
 import MandelbrotArea.TreeFilterCount
 import MandelbrotArea.TwinCoverage
 import MandelbrotArea.TwoSlopes
@@ -147,5 +147,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 8192 do throwError "Expected 8192 project modules, checked {found}"
+  unless found == 8199 do throwError "Expected 8199 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

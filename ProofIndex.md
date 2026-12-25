@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,697 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,192 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,725 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,199 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -258,6 +258,13 @@ These 37,697 theorem names come from the Lean environment used by [Audit.lean](A
 * [ClusterWindow](MandelbrotArea/ClusterWindow.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Marked.Region.`** `narrow` `no_window`
 * [CoarseRatio](MandelbrotArea/CoarseRatio.lean) **`MandelbrotArea.Periods.Doubling.Bend.`** `coarse` `simpler`
 * [Coefficients](MandelbrotArea/Coefficients.lean) **`MandelbrotArea.`** `Table.build.eq_1` `Table.build.eq_2` `Table.build.eq_def` `Table.build_correct` `Table.entry.eq_1` `Table.entry.eq_def` `Table.read.eq_1` `Table.read.eq_2` `Table.row.eq_1` `Table.row.eq_2` `Table.row.eq_def` `Table.size_build` `b_correct` `factor_eq`
+* [CollarGermAgree](MandelbrotArea/CollarGermAgree.lean) **`MandelbrotArea.Periods.Parapuzzle.Collar.`** `Buffer.agree` `compare`
+* [CollarGermBuffer](MandelbrotArea/CollarGermBuffer.lean) **`MandelbrotArea.Periods.Parapuzzle.Collar.Buffer.`** `compact` `inside` `joint` `limit` `restrict` `upper`
+* [CollarGermInner](MandelbrotArea/CollarGermInner.lean) **`MandelbrotArea.Periods.Parapuzzle.Collar.`** `inner` `layer.eq_1` `layer.eq_2` `layer.eq_def` `layer_bound` `layer_eq` `layers` `layers_survive`
+* [CollarGermMark](MandelbrotArea/CollarGermMark.lean) **`MandelbrotArea.Periods.Parapuzzle.Collar.`** `buffer_cut` `cut` `marks_cut` `same`
+* [CollarGermPull](MandelbrotArea/CollarGermPull.lean) **`MandelbrotArea.Periods.Parapuzzle.Collar.`** `pull`
+* [CollarGermQuadratic](MandelbrotArea/CollarGermQuadratic.lean) **`MandelbrotArea.Periods.Parapuzzle.Collar.`** `last` `ordinary_buffer` `ordinary_filled` `small`
+* [CollarGermReturn](MandelbrotArea/CollarGermReturn.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `Collar.first` `Outside.little.eq_1` `Outside.source.eq_1`
 * [CollisionGrowth](MandelbrotArea/CollisionGrowth.lean) **`MandelbrotArea.Periods.CenterCount.`** `Exact.boundary` `advance_collision` `collide_succ` `interior_cap` `on_boundary`
 * [CollisionScales](MandelbrotArea/CollisionScales.lean) **`MandelbrotArea.Rigidity.Segment.`** `Touch.earlier` `scale_obstacles` `touches_above`
 * [CollisionSlope](MandelbrotArea/CollisionSlope.lean) **`MandelbrotArea.Periods.NeutralCycle.`** `Parametrizes.formula` `Parametrizes.short_deriv` `Parametrizes.starts` `dz_move` `excess` `short.eq_1` `vertical`

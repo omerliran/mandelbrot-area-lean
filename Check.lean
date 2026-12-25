@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CollarGermBuffer
+import MandelbrotArea.CollarGermAgree
+import MandelbrotArea.CollarGermMark
+import MandelbrotArea.CollarGermQuadratic
+import MandelbrotArea.CollarGermReturn
+import MandelbrotArea.CollarGermPull
+import MandelbrotArea.CollarGermInner
 import MandelbrotArea.CenterDiskSplit
 import MandelbrotArea.CenterDiskContinuum
 import MandelbrotArea.CenterDiskDensity
@@ -2559,6 +2566,26 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Collar.Buffer.limit
+#check Periods.Parapuzzle.Collar.Buffer.upper
+#check Periods.Parapuzzle.Collar.Buffer.restrict
+#check Periods.Parapuzzle.Collar.Buffer.agree
+#check Periods.Parapuzzle.Collar.compare
+#check Periods.Parapuzzle.Collar.cut
+#check Periods.Parapuzzle.Collar.marks_cut
+#check Periods.Parapuzzle.Collar.buffer_cut
+#check Periods.Parapuzzle.Collar.same
+#check Periods.Parapuzzle.Collar.ordinary_buffer
+#check Periods.Parapuzzle.Collar.small
+#check Periods.Parapuzzle.Collar.ordinary_filled
+#check Periods.Parapuzzle.Collar.last
+#check Periods.Parapuzzle.Collar.first
+#check Periods.Parapuzzle.Collar.pull
+#check Periods.Parapuzzle.Collar.layer_eq
+#check Periods.Parapuzzle.Collar.layers
+#check Periods.Parapuzzle.Collar.layer_bound
+#check Periods.Parapuzzle.Collar.layers_survive
+#check Periods.Parapuzzle.Collar.inner
 #check Periods.Parapuzzle.Trail.separated
 #check Periods.Parapuzzle.Trail.rim
 #check Periods.Parapuzzle.Trail.opposite
@@ -10986,6 +11013,26 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Collar.Buffer.limit
+#print axioms Periods.Parapuzzle.Collar.Buffer.upper
+#print axioms Periods.Parapuzzle.Collar.Buffer.restrict
+#print axioms Periods.Parapuzzle.Collar.Buffer.agree
+#print axioms Periods.Parapuzzle.Collar.compare
+#print axioms Periods.Parapuzzle.Collar.cut
+#print axioms Periods.Parapuzzle.Collar.marks_cut
+#print axioms Periods.Parapuzzle.Collar.buffer_cut
+#print axioms Periods.Parapuzzle.Collar.same
+#print axioms Periods.Parapuzzle.Collar.ordinary_buffer
+#print axioms Periods.Parapuzzle.Collar.small
+#print axioms Periods.Parapuzzle.Collar.ordinary_filled
+#print axioms Periods.Parapuzzle.Collar.last
+#print axioms Periods.Parapuzzle.Collar.first
+#print axioms Periods.Parapuzzle.Collar.pull
+#print axioms Periods.Parapuzzle.Collar.layer_eq
+#print axioms Periods.Parapuzzle.Collar.layers
+#print axioms Periods.Parapuzzle.Collar.layer_bound
+#print axioms Periods.Parapuzzle.Collar.layers_survive
+#print axioms Periods.Parapuzzle.Collar.inner
 #print axioms Periods.Parapuzzle.Trail.separated
 #print axioms Periods.Parapuzzle.Trail.rim
 #print axioms Periods.Parapuzzle.Trail.opposite
