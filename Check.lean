@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CenterDiskSplit
+import MandelbrotArea.CenterDiskContinuum
+import MandelbrotArea.CenterDiskDensity
+import MandelbrotArea.CenterDiskNodes
+import MandelbrotArea.CenterDiskTwo
+import MandelbrotArea.CenterDiskBranch
+import MandelbrotArea.CenterDiskPair
+import MandelbrotArea.CenterDiskLabel
+import MandelbrotArea.CenterDiskTree
+import MandelbrotArea.CenterDiskExtend
+import MandelbrotArea.CenterDiskCollision
+import MandelbrotArea.CenterDiskAccumulation
+import MandelbrotArea.CenterDiskReturn
 import MandelbrotArea.HybridUniqueDisk
 import MandelbrotArea.HybridUniqueRim
 import MandelbrotArea.HybridUniqueRelative
@@ -2546,6 +2559,52 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Trail.separated
+#check Periods.Parapuzzle.Trail.rim
+#check Periods.Parapuzzle.Trail.opposite
+#check Periods.Parapuzzle.Trail.bounded_back
+#check Periods.Parapuzzle.Trail.density
+#check Periods.Parapuzzle.Trail.Ends.mem
+#check Periods.Parapuzzle.Trail.Ends.parent
+#check Periods.Parapuzzle.Trail.Ends.child
+#check Periods.Parapuzzle.Trail.Ends.depth
+#check Periods.Parapuzzle.Trail.enter
+#check Periods.Parapuzzle.Trail.survivor
+#check Periods.Parapuzzle.Trail.nodes
+#check Periods.Parapuzzle.Trail.square
+#check Periods.Parapuzzle.Trail.two
+#check Periods.Parapuzzle.Trail.Duo.exhaust
+#check Periods.Parapuzzle.Trail.regular
+#check Periods.Parapuzzle.Trail.Panel.local_section
+#check Periods.Parapuzzle.Trail.Panel.local_pair
+#check Periods.Parapuzzle.Trail.Duo.invariants
+#check Periods.Parapuzzle.Trail.Duo.solve
+#check Periods.Parapuzzle.Trail.Panel.pair
+#check Periods.Parapuzzle.Trail.sheet
+#check Periods.Parapuzzle.Trail.Label.not_value
+#check Periods.Parapuzzle.Trail.Label.pair
+#check Periods.Parapuzzle.Trail.Label.parent
+#check Periods.Parapuzzle.Trail.Panel.label
+#check Periods.Parapuzzle.Trail.Label.select
+#check Periods.Parapuzzle.Trail.label_eq
+#check Periods.Parapuzzle.Trail.Panel.track
+#check Periods.Parapuzzle.Trail.Track.equation
+#check Periods.Parapuzzle.Trail.deep_sub
+#check Periods.Parapuzzle.Trail.cluster_sub
+#check Periods.Parapuzzle.Trail.cluster_nodes
+#check Periods.Parapuzzle.Trail.deep_next
+#check Periods.Parapuzzle.Trail.Panel.transfer
+#check Periods.Parapuzzle.Trail.Transfer.keeps
+#check Periods.Parapuzzle.Trail.Transfer.connected
+#check Periods.Parapuzzle.Trail.Panel.has_center
+#check Periods.Parapuzzle.Trail.periodic
+#check Periods.Parapuzzle.Trail.center
+#check Periods.Parapuzzle.Trail.Panel.sub
+#check Periods.Parapuzzle.Trail.Panel.accumulation
+#check Periods.Parapuzzle.Trail.Panel.boundary
+#check Periods.Parapuzzle.Trail.return_analytic
+#check Periods.Parapuzzle.Trail.returns
+#check Periods.Parapuzzle.Trail.return_centers
 #check Periods.Parapuzzle.Rim.Bridge.omitted
 #check Periods.Parapuzzle.Rim.Bridge.inner_ball
 #check Periods.Parapuzzle.Rim.Bridge.ext_power
@@ -10927,6 +10986,52 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Trail.separated
+#print axioms Periods.Parapuzzle.Trail.rim
+#print axioms Periods.Parapuzzle.Trail.opposite
+#print axioms Periods.Parapuzzle.Trail.bounded_back
+#print axioms Periods.Parapuzzle.Trail.density
+#print axioms Periods.Parapuzzle.Trail.Ends.mem
+#print axioms Periods.Parapuzzle.Trail.Ends.parent
+#print axioms Periods.Parapuzzle.Trail.Ends.child
+#print axioms Periods.Parapuzzle.Trail.Ends.depth
+#print axioms Periods.Parapuzzle.Trail.enter
+#print axioms Periods.Parapuzzle.Trail.survivor
+#print axioms Periods.Parapuzzle.Trail.nodes
+#print axioms Periods.Parapuzzle.Trail.square
+#print axioms Periods.Parapuzzle.Trail.two
+#print axioms Periods.Parapuzzle.Trail.Duo.exhaust
+#print axioms Periods.Parapuzzle.Trail.regular
+#print axioms Periods.Parapuzzle.Trail.Panel.local_section
+#print axioms Periods.Parapuzzle.Trail.Panel.local_pair
+#print axioms Periods.Parapuzzle.Trail.Duo.invariants
+#print axioms Periods.Parapuzzle.Trail.Duo.solve
+#print axioms Periods.Parapuzzle.Trail.Panel.pair
+#print axioms Periods.Parapuzzle.Trail.sheet
+#print axioms Periods.Parapuzzle.Trail.Label.not_value
+#print axioms Periods.Parapuzzle.Trail.Label.pair
+#print axioms Periods.Parapuzzle.Trail.Label.parent
+#print axioms Periods.Parapuzzle.Trail.Panel.label
+#print axioms Periods.Parapuzzle.Trail.Label.select
+#print axioms Periods.Parapuzzle.Trail.label_eq
+#print axioms Periods.Parapuzzle.Trail.Panel.track
+#print axioms Periods.Parapuzzle.Trail.Track.equation
+#print axioms Periods.Parapuzzle.Trail.deep_sub
+#print axioms Periods.Parapuzzle.Trail.cluster_sub
+#print axioms Periods.Parapuzzle.Trail.cluster_nodes
+#print axioms Periods.Parapuzzle.Trail.deep_next
+#print axioms Periods.Parapuzzle.Trail.Panel.transfer
+#print axioms Periods.Parapuzzle.Trail.Transfer.keeps
+#print axioms Periods.Parapuzzle.Trail.Transfer.connected
+#print axioms Periods.Parapuzzle.Trail.Panel.has_center
+#print axioms Periods.Parapuzzle.Trail.periodic
+#print axioms Periods.Parapuzzle.Trail.center
+#print axioms Periods.Parapuzzle.Trail.Panel.sub
+#print axioms Periods.Parapuzzle.Trail.Panel.accumulation
+#print axioms Periods.Parapuzzle.Trail.Panel.boundary
+#print axioms Periods.Parapuzzle.Trail.return_analytic
+#print axioms Periods.Parapuzzle.Trail.returns
+#print axioms Periods.Parapuzzle.Trail.return_centers
 #print axioms Periods.Parapuzzle.Rim.Bridge.omitted
 #print axioms Periods.Parapuzzle.Rim.Bridge.inner_ball
 #print axioms Periods.Parapuzzle.Rim.Bridge.ext_power

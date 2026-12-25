@@ -1,4 +1,7 @@
 import Retain
+import MandelbrotArea.CenterDiskReturn
+import MandelbrotArea.HybridUniqueUnique
+import MandelbrotArea.TransverseCoverCovered
 import MandelbrotArea.PrincipalSurgeryEscape
 
 open Set Filter MeasureTheory Metric Function
@@ -80,8 +83,62 @@ theorem on_family {a : ℂ} {n : ℕ} {r : ℝ}
   intro X b k l T t
   exact Rim.pullback p o v j (fun c i ↦ y c (b i) (k c i)) l t
 
+/-- All the fields of the swarm's HybridStraightening, written out so
+that this connection needs no copy of its structure declaration. -/
+theorem Principal.hybrid_fields (s : Principal f U w h) (q : QuadraticLike f U V) :
+    QuadraticLike f U V ∧ ∃ (φ : ℂ ≃ₜ ℂ) (D : Set ℂ),
+    IsOpen D ∧ filled f U ⊆ D ∧ D ⊆ U ∧ φ 0 = 0 ∧
+    DifferentiableOn ℂ (φ : ℂ → ℂ) (interior (filled f U)) ∧
+    (∀ z ∈ D, φ (f z) = quad w (φ z)) ∧
+    (φ : ℂ → ℂ) '' filled f U = {z : ℂ | ∃ R : ℝ, ∀ k : ℕ, ‖(quad w)^[k] z‖ ≤ R} := by
+  obtain ⟨D,o,i,b,e⟩ := s.near
+  exact ⟨q,h,D,o,i,b,s.zero,s.conformal,e,s.image⟩
+
+/-- A transition from a nonescaping to an escaping critical point on
+an analytic disk forces a periodic critical point inside the disk. -/
+theorem panel_centers {F : ℂ → ℂ → ℂ} {J L : ℂ → Set ℂ} {c : ℂ} {R : ℝ}
+    (s : Trail.Panel F J L c R) (v : w ∈ ball c R)
+    (i : (0:ℂ) ∈ filled (F c) (J c)) (l : (0:ℂ) ∉ filled (F w) (J w)) :
+    ∃ t ∈ ball c R, ∃ n, Trail.Ends (F t) (J t) (n+1) 0 := by
+  obtain ⟨_,_,p⟩ := realize (s.fiber _ (mem_ball_self s.pos))
+  obtain ⟨_,_,q⟩ := realize (s.fiber _ v)
+  exact s.has_center v p q i l
+
+/-- Boundary accumulation and canonicity on the original domains.
+Null transfer requires local interpolation on the connected locus. -/
+theorem on_disk {a : ℂ} {n : ℕ} {r : ℝ}
+    (r₀ : 0 < r) (p : 0 < n) (o : IsOpen U) (v : IsOpen V)
+    (k : IsCompact (closure U)) (j : closure U ⊆ V)
+    (s : ∀ c ∈ ball a r, closure (Outside.source n U V c) ⊆ U ∧
+      QuadraticLike ((quad c)^[n]) (Outside.source n U V c) V) :
+    ∃ χ : ℂ → ℂ,
+      (∀ c ∈ ball a r, ∃ H : ℂ ≃ₜ ℂ, Principal ((quad c)^[n]) (Outside.source n U V c) (χ c) H) ∧
+      (∀ c ∈ ball a r, χ c ∈ M ↔ (0:ℂ) ∈ Outside.little n U V c) ∧
+      (∀ c ∈ ball a r, ∀ (b : ℂ) (H : ℂ ≃ₜ ℂ),
+        Principal ((quad c)^[n]) (Outside.source n U V c) b H → b ∈ M → χ c = b) ∧
+      (∀ c ∈ ball a r, χ c ∈ M → c ∉ interior (χ ⁻¹' M) →
+        c ∈ closure {t ∈ ball a r | (0:ℂ) ∈ Outside.little n U V t ∧
+          t ∈ centers ∧ χ t ∈ centers}) ∧
+      (∀ X : Set ℂ, X ⊆ ball a r → (∀ c ∈ X, (0:ℂ) ∈ Outside.little n U V c) →
+        (∀ c ∈ X, Overlap.Covered χ X M c) →
+        ∀ T : Set ℂ, volume T = 0 → volume (X ∩ χ ⁻¹' T) = 0) := by
+  obtain ⟨χ,d,mem,_,_⟩ := on_family p o v j s
+  have y (c) (i : c ∈ ball a r) (l : (0:ℂ) ∈ Outside.little n U V c) :
+      Rim.Straight n U V c (χ c) := by
+    obtain ⟨H,t⟩ := d c i
+    exact t.straight (s c i).1 (s c i).2 l
+  refine ⟨χ,d,mem,?_,fun t ↦ Trail.return_centers (a:=t) r₀ o v k p (fun c i ↦ (s c i).2) d,?_⟩
+  · intro c i b H t m
+    have l := t.critical.mp m
+    exact Rim.Bridge.straight (y c i l) (t.straight (s c i).1 (s c i).2 l)
+  intro X b h l T t
+  exact Overlap.principal_pullback p o v j (fun c i ↦ y c (b i) (h c i)) l t
+
 end
 end MandelbrotArea.Periods.Parapuzzle.Gluing
 
 #print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.realize
 #print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.on_family
+#print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.Principal.hybrid_fields
+#print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.panel_centers
+#print axioms MandelbrotArea.Periods.Parapuzzle.Gluing.on_disk

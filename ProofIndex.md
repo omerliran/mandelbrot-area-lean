@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,635 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,179 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,697 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,192 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -169,6 +169,19 @@ These 37,635 theorem names come from the Lean environment used by [Audit.lean](A
 * [CenterClearance](MandelbrotArea/CenterClearance.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `FirstHit.clear` `FirstHit.earlier` `FirstHit.earlier_derivative` `FirstHit.hit` `FirstHit.inner` `FirstHit.lower` `FirstHit.regular` `FirstHit.separated` `FirstHit.turn` `central_hit`
 * [CenterClock](MandelbrotArea/CenterClock.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Folds.`** `separation_at_center` `time_window` `uniform_spacing`
 * [CenterCompanion](MandelbrotArea/CenterCompanion.lean) **`MandelbrotArea.Periods.Renorm.Visits.FirstHit.`** `choose_mark` `companion` `far_mark` `previous_size`
+* [CenterDiskAccumulation](MandelbrotArea/CenterDiskAccumulation.lean) **`MandelbrotArea.Periods.Parapuzzle.Trail.`** `Panel.accumulation` `Panel.boundary` `Panel.sub` `center` `periodic`
+* [CenterDiskBranch](MandelbrotArea/CenterDiskBranch.lean) **`MandelbrotArea.Periods.Parapuzzle.Trail.`** `Duo.invariants` `Panel.bound` `Panel.fiber` `Panel.joint` `Panel.local_pair` `Panel.local_section` `Panel.open_source` `Panel.pos`
+* [CenterDiskCollision](MandelbrotArea/CenterDiskCollision.lean) **`MandelbrotArea.Periods.Parapuzzle.Trail.`** `Panel.has_center` `Transfer.connected` `Transfer.keeps`
+* [CenterDiskContinuum](MandelbrotArea/CenterDiskContinuum.lean) **`MandelbrotArea.Periods.Parapuzzle.Trail.`** `opposite` `rim`
+* [CenterDiskDensity](MandelbrotArea/CenterDiskDensity.lean) **`MandelbrotArea.Periods.Parapuzzle.Trail.`** `bounded_back` `density`
+* [CenterDiskExtend](MandelbrotArea/CenterDiskExtend.lean) **`MandelbrotArea.Periods.Parapuzzle.Trail.`** `Panel.transfer` `Transfer.cont` `Transfer.equation` `Transfer.inj` `Transfer.maps` `cluster_nodes` `cluster_sub` `deep_next` `deep_sub`
+* [CenterDiskLabel](MandelbrotArea/CenterDiskLabel.lean) **`MandelbrotArea.Periods.Parapuzzle.Trail.`** `Label.analytic` `Label.lands` `Label.not_value` `Label.pair` `Label.parent` `Label.select` `Panel.label`
+* [CenterDiskNodes](MandelbrotArea/CenterDiskNodes.lean) **`MandelbrotArea.Periods.Parapuzzle.Trail.`** `Ends.child` `Ends.depth` `Ends.mem` `Ends.parent` `enter` `nodes` `survivor`
+* [CenterDiskPair](MandelbrotArea/CenterDiskPair.lean) **`MandelbrotArea.Periods.Parapuzzle.Trail.`** `Duo.solve` `Panel.pair` `sheet`
+* [CenterDiskReturn](MandelbrotArea/CenterDiskReturn.lean) **`MandelbrotArea.Periods.Parapuzzle.Trail.`** `return_analytic` `return_centers` `returns`
+* [CenterDiskSplit](MandelbrotArea/CenterDiskSplit.lean) **`MandelbrotArea.Periods.Parapuzzle.Trail.`** `separated`
+* [CenterDiskTree](MandelbrotArea/CenterDiskTree.lean) **`MandelbrotArea.Periods.Parapuzzle.Trail.`** `Panel.track` `Track.bounded` `Track.equation` `Track.follows` `label_eq`
+* [CenterDiskTwo](MandelbrotArea/CenterDiskTwo.lean) **`MandelbrotArea.Periods.Parapuzzle.Trail.`** `Duo.distinct` `Duo.exhaust` `Duo.left` `Duo.right` `regular` `square` `two`
 * [CenterDisks](MandelbrotArea/CenterDisks.lean) **`MandelbrotArea.Periods.`** `depth_coverage` `depth_null` `disksAt_area` `disksAt_hit` `disksAt_linear` `jac_pos`
 * [CenterFirstVisit](MandelbrotArea/CenterFirstVisit.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `FirstHit.first_distance` `first_visit` `separated_visit`
 * [CenterGains](MandelbrotArea/CenterGains.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.`** `Gap.eq_1` `closest_spec` `gain.eq_1` `gain_nonneg` `gap_at_gain` `gap_clear` `nearest_succ` `proximity_mono` `proximity_pos`
