@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FatouOrbitCluster
+import MandelbrotArea.FatouOrbitIdentity
+import MandelbrotArea.FatouOrbitSeparator
+import MandelbrotArea.FatouOrbitPeriodic
+import MandelbrotArea.FatouOrbitUnivalent
+import MandelbrotArea.FatouOrbitTransport
+import MandelbrotArea.FatouOrbitCauchy
+import MandelbrotArea.FatouOrbitEquation
+import MandelbrotArea.FatouOrbitResidue
+import MandelbrotArea.FatouOrbitJulia
 import MandelbrotArea.CaptureBranches
 import MandelbrotArea.CaptureReturn
 import MandelbrotArea.CaptureDensity
@@ -2474,6 +2484,28 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Recurrence.Fatou.interior_aperiodic
+#check Periods.Renorm.Recurrence.Fatou.component_closed
+#check Periods.Renorm.Recurrence.Fatou.compact_return
+#check Periods.Renorm.Recurrence.Fatou.near_identity
+#check Periods.Renorm.Recurrence.Fatou.reciprocal_primitive
+#check Periods.Renorm.Recurrence.Fatou.no_periodic
+#check Periods.Renorm.Recurrence.Fatou.body_pull
+#check Periods.Renorm.Recurrence.Fatou.interior_pull
+#check Periods.Renorm.Recurrence.Fatou.no_zero
+#check Periods.Renorm.Recurrence.Fatou.component_inj
+#check Periods.Renorm.Recurrence.Fatou.transport
+#check Periods.Renorm.Recurrence.Fatou.velocity_integrable
+#check Periods.Renorm.Recurrence.Fatou.velocity_bound
+#check Periods.Renorm.Recurrence.Fatou.velocity_continuous
+#check Periods.Renorm.Recurrence.Fatou.velocity_regular
+#check Periods.Renorm.Recurrence.Fatou.body_small
+#check Periods.Renorm.Recurrence.Fatou.Invariant.integrable
+#check Periods.Renorm.Recurrence.Fatou.velocity_equation
+#check Periods.Renorm.Recurrence.Fatou.velocity_boundary
+#check Periods.Renorm.Recurrence.Fatou.residue
+#check Periods.Renorm.Recurrence.Fatou.empty_interior
+#check Periods.Renorm.Recurrence.Fatou.filled_eq_frontier
 #check Periods.Renorm.Capture.disk_affine
 #check Periods.Renorm.Capture.room_zero
 #check Periods.Renorm.Capture.source_bound
@@ -10526,6 +10558,28 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Recurrence.Fatou.interior_aperiodic
+#print axioms Periods.Renorm.Recurrence.Fatou.component_closed
+#print axioms Periods.Renorm.Recurrence.Fatou.compact_return
+#print axioms Periods.Renorm.Recurrence.Fatou.near_identity
+#print axioms Periods.Renorm.Recurrence.Fatou.reciprocal_primitive
+#print axioms Periods.Renorm.Recurrence.Fatou.no_periodic
+#print axioms Periods.Renorm.Recurrence.Fatou.body_pull
+#print axioms Periods.Renorm.Recurrence.Fatou.interior_pull
+#print axioms Periods.Renorm.Recurrence.Fatou.no_zero
+#print axioms Periods.Renorm.Recurrence.Fatou.component_inj
+#print axioms Periods.Renorm.Recurrence.Fatou.transport
+#print axioms Periods.Renorm.Recurrence.Fatou.velocity_integrable
+#print axioms Periods.Renorm.Recurrence.Fatou.velocity_bound
+#print axioms Periods.Renorm.Recurrence.Fatou.velocity_continuous
+#print axioms Periods.Renorm.Recurrence.Fatou.velocity_regular
+#print axioms Periods.Renorm.Recurrence.Fatou.body_small
+#print axioms Periods.Renorm.Recurrence.Fatou.Invariant.integrable
+#print axioms Periods.Renorm.Recurrence.Fatou.velocity_equation
+#print axioms Periods.Renorm.Recurrence.Fatou.velocity_boundary
+#print axioms Periods.Renorm.Recurrence.Fatou.residue
+#print axioms Periods.Renorm.Recurrence.Fatou.empty_interior
+#print axioms Periods.Renorm.Recurrence.Fatou.filled_eq_frontier
 #print axioms Periods.Renorm.Capture.disk_affine
 #print axioms Periods.Renorm.Capture.room_zero
 #print axioms Periods.Renorm.Capture.source_bound

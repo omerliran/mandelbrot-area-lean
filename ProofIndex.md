@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,241 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,107 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,270 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,117 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1009,6 +1009,16 @@ These 37,241 theorem names come from the Lean environment used by [Audit.lean](A
 * [FatouJulia](MandelbrotArea/FatouJulia.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `crosses` `must_return` `nonrecurrent` `on_julia` `shield_of_separation`
 * [FatouLimit](MandelbrotArea/FatouLimit.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `family` `small_motion`
 * [FatouMargin](MandelbrotArea/FatouMargin.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `away` `cont_defect` `defect.eq_1` `margin_exists` `zero_defect`
+* [FatouOrbitCauchy](MandelbrotArea/FatouOrbitCauchy.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `velocity.eq_1` `velocity_bound` `velocity_continuous` `velocity_integrable` `velocity_regular`
+* [FatouOrbitCluster](MandelbrotArea/FatouOrbitCluster.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `compact_return` `component_closed` `interior_aperiodic`
+* [FatouOrbitEquation](MandelbrotArea/FatouOrbitEquation.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `Invariant.integrable` `body_small` `velocity_boundary` `velocity_equation`
+* [FatouOrbitIdentity](MandelbrotArea/FatouOrbitIdentity.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `near_identity`
+* [FatouOrbitJulia](MandelbrotArea/FatouOrbitJulia.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `empty_interior` `filled_eq_frontier`
+* [FatouOrbitPeriodic](MandelbrotArea/FatouOrbitPeriodic.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `no_periodic`
+* [FatouOrbitResidue](MandelbrotArea/FatouOrbitResidue.lean) **`MandelbrotArea.Periods.`** `Pushforward.Nearby.test.eq_1` `Renorm.Recurrence.Fatou.residue`
+* [FatouOrbitSeparator](MandelbrotArea/FatouOrbitSeparator.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `reciprocal_primitive`
+* [FatouOrbitTransport](MandelbrotArea/FatouOrbitTransport.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `Invariant.bound` `Invariant.measurable` `Invariant.nonneg` `Invariant.outside` `Invariant.step` `transport`
+* [FatouOrbitUnivalent](MandelbrotArea/FatouOrbitUnivalent.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `body_pull` `component_inj` `interior_pull` `no_zero`
 * [FatouRecurrent](MandelbrotArea/FatouRecurrent.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `ae_recurrence` `area_recurrence` `late` `nonrecurrent_null` `returns`
 * [FatouReturn](MandelbrotArea/FatouReturn.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `no_hit` `no_piece` `no_return`
 * [FatouUniform](MandelbrotArea/FatouUniform.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.Fatou.`** `ample` `eventually_covered` `quantitative`
