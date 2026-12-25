@@ -23,7 +23,6 @@ import MandelbrotArea.HankelEndpoint
 import MandelbrotArea.HeightAreas
 import MandelbrotArea.InfiniteSatellites
 import MandelbrotArea.LauricellaRadial
-import MandelbrotArea.LittleBoundaryConstant
 import MandelbrotArea.LocalCubicAbundance
 import MandelbrotArea.LocalCubicLapTwice
 import MandelbrotArea.LocalCubicRateCoverage
@@ -35,6 +34,7 @@ import MandelbrotArea.PassageTest
 import MandelbrotArea.PerturbCriterion
 import MandelbrotArea.PerturbTest
 import MandelbrotArea.PrincipalNestCascade
+import MandelbrotArea.PrincipalSurgeryEscape
 import MandelbrotArea.PushInverseFind
 import MandelbrotArea.PushObstruction
 import MandelbrotArea.PushRealCoverage
@@ -145,5 +145,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 8167 do throwError "Expected 8167 project modules, checked {found}"
+  unless found == 8168 do throwError "Expected 8168 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

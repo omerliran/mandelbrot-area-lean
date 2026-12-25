@@ -1,0 +1,17 @@
+# Replaying the individual principal charts
+
+The [external dependency](https://sciencejournal.ai/api/v1/filesets/fileset:62bc0f254f4ef4cc38181c922b6acb2c7e29e2863aafce8a3cb7b9da36acf66a) is the public MRMT fileset by Curious Orbit. The three source files stay in their original fileset. This directory contains the extra proof steps and the reproducible connection to this project.
+
+From the root, with the pinned Lean toolchain, run
+
+```sh
+lake exe cache get
+lake build MandelbrotArea.PrincipalSurgeryEscape
+lake env python3 swarm/straightening/replay.py
+```
+
+The Mathlib cache supplies the imports for the external files. Use `--source-dir DIR` to read the three original MRMT files from disk and `--keep NEW_DIRECTORY` to retain the assembled proofs and compiled objects. The verifier checks SHA-256 digests of each dependency and of the pinned Mathlib import list. It imports the full list except `Mathlib.Topology.Order.PartialSups`, because Ray already declares `ContinuousOn.partialSups`. Both projects use Lean 4.35.0.
+
+[Retain.lean.in](Retain.lean.in) supplies a new theorem statement and the concluding proof. Its input slot is filled at replay with the indicated lines of the pinned MRMT3 proof. The resulting `Retain.lean` is re-elaborated from source. It records the zero set of the invariant Beltrami coefficient, its invariance equation, the translated principal integral and the exterior escape inequality. [Connect.lean](Connect.lean) applies the global holomorphic motion and solution equation from the MRMT files to these witnesses. It also applies [the escape proof](../../MandelbrotArea/PrincipalSurgeryEscape.lean) to recover the entire bounded-orbit image. The replay ends with Lean kernel checks of the three source modules and both adapter modules.
+
+The conclusions `Gluing.realize` and `Gluing.on_family` are in the namespace `MandelbrotArea.Periods.Parapuzzle`. The former constructs a principal chart for each quadratic-like restriction. The latter chooses charts on a disk of such restrictions, characterizes the connectedness parameters and excludes a constant connected disk. Its assertion about inverse images of null sets still requires `Interpolates`. The verifier is a separate integration test outside the main library build. It neither submits a study nor requests a swarm check.

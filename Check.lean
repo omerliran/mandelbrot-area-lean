@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PrincipalSurgeryEscape
 import MandelbrotArea.LittleBoundaryLift
 import MandelbrotArea.LittleBoundaryGrowth
 import MandelbrotArea.LittleBoundaryTest
@@ -2534,6 +2535,14 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Gluing.boundedSet_eq
+#check Periods.Parapuzzle.Gluing.forward
+#check Periods.Parapuzzle.Gluing.no_escape
+#check Periods.Parapuzzle.Gluing.image_eq
+#check Periods.Parapuzzle.Gluing.Principal.critical
+#check Periods.Parapuzzle.Gluing.Principal.chart
+#check Periods.Parapuzzle.Gluing.Principal.straight
+#check Periods.Parapuzzle.Gluing.supported_integrable
 #check Periods.Parapuzzle.Rim.band_preconnected
 #check Periods.Parapuzzle.Rim.ann_square
 #check Periods.Parapuzzle.Rim.band_sub
@@ -10850,6 +10859,14 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Gluing.boundedSet_eq
+#print axioms Periods.Parapuzzle.Gluing.forward
+#print axioms Periods.Parapuzzle.Gluing.no_escape
+#print axioms Periods.Parapuzzle.Gluing.image_eq
+#print axioms Periods.Parapuzzle.Gluing.Principal.critical
+#print axioms Periods.Parapuzzle.Gluing.Principal.chart
+#print axioms Periods.Parapuzzle.Gluing.Principal.straight
+#print axioms Periods.Parapuzzle.Gluing.supported_integrable
 #print axioms Periods.Parapuzzle.Rim.band_preconnected
 #print axioms Periods.Parapuzzle.Rim.ann_square
 #print axioms Periods.Parapuzzle.Rim.band_sub

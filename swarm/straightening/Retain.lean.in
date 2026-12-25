@@ -1,0 +1,57 @@
+import Orbit3
+
+open Set Filter MeasureTheory Metric Function Complex
+open scoped Topology ENNReal Real Classical
+open MandelbrotArea.Periods.Quasiconformal
+open MandelbrotArea.Periods.Quasiconformal.Beltrami
+open MandelbrotArea.Periods.Quasiconformal.Cauchy
+open MandelbrotArea.Periods.Quasiconformal.DouadyHubbard
+open MandelbrotArea.Periods.Quasiconformal.BeurlingLp
+open MandelbrotArea.Periods.Quasiconformal.LusinMorrey
+open MandelbrotArea.Periods.Quasiconformal.SmoothBeltrami
+open MandelbrotArea.Periods.Quasiconformal.BeltramiHomeo
+open MandelbrotArea.Periods.Quasiconformal.SmoothAnnulusDiffeo
+
+namespace MandelbrotArea.Periods.Quasiconformal.Straightening
+noncomputable section
+
+/-- Retain the principal source, invariance and escape data of the
+gluing. The initial proof is provided by the pinned ScienceJournal
+fileset. The extra conclusions below are checked in the same context. -/
+theorem retained {f : ℂ → ℂ} {U V : Set ℂ} (ql : QuadraticLike f U V) :
+    ∃ (w : ℂ) (h : ℂ ≃ₜ ℂ) (D : Set ℂ) (B : BeltramiL2) (R : ℝ) (b : ℂ) (Φ : ℂ ≃ₜ ℂ),
+      IsOpen D ∧ filled f U ⊆ D ∧ D ⊆ U ∧ h 0 = 0 ∧
+      DifferentiableOn ℂ h (interior (filled f U)) ∧
+      (∀ z ∈ D, h (f z) = quad w (h z)) ∧
+      0 < R ∧ (∀ z ∉ closedBall (0:ℂ) R, B.μ z = 0) ∧
+      (∀ z ∈ filled f U, B.μ z = 0) ∧
+      (∀ z ∈ D, B.μ (f z) * starRingEnd ℂ (deriv f z) = B.μ z * deriv f z) ∧
+      (∀ z, h z = z + cauchyTransform (B.solution : ℂ → ℂ) z + b) ∧
+      ∀ z ∉ D, ∃ y ∉ D, h y = quad w (h z) ∧ ‖Φ z‖ + 1 ≤ ‖Φ y‖ := by
+  -- INSERT THE VERIFIED GLUING CONSTRUCTION
+  have zero_on_K (z : ℂ) (v : z ∈ filled f U) : B.μ z = 0 := by
+    have l : z ∈ filled f U' := by rwa [hfilled_eq]
+    have m : z ∈ U' := l 0
+    change μ_total z = 0
+    simp only [μ_total,m,ite_true]
+    exact dhPullback_zero_on_filled l
+  refine ⟨c',φ_hyb,U',B,R+1,-h_homeo 0,Φ.toHomeomorph,hU'_open,
+    hfilled_eq ▸ (fun x hx => hx 0),hU'_sub_U,hφ_hyb_0,hφ_conf,hφ_conj,
+    by positivity,hμ_supp,zero_on_K,hf_inv_total,?_,?_⟩
+  · intro z
+    change h_homeo z - h_homeo 0 = _
+    rw [sub_eq_add_neg,hh_eq z]
+  intro z t
+  refine ⟨G z,hG_maps_out z t,?_,?_⟩
+  · have e := hP_quad (h_homeo z)
+    have r : P (h_homeo z) = h_homeo (G z) := by
+      simp only [P,h_homeo.symm_apply_apply,F,t,ite_false]
+    rw [r] at e
+    simpa only [φ_hyb,Homeomorph.trans_apply,Homeomorph.subRight_apply,quad,c'] using e
+  change ‖Φ z‖ + 1 ≤ ‖Φ.toHomeomorph (Φ.toHomeomorph.symm ((Φ z)^2))‖
+  rw [Φ.toHomeomorph.apply_symm_apply,norm_pow]
+  nlinarith [hΦ_ge2_out z t]
+
+end
+end MandelbrotArea.Periods.Quasiconformal.Straightening
+#print axioms MandelbrotArea.Periods.Quasiconformal.Straightening.retained
