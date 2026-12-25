@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.NormalFamilyControl
+import MandelbrotArea.NormalFamilyInject
+import MandelbrotArea.NormalFamilyLimit
+import MandelbrotArea.NormalFamilyAsymptotic
+import MandelbrotArea.NormalFamilyOutside
+import MandelbrotArea.NormalFamilyGlue
+import MandelbrotArea.NormalFamilyBoundary
 import MandelbrotArea.PlaneCoefficientMotion
 import MandelbrotArea.PlaneCoefficientDerivative
 import MandelbrotArea.PlaneCoefficientSide
@@ -2642,6 +2649,30 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Temperate.Control.size
+#check Periods.Parapuzzle.Temperate.Control.inverse
+#check Periods.Parapuzzle.Temperate.Control.continuous
+#check Periods.Parapuzzle.Temperate.Control.proper
+#check Periods.Parapuzzle.Temperate.control_limit
+#check Periods.Parapuzzle.Temperate.evaluation
+#check Periods.Parapuzzle.Temperate.Family.ends
+#check Periods.Parapuzzle.Temperate.Family.surj
+#check Periods.Parapuzzle.Temperate.Family.inj
+#check Periods.Parapuzzle.Temperate.Family.homeo
+#check Periods.Parapuzzle.Temperate.Family.limit
+#check Periods.Parapuzzle.Temperate.exterior
+#check Periods.Parapuzzle.Temperate.normalize
+#check Periods.Parapuzzle.Temperate.conjugate
+#check Periods.Parapuzzle.Temperate.relative_limit
+#check Periods.Parapuzzle.Temperate.relative_outside
+#check Periods.Parapuzzle.Temperate.relative_change
+#check Periods.Parapuzzle.Temperate.move
+#check Periods.Parapuzzle.Temperate.fixed_source
+#check Periods.Parapuzzle.Temperate.pass
+#check Periods.Parapuzzle.Temperate.Cluster.boundary
+#check Periods.Parapuzzle.Temperate.Cluster.inside
+#check Periods.Parapuzzle.Temperate.Cluster.continuous
+#check Periods.Parapuzzle.Temperate.Cluster.off
 #check Periods.Parapuzzle.Variation.Disk.join
 #check Periods.Parapuzzle.Variation.Disk.bound
 #check Periods.Parapuzzle.Variation.Disk.analytic
@@ -11259,6 +11290,30 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Temperate.Control.size
+#print axioms Periods.Parapuzzle.Temperate.Control.inverse
+#print axioms Periods.Parapuzzle.Temperate.Control.continuous
+#print axioms Periods.Parapuzzle.Temperate.Control.proper
+#print axioms Periods.Parapuzzle.Temperate.control_limit
+#print axioms Periods.Parapuzzle.Temperate.evaluation
+#print axioms Periods.Parapuzzle.Temperate.Family.ends
+#print axioms Periods.Parapuzzle.Temperate.Family.surj
+#print axioms Periods.Parapuzzle.Temperate.Family.inj
+#print axioms Periods.Parapuzzle.Temperate.Family.homeo
+#print axioms Periods.Parapuzzle.Temperate.Family.limit
+#print axioms Periods.Parapuzzle.Temperate.exterior
+#print axioms Periods.Parapuzzle.Temperate.normalize
+#print axioms Periods.Parapuzzle.Temperate.conjugate
+#print axioms Periods.Parapuzzle.Temperate.relative_limit
+#print axioms Periods.Parapuzzle.Temperate.relative_outside
+#print axioms Periods.Parapuzzle.Temperate.relative_change
+#print axioms Periods.Parapuzzle.Temperate.move
+#print axioms Periods.Parapuzzle.Temperate.fixed_source
+#print axioms Periods.Parapuzzle.Temperate.pass
+#print axioms Periods.Parapuzzle.Temperate.Cluster.boundary
+#print axioms Periods.Parapuzzle.Temperate.Cluster.inside
+#print axioms Periods.Parapuzzle.Temperate.Cluster.continuous
+#print axioms Periods.Parapuzzle.Temperate.Cluster.off
 #print axioms Periods.Parapuzzle.Variation.Disk.join
 #print axioms Periods.Parapuzzle.Variation.Disk.bound
 #print axioms Periods.Parapuzzle.Variation.Disk.analytic

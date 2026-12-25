@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,992 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,275 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 38,022 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,282 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1585,6 +1585,13 @@ These 37,992 theorem names come from the Lean environment used by [Audit.lean](A
 * [NeutralScales](MandelbrotArea/NeutralScales.lean) **`MandelbrotArea.Periods.NeutralCycle.`** `Orbit.distance` `Orbit.inside` `Orbit.nonzero` `Orbit.norm` `Orbit.periodic` `Orbit.pos` `Orbit.scales` `Orbit.unit` `Scales.closes` `Scales.positive` `Scales.propagate` `Scales.separates` `Scales.small` `Scales.step` `avoids` `bounded`
 * [NoLanding](MandelbrotArea/NoLanding.lean) **`MandelbrotArea.Periods.ReturnJet.`** `Phase.no_hit` `Pull.no_hit`
 * [NonrecurrentNull](MandelbrotArea/NonrecurrentNull.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.`** `Nonrecurrent.expanding` `Nonrecurrent.mem_exceptional` `Nonrecurrent.post_compact` `Nonrecurrent.post_forward` `Nonrecurrent.post_norm_lower` `Nonrecurrent.uniform_step` `ae_recurrent_of_julia` `nonrecurrent_null` `shield_null`
+* [NormalFamilyAsymptotic](MandelbrotArea/NormalFamilyAsymptotic.lean) **`MandelbrotArea.Periods.Parapuzzle.Temperate.`** `conjugate` `normalize` `relative_limit`
+* [NormalFamilyBoundary](MandelbrotArea/NormalFamilyBoundary.lean) **`MandelbrotArea.Periods.Parapuzzle.Temperate.Cluster.`** `boundary` `continuous` `inside` `off`
+* [NormalFamilyControl](MandelbrotArea/NormalFamilyControl.lean) **`MandelbrotArea.Periods.Parapuzzle.Temperate.`** `Control.continuous` `Control.displacement` `Control.inverse` `Control.near` `Control.proper` `Control.size` `Control.variation` `control_limit` `evaluation`
+* [NormalFamilyGlue](MandelbrotArea/NormalFamilyGlue.lean) **`MandelbrotArea.Periods.Parapuzzle.Temperate.`** `fixed_source` `move` `pass`
+* [NormalFamilyInject](MandelbrotArea/NormalFamilyInject.lean) **`MandelbrotArea.Periods.Parapuzzle.Temperate.Family.`** `control` `disk` `ends` `homeo` `inj` `large` `surj`
+* [NormalFamilyLimit](MandelbrotArea/NormalFamilyLimit.lean) **`MandelbrotArea.Periods.Parapuzzle.Temperate.`** `Family.limit` `exterior`
+* [NormalFamilyOutside](MandelbrotArea/NormalFamilyOutside.lean) **`MandelbrotArea.Periods.Parapuzzle.Temperate.`** `relative_change` `relative_outside`
 * [NormalizedZeros](MandelbrotArea/NormalizedZeros.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.`** `Basis.ana` `Basis.apart` `Basis.chart` `Basis.finite` `Basis.fixed` `Basis.frame` `Basis.free` `Basis.one` `Basis.origin` `Basis.same` `Basis.sub` `Basis.unit` `Basis.zero` `coord.eq_1`
 * [NormalizerLoss](MandelbrotArea/NormalizerLoss.lean) **`MandelbrotArea.PureZeta.`** `first_slow` `gap_one` `naive_bound` `narrow` `slack`
 
