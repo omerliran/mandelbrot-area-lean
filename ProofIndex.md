@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 38,047 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,295 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 38,095 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,310 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -669,6 +669,17 @@ These 38,047 theorem names come from the Lean environment used by [Audit.lean](A
 * [ExceptionalIntegral](MandelbrotArea/ExceptionalIntegral.lean) **`MandelbrotArea.AnalyticSum.`** `combined_value` `exceptional_area` `grid_limit` `null_iff`
 * [ExceptionalPhases](MandelbrotArea/ExceptionalPhases.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.Folds.`** `Small.restrict` `amortize` `recover` `smaller`
 * [ExceptionalReduction](MandelbrotArea/ExceptionalReduction.lean) **`MandelbrotArea.Periods.`** `boundary_eq_coreBoundary` `exceptional_ae_core` `exceptional_eq_core` `exceptional_null_split` `shielded_null`
+* [ExitMotionCollision](MandelbrotArea/ExitMotionCollision.lean) **`MandelbrotArea.Periods.Parapuzzle.LiftDisk.Track.`** `same` `unique_lift`
+* [ExitMotionConjugacy](MandelbrotArea/ExitMotionConjugacy.lean) **`MandelbrotArea.Periods.Parapuzzle.LiftDisk.Family.`** `conjugacy`
+* [ExitMotionCore](MandelbrotArea/ExitMotionCore.lean) **`MandelbrotArea.Periods.Parapuzzle.LiftDisk.`** `Cell.connected` `Cell.core` `Cell.frame` `Cell.model` `Cell.ql` `inward` `small`
+* [ExitMotionDense](MandelbrotArea/ExitMotionDense.lean) **`MandelbrotArea.Periods.Parapuzzle.LiftDisk.Supported.`** `continuous` `extension`
+* [ExitMotionEscape](MandelbrotArea/ExitMotionEscape.lean) **`MandelbrotArea.Periods.Parapuzzle.LiftDisk.`** `Family.motion` `Track.next` `Track.out`
+* [ExitMotionHomeo](MandelbrotArea/ExitMotionHomeo.lean) **`MandelbrotArea.Periods.Parapuzzle.LiftDisk.`** `Supported.extend` `fit`
+* [ExitMotionLift](MandelbrotArea/ExitMotionLift.lean) **`MandelbrotArea.Periods.Parapuzzle.LiftDisk.`** `Family.exists_track` `Track.lift` `Track.pair`
+* [ExitMotionPlane](MandelbrotArea/ExitMotionPlane.lean) **`MandelbrotArea.Periods.Parapuzzle.LiftDisk.`** `onto`
+* [ExitMotionPreimages](MandelbrotArea/ExitMotionPreimages.lean) **`MandelbrotArea.Periods.Parapuzzle.LiftDisk.`** `Cell.inside` `Family.bound` `Family.cell` `Family.exterior` `Family.fixed` `Family.origin` `Family.panel`
+* [ExitMotionTrack](MandelbrotArea/ExitMotionTrack.lean) **`MandelbrotArea.Periods.Parapuzzle.LiftDisk.Track.`** `analytic` `brecOn` `escapes` `radius` `regular`
+* [ExitMotionWindow](MandelbrotArea/ExitMotionWindow.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `LiftDisk.Supported.agree` `LiftDisk.Supported.dense` `LiftDisk.Supported.far` `LiftDisk.Supported.local_eq` `LiftDisk.Supported.motion` `LiftDisk.Supported.window` `motionExt.eq_1`
 * [Expansion](MandelbrotArea/Expansion.lean) **`MandelbrotArea.Periods.`** `ae_no_expansion_of_nonvanishing` `cancellation` `derivative_ratio` `dyn.eq_1` `dyn_succ` `expanding_data` `param_succ` `slow_dynamical`
 * [ExpansionBlock](MandelbrotArea/ExpansionBlock.lean) **`MandelbrotArea.Periods.Renorm.Window.`** `Visit.U_large` `Visit.V_large` `Visit.expansion` `Visit.progress` `Visit.transversality` `factor.eq_1`
 * [ExpansionBlocks](MandelbrotArea/ExpansionBlocks.lean) **`MandelbrotArea.Periods.Renorm.Expansion.`** `Active.block` `Active.exp` `Block.exp` `Stays.first` `Stays.lower` `Stays.rest` `finite_exp`
@@ -1211,6 +1222,10 @@ These 38,047 theorem names come from the Lean environment used by [Audit.lean](A
 * [HornQuotient](MandelbrotArea/HornQuotient.lean) **`MandelbrotArea.PolynomialGrid.`** `H.eq_1` `H_one` `Regular.absolute` `Regular.convergence` `Regular.horn` `Regular.nonzero` `corner.eq_1` `corner_eq` `increment.eq_1` `isHorn` `polydisk` `term.eq_1` `translate_eval`
 * [HullPeak](MandelbrotArea/HullPeak.lean) **`MandelbrotArea.Periods.Renorm.Envelope.`** `patch` `pole`
 * [HullTests](MandelbrotArea/HullTests.lean) **`MandelbrotArea.Periods.Renorm.Envelope.`** `Separated.larger` `Tested.compact` `Tested.sub` `Tested.test` `Tested.thick` `uniform` `witness`
+* [HybridDiskBlend](MandelbrotArea/HybridDiskBlend.lean) **`MandelbrotArea.Periods.Parapuzzle.HybridDisk.`** `blend.eq_1` `data` `varies`
+* [HybridDiskCompare](MandelbrotArea/HybridDiskCompare.lean) **`MandelbrotArea.Periods.Parapuzzle.HybridDisk.`** `compare` `propagate`
+* [HybridDiskOutside](MandelbrotArea/HybridDiskOutside.lean) **`MandelbrotArea.Periods.Parapuzzle.HybridDisk.`** `matching`
+* [HybridDiskSlice](MandelbrotArea/HybridDiskSlice.lean) **`MandelbrotArea.Periods.Parapuzzle.HybridDisk.`** `axes` `restrict`
 * [HybridUniqueBound](MandelbrotArea/HybridUniqueBound.lean) **`MandelbrotArea.Periods.Parapuzzle.Rim.Bridge.Match.`** `back` `bounded` `carries` `conformal` `left` `near` `relative` `right` `triples`
 * [HybridUniqueDisk](MandelbrotArea/HybridUniqueDisk.lean) **`MandelbrotArea.Periods.Parapuzzle.Rim.Bridge.`** `inner_ball` `omitted`
 * [HybridUniqueEnergy](MandelbrotArea/HybridUniqueEnergy.lean) **`MandelbrotArea.Periods.Parapuzzle.Rim.Bridge.Match.`** `close` `square`

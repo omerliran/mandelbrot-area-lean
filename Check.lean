@@ -12,6 +12,21 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.HybridDiskCompare
+import MandelbrotArea.HybridDiskOutside
+import MandelbrotArea.HybridDiskSlice
+import MandelbrotArea.HybridDiskBlend
+import MandelbrotArea.ExitMotionCore
+import MandelbrotArea.ExitMotionPreimages
+import MandelbrotArea.ExitMotionTrack
+import MandelbrotArea.ExitMotionLift
+import MandelbrotArea.ExitMotionCollision
+import MandelbrotArea.ExitMotionEscape
+import MandelbrotArea.ExitMotionWindow
+import MandelbrotArea.ExitMotionPlane
+import MandelbrotArea.ExitMotionDense
+import MandelbrotArea.ExitMotionHomeo
+import MandelbrotArea.ExitMotionConjugacy
 import MandelbrotArea.AttractingLabelPath
 import MandelbrotArea.AttractingLabelTrap
 import MandelbrotArea.AttractingLabelCycle
@@ -2662,6 +2677,39 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.HybridDisk.compare
+#check Periods.Parapuzzle.HybridDisk.propagate
+#check Periods.Parapuzzle.HybridDisk.matching
+#check Periods.Parapuzzle.HybridDisk.restrict
+#check Periods.Parapuzzle.HybridDisk.axes
+#check Periods.Parapuzzle.HybridDisk.varies
+#check Periods.Parapuzzle.HybridDisk.data
+#check Periods.Parapuzzle.LiftDisk.small
+#check Periods.Parapuzzle.LiftDisk.inward
+#check Periods.Parapuzzle.LiftDisk.Cell.core
+#check Periods.Parapuzzle.LiftDisk.Cell.inside
+#check Periods.Parapuzzle.LiftDisk.Family.origin
+#check Periods.Parapuzzle.LiftDisk.Track.analytic
+#check Periods.Parapuzzle.LiftDisk.Track.escapes
+#check Periods.Parapuzzle.LiftDisk.Track.regular
+#check Periods.Parapuzzle.LiftDisk.Track.radius
+#check Periods.Parapuzzle.LiftDisk.Track.pair
+#check Periods.Parapuzzle.LiftDisk.Track.lift
+#check Periods.Parapuzzle.LiftDisk.Family.exists_track
+#check Periods.Parapuzzle.LiftDisk.Track.unique_lift
+#check Periods.Parapuzzle.LiftDisk.Track.same
+#check Periods.Parapuzzle.LiftDisk.Track.out
+#check Periods.Parapuzzle.LiftDisk.Track.next
+#check Periods.Parapuzzle.LiftDisk.Family.motion
+#check Periods.Parapuzzle.LiftDisk.Supported.window
+#check Periods.Parapuzzle.LiftDisk.Supported.local_eq
+#check Periods.Parapuzzle.LiftDisk.Supported.agree
+#check Periods.Parapuzzle.LiftDisk.onto
+#check Periods.Parapuzzle.LiftDisk.Supported.extension
+#check Periods.Parapuzzle.LiftDisk.Supported.continuous
+#check Periods.Parapuzzle.LiftDisk.Supported.extend
+#check Periods.Parapuzzle.LiftDisk.fit
+#check Periods.Parapuzzle.LiftDisk.Family.conjugacy
 #check Periods.Parapuzzle.Sink.Path.identify
 #check Periods.Parapuzzle.Sink.Path.component
 #check Periods.Parapuzzle.Sink.stay
@@ -11327,6 +11375,39 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.HybridDisk.compare
+#print axioms Periods.Parapuzzle.HybridDisk.propagate
+#print axioms Periods.Parapuzzle.HybridDisk.matching
+#print axioms Periods.Parapuzzle.HybridDisk.restrict
+#print axioms Periods.Parapuzzle.HybridDisk.axes
+#print axioms Periods.Parapuzzle.HybridDisk.varies
+#print axioms Periods.Parapuzzle.HybridDisk.data
+#print axioms Periods.Parapuzzle.LiftDisk.small
+#print axioms Periods.Parapuzzle.LiftDisk.inward
+#print axioms Periods.Parapuzzle.LiftDisk.Cell.core
+#print axioms Periods.Parapuzzle.LiftDisk.Cell.inside
+#print axioms Periods.Parapuzzle.LiftDisk.Family.origin
+#print axioms Periods.Parapuzzle.LiftDisk.Track.analytic
+#print axioms Periods.Parapuzzle.LiftDisk.Track.escapes
+#print axioms Periods.Parapuzzle.LiftDisk.Track.regular
+#print axioms Periods.Parapuzzle.LiftDisk.Track.radius
+#print axioms Periods.Parapuzzle.LiftDisk.Track.pair
+#print axioms Periods.Parapuzzle.LiftDisk.Track.lift
+#print axioms Periods.Parapuzzle.LiftDisk.Family.exists_track
+#print axioms Periods.Parapuzzle.LiftDisk.Track.unique_lift
+#print axioms Periods.Parapuzzle.LiftDisk.Track.same
+#print axioms Periods.Parapuzzle.LiftDisk.Track.out
+#print axioms Periods.Parapuzzle.LiftDisk.Track.next
+#print axioms Periods.Parapuzzle.LiftDisk.Family.motion
+#print axioms Periods.Parapuzzle.LiftDisk.Supported.window
+#print axioms Periods.Parapuzzle.LiftDisk.Supported.local_eq
+#print axioms Periods.Parapuzzle.LiftDisk.Supported.agree
+#print axioms Periods.Parapuzzle.LiftDisk.onto
+#print axioms Periods.Parapuzzle.LiftDisk.Supported.extension
+#print axioms Periods.Parapuzzle.LiftDisk.Supported.continuous
+#print axioms Periods.Parapuzzle.LiftDisk.Supported.extend
+#print axioms Periods.Parapuzzle.LiftDisk.fit
+#print axioms Periods.Parapuzzle.LiftDisk.Family.conjugacy
 #print axioms Periods.Parapuzzle.Sink.Path.identify
 #print axioms Periods.Parapuzzle.Sink.Path.component
 #print axioms Periods.Parapuzzle.Sink.stay

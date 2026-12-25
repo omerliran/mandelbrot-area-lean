@@ -73,6 +73,7 @@ def render(folder):
     units["Rigid"] = (HERE / "Rigid.lean").read_text(encoding="utf-8")
     units["Compact"] = (HERE / "Compact.lean").read_text(encoding="utf-8")
     units["Attracting"] = (HERE / "Attracting.lean").read_text(encoding="utf-8")
+    units["Straighten"] = (HERE / "Straighten.lean").read_text(encoding="utf-8")
     return units
 
 

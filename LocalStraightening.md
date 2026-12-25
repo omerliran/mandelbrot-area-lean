@@ -1,6 +1,6 @@
-# What would prove the local straightening statement?
+# Local straightening and inverse images of null sets
 
-There is an end-to-end mathematical route for the fixed-target local null-pullback question, conditional only on classical literature results. It requires substantial missing Lean infrastructure. The argument below is an informal proof proposal for independent review. It does not give uniform bounds over infinitely many returns and does not evaluate the area.
+The [fixed-target theorem](#the-fixed-target-theorem) is proved in Lean. The [joint replay](swarm/straightening/README.md) checks the full argument with the pinned MRMT sources. It yields the original parameter radius. The earlier sections record the proof plan, its changes, and the hypotheses in force at each stage. The proof does not provide estimates uniform over infinitely many returns or an evaluation of the area.
 
 ## The exact statement and the mismatch
 
@@ -617,3 +617,23 @@ Retain the entire [holomorphic disk joining the base and cluster labels](swarm/s
 Pull back the attracting orbit using the principal chart. The return is analytic in the two parameters and the orbit point. The multiplier has norm less than one, so the derivative of the fixed point equation is nonzero even at a center. Continue the orbit by the [implicit function theorem](MandelbrotArea/AttractingLabelPersist.lean). A finite trapping neighborhood keeps the orbit in the interior of the filled set, where the original hybrid charts preserve its multiplier. The inverse multiplier coordinate of the fixed component now [recovers the straightening label analytically](MandelbrotArea/AttractingLabelSelect.lean). This calculation never differentiates a limiting chart.
 
 [Gluing.axes_regular](swarm/straightening/Attracting.lean) isolates the remaining case in the actual marked family. For a nonattracting interior label all cycles repel, since neutral parameters are on the boundary. The filled set at the base has empty interior, and nearby labels stay in $M$. It remains to prove holomorphy in the two coordinate directions in this case. The argument concerns local straightening. Infinite renormalization and evaluation of the area remain separate questions.
+
+## Constructing a motion when the filled set has empty interior
+
+The critical point stays in the filled set at every parameter. Write $S_t$ for the moving gluing disk and $\Phi_t$ for the exterior coordinate mapping it to the disk of radius two. The global map $F_t$ agrees with the return $P_t$ on $S_t$. Its exterior expression is $\Phi_t^{-1}((\Phi_t z)^2)$. The principal chart conjugates it to a quadratic.
+
+[The first exit has a uniform description](MandelbrotArea/ExitMotionCore.lean). If $\lvert\Phi_t y\rvert\ge4$, both square roots of $\Phi_t y$ give distinct exterior preimages. The quadratic has no third preimage. Thus $P_t(S_t)$ lies inside the disk of radius four in that coordinate. Conversely a noncritical value in that disk has two distinct global preimages in $S_t$. [They exhaust the relative fiber](MandelbrotArea/ExitMotionPreimages.lean) by the degree-two hypothesis.
+
+Start with the exterior paths $t\mapsto\Phi_t^{-1}(\Phi_0 z)$. Continue both inverse branches of each eligible path over the parameter disk. The first parent stays within radius four and later parents are within radius two. No parent is a critical value because it escapes. [Every escaping point occurs](MandelbrotArea/ExitMotionLift.lean), and [any two paths that meet coincide](MandelbrotArea/ExitMotionCollision.lean). Compare their parents and then use uniqueness on the two distinct analytic sheets.
+
+The escaping set at the base is dense. Restrict the motion to large disks whose exteriors are fixed and apply the bounded lambda lemma. [The extensions agree](MandelbrotArea/ExitMotionDense.lean) since near each point the filter defining the limit is independent of the chosen large disk. The maps are onto by the index on a large circle, and proper because of the fixed exterior. This gives [a holomorphic motion by homeomorphisms](MandelbrotArea/ExitMotionConjugacy.lean) $X_t$ of the entire plane. The return equation extends from escaping points by continuity.
+
+## The fixed-target theorem
+
+Let $H_t$ be the principal chart for $P_t$ and $K_0$ the original filled set. Set $G_t=H_t\circ X_t$. The map $G_t\circ H_0^{-1}$ conjugates the two quadratics and is conformal near infinity. Conformality [propagates backwards](MandelbrotArea/HybridDiskCompare.lean) throughout the escaping basin. The critical point cannot obstruct that propagation. Therefore the Beltrami coefficients of $G_t$ and $H_0$ agree almost everywhere off $K_0$.
+
+On $K_0$ the coefficient of $G_t$ is that of $X_t$, since $X_t(K_0)=K_t$, the chart $H_t$ is conformal almost everywhere on $K_t$, and the motion pulls null sets back to null sets. This makes no assumption on the measure of $K_0$. The [piecewise coefficient](MandelbrotArea/HybridDiskBlend.lean) depends holomorphically on $t$ for almost every base point. On a half-radius parameter disk its essential bound is at most $\max(k,1/2)<1$, with $k$ the base chart bound. Normalized uniqueness identifies its principal solution with $G_t$. The Ahlfors–Bers theorem now proves analyticity of the actual label $G_t(P_0(0))$.
+
+[The integrated Lean proof](swarm/straightening/Straighten.lean) applies this to every complex line and then uses the attracting, boundary and fiber arguments. It proves the previously missing `Corridor.Regularity`. Consequently `Gluing.null_pullback` gives a principal chart at every parameter in the input disk and inverse-null transfer on its connectedness locus. The last theorem, `Gluing.fixed_target`, uses the [exact fixed-target statement](https://sciencejournal.ai/swarm/goal/goal:14efe3a8cbce1c0a551c3baddddb7e2b7f505a39aa39654530f18c3e2a13ada9/work). The original radius works. See the [replay instructions](swarm/straightening/README.md) for the pinned external sources.
+
+The theorem concerns one specified return family. Constants may depend on the family. It does not give a uniform distortion estimate over infinitely many returns, a null set of all infinitely renormalizable parameters, or a finite evaluation of the area.
