@@ -12,6 +12,9 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.InfiniteCoverageDisks
+import MandelbrotArea.InfiniteCoverageContact
+import MandelbrotArea.InfiniteCoverageGroups
 import MandelbrotArea.HybridDiskCompare
 import MandelbrotArea.HybridDiskOutside
 import MandelbrotArea.HybridDiskSlice
@@ -2677,6 +2680,26 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.excludes
+#check Periods.Renorm.Coverage.distinct
+#check Periods.Renorm.Coverage.positive
+#check Periods.Renorm.Coverage.radius_sq
+#check Periods.Renorm.Coverage.inscribed
+#check Periods.Renorm.Coverage.conformal
+#check Periods.Renorm.Coverage.move_to_center
+#check Periods.Renorm.Coverage.of_infinite
+#check Periods.Renorm.Coverage.uniform
+#check Periods.Renorm.Coverage.disks
+#check Periods.Renorm.Coverage.same_contact
+#check Periods.Renorm.Coverage.grouping
+#check Periods.Renorm.Coverage.Grouping.residue
+#check Periods.Renorm.Coverage.Grouping.common
+#check Periods.Renorm.Coverage.mem_piece
+#check Periods.Renorm.Coverage.Grouping.family
+#check Periods.Renorm.Coverage.Grouping.connected
+#check Periods.Renorm.Coverage.Grouping.cycle
+#check Periods.Renorm.Coverage.many_pieces
+#check Periods.Renorm.Coverage.unbounded_cycles
 #check Periods.Parapuzzle.HybridDisk.compare
 #check Periods.Parapuzzle.HybridDisk.propagate
 #check Periods.Parapuzzle.HybridDisk.matching
@@ -11375,6 +11398,26 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.excludes
+#print axioms Periods.Renorm.Coverage.distinct
+#print axioms Periods.Renorm.Coverage.positive
+#print axioms Periods.Renorm.Coverage.radius_sq
+#print axioms Periods.Renorm.Coverage.inscribed
+#print axioms Periods.Renorm.Coverage.conformal
+#print axioms Periods.Renorm.Coverage.move_to_center
+#print axioms Periods.Renorm.Coverage.of_infinite
+#print axioms Periods.Renorm.Coverage.uniform
+#print axioms Periods.Renorm.Coverage.disks
+#print axioms Periods.Renorm.Coverage.same_contact
+#print axioms Periods.Renorm.Coverage.grouping
+#print axioms Periods.Renorm.Coverage.Grouping.residue
+#print axioms Periods.Renorm.Coverage.Grouping.common
+#print axioms Periods.Renorm.Coverage.mem_piece
+#print axioms Periods.Renorm.Coverage.Grouping.family
+#print axioms Periods.Renorm.Coverage.Grouping.connected
+#print axioms Periods.Renorm.Coverage.Grouping.cycle
+#print axioms Periods.Renorm.Coverage.many_pieces
+#print axioms Periods.Renorm.Coverage.unbounded_cycles
 #print axioms Periods.Parapuzzle.HybridDisk.compare
 #print axioms Periods.Parapuzzle.HybridDisk.propagate
 #print axioms Periods.Parapuzzle.HybridDisk.matching

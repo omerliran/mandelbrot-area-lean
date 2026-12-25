@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 38,095 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,310 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 38,128 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,313 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1247,6 +1247,9 @@ These 38,095 theorem names come from the Lean environment used by [Audit.lean](A
 * [ImaginarySize](MandelbrotArea/ImaginarySize.lean) **`MandelbrotArea.Periods.Renorm.Imaginary.`** `Landing.V_pair` `Landing.branch` `Landing.pair` `Landing.zoom` `pair_norm` `path_norm`
 * [IndependentBlock](MandelbrotArea/IndependentBlock.lean) **`MandelbrotArea.PureZeta.`** `amp.eq_1` `amplify` `block_value` `fee.eq_1` `fee_pos` `ratio_pos`
 * [IndependentSelector](MandelbrotArea/IndependentSelector.lean) **`MandelbrotArea.PureZeta.`** `high_pos` `low_pos` `mode.eq_1` `mode_pos` `run.eq_1` `run_pos` `select`
+* [InfiniteCoverageContact](MandelbrotArea/InfiniteCoverageContact.lean) **`MandelbrotArea.Periods.Renorm.Coverage.`** `Grouping.common` `Grouping.divides` `Grouping.inside` `Grouping.labels` `Grouping.marked` `Grouping.pos` `Grouping.residue` `grouping` `same_contact`
+* [InfiniteCoverageDisks](MandelbrotArea/InfiniteCoverageDisks.lean) **`MandelbrotArea.Periods.Renorm.Coverage.`** `areaRadius.eq_1` `conformal` `disks` `distinct` `excludes` `inscribed` `move_to_center` `of_infinite` `positive` `radius_sq` `uniform`
+* [InfiniteCoverageGroups](MandelbrotArea/InfiniteCoverageGroups.lean) **`MandelbrotArea.Periods.Renorm.Coverage.`** `Cycle.compact` `Cycle.connected` `Cycle.critical` `Cycle.disjoint` `Cycle.next` `Cycle.pos` `Cycle.subset` `Grouping.connected` `Grouping.cycle` `Grouping.family` `many_pieces` `mem_piece` `unbounded_cycles`
 * [InfiniteReturns](MandelbrotArea/InfiniteReturns.lean) **`MandelbrotArea.Periods.Renorm.`** `HasReturn.bound` `HasReturn.mem` `HasReturn.nonzero` `InfiniteReturns.exceptional_mem` `InfiniteReturns.no_center` `InfiniteReturns.nonzero` `PrimitiveInfinite.exceptional_mem` `PrimitiveInfinite.infinite`
 * [InfiniteSatellites](MandelbrotArea/InfiniteSatellites.lean) **`MandelbrotArea.Periods.NeutralCycle.`** `Fast.exceptional` `fast_avoids` `fast_near` `fast_null` `fast_uncountable`
 * [InfiniteTransfer](MandelbrotArea/InfiniteTransfer.lean) **`MandelbrotArea.Periods.SummableOrbit.`** `forward` `invariant` `step` `zero_annulus`

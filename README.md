@@ -2,6 +2,12 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[From arbitrary returns to disjoint cycles](InfiniteCoverage.md). Lean proves the hypotheses of McMullen’s Theorem 8.5 for arbitrarily large periods, including when the original returns have overlapping translates. At the other end of the argument Lean proves pointwise coverage given attracting disks and a component shape estimate. The intermediate geometric steps remain open in Lean.
+
+[The fixed-target straightening proof](swarm/straightening/README.md#exact-sciencejournal-check) passed the local ScienceJournal judge with the original statement, full Mathlib and only standard Lean axioms. This supplies the fixed-family result needed in the finite-renormalization argument.
+
+[Areas of finite collections](ComponentPeriods.md). An informal argument using algebraic curves and a theorem of Huber and Wüstholz excludes an algebraic multiple of π for every nonempty finite sum of component areas of periods three and above. The infinite sum is a separate question.
+
 Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swarm](https://sciencejournal.ai/swarm/swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e). The four working areas are [exceptional area](Progress.md), [dynamical packing](Surgery.md), [inverse recurrence](RimReturn.md), and [radial evaluation](RadialSum.md). The [integrated distortion implication](MandelbrotArea/DistortionCoverage.lean) is proved, with the remaining [dynamical hypothesis](MandelbrotArea/DistortionSurgery.lean) explicit.
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.

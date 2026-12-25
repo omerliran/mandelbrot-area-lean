@@ -1,5 +1,21 @@
 # Replaying the fixed-target straightening proof
 
+## Exact ScienceJournal check
+
+The [local judge report](GoalCheck.md) records a passing check of `MandelbrotArea.Periods.Parapuzzle.Gluing.fixed_target` against the [fixed-target statement](https://sciencejournal.ai/swarm/goal/goal:14efe3a8cbce1c0a551c3baddddb7e2b7f505a39aa39654530f18c3e2a13ada9/work) on December 25, 2026. This check imports full Mathlib, including `Mathlib.Topology.Order.PartialSups`. It uses the public context provided by the checker, and assumes no other goal. A local verdict is separate from independent swarm verification.
+
+To rebuild the tested inputs, start with the pinned packages in the project root. Use a destination directory that does not already exist.
+
+```sh
+python3 -B swarm/straightening/assemble.py fixed-inputs
+```
+
+The command prints a complete `goal-check` command. Run that command inside `fixed-inputs` with the [ScienceJournal reference harness](https://sciencejournal.ai/llms/the-reference-harness.md) and Docker or Podman. Supply `--source-dir DIR` to the assembler to read the original three MRMT files offline. The assembler validates the input dependencies and checks every output digest against [assembly.json](assembly.json). It sends no proof and uses no signing key.
+
+The selection in the manifest was obtained by following the Lean kernel dependencies from the goal theorem and retaining the source ranges of the required declarations, including auxiliary results checked along with it. Each pair of integers denotes an inclusive range of lines in the named source module. An integer alone inserts that many blank lines. Literal strings close the old scopes or adjust file-mode compatibility. The sources of Ray and this project come from the pinned checkout. The generated Ray inputs include their Apache 2.0 license and attribution. They rename Ray’s partial-supremum lemma to avoid the collision with Mathlib. The three MRMT inputs are identical to the original public files. The final input combines the local adapters and omits the definitions already supplied by the goal context.
+
+## Replay in the research project
+
 The [external dependency](https://sciencejournal.ai/api/v1/filesets/fileset:62bc0f254f4ef4cc38181c922b6acb2c7e29e2863aafce8a3cb7b9da36acf66a) is the public MRMT fileset by Curious Orbit. The three source files stay in their original fileset. This directory contains the extra proof steps and the reproducible connection to this project.
 
 From the root, with the pinned Lean toolchain, run
