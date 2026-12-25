@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CommonDiskFamily
+import MandelbrotArea.CommonDiskLocal
+import MandelbrotArea.CommonDiskMotion
+import MandelbrotArea.CommonDiskTrack
+import MandelbrotArea.CommonDiskLabel
+import MandelbrotArea.CommonDiskChain
+import MandelbrotArea.CommonDiskEnd
 import MandelbrotArea.PerturbSquareDivide
 import MandelbrotArea.PerturbSquareRoot
 import MandelbrotArea.PerturbSquareCover
@@ -2598,6 +2605,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Corridor.Region.limit
+#check Periods.Parapuzzle.Corridor.Region.filled_eq
+#check Periods.Parapuzzle.Corridor.Region.slice
+#check Periods.Parapuzzle.Corridor.Region.panel
+#check Periods.Parapuzzle.Corridor.local_region
+#check Periods.Parapuzzle.Corridor.sandwich
+#check Periods.Parapuzzle.Corridor.enlarge
+#check Periods.Parapuzzle.Corridor.Mark.restrict
+#check Periods.Parapuzzle.Corridor.fit
+#check Periods.Parapuzzle.Corridor.track
+#check Periods.Parapuzzle.Corridor.Labels.marks
+#check Periods.Parapuzzle.Corridor.Labels.surface
+#check Periods.Parapuzzle.Corridor.Germ.same
+#check Periods.Parapuzzle.Corridor.Labels.axis
+#check Periods.Parapuzzle.Corridor.Track.chain
+#check Periods.Parapuzzle.Corridor.covered
 #check Periods.Parapuzzle.Collar.retarget
 #check Periods.Parapuzzle.Folding.divide
 #check Periods.Parapuzzle.Folding.root_at_one
@@ -11101,6 +11124,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Corridor.Region.limit
+#print axioms Periods.Parapuzzle.Corridor.Region.filled_eq
+#print axioms Periods.Parapuzzle.Corridor.Region.slice
+#print axioms Periods.Parapuzzle.Corridor.Region.panel
+#print axioms Periods.Parapuzzle.Corridor.local_region
+#print axioms Periods.Parapuzzle.Corridor.sandwich
+#print axioms Periods.Parapuzzle.Corridor.enlarge
+#print axioms Periods.Parapuzzle.Corridor.Mark.restrict
+#print axioms Periods.Parapuzzle.Corridor.fit
+#print axioms Periods.Parapuzzle.Corridor.track
+#print axioms Periods.Parapuzzle.Corridor.Labels.marks
+#print axioms Periods.Parapuzzle.Corridor.Labels.surface
+#print axioms Periods.Parapuzzle.Corridor.Germ.same
+#print axioms Periods.Parapuzzle.Corridor.Labels.axis
+#print axioms Periods.Parapuzzle.Corridor.Track.chain
+#print axioms Periods.Parapuzzle.Corridor.covered
 #print axioms Periods.Parapuzzle.Collar.retarget
 #print axioms Periods.Parapuzzle.Folding.divide
 #print axioms Periods.Parapuzzle.Folding.root_at_one

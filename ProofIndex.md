@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,807 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,231 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,837 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,238 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -269,6 +269,13 @@ These 37,807 theorem names come from the Lean environment used by [Audit.lean](A
 * [CollisionScales](MandelbrotArea/CollisionScales.lean) **`MandelbrotArea.Rigidity.Segment.`** `Touch.earlier` `scale_obstacles` `touches_above`
 * [CollisionSlope](MandelbrotArea/CollisionSlope.lean) **`MandelbrotArea.Periods.NeutralCycle.`** `Parametrizes.formula` `Parametrizes.short_deriv` `Parametrizes.starts` `dz_move` `excess` `short.eq_1` `vertical`
 * [CommonBound](MandelbrotArea/CommonBound.lean) **`MandelbrotArea.Cartan.`** `common_bound` `weight_scale`
+* [CommonDiskChain](MandelbrotArea/CommonDiskChain.lean) **`MandelbrotArea.Periods.Parapuzzle.Corridor.`** `Germ.same` `Labels.axis` `Track.chain`
+* [CommonDiskEnd](MandelbrotArea/CommonDiskEnd.lean) **`MandelbrotArea.Periods.Parapuzzle.Corridor.`** `covered`
+* [CommonDiskFamily](MandelbrotArea/CommonDiskFamily.lean) **`MandelbrotArea.Periods.Parapuzzle.Corridor.Region.`** `buffer` `compact` `domain` `fiber` `filled_eq` `inside` `joint` `limit` `margin` `panel` `slice`
+* [CommonDiskLabel](MandelbrotArea/CommonDiskLabel.lean) **`MandelbrotArea.Periods.Parapuzzle.Corridor.Labels.`** `chart` `continuous` `equations` `marks` `stable` `surface`
+* [CommonDiskLocal](MandelbrotArea/CommonDiskLocal.lean) **`MandelbrotArea.Periods.Parapuzzle.Corridor.`** `enlarge` `local_region` `sandwich`
+* [CommonDiskMotion](MandelbrotArea/CommonDiskMotion.lean) **`MandelbrotArea.Periods.Parapuzzle.Corridor.`** `Mark.exact_set` `Mark.fixed` `Mark.restrict` `Mark.value` `fit`
+* [CommonDiskTrack](MandelbrotArea/CommonDiskTrack.lean) **`MandelbrotArea.Periods.Parapuzzle.Corridor.`** `track`
 * [CompactContraction](MandelbrotArea/CompactContraction.lean) **`MandelbrotArea.Periods.Renorm.Inside.`** `attracts` `bd` `co` `compact` `contracts` `hol` `maps` `op` `pos` `self` `strict` `sub` `subsingleton`
 * [CompiledSlots](MandelbrotArea/CompiledSlots.lean) **`MandelbrotArea.`** `Circuit.Program.size_one` `Circuit.Program.slots_count` `Circuit.made_unique` `Circuit.nonnegative` `Circuit.size_from_term` `PolynomialGrid.Slots.eq_1`
 * [ComplexDivergence](MandelbrotArea/ComplexDivergence.lean) **`MandelbrotArea.Periods.Renorm.Contraction.`** `avoid_finite` `divergence` `large_response` `local_divergence`

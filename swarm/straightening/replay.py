@@ -64,6 +64,7 @@ def render(folder):
     units["Retain"] = template.replace(marker, construction)
     units["Connect"] = (HERE / "Connect.lean").read_text(encoding="utf-8")
     units["Deform"] = (HERE / "Deform.lean").read_text(encoding="utf-8")
+    units["Regular"] = (HERE / "Regular.lean").read_text(encoding="utf-8")
     return units
 
 

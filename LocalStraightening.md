@@ -496,3 +496,21 @@ The [square coordinate](MandelbrotArea/PerturbSquareRoot.lean) is constructed by
 To obtain a common target, choose the margins so that the auxiliary moving target contains $\overline U$. The old source disk $U$ contains the new critical value since $F_s(0)\in U$. It also contains the whole new buffer. [Pull back that fixed disk](MandelbrotArea/CollarGermPull.lean) through the auxiliary cover using a lifted square root. The auxiliary target drops out of the preimage formula. At the center, $F_s(K)\subset U$ and the original square relation imply $K\subset W$.
 
 The next step is to apply the theorem along the analytic interpolation and compare the marked sets on overlaps. Continuity, analytic fibers and interior analyticity of the straightening labels are still needed.
+
+## From local regularity to the fixed-target null assertion
+
+[Corridor.track](MandelbrotArea/CommonDiskTrack.lean) now supplies actual neighborhoods of the marked axis. The two compact inclusions
+$$
+ H_sK\subset W,\qquad \overline W\subset H_s X
+$$
+persist by joint continuity of the motion and of its inverse. The first inclusion keeps all of $K$ and the second rules out additional invariant sets. Hence the filled set of the new return at $(s,0)$ is exactly $H_sK$ on each neighborhood. Its principal label is the same $w$.
+
+Here is the precise missing analytic input [Corridor.Regularity](MandelbrotArea/CommonDiskLabel.lean). Take any [Region](MandelbrotArea/CommonDiskFamily.lean) in two complex parameters $p=(s,t)$. It has a fixed buffer $W$ and fixed target $T$, a jointly holomorphic return $P_p$ on a neighborhood of the closed buffer, and a quadratic-like restriction $W\cap P_p^{-1}T\to T$ with source compactly contained in $W$. At a connected member $(a,0)$, one needs principal labels $J(s,t)$ on a smaller open bidisk with three properties.
+
+1. The labels vary continuously on the bidisk.
+2. For every label in $M$, its fiber is locally cut out by holomorphic equations.
+3. On the interior of the connectedness locus of each vertical disk the label is holomorphic in $t$.
+
+There is no assumption of transversality. For a boundary point on a vertical slice the [center accumulation result](MandelbrotArea/CenterDiskAccumulation.lean) supplies the missing alternative in the degree argument. [Germ agreement](MandelbrotArea/CommonDiskChain.lean) compares independent local choices and [the two ends](MandelbrotArea/CommonDiskEnd.lean) are identified in the given coordinates.
+
+The joint proof [Gluing.regular_disk](swarm/straightening/Regular.lean) uses this regularity hypothesis and the public MRMT input to obtain principal charts on the given domains and the desired null pullback on the *whole* input disk. Its hypothesis is still open here. The earlier informal fixed-plane argument describes how to try to prove it.
