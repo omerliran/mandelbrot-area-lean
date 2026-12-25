@@ -514,3 +514,17 @@ Here is the precise missing analytic input [Corridor.Regularity](MandelbrotArea/
 There is no assumption of transversality. For a boundary point on a vertical slice the [center accumulation result](MandelbrotArea/CenterDiskAccumulation.lean) supplies the missing alternative in the degree argument. [Germ agreement](MandelbrotArea/CommonDiskChain.lean) compares independent local choices and [the two ends](MandelbrotArea/CommonDiskEnd.lean) are identified in the given coordinates.
 
 The joint proof [Gluing.regular_disk](swarm/straightening/Regular.lean) uses this regularity hypothesis and the public MRMT input to obtain principal charts on the given domains and the desired null pullback on the *whole* input disk. Its hypothesis is still open here. The earlier informal fixed-plane argument describes how to try to prove it.
+
+## A holomorphic variation of the gluing seam
+
+[Seam.prepare](MandelbrotArea/SeamLiftPrepare.lean) and [Gluing.moving_frames](swarm/straightening/Round.lean) construct the varying annulus needed by the fixed-plane argument. In a two-parameter region let $U_p=W\cap P_p^{-1}T$. Use the original annulus diffeomorphism at a connected member $p$. Its inner disk $S$ and exterior coordinate $\Phi$ satisfy
+$$
+ K_p\subset S\Subset U_p,\qquad \Phi(S)=D_2,\qquad
+ \Phi(P_pz)=(\Phi z)^2\quad(z\in\partial S),\qquad
+ \Phi(\overline{U_p})\subset D_4.
+$$
+The last inclusion permits a cutoff supported inside $U_p$ and disjoint from every boundary image. It also avoids a fixed open core containing $K_p$.
+
+For $t$ close to $p$, select a [nearest preimage](MandelbrotArea/SeamLiftNearest.lean) of $P_p(z)$ under $P_t$ in the closed buffer. On the regular collar this agrees locally with the unique holomorphic inverse through $(p,z)$ by the triangle inequality. The resulting choice therefore patches around the entire seam. Multiply the displacement by the smooth cutoff and add it to the identity, obtaining $J_t$. Its displacement is small in the uniform $C^1$ norm. It is a global $C^2$ diffeomorphism, and at each fixed dynamical point both its value and its real derivative applied to any fixed vector are holomorphic in $t$.
+
+By [compact containment](MandelbrotArea/SeamLiftGuard.lean), $J_tS$ lies in $U_t$ and contains the entire nearby filled set. The [transported marking](MandelbrotArea/SeamLiftFrame.lean) $\Phi J_t^{-1}$ gives the square relation on its boundary, even if the critical point escapes. The next step is to solve the Beltrami equations for this specific family and identify their labels.

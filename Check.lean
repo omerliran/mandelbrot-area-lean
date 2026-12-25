@@ -12,6 +12,18 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SeamLiftInverse
+import MandelbrotArea.SeamLiftNearest
+import MandelbrotArea.SeamLiftCutoff
+import MandelbrotArea.SeamLiftProduct
+import MandelbrotArea.SeamLiftControl
+import MandelbrotArea.SeamLiftMove
+import MandelbrotArea.SeamLiftUniform
+import MandelbrotArea.SeamLiftBand
+import MandelbrotArea.SeamLiftGuard
+import MandelbrotArea.SeamLiftPrepare
+import MandelbrotArea.SeamLiftFrame
+import MandelbrotArea.SeamLiftInitial
 import MandelbrotArea.CommonDiskFamily
 import MandelbrotArea.CommonDiskLocal
 import MandelbrotArea.CommonDiskMotion
@@ -2605,6 +2617,28 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Seam.local_lift
+#check Periods.Parapuzzle.Seam.nearest
+#check Periods.Parapuzzle.Seam.lift
+#check Periods.Parapuzzle.Seam.cutoff
+#check Periods.Parapuzzle.Seam.vertical
+#check Periods.Parapuzzle.Seam.product
+#check Periods.Parapuzzle.Seam.parameter
+#check Periods.Parapuzzle.Seam.Jet.cont
+#check Periods.Parapuzzle.Seam.zero
+#check Periods.Parapuzzle.Seam.small
+#check Periods.Parapuzzle.Seam.adjust
+#check Periods.Parapuzzle.Seam.Adjustment.uniform
+#check Periods.Parapuzzle.Seam.Adjustment.seam
+#check Periods.Parapuzzle.Seam.band
+#check Periods.Parapuzzle.Seam.Band.support
+#check Periods.Parapuzzle.Seam.Band.nearby
+#check Periods.Parapuzzle.Seam.Band.moved
+#check Periods.Parapuzzle.Seam.prepare
+#check Periods.Parapuzzle.Seam.Frame.edge
+#check Periods.Parapuzzle.Seam.Frame.exits
+#check Periods.Parapuzzle.Seam.Frame.transport
+#check Periods.Parapuzzle.Seam.frame_of_disks
 #check Periods.Parapuzzle.Corridor.Region.limit
 #check Periods.Parapuzzle.Corridor.Region.filled_eq
 #check Periods.Parapuzzle.Corridor.Region.slice
@@ -11124,6 +11158,28 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Seam.local_lift
+#print axioms Periods.Parapuzzle.Seam.nearest
+#print axioms Periods.Parapuzzle.Seam.lift
+#print axioms Periods.Parapuzzle.Seam.cutoff
+#print axioms Periods.Parapuzzle.Seam.vertical
+#print axioms Periods.Parapuzzle.Seam.product
+#print axioms Periods.Parapuzzle.Seam.parameter
+#print axioms Periods.Parapuzzle.Seam.Jet.cont
+#print axioms Periods.Parapuzzle.Seam.zero
+#print axioms Periods.Parapuzzle.Seam.small
+#print axioms Periods.Parapuzzle.Seam.adjust
+#print axioms Periods.Parapuzzle.Seam.Adjustment.uniform
+#print axioms Periods.Parapuzzle.Seam.Adjustment.seam
+#print axioms Periods.Parapuzzle.Seam.band
+#print axioms Periods.Parapuzzle.Seam.Band.support
+#print axioms Periods.Parapuzzle.Seam.Band.nearby
+#print axioms Periods.Parapuzzle.Seam.Band.moved
+#print axioms Periods.Parapuzzle.Seam.prepare
+#print axioms Periods.Parapuzzle.Seam.Frame.edge
+#print axioms Periods.Parapuzzle.Seam.Frame.exits
+#print axioms Periods.Parapuzzle.Seam.Frame.transport
+#print axioms Periods.Parapuzzle.Seam.frame_of_disks
 #print axioms Periods.Parapuzzle.Corridor.Region.limit
 #print axioms Periods.Parapuzzle.Corridor.Region.filled_eq
 #print axioms Periods.Parapuzzle.Corridor.Region.slice

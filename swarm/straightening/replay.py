@@ -65,6 +65,7 @@ def render(folder):
     units["Connect"] = (HERE / "Connect.lean").read_text(encoding="utf-8")
     units["Deform"] = (HERE / "Deform.lean").read_text(encoding="utf-8")
     units["Regular"] = (HERE / "Regular.lean").read_text(encoding="utf-8")
+    units["Round"] = (HERE / "Round.lean").read_text(encoding="utf-8")
     return units
 
 

@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,837 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,238 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,885 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,250 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6047,6 +6047,18 @@ These 37,837 theorem names come from the Lean environment used by [Audit.lean](A
 * [ScaleError](MandelbrotArea/ScaleError.lean) **`MandelbrotArea.Periods.Renorm.`** `twice_schwarz` `zoom_error` `zoom_room` `zoom_small`
 * [ScaledGrid](MandelbrotArea/ScaledGrid.lean) **`MandelbrotArea.PureZeta.`** `Below.add` `Below.bound` `Below.divide` `Below.limit` `Below.pi` `Below.subtract` `Below.times` `byPi.eq_1` `divide_bounds` `mass_pos` `reduce.eq_1` `upper_pos`
 * [ScaledTrace](MandelbrotArea/ScaledTrace.lean) **`MandelbrotArea.Periods.Susceptibility.`** `factor_analytic` `factor_off` `numerator_analytic` `numerator_off` `scaled.eq_1` `scaled.eq_2` `scaled.eq_def` `scaled_analytic` `scaled_off`
+* [SeamLiftBand](MandelbrotArea/SeamLiftBand.lean) **`MandelbrotArea.Periods.Parapuzzle.Seam.`** `Band.boundary` `Band.contains` `Band.core` `Band.enclosed` `Band.guard` `Band.inner` `Band.outer` `Band.returns` `Band.support` `Band.zero` `band`
+* [SeamLiftControl](MandelbrotArea/SeamLiftControl.lean) **`MandelbrotArea.Periods.Parapuzzle.Seam.`** `Jet.cont` `small` `zero`
+* [SeamLiftCutoff](MandelbrotArea/SeamLiftCutoff.lean) **`MandelbrotArea.Periods.Parapuzzle.Seam.`** `cutoff`
+* [SeamLiftFrame](MandelbrotArea/SeamLiftFrame.lean) **`MandelbrotArea.Periods.Parapuzzle.Seam.Frame.`** `compact` `contains` `critical` `edge` `exits` `match_edge` `open_disk` `round` `transport`
+* [SeamLiftGuard](MandelbrotArea/SeamLiftGuard.lean) **`MandelbrotArea.Periods.Parapuzzle.Seam.Band.`** `moved` `nearby`
+* [SeamLiftInitial](MandelbrotArea/SeamLiftInitial.lean) **`MandelbrotArea.Periods.Parapuzzle.Seam.`** `frame_of_disks`
+* [SeamLiftInverse](MandelbrotArea/SeamLiftInverse.lean) **`MandelbrotArea.Periods.Parapuzzle.Seam.`** `local_lift`
+* [SeamLiftMove](MandelbrotArea/SeamLiftMove.lean) **`MandelbrotArea.Periods.Parapuzzle.Seam.`** `Adjustment.away` `Adjustment.base` `Adjustment.jet` `Adjustment.match_near` `adjust` `taper.eq_1`
+* [SeamLiftNearest](MandelbrotArea/SeamLiftNearest.lean) **`MandelbrotArea.Periods.Parapuzzle.Seam.`** `lift` `nearest`
+* [SeamLiftPrepare](MandelbrotArea/SeamLiftPrepare.lean) **`MandelbrotArea.Periods.Parapuzzle.Seam.`** `Move.boundary` `Move.image` `Move.jet` `Move.norm` `Move.smooth` `Move.support` `prepare`
+* [SeamLiftProduct](MandelbrotArea/SeamLiftProduct.lean) **`MandelbrotArea.Periods.Parapuzzle.Seam.`** `parameter` `product` `vertical`
+* [SeamLiftUniform](MandelbrotArea/SeamLiftUniform.lean) **`MandelbrotArea.Periods.Parapuzzle.Seam.Adjustment.`** `seam` `uniform`
 * [SecantCoverage](MandelbrotArea/SecantCoverage.lean) **`MandelbrotArea.Rigidity.`** `Balanced.center` `Balanced.first` `Balanced.level_score` `Balanced.pays` `Balanced.score_bound` `Balanced.spent` `secant_coverage`
 * [SecondPass](MandelbrotArea/SecondPass.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.`** `second.eq_1` `second_analytic` `second_factor` `second_hit` `second_slope` `second_zero`
 * [SegmentCoverage](MandelbrotArea/SegmentCoverage.lean) **`MandelbrotArea.Rigidity.Segment.`** `compare` `coverage` `covered` `failure` `mean`
