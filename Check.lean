@@ -12,6 +12,10 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PlaneExteriorUniform
+import MandelbrotArea.PlaneExteriorExtension
+import MandelbrotArea.PlaneExteriorDynamics
+import MandelbrotArea.PlaneExteriorBuffer
 import MandelbrotArea.MomentDbarKernel
 import MandelbrotArea.MomentDbarMoments
 import MandelbrotArea.MomentDbarLinear
@@ -2522,6 +2526,41 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Outside.finite_member
+#check Periods.Parapuzzle.Outside.coord_far
+#check Periods.Parapuzzle.Outside.coord_uniform
+#check Periods.Parapuzzle.Outside.ray_uniform
+#check Periods.Parapuzzle.Outside.disk
+#check Periods.Parapuzzle.Outside.Disk.center
+#check Periods.Parapuzzle.Outside.Disk.small
+#check Periods.Parapuzzle.Outside.Disk.outside
+#check Periods.Parapuzzle.Outside.Disk.back
+#check Periods.Parapuzzle.Outside.Disk.bounded
+#check Periods.Parapuzzle.Outside.Disk.extend
+#check Periods.Parapuzzle.Outside.Disk.limit
+#check Periods.Parapuzzle.Outside.inside
+#check Periods.Parapuzzle.Outside.Disk.agree
+#check Periods.Parapuzzle.Outside.Disk.ray
+#check Periods.Parapuzzle.Outside.Disk.start
+#check Periods.Parapuzzle.Outside.Disk.analytic
+#check Periods.Parapuzzle.Outside.Disk.injective
+#check Periods.Parapuzzle.Outside.Disk.joint
+#check Periods.Parapuzzle.Outside.Disk.continuous
+#check Periods.Parapuzzle.Outside.Disk.reverse
+#check Periods.Parapuzzle.Outside.Disk.homeo
+#check Periods.Parapuzzle.Outside.Disk.joined
+#check Periods.Parapuzzle.Outside.Disk.displacement
+#check Periods.Parapuzzle.Outside.Disk.conjugates
+#check Periods.Parapuzzle.Outside.Disk.exterior
+#check Periods.Parapuzzle.Outside.Disk.potential
+#check Periods.Parapuzzle.Outside.Disk.body_iff
+#check Periods.Parapuzzle.Outside.little_subset
+#check Periods.Parapuzzle.Outside.stays
+#check Periods.Parapuzzle.Outside.buffer
+#check Periods.Parapuzzle.Outside.Disk.test
+#check Periods.Parapuzzle.Outside.Disk.transport
+#check Periods.Parapuzzle.Outside.Disk.return_sets
+#check Periods.Parapuzzle.Outside.nearby
 #check Periods.Parapuzzle.MomentDbar.kernel_bound
 #check Periods.Parapuzzle.MomentDbar.moment_kernel
 #check Periods.Parapuzzle.MomentDbar.moment_transform
@@ -10751,6 +10790,41 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Outside.finite_member
+#print axioms Periods.Parapuzzle.Outside.coord_far
+#print axioms Periods.Parapuzzle.Outside.coord_uniform
+#print axioms Periods.Parapuzzle.Outside.ray_uniform
+#print axioms Periods.Parapuzzle.Outside.disk
+#print axioms Periods.Parapuzzle.Outside.Disk.center
+#print axioms Periods.Parapuzzle.Outside.Disk.small
+#print axioms Periods.Parapuzzle.Outside.Disk.outside
+#print axioms Periods.Parapuzzle.Outside.Disk.back
+#print axioms Periods.Parapuzzle.Outside.Disk.bounded
+#print axioms Periods.Parapuzzle.Outside.Disk.extend
+#print axioms Periods.Parapuzzle.Outside.Disk.limit
+#print axioms Periods.Parapuzzle.Outside.inside
+#print axioms Periods.Parapuzzle.Outside.Disk.agree
+#print axioms Periods.Parapuzzle.Outside.Disk.ray
+#print axioms Periods.Parapuzzle.Outside.Disk.start
+#print axioms Periods.Parapuzzle.Outside.Disk.analytic
+#print axioms Periods.Parapuzzle.Outside.Disk.injective
+#print axioms Periods.Parapuzzle.Outside.Disk.joint
+#print axioms Periods.Parapuzzle.Outside.Disk.continuous
+#print axioms Periods.Parapuzzle.Outside.Disk.reverse
+#print axioms Periods.Parapuzzle.Outside.Disk.homeo
+#print axioms Periods.Parapuzzle.Outside.Disk.joined
+#print axioms Periods.Parapuzzle.Outside.Disk.displacement
+#print axioms Periods.Parapuzzle.Outside.Disk.conjugates
+#print axioms Periods.Parapuzzle.Outside.Disk.exterior
+#print axioms Periods.Parapuzzle.Outside.Disk.potential
+#print axioms Periods.Parapuzzle.Outside.Disk.body_iff
+#print axioms Periods.Parapuzzle.Outside.little_subset
+#print axioms Periods.Parapuzzle.Outside.stays
+#print axioms Periods.Parapuzzle.Outside.buffer
+#print axioms Periods.Parapuzzle.Outside.Disk.test
+#print axioms Periods.Parapuzzle.Outside.Disk.transport
+#print axioms Periods.Parapuzzle.Outside.Disk.return_sets
+#print axioms Periods.Parapuzzle.Outside.nearby
 #print axioms Periods.Parapuzzle.MomentDbar.kernel_bound
 #print axioms Periods.Parapuzzle.MomentDbar.moment_kernel
 #print axioms Periods.Parapuzzle.MomentDbar.moment_transform

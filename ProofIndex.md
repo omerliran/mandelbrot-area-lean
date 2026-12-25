@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,443 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,155 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,482 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,159 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1863,6 +1863,10 @@ These 37,443 theorem names come from the Lean environment used by [Audit.lean](A
 * [PhysicalChain](MandelbrotArea/PhysicalChain.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.`** `Labels.capture` `Labels.convert` `Labels.guard` `Labels.nonzero` `Labels.one` `Landing.neighbor`
 * [PhysicalGrowth](MandelbrotArea/PhysicalGrowth.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `physical_growth`
 * [PickGrowth](MandelbrotArea/PickGrowth.lean) **`MandelbrotArea.Univalent.`** `edge` `pick_growth`
+* [PlaneExteriorBuffer](MandelbrotArea/PlaneExteriorBuffer.lean) **`MandelbrotArea.Periods.Parapuzzle.Outside.`** `Disk.return_sets` `Disk.test` `Disk.transport` `buffer` `nearby` `stays`
+* [PlaneExteriorDynamics](MandelbrotArea/PlaneExteriorDynamics.lean) **`MandelbrotArea.Periods.Parapuzzle.Outside.`** `Disk.body_iff` `Disk.conjugates` `Disk.displacement` `Disk.exterior` `Disk.homeo` `Disk.joined` `Disk.potential` `Disk.reverse` `little_subset`
+* [PlaneExteriorExtension](MandelbrotArea/PlaneExteriorExtension.lean) **`MandelbrotArea.Periods.Parapuzzle.Outside.`** `Disk.agree` `Disk.analytic` `Disk.back` `Disk.bounded` `Disk.center` `Disk.continuous` `Disk.dense` `Disk.extend` `Disk.injective` `Disk.joint` `Disk.limit` `Disk.outside` `Disk.pos` `Disk.ray` `Disk.small` `Disk.start` `Disk.sub` `disk` `inside` `part.eq_1`
+* [PlaneExteriorUniform](MandelbrotArea/PlaneExteriorUniform.lean) **`MandelbrotArea.Periods.Parapuzzle.Outside.`** `coord_far` `coord_uniform` `finite_member` `ray_uniform`
 * [PlaneMotionAverages](MandelbrotArea/PlaneMotionAverages.lean) **`MandelbrotArea.Periods.Parapuzzle.Motion.`** `integral_limit`
 * [PlaneMotionCapture](MandelbrotArea/PlaneMotionCapture.lean) **`MandelbrotArea.Periods.Parapuzzle.Motion.`** `ae_quad` `captured_rigidity` `conformal_preimage` `inverse_at` `saturated`
 * [PlaneMotionPointwise](MandelbrotArea/PlaneMotionPointwise.lean) **`MandelbrotArea.Periods.Parapuzzle.Motion.`** `Piece.eq_1` `Piece.small` `SquareBound.pieces` `local_quadratic` `piece_closed` `piece_lipschitz`
