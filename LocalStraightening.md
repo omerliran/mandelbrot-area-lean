@@ -253,3 +253,17 @@ Work on a one-complex-dimensional slice. Consider a point of $A$ isolated in its
 For an isolated preimage of degree $d>0$, a continuous $d$th root of $\chi-w$ exists on a small disk and has degree one. One construction factors $\chi(z)-w=(z-c)^d\exp(L(z))$ on the punctured disk, takes the root and assigns value 0 at the center. For every nearby $w'\in M$ other than $w$, all $d$ distinct roots of $w'-w$ are attained inside. The positive degree sum is $d$, hence all those preimages are simple. The only nonsimple points in $A$ are therefore isolated. In the interpolation this argument applies with one continuous extension on the bidisk. At the endpoints, local injectivity on the connected locus guarantees the degree is one even with a different tubing, since there are other parameters of $M$ arbitrarily near the target. Transport the degree along the good region and invert on each small tube as above.
 
 This revision keeps the no-open-fiber step, the analytic family inputs and the construction of the interpolation. It avoids the exterior quasiregularity and branching results of DH IV. The no-center proof and application of the analytic family inputs remain informal.
+
+## Lean result on the degree argument
+
+The relative branching step above now has a proof for a continuous map $f$ on any open subset of the plane and any selected target set $E$. Write $w=f(x)$. The index $n$ at $x$ is represented by a continuous logarithm of
+$$
+\frac{f(z)-w}{(z-x)^n}
+$$
+on a small punctured closed disk. This definition suffices for nonnegative indices, and uniqueness follows by lifting one loop. It avoids a general degree theory.
+
+* [power_sum](MandelbrotArea/DiskIndexRemove.lean) proves additivity over the zeros. To remove one zero of order $n$, divide out its power away from a small disk. Extend the logarithm of the quotient from the circle by Tietze extension, then exponentiate. This preserves the remaining zeros and their indices.
+* [positive_of_centers](MandelbrotArea/DiskIndexCenters.lean) assumes isolated fibers over $E$. If $f$ is analytic over a target subset $S\subseteq E$, then the index is positive at each point over $E$ where $f$ is analytic or which belongs to the closure of $f^{-1}(S)$. This is where the center accumulation property enters.
+* [Power.split](MandelbrotArea/DiskIndexBranch.lean) shows that every sufficiently close distinct target with positive indices over it has exactly $n$ preimages on the isolating disk, all simple. For the lower bound, [Power.root](MandelbrotArea/DiskIndexRoot.lean) constructs a continuous root of degree one. It attains all $n$ rotations of a root of each small nonzero number. Additivity and positivity then give equality. The same file on branching proves that a map injective over $E$ has index one at any positive-index point whose value is accumulated by $E$. Finally, if indices over $E$ are all positive, the nonsimple points there are isolated and countable.
+
+In this result $E$ can be very thin, and no condition is imposed on indices outside $E$. The application still requires continuity, isolation and the analytic or accumulation alternatives for the actual families.

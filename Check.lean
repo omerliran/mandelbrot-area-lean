@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DiskIndexLift
+import MandelbrotArea.DiskIndexPower
+import MandelbrotArea.DiskIndexPerturb
+import MandelbrotArea.DiskIndexRemove
+import MandelbrotArea.DiskIndexCount
+import MandelbrotArea.DiskIndexStability
+import MandelbrotArea.DiskIndexCenters
+import MandelbrotArea.DiskIndexRoot
+import MandelbrotArea.DiskIndexBranch
 import MandelbrotArea.GraphVertical
 import MandelbrotArea.GraphChoice
 import MandelbrotArea.GraphLocus
@@ -2493,6 +2502,62 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.DiskIndex.Logged.mono
+#check Periods.Parapuzzle.DiskIndex.Logged.nonzero
+#check Periods.Parapuzzle.DiskIndex.Logged.congr
+#check Periods.Parapuzzle.DiskIndex.Logged.mul
+#check Periods.Parapuzzle.DiskIndex.Logged.pow
+#check Periods.Parapuzzle.DiskIndex.Logged.inv
+#check Periods.Parapuzzle.DiskIndex.convex_log
+#check Periods.Parapuzzle.DiskIndex.radial_log
+#check Periods.Parapuzzle.DiskIndex.Power.mono
+#check Periods.Parapuzzle.DiskIndex.Power.congr
+#check Periods.Parapuzzle.DiskIndex.Power.nonzero
+#check Periods.Parapuzzle.DiskIndex.Power.continuous
+#check Periods.Parapuzzle.DiskIndex.power_zero
+#check Periods.Parapuzzle.DiskIndex.Power.log_quotient
+#check Periods.Parapuzzle.DiskIndex.of_log_quotient
+#check Periods.Parapuzzle.DiskIndex.Power.mul
+#check Periods.Parapuzzle.DiskIndex.Power.mul_logged
+#check Periods.Parapuzzle.DiskIndex.Power.pow
+#check Periods.Parapuzzle.DiskIndex.sphere_ne
+#check Periods.Parapuzzle.DiskIndex.Power.inward
+#check Periods.Parapuzzle.DiskIndex.Order.circle
+#check Periods.Parapuzzle.DiskIndex.Power.unique
+#check Periods.Parapuzzle.DiskIndex.Order.unique
+#check Periods.Parapuzzle.DiskIndex.Logged.comp
+#check Periods.Parapuzzle.DiskIndex.small_log
+#check Periods.Parapuzzle.DiskIndex.Power.perturb
+#check Periods.Parapuzzle.DiskIndex.power_linear
+#check Periods.Parapuzzle.DiskIndex.power_shift
+#check Periods.Parapuzzle.DiskIndex.Order.isolate
+#check Periods.Parapuzzle.DiskIndex.Order.mul_unit
+#check Periods.Parapuzzle.DiskIndex.analytic_order
+#check Periods.Parapuzzle.DiskIndex.Logged.fill
+#check Periods.Parapuzzle.DiskIndex.Order.divide
+#check Periods.Parapuzzle.DiskIndex.Order.remove
+#check Periods.Parapuzzle.DiskIndex.power_sum
+#check Periods.Parapuzzle.DiskIndex.Power.exists_root
+#check Periods.Parapuzzle.DiskIndex.finite_zeros
+#check Periods.Parapuzzle.DiskIndex.count
+#check Periods.Parapuzzle.DiskIndex.Power.single
+#check Periods.Parapuzzle.DiskIndex.tube
+#check Periods.Parapuzzle.DiskIndex.Power.stable
+#check Periods.Parapuzzle.DiskIndex.nearby_inequality
+#check Periods.Parapuzzle.DiskIndex.Power.nearby
+#check Periods.Parapuzzle.DiskIndex.Power.of_nearby
+#check Periods.Parapuzzle.DiskIndex.positive_of_frequent
+#check Periods.Parapuzzle.DiskIndex.positive_of_analytic
+#check Periods.Parapuzzle.DiskIndex.positive_of_centers
+#check Periods.Parapuzzle.DiskIndex.Power.root
+#check Periods.Parapuzzle.DiskIndex.Power.covers
+#check Periods.Parapuzzle.DiskIndex.Power.lower_bound
+#check Periods.Parapuzzle.DiskIndex.Order.restrict
+#check Periods.Parapuzzle.DiskIndex.Power.lower_bound_at
+#check Periods.Parapuzzle.DiskIndex.Power.split
+#check Periods.Parapuzzle.DiskIndex.Positive.simple_of_inj
+#check Periods.Parapuzzle.DiskIndex.punctured_simple
+#check Periods.Parapuzzle.DiskIndex.countable_exceptions
 #check Periods.Parapuzzle.jet_zero
 #check Periods.Parapuzzle.jet_succ
 #check Periods.Parapuzzle.jet_analytic
@@ -10591,6 +10656,62 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.DiskIndex.Logged.mono
+#print axioms Periods.Parapuzzle.DiskIndex.Logged.nonzero
+#print axioms Periods.Parapuzzle.DiskIndex.Logged.congr
+#print axioms Periods.Parapuzzle.DiskIndex.Logged.mul
+#print axioms Periods.Parapuzzle.DiskIndex.Logged.pow
+#print axioms Periods.Parapuzzle.DiskIndex.Logged.inv
+#print axioms Periods.Parapuzzle.DiskIndex.convex_log
+#print axioms Periods.Parapuzzle.DiskIndex.radial_log
+#print axioms Periods.Parapuzzle.DiskIndex.Power.mono
+#print axioms Periods.Parapuzzle.DiskIndex.Power.congr
+#print axioms Periods.Parapuzzle.DiskIndex.Power.nonzero
+#print axioms Periods.Parapuzzle.DiskIndex.Power.continuous
+#print axioms Periods.Parapuzzle.DiskIndex.power_zero
+#print axioms Periods.Parapuzzle.DiskIndex.Power.log_quotient
+#print axioms Periods.Parapuzzle.DiskIndex.of_log_quotient
+#print axioms Periods.Parapuzzle.DiskIndex.Power.mul
+#print axioms Periods.Parapuzzle.DiskIndex.Power.mul_logged
+#print axioms Periods.Parapuzzle.DiskIndex.Power.pow
+#print axioms Periods.Parapuzzle.DiskIndex.sphere_ne
+#print axioms Periods.Parapuzzle.DiskIndex.Power.inward
+#print axioms Periods.Parapuzzle.DiskIndex.Order.circle
+#print axioms Periods.Parapuzzle.DiskIndex.Power.unique
+#print axioms Periods.Parapuzzle.DiskIndex.Order.unique
+#print axioms Periods.Parapuzzle.DiskIndex.Logged.comp
+#print axioms Periods.Parapuzzle.DiskIndex.small_log
+#print axioms Periods.Parapuzzle.DiskIndex.Power.perturb
+#print axioms Periods.Parapuzzle.DiskIndex.power_linear
+#print axioms Periods.Parapuzzle.DiskIndex.power_shift
+#print axioms Periods.Parapuzzle.DiskIndex.Order.isolate
+#print axioms Periods.Parapuzzle.DiskIndex.Order.mul_unit
+#print axioms Periods.Parapuzzle.DiskIndex.analytic_order
+#print axioms Periods.Parapuzzle.DiskIndex.Logged.fill
+#print axioms Periods.Parapuzzle.DiskIndex.Order.divide
+#print axioms Periods.Parapuzzle.DiskIndex.Order.remove
+#print axioms Periods.Parapuzzle.DiskIndex.power_sum
+#print axioms Periods.Parapuzzle.DiskIndex.Power.exists_root
+#print axioms Periods.Parapuzzle.DiskIndex.finite_zeros
+#print axioms Periods.Parapuzzle.DiskIndex.count
+#print axioms Periods.Parapuzzle.DiskIndex.Power.single
+#print axioms Periods.Parapuzzle.DiskIndex.tube
+#print axioms Periods.Parapuzzle.DiskIndex.Power.stable
+#print axioms Periods.Parapuzzle.DiskIndex.nearby_inequality
+#print axioms Periods.Parapuzzle.DiskIndex.Power.nearby
+#print axioms Periods.Parapuzzle.DiskIndex.Power.of_nearby
+#print axioms Periods.Parapuzzle.DiskIndex.positive_of_frequent
+#print axioms Periods.Parapuzzle.DiskIndex.positive_of_analytic
+#print axioms Periods.Parapuzzle.DiskIndex.positive_of_centers
+#print axioms Periods.Parapuzzle.DiskIndex.Power.root
+#print axioms Periods.Parapuzzle.DiskIndex.Power.covers
+#print axioms Periods.Parapuzzle.DiskIndex.Power.lower_bound
+#print axioms Periods.Parapuzzle.DiskIndex.Order.restrict
+#print axioms Periods.Parapuzzle.DiskIndex.Power.lower_bound_at
+#print axioms Periods.Parapuzzle.DiskIndex.Power.split
+#print axioms Periods.Parapuzzle.DiskIndex.Positive.simple_of_inj
+#print axioms Periods.Parapuzzle.DiskIndex.punctured_simple
+#print axioms Periods.Parapuzzle.DiskIndex.countable_exceptions
 #print axioms Periods.Parapuzzle.jet_zero
 #print axioms Periods.Parapuzzle.jet_succ
 #print axioms Periods.Parapuzzle.jet_analytic

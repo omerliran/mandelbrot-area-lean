@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,295 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,126 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,351 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,135 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -494,6 +494,15 @@ These 37,295 theorem names come from the Lean environment used by [Audit.lean](A
 * [DiskComparison](MandelbrotArea/DiskComparison.lean) **`MandelbrotArea.Periods.Renorm.Protected.`** `locate` `near` `score_bound` `slope` `taylor`
 * [DiskControl](MandelbrotArea/DiskControl.lean) **`MandelbrotArea.Periods.Renorm.Recurrence.`** `Cover.compare` `Cover.diameter` `Cover.factor` `Cover.pieces` `two_sets`
 * [DiskDeterminant](MandelbrotArea/DiskDeterminant.lean) **`MandelbrotArea.Periods.Susceptibility.`** `determinant.eq_1` `determinant_analytic` `determinant_coeff` `determinant_log` `determinant_ne` `determinant_terms` `determinant_zero` `escaping_near`
+* [DiskIndexBranch](MandelbrotArea/DiskIndexBranch.lean) **`MandelbrotArea.Periods.Parapuzzle.DiskIndex.`** `Order.restrict` `Positive.simple_of_inj` `Power.lower_bound_at` `Power.split` `countable_exceptions` `punctured_simple`
+* [DiskIndexCenters](MandelbrotArea/DiskIndexCenters.lean) **`MandelbrotArea.Periods.Parapuzzle.DiskIndex.`** `positive_of_analytic` `positive_of_centers` `positive_of_frequent`
+* [DiskIndexCount](MandelbrotArea/DiskIndexCount.lean) **`MandelbrotArea.Periods.Parapuzzle.DiskIndex.`** `Power.single` `count` `finite_zeros`
+* [DiskIndexLift](MandelbrotArea/DiskIndexLift.lean) **`MandelbrotArea.Periods.Parapuzzle.DiskIndex.`** `Logged.congr` `Logged.inv` `Logged.mono` `Logged.mul` `Logged.nonzero` `Logged.pow` `convex_log` `radial_log`
+* [DiskIndexPerturb](MandelbrotArea/DiskIndexPerturb.lean) **`MandelbrotArea.Periods.Parapuzzle.DiskIndex.`** `Logged.comp` `Order.isolate` `Order.mul_unit` `Power.perturb` `analytic_order` `power_linear` `power_shift` `small_log`
+* [DiskIndexPower](MandelbrotArea/DiskIndexPower.lean) **`MandelbrotArea.Periods.Parapuzzle.DiskIndex.`** `Order.circle` `Order.unique` `Power.congr` `Power.continuous` `Power.inward` `Power.log_quotient` `Power.mono` `Power.mul` `Power.mul_logged` `Power.nonzero` `Power.pow` `Power.unique` `of_log_quotient` `power_zero` `sphere_ne`
+* [DiskIndexRemove](MandelbrotArea/DiskIndexRemove.lean) **`MandelbrotArea.Periods.Parapuzzle.DiskIndex.`** `Logged.fill` `Order.divide` `Order.remove` `Power.exists_root` `power_sum`
+* [DiskIndexRoot](MandelbrotArea/DiskIndexRoot.lean) **`MandelbrotArea.Periods.Parapuzzle.DiskIndex.Power.`** `covers` `lower_bound` `root`
+* [DiskIndexStability](MandelbrotArea/DiskIndexStability.lean) **`MandelbrotArea.Periods.Parapuzzle.DiskIndex.`** `Power.nearby` `Power.of_nearby` `Power.stable` `nearby_inequality` `tube`
 * [DiskJetCoordinate](MandelbrotArea/DiskJetCoordinate.lean) **`MandelbrotArea.Rigidity.Segment.Radical.`** `beta_estimate` `complexBeta.eq_1` `complexCoord.eq_1` `complexCoord_analytic` `coord_disk` `coord_real` `disk_to_left` `four_positive` `root_estimate` `β.eq_1`
 * [DiskJetCritical](MandelbrotArea/DiskJetCritical.lean) **`MandelbrotArea.Periods.Ramified.Landing.`** `bounded_point` `protected_reach` `small_inside` `small_weight` `upper_weight`
 * [DiskJetExtension](MandelbrotArea/DiskJetExtension.lean) **`MandelbrotArea.Rigidity.Segment.Radical.`** `coe_series` `disk_analytic` `pringsheim` `real_series` `seriesC.eq_1` `seriesR.eq_1`
