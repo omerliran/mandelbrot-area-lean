@@ -12,6 +12,9 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TransverseCoverGerm
+import MandelbrotArea.TransverseCoverChain
+import MandelbrotArea.TransverseCoverCovered
 import MandelbrotArea.PrincipalSurgeryEscape
 import MandelbrotArea.LittleBoundaryLift
 import MandelbrotArea.LittleBoundaryGrowth
@@ -2535,6 +2538,28 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Overlap.Same.symm
+#check Periods.Parapuzzle.Overlap.Same.represent
+#check Periods.Parapuzzle.Overlap.Same.localInj
+#check Periods.Parapuzzle.Overlap.Same.null
+#check Periods.Parapuzzle.Overlap.Same.good
+#check Periods.Parapuzzle.Overlap.translated
+#check Periods.Parapuzzle.Overlap.Patch.dense
+#check Periods.Parapuzzle.Overlap.Patch.transfer
+#check Periods.Parapuzzle.Overlap.Patch.witness
+#check Periods.Parapuzzle.Overlap.Patch.whole
+#check Periods.Parapuzzle.Overlap.Chain.continue_at
+#check Periods.Parapuzzle.Overlap.Patch.isolated
+#check Periods.Parapuzzle.Overlap.Chain.transfer
+#check Periods.Parapuzzle.Overlap.of_single
+#check Periods.Parapuzzle.Overlap.Covered.value
+#check Periods.Parapuzzle.Overlap.Covered.punctured
+#check Periods.Parapuzzle.Overlap.Covered.null_at
+#check Periods.Parapuzzle.Overlap.pullback
+#check Periods.Parapuzzle.Overlap.principal_pullback
+#check Periods.Parapuzzle.Axis.punctured_selected
+#check Periods.Parapuzzle.countable_not_localInj
+#check Periods.Parapuzzle.selected_null
 #check Periods.Parapuzzle.Gluing.boundedSet_eq
 #check Periods.Parapuzzle.Gluing.forward
 #check Periods.Parapuzzle.Gluing.no_escape
@@ -10859,6 +10884,28 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Overlap.Same.symm
+#print axioms Periods.Parapuzzle.Overlap.Same.represent
+#print axioms Periods.Parapuzzle.Overlap.Same.localInj
+#print axioms Periods.Parapuzzle.Overlap.Same.null
+#print axioms Periods.Parapuzzle.Overlap.Same.good
+#print axioms Periods.Parapuzzle.Overlap.translated
+#print axioms Periods.Parapuzzle.Overlap.Patch.dense
+#print axioms Periods.Parapuzzle.Overlap.Patch.transfer
+#print axioms Periods.Parapuzzle.Overlap.Patch.witness
+#print axioms Periods.Parapuzzle.Overlap.Patch.whole
+#print axioms Periods.Parapuzzle.Overlap.Chain.continue_at
+#print axioms Periods.Parapuzzle.Overlap.Patch.isolated
+#print axioms Periods.Parapuzzle.Overlap.Chain.transfer
+#print axioms Periods.Parapuzzle.Overlap.of_single
+#print axioms Periods.Parapuzzle.Overlap.Covered.value
+#print axioms Periods.Parapuzzle.Overlap.Covered.punctured
+#print axioms Periods.Parapuzzle.Overlap.Covered.null_at
+#print axioms Periods.Parapuzzle.Overlap.pullback
+#print axioms Periods.Parapuzzle.Overlap.principal_pullback
+#print axioms Periods.Parapuzzle.Axis.punctured_selected
+#print axioms Periods.Parapuzzle.countable_not_localInj
+#print axioms Periods.Parapuzzle.selected_null
 #print axioms Periods.Parapuzzle.Gluing.boundedSet_eq
 #print axioms Periods.Parapuzzle.Gluing.forward
 #print axioms Periods.Parapuzzle.Gluing.no_escape

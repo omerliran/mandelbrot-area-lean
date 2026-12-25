@@ -76,12 +76,11 @@ public lemma Interpolates.null_at (l : Interpolates f X E x)
   obtain ⟨_,_,_,a,k,o,j,b,h⟩ := l
   exact b.from_null (a.transfer_translation k o j (b.to_slice g) h m n)
 
-/-- Local nonconstancy only needs to be checked for the original map,
-on disks contained in its selected locus. -/
-public lemma Interpolates.punctured (l : Interpolates f X E x)
+/-- One chart at the source suffices to isolate the nonsimple points. -/
+public lemma Axis.punctured_selected (a : Axis F U V E 0 (f x)) (o : (0:ℂ) ∈ U)
+    (b : Represents (F 0) E f X x)
     (h : ¬∀ᶠ y in 𝓝 x, y ∈ X ∧ f y = f x) :
     ∀ᶠ y in 𝓝[≠] x, y ∈ X → LocalInj f X y := by
-  obtain ⟨F,U,V,a,_,o,_,b,_⟩ := l
   have j : Tendsto (fun z : ℂ ↦ z-x) (𝓝 x) (𝓝 0) := by
     simpa using (show ContinuousAt (fun z : ℂ ↦ z-x) x from
       continuousAt_id.sub continuousAt_const).tendsto
@@ -102,6 +101,14 @@ public lemma Interpolates.punctured (l : Interpolates f X E x)
   intro m n
   simp only [add_sub_cancel] at k
   exact r (a.injective_at o v (t (sub_ne_zero.mpr m) (k.1.mpr n)))
+
+/-- Local nonconstancy only needs to be checked for the original map,
+on disks contained in its selected locus. -/
+public lemma Interpolates.punctured (l : Interpolates f X E x)
+    (h : ¬∀ᶠ y in 𝓝 x, y ∈ X ∧ f y = f x) :
+    ∀ᶠ y in 𝓝[≠] x, y ∈ X → LocalInj f X y := by
+  obtain ⟨F,U,V,a,_,o,_,b,_⟩ := l
+  exact a.punctured_selected o b h
 
 end
 end MandelbrotArea.Periods.Parapuzzle

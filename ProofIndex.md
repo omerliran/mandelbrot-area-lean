@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,560 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,168 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,588 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,171 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -8132,9 +8132,12 @@ These 37,560 theorem names come from the Lean environment used by [Audit.lean](A
 * [TransportTest](MandelbrotArea/TransportTest.lean) **`MandelbrotArea.Periods.ReturnJet.Reciprocal.Translation.`** `PrefixTest.center` `PrefixTest.comparison` `PrefixTest.light` `of_deep`
 * [TransportUniform](MandelbrotArea/TransportUniform.lean) **`MandelbrotArea.Periods.ReturnJet.Reciprocal.Translation.`** `ChainControl.derivative` `ChainControl.translate` `avoid` `half_range`
 * [TransverseAxis](MandelbrotArea/TransverseAxis.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `Axis.local_order` `Axis.mark` `Axis.nonconstant` `Axis.point` `Axis.positive_at_mark` `Axis.toSurface` `Axis.transport_order` `Axis.value` `Surface.stable_circle` `near_rectangle`
-* [TransverseInterpolate](MandelbrotArea/TransverseInterpolate.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `Axis.transfer_translation` `Interpolates.null_at` `Interpolates.punctured`
+* [TransverseCoverChain](MandelbrotArea/TransverseCoverChain.lean) **`MandelbrotArea.Periods.Parapuzzle.Overlap.`** `Chain.connected` `Chain.continue_at` `Chain.cover` `Chain.transfer` `Patch.isolated` `Patch.whole` `Patch.witness` `viable.eq_1`
+* [TransverseCoverCovered](MandelbrotArea/TransverseCoverCovered.lean) **`MandelbrotArea.Periods.Parapuzzle.Overlap.`** `Covered.null_at` `Covered.punctured` `Covered.value` `of_single` `principal_pullback` `pullback`
+* [TransverseCoverGerm](MandelbrotArea/TransverseCoverGerm.lean) **`MandelbrotArea.Periods.Parapuzzle.Overlap.`** `Patch.agree` `Patch.axis` `Patch.connected` `Patch.dense` `Patch.transfer` `Same.good` `Same.localInj` `Same.null` `Same.represent` `Same.symm` `translated`
+* [TransverseInterpolate](MandelbrotArea/TransverseInterpolate.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `Axis.punctured_selected` `Axis.transfer_translation` `Interpolates.null_at` `Interpolates.punctured`
 * [TransverseMatch](MandelbrotArea/TransverseMatch.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `Axis.only_of_injective` `Represents.from_null` `Represents.from_slice` `Represents.to_slice` `Surface.injective_at`
-* [TransversePullback](MandelbrotArea/TransversePullback.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `countable_bad` `interpolation_pullback`
+* [TransversePullback](MandelbrotArea/TransversePullback.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `countable_bad` `countable_not_localInj` `interpolation_pullback` `selected_null`
 * [TransverseSelect](MandelbrotArea/TransverseSelect.lean) **`MandelbrotArea.Periods.Parapuzzle.Surface.`** `confine` `continuous_choice` `inverse_slices`
 * [TransverseSlice](MandelbrotArea/TransverseSlice.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `CutAt.vertical` `Surface.analytic` `Surface.at_pair` `Surface.base` `Surface.boundary` `Surface.connected` `Surface.cont` `Surface.cut` `Surface.domain` `Surface.positive` `Surface.slice` `isolated_vertical`
 * [TransverseTransport](MandelbrotArea/TransverseTransport.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `Axis.link` `Axis.transfer` `NullAt.mono`
