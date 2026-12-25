@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,280 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,122 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,295 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,126 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1118,6 +1118,10 @@ These 37,280 theorem names come from the Lean environment used by [Audit.lean](A
 * [GeometricDecay](MandelbrotArea/GeometricDecay.lean) **`MandelbrotArea.Periods.CenterCount.`** `decay_open` `double_step` `spread` `transfer`
 * [GeometricPeriod](MandelbrotArea/GeometricPeriod.lean) **`MandelbrotArea.Periods.Collar.`** `area_block` `finite` `mem_block` `partialPeriod.eq_1` `period_bound` `simultaneous` `smaller`
 * [GlueArcs](MandelbrotArea/GlueArcs.lean) **`MandelbrotArea.Periods.Arc.`** `chord` `compatible` `glued` `local_eq` `restrict`
+* [GraphChoice](MandelbrotArea/GraphChoice.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `analytic_choice` `vertical_ball`
+* [GraphLocus](MandelbrotArea/GraphLocus.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `CutAt.punctured` `CutAt.section_analytic` `OnlySheet.near` `analytic_fiber_transfer` `axis_interior`
+* [GraphThrough](MandelbrotArea/GraphThrough.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `only_sheet_region` `through_punctures`
+* [GraphVertical](MandelbrotArea/GraphVertical.lean) **`MandelbrotArea.Periods.Parapuzzle.`** `jet.eq_1` `jet_analytic` `jet_deriv` `jet_succ` `jet_zero` `vertical_unique`
 * [GuardedDrop](MandelbrotArea/GuardedDrop.lean) **`MandelbrotArea.Periods.Renorm.Contraction.Carve.`** `Buffered.sample` `Sample.deep` `Sample.former` `Sample.toGuarded` `samples`
 * [GuardedGap](MandelbrotArea/GuardedGap.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.`** `Contacts.Gap.weaken` `Contacts.demand.eq_1` `Contacts.demand_one` `Contacts.depth_of_gap` `Contacts.price` `Contacts.sample_gap` `Preimages.cost.eq_1`
 * [GuardedReturns](MandelbrotArea/GuardedReturns.lean) **`MandelbrotArea.Periods.Renorm.Contraction.Carve.`** `Buffered.guarded` `Guarded.control` `Guarded.disk` `Guarded.earlier` `Guarded.one` `Guarded.positive` `guarded_returns`

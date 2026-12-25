@@ -12,6 +12,10 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.GraphVertical
+import MandelbrotArea.GraphChoice
+import MandelbrotArea.GraphLocus
+import MandelbrotArea.GraphThrough
 import MandelbrotArea.HolonomyWeights
 import MandelbrotArea.HolonomyRatio
 import MandelbrotArea.HolonomyTransport
@@ -2489,6 +2493,20 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.jet_zero
+#check Periods.Parapuzzle.jet_succ
+#check Periods.Parapuzzle.jet_analytic
+#check Periods.Parapuzzle.jet_deriv
+#check Periods.Parapuzzle.vertical_unique
+#check Periods.Parapuzzle.vertical_ball
+#check Periods.Parapuzzle.analytic_choice
+#check Periods.Parapuzzle.CutAt.section_analytic
+#check Periods.Parapuzzle.analytic_fiber_transfer
+#check Periods.Parapuzzle.OnlySheet.near
+#check Periods.Parapuzzle.CutAt.punctured
+#check Periods.Parapuzzle.axis_interior
+#check Periods.Parapuzzle.through_punctures
+#check Periods.Parapuzzle.only_sheet_region
 #check Periods.Parapuzzle.weight_transfer
 #check Periods.Parapuzzle.ratioCost_ge
 #check Periods.Parapuzzle.ratioCost_pos
@@ -10573,6 +10591,20 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.jet_zero
+#print axioms Periods.Parapuzzle.jet_succ
+#print axioms Periods.Parapuzzle.jet_analytic
+#print axioms Periods.Parapuzzle.jet_deriv
+#print axioms Periods.Parapuzzle.vertical_unique
+#print axioms Periods.Parapuzzle.vertical_ball
+#print axioms Periods.Parapuzzle.analytic_choice
+#print axioms Periods.Parapuzzle.CutAt.section_analytic
+#print axioms Periods.Parapuzzle.analytic_fiber_transfer
+#print axioms Periods.Parapuzzle.OnlySheet.near
+#print axioms Periods.Parapuzzle.CutAt.punctured
+#print axioms Periods.Parapuzzle.axis_interior
+#print axioms Periods.Parapuzzle.through_punctures
+#print axioms Periods.Parapuzzle.only_sheet_region
 #print axioms Periods.Parapuzzle.weight_transfer
 #print axioms Periods.Parapuzzle.ratioCost_ge
 #print axioms Periods.Parapuzzle.ratioCost_pos
