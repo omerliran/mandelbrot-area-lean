@@ -70,6 +70,7 @@ def render(folder):
     units["Fixed"] = (HERE / "Fixed.lean").read_text(encoding="utf-8")
     units["Spatial"] = (HERE / "Spatial.lean").read_text(encoding="utf-8")
     units["Fiber"] = (HERE / "Fiber.lean").read_text(encoding="utf-8")
+    units["Rigid"] = (HERE / "Rigid.lean").read_text(encoding="utf-8")
     return units
 
 

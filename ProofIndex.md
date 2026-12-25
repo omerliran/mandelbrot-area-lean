@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,948 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,265 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,992 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,275 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1936,6 +1936,16 @@ These 37,948 theorem names come from the Lean environment used by [Audit.lean](A
 * [PhysicalChain](MandelbrotArea/PhysicalChain.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.`** `Labels.capture` `Labels.convert` `Labels.guard` `Labels.nonzero` `Labels.one` `Landing.neighbor`
 * [PhysicalGrowth](MandelbrotArea/PhysicalGrowth.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `physical_growth`
 * [PickGrowth](MandelbrotArea/PickGrowth.lean) **`MandelbrotArea.Univalent.`** `edge` `pick_growth`
+* [PlaneCoefficientDerivative](MandelbrotArea/PlaneCoefficientDerivative.lean) **`MandelbrotArea.Periods.Parapuzzle.Variation.`** `angle_eq` `direction` `lower` `one_point`
+* [PlaneCoefficientEquation](MandelbrotArea/PlaneCoefficientEquation.lean) **`MandelbrotArea.Periods.Parapuzzle.Variation.`** `Disk.holomorphic` `Disk.parts` `Disk.zero` `coeff.eq_1` `denominator` `equation` `small`
+* [PlaneCoefficientEscape](MandelbrotArea/PlaneCoefficientEscape.lean) **`MandelbrotArea.Periods.Parapuzzle.Variation.`** `asymptotic` `compare` `escape`
+* [PlaneCoefficientLevel](MandelbrotArea/PlaneCoefficientLevel.lean) **`MandelbrotArea.Periods.Parapuzzle.Variation.`** `constant` `flat` `preserves`
+* [PlaneCoefficientMeasure](MandelbrotArea/PlaneCoefficientMeasure.lean) **`MandelbrotArea.Periods.Parapuzzle.Variation.`** `Disk.agree` `Disk.measurable` `Disk.oriented` `Oriented.bound` `Oriented.join` `Oriented.regular` `measurable`
+* [PlaneCoefficientMotion](MandelbrotArea/PlaneCoefficientMotion.lean) **`MandelbrotArea.Periods.Parapuzzle.Variation.`** `Disk.analytic` `Disk.angle` `Disk.bound` `Disk.join` `Disk.point` `Disk.start` `Disk.turn_bound` `turn.eq_1`
+* [PlaneCoefficientPin](MandelbrotArea/PlaneCoefficientPin.lean) **`MandelbrotArea.Periods.Parapuzzle.Variation.`** `pin_origin` `pin_value` `rigid_disk`
+* [PlaneCoefficientRelative](MandelbrotArea/PlaneCoefficientRelative.lean) **`MandelbrotArea.Periods.Parapuzzle.Variation.`** `compact_bound` `compose` `relation`
+* [PlaneCoefficientSide](MandelbrotArea/PlaneCoefficientSide.lean) **`MandelbrotArea.Periods.Parapuzzle.Variation.Disk.`** `base` `off_real` `upper`
+* [PlaneCoefficientTransfer](MandelbrotArea/PlaneCoefficientTransfer.lean) **`MandelbrotArea.Periods.Parapuzzle.Variation.`** `Distorted.bound` `Distorted.regular` `relative`
 * [PlaneExteriorBuffer](MandelbrotArea/PlaneExteriorBuffer.lean) **`MandelbrotArea.Periods.Parapuzzle.Outside.`** `Disk.return_sets` `Disk.test` `Disk.transport` `buffer` `nearby` `stays`
 * [PlaneExteriorDynamics](MandelbrotArea/PlaneExteriorDynamics.lean) **`MandelbrotArea.Periods.Parapuzzle.Outside.`** `Disk.body_iff` `Disk.conjugates` `Disk.displacement` `Disk.exterior` `Disk.homeo` `Disk.joined` `Disk.potential` `Disk.reverse` `little_subset`
 * [PlaneExteriorExtension](MandelbrotArea/PlaneExteriorExtension.lean) **`MandelbrotArea.Periods.Parapuzzle.Outside.`** `Disk.agree` `Disk.analytic` `Disk.back` `Disk.bounded` `Disk.center` `Disk.continuous` `Disk.dense` `Disk.extend` `Disk.injective` `Disk.joint` `Disk.limit` `Disk.outside` `Disk.pos` `Disk.ray` `Disk.small` `Disk.start` `Disk.sub` `disk` `inside` `part.eq_1`

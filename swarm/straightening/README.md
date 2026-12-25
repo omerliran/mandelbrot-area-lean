@@ -31,3 +31,5 @@ The stronger conclusion `Gluing.on_disk` uses the compact buffer in the actual r
 [Spatial.lean](Spatial.lean) identifies both Wirtinger derivatives of the principal map almost everywhere. `Gluing.normalized_unique` compares it with an independently constructed normalized change having the same differential equation.
 
 [Fiber.lean](Fiber.lean) proves the bidirectional test `Gluing.fit_iff` and `Gluing.analytic_fibers`. The connected label fibers now have local holomorphic equations on a common bidisk, independently of continuity in the parameters.
+
+[Rigid.lean](Rigid.lean) proves rigidity of a normalized change of coordinates with compactly supported dilatation if it conjugates two quadratics and at least one parameter lies outside the interior of M. It integrates the invariant coefficient along a holomorphic disk. The bounded-displacement estimate for the critical orbit puts all parameters on a single potential level. See [the escape comparison](../../MandelbrotArea/PlaneCoefficientEscape.lean) and [the endpoint theorem](../../MandelbrotArea/PlaneCoefficientPin.lean).

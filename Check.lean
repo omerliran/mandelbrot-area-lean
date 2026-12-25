@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PlaneCoefficientMotion
+import MandelbrotArea.PlaneCoefficientDerivative
+import MandelbrotArea.PlaneCoefficientSide
+import MandelbrotArea.PlaneCoefficientEquation
+import MandelbrotArea.PlaneCoefficientMeasure
+import MandelbrotArea.PlaneCoefficientRelative
+import MandelbrotArea.PlaneCoefficientTransfer
+import MandelbrotArea.PlaneCoefficientEscape
+import MandelbrotArea.PlaneCoefficientLevel
+import MandelbrotArea.PlaneCoefficientPin
 import MandelbrotArea.ExteriorSquareFar
 import MandelbrotArea.ExteriorSquareRay
 import MandelbrotArea.ExteriorSquareTest
@@ -2632,6 +2642,41 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Variation.Disk.join
+#check Periods.Parapuzzle.Variation.Disk.bound
+#check Periods.Parapuzzle.Variation.Disk.analytic
+#check Periods.Parapuzzle.Variation.Disk.turn_bound
+#check Periods.Parapuzzle.Variation.Disk.angle
+#check Periods.Parapuzzle.Variation.direction
+#check Periods.Parapuzzle.Variation.angle_eq
+#check Periods.Parapuzzle.Variation.one_point
+#check Periods.Parapuzzle.Variation.lower
+#check Periods.Parapuzzle.Variation.Disk.base
+#check Periods.Parapuzzle.Variation.Disk.off_real
+#check Periods.Parapuzzle.Variation.Disk.upper
+#check Periods.Parapuzzle.Variation.denominator
+#check Periods.Parapuzzle.Variation.small
+#check Periods.Parapuzzle.Variation.Disk.zero
+#check Periods.Parapuzzle.Variation.Disk.holomorphic
+#check Periods.Parapuzzle.Variation.equation
+#check Periods.Parapuzzle.Variation.Disk.parts
+#check Periods.Parapuzzle.Variation.measurable
+#check Periods.Parapuzzle.Variation.Disk.agree
+#check Periods.Parapuzzle.Variation.Disk.measurable
+#check Periods.Parapuzzle.Variation.Disk.oriented
+#check Periods.Parapuzzle.Variation.compact_bound
+#check Periods.Parapuzzle.Variation.compose
+#check Periods.Parapuzzle.Variation.relation
+#check Periods.Parapuzzle.Variation.relative
+#check Periods.Parapuzzle.Variation.escape
+#check Periods.Parapuzzle.Variation.asymptotic
+#check Periods.Parapuzzle.Variation.compare
+#check Periods.Parapuzzle.Variation.preserves
+#check Periods.Parapuzzle.Variation.flat
+#check Periods.Parapuzzle.Variation.constant
+#check Periods.Parapuzzle.Variation.pin_origin
+#check Periods.Parapuzzle.Variation.pin_value
+#check Periods.Parapuzzle.Variation.rigid_disk
 #check Periods.Parapuzzle.AccessPlane.descend
 #check Periods.Parapuzzle.AccessPlane.Branch.far
 #check Periods.Parapuzzle.AccessPlane.Branch.same
@@ -11214,6 +11259,41 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Variation.Disk.join
+#print axioms Periods.Parapuzzle.Variation.Disk.bound
+#print axioms Periods.Parapuzzle.Variation.Disk.analytic
+#print axioms Periods.Parapuzzle.Variation.Disk.turn_bound
+#print axioms Periods.Parapuzzle.Variation.Disk.angle
+#print axioms Periods.Parapuzzle.Variation.direction
+#print axioms Periods.Parapuzzle.Variation.angle_eq
+#print axioms Periods.Parapuzzle.Variation.one_point
+#print axioms Periods.Parapuzzle.Variation.lower
+#print axioms Periods.Parapuzzle.Variation.Disk.base
+#print axioms Periods.Parapuzzle.Variation.Disk.off_real
+#print axioms Periods.Parapuzzle.Variation.Disk.upper
+#print axioms Periods.Parapuzzle.Variation.denominator
+#print axioms Periods.Parapuzzle.Variation.small
+#print axioms Periods.Parapuzzle.Variation.Disk.zero
+#print axioms Periods.Parapuzzle.Variation.Disk.holomorphic
+#print axioms Periods.Parapuzzle.Variation.equation
+#print axioms Periods.Parapuzzle.Variation.Disk.parts
+#print axioms Periods.Parapuzzle.Variation.measurable
+#print axioms Periods.Parapuzzle.Variation.Disk.agree
+#print axioms Periods.Parapuzzle.Variation.Disk.measurable
+#print axioms Periods.Parapuzzle.Variation.Disk.oriented
+#print axioms Periods.Parapuzzle.Variation.compact_bound
+#print axioms Periods.Parapuzzle.Variation.compose
+#print axioms Periods.Parapuzzle.Variation.relation
+#print axioms Periods.Parapuzzle.Variation.relative
+#print axioms Periods.Parapuzzle.Variation.escape
+#print axioms Periods.Parapuzzle.Variation.asymptotic
+#print axioms Periods.Parapuzzle.Variation.compare
+#print axioms Periods.Parapuzzle.Variation.preserves
+#print axioms Periods.Parapuzzle.Variation.flat
+#print axioms Periods.Parapuzzle.Variation.constant
+#print axioms Periods.Parapuzzle.Variation.pin_origin
+#print axioms Periods.Parapuzzle.Variation.pin_value
+#print axioms Periods.Parapuzzle.Variation.rigid_disk
 #print axioms Periods.Parapuzzle.AccessPlane.descend
 #print axioms Periods.Parapuzzle.AccessPlane.Branch.far
 #print axioms Periods.Parapuzzle.AccessPlane.Branch.same
