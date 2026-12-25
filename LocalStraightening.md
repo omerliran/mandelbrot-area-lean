@@ -546,3 +546,14 @@ $$
 The denominator is the product of the positive Jacobian of $Y$ with the nonzero holomorphic derivative component of $XY^{-1}$ at $Yz$. Joint continuity of the derivatives and a common compact support give a common bound below one, first for $X=\Phi$, $Y=J_t$ and then for $X=J_t$, $Y=J_q$ locally at each $q$. The first pair gives uniformly controlled normalized global straightenings $H_t$. The second pair has the extra feature that the conjugates in the quotient are independent of $t$.
 
 For this second equation fix $q$ and its gluing disk $S_q=J_q S$. Put the coefficient of $J_t J_q^{-1}$ off $S_q$, pull back by the *fixed* first exit of $P_q$ on $S_q$, and set it to zero on the filled set. It is holomorphic in $t$ at every spatial point, including those on the boundaries of the exit levels. [Gluing.fixed_plane](swarm/straightening/Fixed.lean) applies Ahlfors–Bers on the coordinate lines and [Hartogs](MandelbrotArea/FixedMotionJet.lean) to obtain normalized auxiliary solutions $L_t$, holomorphic at each fixed label, with $L_q=\mathrm{id}$. The next problem is to compare $L_t$ with $H_t^{-1}H_q$ on an equal-label fiber. No holomorphic dependence for $H_t$ on the whole parameter neighborhood is asserted.
+
+## Comparing normalized solutions at almost every point
+
+The auxiliary solution and the comparison of straightening charts arise from different constructions. [Spatial.identify](MandelbrotArea/WeakSpatialIdentify.lean) identifies the holomorphic derivative component of a continuous function $F$ with its locally integrable weak derivative $g$ at almost every real differentiability point. Subtract its affine tangent, test on a disk of radius $r$ with a smooth cutoff equal to one on the concentric half disk, and use the derivative bound $C/r$. If the tangent error is bounded by $\varepsilon r$ on this disk, [the estimate](MandelbrotArea/WeakSpatialScale.lean) is
+$$
+ \tfrac14|\partial F(x)-g(x)|\le C\varepsilon+
+ \frac{1}{\pi r^2}\int_{D(x,r)} |g(z)-g(x)|\,dA(z).
+$$
+Lebesgue differentiation suffices. This avoids a continuous differentiability hypothesis on the Cauchy integral.
+
+[The joint proof](swarm/straightening/Spatial.lean) applies the result to the Beurling transform and uses the circle-moment calculation for the other component. The principal solution therefore satisfies the classical Beltrami equation almost everywhere. Two maps with the same coefficient have a complex-differentiable comparison almost everywhere, by the chain rule for the inverse at points where both real derivatives exist and null sets pull back. If the second map satisfies the geometric, bounded-displacement and null-pullback conditions of a change of charts, the square integral estimate forces the comparison to be a translation. Decay of both displacements at infinity makes the translation zero. The outstanding fiber step is to recover this coefficient for the comparison of two actual straightening charts with the same label.

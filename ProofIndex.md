@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,906 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,255 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,924 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,259 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -8312,6 +8312,10 @@ These 37,906 theorem names come from the Lean environment used by [Audit.lean](A
 * [WalkShift](MandelbrotArea/WalkShift.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Hop.`** `adjust` `follow`
 * [WaveGap](MandelbrotArea/WaveGap.lean) **`MandelbrotArea.AnalyticSum.`** `Cell.diff` `Cell.gap` `Cell.lower` `Cell.near` `Cell.no_zero` `Cell.reach` `Extension.increase`
 * [WeakPower](MandelbrotArea/WeakPower.lean) **`MandelbrotArea.Rank.`** `peeling` `select` `subroot`
+* [WeakSpatialAffine](MandelbrotArea/WeakSpatialAffine.lean) **`MandelbrotArea.Periods.Parapuzzle.Spatial.`** `Test.compact` `Test.cont` `Test.out` `Weak.ball` `affine`
+* [WeakSpatialIdentify](MandelbrotArea/WeakSpatialIdentify.lean) **`MandelbrotArea.Periods.Parapuzzle.Spatial.`** `identify`
+* [WeakSpatialScale](MandelbrotArea/WeakSpatialScale.lean) **`MandelbrotArea.Periods.Parapuzzle.Spatial.`** `Test.mass` `difference` `estimate`
+* [WeakSpatialTest](MandelbrotArea/WeakSpatialTest.lean) **`MandelbrotArea.Periods.Parapuzzle.Spatial.`** `Test.bound` `Test.core` `Test.lower` `Test.smooth` `Test.upper` `Test.vanish` `part.eq_1` `part_le` `tests`
 * [WeightedBalance](MandelbrotArea/WeightedBalance.lean) **`MandelbrotArea.Periods.Renorm.Contraction.Carve.`** `Balance.power_next` `Balance.reserve` `Visit.exchange`
 * [WeightedCuts](MandelbrotArea/WeightedCuts.lean) **`MandelbrotArea.Periods.Renorm.Contraction.Carve.`** `Bill.add` `Bill.skip` `Bill.zero` `Entry.branch` `Entry.earlier` `Entry.paid` `Entry.pos` `Entry.regular` `Entry.small` `Saving.bound` `Saving.gt` `Saving.lt` `Saving.pos` `Visit.entry` `saving`
 * [WeightedDescent](MandelbrotArea/WeightedDescent.lean) **`MandelbrotArea.Periods.Renorm.Contraction.Carve.`** `Balance.rim_next` `encounter` `follow_marked` `follow_rim`

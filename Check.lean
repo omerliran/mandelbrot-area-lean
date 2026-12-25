@@ -12,6 +12,10 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.WeakSpatialTest
+import MandelbrotArea.WeakSpatialAffine
+import MandelbrotArea.WeakSpatialScale
+import MandelbrotArea.WeakSpatialIdentify
 import MandelbrotArea.FixedMotionJet
 import MandelbrotArea.MarkedPlaneEntire
 import MandelbrotArea.MarkedPlanePin
@@ -2622,6 +2626,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Spatial.part_le
+#check Periods.Parapuzzle.Spatial.tests
+#check Periods.Parapuzzle.Spatial.Test.compact
+#check Periods.Parapuzzle.Spatial.Test.out
+#check Periods.Parapuzzle.Spatial.Test.cont
+#check Periods.Parapuzzle.Spatial.Weak.ball
+#check Periods.Parapuzzle.Spatial.affine
+#check Periods.Parapuzzle.Spatial.Test.mass
+#check Periods.Parapuzzle.Spatial.difference
+#check Periods.Parapuzzle.Spatial.estimate
+#check Periods.Parapuzzle.Spatial.identify
 #check Periods.Parapuzzle.Drive.supported
 #check Periods.Parapuzzle.Drive.axes
 #check Periods.Parapuzzle.Normalize.escape
@@ -11175,6 +11190,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Spatial.part_le
+#print axioms Periods.Parapuzzle.Spatial.tests
+#print axioms Periods.Parapuzzle.Spatial.Test.compact
+#print axioms Periods.Parapuzzle.Spatial.Test.out
+#print axioms Periods.Parapuzzle.Spatial.Test.cont
+#print axioms Periods.Parapuzzle.Spatial.Weak.ball
+#print axioms Periods.Parapuzzle.Spatial.affine
+#print axioms Periods.Parapuzzle.Spatial.Test.mass
+#print axioms Periods.Parapuzzle.Spatial.difference
+#print axioms Periods.Parapuzzle.Spatial.estimate
+#print axioms Periods.Parapuzzle.Spatial.identify
 #print axioms Periods.Parapuzzle.Drive.supported
 #print axioms Periods.Parapuzzle.Drive.axes
 #print axioms Periods.Parapuzzle.Normalize.escape

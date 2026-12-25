@@ -27,3 +27,5 @@ The stronger conclusion `Gluing.on_disk` uses the compact buffer in the actual r
 [Solve.lean](Solve.lean) derives `Gluing.solve_frame` for a specified exterior marking. It constructs the normalized principal chart for the glued plane and identifies its monic centered quadratic directly at infinity.
 
 [Fixed.lean](Fixed.lean) constructs `Gluing.markings` with common support and distortion bounds. `Gluing.fixed_plane` solves the auxiliary Beltrami problem on a fixed source with holomorphic dependence on both parameters.
+
+[Spatial.lean](Spatial.lean) identifies both Wirtinger derivatives of the principal map almost everywhere. `Gluing.normalized_unique` compares it with an independently constructed normalized change having the same differential equation.
