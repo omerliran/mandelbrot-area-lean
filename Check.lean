@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PlaneMotionTriple
+import MandelbrotArea.PlaneMotionPointwise
+import MandelbrotArea.PlaneMotionStepanov
+import MandelbrotArea.PlaneMotionTrace
+import MandelbrotArea.PlaneMotionSquare
+import MandelbrotArea.PlaneMotionAverages
+import MandelbrotArea.PlaneMotionSmooth
+import MandelbrotArea.PlaneMotionCapture
 import MandelbrotArea.TransverseSlice
 import MandelbrotArea.TransverseAxis
 import MandelbrotArea.TransverseTube
@@ -2510,6 +2518,40 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Motion.Joined.symm
+#check Periods.Parapuzzle.Motion.Joined.null_iff
+#check Periods.Parapuzzle.Motion.Joined.triples
+#check Periods.Parapuzzle.Motion.Joined.bound
+#check Periods.Parapuzzle.Motion.local_quadratic
+#check Periods.Parapuzzle.Motion.piece_closed
+#check Periods.Parapuzzle.Motion.Piece.small
+#check Periods.Parapuzzle.Motion.piece_lipschitz
+#check Periods.Parapuzzle.Motion.SquareBound.pieces
+#check Periods.Parapuzzle.Motion.approximate
+#check Periods.Parapuzzle.Motion.extend_deriv
+#check Periods.Parapuzzle.Motion.same_deriv
+#check Periods.Parapuzzle.Motion.SquareBound.differentiable
+#check Periods.Parapuzzle.Motion.Joined.differentiable
+#check Periods.Parapuzzle.Motion.Joined.ae_pull
+#check Periods.Parapuzzle.Motion.Joined.ae_both
+#check Periods.Parapuzzle.Motion.inverse_complex
+#check Periods.Parapuzzle.Motion.complex_of_same
+#check Periods.Parapuzzle.Motion.Joined.conformal_trace
+#check Periods.Parapuzzle.Motion.quotient_cont
+#check Periods.Parapuzzle.Motion.SquareBound.square_integral
+#check Periods.Parapuzzle.Motion.integral_limit
+#check Periods.Parapuzzle.Motion.translate
+#check Periods.Parapuzzle.Motion.SquareBound.entire
+#check Periods.Parapuzzle.Motion.area
+#check Periods.Parapuzzle.Motion.moving_bound
+#check Periods.Parapuzzle.Motion.moving_constant
+#check Periods.Parapuzzle.Motion.Joined.translation
+#check Periods.Parapuzzle.Motion.Joined.parameter_eq
+#check Periods.Parapuzzle.Motion.inverse_at
+#check Periods.Parapuzzle.Motion.ae_quad
+#check Periods.Parapuzzle.Motion.conformal_preimage
+#check Periods.Parapuzzle.Motion.saturated
+#check Periods.Parapuzzle.Motion.captured_rigidity
 #check Periods.Parapuzzle.CutAt.vertical
 #check Periods.Parapuzzle.isolated_vertical
 #check Periods.Parapuzzle.Surface.slice
@@ -10695,6 +10737,40 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Motion.Joined.symm
+#print axioms Periods.Parapuzzle.Motion.Joined.null_iff
+#print axioms Periods.Parapuzzle.Motion.Joined.triples
+#print axioms Periods.Parapuzzle.Motion.Joined.bound
+#print axioms Periods.Parapuzzle.Motion.local_quadratic
+#print axioms Periods.Parapuzzle.Motion.piece_closed
+#print axioms Periods.Parapuzzle.Motion.Piece.small
+#print axioms Periods.Parapuzzle.Motion.piece_lipschitz
+#print axioms Periods.Parapuzzle.Motion.SquareBound.pieces
+#print axioms Periods.Parapuzzle.Motion.approximate
+#print axioms Periods.Parapuzzle.Motion.extend_deriv
+#print axioms Periods.Parapuzzle.Motion.same_deriv
+#print axioms Periods.Parapuzzle.Motion.SquareBound.differentiable
+#print axioms Periods.Parapuzzle.Motion.Joined.differentiable
+#print axioms Periods.Parapuzzle.Motion.Joined.ae_pull
+#print axioms Periods.Parapuzzle.Motion.Joined.ae_both
+#print axioms Periods.Parapuzzle.Motion.inverse_complex
+#print axioms Periods.Parapuzzle.Motion.complex_of_same
+#print axioms Periods.Parapuzzle.Motion.Joined.conformal_trace
+#print axioms Periods.Parapuzzle.Motion.quotient_cont
+#print axioms Periods.Parapuzzle.Motion.SquareBound.square_integral
+#print axioms Periods.Parapuzzle.Motion.integral_limit
+#print axioms Periods.Parapuzzle.Motion.translate
+#print axioms Periods.Parapuzzle.Motion.SquareBound.entire
+#print axioms Periods.Parapuzzle.Motion.area
+#print axioms Periods.Parapuzzle.Motion.moving_bound
+#print axioms Periods.Parapuzzle.Motion.moving_constant
+#print axioms Periods.Parapuzzle.Motion.Joined.translation
+#print axioms Periods.Parapuzzle.Motion.Joined.parameter_eq
+#print axioms Periods.Parapuzzle.Motion.inverse_at
+#print axioms Periods.Parapuzzle.Motion.ae_quad
+#print axioms Periods.Parapuzzle.Motion.conformal_preimage
+#print axioms Periods.Parapuzzle.Motion.saturated
+#print axioms Periods.Parapuzzle.Motion.captured_rigidity
 #print axioms Periods.Parapuzzle.CutAt.vertical
 #print axioms Periods.Parapuzzle.isolated_vertical
 #print axioms Periods.Parapuzzle.Surface.slice

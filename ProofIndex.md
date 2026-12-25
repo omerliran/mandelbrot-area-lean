@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,393 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,143 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,429 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,151 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1859,6 +1859,14 @@ These 37,393 theorem names come from the Lean environment used by [Audit.lean](A
 * [PhysicalChain](MandelbrotArea/PhysicalChain.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.`** `Labels.capture` `Labels.convert` `Labels.guard` `Labels.nonzero` `Labels.one` `Landing.neighbor`
 * [PhysicalGrowth](MandelbrotArea/PhysicalGrowth.lean) **`MandelbrotArea.Periods.Renorm.Visits.`** `physical_growth`
 * [PickGrowth](MandelbrotArea/PickGrowth.lean) **`MandelbrotArea.Univalent.`** `edge` `pick_growth`
+* [PlaneMotionAverages](MandelbrotArea/PlaneMotionAverages.lean) **`MandelbrotArea.Periods.Parapuzzle.Motion.`** `integral_limit`
+* [PlaneMotionCapture](MandelbrotArea/PlaneMotionCapture.lean) **`MandelbrotArea.Periods.Parapuzzle.Motion.`** `ae_quad` `captured_rigidity` `conformal_preimage` `inverse_at` `saturated`
+* [PlaneMotionPointwise](MandelbrotArea/PlaneMotionPointwise.lean) **`MandelbrotArea.Periods.Parapuzzle.Motion.`** `Piece.eq_1` `Piece.small` `SquareBound.pieces` `local_quadratic` `piece_closed` `piece_lipschitz`
+* [PlaneMotionSmooth](MandelbrotArea/PlaneMotionSmooth.lean) **`MandelbrotArea.Periods.Parapuzzle.Motion.`** `Joined.parameter_eq` `Joined.translation` `SquareBound.entire` `area` `moving_bound` `moving_constant` `quotient.eq_1` `translate`
+* [PlaneMotionSquare](MandelbrotArea/PlaneMotionSquare.lean) **`MandelbrotArea.Periods.Parapuzzle.Motion.`** `SquareBound.square_integral` `quotient_cont`
+* [PlaneMotionStepanov](MandelbrotArea/PlaneMotionStepanov.lean) **`MandelbrotArea.Periods.Parapuzzle.Motion.`** `Joined.differentiable` `SquareBound.differentiable` `approximate` `extend_deriv` `same_deriv`
+* [PlaneMotionTrace](MandelbrotArea/PlaneMotionTrace.lean) **`MandelbrotArea.Periods.Parapuzzle.Motion.`** `Joined.ae_both` `Joined.ae_pull` `Joined.conformal_trace` `complex_of_same` `inverse_complex`
+* [PlaneMotionTriple](MandelbrotArea/PlaneMotionTriple.lean) **`MandelbrotArea.Periods.Parapuzzle.Motion.Joined.`** `bound` `null_iff` `symm` `triples`
 * [PlanePolynomial](MandelbrotArea/PlanePolynomial.lean) **`MandelbrotArea.Diagonal.Poly.`** `along` `analytic` `brecOn` `first` `one` `partials` `pow` `second` `subst` `two` `zero`
 * [Plateau](MandelbrotArea/Plateau.lean) **`MandelbrotArea.ArithmeticTerm.`** `Elementary.level` `Elementary.tri` `plateau.eq_1` `plateau_eq` `shift` `shifted` `tent` `triangle.eq_1`
 * [PointwiseSplit](MandelbrotArea/PointwiseSplit.lean) **`MandelbrotArea.Periods.ReturnRatio.`** `alternative` `at_closure` `belongs` `component_disk` `component_frontier` `exact_split` `frontier_eq` `saturated`

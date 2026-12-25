@@ -283,3 +283,32 @@ $$
 The hypotheses are [Surface](MandelbrotArea/TransverseSlice.lean) and [Interpolates](MandelbrotArea/TransverseInterpolate.lean). In particular they require neither inverse motions nor degree bounds. The proof constructs [an isolating disk](MandelbrotArea/TransverseTube.lean), [continuous inverse selections](MandelbrotArea/TransverseSelect.lean) and [transfer along the whole interpolation](MandelbrotArea/TransverseTransport.lean). The nonsimple points are handled by proving that failure of local injectivity relative to $X$ occurs only on a countable set. Different choices of the exterior extension are allowed in every chart.
 
 For the intended application $B$ is the extended straightening of $G_{s,t}$, $E=M$, and $X$ is the selected connectedness locus. Existence of these families with the stated properties and exclusion of a constant open disk for the original return family still require proof.
+
+## A direct route through the regularity needed for constant disks
+
+The motion used to exclude a constant disk need not be extended from a nondense set of dynamical labels. At the chosen repelling parameters, both exteriors are dense by the empty-interior result. Take the continuous extension between their closures. Separation and equicontinuity follow from Schottky for triples and the normal family theorem. The extension is bijective by the reverse correspondence. For each triple the Schottky bound gives a uniform number $C$ with
+$$
+ |H(y)-H(x)|\le C |H(z)-H(x)| \quad (|y-x|\le |z-x|).
+$$
+This holds also for the straightening homeomorphisms from principal solutions by moving the Beltrami coefficient from zero to its final value. Both directions of null preservation follow from the proved holomorphic motion theorem. The following steps replace the use of a general quasiconformal extension theorem.
+
+For a homeomorphism with this triple bound let $\nu(A)=|H(A)|$. The disk about $H(x)$ of radius $|H(x+t)-H(x)|/C$ lies in the image of the disk about $x$ of radius $|t|$. Hence
+$$
+ \pi |H(x+t)-H(x)|^2 \le C^2 \nu(\overline{B}(x,|t|)).
+$$
+By differentiation of measures the upper pointwise Lipschitz constant is finite almost everywhere. On each closed set of points where the bound $|H(y)-H(x)|\le n|y-x|$ holds for $|y-x|<1$, use Rademacher locally. At a density point of the set, approximate $y$ by a point $z$ of the set with $|y-z|=o(|y-x|)$ and use the Lipschitz bound centered at $z$. This gives real differentiability without restriction. The reversed motion has this property too. Null preservation and the chain rule give invertible differentials almost everywhere.
+
+Integrating the disk bound in $x$ on a compact set and interchanging the integrals gives a uniform local square integral bound on the difference quotients. The quotients therefore converge in local integral norm to the a.e. derivatives. One way to identify the derivatives of the principal solutions on the little filled sets is the circle moment formula described below. On that set the exterior motion $H$ agrees with the composition of the two straightenings. At density points its differential must agree with that composition, so $H$ has vanishing $\bar\partial$ a.e. there. Pull back by the conjugacy and use capture. The disk average argument below then gives global rigidity.
+
+There is also a shorter orientation check. The self-conjugacy $S$ in the straightened plane is global with $S(z)/z\to a\ne0$ at infinity. In exterior coordinates let $W=\Phi S\Psi$. Then $W(u)/u$ is continuous and nonzero on the exterior including infinity, so it has a continuous log $A$ by inversion to a disk. On a connected collar $A(u^2)-2A(u)$ is an integer multiple of $2\pi i$, constant throughout the collar. Add that constant to $A$ to obtain exact doubling. Bounds on a compact annulus give $|A(u)|\le C\log|u|$ and $\log|W(u)|\ge b\log|u|$ with $b>0$, precisely the bounds in the preceding normal-family argument for agreement on the little Julia set.
+## Lean result on rigidity from a single return
+
+[captured_rigidity](MandelbrotArea/PlaneMotionCapture.lean) proves parameter equality from the following data. The first parameter is all-repelling with a quadratic-like return containing the critical orbit of the return. A whole-plane conjugacy of the global quadratics, obtained between two surjective slices of a holomorphic motion, has bounded displacement and is complex differentiable outside the global filled set. It maps the little filled set into the target of a pair of charts. The charts agree through the conjugacy there and are complex differentiable almost everywhere on their respective filled sets. The second chart also comes from a motion. The proof uses the capture and empty-interior results above.
+
+A direct [smoothing argument](MandelbrotArea/PlaneMotionSmooth.lean) now avoids the use of weak derivatives for the exterior motion. If $H$ is complex differentiable almost everywhere, for each $R>0$
+$$
+ z\longmapsto \int_{|w-z|\le R}H(w)\,dA(w)
+$$
+is entire. Indeed the difference quotient is the integral of the difference quotients of $H$ on a fixed disk. The uniform square bound and a.e. convergence give convergence of these integrals by bounded truncations. Subtract $\pi R^2 z$ and apply Liouville, then let $R$ shrink. Thus bounded displacement implies translation, and comparing the quadratic conjugacy at 0 and 1 gives equality of the parameters.
+
+For the principal solutions $P(z)=z+\pi^{-1}\int \nu(t)/(z-t)\,dA(t)$ we can test a real differential by taking the circle average of $(z-x)P(z)$ and dividing by $r^2$. Cauchy's formula and Fubini identify the result with the disk average of $\nu$. At a point of real differentiability the limit picks out the coefficient of $\overline{z-x}$. Hence the derivative is complex linear almost everywhere on $\{\nu=0\}$. This last paragraph, construction of the exterior motion and identification on the little filled set are separate from the rigidity theorem.
