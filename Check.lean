@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SparseGrowthAlgebra
+import MandelbrotArea.SparseGrowthPolynomial
+import MandelbrotArea.SparseGrowthSum
+import MandelbrotArea.SparseGrowthProfile
+import MandelbrotArea.SparseGrowthEnvelope
+import MandelbrotArea.SparseGrowthFactor
+import MandelbrotArea.SparseGrowthTransfer
+import MandelbrotArea.SparseGrowthAlmost
+import MandelbrotArea.SparseGrowthUniform
+import MandelbrotArea.SparseGrowthSegment
+import MandelbrotArea.SparseGrowthAvoid
 import MandelbrotArea.SparsePoleNear
 import MandelbrotArea.SparsePoleWindow
 import MandelbrotArea.SparsePoleResidual
@@ -2460,6 +2471,44 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.SparseGrowth.Slow.mono
+#check Periods.SparseGrowth.slow_const
+#check Periods.SparseGrowth.Slow.mul
+#check Periods.SparseGrowth.Slow.add
+#check Periods.SparseGrowth.Slow.pow
+#check Periods.SparseGrowth.slow_linear
+#check Periods.SparseGrowth.slow_nat
+#check Periods.SparseGrowth.slow_depth
+#check Periods.SparseGrowth.slow_toll
+#check Periods.SparseGrowth.term
+#check Periods.SparseGrowth.first_max
+#check Periods.SparseGrowth.shrink
+#check Periods.SparseGrowth.profile_step
+#check Periods.SparseGrowth.profile_tail
+#check Periods.SparseGrowth.initial
+#check Periods.SparseGrowth.envelope
+#check Periods.SparseGrowth.inherit_rate
+#check Periods.SparseGrowth.slow_factor
+#check Periods.SparseGrowth.recurrence
+#check Periods.SparseGrowth.transfer
+#check Periods.SparseGrowth.equivalence
+#check Periods.SparseGrowth.coverage
+#check Periods.SparseGrowth.parameter_ae
+#check Periods.SparseGrowth.missed_ae
+#check Periods.SparseGrowth.dynamical_ae
+#check Periods.SparseGrowth.large_null
+#check Periods.SparseGrowth.Slow.uniform
+#check Periods.SparseGrowth.Slow.sum
+#check Periods.SparseGrowth.slow_inverse
+#check Periods.SparseGrowth.slow_returns
+#check Periods.SparseGrowth.slow_expansion
+#check Periods.SparseGrowth.quotient
+#check Periods.SparseGrowth.split_exp
+#check Periods.SparseGrowth.segments
+#check Periods.SparseGrowth.slow_full
+#check Periods.SparseGrowth.avoids
+#check Periods.SparseGrowth.critical_away
+#check Periods.SparseGrowth.joint
 #check Periods.SparsePole.half
 #check Periods.SparsePole.radius
 #check Periods.SparsePole.close_factor
@@ -10449,6 +10498,44 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.SparseGrowth.Slow.mono
+#print axioms Periods.SparseGrowth.slow_const
+#print axioms Periods.SparseGrowth.Slow.mul
+#print axioms Periods.SparseGrowth.Slow.add
+#print axioms Periods.SparseGrowth.Slow.pow
+#print axioms Periods.SparseGrowth.slow_linear
+#print axioms Periods.SparseGrowth.slow_nat
+#print axioms Periods.SparseGrowth.slow_depth
+#print axioms Periods.SparseGrowth.slow_toll
+#print axioms Periods.SparseGrowth.term
+#print axioms Periods.SparseGrowth.first_max
+#print axioms Periods.SparseGrowth.shrink
+#print axioms Periods.SparseGrowth.profile_step
+#print axioms Periods.SparseGrowth.profile_tail
+#print axioms Periods.SparseGrowth.initial
+#print axioms Periods.SparseGrowth.envelope
+#print axioms Periods.SparseGrowth.inherit_rate
+#print axioms Periods.SparseGrowth.slow_factor
+#print axioms Periods.SparseGrowth.recurrence
+#print axioms Periods.SparseGrowth.transfer
+#print axioms Periods.SparseGrowth.equivalence
+#print axioms Periods.SparseGrowth.coverage
+#print axioms Periods.SparseGrowth.parameter_ae
+#print axioms Periods.SparseGrowth.missed_ae
+#print axioms Periods.SparseGrowth.dynamical_ae
+#print axioms Periods.SparseGrowth.large_null
+#print axioms Periods.SparseGrowth.Slow.uniform
+#print axioms Periods.SparseGrowth.Slow.sum
+#print axioms Periods.SparseGrowth.slow_inverse
+#print axioms Periods.SparseGrowth.slow_returns
+#print axioms Periods.SparseGrowth.slow_expansion
+#print axioms Periods.SparseGrowth.quotient
+#print axioms Periods.SparseGrowth.split_exp
+#print axioms Periods.SparseGrowth.segments
+#print axioms Periods.SparseGrowth.slow_full
+#print axioms Periods.SparseGrowth.avoids
+#print axioms Periods.SparseGrowth.critical_away
+#print axioms Periods.SparseGrowth.joint
 #print axioms Periods.SparsePole.half
 #print axioms Periods.SparsePole.radius
 #print axioms Periods.SparsePole.close_factor

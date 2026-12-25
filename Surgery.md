@@ -5,6 +5,65 @@ namespace is `MandelbrotArea.Periods.Surgery`. The symbols $R$ and $r$
 are the dynamical pullback scale and the fixed source radius in the
 [parameter chart criterion](MandelbrotArea/DistortionData.lean), respectively.
 
+## A common growth bound in the dynamical plane
+
+The following [conclusion](MandelbrotArea/SparseGrowthAvoid.lean)
+holds for planar almost every $c$ satisfying `InfiniteReturns c`.
+Fix **any** $\varepsilon>0$ and write $L=\exp(\varepsilon\sqrt n)$.
+For all sufficiently large $n$ the three estimates hold simultaneously.
+$$
+\begin{aligned}
+ |P_i|&>1/L && (0\le i\le n),\\
+ |z-c|&>1/L &&(f_c^i(z)=0,\ 0\le i\le n),\\
+ 1/L\le |(f_c^m)'(P_i)|&\le L && (0\le i,\ 0\le m,\ i+m\le n).
+\end{aligned}
+$$
+Here $P_i=f_c^i(c)$. In particular $\log |(f_c^n)'(c)|=o(\sqrt n)$.
+This uses ambient planar area, even if the whole set in question
+eventually proves to have area zero.
+
+There is a separate [pointwise equivalence](MandelbrotArea/SparseGrowthTransfer.lean).
+At **every** such $c$ failing `Ample c`,
+$$
+ \log^+ |D_n|=o(\sqrt n)\quad\Longleftrightarrow\quad
+ \log^+ |P'_n|=o(\sqrt n),\qquad D_n=(f_c^n)'(c).
+$$
+Thus if the parameter derivative has this rate and the dynamical
+derivative violates it, coverage follows.
+
+### Proof
+
+Apply [the comparison for an initial fraction](#transferring-derivative-bounds-from-any-initial-fraction)
+with $b=16$ and $h=\lfloor n/16\rfloor+1$. Since
+$|D_{i+1}|=2|P_i||D_i|$ and $1/|D_{i+1}|\le(i+2)^3$,
+we have $|D_i|/|P_i|\le 2(i+2)^3 |D_i|^2$.
+[Select a maximum](MandelbrotArea/SparseGrowthSum.lean) among the
+first $h$ derivatives. Outside coverage this gives, for all large $n$,
+$$
+ |D_n|\le g_n |D_i|^2,\qquad 16i\le n,
+$$
+where [the factor](MandelbrotArea/SparseGrowthFactor.lean) is a fixed
+polynomial and logarithmic cost times $1+|P'_n|$. Assume that
+$\log^+|P'_n|=o(\sqrt n)$. Given $\delta>0$, eventually
+$g_n\le \exp(\delta\sqrt n/2)$. Choose $A\ge0$ to cover the finite
+initial segment, including $D_0=1$. [Induction](MandelbrotArea/SparseGrowthEnvelope.lean)
+gives $\log|D_n|\le A n^{1/4}+\delta\sqrt n$ since
+$2i^{1/4}\le n^{1/4}$ and $2\sqrt i\le\sqrt n/2$.
+Let $\delta$ decrease to zero. The reverse direction follows from the
+polynomial upper bound for $|P'_n|/|D_n|$.
+
+The [parameter disk theorem](#a-square-root-rate-for-parameter-disks)
+gives the premise on a full measure subset of $M$, and
+[coverage holds on a null set](MandelbrotArea/AreaDisks.lean).
+Apply the equivalence. The [segment estimate](MandelbrotArea/SparseGrowthSegment.lean)
+uses $D_{i+m}/D_i$. The same rate holds for $|P_i|^{-1}$ and
+[the sum](MandelbrotArea/SparseGrowthUniform.lean) of $|D_i|/|P_i|$
+through $n$. A preimage at distance $d$ forces this sum to be at least
+$1/d$. This proves all three bounds on one full measure set.
+
+The estimates leave open the area of the parameters obeying all
+three bounds. They give no uniform inradius for an attracting component.
+
 ## Transferring derivative bounds from any initial fraction
 
 Let $P_n=f_c^n(c)$, $D_n=(f_c^n)'(c)$, with $P'_n$ denoting

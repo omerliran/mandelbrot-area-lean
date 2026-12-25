@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,175 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,093 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,216 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,104 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -6126,6 +6126,17 @@ These 37,175 theorem names come from the Lean environment used by [Audit.lean](A
 * [SparseCenters](MandelbrotArea/SparseCenters.lean) **`MandelbrotArea.Periods.CenterPotential.`** `contribution` `scarce` `scarce_ae`
 * [SparseCircle](MandelbrotArea/SparseCircle.lean) **`MandelbrotArea.Periods.Renorm.Visits.Punctures.Contacts.FewHits.`** `fill`
 * [SparseDecay](MandelbrotArea/SparseDecay.lean) **`MandelbrotArea.Fabry.`** `consequence` `contraction_radius` `exponential`
+* [SparseGrowthAlgebra](MandelbrotArea/SparseGrowthAlgebra.lean) **`MandelbrotArea.Periods.SparseGrowth.`** `Slow.add` `Slow.bound` `Slow.mono` `Slow.mul` `Slow.nonneg` `Slow.pow` `slow_const`
+* [SparseGrowthAlmost](MandelbrotArea/SparseGrowthAlmost.lean) **`MandelbrotArea.Periods.SparseGrowth.`** `dynamical_ae` `large_null` `missed_ae` `parameter_ae`
+* [SparseGrowthAvoid](MandelbrotArea/SparseGrowthAvoid.lean) **`MandelbrotArea.Periods.SparseGrowth.`** `avoids` `critical_away` `joint`
+* [SparseGrowthEnvelope](MandelbrotArea/SparseGrowthEnvelope.lean) **`MandelbrotArea.Periods.SparseGrowth.`** `envelope` `inherit_rate` `initial` `profile.eq_1`
+* [SparseGrowthFactor](MandelbrotArea/SparseGrowthFactor.lean) **`MandelbrotArea.Periods.SparseGrowth.`** `recurrence` `slow_factor`
+* [SparseGrowthPolynomial](MandelbrotArea/SparseGrowthPolynomial.lean) **`MandelbrotArea.Periods.SparseGrowth.`** `slow_depth` `slow_linear` `slow_nat` `slow_toll`
+* [SparseGrowthProfile](MandelbrotArea/SparseGrowthProfile.lean) **`MandelbrotArea.Periods.SparseGrowth.`** `profile_step` `profile_tail` `shrink`
+* [SparseGrowthSegment](MandelbrotArea/SparseGrowthSegment.lean) **`MandelbrotArea.Periods.SparseGrowth.`** `quotient` `segments` `slow_full` `split_exp`
+* [SparseGrowthSum](MandelbrotArea/SparseGrowthSum.lean) **`MandelbrotArea.Periods.SparseGrowth.`** `first_max` `term`
+* [SparseGrowthTransfer](MandelbrotArea/SparseGrowthTransfer.lean) **`MandelbrotArea.Periods.SparseGrowth.`** `coverage` `equivalence` `transfer`
+* [SparseGrowthUniform](MandelbrotArea/SparseGrowthUniform.lean) **`MandelbrotArea.Periods.SparseGrowth.`** `Slow.sum` `Slow.uniform` `slow_expansion` `slow_inverse` `slow_returns`
 * [SparsePoleAnnulus](MandelbrotArea/SparsePoleAnnulus.lean) **`MandelbrotArea.Periods.SparsePole.`** `annulus` `smaller`
 * [SparsePoleBound](MandelbrotArea/SparsePoleBound.lean) **`MandelbrotArea.Periods.SparsePole.`** `compare` `frame_bound`
 * [SparsePoleExpansion](MandelbrotArea/SparsePoleExpansion.lean) **`MandelbrotArea.Periods.SparsePole.`** `depth_radius` `short`

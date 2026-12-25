@@ -6,6 +6,8 @@ Start with the [research ledger](ResearchLedger.md) and the [ScienceJournal swar
 
 The [swarm proof directory](swarm/README.md) contains the checker version, twelve formal goals, four proof files and replay instructions. The [root implication](swarm/proofs/AreaFromRadial.lean) requires both open statements and the [radial identity](swarm/proofs/RadialReduction.lean). Each file is checked with its own ScienceJournal context and Mathlib alone.
 
+[A common growth bound in the dynamical plane](Surgery.md#a-common-growth-bound-in-the-dynamical-plane). For almost every parameter with infinite returns, the logarithms of all derivative magnitudes along the first n iterates are uniformly o(√n). The same scale controls approach to zero and to every precritical point.
+
 [Transferring derivative bounds from any initial fraction](Surgery.md#transferring-derivative-bounds-from-any-initial-fraction). Lean proves a finite choice between a bounded center score and a comparison of the two derivatives. The orbit sum in the comparison needs only an arbitrarily short initial fraction.
 
 [Which geometric copies can exist](Distortion.md#which-geometric-copies-can-exist). For a noncenter, uniformly controlled geometric copies are equivalent to infinitely many bounded scores. Lean also proves coverage for a sequence with growing distortion at an explicit logarithmic rate.
