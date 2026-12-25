@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LittleBoundaryLift
+import MandelbrotArea.LittleBoundaryGrowth
+import MandelbrotArea.LittleBoundaryTest
+import MandelbrotArea.LittleBoundaryPoint
+import MandelbrotArea.LittleBoundaryRigidity
+import MandelbrotArea.LittleBoundaryAgreement
+import MandelbrotArea.LittleBoundaryCycle
+import MandelbrotArea.LittleBoundaryConstant
 import MandelbrotArea.PlaneExteriorUniform
 import MandelbrotArea.PlaneExteriorExtension
 import MandelbrotArea.PlaneExteriorDynamics
@@ -2526,6 +2534,58 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Rim.band_preconnected
+#check Periods.Parapuzzle.Rim.ann_square
+#check Periods.Parapuzzle.Rim.band_sub
+#check Periods.Parapuzzle.Rim.ann_sub
+#check Periods.Parapuzzle.Rim.exact_lift
+#check Periods.Parapuzzle.Rim.log_lift
+#check Periods.Parapuzzle.Rim.room_square
+#check Periods.Parapuzzle.Rim.down
+#check Periods.Parapuzzle.Rim.descend
+#check Periods.Parapuzzle.Rim.log_bound
+#check Periods.Parapuzzle.Rim.difference
+#check Periods.Parapuzzle.Rim.hyperbolic
+#check Periods.Parapuzzle.Rim.controlled
+#check Periods.Parapuzzle.Rim.exterior
+#check Periods.Parapuzzle.Rim.parameter
+#check Periods.Parapuzzle.Rim.offset
+#check Periods.Parapuzzle.Rim.continuous_zero
+#check Periods.Parapuzzle.Rim.test_zero
+#check Periods.Parapuzzle.Rim.test_eq
+#check Periods.Parapuzzle.Rim.test_estimate
+#check Periods.Parapuzzle.Rim.test_analytic
+#check Periods.Parapuzzle.Rim.test_nonzero
+#check Periods.Parapuzzle.Rim.test_bound
+#check Periods.Parapuzzle.Rim.harnack
+#check Periods.Parapuzzle.Rim.test_norm
+#check Periods.Parapuzzle.Rim.limit_bound
+#check Periods.Parapuzzle.Rim.fixed
+#check Periods.Parapuzzle.Rim.threshold
+#check Periods.Parapuzzle.Rim.lift_maps
+#check Periods.Parapuzzle.Rim.lift_continuous
+#check Periods.Parapuzzle.Rim.lift_offset
+#check Periods.Parapuzzle.Rim.ratio
+#check Periods.Parapuzzle.Rim.lift_square
+#check Periods.Parapuzzle.Rim.fixes_frontier
+#check Periods.Parapuzzle.Rim.Chart.member
+#check Periods.Parapuzzle.Rim.Chart.boundary
+#check Periods.Parapuzzle.Rim.Chart.outside
+#check Periods.Parapuzzle.Rim.Chart.equation
+#check Periods.Parapuzzle.Rim.Chart.displacement
+#check Periods.Parapuzzle.Rim.agreement
+#check Periods.Parapuzzle.Rim.same_parameter
+#check Periods.Parapuzzle.Rim.Chart.iterate
+#check Periods.Parapuzzle.Rim.Chart.multiplier
+#check Periods.Parapuzzle.Rim.Chart.cycle
+#check Periods.Parapuzzle.Rim.Chart.level
+#check Periods.Parapuzzle.Rim.small_level
+#check Periods.Parapuzzle.Rim.interior_cycle
+#check Periods.Parapuzzle.Rim.Straight.parameter
+#check Periods.Parapuzzle.Rim.no_attracting
+#check Periods.Parapuzzle.Rim.all_repelling
+#check Periods.Parapuzzle.Rim.no_constant
+#check Periods.Parapuzzle.Rim.pullback
 #check Periods.Parapuzzle.Outside.finite_member
 #check Periods.Parapuzzle.Outside.coord_far
 #check Periods.Parapuzzle.Outside.coord_uniform
@@ -10790,6 +10850,58 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Rim.band_preconnected
+#print axioms Periods.Parapuzzle.Rim.ann_square
+#print axioms Periods.Parapuzzle.Rim.band_sub
+#print axioms Periods.Parapuzzle.Rim.ann_sub
+#print axioms Periods.Parapuzzle.Rim.exact_lift
+#print axioms Periods.Parapuzzle.Rim.log_lift
+#print axioms Periods.Parapuzzle.Rim.room_square
+#print axioms Periods.Parapuzzle.Rim.down
+#print axioms Periods.Parapuzzle.Rim.descend
+#print axioms Periods.Parapuzzle.Rim.log_bound
+#print axioms Periods.Parapuzzle.Rim.difference
+#print axioms Periods.Parapuzzle.Rim.hyperbolic
+#print axioms Periods.Parapuzzle.Rim.controlled
+#print axioms Periods.Parapuzzle.Rim.exterior
+#print axioms Periods.Parapuzzle.Rim.parameter
+#print axioms Periods.Parapuzzle.Rim.offset
+#print axioms Periods.Parapuzzle.Rim.continuous_zero
+#print axioms Periods.Parapuzzle.Rim.test_zero
+#print axioms Periods.Parapuzzle.Rim.test_eq
+#print axioms Periods.Parapuzzle.Rim.test_estimate
+#print axioms Periods.Parapuzzle.Rim.test_analytic
+#print axioms Periods.Parapuzzle.Rim.test_nonzero
+#print axioms Periods.Parapuzzle.Rim.test_bound
+#print axioms Periods.Parapuzzle.Rim.harnack
+#print axioms Periods.Parapuzzle.Rim.test_norm
+#print axioms Periods.Parapuzzle.Rim.limit_bound
+#print axioms Periods.Parapuzzle.Rim.fixed
+#print axioms Periods.Parapuzzle.Rim.threshold
+#print axioms Periods.Parapuzzle.Rim.lift_maps
+#print axioms Periods.Parapuzzle.Rim.lift_continuous
+#print axioms Periods.Parapuzzle.Rim.lift_offset
+#print axioms Periods.Parapuzzle.Rim.ratio
+#print axioms Periods.Parapuzzle.Rim.lift_square
+#print axioms Periods.Parapuzzle.Rim.fixes_frontier
+#print axioms Periods.Parapuzzle.Rim.Chart.member
+#print axioms Periods.Parapuzzle.Rim.Chart.boundary
+#print axioms Periods.Parapuzzle.Rim.Chart.outside
+#print axioms Periods.Parapuzzle.Rim.Chart.equation
+#print axioms Periods.Parapuzzle.Rim.Chart.displacement
+#print axioms Periods.Parapuzzle.Rim.agreement
+#print axioms Periods.Parapuzzle.Rim.same_parameter
+#print axioms Periods.Parapuzzle.Rim.Chart.iterate
+#print axioms Periods.Parapuzzle.Rim.Chart.multiplier
+#print axioms Periods.Parapuzzle.Rim.Chart.cycle
+#print axioms Periods.Parapuzzle.Rim.Chart.level
+#print axioms Periods.Parapuzzle.Rim.small_level
+#print axioms Periods.Parapuzzle.Rim.interior_cycle
+#print axioms Periods.Parapuzzle.Rim.Straight.parameter
+#print axioms Periods.Parapuzzle.Rim.no_attracting
+#print axioms Periods.Parapuzzle.Rim.all_repelling
+#print axioms Periods.Parapuzzle.Rim.no_constant
+#print axioms Periods.Parapuzzle.Rim.pullback
 #print axioms Periods.Parapuzzle.Outside.finite_member
 #print axioms Periods.Parapuzzle.Outside.coord_far
 #print axioms Periods.Parapuzzle.Outside.coord_uniform

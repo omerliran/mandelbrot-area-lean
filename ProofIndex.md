@@ -1,6 +1,6 @@
 # Lean theorem index
 
-These 37,482 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,159 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
+These 37,547 theorem names come from the Lean environment used by [Audit.lean](Audit.lean) across 8,167 modules. This includes generated equations. Search for part of a name, then open the module to check its hypotheses. A shared prefix appears in bold before the short names. To find definitions and private helpers, search the source tree directly. See the [research ledger](ResearchLedger.md) for the two open questions.
 
 
 ## M
@@ -1351,6 +1351,14 @@ These 37,482 theorem names come from the Lean environment used by [Audit.lean](A
 * [LinearBridge](MandelbrotArea/LinearBridge.lean) **`MandelbrotArea.Rigidity.`** `Path.unique` `joinPath.eq_1` `joinPath.eq_2`
 * [LinearChains](MandelbrotArea/LinearChains.lean) **`MandelbrotArea.Periods.Renorm.Separation.`** `Follow.pad` `far` `finite_targets` `linear` `linear_of` `uniform_step`
 * [Link](MandelbrotArea/Link.lean) **`MandelbrotArea.Periods.`** `Neighborhoods.gap_zero_of_slope_and_cover` `Neighborhoods.weighted_cover_null` `Neighborhoods.weighted_gap_zero` `finite_slope_iff` `gap_zero_geometry`
+* [LittleBoundaryAgreement](MandelbrotArea/LittleBoundaryAgreement.lean) **`MandelbrotArea.Periods.Parapuzzle.Rim.`** `Chart.boundary` `Chart.conformal` `Chart.displacement` `Chart.equation` `Chart.image` `Chart.member` `Chart.near` `Chart.outside` `Chart.principal` `agreement` `compare.eq_1` `same_parameter`
+* [LittleBoundaryConstant](MandelbrotArea/LittleBoundaryConstant.lean) **`MandelbrotArea.Periods.Parapuzzle.Rim.`** `Straight.buffer` `Straight.chart` `Straight.connected` `Straight.parameter` `Straight.ql` `Straight.target` `all_repelling` `no_attracting` `no_constant` `pullback`
+* [LittleBoundaryCycle](MandelbrotArea/LittleBoundaryCycle.lean) **`MandelbrotArea.Periods.Parapuzzle.Rim.`** `Chart.cycle` `Chart.iterate` `Chart.level` `Chart.multiplier` `interior_cycle` `small_level`
+* [LittleBoundaryGrowth](MandelbrotArea/LittleBoundaryGrowth.lean) **`MandelbrotArea.Periods.Parapuzzle.Rim.`** `controlled` `descend` `difference` `down` `hyperbolic` `log_bound` `room_square`
+* [LittleBoundaryLift](MandelbrotArea/LittleBoundaryLift.lean) **`MandelbrotArea.Periods.Parapuzzle.Rim.`** `ann_square` `ann_sub` `band.eq_1` `band_preconnected` `band_sub` `exact_lift` `log_lift`
+* [LittleBoundaryPoint](MandelbrotArea/LittleBoundaryPoint.lean) **`MandelbrotArea.Periods.Parapuzzle.Rim.`** `fixed` `limit_bound` `test_norm` `threshold`
+* [LittleBoundaryRigidity](MandelbrotArea/LittleBoundaryRigidity.lean) **`MandelbrotArea.Periods.Parapuzzle.Rim.`** `fixes_frontier` `lift.eq_1` `lift_continuous` `lift_maps` `lift_offset` `lift_square` `ratio`
+* [LittleBoundaryTest](MandelbrotArea/LittleBoundaryTest.lean) **`MandelbrotArea.Periods.Parapuzzle.Rim.`** `continuous_zero` `exterior` `harnack` `offset` `parameter` `test.eq_1` `test_analytic` `test_bound` `test_eq` `test_estimate` `test_nonzero` `test_zero`
 * [LittleFilled](MandelbrotArea/LittleFilled.lean) **`MandelbrotArea.Periods.Renorm.`** `Window.Good.compact_cuts` `Window.Good.connected_cuts` `Window.Good.filled_eq` `Window.Good.little_compact` `Window.Good.little_connected` `Window.Good.preimage` `Window.Good.quadraticLike` `Window.cuts.eq_1` `Window.cuts_preimage` `Window.cuts_step` `Window.cuts_sub` `Window.cuts_zero` `Window.little_cuts` `iterate_entire` `iterate_open`
 * [LoadDrop](MandelbrotArea/LoadDrop.lean) **`MandelbrotArea.Univalent.`** `Gain.step` `Reaches.bound` `Reaches.reduce` `Reaches.shrink` `Sheet.doubles` `Sheet.reaches` `atMark.eq_1`
 * [LocalBackward](MandelbrotArea/LocalBackward.lean) **`MandelbrotArea.Periods.Renorm.Landing.`** `Back.analytic` `Back.gap` `Back.value` `back_gap` `inverse`
