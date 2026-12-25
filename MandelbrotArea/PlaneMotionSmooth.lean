@@ -111,13 +111,12 @@ public lemma moving_constant (d : Continuous f) (p : 0 < R)
   rw [← dist_eq_norm]
   exact (dist_triangle _ z _).trans (add_le_add (by rw [dist_eq_norm]; exact h _) (mem_closedBall.mp m))
 
-/-- A plane homeomorphism joining two slices of a holomorphic motion
-with bounded displacement is a translation if it is complex differentiable
-almost everywhere. No distributional regularity theorem is required. -/
-public theorem Joined.translation (h : Joined H) (m : ∀ z, ‖H z - z‖ ≤ B)
+/-- A square bound suffices for rigidity of a homeomorphism of bounded
+displacement which is complex differentiable almost everywhere. -/
+public theorem SquareBound.translation [IsLocallyFiniteMeasure μ] (k : SquareBound H μ C)
+     (m : ∀ z, ‖H z - z‖ ≤ B)
     (e : ∀ᵐ z ∂volume, DifferentiableAt ℂ H z) :
     ∀ x y, H x - x = H y - y := by
-  obtain ⟨μ,C,v,k⟩ := h.bound
   have u := H.continuous
   intro x y
   by_contra j
@@ -150,7 +149,8 @@ public theorem Joined.translation (h : Joined H) (m : ∀ z, ‖H z - z‖ ≤ B
     exact (norm_sub_le _ _).trans (add_le_add l' l)
   nlinarith [mul_pos p w]
 
-public theorem Joined.parameter_eq (h : Joined H) (m : ∀ z, ‖H z - z‖ ≤ B)
+public theorem SquareBound.parameter_eq [IsLocallyFiniteMeasure μ] (h : SquareBound H μ C)
+     (m : ∀ z, ‖H z - z‖ ≤ B)
     (e : ∀ᵐ z ∂volume, DifferentiableAt ℂ H z)
     (q : ∀ z, H (quad a z) = quad b (H z)) : a = b := by
   have j (t) : H t = H 0 + t :=
@@ -162,6 +162,21 @@ public theorem Joined.parameter_eq (h : Joined H) (m : ∀ z, ‖H z - z‖ ≤ 
   rw [j (1+a),j 1] at v
   have z : H 0 = 0 := by linear_combination (u-v)/2
   simpa [z] using u
+
+/-- A plane homeomorphism joining two slices of a holomorphic motion
+with bounded displacement is a translation if it is complex differentiable
+almost everywhere. No distributional regularity theorem is required. -/
+public theorem Joined.translation (h : Joined H) (m : ∀ z, ‖H z - z‖ ≤ B)
+    (e : ∀ᵐ z ∂volume, DifferentiableAt ℂ H z) :
+    ∀ x y, H x - x = H y - y := by
+  obtain ⟨μ,C,v,k⟩ := h.bound
+  exact k.translation m e
+
+public theorem Joined.parameter_eq (h : Joined H) (m : ∀ z, ‖H z - z‖ ≤ B)
+    (e : ∀ᵐ z ∂volume, DifferentiableAt ℂ H z)
+    (q : ∀ z, H (quad a z) = quad b (H z)) : a = b := by
+  obtain ⟨μ,C,v,k⟩ := h.bound
+  exact k.parameter_eq m e q
 
 end Motion
 end

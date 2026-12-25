@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.HybridUniqueDisk
+import MandelbrotArea.HybridUniqueRim
+import MandelbrotArea.HybridUniqueRelative
+import MandelbrotArea.HybridUniqueBound
+import MandelbrotArea.HybridUniqueGlue
+import MandelbrotArea.HybridUniqueEnergy
+import MandelbrotArea.HybridUniqueRigid
+import MandelbrotArea.HybridUniqueUnique
 import MandelbrotArea.TransverseCoverGerm
 import MandelbrotArea.TransverseCoverChain
 import MandelbrotArea.TransverseCoverCovered
@@ -2538,6 +2546,41 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Rim.Bridge.omitted
+#check Periods.Parapuzzle.Rim.Bridge.inner_ball
+#check Periods.Parapuzzle.Rim.Bridge.ext_power
+#check Periods.Parapuzzle.Rim.Bridge.approach
+#check Periods.Parapuzzle.Rim.Bridge.mobius_avoids
+#check Periods.Parapuzzle.Rim.Bridge.coordinate
+#check Periods.Parapuzzle.Rim.Bridge.displacement
+#check Periods.Parapuzzle.Rim.Bridge.Match.back
+#check Periods.Parapuzzle.Rim.Bridge.Match.relative
+#check Periods.Parapuzzle.Rim.Bridge.agree
+#check Periods.Parapuzzle.Rim.Bridge.away
+#check Periods.Parapuzzle.Rim.Bridge.replace_inverse
+#check Periods.Parapuzzle.Rim.Bridge.Match.analytic
+#check Periods.Parapuzzle.Rim.Bridge.Match.continuous
+#check Periods.Parapuzzle.Rim.Bridge.Match.proper
+#check Periods.Parapuzzle.Rim.Bridge.Match.realize
+#check Periods.Parapuzzle.Rim.Bridge.Match.equation
+#check Periods.Parapuzzle.Rim.Bridge.Match.close
+#check Periods.Parapuzzle.Rim.Bridge.Match.square
+#check Periods.Parapuzzle.Rim.Bridge.Match.rigid
+#check Periods.Parapuzzle.Rim.Bridge.Change.trans
+#check Periods.Parapuzzle.Rim.Bridge.direct
+#check Periods.Parapuzzle.Rim.Bridge.reverse
+#check Periods.Parapuzzle.Rim.Bridge.Change.same
+#check Periods.Parapuzzle.Rim.Bridge.chart_change
+#check Periods.Parapuzzle.Rim.Bridge.chart_back
+#check Periods.Parapuzzle.Rim.Bridge.identical
+#check Periods.Parapuzzle.Rim.Bridge.compare_charts
+#check Periods.Parapuzzle.Rim.Bridge.unique
+#check Periods.Parapuzzle.Rim.Bridge.straight
+#check Periods.Parapuzzle.Rim.Bridge.ordinary
+#check Periods.Parapuzzle.Motion.Joined.scaled
+#check Periods.Parapuzzle.Motion.bound_of_triples
+#check Periods.Parapuzzle.Motion.SquareBound.translation
+#check Periods.Parapuzzle.Motion.SquareBound.parameter_eq
 #check Periods.Parapuzzle.Overlap.Same.symm
 #check Periods.Parapuzzle.Overlap.Same.represent
 #check Periods.Parapuzzle.Overlap.Same.localInj
@@ -10884,6 +10927,41 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Rim.Bridge.omitted
+#print axioms Periods.Parapuzzle.Rim.Bridge.inner_ball
+#print axioms Periods.Parapuzzle.Rim.Bridge.ext_power
+#print axioms Periods.Parapuzzle.Rim.Bridge.approach
+#print axioms Periods.Parapuzzle.Rim.Bridge.mobius_avoids
+#print axioms Periods.Parapuzzle.Rim.Bridge.coordinate
+#print axioms Periods.Parapuzzle.Rim.Bridge.displacement
+#print axioms Periods.Parapuzzle.Rim.Bridge.Match.back
+#print axioms Periods.Parapuzzle.Rim.Bridge.Match.relative
+#print axioms Periods.Parapuzzle.Rim.Bridge.agree
+#print axioms Periods.Parapuzzle.Rim.Bridge.away
+#print axioms Periods.Parapuzzle.Rim.Bridge.replace_inverse
+#print axioms Periods.Parapuzzle.Rim.Bridge.Match.analytic
+#print axioms Periods.Parapuzzle.Rim.Bridge.Match.continuous
+#print axioms Periods.Parapuzzle.Rim.Bridge.Match.proper
+#print axioms Periods.Parapuzzle.Rim.Bridge.Match.realize
+#print axioms Periods.Parapuzzle.Rim.Bridge.Match.equation
+#print axioms Periods.Parapuzzle.Rim.Bridge.Match.close
+#print axioms Periods.Parapuzzle.Rim.Bridge.Match.square
+#print axioms Periods.Parapuzzle.Rim.Bridge.Match.rigid
+#print axioms Periods.Parapuzzle.Rim.Bridge.Change.trans
+#print axioms Periods.Parapuzzle.Rim.Bridge.direct
+#print axioms Periods.Parapuzzle.Rim.Bridge.reverse
+#print axioms Periods.Parapuzzle.Rim.Bridge.Change.same
+#print axioms Periods.Parapuzzle.Rim.Bridge.chart_change
+#print axioms Periods.Parapuzzle.Rim.Bridge.chart_back
+#print axioms Periods.Parapuzzle.Rim.Bridge.identical
+#print axioms Periods.Parapuzzle.Rim.Bridge.compare_charts
+#print axioms Periods.Parapuzzle.Rim.Bridge.unique
+#print axioms Periods.Parapuzzle.Rim.Bridge.straight
+#print axioms Periods.Parapuzzle.Rim.Bridge.ordinary
+#print axioms Periods.Parapuzzle.Motion.Joined.scaled
+#print axioms Periods.Parapuzzle.Motion.bound_of_triples
+#print axioms Periods.Parapuzzle.Motion.SquareBound.translation
+#print axioms Periods.Parapuzzle.Motion.SquareBound.parameter_eq
 #print axioms Periods.Parapuzzle.Overlap.Same.symm
 #print axioms Periods.Parapuzzle.Overlap.Same.represent
 #print axioms Periods.Parapuzzle.Overlap.Same.localInj

@@ -68,21 +68,21 @@ public lemma Joined.null_iff (h : Joined H) (X : Set ℂ) : volume (H '' X) = 0 
   exact l
 
 /-- Weak quasisymmetry via Schottky estimates for normalized triples. -/
-public theorem Joined.triples (h : Joined H) :
-    ∃ C > 0, ∀ x y z, dist x y ≤ dist x z → dist (H x) (H y) ≤ C * dist (H x) (H z) := by
+public theorem Joined.scaled (h : Joined H) (b₀ : 1 ≤ B) :
+    ∃ C ≥ 1, ∀ x y z, dist x y ≤ B * dist x z → dist (H x) (H y) ≤ C * dist (H x) (H z) := by
   obtain ⟨F,c,R,a,b,p,q,d,j,g,k⟩ := h
   let r := max (dist a c) (dist b c)
   have s : 0 < R-r := sub_pos.mpr (max_lt (mem_ball.mp p) (mem_ball.mp q))
   let L := 2*r/(R-r)
   have v : Core c R r (R-r) L :=
     ⟨s,(sub_add_cancel _ _).le,(mul_div_cancel₀ _ s.ne').ge⟩
-  have u := cost_one (le_refl 1) L
-  refine ⟨cost L 1,one_pos.trans_le u,fun x y z m ↦ ?_⟩
+  have u := cost_one b₀ L
+  refine ⟨cost L B,u,fun x y z m ↦ ?_⟩
   by_cases e : x = y
   · rw [e,dist_self]
     exact mul_nonneg (zero_le_one.trans u) dist_nonneg
   by_cases l : x = z
-  · rw [← l,dist_self] at m
+  · rw [← l,dist_self,mul_zero] at m
     exact ((dist_pos.mpr e).not_ge m).elim
   by_cases i : y = z
   · rw [i]
@@ -96,23 +96,29 @@ public theorem Joined.triples (h : Joined H) :
     · exact fun y h ↦ div_ne_zero (sub_ne_zero.mpr fun r ↦ e (j y h r)) (A _ h)
     intro t h r
     exact i (j t h (sub_right_inj.mp ((div_eq_one_iff_eq (A t h)).mp r)))
-  have n : ‖f a‖ ≤ 1 := by
+  have n : ‖f a‖ ≤ B := by
     unfold f
-    rw [g,g,g,norm_div,← dist_eq_norm,← dist_eq_norm,div_le_one (dist_pos.mpr l)]
+    rw [g,g,g,norm_div,← dist_eq_norm,← dist_eq_norm,div_le_iff₀ (dist_pos.mpr l)]
     exact m
   have m₁ : a ∈ closedBall c r := mem_closedBall.mpr (le_max_left _ _)
   have m₂ : b ∈ closedBall c r := mem_closedBall.mpr (le_max_right _ _)
-  have P := v.apply m₁ m₂ t le_rfl n
+  have P := v.apply m₁ m₂ t b₀ n
   unfold f at P
   rw [k,k,k,norm_div,← dist_eq_norm,← dist_eq_norm,
     div_le_iff₀ (dist_pos.mpr (H.injective.ne l))] at P
   exact P
 
+public theorem Joined.triples (h : Joined H) :
+    ∃ C > 0, ∀ x y z, dist x y ≤ dist x z → dist (H x) (H y) ≤ C * dist (H x) (H z) := by
+  obtain ⟨C,u,k⟩ := h.scaled (le_refl 1)
+  exact ⟨C,one_pos.trans_le u,fun x y z m ↦ k x y z (by rwa [one_mul])⟩
+
 /-- A local square bound using a single locally finite measure. -/
 @[expose] public def SquareBound (f : ℂ → ℂ) (μ : Measure ℂ) (C : ℝ) : Prop :=
   0 < C ∧ ∀ x y, dist (f x) (f y) ^ 2 ≤ C * μ.real (closedBall x (dist x y))
 
-public theorem Joined.bound (h : Joined H) :
+public theorem bound_of_triples (h : ∃ C > 0, ∀ x y z, dist x y ≤ dist x z →
+    dist (H x) (H y) ≤ C * dist (H x) (H z)) :
     ∃ (μ : Measure ℂ) (C : ℝ), IsLocallyFiniteMeasure μ ∧ SquareBound H μ C := by
   let ν := Measure.map H.symm volume
   have e (S : Set ℂ) (m : MeasurableSet S) : ν S = volume (H '' S) := by
@@ -123,7 +129,7 @@ public theorem Joined.bound (h : Joined H) :
   let _ : IsFiniteMeasureOnCompacts ν := ⟨fun _ g ↦ by
     rw [e _ g.measurableSet]
     exact (g.image H.continuous).measure_lt_top⟩
-  obtain ⟨A,p,u⟩ := h.triples
+  obtain ⟨A,p,u⟩ := h
   refine ⟨ν,A^2/π,inferInstance,by positivity,fun x y ↦ ?_⟩
   let r := dist (H x) (H y) / A
   have k : ball (H x) r ⊆ H '' closedBall x (dist x y) := by
@@ -142,6 +148,10 @@ public theorem Joined.bound (h : Joined H) :
   calc
     _ = (A^2/π) * (r^2*π) := by unfold r; field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left b (by positivity)
+
+public theorem Joined.bound (h : Joined H) :
+    ∃ (μ : Measure ℂ) (C : ℝ), IsLocallyFiniteMeasure μ ∧ SquareBound H μ C :=
+  bound_of_triples h.triples
 
 end Motion
 end
