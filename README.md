@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[The starting island and the correct side of the trace](InfiniteCoverage.md#the-starting-island-and-the-correct-side-of-the-trace). The marked construction and open verticals discharge the local side assumption.
+
 [One physical disk for each lifted component](InfiniteCoverage.md#one-physical-disk-for-each-lifted-component). Under a fixed inverse sheet, a lifted component cannot switch physical disks.
 
 [One enclosing trace for all the intervening paths](InfiniteCoverage.md#one-enclosing-trace-for-all-the-intervening-paths). A common roof and two closed flanks serve even when the middle paths have different earlier visits.

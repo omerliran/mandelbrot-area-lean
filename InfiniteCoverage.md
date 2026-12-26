@@ -1573,3 +1573,9 @@ At a starting point [all the other physical holes can be excluded locally](Mande
 [The target layout and the punctured cover define a family of nonempty path components](MandelbrotArea/LiftedFamilyBasic.lean). [They are disjoint](MandelbrotArea/LiftedFamilyApart.lean), and [their union inside the covering disk is the preimage of the complement of the exterior](MandelbrotArea/LiftedFamilyOutside.lean). [The marked construction supplies the required omissions and the actual physical preimage identity](MandelbrotArea/LiftedFamilyMarked.lean).
 
 [Each component recovers into one physical disk under a given inverse sheet](MandelbrotArea/LiftedFamilyMain.lean). Indeed [a connected set in a finite union of disjoint compact disks remains in the disk it meets](MandelbrotArea/LiftedFamilyMap.lean). The lifted family itself may be infinite. [Its compact intersections and the hull exclusion apply component by component](MandelbrotArea/LiftedFamilyCompact.lean).
+
+## The starting island and the correct side of the trace
+
+[The entire lifted bottom starts on one component over the target rim](MandelbrotArea/StartIslandMain.lean). This uses [the target label and rim of the initial primary](MandelbrotArea/StartIslandTarget.lean), [path connectedness along the full bottom](MandelbrotArea/StartIslandFoot.lean) and [recovery of that component into the same primary](MandelbrotArea/StartIslandConstruct.lean). These choices work after changing the lift and its inverse together.
+
+[Positive flank times before the stopped ends cannot meet this component](MandelbrotArea/StartIslandAvoid.lean), since they recover into the physical exterior. If the roof is on a different component, all remaining contacts are over the rim. [The compact image argument gives the required local side](MandelbrotArea/StartIslandSide.lean). Consequently the enclosing trace contains every positive middle prefix whose closed prefix has avoided the terminal component.

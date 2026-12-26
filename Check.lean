@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StartIslandAvoid
+import MandelbrotArea.StartIslandBasic
+import MandelbrotArea.StartIslandConstruct
+import MandelbrotArea.StartIslandFoot
+import MandelbrotArea.StartIslandMain
+import MandelbrotArea.StartIslandSide
+import MandelbrotArea.StartIslandTarget
 import MandelbrotArea.LiftedFamilyApart
 import MandelbrotArea.LiftedFamilyBasic
 import MandelbrotArea.LiftedFamilyCompact
@@ -4188,6 +4195,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.StartIsland.avoids
+#check Periods.Renorm.Coverage.Surface.StartIsland.short
+#check Periods.Renorm.Coverage.Surface.StartIsland
+#check Periods.Renorm.Coverage.Surface.StartIsland.over
+#check Periods.Renorm.Coverage.Surface.Recovered.start_at
+#check Periods.Renorm.Coverage.Surface.Passage.foot_rim
+#check Periods.Renorm.Coverage.Surface.Recovered.foot_component
+#check Periods.Renorm.Coverage.Surface.SignedLayout.start_island
+#check Periods.Renorm.Coverage.Surface.StartIsland.enter
+#check Periods.Renorm.Coverage.Surface.StartIsland.side
+#check Periods.Renorm.Coverage.Surface.SignedLayout.primary_target
 #check Periods.Renorm.Coverage.Surface.PuncturedLayout.through
 #check Periods.Renorm.Coverage.Surface.PuncturedLayout.disjoint
 #check Periods.Renorm.Coverage.Surface.Layout.lifted
@@ -16805,6 +16823,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.StartIsland.avoids
+#print axioms Periods.Renorm.Coverage.Surface.StartIsland.short
+#print axioms Periods.Renorm.Coverage.Surface.StartIsland
+#print axioms Periods.Renorm.Coverage.Surface.StartIsland.over
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.start_at
+#print axioms Periods.Renorm.Coverage.Surface.Passage.foot_rim
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.foot_component
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.start_island
+#print axioms Periods.Renorm.Coverage.Surface.StartIsland.enter
+#print axioms Periods.Renorm.Coverage.Surface.StartIsland.side
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.primary_target
 #print axioms Periods.Renorm.Coverage.Surface.PuncturedLayout.through
 #print axioms Periods.Renorm.Coverage.Surface.PuncturedLayout.disjoint
 #print axioms Periods.Renorm.Coverage.Surface.Layout.lifted
