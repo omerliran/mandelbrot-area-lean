@@ -9,6 +9,8 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+A [residue calculation](CenterResidues.md) recovers the area from poles of rational functions of the parameter. It also gives an arithmetic obstruction to using differential equations for this particular series. The obstruction does not apply to $F$ or to the value at $1$.
+
 The [Mellin calculation](Mellin.md) gives an informal mean-square formula
 on the negative access. It separates the zeta residues from the remaining
 part of the area calculation. The [integral behind it](Heat.md) also
