@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ChosenReturnBasic
+import MandelbrotArea.ChosenReturnChart
+import MandelbrotArea.ChosenReturnExist
+import MandelbrotArea.ChosenReturnFull
+import MandelbrotArea.ChosenReturnIdentify
+import MandelbrotArea.ChosenReturnMain
+import MandelbrotArea.ChosenReturnProper
 import MandelbrotArea.ReturnIslandsBase
 import MandelbrotArea.ReturnIslandsBasic
 import MandelbrotArea.ReturnIslandsCenter
@@ -4416,6 +4423,20 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.ReturnInverse
+#check Periods.Renorm.Coverage.Surface.chosenSource
+#check Periods.Renorm.Coverage.Surface.ReturnInverse.inj
+#check Periods.Renorm.Coverage.Surface.ReturnInverse.value
+#check Periods.Renorm.Coverage.Surface.ReturnInverse.maps
+#check Periods.Renorm.Coverage.Surface.ReturnInverse.back
+#check Periods.Renorm.Coverage.Surface.ReturnInverse.chart
+#check Periods.Renorm.Coverage.Surface.returnInverse_exists
+#check Periods.Renorm.Coverage.Surface.ReturnPair.identify_set
+#check Periods.Renorm.Coverage.Surface.ReturnPair.identify
+#check Periods.Renorm.Coverage.Surface.ReturnPair.inverse
+#check Periods.Renorm.Coverage.Surface.ReturnPair.sets
+#check Periods.Renorm.Coverage.Surface.ReturnPair.quadratic
+#check Periods.Renorm.Coverage.Surface.ReturnInverse.proper
 #check Periods.Renorm.Coverage.Surface.AtStage.pool_avoids
 #check Periods.Renorm.Coverage.Surface.AtStage.last_center
 #check Periods.Renorm.Coverage.Surface.AtStage.base_piece
@@ -17418,6 +17439,20 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.ReturnInverse
+#print axioms Periods.Renorm.Coverage.Surface.chosenSource
+#print axioms Periods.Renorm.Coverage.Surface.ReturnInverse.inj
+#print axioms Periods.Renorm.Coverage.Surface.ReturnInverse.value
+#print axioms Periods.Renorm.Coverage.Surface.ReturnInverse.maps
+#print axioms Periods.Renorm.Coverage.Surface.ReturnInverse.back
+#print axioms Periods.Renorm.Coverage.Surface.ReturnInverse.chart
+#print axioms Periods.Renorm.Coverage.Surface.returnInverse_exists
+#print axioms Periods.Renorm.Coverage.Surface.ReturnPair.identify_set
+#print axioms Periods.Renorm.Coverage.Surface.ReturnPair.identify
+#print axioms Periods.Renorm.Coverage.Surface.ReturnPair.inverse
+#print axioms Periods.Renorm.Coverage.Surface.ReturnPair.sets
+#print axioms Periods.Renorm.Coverage.Surface.ReturnPair.quadratic
+#print axioms Periods.Renorm.Coverage.Surface.ReturnInverse.proper
 #print axioms Periods.Renorm.Coverage.Surface.AtStage.pool_avoids
 #print axioms Periods.Renorm.Coverage.Surface.AtStage.last_center
 #print axioms Periods.Renorm.Coverage.Surface.AtStage.base_piece

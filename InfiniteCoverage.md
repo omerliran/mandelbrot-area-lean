@@ -1776,3 +1776,9 @@ A very large centered disk inside the initial pool would contain [a round annulu
 [Identify the two central pieces](MandelbrotArea/ReturnIslandsBasic.lean) at depths $k$ and $k+1$. [For a noncentral label $i$ the pullback stage $p-i$ still has exactly the initial island at that label](MandelbrotArea/ReturnIslandsTurn.lean). [The last central piece maps onto the initial one](MandelbrotArea/ReturnIslandsForward.lean) and [their diameters differ by at most the required factor](MandelbrotArea/ReturnIslandsCenter.lean).
 
 [The base pool avoids the critical values of the last $p-1$ steps](MandelbrotArea/ReturnIslandsBase.lean). [Pulling back the exterior avoids every obstacle at the corresponding stage](MandelbrotArea/ReturnIslandsRegion.lean). [Together these facts describe the return pair](MandelbrotArea/ReturnIslandsMain.lean), including the full quadratic preimage of the first noncentral island.
+
+## The inverse chosen by the critical value
+
+[Take the regular inverse $H$ of the last $p-1$ steps over the base pool $V$](MandelbrotArea/ChosenReturnExist.lean), selecting the value $x$ over $f^p(0)$ for $f(z)=z^2+x$. [Uniqueness on the connected physical central piece $K$](MandelbrotArea/ChosenReturnIdentify.lean) gives $H(f^p(z))=f(z)$ there. [The source $U=f^{-1}(H(V))$ contains $K$ and its intersection with the inverse of the initial central island is exactly $K$](MandelbrotArea/ChosenReturnFull.lean).
+
+[Properness follows by pulling compact sets back through the translated square](MandelbrotArea/ChosenReturnProper.lean). [A square chart supplies the degree](MandelbrotArea/ChosenReturnChart.lean). [The result is a quadratic-like return once compact inclusion is established](MandelbrotArea/ChosenReturnMain.lean). The geometric estimates require a representation of this particular source by a full physical end.

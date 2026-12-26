@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[The inverse chosen by the critical value](InfiniteCoverage.md#the-inverse-chosen-by-the-critical-value). One inverse and the full quadratic preimage give properness and the degree-two chart.
+
 [The distinguished pullback cycle](InfiniteCoverage.md#the-distinguished-pullback-cycle). The intermediate labels stay fixed through the required pullbacks and the first quadratic preimage is exact.
 
 [Bounding the outer radius](InfiniteCoverage.md#bounding-the-outer-radius). A unit round annulus is incompatible with the low strip height.
