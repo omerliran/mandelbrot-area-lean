@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Reducing the geometric input to two constructions](InfiniteCoverage.md#reducing-the-geometric-input-to-two-constructions). A base diagram and the initial primary gaps suffice for the complete-code estimate with the given cardinality bounds.
+
 [Transverse measure of complete codes](InfiniteCoverage.md#transverse-measure-of-complete-codes). The conditional complete-code bound is p(W/5 + 44C/5), with the sixteen tests shared across all realizations of each ordered pair.
 
 [Sixteen tests for an occupied pair](InfiniteCoverage.md#sixteen-tests-for-an-occupied-pair). Every remaining leaf gets sixteen disjoint tests at a shared cost of at most 16(W + 4C) per ordered pair.

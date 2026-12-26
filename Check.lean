@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PairGeometryBasic
+import MandelbrotArea.PairGeometryDistinct
+import MandelbrotArea.PairGeometryLane
+import MandelbrotArea.PairGeometryMain
+import MandelbrotArea.PairGeometryStage
 import MandelbrotArea.PairMassBasic
 import MandelbrotArea.PairMassCheap
 import MandelbrotArea.PairMassMain
@@ -3965,6 +3970,14 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.PrimaryLeaf
+#check Periods.Renorm.Coverage.Surface.retainedLeaves
+#check Periods.Renorm.Coverage.Surface.AtStage.disjoint_islands
+#check Periods.Renorm.Coverage.Surface.PrimaryLeaf.distinct
+#check Periods.Renorm.Coverage.Surface.retainedLeaves.base_lane
+#check Periods.Renorm.Coverage.Surface.retainedLeaves.family
+#check Periods.Renorm.Coverage.Surface.primary_code_budget
+#check Periods.Renorm.Coverage.Surface.FitsStages.find_stage
 #check Periods.Renorm.Coverage.Surface.Layout.transverse_mono
 #check Periods.Renorm.Coverage.Surface.Layout.transverse_false
 #check Periods.Renorm.Coverage.Surface.coveredByCodes
@@ -16079,6 +16092,14 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.PrimaryLeaf
+#print axioms Periods.Renorm.Coverage.Surface.retainedLeaves
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.disjoint_islands
+#print axioms Periods.Renorm.Coverage.Surface.PrimaryLeaf.distinct
+#print axioms Periods.Renorm.Coverage.Surface.retainedLeaves.base_lane
+#print axioms Periods.Renorm.Coverage.Surface.retainedLeaves.family
+#print axioms Periods.Renorm.Coverage.Surface.primary_code_budget
+#print axioms Periods.Renorm.Coverage.Surface.FitsStages.find_stage
 #print axioms Periods.Renorm.Coverage.Surface.Layout.transverse_mono
 #print axioms Periods.Renorm.Coverage.Surface.Layout.transverse_false
 #print axioms Periods.Renorm.Coverage.Surface.coveredByCodes

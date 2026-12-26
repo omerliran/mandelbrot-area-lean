@@ -1349,3 +1349,9 @@ $$
 $$
 
 This is a bound for the complete words. It does not include the threshold deletions or the paths stopped by an abundance of distinct marks.
+
+## Reducing the geometric input to two constructions
+
+[Keep the leaves outside the inexpensive codes](MandelbrotArea/PairGeometryBasic.lean). At each depth use [a centered layout supplied by the uniform comparison theorem](MandelbrotArea/PairGeometryStage.lean). [Every significant gap on a retained leaf now has a base lane](MandelbrotArea/PairGeometryLane.lean). A gap lacking this witness would yield a cost-eight test shared by its entire code.
+
+[The initial primary gap determines the actual endpoints](MandelbrotArea/PairGeometryDistinct.lean). Once the realized family is available, they must be distinct on retained leaves. The theorem [primary_code_budget](MandelbrotArea/PairGeometryMain.lean) therefore needs two geometric constructions for this part of the estimate, a framed diagram for the original lanes and an essential primary gap on each actual leaf. The separate assumptions on the number of initial marks, occupied pairs and codes remain explicit.
