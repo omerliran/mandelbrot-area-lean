@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Bounding the area of intersecting pairs](InfiniteCoverage.md#bounding-the-area-of-intersecting-pairs). A real Jacobian estimate bounds the area of pairs of verticals even when a pair intersects more than once.
+
 [Choosing four paths from an area bound](InfiniteCoverage.md#choosing-four-paths-from-an-area-bound). An outer area bound of 48 leaves a disjoint choice of two open paths from each family.
 
 [Leaving room to choose paths on both sides](InfiniteCoverage.md#leaving-room-to-choose-paths-on-both-sides). Each necessary target gets two buffers, with a simultaneous loss controlled by the finite set of target components.

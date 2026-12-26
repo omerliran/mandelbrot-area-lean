@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RailJacobianArea
+import MandelbrotArea.RailJacobianBasic
+import MandelbrotArea.RailJacobianBoxes
+import MandelbrotArea.RailJacobianDerivative
+import MandelbrotArea.RailJacobianDet
+import MandelbrotArea.RailJacobianMain
+import MandelbrotArea.RailJacobianPairs
 import MandelbrotArea.RailSelectionAvoid
 import MandelbrotArea.RailSelectionBasic
 import MandelbrotArea.RailSelectionEnds
@@ -4294,6 +4301,14 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.area_le_pair
+#check Periods.Renorm.Coverage.Surface.railCoordinates
+#check Periods.Renorm.Coverage.Surface.box_area_le
+#check Periods.Renorm.Coverage.Surface.paired_domain
+#check Periods.Renorm.Coverage.Surface.railCoordinates_deriv
+#check Periods.Renorm.Coverage.Surface.rail_det_le
+#check Periods.Renorm.Coverage.Surface.crossPairs_area
+#check Periods.Renorm.Coverage.Surface.crossPairs_le
 #check Periods.Renorm.Coverage.Surface.avoid_pair
 #check Periods.Renorm.Coverage.Surface.crossPairs_miss
 #check Periods.Renorm.Coverage.Surface.rowBand
@@ -17101,6 +17116,14 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.area_le_pair
+#print axioms Periods.Renorm.Coverage.Surface.railCoordinates
+#print axioms Periods.Renorm.Coverage.Surface.box_area_le
+#print axioms Periods.Renorm.Coverage.Surface.paired_domain
+#print axioms Periods.Renorm.Coverage.Surface.railCoordinates_deriv
+#print axioms Periods.Renorm.Coverage.Surface.rail_det_le
+#print axioms Periods.Renorm.Coverage.Surface.crossPairs_area
+#print axioms Periods.Renorm.Coverage.Surface.crossPairs_le
 #print axioms Periods.Renorm.Coverage.Surface.avoid_pair
 #print axioms Periods.Renorm.Coverage.Surface.crossPairs_miss
 #print axioms Periods.Renorm.Coverage.Surface.rowBand
