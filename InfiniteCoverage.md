@@ -193,3 +193,42 @@ To move paths, use a slightly smaller source $\psi(D_s)$ with $r<s<1$. It contai
 ### Paths to earlier marks
 
 For $2i\le n$, [the disk](MandelbrotArea/BoundaryTrailSecond.lean) $C_J(E)$ contains $0,h_i$ for sufficiently large $n$, and omits $h_n$ by forced exit. The two choices contain the common disk $C_{a+J}(E)$ with the same endpoints. This handles the second family of paths. Together with the central comparison this removes every path hypothesis in the finite replacement test.
+
+## Finite disks in the physical plane
+
+Lean now constructs a finite family of return disks for both inputs to the replacement criterion. The result for a [primitive restriction](MandelbrotArea/DiskSystemApplication.lean) allows the requested accuracy to depend on its initial chart bounds. For a weak boundary frame with fixed bounds, a uniform number of additional steps places the entire earlier itinerary in one of the smaller physical disks. These results leave open the upgrade from this finite geometry to strict charts with common bounds.
+
+### Starting at the original parameter
+
+Given a primitive restriction, choose an [open neighborhood](MandelbrotArea/DiskSystemSeparate.lean) of its filled continuum whose first $p$ translates are pairwise disjoint. Shrink the restriction inside this neighborhood by [consecutive pullbacks](MandelbrotArea/CollarGermInner.lean). The whole new target can be taken inside the radius-five disk, and the filled continuum is unchanged. The [normalized charts](MandelbrotArea/DiskSystemOriginal.lean) then satisfy the strict bounds for all depths at once, with constants that can depend on $p$.
+
+### A common choice for eight turns
+
+In a weak frame choose $r<s<1$ and define
+$$
+ W_0=\phi(\overline D_{s^2}),\qquad W_{j+1}=E\cap R^{-1}(W_j).
+$$
+Then $W_1=\psi(\overline D_s)$. Each set is compact and contained in the interior of its predecessor. Its [interior is a disk](MandelbrotArea/DiskSystemNest.lean) through depth $n$, since $h_i$ belongs to the interior of $W_j$ whenever $i+j\le n$. Let $T_j=\mathbb D\cap\phi^{-1}(W_j)$.
+
+For each residue $0<i<p$ there is a [univalent chart](MandelbrotArea/DiskSystemLegs.lean) $G_i$ on the unit disk with image $f^i(E/A)$ satisfying $f^{p-i}(G_i(w))=\phi(w)/A$. The first quadratic step already identifies every pair identified by the full return. Set $G_0(w)=\phi(w)/A$ and $B_{i,j}=G_i(T_j)$. These [physical disks](MandelbrotArea/DiskSystemPiece.lean) satisfy
+$$
+ f^{-1}B_{1,j}=B_{0,j+1},\qquad
+ fB_{i,j}=B_{(i+1)\bmod p,j}\quad (0<i<p).
+$$
+The first identity uses the entire inverse image, including both signs. At different residues the pieces are disjoint even when their depths differ.
+
+For every $\epsilon>0$ there is a [bounded choice of $k$](MandelbrotArea/DiskSystemCompare.lean) that works simultaneously at every residue. Whenever the frame is deep enough, for $k\le j\le k+8$,
+$$
+ B_{i,k}\subset\bigcup_{y\in B_{i,j}}D(y,\epsilon\operatorname{diam} B_{i,j}).
+$$
+The size bound on $k$ depends on the weak constants and $\epsilon$ only. To prove this, first bound the diameter of $W_j$ from below for $j<n$. Put $u=\min(1,\sigma/(32L))$ and $d=u\sigma/16$. If $|h_1|\ge d$, use $0,h_1$. Otherwise Koebe puts the closed $2d$-disk in $\psi(D_u)$ and the squaring equation and Schwarz bound keep it [trapped there](MandelbrotArea/DiskSystemThick.lean). A Cauchy bound for $\phi'(0)$ and [two-point distortion](MandelbrotArea/DiskSystemUniform.lean) now give
+$$
+ \operatorname{diam} B_{i,j}\ge a|G_i'(0)|\quad(1\le j<n)
+$$
+for a common $a>0$. The nested $T_j$ lie in the closed radius-$r^2$ disk from $j=1$ on. If each block $k=1,9,17,\ldots$ fails a fixed closeness test on $T_k,T_{k+8}$, choose a point from each larger set far from the smaller one. They are [pairwise separated](MandelbrotArea/DiskSystemPack.lean) in a compact disk. At the successful block the upper distortion estimate transfers the closeness to every $G_i$ and the preceding lower bound absorbs its derivative.
+
+### The two applications
+
+Take $n\ge k+20$. All critical values through time $8p$ are [interior to the smallest pieces](MandelbrotArea/DiskSystemBlock.lean) in their indicated residues. At positive residue $i$ the corresponding target coordinate uses $h_{l+1}$ for $z_{lp+i}$. At zero it uses $h_l$. The [primitive construction](MandelbrotArea/DiskSystemApplication.lean) puts every $z_{jp}$ in $B_{0,k+1}$. For a weak frame, choose $J$ at least one more than the largest allowed $k$. If the orbit survives through $n+J$, every $z_{jp}$ through $j=n$ belongs to $B_{0,k+1}$. At sufficiently large periods [escape](MandelbrotArea/DiskSystemEscape.lean) also puts this disk inside the physical radius-five disk.
+
+The relative closeness concerns a nested sequence at each residue. It does not give a lower bound on the relative distance between two different residues. That distinction matters for the missing uniform geometric estimates.

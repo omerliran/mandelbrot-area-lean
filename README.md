@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Finite disks in the physical plane](InfiniteCoverage.md#finite-disks-in-the-physical-plane). Lean constructs separated return disks from an actual primitive restriction and finds eight turns with small relative change at every residue simultaneously. At a boundary frame the search depth is uniform in the period. The missing estimate is uniform room around these disks.
+
 [A disk replacement criterion](InfiniteCoverage.md#a-disk-replacement-criterion). Lean removes both remaining path assumptions. Coverage follows from strict return disks at the parameter and a uniform finite replacement property at the boundary. Establishing these geometric estimates for primitive returns is open.
 
 [Comparing different return disks](InfiniteCoverage.md#comparing-different-return-disks). For any two weak witnesses, a fixed survival depth puts every surviving point in the component of the overlap containing zero. Lean proves equality of the two limiting filled sets and removes the central path assumption for the uniqueness of a center.
