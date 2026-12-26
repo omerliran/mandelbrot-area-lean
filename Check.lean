@@ -12,6 +12,28 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.WindowTransferAmple
+import MandelbrotArea.WindowTransferBasic
+import MandelbrotArea.WindowTransferChain
+import MandelbrotArea.WindowTransferCollide
+import MandelbrotArea.WindowTransferControl
+import MandelbrotArea.WindowTransferCount
+import MandelbrotArea.WindowTransferCover
+import MandelbrotArea.WindowTransferDisk
+import MandelbrotArea.WindowTransferFactor
+import MandelbrotArea.WindowTransferFactorOrder
+import MandelbrotArea.WindowTransferItinerary
+import MandelbrotArea.WindowTransferLift
+import MandelbrotArea.WindowTransferLiftDefs
+import MandelbrotArea.WindowTransferLiftHolomorphic
+import MandelbrotArea.WindowTransferLiftPaths
+import MandelbrotArea.WindowTransferLocate
+import MandelbrotArea.WindowTransferPolynomial
+import MandelbrotArea.WindowTransferRatio
+import MandelbrotArea.WindowTransferRegions
+import MandelbrotArea.WindowTransferSquare
+import MandelbrotArea.WindowTransferTest
+import MandelbrotArea.WindowTransferWind
 import MandelbrotArea.SimpleArc
 import MandelbrotArea.SimpleArcDefs
 import MandelbrotArea.SimpleArms
@@ -2875,6 +2897,81 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Windows.to_component
+#check Periods.Renorm.Coverage.Windows.finite_coverage
+#check Periods.Renorm.Coverage.Windows.inside
+#check Periods.Renorm.Coverage.Windows.sep
+#check Periods.Renorm.Coverage.Windows.level
+#check Periods.Renorm.Coverage.Windows.Marked
+#check Periods.Renorm.Coverage.Windows.finite_chain
+#check Periods.Renorm.Coverage.Windows.collision
+#check Periods.Renorm.Coverage.Windows.Run.depth
+#check Periods.Renorm.Coverage.Windows.Run.control
+#check Periods.Renorm.Coverage.Windows.RatioLog
+#check Periods.Renorm.Coverage.Windows.Window
+#check Periods.Renorm.Coverage.Windows.RatioLog.roots
+#check Periods.Renorm.Coverage.Windows.Window.doubling
+#check Periods.Renorm.Coverage.Windows.Window.count
+#check Periods.Renorm.Coverage.Windows.Window.at_most_one
+#check Periods.Renorm.Coverage.Windows.Window.limit_count
+#check Periods.Renorm.Coverage.Windows.pairs
+#check Periods.Renorm.Coverage.Windows.charts
+#check Periods.Renorm.Coverage.Windows.mem_pairs
+#check Periods.Renorm.Coverage.Windows.Run.cover_size
+#check Periods.Renorm.Coverage.Windows.Run.cover_maps
+#check Periods.Renorm.Coverage.Windows.Run.cover
+#check Periods.Renorm.Coverage.Windows.chart
+#check Periods.Renorm.Coverage.Windows.chart_estimate
+#check Periods.Renorm.Coverage.Windows.inside_mem
+#check Periods.Renorm.Coverage.Windows.inside_factor
+#check Periods.Renorm.Coverage.Windows.inside_order
+#check Periods.Renorm.Coverage.Windows.inside_unique
+#check Periods.Renorm.Coverage.Windows.Itinerary
+#check Periods.Renorm.Coverage.Windows.Itinerary.before
+#check Periods.Renorm.Coverage.Windows.Itinerary.marked
+#check Periods.Renorm.Coverage.Windows.Itinerary.single
+#check Periods.Renorm.Coverage.Windows.Itinerary.bounded
+#check Periods.Renorm.Coverage.Windows.center_unique
+#check Periods.Renorm.Coverage.Windows.centralPaths
+#check Periods.Renorm.Coverage.Windows.Carry
+#check Periods.Renorm.Coverage.Windows.Carry.holomorphic
+#check Periods.Renorm.Coverage.Windows.Carry.square_constant
+#check Periods.Renorm.Coverage.Windows.Carry.endpoints
+#check Periods.Renorm.Coverage.Windows.Window.center
+#check Periods.Renorm.Coverage.Windows.Run
+#check Periods.Renorm.Coverage.Windows.Run.restrict
+#check Periods.Renorm.Coverage.Windows.Run.locate
+#check Periods.Renorm.Coverage.Windows.criticalPoly
+#check Periods.Renorm.Coverage.Windows.scale
+#check Periods.Renorm.Coverage.Windows.mark
+#check Periods.Renorm.Coverage.Windows.eval_succ
+#check Periods.Renorm.Coverage.Windows.eval_critical
+#check Periods.Renorm.Coverage.Windows.eval_scale
+#check Periods.Renorm.Coverage.Windows.eval_mark
+#check Periods.Renorm.Coverage.Windows.mark_zero
+#check Periods.Renorm.Coverage.Windows.mark_one
+#check Periods.Renorm.Coverage.Windows.scale_ne
+#check Periods.Renorm.Coverage.Windows.mark_succ_ne
+#check Periods.Renorm.Coverage.Windows.mark_degree
+#check Periods.Renorm.Coverage.Windows.Marked.zero
+#check Periods.Renorm.Coverage.Windows.mark_deriv
+#check Periods.Renorm.Coverage.Windows.ratioPaths
+#check Periods.Renorm.Coverage.Windows.RatioCarry
+#check Periods.Renorm.Coverage.Windows.RatioCarry.of_cover
+#check Periods.Renorm.Coverage.Windows.RatioCarry.nonzero
+#check Periods.Renorm.Coverage.Windows.log_ratio
+#check Periods.Renorm.Coverage.Windows.Region
+#check Periods.Renorm.Coverage.Windows.Region.window
+#check Periods.Renorm.Coverage.Windows.regions_suffice
+#check Periods.Renorm.Coverage.Windows.secants
+#check Periods.Renorm.Coverage.Windows.difference
+#check Periods.Renorm.Coverage.Windows.secants_zero
+#check Periods.Renorm.Coverage.Windows.orbit_analytic
+#check Periods.Renorm.Coverage.Windows.secants_analytic
+#check Periods.Renorm.Coverage.Windows.Single
+#check Periods.Renorm.Coverage.Windows.double_order
+#check Periods.Renorm.Coverage.Windows.small_factor
+#check Periods.Renorm.Coverage.Windows.count_eq
 #check Periods.Renorm.Coverage.Fan.arc_log
 #check Periods.Renorm.Coverage.Fan.arcSet
 #check Periods.Renorm.Coverage.Fan.ArcLog
@@ -12243,6 +12340,81 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Windows.to_component
+#print axioms Periods.Renorm.Coverage.Windows.finite_coverage
+#print axioms Periods.Renorm.Coverage.Windows.inside
+#print axioms Periods.Renorm.Coverage.Windows.sep
+#print axioms Periods.Renorm.Coverage.Windows.level
+#print axioms Periods.Renorm.Coverage.Windows.Marked
+#print axioms Periods.Renorm.Coverage.Windows.finite_chain
+#print axioms Periods.Renorm.Coverage.Windows.collision
+#print axioms Periods.Renorm.Coverage.Windows.Run.depth
+#print axioms Periods.Renorm.Coverage.Windows.Run.control
+#print axioms Periods.Renorm.Coverage.Windows.RatioLog
+#print axioms Periods.Renorm.Coverage.Windows.Window
+#print axioms Periods.Renorm.Coverage.Windows.RatioLog.roots
+#print axioms Periods.Renorm.Coverage.Windows.Window.doubling
+#print axioms Periods.Renorm.Coverage.Windows.Window.count
+#print axioms Periods.Renorm.Coverage.Windows.Window.at_most_one
+#print axioms Periods.Renorm.Coverage.Windows.Window.limit_count
+#print axioms Periods.Renorm.Coverage.Windows.pairs
+#print axioms Periods.Renorm.Coverage.Windows.charts
+#print axioms Periods.Renorm.Coverage.Windows.mem_pairs
+#print axioms Periods.Renorm.Coverage.Windows.Run.cover_size
+#print axioms Periods.Renorm.Coverage.Windows.Run.cover_maps
+#print axioms Periods.Renorm.Coverage.Windows.Run.cover
+#print axioms Periods.Renorm.Coverage.Windows.chart
+#print axioms Periods.Renorm.Coverage.Windows.chart_estimate
+#print axioms Periods.Renorm.Coverage.Windows.inside_mem
+#print axioms Periods.Renorm.Coverage.Windows.inside_factor
+#print axioms Periods.Renorm.Coverage.Windows.inside_order
+#print axioms Periods.Renorm.Coverage.Windows.inside_unique
+#print axioms Periods.Renorm.Coverage.Windows.Itinerary
+#print axioms Periods.Renorm.Coverage.Windows.Itinerary.before
+#print axioms Periods.Renorm.Coverage.Windows.Itinerary.marked
+#print axioms Periods.Renorm.Coverage.Windows.Itinerary.single
+#print axioms Periods.Renorm.Coverage.Windows.Itinerary.bounded
+#print axioms Periods.Renorm.Coverage.Windows.center_unique
+#print axioms Periods.Renorm.Coverage.Windows.centralPaths
+#print axioms Periods.Renorm.Coverage.Windows.Carry
+#print axioms Periods.Renorm.Coverage.Windows.Carry.holomorphic
+#print axioms Periods.Renorm.Coverage.Windows.Carry.square_constant
+#print axioms Periods.Renorm.Coverage.Windows.Carry.endpoints
+#print axioms Periods.Renorm.Coverage.Windows.Window.center
+#print axioms Periods.Renorm.Coverage.Windows.Run
+#print axioms Periods.Renorm.Coverage.Windows.Run.restrict
+#print axioms Periods.Renorm.Coverage.Windows.Run.locate
+#print axioms Periods.Renorm.Coverage.Windows.criticalPoly
+#print axioms Periods.Renorm.Coverage.Windows.scale
+#print axioms Periods.Renorm.Coverage.Windows.mark
+#print axioms Periods.Renorm.Coverage.Windows.eval_succ
+#print axioms Periods.Renorm.Coverage.Windows.eval_critical
+#print axioms Periods.Renorm.Coverage.Windows.eval_scale
+#print axioms Periods.Renorm.Coverage.Windows.eval_mark
+#print axioms Periods.Renorm.Coverage.Windows.mark_zero
+#print axioms Periods.Renorm.Coverage.Windows.mark_one
+#print axioms Periods.Renorm.Coverage.Windows.scale_ne
+#print axioms Periods.Renorm.Coverage.Windows.mark_succ_ne
+#print axioms Periods.Renorm.Coverage.Windows.mark_degree
+#print axioms Periods.Renorm.Coverage.Windows.Marked.zero
+#print axioms Periods.Renorm.Coverage.Windows.mark_deriv
+#print axioms Periods.Renorm.Coverage.Windows.ratioPaths
+#print axioms Periods.Renorm.Coverage.Windows.RatioCarry
+#print axioms Periods.Renorm.Coverage.Windows.RatioCarry.of_cover
+#print axioms Periods.Renorm.Coverage.Windows.RatioCarry.nonzero
+#print axioms Periods.Renorm.Coverage.Windows.log_ratio
+#print axioms Periods.Renorm.Coverage.Windows.Region
+#print axioms Periods.Renorm.Coverage.Windows.Region.window
+#print axioms Periods.Renorm.Coverage.Windows.regions_suffice
+#print axioms Periods.Renorm.Coverage.Windows.secants
+#print axioms Periods.Renorm.Coverage.Windows.difference
+#print axioms Periods.Renorm.Coverage.Windows.secants_zero
+#print axioms Periods.Renorm.Coverage.Windows.orbit_analytic
+#print axioms Periods.Renorm.Coverage.Windows.secants_analytic
+#print axioms Periods.Renorm.Coverage.Windows.Single
+#print axioms Periods.Renorm.Coverage.Windows.double_order
+#print axioms Periods.Renorm.Coverage.Windows.small_factor
+#print axioms Periods.Renorm.Coverage.Windows.count_eq
 #print axioms Periods.Renorm.Coverage.Fan.arc_log
 #print axioms Periods.Renorm.Coverage.Fan.arcSet
 #print axioms Periods.Renorm.Coverage.Fan.ArcLog

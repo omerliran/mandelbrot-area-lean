@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[A finite parameter test](InfiniteCoverage.md#a-finite-parameter-test). Lean derives a center estimate from finitely many nested parameter windows, with one depth bound valid across all periods. The proof counts roots with multiplicities and identifies the exact center. Constructing these windows and proving uniform separation on their frontiers remain open here.
+
 [Uniform marked regularity](CriticalValues.md). Lean proves that one open annulus just outside the unit circle contains no critical value of the multiplier of any exact cycle in the quadratic family. [The proof](MandelbrotArea/StationaryRegularity.lean) covers every period and every complex parameter. At multipliers tending to 1 it uses a displacement estimate from a single regular point, an entire product with a quadratic differential and a primitive evaluated at the marks.
 
 [Coverage from weak repellers or attracting disks](MultiplierSheets.md). The uniform theorem gives an absolute bound on each component's diameter divided by its conformal radius. Parameters with arbitrarily weak repelling cycles have infinitely many components satisfying the coverage inequality with a fixed constant. The same conclusion holds for infinite returns with attracting disks of fixed relative size on arbitrarily small scales. Reaching all remaining infinite returns is open here.

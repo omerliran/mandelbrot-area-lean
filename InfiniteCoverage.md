@@ -82,3 +82,35 @@ Pick $N\ge2$ giving containment in $W_0$. Interpolate disks $W_0\Subset W_1\Subs
 The dense connected set $f^i A$ in the new $i$th tile misses all other tiles. Indeed each of its points eventually enters $E_i$ under $g$, and $E_i$ misses the other tiles by forwarding each of those tiles to $K$. Thus [removing any subset of the contacts](MandelbrotArea/SimpleArms.lean) preserves connectedness.
 
 For grouping periods $d<e$, the four orbit times $0,d,e,d+e$ give the corners of a forbidden crossing unless $d\mid e$. Even the [full period](MandelbrotArea/SimpleSuccessor.lean) of any return grouped at $d$ divides $e$. Otherwise the central $e$-group meets two different tiles at that return, forcing the common $d$-periodic vertex into the central $e$-group. This contradicts the disjoint $e$-cycle. Now realize [every group period above one](MandelbrotArea/SimpleChain.lean) in order. A contact at a successor must have [exactly the preceding group period](MandelbrotArea/SimpleContact.lean). This gives the [dichotomy](MandelbrotArea/SimpleDichotomy.lean) without an assumption about parameter copies or a lower bound on the moduli of the restrictions.
+
+## A finite parameter test
+
+The [finite window estimate](MandelbrotArea/WindowTransferControl.lean) and its [coverage consequence](MandelbrotArea/WindowTransferRegions.lean) implement the parameter transfer argument for primitive returns. This part uses ideas from Manvir Jaswal's [primitive preprint](https://hexagonmath.org/2612.06496v1), in particular Sections 6, 7.2 and 8. The geometric construction of the windows remains open here.
+
+Write $f_x(z)=z^2+x$, $z_i=f_x^i(0)$ and $p=m+1$. Use the [polynomials](MandelbrotArea/WindowTransferPolynomial.lean)
+$$
+A=\prod_{i=1}^{p-1}2z_i,\qquad h_j=A z_{pj},\qquad B=h_1 .
+$$
+Fix $L,\delta>0$ and a starting depth $k\ge1$. **There is a finite $N\ge k$ independent of the period.** For $p>1$, suppose the following windows exist through $c$ for $k\le n\le N$.
+
+* The bounded open connected neighborhoods $D_n$ are nested in decreasing order. At every $x\in D_n$ there is a [quadratic-like restriction](MandelbrotArea/WindowTransferItinerary.lean) $f_x^p:U\to V$. The intermediate images of $U$ at steps $1,\dots,p-1$ are disjoint from one another and from $V$. The source contains $z_{pj}$ through $j=n$ and $|Az|\le L$ on the source.
+* In $D_n$ there are [paths](MandelbrotArea/WindowTransferLiftDefs.lean) from $z_p$ to zero avoiding $z_1,\ldots,z_{p-1}$, constant at centers. On the frontier, $|h_n-h_i|\ge\delta$ for $0\le i<n$. There are [paths](MandelbrotArea/WindowTransferRatio.lean) there from zero to $h_1$ avoiding $h_j$ for $2\le j\le n$, and from zero to $h_i$ avoiding $h_n$ for $2i\le n$. Each path condition allows local continuous choices agreeing up to endpoint-fixed homotopy in the indicated complement.
+
+Then there is an exact period-$p$ center $a\in D_k$ satisfying $|c-a|\,|\rho'(a)|\le C(L,\delta,k)$ for the multiplier $\rho$. Consequently the existence of such windows at arbitrarily high periods implies coverage. There is no need to choose a center beforehand, know the topology of $D_n$ beyond the hypotheses or assume that the disks move continuously.
+
+### The degree estimate inside the windows
+
+For uniqueness, start with the marks $z_1,\ldots,z_{p-1},z_p$ and move only the last mark to zero along its path. [Lift the moving tuple](MandelbrotArea/WindowTransferLiftPaths.lean) by squaring after subtraction of the first entry. Each new tuple starts at the preceding endpoint, and its last entry stays zero. The endpoint entries are unchanged under homotopy of the original path. Their squares at each new stage are differences of the preceding endpoints. This gives [holomorphic endpoint functions](MandelbrotArea/WindowTransferLiftHolomorphic.lean) throughout the window. They preserve every label at every center. A finite shift makes them uniformly bounded by eight. Apply convergence of marked lifts along an analytic disk joining two centers to get [uniqueness](MandelbrotArea/WindowTransferLift.lean).
+
+The frontier paths give logarithms of $1-h_1/h_j$ and $1-h_i/h_n$. A [winding argument](MandelbrotArea/WindowTransferWind.lean) turns these into equalities of interior root counts, including multiplicity, even for irregular frontiers. In the source the equation $f_x^p(z)=z_p$ has only the double solution zero. Its [analytic cofactor](MandelbrotArea/WindowTransferSquare.lean) therefore gives doubling at every step. With center simplicity this proves the [count](MandelbrotArea/WindowTransferCount.lean)
+$$
+\#_{D_n}(h_n-h_i)=\#_{D_n}h_n=2^{n-1}\#_{D_n}B\le 2^{n-1}\qquad (2i\le n).
+$$
+
+### Two finite lists of times
+
+For any starting depth, use enough successive doublings to force a [collision](MandelbrotArea/WindowTransferCollide.lean) $|h_n-h_i|<\delta/2$ with $2i\le n$ at each point of the last window. Take two such lists back to back, meeting at depth $M$. The second list at $c$ forces a root of the difference in its window by the minimum principle, so the count [locates a center](MandelbrotArea/WindowTransferLocate.lean) in $D_M$.
+
+Take a conformal chart of the component of $|B|<2L$ containing $D_k$, centered at this $a$. For the first list, divide the product of disk Blaschke factors at the interior roots by $h_n-h_i$. The maximum principle bounds the quotient by $1/\delta$. Thus each collision forces [one small factor](MandelbrotArea/WindowTransferTest.lean). The count bounds both the number and radii of the resulting disks uniformly in $p$. Connectedness and a [finite chain argument](MandelbrotArea/WindowTransferChain.lean) put all of $D_M$ within chart radius $t<1$ independent of $p$. Since $\rho'(a)=2B'(a)$, [Cauchy and Koebe](MandelbrotArea/WindowTransferDisk.lean) give the desired estimate with $C=4L/(1-t)^2$.
+
+The outstanding step for the primitive branch is to produce these windows, including the uniform frontier inequality and path compatibilities, from the disjoint filled sets of the actual returns. The eventual satellite branch and the finite evaluation of the area series are separate questions.
