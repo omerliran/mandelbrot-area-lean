@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.BoxStopArea
+import MandelbrotArea.BoxStopBasic
+import MandelbrotArea.BoxStopClass
+import MandelbrotArea.BoxStopFloor
+import MandelbrotArea.BoxStopLoss
+import MandelbrotArea.BoxStopMain
+import MandelbrotArea.BoxStopPool
+import MandelbrotArea.BoxStopSplit
 import MandelbrotArea.BoxCodeBasic
 import MandelbrotArea.BoxCodeCount
 import MandelbrotArea.BoxCodeCover
@@ -4030,6 +4038,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Layout.total_mass
+#check Periods.Renorm.Coverage.Surface.earlyCode
+#check Periods.Renorm.Coverage.Surface.Layout.scanLoss
+#check Periods.Renorm.Coverage.Surface.Layout.codePool
+#check Periods.Renorm.Coverage.Surface.pool_class
+#check Periods.Renorm.Coverage.Surface.earlyCost
+#check Periods.Renorm.Coverage.Surface.FitsStages.early_mass
+#check Periods.Renorm.Coverage.Surface.scan_bound
+#check Periods.Renorm.Coverage.Surface.stopped_budget
+#check Periods.Renorm.Coverage.Surface.base_pool
+#check Periods.Renorm.Coverage.Surface.Layout.split_transverse
 #check Periods.Renorm.Coverage.Surface.Layout.physicalLeaves
 #check Periods.Renorm.Coverage.Surface.fullCode
 #check Periods.Renorm.Coverage.Surface.FixedPair
@@ -16291,6 +16310,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Layout.total_mass
+#print axioms Periods.Renorm.Coverage.Surface.earlyCode
+#print axioms Periods.Renorm.Coverage.Surface.Layout.scanLoss
+#print axioms Periods.Renorm.Coverage.Surface.Layout.codePool
+#print axioms Periods.Renorm.Coverage.Surface.pool_class
+#print axioms Periods.Renorm.Coverage.Surface.earlyCost
+#print axioms Periods.Renorm.Coverage.Surface.FitsStages.early_mass
+#print axioms Periods.Renorm.Coverage.Surface.scan_bound
+#print axioms Periods.Renorm.Coverage.Surface.stopped_budget
+#print axioms Periods.Renorm.Coverage.Surface.base_pool
+#print axioms Periods.Renorm.Coverage.Surface.Layout.split_transverse
 #print axioms Periods.Renorm.Coverage.Surface.Layout.physicalLeaves
 #print axioms Periods.Renorm.Coverage.Surface.fullCode
 #print axioms Periods.Renorm.Coverage.Surface.FixedPair

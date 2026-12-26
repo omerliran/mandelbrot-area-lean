@@ -1423,3 +1423,19 @@ p\left(\frac W5+\frac{44 C}5\right).
 $$
 
 The hypotheses are the marked block, a layered disk family with frames, centered base and final layouts, and the uniform stage fit with tolerance at most $1/100$. [The diagram follows from the base layout](MandelbrotArea/BoxCodeDiagram.lean). [Every physical leaf has an essential primary gap](MandelbrotArea/BoxCodePrimary.lean). There are [exactly $p$ possible starting marks](MandelbrotArea/BoxCodeCount.lean) and [at most $16p/5$ physical ordered pairs](MandelbrotArea/BoxCodeEndpoint.lean), since both labels are fixed across a box. [Uniqueness of the contact labels](MandelbrotArea/BoxCodeCover.lean) puts every complete code under the earlier pair estimate [on precisely the measured leaves](MandelbrotArea/BoxCodeBasic.lean).
+
+## How much mass must reach new disks
+
+**[The lower bound for stopped prefixes](MandelbrotArea/BoxStopFloor.lean)** uses a marked block, its centered base layout and the uniform stage fit at tolerance $1/100$. Write $p=m+1$. Choose the layout at depth $8p$, the entire disk filtration and the frames **before** choosing a positive stopping count $h$. For each $h$ one can select a bounded list of codes per starting mark such that for **every** base width $W_i$ the mass of the corresponding stopped prefixes is at least
+
+$$
+p\left(\frac{301}{10000}W_i-E(h)\right),
+\qquad E(h)=2e^\pi+\operatorname{cutoffCost}(256,h)
+  +\frac{44}{5}\operatorname{codeLimit}(256,h).
+$$
+
+[Each such prefix](MandelbrotArea/BoxStopBasic.lean) has fewer than $\operatorname{visitLimit}(256,h)$ letters, exactly $h$ distinct departure labels and a new last arrival. [The code list](MandelbrotArea/BoxStopPool.lean) therefore controls two kinds of leaves. Outside [the two measured losses](MandelbrotArea/BoxStopLoss.lean), [the physical word is either complete or stops on discovering that last new disk](MandelbrotArea/BoxStopClass.lean).
+
+[The rectangle areas give the total transverse mass](MandelbrotArea/BoxStopArea.lean). [Outer subadditivity](MandelbrotArea/BoxStopSplit.lean) and [the complete-code estimate](MandelbrotArea/BoxStopMain.lean) charge at most $21pW/100$ plus additive terms for the complete words and losses, with $W$ the maximum width. The earlier area lower bound contributes $2401pW/10000$ before additive terms. Their difference gives the coefficient above.
+
+The missing upper estimate has to control many new arrivals simultaneously. For any fixed $h$, a bound $p(\lambda W+C)$ with $\lambda<301/10000$ and uniform $C$ on these stopped prefixes would force a uniform bound for $W$.

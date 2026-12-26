@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[How much mass must reach new disks](InfiniteCoverage.md#how-much-mass-must-reach-new-disks). Early prefixes carry at least $p(301W/10000-E(h))$ at the largest base width. The matching upper estimate remains open.
+
 [Full codes on physical leaves](InfiniteCoverage.md#full-codes-on-physical-leaves). The full-code bound now follows from the stage and disk data, including the diagram, primary contacts and pair count.
 
 [The framed diagram exists](InfiniteCoverage.md#the-framed-diagram-exists). Every finite layout with disjoint closed islands admits the diagram needed for the crossing argument in both orientations.
