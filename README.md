@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Bounding total transverse width by area](InfiniteCoverage.md#bounding-total-transverse-width-by-area). For a common squared density of cost $r$, families with $n>0$ disjoint tested crossings have total outer width at most $r/n^2$.
+
 [One area cost for an entire marked class](InfiniteCoverage.md#one-area-cost-for-an-entire-marked-class). One density of integral at most the span plus two tests every actual capped realization in either direction.
 
 [A physical density for overlapping strip maps](InfiniteCoverage.md#a-physical-density-for-overlapping-strip-maps). A pointwise test at every witness costs at most the common accounting area times the number of charts.

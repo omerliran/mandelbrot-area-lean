@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LeafMassBasic
+import MandelbrotArea.LeafMassDerivative
+import MandelbrotArea.LeafMassFubini
+import MandelbrotArea.LeafMassJacobian
+import MandelbrotArea.LeafMassMain
+import MandelbrotArea.LeafMassOuter
+import MandelbrotArea.LeafMassPlane
 import MandelbrotArea.SingleTestBasic
 import MandelbrotArea.SingleTestCost
 import MandelbrotArea.SingleTestMain
@@ -3748,6 +3755,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Passage.leaf
+#check Periods.Renorm.Coverage.Surface.areaPull
+#check Periods.Renorm.Coverage.Surface.leafTotal
+#check Periods.Renorm.Coverage.Surface.TestCount
+#check Periods.Renorm.Coverage.Surface.TestCount.lower
+#check Periods.Renorm.Coverage.Surface.leafTotal_nonneg
+#check Periods.Renorm.Coverage.Surface.Passage.leaf_reg
+#check Periods.Renorm.Coverage.Surface.Passage.leaf_energy
+#check Periods.Renorm.Coverage.Surface.leaf_fubini
+#check Periods.Renorm.Coverage.Surface.Passage.area_pull
+#check Periods.Renorm.Coverage.Surface.Passage.image_meas
+#check Periods.Renorm.Coverage.Surface.Passage.leaf_totals
+#check Periods.Renorm.Coverage.Surface.Passage.test_mass
+#check Periods.Renorm.Coverage.Surface.Lane.test_mass
+#check Periods.Renorm.Coverage.Surface.outer_integral
+#check Periods.Renorm.Coverage.Surface.Passage.plane_pull
 #check Periods.Renorm.Coverage.Surface.StripCost
 #check Periods.Renorm.Coverage.Surface.StripCost.mono
 #check Periods.Renorm.Coverage.Surface.StripTest.increase
@@ -15386,6 +15409,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Passage.leaf
+#print axioms Periods.Renorm.Coverage.Surface.areaPull
+#print axioms Periods.Renorm.Coverage.Surface.leafTotal
+#print axioms Periods.Renorm.Coverage.Surface.TestCount
+#print axioms Periods.Renorm.Coverage.Surface.TestCount.lower
+#print axioms Periods.Renorm.Coverage.Surface.leafTotal_nonneg
+#print axioms Periods.Renorm.Coverage.Surface.Passage.leaf_reg
+#print axioms Periods.Renorm.Coverage.Surface.Passage.leaf_energy
+#print axioms Periods.Renorm.Coverage.Surface.leaf_fubini
+#print axioms Periods.Renorm.Coverage.Surface.Passage.area_pull
+#print axioms Periods.Renorm.Coverage.Surface.Passage.image_meas
+#print axioms Periods.Renorm.Coverage.Surface.Passage.leaf_totals
+#print axioms Periods.Renorm.Coverage.Surface.Passage.test_mass
+#print axioms Periods.Renorm.Coverage.Surface.Lane.test_mass
+#print axioms Periods.Renorm.Coverage.Surface.outer_integral
+#print axioms Periods.Renorm.Coverage.Surface.Passage.plane_pull
 #print axioms Periods.Renorm.Coverage.Surface.StripCost
 #print axioms Periods.Renorm.Coverage.Surface.StripCost.mono
 #print axioms Periods.Renorm.Coverage.Surface.StripTest.increase

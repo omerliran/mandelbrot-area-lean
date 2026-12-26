@@ -1082,3 +1082,13 @@ Fix a normalized passage of span $u$ with a sheet for a marked block. The open s
 On the actual stage, [one integrable squared density of integral at most $u+2$](MandelbrotArea/SingleTestMain.lean) tests **every** capped segment in the indicated marked class, including its reversal. Each segment supplies a lift, its two sides and a witness at a low height. A marked homotopy before filling gives a simultaneous identification of both sides and of the physical sheet. [Changing the disk lift](MandelbrotArea/SingleTestMove.lean) places the original segment in the fixed test chart. This argument allows the traversal times, end caps and number of representatives to vary.
 
 To pay for several classes, [sum their squared densities](MandelbrotArea/SingleTestSum.lean). The resulting integral is bounded by the sum of the class costs and every pointwise test remains valid. Reusing a class does not increase the cost. The time intervals must still be disjoint to obtain the quadratic energy estimate.
+
+## Bounding total transverse width by area
+
+Let $V$ be a nonnegative measurable squared density of integral at most $r$. For each lane $l$ take any subset $K_l$ of the horizontal middle. Suppose each selected vertical admits $n$ disjoint tested time intervals. Lean proves
+$$
+ n^2 \sum_l |K_l|^* \le r
+$$
+for **outer** length. In particular, choices of crossings can vary from leaf to leaf without a measurable selection.
+
+[Change variables on each physical rectangle](MandelbrotArea/LeafMassJacobian.lean), then [integrate along verticals](MandelbrotArea/LeafMassFubini.lean). The squared speed on a vertical is [the chart Jacobian](MandelbrotArea/LeafMassDerivative.lean). Almost every vertical has finite energy, so the disjoint crossing estimate bounds the energy below by $n^2$ on the selected set outside a null set. [Restrict the lower bound](MandelbrotArea/LeafMassOuter.lean) and [sum over disjoint physical rectangles](MandelbrotArea/LeafMassMain.lean). This uses the one global area budget just once. Constructing the required disjoint crossings in the general dynamical setting remains a separate step.
