@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RoomScaleBall
+import MandelbrotArea.RoomScaleBasic
+import MandelbrotArea.RoomScaleCut
+import MandelbrotArea.RoomScaleDrop
+import MandelbrotArea.RoomScaleExist
+import MandelbrotArea.RoomScaleInside
+import MandelbrotArea.RoomScaleMain
 import MandelbrotArea.HeightDeficitBarrier
 import MandelbrotArea.HeightDeficitBasic
 import MandelbrotArea.HeightDeficitChain
@@ -4387,6 +4394,21 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.RoomCut.ball
+#check Periods.Renorm.Coverage.Surface.RoomCut.core
+#check Periods.Renorm.Coverage.Surface.RoomScale
+#check Periods.Renorm.Coverage.Surface.RoomCut
+#check Periods.Renorm.Coverage.Surface.RoomCut.radius
+#check Periods.Renorm.Coverage.Surface.RoomCut.le
+#check Periods.Renorm.Coverage.Surface.RoomCut.half
+#check Periods.Renorm.Coverage.Surface.RoomScale.cut
+#check Periods.Renorm.Coverage.Surface.RoomScale.inner
+#check Periods.Renorm.Coverage.Surface.RoomCut.drop
+#check Periods.Renorm.Coverage.Surface.roomScale_exists
+#check Periods.Renorm.Coverage.Surface.RoomScale.inside
+#check Periods.Renorm.Coverage.Surface.RoomCut.fit
+#check Periods.Renorm.Coverage.Surface.ThinEnds.above
+#check Periods.Renorm.Coverage.Surface.StripEnd.below
 #check Periods.Renorm.Coverage.Surface.LowShift.le
 #check Periods.Renorm.Coverage.Surface.LowShift
 #check Periods.Renorm.Coverage.Surface.LowShift.difference
@@ -17341,6 +17363,21 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.RoomCut.ball
+#print axioms Periods.Renorm.Coverage.Surface.RoomCut.core
+#print axioms Periods.Renorm.Coverage.Surface.RoomScale
+#print axioms Periods.Renorm.Coverage.Surface.RoomCut
+#print axioms Periods.Renorm.Coverage.Surface.RoomCut.radius
+#print axioms Periods.Renorm.Coverage.Surface.RoomCut.le
+#print axioms Periods.Renorm.Coverage.Surface.RoomCut.half
+#print axioms Periods.Renorm.Coverage.Surface.RoomScale.cut
+#print axioms Periods.Renorm.Coverage.Surface.RoomScale.inner
+#print axioms Periods.Renorm.Coverage.Surface.RoomCut.drop
+#print axioms Periods.Renorm.Coverage.Surface.roomScale_exists
+#print axioms Periods.Renorm.Coverage.Surface.RoomScale.inside
+#print axioms Periods.Renorm.Coverage.Surface.RoomCut.fit
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.above
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.below
 #print axioms Periods.Renorm.Coverage.Surface.LowShift.le
 #print axioms Periods.Renorm.Coverage.Surface.LowShift
 #print axioms Periods.Renorm.Coverage.Surface.LowShift.difference

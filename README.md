@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Separating the boundary levels](InfiniteCoverage.md#separating-the-boundary-levels). A fixed pair of comparison lengths works at every actual initial width below the ceiling.
+
 [Height loss from the period ratio](InfiniteCoverage.md#height-loss-from-the-period-ratio). The mean defect and a horizontal chain give a uniform fractional drop on the whole low band.
 
 [Exactly one turn at a physical end](InfiniteCoverage.md#exactly-one-turn-at-a-physical-end). Connectedness and the lower period fibers force the increment to be one.

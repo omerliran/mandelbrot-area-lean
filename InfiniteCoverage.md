@@ -1752,3 +1752,9 @@ The constants are intentionally left [symbolic](MandelbrotArea/VisitWidthBasic.l
 [Rescale a disk](MandelbrotArea/HeightDeficitDisk.lean) and [use the real-part inequality with a vanishing positive perturbation](MandelbrotArea/HeightDeficitRatio.lean). [Periodicity](MandelbrotArea/HeightDeficitPeriod.lean) and [a chain of at most $N$ steps](MandelbrotArea/HeightDeficitChain.lean) bound the mean by $4^N$ times the value anywhere on the horizontal line.
 
 [For target period at most half the source period, the whole band up through height $h$ maps below or onto $(1-1/(2\cdot4^N))h$](MandelbrotArea/HeightDeficitMain.lean), provided $h\le1/2$ and $Nh\ge6$ times the source period. Intermediate images need only the first, nonincrease estimate.
+
+## Separating the boundary levels
+
+[Fix the constants](MandelbrotArea/RoomScaleExist.lean) once the width ceiling $B$ is known. Choose $0<s\le1/10$ with $sB\le1/10$, then $N$ with $Ns\ge12$. Write $\delta=1/(2\cdot4^N)$. Choose $L$ with $L\delta s/4\ge3$. For actual initial width $w$ take [the height $h=sw$ and comparison radius $r=\delta h/4$](MandelbrotArea/RoomScaleCut.lean). [The same clearance index $L$ works for the inner ball](MandelbrotArea/RoomScaleInside.lean) and for [the outer disk measured in its own diameter](MandelbrotArea/RoomScaleBall.lean).
+
+At tolerance $\epsilon\le\delta/4$, [the matched image of any height within $r$ of $h$ is strictly above $(1-\delta)h$ and below $1/2$](MandelbrotArea/RoomScaleDrop.lean). [The closed source with doubled period reaches at most $(1-\delta)h$ in the same strip](MandelbrotArea/RoomScaleMain.lean), using exactly one turn and the last-stage width comparison. This only compares heights between the initial and final layouts.
