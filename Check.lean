@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.HoleLayoutBasic
+import MandelbrotArea.HoleLayoutCircuit
+import MandelbrotArea.HoleLayoutExtra
+import MandelbrotArea.HoleLayoutMain
+import MandelbrotArea.HoleLayoutOpen
+import MandelbrotArea.HoleLayoutOutside
+import MandelbrotArea.HoleLayoutPort
+import MandelbrotArea.HoleLayoutRemoval
+import MandelbrotArea.HoleLayoutRoom
+import MandelbrotArea.HoleLayoutShell
 import MandelbrotArea.EndAccessBasic
 import MandelbrotArea.EndAccessBox
 import MandelbrotArea.EndAccessEdge
@@ -3456,6 +3466,29 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Holes
+#check Periods.Renorm.Coverage.Surface.Holes.hole
+#check Periods.Renorm.Coverage.Surface.Holes.exterior
+#check Periods.Renorm.Coverage.Surface.Holes.enlarged
+#check Periods.Renorm.Coverage.Surface.Holes.Room
+#check Periods.Renorm.Coverage.Surface.Holes.compact
+#check Periods.Renorm.Coverage.Surface.Holes.open_exterior
+#check Periods.Renorm.Coverage.Surface.Holes.contained
+#check Periods.Renorm.Coverage.Surface.Holes.circuits
+#check Periods.Renorm.Coverage.Surface.Holes.extra_label
+#check Periods.Renorm.Coverage.Surface.Holes.Room.collars
+#check Periods.Renorm.Coverage.Surface.Holes.Room.nonempty
+#check Periods.Renorm.Coverage.Surface.Holes.layout
+#check Periods.Renorm.Coverage.Surface.Holes.rectangles
+#check Periods.Renorm.Coverage.Surface.Holes.enlarged_open
+#check Periods.Renorm.Coverage.Surface.Holes.missing
+#check Periods.Renorm.Coverage.Surface.Holes.Room.remaining
+#check Periods.Renorm.Coverage.Surface.Holes.connected
+#check Periods.Renorm.Coverage.Surface.Holes.Room.port
+#check Periods.Renorm.Coverage.Surface.Holes.Room.disjoint
+#check Periods.Renorm.Coverage.Surface.remove_closed
+#check Periods.Renorm.Coverage.Surface.Holes.room
+#check Periods.Renorm.Coverage.Surface.Holes.Room.shell
 #check Periods.Renorm.Coverage.Surface.fullBand
 #check Periods.Renorm.Coverage.Surface.full_cases
 #check Periods.Renorm.Coverage.Surface.unfold_nonneg
@@ -14447,6 +14480,29 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Holes
+#print axioms Periods.Renorm.Coverage.Surface.Holes.hole
+#print axioms Periods.Renorm.Coverage.Surface.Holes.exterior
+#print axioms Periods.Renorm.Coverage.Surface.Holes.enlarged
+#print axioms Periods.Renorm.Coverage.Surface.Holes.Room
+#print axioms Periods.Renorm.Coverage.Surface.Holes.compact
+#print axioms Periods.Renorm.Coverage.Surface.Holes.open_exterior
+#print axioms Periods.Renorm.Coverage.Surface.Holes.contained
+#print axioms Periods.Renorm.Coverage.Surface.Holes.circuits
+#print axioms Periods.Renorm.Coverage.Surface.Holes.extra_label
+#print axioms Periods.Renorm.Coverage.Surface.Holes.Room.collars
+#print axioms Periods.Renorm.Coverage.Surface.Holes.Room.nonempty
+#print axioms Periods.Renorm.Coverage.Surface.Holes.layout
+#print axioms Periods.Renorm.Coverage.Surface.Holes.rectangles
+#print axioms Periods.Renorm.Coverage.Surface.Holes.enlarged_open
+#print axioms Periods.Renorm.Coverage.Surface.Holes.missing
+#print axioms Periods.Renorm.Coverage.Surface.Holes.Room.remaining
+#print axioms Periods.Renorm.Coverage.Surface.Holes.connected
+#print axioms Periods.Renorm.Coverage.Surface.Holes.Room.port
+#print axioms Periods.Renorm.Coverage.Surface.Holes.Room.disjoint
+#print axioms Periods.Renorm.Coverage.Surface.remove_closed
+#print axioms Periods.Renorm.Coverage.Surface.Holes.room
+#print axioms Periods.Renorm.Coverage.Surface.Holes.Room.shell
 #print axioms Periods.Renorm.Coverage.Surface.fullBand
 #print axioms Periods.Renorm.Coverage.Surface.full_cases
 #print axioms Periods.Renorm.Coverage.Surface.unfold_nonneg

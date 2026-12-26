@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Starting with analytic disks alone](InfiniteCoverage.md#starting-with-analytic-disks-alone). Any finite family of at least three disjoint closed analytic disks gives the layout, the uniform passage bound and the disjoint closed rectangles.
+
 [Reaching both physical boundaries](InfiniteCoverage.md#reaching-both-physical-boundaries). Each closed rectangle embeds, corners included. The disjointness proof uses the open image of the analytic collar on the physical side.
 
 [Disjoint full-height rectangles](InfiniteCoverage.md#disjoint-full-height-rectangles). The two largest ranks identify a unique unordered pair even at a tie. The retained horizontal lengths are realized by disjoint embedded open rectangles.
