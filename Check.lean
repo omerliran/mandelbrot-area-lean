@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.HitGapBasic
+import MandelbrotArea.HitGapChange
+import MandelbrotArea.HitGapCount
+import MandelbrotArea.HitGapDisjoint
+import MandelbrotArea.HitGapMain
+import MandelbrotArea.HitGapTest
+import MandelbrotArea.HitGapTrace
 import MandelbrotArea.FirstVisitBasic
 import MandelbrotArea.FirstVisitGroup
 import MandelbrotArea.FirstVisitMain
@@ -4272,6 +4279,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.HitGap
+#check Periods.Renorm.Coverage.Surface.EarlyHit.hit_gap
+#check Periods.Renorm.Coverage.Surface.HitGap.essential
+#check Periods.Renorm.Coverage.Surface.tested_targets
+#check Periods.Renorm.Coverage.Surface.HitGap.sub
+#check Periods.Renorm.Coverage.Surface.HitGap.disjoint
+#check Periods.Renorm.Coverage.Surface.StripArc.tested
+#check Periods.Renorm.Coverage.Surface.LiftedLane.test_targets
+#check Periods.Renorm.Coverage.Surface.StripMap.test_on
+#check Periods.Renorm.Coverage.Surface.PhysicalSheet.strip_map
+#check Periods.Renorm.Coverage.Surface.StripArc.trace
 #check Periods.Renorm.Coverage.Surface.EarlyHit
 #check Periods.Renorm.Coverage.Surface.HitTimes
 #check Periods.Renorm.Coverage.Surface.LiftedLane.early_pool
@@ -17042,6 +17060,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.HitGap
+#print axioms Periods.Renorm.Coverage.Surface.EarlyHit.hit_gap
+#print axioms Periods.Renorm.Coverage.Surface.HitGap.essential
+#print axioms Periods.Renorm.Coverage.Surface.tested_targets
+#print axioms Periods.Renorm.Coverage.Surface.HitGap.sub
+#print axioms Periods.Renorm.Coverage.Surface.HitGap.disjoint
+#print axioms Periods.Renorm.Coverage.Surface.StripArc.tested
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.test_targets
+#print axioms Periods.Renorm.Coverage.Surface.StripMap.test_on
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet.strip_map
+#print axioms Periods.Renorm.Coverage.Surface.StripArc.trace
 #print axioms Periods.Renorm.Coverage.Surface.EarlyHit
 #print axioms Periods.Renorm.Coverage.Surface.HitTimes
 #print axioms Periods.Renorm.Coverage.Surface.LiftedLane.early_pool

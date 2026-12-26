@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Disjoint tests at first arrival](InfiniteCoverage.md#disjoint-tests-at-first-arrival). A strip weight bound along the selected crossings gives an energy test on each disjoint real-time gap.
+
 [Selecting first targets without ordering a whole group](InfiniteCoverage.md#selecting-first-targets-without-ordering-a-whole-group). A leaf supplies at least h first targets and all paths to each one together visit at most 2(h+1) components under the prefix bound.
 
 [A finite set of lifted components for each lane](InfiniteCoverage.md#a-finite-set-of-lifted-components-for-each-lane). All successful prefixes have at least the required number of new visits in a set whose size depends only on the stopping count.

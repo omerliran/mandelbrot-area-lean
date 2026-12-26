@@ -1649,3 +1649,9 @@ The peripheral return assumption requires comparing an ordinary lift of the gap 
 [Take the earliest contact time of each lifted component met on a closed prefix](MandelbrotArea/FirstVisitTimes.lean). They are distinct since two lifted components cannot share a point. [Select the first $h+1$ components](MandelbrotArea/FirstVisitSelect.lean) and remove the initial one. [The prefix to each selected target meets at most $h+1$ components](MandelbrotArea/FirstVisitSmall.lean). Thus [there are at least $h$ possible first targets on this leaf, and each has a physical gap immediately before it](MandelbrotArea/FirstVisitMain.lean). [Take the last contact with any other component](MandelbrotArea/FirstVisitPrevious.lean), which exists even for infinitely many contacts.
 
 [Grouping all the first hits of a target that satisfy this prefix bound](MandelbrotArea/FirstVisitGroup.lean) uses at most $2(h+1)$ components over the whole group. Earlier visits on different leaves need not agree in order or number.
+
+## Disjoint tests at first arrival
+
+[The gap before a first hit changes component](MandelbrotArea/HitGapBasic.lean). Thus [its capped path cannot be peripheral](MandelbrotArea/HitGapChange.lean) when the return property holds. [Gaps for two distinct first targets have disjoint open time intervals](MandelbrotArea/HitGapDisjoint.lean), since an end contact inside another gap violates the latter's defining condition. Coincident arrival times would put one point in both components.
+
+[Pull the high-to-low strip crossing back to real leaf time](MandelbrotArea/HitGapTrace.lean). [Domination of the inverse squared speed along that strip arc](MandelbrotArea/HitGapTest.lean) suffices for the energy test. [A single density with this property for the selected targets yields the required number of tests](MandelbrotArea/HitGapMain.lean). Constructing such a density with controlled area cost is still required.
