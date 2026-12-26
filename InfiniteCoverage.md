@@ -1453,3 +1453,9 @@ The missing upper estimate has to control many new arrivals simultaneously. For 
 If the hull contained $a$, [take the component containing zero](MandelbrotArea/SquareHullBasic.lean) in its preimage under $z\mapsto z^2+a$. [It is compact](MandelbrotArea/SquareHullCompact.lean). Its connected outer boundary [maps into the frontier of the hull](MandelbrotArea/SquareHullFrontier.lean), hence into $K$, and [is invariant under negation](MandelbrotArea/SquareHullSign.lean). [The root would give incompatible choices at two opposite points](MandelbrotArea/SquareHullSplit.lean).
 
 [Excluding one point excludes its entire connected set disjoint from the trace](MandelbrotArea/SquareHullAvoid.lean). Thus for a finite set of exceptional points, it suffices to test one mark per unvisited disk and the remaining exceptional points directly. The resulting continuous map on the plane fixes the trace and omits all exceptional points.
+
+## The whole prefix relative to omitted marks
+
+[Two stopped prefixes with matching physical words and the same initial and final labels are homotopic after capping, relative to all unvisited marks at once](MandelbrotArea/UnvisitedMain.lean). The homotopy fixes the endpoints. This reduces the square-root comparison at each unvisited mark to lifting one homotopy square.
+
+[The two prefixes miss all the omitted disks](MandelbrotArea/UnvisitedBasic.lean), since [the lists of visited labels agree](MandelbrotArea/UnvisitedHit.lean). [Transfer the splice of the significant gaps](MandelbrotArea/UnvisitedBlock.lean). [Restoring the last connector preserves its class](MandelbrotArea/UnvisitedTrim.lean). [Restoring the first connector on both paths](MandelbrotArea/UnvisitedSplit.lean) gives the full capped paths. The connector argument allows infinitely many contact times.

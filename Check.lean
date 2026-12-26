@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.UnvisitedBasic
+import MandelbrotArea.UnvisitedBlock
+import MandelbrotArea.UnvisitedHit
+import MandelbrotArea.UnvisitedMain
+import MandelbrotArea.UnvisitedSplit
+import MandelbrotArea.UnvisitedTrim
 import MandelbrotArea.SquareHullAvoid
 import MandelbrotArea.SquareHullBasic
 import MandelbrotArea.SquareHullCompact
@@ -4052,6 +4058,16 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.AvoidDisks
+#check Periods.Renorm.Coverage.Surface.Arrival.avoids_disks
+#check Periods.Renorm.Coverage.Surface.Arrival.cut
+#check Periods.Renorm.Coverage.Surface.Arrival.nonempty
+#check Periods.Renorm.Coverage.Surface.Arrival.block
+#check Periods.Renorm.Coverage.Surface.AvoidDisks.ends
+#check Periods.Renorm.Coverage.Surface.MatchWord.reached
+#check Periods.Renorm.Coverage.Surface.Arrival.same_caps
+#check Periods.Renorm.Coverage.Surface.CutPiece.match_split
+#check Periods.Renorm.Coverage.Surface.ActiveSpan.with_last
 #check Periods.Renorm.Coverage.Surface.outside_of_connected
 #check Periods.Renorm.Coverage.Surface.RootOn
 #check Periods.Renorm.Coverage.Surface.RootOn.mono
@@ -16355,6 +16371,16 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.AvoidDisks
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.avoids_disks
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.cut
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.nonempty
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.block
+#print axioms Periods.Renorm.Coverage.Surface.AvoidDisks.ends
+#print axioms Periods.Renorm.Coverage.Surface.MatchWord.reached
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.same_caps
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.match_split
+#print axioms Periods.Renorm.Coverage.Surface.ActiveSpan.with_last
 #print axioms Periods.Renorm.Coverage.Surface.outside_of_connected
 #print axioms Periods.Renorm.Coverage.Surface.RootOn
 #print axioms Periods.Renorm.Coverage.Surface.RootOn.mono

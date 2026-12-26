@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[The whole prefix relative to omitted marks](InfiniteCoverage.md#the-whole-prefix-relative-to-omitted-marks). Matching stopped words give a homotopy of the two capped prefixes relative to all unvisited marks simultaneously.
+
 [Excluding points by square roots on a trace](InfiniteCoverage.md#excluding-points-by-square-roots-on-a-trace). One continuous root on the trace suffices for each connected unvisited disk.
 
 [First contact with the stopping disk](InfiniteCoverage.md#first-contact-with-the-stopping-disk). A stopped code identifies the exact set of visited disks, and each leaf reaches the new last disk for the first time at its recorded endpoint.
