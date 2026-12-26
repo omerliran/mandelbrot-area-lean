@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.BaseBufferBasic
+import MandelbrotArea.BaseBufferCont
+import MandelbrotArea.BaseBufferCover
+import MandelbrotArea.BaseBufferCut
+import MandelbrotArea.BaseBufferLoss
+import MandelbrotArea.BaseBufferMain
+import MandelbrotArea.BaseBufferOpen
+import MandelbrotArea.BaseBufferQuantiles
 import MandelbrotArea.HitGapBasic
 import MandelbrotArea.HitGapChange
 import MandelbrotArea.HitGapCount
@@ -4279,6 +4287,18 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.bufferedBase
+#check Periods.Renorm.Coverage.Surface.Passage.earlyBase
+#check Periods.Renorm.Coverage.Surface.Passage.earlyBase_sub
+#check Periods.Renorm.Coverage.Surface.left_cont
+#check Periods.Renorm.Coverage.Surface.buffers_cover
+#check Periods.Renorm.Coverage.Surface.cut_add
+#check Periods.Renorm.Coverage.Surface.outer_losses
+#check Periods.Renorm.Coverage.Surface.Passage.buffer_targets
+#check Periods.Renorm.Coverage.Surface.buffered_sides
+#check Periods.Renorm.Coverage.Surface.bufferedBase_open
+#check Periods.Renorm.Coverage.Surface.bufferedBase_extract
+#check Periods.Renorm.Coverage.Surface.buffer_loss
 #check Periods.Renorm.Coverage.Surface.HitGap
 #check Periods.Renorm.Coverage.Surface.EarlyHit.hit_gap
 #check Periods.Renorm.Coverage.Surface.HitGap.essential
@@ -17060,6 +17080,18 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.bufferedBase
+#print axioms Periods.Renorm.Coverage.Surface.Passage.earlyBase
+#print axioms Periods.Renorm.Coverage.Surface.Passage.earlyBase_sub
+#print axioms Periods.Renorm.Coverage.Surface.left_cont
+#print axioms Periods.Renorm.Coverage.Surface.buffers_cover
+#print axioms Periods.Renorm.Coverage.Surface.cut_add
+#print axioms Periods.Renorm.Coverage.Surface.outer_losses
+#print axioms Periods.Renorm.Coverage.Surface.Passage.buffer_targets
+#print axioms Periods.Renorm.Coverage.Surface.buffered_sides
+#print axioms Periods.Renorm.Coverage.Surface.bufferedBase_open
+#print axioms Periods.Renorm.Coverage.Surface.bufferedBase_extract
+#print axioms Periods.Renorm.Coverage.Surface.buffer_loss
 #print axioms Periods.Renorm.Coverage.Surface.HitGap
 #print axioms Periods.Renorm.Coverage.Surface.EarlyHit.hit_gap
 #print axioms Periods.Renorm.Coverage.Surface.HitGap.essential

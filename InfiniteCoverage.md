@@ -1655,3 +1655,9 @@ The peripheral return assumption requires comparing an ordinary lift of the gap 
 [The gap before a first hit changes component](MandelbrotArea/HitGapBasic.lean). Thus [its capped path cannot be peripheral](MandelbrotArea/HitGapChange.lean) when the return property holds. [Gaps for two distinct first targets have disjoint open time intervals](MandelbrotArea/HitGapDisjoint.lean), since an end contact inside another gap violates the latter's defining condition. Coincident arrival times would put one point in both components.
 
 [Pull the high-to-low strip crossing back to real leaf time](MandelbrotArea/HitGapTrace.lean). [Domination of the inverse squared speed along that strip arc](MandelbrotArea/HitGapTest.lean) suffices for the energy test. [A single density with this property for the selected targets yields the required number of tests](MandelbrotArea/HitGapMain.lean). Constructing such a density with controlled area cost is still required.
+
+## Leaving room to choose paths on both sides
+
+For each first target, consider all bases with a first hit visiting at most $h+1$ components. [Their cumulative outer length is continuous](MandelbrotArea/BaseBufferCont.lean), since moving a cut by $\delta$ changes it by at most $|\delta|$. [The two sides add to the original length](MandelbrotArea/BaseBufferCut.lean). The singleton at a cut has measure zero.
+
+[At a cost of at most 20 in outer length](MandelbrotArea/BaseBufferQuantiles.lean), keep only positions with separated sets of length 10 on the left and on the right. [The allowed positions form an open set](MandelbrotArea/BaseBufferOpen.lean) even when the bases are nonmeasurable. [The two sets fit together in an open subset of the good bases of length at most 24](MandelbrotArea/BaseBufferCover.lean). [Deleting across all candidate targets](MandelbrotArea/BaseBufferMain.lean) therefore costs at most 20 times the size bound on the lane's finite set of components.
