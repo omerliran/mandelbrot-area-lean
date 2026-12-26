@@ -1224,3 +1224,9 @@ A point on a retained rim [lies outside this interior](MandelbrotArea/DiskRimPoi
 [Fix a centered chart](MandelbrotArea/DiskCapChosen.lean) for every terminal disk and use [its inverse on the closed disk](MandelbrotArea/DiskCapBasic.lean). For a tip with chart coordinate $z$, take the radius with coordinate $tz$ for $0\le t\le1$. [The radius is interior before the tip](MandelbrotArea/DiskCapInterior.lean) and [avoids every terminal mark](MandelbrotArea/DiskCapMiss.lean) at positive times if the tip differs from its center.
 
 The same choice works at every earlier stage where that disk remains. We can [drop marks and enlarge the target neighborhoods](MandelbrotArea/DiskCapChange.lean) while keeping the actual path. In particular [a traversal between retained disks](MandelbrotArea/DiskCapMain.lean) can use its two fixed caps even when its middle passes through a mark that has already been filled.
+
+## From consecutive contacts to actual traversals
+
+[Record two contact times](MandelbrotArea/DiskGapBasic.lean) with their disk marks and assume that the open time interval between them misses the retained disks. The times may include either endpoint of the leaf. [One-sided continuity puts both tips on the rims](MandelbrotArea/DiskGapRim.lean), and the closed middle misses all retained marks. [The projected open segment lies in the layout exterior](MandelbrotArea/DiskGapChange.lean).
+
+With the fixed radial paths, [each such gap realizes the traversal used in the area tests](MandelbrotArea/DiskGapMain.lean) on its original open interval. [Two distinct gaps have disjoint interiors](MandelbrotArea/DiskGapApart.lean). This construction makes no finiteness assumption on the contact set.

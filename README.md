@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[From consecutive contacts to actual traversals](InfiniteCoverage.md#from-consecutive-contacts-to-actual-traversals). Keep the original time interval, lift its middle through the layout and use the fixed caps.
+
 [Choosing caps through all stages](InfiniteCoverage.md#choosing-caps-through-all-stages). A single choice of radial paths works for all retained disks and all rim tips.
 
 [Agreement on every physical rim](InfiniteCoverage.md#agreement-on-every-physical-rim). Literal equality of both iterates and regularity of the raw polynomial at the rim points used to lift paths.

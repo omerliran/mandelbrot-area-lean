@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DiskGapApart
+import MandelbrotArea.DiskGapBasic
+import MandelbrotArea.DiskGapChange
+import MandelbrotArea.DiskGapContact
+import MandelbrotArea.DiskGapMain
+import MandelbrotArea.DiskGapRim
+import MandelbrotArea.DiskGapRun
 import MandelbrotArea.DiskCapBasic
 import MandelbrotArea.DiskCapChange
 import MandelbrotArea.DiskCapChosen
@@ -3858,6 +3865,30 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.DiskGap.compare
+#check Periods.Renorm.Coverage.Surface.DiskHit
+#check Periods.Renorm.Coverage.Surface.DiskGap
+#check Periods.Renorm.Coverage.Surface.leafTime_zero
+#check Periods.Renorm.Coverage.Surface.leafTime_one
+#check Periods.Renorm.Coverage.Surface.leafTime_closed
+#check Periods.Renorm.Coverage.Surface.leafArc
+#check Periods.Renorm.Coverage.Surface.DiskGap.arc
+#check Periods.Renorm.Coverage.Surface.DiskGap.arc_zero
+#check Periods.Renorm.Coverage.Surface.DiskGap.arc_one
+#check Periods.Renorm.Coverage.Surface.DiskGap.away
+#check Periods.Renorm.Coverage.Surface.DiskGap.exterior
+#check Periods.Renorm.Coverage.Surface.DiskGap.shrink
+#check Periods.Renorm.Coverage.Surface.DiskLayer.compact_hits
+#check Periods.Renorm.Coverage.Surface.DiskHit.unique
+#check Periods.Renorm.Coverage.Surface.DiskLayer.mono
+#check Periods.Renorm.Coverage.Surface.DiskGap.middle
+#check Periods.Renorm.Coverage.Surface.DiskGap.join
+#check Periods.Renorm.Coverage.Surface.DiskGap.path
+#check Periods.Renorm.Coverage.Surface.DiskGap.horizontal
+#check Periods.Renorm.Coverage.Surface.DiskGap.run
+#check Periods.Renorm.Coverage.Surface.DiskGap.ends
+#check Periods.Renorm.Coverage.Surface.DiskGap.capped
+#check Periods.Renorm.Coverage.Surface.DiskGap.interval
 #check Periods.Renorm.Coverage.Surface.DiskFrames
 #check Periods.Renorm.Coverage.Surface.closedCoord
 #check Periods.Renorm.Coverage.Surface.ClosedChart.coord_mem
@@ -15743,6 +15774,30 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.compare
+#print axioms Periods.Renorm.Coverage.Surface.DiskHit
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap
+#print axioms Periods.Renorm.Coverage.Surface.leafTime_zero
+#print axioms Periods.Renorm.Coverage.Surface.leafTime_one
+#print axioms Periods.Renorm.Coverage.Surface.leafTime_closed
+#print axioms Periods.Renorm.Coverage.Surface.leafArc
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.arc
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.arc_zero
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.arc_one
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.away
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.exterior
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.shrink
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer.compact_hits
+#print axioms Periods.Renorm.Coverage.Surface.DiskHit.unique
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer.mono
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.middle
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.join
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.path
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.horizontal
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.run
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.ends
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.capped
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.interval
 #print axioms Periods.Renorm.Coverage.Surface.DiskFrames
 #print axioms Periods.Renorm.Coverage.Surface.closedCoord
 #print axioms Periods.Renorm.Coverage.Surface.ClosedChart.coord_mem
