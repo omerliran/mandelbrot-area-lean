@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.HullArcBasic
+import MandelbrotArea.HullArcConnect
+import MandelbrotArea.HullArcIntersection
+import MandelbrotArea.HullArcLocal
+import MandelbrotArea.HullArcMain
+import MandelbrotArea.HullArcPair
+import MandelbrotArea.HullArcTrim
 import MandelbrotArea.SignedBoxBasic
 import MandelbrotArea.SignedBoxLayout
 import MandelbrotArea.SignedBoxMain
@@ -4146,6 +4153,21 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.addedRegion
+#check Periods.Renorm.Coverage.Surface.aroundArc
+#check Periods.Renorm.Coverage.Surface.addedRegion_open
+#check Periods.Renorm.Coverage.Surface.solid_full
+#check Periods.Renorm.Coverage.Surface.aroundArc_connected
+#check Periods.Renorm.Coverage.Surface.aroundArc_compact
+#check Periods.Renorm.Coverage.Surface.aroundArc_union
+#check Periods.Renorm.Coverage.Surface.aroundArc_inter
+#check Periods.Renorm.Coverage.Surface.aroundArc_local
+#check Periods.Renorm.Coverage.Surface.filled_inter
+#check Periods.Renorm.Coverage.Surface.filled_near_arc
+#check Periods.Renorm.Coverage.Surface.two_tips
+#check Periods.Renorm.Coverage.Surface.add_closure
+#check Periods.Renorm.Coverage.Surface.omit_closure
+#check Periods.Renorm.Coverage.Surface.trimmed_connected
 #check Periods.Renorm.Coverage.Surface.AuxCover
 #check Periods.Renorm.Coverage.Surface.AuxCover.islands
 #check Periods.Renorm.Coverage.Surface.Layout.trimmedMass
@@ -16677,6 +16699,21 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.addedRegion
+#print axioms Periods.Renorm.Coverage.Surface.aroundArc
+#print axioms Periods.Renorm.Coverage.Surface.addedRegion_open
+#print axioms Periods.Renorm.Coverage.Surface.solid_full
+#print axioms Periods.Renorm.Coverage.Surface.aroundArc_connected
+#print axioms Periods.Renorm.Coverage.Surface.aroundArc_compact
+#print axioms Periods.Renorm.Coverage.Surface.aroundArc_union
+#print axioms Periods.Renorm.Coverage.Surface.aroundArc_inter
+#print axioms Periods.Renorm.Coverage.Surface.aroundArc_local
+#print axioms Periods.Renorm.Coverage.Surface.filled_inter
+#print axioms Periods.Renorm.Coverage.Surface.filled_near_arc
+#print axioms Periods.Renorm.Coverage.Surface.two_tips
+#print axioms Periods.Renorm.Coverage.Surface.add_closure
+#print axioms Periods.Renorm.Coverage.Surface.omit_closure
+#print axioms Periods.Renorm.Coverage.Surface.trimmed_connected
 #print axioms Periods.Renorm.Coverage.Surface.AuxCover
 #print axioms Periods.Renorm.Coverage.Surface.AuxCover.islands
 #print axioms Periods.Renorm.Coverage.Surface.Layout.trimmedMass

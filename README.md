@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[How a comparison arc meets its filled region](InfiniteCoverage.md#how-a-comparison-arc-meets-its-filled-region). Each free interior point of an attached simple arc is approached by newly enclosed points.
+
 [The full early mass in one auxiliary cover](InfiniteCoverage.md#the-full-early-mass-in-one-auxiliary-cover). A common projection works for all lanes and all stopping counts, with the entire lower bound on transverse mass preserved.
 
 [A uniform number of terminal components per lane](InfiniteCoverage.md#a-uniform-number-of-terminal-components-per-lane). A physical word budget per starting mark gives a period independent bound after recording only the required signs.
