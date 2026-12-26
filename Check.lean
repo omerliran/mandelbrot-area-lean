@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.IslandLocalBasic
+import MandelbrotArea.IslandLocalClosed
+import MandelbrotArea.IslandLocalDisk
+import MandelbrotArea.IslandLocalHull
+import MandelbrotArea.IslandLocalMain
+import MandelbrotArea.IslandLocalPatch
+import MandelbrotArea.IslandLocalSheet
 import MandelbrotArea.HullArcBasic
 import MandelbrotArea.HullArcConnect
 import MandelbrotArea.HullArcIntersection
@@ -4153,6 +4160,18 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.LocalIslands
+#check Periods.Renorm.Coverage.Surface.LocalIslands.near
+#check Periods.Renorm.Coverage.Surface.LocalIslands.stable
+#check Periods.Renorm.Coverage.Surface.LocalIslands.compact
+#check Periods.Renorm.Coverage.Surface.ClosedChart.dense_inside
+#check Periods.Renorm.Coverage.Surface.ClosedChart.connected_inside
+#check Periods.Renorm.Coverage.Surface.solid_in_disk
+#check Periods.Renorm.Coverage.Surface.inside_of_connected
+#check Periods.Renorm.Coverage.Surface.Projection.islands
+#check Periods.Renorm.Coverage.Surface.ClosedChart.path_patch
+#check Periods.Renorm.Coverage.Surface.Projection.around
+#check Periods.Renorm.Coverage.Surface.Projection.open_at
 #check Periods.Renorm.Coverage.Surface.addedRegion
 #check Periods.Renorm.Coverage.Surface.aroundArc
 #check Periods.Renorm.Coverage.Surface.addedRegion_open
@@ -16699,6 +16718,18 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.LocalIslands
+#print axioms Periods.Renorm.Coverage.Surface.LocalIslands.near
+#print axioms Periods.Renorm.Coverage.Surface.LocalIslands.stable
+#print axioms Periods.Renorm.Coverage.Surface.LocalIslands.compact
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.dense_inside
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.connected_inside
+#print axioms Periods.Renorm.Coverage.Surface.solid_in_disk
+#print axioms Periods.Renorm.Coverage.Surface.inside_of_connected
+#print axioms Periods.Renorm.Coverage.Surface.Projection.islands
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.path_patch
+#print axioms Periods.Renorm.Coverage.Surface.Projection.around
+#print axioms Periods.Renorm.Coverage.Surface.Projection.open_at
 #print axioms Periods.Renorm.Coverage.Surface.addedRegion
 #print axioms Periods.Renorm.Coverage.Surface.aroundArc
 #print axioms Periods.Renorm.Coverage.Surface.addedRegion_open

@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Local geometry above the rim](InfiniteCoverage.md#local-geometry-above-the-rim). A nearby lift over the same closed disk stays on the same path component, including at a rim point.
+
 [How a comparison arc meets its filled region](InfiniteCoverage.md#how-a-comparison-arc-meets-its-filled-region). Each free interior point of an attached simple arc is approached by newly enclosed points.
 
 [The full early mass in one auxiliary cover](InfiniteCoverage.md#the-full-early-mass-in-one-auxiliary-cover). A common projection works for all lanes and all stopping counts, with the entire lower bound on transverse mass preserved.
