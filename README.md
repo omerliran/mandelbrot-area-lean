@@ -2,7 +2,7 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
-[Stationary multipliers and one closed inverse](CriticalValues.md). For any fixed positive distance from the multiplier 1, Lean proves invertibility of the marked equations in a common outer annulus next to the unit circle, across all periods. A singular sequence with multiplier modulus tending to one must therefore have complex multiplier tending to 1. The remaining case is open in Lean. The updated argument proposes a contradiction using an entire primitive.
+[Stationary multipliers and one closed inverse](CriticalValues.md). Lean proves invertibility of the marked equations in a common outer annulus away from multiplier 1. At 1, [the reduction](MandelbrotArea/StationaryKey.lean) leaves two estimates to prove. The normalized displacement must converge to an entire function and the product of its square with a limiting differential must be constant. Lean proves the final contradiction from these estimates using an entire primitive.
 
 [Coverage from weak repellers or attracting disks](MultiplierSheets.md). Lean proves that the inner half of every component has a uniform multiplier gap for repelling competitors of the same period. A separate critical-value estimate would give a uniform shape bound and pointwise coverage by either route. Proving that estimate and reaching every parameter with infinite returns remain open here.
 

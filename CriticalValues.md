@@ -18,7 +18,20 @@ The code follows §§1–4 and the first part of §5, with several changes to th
 * [The finite choice of tracks](MandelbrotArea/StationaryTracks.lean) fixes both the path clearance and distortion bound uniformly in the period. A [closed lift](MandelbrotArea/StationaryCircle.lean) gives an inverse on the full disk. Otherwise [the competing lift](MandelbrotArea/StationaryAlternate.lean) is spliced into the two-turn inverse on the original input chart. It has [bounded overlap](MandelbrotArea/StationaryCrowding.lean) and [positive normalized mass](MandelbrotArea/StationaryAlternateMass.lean). Thus the comparison forces [closure and univalence](MandelbrotArea/StationaryClosure.lean).
 * [Propagation](MandelbrotArea/StationaryPropagate.lean) gives injective disks of every prescribed enlargement at every mark once the multiplier excess is sufficiently small. [Failed doubling](MandelbrotArea/StationaryNearby.lean) now supplies a second fixed point within twice some frame radius. [Linear approximation](MandelbrotArea/StationaryAffine.lean) at that pair yields $|\mu-1|\le512/R$ for a common injectivity enlargement $R\ge64$. The limit argument is uniformized by testing arbitrary contrary sequences.
 
-The rest of §5 and §§6–8 are proposed mathematics. The last step now uses an entire primitive in place of polygon winding. The references below to asymptotic equalities and specific constants describe the informal proof. The formal proof uses the estimates above where they suffice.
+**Reduction at multiplier 1.** The [main conditional theorem](MandelbrotArea/StationaryKey.lean), `regular_of_limits`, reduces the remaining problem to two conclusions about any sequence of these singular cycles. Use a complex chart taking the smallest mark and its nearest neighbor to $0,1$ respectively. Write $F_n$ for the full return in that chart. Let $q$ be a nonzero locally uniform limit off the marks of the pulled-back differential divided by $M_n$, and let $d$ be the limit of $1/M_n$. The limits are taken along one ultrafilter. Lean constructs such a $q$ and $d$. The two conclusions still required are
+
+1. The displacements $v_n=(F_n-\mathrm{id})/(\mu_n-1)$ converge locally uniformly to an entire $v$.
+2. The identity $v^2 q=d$ holds away from the limiting marks.
+
+The theorem includes the possibility $d=0$. In that case the product identity forces $v$ to vanish identically, contradicting $v'(0)=1$. For $d>0$ Lean proves the contradiction by the primitive described in §8. Neither limiting conclusion is an axiom of the development. Both appear explicitly in the hypothesis of the conditional theorem.
+
+* [Closest coordinates](MandelbrotArea/StationaryFocus.lean) have scale between one and sixteen times the smallest frame radius, so their marks are $1/16$-separated. The second selected mark is at unit distance and there is no closer one. [The limiting marks](MandelbrotArea/StationaryMarks.lean) are closed and discrete. The [nonzero differential limit](MandelbrotArea/StationaryModel.lean) comes from compactness on every compact subset avoiding them. No global convergence near poles is assumed.
+* [Bounded returns](MandelbrotArea/StationaryContact.lean) yield [affine isometries](MandelbrotArea/StationaryIsometry.lean) by using the derivative of the complementary iterate at the image of a point. Both factors are asymptotically bounded below by one and the product approaches one. This avoids first identifying the preimages of moving marks in all charts. [Composition and commutation](MandelbrotArea/StationaryCompose.lean) hold also when the labels cross a full period.
+* [Forward comparison](MandelbrotArea/StationaryForward.lean) yields a [scaled defect bound](MandelbrotArea/StationaryScaledBudget.lean) of $60\pi N|\mu-1|/M$ on every eligible compact set. Here $N$ bounds the overlap of the forward images at times $0,\ldots,p-1$. It can be chosen for [any fixed compact](MandelbrotArea/StationaryZoomOverlap.lean). For [finite limiting marks](MandelbrotArea/StationaryFiniteOverlap.lean) their cardinality works independently of the compact. For integer marks acting by translations the [open strip](MandelbrotArea/StationaryStripOverlap.lean) has overlap at most one on every fixed compact subset.
+* [Transport](MandelbrotArea/StationaryNormalized.lean) gives the same limiting normalized differential through any sequence of intermediate iterates. The [cubic growth bound](MandelbrotArea/StationaryPolynomialGrowth.lean) is uniform at every fixed clearance from the marks. Lean also proves the [first variation formula](MandelbrotArea/StationaryVariation.lean) under convergence of the rescaled displacements and a [moving-pole lemma](MandelbrotArea/StationaryMovingPole.lean).
+* Given the displacement limit, [equivariance](MandelbrotArea/StationaryEquivariant.lean) and unit derivatives at the marks follow. The product identity rules out [rotations](MandelbrotArea/StationaryNoRotation.lean). The remaining [translation case](MandelbrotArea/StationaryPeriods.lean) has exactly the integers as limiting marks. The [reciprocal calculation](MandelbrotArea/StationaryReciprocal.lean) uses [periodicity and polynomial growth](MandelbrotArea/StationaryPowerGrowth.lean). [The entire test](MandelbrotArea/StationaryTest.lean) and the [periodic contradiction](MandelbrotArea/StationaryPeriodicEnd.lean) implement §8, including the divided differences at poles.
+
+The endpoint argument in the code only requires cubic growth at the two ends. The periodic difference of reciprocals then has polynomial growth, hence is a polynomial and is constant by periodicity. The stronger estimates in the informal argument are used in the proposed proof of the product identity.
 
 ## Target
 
@@ -174,6 +187,40 @@ If $N_n\to\infty$, the bound tends to zero, so $S/q$ is constant. Here $q$ is a 
 
 Hence we can extract bounded $N_n$ tending to a finite value, then remove the normalization altogether. Use $q,S,D$ for the resulting limits. The principal parts of $q$ at $a\in E$ are $(z-a)^{-2}-v''(a)(z-a)^{-1}$. Direct expansion cancels both poles in $S$, so $S$ is entire. The commutation of $G_h$ with $\tilde F$ divided by $\tau$ yields $v(g_a z)=\chi_a v(z)$.
 
+### A shorter displacement argument from one regular point
+
+This is a proposed replacement for the annulus step of §6. We use the forward return $F_n$ in the normalized chart, $u_n=F_n-\mathrm{id}$, $\tau_n=\mu_n-1$, and write $q_n$ for the differential divided by $M_n\ge1$. By §5 and the transport step, $F_n\to\mathrm{id}$ including derivatives, while $q_n\to q$ locally uniformly with derivatives away from $E$, and $q$ is nonzero. All limits may be taken along one ultrafilter. Let $\Omega=\mathbb C\setminus(E\cup q^{-1}(0))$, taking zeros only off $E$. The complement is countable by separation of $E$ and analytic uniqueness on its connected complement. Thus $\Omega$ is open and connected.
+
+On every compact subset of $\Omega$ the function
+$$
+ \phi_n=F_n^*q_n/q_n-1
+$$
+is eventually analytic and tends uniformly to zero. With $\Delta_n=|q_n|+|F_n^*q_n-q_n|-|F_n^*q_n|$ we have $\int_K\Delta_n\le C_K|\tau_n|$ from the forward comparison and the bounded multiplicity. In a fixed closed regular disk $D$, use $|q_n|\ge c>0$ and
+$$
+ \Delta_n=|q_n|\frac{2(|\phi_n|-\Re\phi_n)}{1+|\phi_n|+|1+\phi_n|}.
+$$
+Consequently $\int_D(|\phi_n|-\Re\phi_n)\le C_D|\tau_n|$. If a disk of radius $2r$ around $y$ lies in $D$, the area mean of the real part there is its central value. A submean bound on the inner disk gives
+$$
+ \sup_{\overline B(y,r)}|\phi_n|\ \le\ C_{D,r}(|\tau_n|+|\phi_n(y)|).
+$$
+Only the larger disk must be regular. All constants work simultaneously over these centers.
+
+On $D$ one also has $|u_n'|\le C_D(|u_n|+|\phi_n|)$. Indeed $(F_n'^2-1)q_n(F_n)=\phi_n q_n+q_n-q_n(F_n)$, the derivative of $q_n$ is bounded on a slightly enlarged regular disk, $q_n(F_n)$ stays away from zero, and $|F_n'+1|\ge1$. Taking $r C_D<1/2$, the segment estimate from $y$ absorbs the supremum of $|u_n|$ on the right. Thus
+$$
+ \sup_{\overline B(y,r)}(|u_n|+|\phi_n|)
+ \le C'_{D,r}(|\tau_n|+|u_n(y)|+|\phi_n(y)|).
+$$
+
+Fix a single $x_*\in\Omega$ and let $d_n=|\tau_n|+|u_n(x_*)|+|\phi_n(x_*)|$. The points with a neighborhood where $|u_n|+|\phi_n|=O(d_n)$ form an open and relatively closed subset of $\Omega$ containing $x_*$. For closedness take $D$ around the point in question and a good center $y$ within $r/2$ of it. Hence every compact subset has this bound, by a finite subcover. Around any fixed disk choose a larger circle inside $\Omega$, possible because the excluded radii are countable. Apply maximum modulus to $u_n/d_n$ on that circle. Thus these entire functions are locally bounded throughout the plane.
+
+If $|\tau_n|/d_n\to0$, take the entire limit $w$ of $u_n/d_n$. It satisfies $w(0)=w'(0)=0$. Dividing the pullback difference by $d_n$ gives $\phi_n/d_n\to g=2w'+wq'/q$ locally on $\Omega$. The integral estimate implies $|g|-\Re g=0$ throughout $\Omega$, so $g$ is constant. At zero, $z^2q$ extends holomorphically by the maximum principle and local convergence on a small circle, since $z^2q_n$ has a removable singularity there and no other nearby pole. The extension is nonzero as a germ. Factoring the finite order at zero shows that $zq'/q$ remains bounded. Since $w(z)/z\to0$, the constant $g$ is zero. Now $(w^2q)'=0$ on $\Omega$ and $w^2q\to0$ at zero, forcing $w=0$. This contradicts the normalization
+$$
+ |\tau_n|/d_n+|u_n(x_*)|/d_n+|\phi_n(x_*)|/d_n=1.
+$$
+The ratio lies in the compact unit interval, so its ultralimit must instead be positive. It follows that $u_n/\tau_n$ is locally bounded on all of $\mathbb C$ and converges along the same ultrafilter to the required entire $v$.
+
+The new proof depends on the mean identity on disks, propagation on the connected regular set and first variation. In particular it uses no first-order control of $F_n$ before the bound on $d_n$ has been proved. The sign in the defect formula is for the forward return.
+
 ## 7. The product is constant
 
 If some $g_a$ has a nontrivial rotation, all elements fix its center by commutation. The orbit is discrete and bounded, hence a finite regular polygon. Otherwise the maps are translations by a discrete subgroup. Two independent periods would make $v$ bounded and constant. Since the subgroup contains 1 and has minimum spacing 1, the remaining case is $E=\mathbb Z$.
@@ -238,10 +285,4 @@ Choose a mark maximizing $\Re(L(b_k)/A)$. The other endpoint is also a mark, a c
 
 The proposed contradiction yields a common $R>1$ in [the marked regularity statement](MandelbrotArea/SheetBasis.lean). The proofs of [extension and its converse](MandelbrotArea/SheetExtension.lean), [shape control](MandelbrotArea/SheetShape.lean) and [coverage](MandelbrotArea/SheetCoverage.lean) then apply. The covered parameters include all those admitting arbitrarily weak repelling returns, and those with infinite returns admitting arbitrarily small relative attracting disks. No assertion that these two cases exhaust infinite returns is used here.
 
-The main remaining formal obligations are as follows.
-
-1. Normalize at a closest pair after choosing the frame. Prove the limiting configuration and the bounded-overlap and disjointness claims of §5 for arbitrary fixed compact sets.
-2. Establish compactness of the normalized differentials on the whole plane away from the limiting marks, including the case when the affine coefficients escape. Prove transport into every moving chart as in (3).
-3. Justify the displacement estimate and all limits in §6, particularly uniform control of the annular means and the principal parts of the limiting differential.
-4. Verify the fundamental-region estimate and the two ends of the periodic strip in §7. Finiteness of the integral suffices for that step, so the weaker global loss budget from Lean is adequate.
-5. Formalize the periodic classification, the analytic extension at every mark, and uniform convergence on the fixed circle in §8.
+The two remaining tasks for this route are the displacement bound and the product identity as specified at the beginning. For the first, the one-point argument in §6 is the current plan. For the second, one needs to take the scaled first variation through the mass inequality, identify the singular coefficients and prove the consequences of the integral bound in §7. Establishing the closed-lift estimate, the compactness of the normalized differential, the transport identity, the isometry structure and the last contradiction no longer requires any new formal assumption beyond the two stated ones.
