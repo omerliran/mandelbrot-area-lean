@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RailChartAnalytic
+import MandelbrotArea.RailChartBasic
+import MandelbrotArea.RailChartBuffered
+import MandelbrotArea.RailChartCompare
+import MandelbrotArea.RailChartInverse
+import MandelbrotArea.RailChartMain
+import MandelbrotArea.RailChartShort
+import MandelbrotArea.RailChartTransition
 import MandelbrotArea.RailJacobianArea
 import MandelbrotArea.RailJacobianBasic
 import MandelbrotArea.RailJacobianBoxes
@@ -4301,6 +4309,18 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.LiftedLane.rail_chart
+#check Periods.Renorm.Coverage.Surface.RailChart
+#check Periods.Renorm.Coverage.Surface.LiftedLane.base_finite
+#check Periods.Renorm.Coverage.Surface.LiftedLane.start_apart
+#check Periods.Renorm.Coverage.Surface.LiftedLane.common_point
+#check Periods.Renorm.Coverage.Surface.RailChart.inverse
+#check Periods.Renorm.Coverage.Surface.RailChart.open_image
+#check Periods.Renorm.Coverage.Surface.RailChart.pair_bound
+#check Periods.Renorm.Coverage.Surface.LiftedLane.select_pair
+#check Periods.Renorm.Coverage.Surface.short_in_pool
+#check Periods.Renorm.Coverage.Surface.short_avoids
+#check Periods.Renorm.Coverage.Surface.RailChart.transition
 #check Periods.Renorm.Coverage.Surface.area_le_pair
 #check Periods.Renorm.Coverage.Surface.railCoordinates
 #check Periods.Renorm.Coverage.Surface.box_area_le
@@ -17116,6 +17136,18 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.rail_chart
+#print axioms Periods.Renorm.Coverage.Surface.RailChart
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.base_finite
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.start_apart
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.common_point
+#print axioms Periods.Renorm.Coverage.Surface.RailChart.inverse
+#print axioms Periods.Renorm.Coverage.Surface.RailChart.open_image
+#print axioms Periods.Renorm.Coverage.Surface.RailChart.pair_bound
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.select_pair
+#print axioms Periods.Renorm.Coverage.Surface.short_in_pool
+#print axioms Periods.Renorm.Coverage.Surface.short_avoids
+#print axioms Periods.Renorm.Coverage.Surface.RailChart.transition
 #print axioms Periods.Renorm.Coverage.Surface.area_le_pair
 #print axioms Periods.Renorm.Coverage.Surface.railCoordinates
 #print axioms Periods.Renorm.Coverage.Surface.box_area_le

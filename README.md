@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Comparing two actual lanes at a common point](InfiniteCoverage.md#comparing-two-actual-lanes-at-a-common-point). When two interior paths meet, one of their starts occurs among the other's possible visits or the starts agree.
+
 [Bounding the area of intersecting pairs](InfiniteCoverage.md#bounding-the-area-of-intersecting-pairs). A real Jacobian estimate bounds the area of pairs of verticals even when a pair intersects more than once.
 
 [Choosing four paths from an area bound](InfiniteCoverage.md#choosing-four-paths-from-an-area-bound). An outer area bound of 48 leaves a disjoint choice of two open paths from each family.
