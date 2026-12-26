@@ -1697,3 +1697,9 @@ Allow all intervening good bases, whether their own leaves reach the terminal or
 [Fix one lift of the radially clipped strip and one thin band at its lower edge](MandelbrotArea/AnchoredBandExists.lean). [All attached terminals agree for this choice](MandelbrotArea/AnchoredBandUnique.lean). Use [a window of twice the period width](MandelbrotArea/AnchoredBandWindow.lean) to include a representative of every horizontal class strictly inside the window.
 
 At a coordinate in this window require that the projection is inside the clipping radius and the sheet lands in a buffered patch whose lift agrees with the fixed lift there. [Agreement persists locally by local injectivity of the auxiliary covering](MandelbrotArea/AnchoredBandOpen.lean). Thus [the active set is open](MandelbrotArea/AnchoredBandMain.lean) even after taking all possible buffered witnesses. [The pointwise multiplicity bound applies to the active sheets whenever their values at that coordinate are distinct](MandelbrotArea/AnchoredBandCount.lean).
+
+## Finite sheet families on the ordinary strip
+
+[Choose one inverse sheet through every preimage over the center of the ordinary disk](MandelbrotArea/StripFamilyIndex.lean). [Their values remain distinct and exhaust the fiber at each disk point](MandelbrotArea/StripFamilyEval.lean). [Composing with the ordinary strip lift gives regular maps](MandelbrotArea/StripFamilyMap.lean). [Agreement at one strip coordinate forces agreement on the whole band](MandelbrotArea/StripFamilyUnique.lean) by uniqueness for the polynomial away from its critical values.
+
+[Charge each sheet separately, using a family with one member](MandelbrotArea/StripFamilyCost.lean). The cost is the area of its own open active set. [The resulting domination extends from the finite family to any physical sheet over this strip](MandelbrotArea/StripFamilyMain.lean). The global degree of the polynomial does not multiply this cost.

@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Finite sheet families on the ordinary strip](InfiniteCoverage.md#finite-sheet-families-on-the-ordinary-strip). Indexing at one disk point includes all regular sheets and allows a separate cost for each active set.
+
 [An open active set on each ordinary strip sheet](InfiniteCoverage.md#an-open-active-set-on-each-ordinary-strip-sheet). The common lift fixes the terminal and transfers the multiplicity bound to open sets in strip coordinates.
 
 [The open patch before a terminal](InfiniteCoverage.md#the-open-patch-before-a-terminal). A closed prefix missing the terminal supplies an open set of physical positions for the area calculation.

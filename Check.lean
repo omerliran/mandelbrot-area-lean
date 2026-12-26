@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StripFamilyBasic
+import MandelbrotArea.StripFamilyCost
+import MandelbrotArea.StripFamilyEval
+import MandelbrotArea.StripFamilyIndex
+import MandelbrotArea.StripFamilyMain
+import MandelbrotArea.StripFamilyMap
+import MandelbrotArea.StripFamilyUnique
 import MandelbrotArea.AnchoredBandBasic
 import MandelbrotArea.AnchoredBandCount
 import MandelbrotArea.AnchoredBandExists
@@ -4332,6 +4339,19 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.OverStrip
+#check Periods.Renorm.Coverage.Surface.SheetIndex
+#check Periods.Renorm.Coverage.Surface.OverStrip.cost
+#check Periods.Renorm.Coverage.Surface.SheetIndex.inject
+#check Periods.Renorm.Coverage.Surface.SheetIndex.reaches
+#check Periods.Renorm.Coverage.Surface.sheetIndex_exists
+#check Periods.Renorm.Coverage.Surface.SheetIndex.strip_family
+#check Periods.Renorm.Coverage.Surface.OverStrip.active_cost
+#check Periods.Renorm.Coverage.Surface.OverStrip.transfer_active
+#check Periods.Renorm.Coverage.Surface.PhysicalSheet.over_strip
+#check Periods.Renorm.Coverage.Surface.SheetIndex.over_strip
+#check Periods.Renorm.Coverage.Surface.OverStrip.equal
+#check Periods.Renorm.Coverage.Surface.OverStrip.active_eq
 #check Periods.Renorm.Coverage.Surface.AnchoredBand
 #check Periods.Renorm.Coverage.Surface.AnchoredBand.eligible
 #check Periods.Renorm.Coverage.Surface.Layout.testWindow
@@ -17204,6 +17224,19 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.OverStrip
+#print axioms Periods.Renorm.Coverage.Surface.SheetIndex
+#print axioms Periods.Renorm.Coverage.Surface.OverStrip.cost
+#print axioms Periods.Renorm.Coverage.Surface.SheetIndex.inject
+#print axioms Periods.Renorm.Coverage.Surface.SheetIndex.reaches
+#print axioms Periods.Renorm.Coverage.Surface.sheetIndex_exists
+#print axioms Periods.Renorm.Coverage.Surface.SheetIndex.strip_family
+#print axioms Periods.Renorm.Coverage.Surface.OverStrip.active_cost
+#print axioms Periods.Renorm.Coverage.Surface.OverStrip.transfer_active
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet.over_strip
+#print axioms Periods.Renorm.Coverage.Surface.SheetIndex.over_strip
+#print axioms Periods.Renorm.Coverage.Surface.OverStrip.equal
+#print axioms Periods.Renorm.Coverage.Surface.OverStrip.active_eq
 #print axioms Periods.Renorm.Coverage.Surface.AnchoredBand
 #print axioms Periods.Renorm.Coverage.Surface.AnchoredBand.eligible
 #print axioms Periods.Renorm.Coverage.Surface.Layout.testWindow
