@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[A finite set of lifted components for each lane](InfiniteCoverage.md#a-finite-set-of-lifted-components-for-each-lane). All successful prefixes have at least the required number of new visits in a set whose size depends only on the stopping count.
+
 [Peripheral gaps preserve the lifted component](InfiniteCoverage.md#peripheral-gaps-preserve-the-lifted-component). The full inverse mark test now detects every gap that changes the component of a recovered lane.
 
 [How a physical gap meets the terminal edge](InfiniteCoverage.md#how-a-physical-gap-meets-the-terminal-edge). A return along the low edge preserves the lifted component even if the horizontal coordinate fails to converge.

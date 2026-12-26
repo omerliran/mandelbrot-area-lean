@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.VisitPoolBasic
+import MandelbrotArea.VisitPoolCount
+import MandelbrotArea.VisitPoolGroup
+import MandelbrotArea.VisitPoolLane
+import MandelbrotArea.VisitPoolMain
+import MandelbrotArea.VisitPoolTerminal
+import MandelbrotArea.VisitPoolUnion
 import MandelbrotArea.GapStripBasic
 import MandelbrotArea.GapStripClass
 import MandelbrotArea.GapStripEnds
@@ -4258,6 +4265,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Passage.prefixPool
+#check Periods.Renorm.Coverage.Surface.SignedLayout.Data
+#check Periods.Renorm.Coverage.Surface.poolLimit
+#check Periods.Renorm.Coverage.Surface.SignedLayout.record_bounds
+#check Periods.Renorm.Coverage.Surface.LiftedLane.prefix_pool
+#check Periods.Renorm.Coverage.Surface.SignedLayout.record_lane
+#check Periods.Renorm.Coverage.Surface.SignedLayout.record_bound
+#check Periods.Renorm.Coverage.Surface.SignedLayout.one_record
+#check Periods.Renorm.Coverage.Surface.SignedLayout.visit_pool
+#check Periods.Renorm.Coverage.Surface.SignedLayout.record_target
+#check Periods.Renorm.Coverage.Surface.pool_union
 #check Periods.Renorm.Coverage.Surface.GapChart
 #check Periods.Renorm.Coverage.Surface.RimLift.chart_of_class
 #check Periods.Renorm.Coverage.Surface.DiskGap.strip_ends
@@ -17006,6 +17024,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Passage.prefixPool
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.Data
+#print axioms Periods.Renorm.Coverage.Surface.poolLimit
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.record_bounds
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.prefix_pool
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.record_lane
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.record_bound
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.one_record
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.visit_pool
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.record_target
+#print axioms Periods.Renorm.Coverage.Surface.pool_union
 #print axioms Periods.Renorm.Coverage.Surface.GapChart
 #print axioms Periods.Renorm.Coverage.Surface.RimLift.chart_of_class
 #print axioms Periods.Renorm.Coverage.Surface.DiskGap.strip_ends
