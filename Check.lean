@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.VerticalBasic
+import MandelbrotArea.VerticalEnds
+import MandelbrotArea.VerticalLow
+import MandelbrotArea.VerticalMain
+import MandelbrotArea.VerticalPort
+import MandelbrotArea.VerticalRim
+import MandelbrotArea.VerticalSides
 import MandelbrotArea.PairGeometryBasic
 import MandelbrotArea.PairGeometryDistinct
 import MandelbrotArea.PairGeometryLane
@@ -3970,6 +3977,24 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Passage.baseInterval
+#check Periods.Renorm.Coverage.Surface.Passage.leaf_box
+#check Periods.Renorm.Coverage.Surface.Passage.leaf_cont
+#check Periods.Renorm.Coverage.Surface.Passage.vertical
+#check Periods.Renorm.Coverage.Surface.Passage.verticalLift
+#check Periods.Renorm.Coverage.Surface.Passage.vertical_start
+#check Periods.Renorm.Coverage.Surface.Passage.vertical_finish
+#check Periods.Renorm.Coverage.Surface.Passage.leaf_inside
+#check Periods.Renorm.Coverage.Surface.low_of_endpoint
+#check Periods.Renorm.Coverage.Surface.finish_of_endpoint
+#check Periods.Renorm.Coverage.Surface.Passage.vertical_class
+#check Periods.Renorm.Coverage.Surface.Passage.vertical_essential
+#check Periods.Renorm.Coverage.Surface.Passage.rim_labels
+#check Periods.Renorm.Coverage.Surface.Side.rim_points
+#check Periods.Renorm.Coverage.Surface.Passage.leaf_rim
+#check Periods.Renorm.Coverage.Surface.Passage.vertical_cont
+#check Periods.Renorm.Coverage.Surface.Passage.vertical_rim
+#check Periods.Renorm.Coverage.Surface.byEnds_id
 #check Periods.Renorm.Coverage.Surface.PrimaryLeaf
 #check Periods.Renorm.Coverage.Surface.retainedLeaves
 #check Periods.Renorm.Coverage.Surface.AtStage.disjoint_islands
@@ -16092,6 +16117,24 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Passage.baseInterval
+#print axioms Periods.Renorm.Coverage.Surface.Passage.leaf_box
+#print axioms Periods.Renorm.Coverage.Surface.Passage.leaf_cont
+#print axioms Periods.Renorm.Coverage.Surface.Passage.vertical
+#print axioms Periods.Renorm.Coverage.Surface.Passage.verticalLift
+#print axioms Periods.Renorm.Coverage.Surface.Passage.vertical_start
+#print axioms Periods.Renorm.Coverage.Surface.Passage.vertical_finish
+#print axioms Periods.Renorm.Coverage.Surface.Passage.leaf_inside
+#print axioms Periods.Renorm.Coverage.Surface.low_of_endpoint
+#print axioms Periods.Renorm.Coverage.Surface.finish_of_endpoint
+#print axioms Periods.Renorm.Coverage.Surface.Passage.vertical_class
+#print axioms Periods.Renorm.Coverage.Surface.Passage.vertical_essential
+#print axioms Periods.Renorm.Coverage.Surface.Passage.rim_labels
+#print axioms Periods.Renorm.Coverage.Surface.Side.rim_points
+#print axioms Periods.Renorm.Coverage.Surface.Passage.leaf_rim
+#print axioms Periods.Renorm.Coverage.Surface.Passage.vertical_cont
+#print axioms Periods.Renorm.Coverage.Surface.Passage.vertical_rim
+#print axioms Periods.Renorm.Coverage.Surface.byEnds_id
 #print axioms Periods.Renorm.Coverage.Surface.PrimaryLeaf
 #print axioms Periods.Renorm.Coverage.Surface.retainedLeaves
 #print axioms Periods.Renorm.Coverage.Surface.AtStage.disjoint_islands

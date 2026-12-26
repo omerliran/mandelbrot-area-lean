@@ -1355,3 +1355,9 @@ This is a bound for the complete words. It does not include the threshold deleti
 [Keep the leaves outside the inexpensive codes](MandelbrotArea/PairGeometryBasic.lean). At each depth use [a centered layout supplied by the uniform comparison theorem](MandelbrotArea/PairGeometryStage.lean). [Every significant gap on a retained leaf now has a base lane](MandelbrotArea/PairGeometryLane.lean). A gap lacking this witness would yield a cost-eight test shared by its entire code.
 
 [The initial primary gap determines the actual endpoints](MandelbrotArea/PairGeometryDistinct.lean). Once the realized family is available, they must be distinct on retained leaves. The theorem [primary_code_budget](MandelbrotArea/PairGeometryMain.lean) therefore needs two geometric constructions for this part of the estimate, a framed diagram for the original lanes and an essential primary gap on each actual leaf. The separate assumptions on the number of initial marks, occupied pairs and codes remain explicit.
+
+## The class of a capped vertical
+
+Each closed box includes its two outer verticals and the two rim intervals. [Use the original strip lift on the entire vertical](MandelbrotArea/VerticalRim.lean). [Its endpoints lie on the two prescribed arcs](MandelbrotArea/VerticalEnds.lean), and [continuity gives the required low tails](MandelbrotArea/VerticalLow.lean). This identifies the two lifted sides independently.
+
+For any compatible caps, [the identity projection now identifies the marked class](MandelbrotArea/VerticalSides.lean). A peripheral path would have equal lifted sides, contrary to the definition of a passage. [One fixed label at each end works throughout the closed box](MandelbrotArea/VerticalMain.lean), by taking [the point on the shore in a single side chart](MandelbrotArea/VerticalPort.lean). The two island labels need not be different.
