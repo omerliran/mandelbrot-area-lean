@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.AnchoredBandBasic
+import MandelbrotArea.AnchoredBandCount
+import MandelbrotArea.AnchoredBandExists
+import MandelbrotArea.AnchoredBandMain
+import MandelbrotArea.AnchoredBandOpen
+import MandelbrotArea.AnchoredBandUnique
+import MandelbrotArea.AnchoredBandWindow
+import MandelbrotArea.AnchoredBandWithin
 import MandelbrotArea.BufferedPatchBasic
 import MandelbrotArea.BufferedPatchClock
 import MandelbrotArea.BufferedPatchContinuous
@@ -4324,6 +4332,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.AnchoredBand
+#check Periods.Renorm.Coverage.Surface.AnchoredBand.eligible
+#check Periods.Renorm.Coverage.Surface.Layout.testWindow
+#check Periods.Renorm.Coverage.Surface.AnchoredBand.active
+#check Periods.Renorm.Coverage.Surface.SignedLayout.active_bound
+#check Periods.Renorm.Coverage.Surface.anchoredBand_exists
+#check Periods.Renorm.Coverage.Surface.AnchoredBand.active_open
+#check Periods.Renorm.Coverage.Surface.Projection.match_open
+#check Periods.Renorm.Coverage.Surface.AnchoredBand.project
+#check Periods.Renorm.Coverage.Surface.AnchoredBand.unique
+#check Periods.Renorm.Coverage.Surface.AnchoredBand.shared
+#check Periods.Renorm.Coverage.Surface.Layout.window_open
+#check Periods.Renorm.Coverage.Surface.Layout.window_volume
+#check Periods.Renorm.Coverage.Surface.Layout.window_shift
+#check Periods.Renorm.Coverage.Surface.BufferedLane.within
+#check Periods.Renorm.Coverage.Surface.BufferedLane.project
 #check Periods.Renorm.Coverage.Surface.railPrefix
 #check Periods.Renorm.Coverage.Surface.BufferedLane.positions
 #check Periods.Renorm.Coverage.Surface.BufferedLane.avoid_iff
@@ -17180,6 +17204,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.AnchoredBand
+#print axioms Periods.Renorm.Coverage.Surface.AnchoredBand.eligible
+#print axioms Periods.Renorm.Coverage.Surface.Layout.testWindow
+#print axioms Periods.Renorm.Coverage.Surface.AnchoredBand.active
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.active_bound
+#print axioms Periods.Renorm.Coverage.Surface.anchoredBand_exists
+#print axioms Periods.Renorm.Coverage.Surface.AnchoredBand.active_open
+#print axioms Periods.Renorm.Coverage.Surface.Projection.match_open
+#print axioms Periods.Renorm.Coverage.Surface.AnchoredBand.project
+#print axioms Periods.Renorm.Coverage.Surface.AnchoredBand.unique
+#print axioms Periods.Renorm.Coverage.Surface.AnchoredBand.shared
+#print axioms Periods.Renorm.Coverage.Surface.Layout.window_open
+#print axioms Periods.Renorm.Coverage.Surface.Layout.window_volume
+#print axioms Periods.Renorm.Coverage.Surface.Layout.window_shift
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.within
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.project
 #print axioms Periods.Renorm.Coverage.Surface.railPrefix
 #print axioms Periods.Renorm.Coverage.Surface.BufferedLane.positions
 #print axioms Periods.Renorm.Coverage.Surface.BufferedLane.avoid_iff

@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[An open active set on each ordinary strip sheet](InfiniteCoverage.md#an-open-active-set-on-each-ordinary-strip-sheet). The common lift fixes the terminal and transfers the multiplicity bound to open sets in strip coordinates.
+
 [The open patch before a terminal](InfiniteCoverage.md#the-open-patch-before-a-terminal). A closed prefix missing the terminal supplies an open set of physical positions for the area calculation.
 
 [A single multiplicity bound across all arrival ranks](InfiniteCoverage.md#a-single-multiplicity-bound-across-all-arrival-ranks). With a common terminal and a common auxiliary point at most 256(4h+5) distinct physical positions occur.
