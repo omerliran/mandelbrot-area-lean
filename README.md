@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Recovering the boundary from the modulus](InfiniteCoverage.md#recovering-the-boundary-from-the-modulus). A Poisson integral of the log modulus gives analytic continuation through each point of the lower edge of the lifted collar without any boundary argument hypothesis.
+
 [Unrolling a collar](InfiniteCoverage.md#unrolling-a-collar). A collar about an omitted disk lifts to an embedded strip. Its stabilizer acts by exactly the integral shifts and its modulus tends to one at the lower edge.
 
 [Changing sheets on the disk](InfiniteCoverage.md#changing-sheets-on-the-disk). Two lifts on a connected open patch differ by a disk automorphism that extends analytically through the circle. The disk projection can have more complicated boundary behavior.

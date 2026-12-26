@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.EdgePoissonAffine
+import MandelbrotArea.EdgePoissonAnalytic
+import MandelbrotArea.EdgePoissonBasic
+import MandelbrotArea.EdgePoissonData
+import MandelbrotArea.EdgePoissonDomain
+import MandelbrotArea.EdgePoissonHalf
+import MandelbrotArea.EdgePoissonOdd
+import MandelbrotArea.EdgePoissonPatch
+import MandelbrotArea.EdgePoissonReflect
+import MandelbrotArea.EdgePoissonRigid
+import MandelbrotArea.EdgePoissonScalar
+import MandelbrotArea.EdgePoissonTrace
+import MandelbrotArea.EdgePoissonTransfer
 import MandelbrotArea.EndStripBand
 import MandelbrotArea.EndStripBasic
 import MandelbrotArea.EndStripConstant
@@ -3224,6 +3237,44 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.smooth_bound
+#check Periods.Renorm.Coverage.Surface.smooth_real
+#check Periods.Renorm.Coverage.Surface.RealTrace
+#check Periods.Renorm.Coverage.Surface.support
+#check Periods.Renorm.Coverage.Surface.support_on
+#check Periods.Renorm.Coverage.Surface.support_zero
+#check Periods.Renorm.Coverage.Surface.support_bound
+#check Periods.Renorm.Coverage.Surface.upper_open
+#check Periods.Renorm.Coverage.Surface.upper_limit
+#check Periods.Renorm.Coverage.Surface.upper_connected
+#check Periods.Renorm.Coverage.Surface.upper_compact
+#check Periods.Renorm.Coverage.Surface.upper_band
+#check Periods.Renorm.Coverage.Surface.upperPart
+#check Periods.Renorm.Coverage.Surface.upperClosed
+#check Periods.Renorm.Coverage.Surface.oddReal
+#check Periods.Renorm.Coverage.Surface.corrected
+#check Periods.Renorm.Coverage.Surface.adjusted
+#check Periods.Renorm.Coverage.Surface.HalfData
+#check Periods.Renorm.Coverage.Surface.Across
+#check Periods.Renorm.Coverage.Surface.upper_subset
+#check Periods.Renorm.Coverage.Surface.odd_regular
+#check Periods.Renorm.Coverage.Surface.odd_reflection
+#check Periods.Renorm.Coverage.Surface.HalfData.correct_regular
+#check Periods.Renorm.Coverage.Surface.HalfData.correct_ne
+#check Periods.Renorm.Coverage.Surface.patch_norm
+#check Periods.Renorm.Coverage.Surface.HalfData.constant
+#check Periods.Renorm.Coverage.Surface.HalfData.across
+#check Periods.Renorm.Coverage.Surface.reflect_band
+#check Periods.Renorm.Coverage.Surface.Port.reflect
+#check Periods.Renorm.Coverage.Surface.norm_rigid
+#check Periods.Renorm.Coverage.Surface.HalfData.adjust_cont
+#check Periods.Renorm.Coverage.Surface.HalfData.adjust_norm
+#check Periods.Renorm.Coverage.Surface.HalfData.adjust_one
+#check Periods.Renorm.Coverage.Surface.smooth_limit
+#check Periods.Renorm.Coverage.Surface.dirichlet
+#check Periods.Renorm.Coverage.Surface.Across.translate
+#check Periods.Renorm.Coverage.Surface.Across.edge
+#check Periods.Renorm.Coverage.Surface.Across.outside
 #check Periods.Renorm.Coverage.Surface.band_open
 #check Periods.Renorm.Coverage.Surface.band_convex
 #check Periods.Renorm.Coverage.Surface.band_connected
@@ -13506,6 +13557,44 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.smooth_bound
+#print axioms Periods.Renorm.Coverage.Surface.smooth_real
+#print axioms Periods.Renorm.Coverage.Surface.RealTrace
+#print axioms Periods.Renorm.Coverage.Surface.support
+#print axioms Periods.Renorm.Coverage.Surface.support_on
+#print axioms Periods.Renorm.Coverage.Surface.support_zero
+#print axioms Periods.Renorm.Coverage.Surface.support_bound
+#print axioms Periods.Renorm.Coverage.Surface.upper_open
+#print axioms Periods.Renorm.Coverage.Surface.upper_limit
+#print axioms Periods.Renorm.Coverage.Surface.upper_connected
+#print axioms Periods.Renorm.Coverage.Surface.upper_compact
+#print axioms Periods.Renorm.Coverage.Surface.upper_band
+#print axioms Periods.Renorm.Coverage.Surface.upperPart
+#print axioms Periods.Renorm.Coverage.Surface.upperClosed
+#print axioms Periods.Renorm.Coverage.Surface.oddReal
+#print axioms Periods.Renorm.Coverage.Surface.corrected
+#print axioms Periods.Renorm.Coverage.Surface.adjusted
+#print axioms Periods.Renorm.Coverage.Surface.HalfData
+#print axioms Periods.Renorm.Coverage.Surface.Across
+#print axioms Periods.Renorm.Coverage.Surface.upper_subset
+#print axioms Periods.Renorm.Coverage.Surface.odd_regular
+#print axioms Periods.Renorm.Coverage.Surface.odd_reflection
+#print axioms Periods.Renorm.Coverage.Surface.HalfData.correct_regular
+#print axioms Periods.Renorm.Coverage.Surface.HalfData.correct_ne
+#print axioms Periods.Renorm.Coverage.Surface.patch_norm
+#print axioms Periods.Renorm.Coverage.Surface.HalfData.constant
+#print axioms Periods.Renorm.Coverage.Surface.HalfData.across
+#print axioms Periods.Renorm.Coverage.Surface.reflect_band
+#print axioms Periods.Renorm.Coverage.Surface.Port.reflect
+#print axioms Periods.Renorm.Coverage.Surface.norm_rigid
+#print axioms Periods.Renorm.Coverage.Surface.HalfData.adjust_cont
+#print axioms Periods.Renorm.Coverage.Surface.HalfData.adjust_norm
+#print axioms Periods.Renorm.Coverage.Surface.HalfData.adjust_one
+#print axioms Periods.Renorm.Coverage.Surface.smooth_limit
+#print axioms Periods.Renorm.Coverage.Surface.dirichlet
+#print axioms Periods.Renorm.Coverage.Surface.Across.translate
+#print axioms Periods.Renorm.Coverage.Surface.Across.edge
+#print axioms Periods.Renorm.Coverage.Surface.Across.outside
 #print axioms Periods.Renorm.Coverage.Surface.band_open
 #print axioms Periods.Renorm.Coverage.Surface.band_convex
 #print axioms Periods.Renorm.Coverage.Surface.band_connected

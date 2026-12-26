@@ -433,3 +433,14 @@ to the disk through $P$. Lean proves [injectivity of the lift](MandelbrotArea/En
 The [stabilizer of this lifted collar](MandelbrotArea/EndStripShift.lean) acts by precisely the integral shifts of $s$. If two lifts meet, their arguments there differ by an integer. The shift relates the two lifts everywhere by uniqueness. Conversely each integral translate is another lift, so one closed deck map realizes the shift. A nonzero shift cannot fix an interior point.
 
 At every real $x$, $\lvert u(s)\rvert\to 1$ as $s\to x$ in the strip. The projection of each compact subdisk stays away from the omitted point $C(w(x))$. To get an actual arc on the unit circle one still needs analytic continuation of the lift through its lower boundary.
+## Recovering the boundary from the modulus
+
+[Port.reflect](MandelbrotArea/EdgePoissonReflect.lean) proves that the lifted collar extends analytically through each real point $x$. On a ball centered at $x$ its extension $g$ agrees with $u$ above the real line and satisfies $g(z)\overline{g(\bar z)}=1$. Consequently $|g|=1$ on the diameter and $|g|>1$ on the lower half. The proof does not assume any control of the boundary argument.
+
+Translate $x$ to zero. On a small closed disk put $h=\log |u|$ above the real line and zero elsewhere. The [modulus limit](MandelbrotArea/EdgePoissonPatch.lean) makes this continuous after shrinking to avoid zeros. Form an analytic function $G$ on the open disk whose real part extends continuously to $V$ with the given values $h$ on the circle. To prove this [Dirichlet result](MandelbrotArea/EdgePoissonTrace.lean), bound the data at a point $b$ of the circle by
+$$
+  h(b)\pm\left(\delta + A\,2(R^2-\Re(z\bar b))\right).
+$$
+On the circle the multiplier of $A$ is $|z-b|^2$, so for any positive $\delta$ a large enough $A$ works. These real affine functions are harmonic. Positivity and reproduction transfer both inequalities to the Poisson integral in the disk. This gives unrestricted convergence at $b$.
+
+Put $q(z)=G(z)-\overline{G(\bar z)}$. The modulus of $u\exp(-q)$ extends to the closed upper half disk by $\exp(h(z)+V(\bar z)-V(z))$, with boundary value one on both the semicircle and the diameter. By the [maximum and minimum principles](MandelbrotArea/EdgePoissonRigid.lean), the zero-free analytic function $u\exp(-q)$ is constant there in the interior. Thus $u=b_0\exp q$ with $|b_0|=1$, providing the required extension. The radius is local because zeros on the upper side could give reflected poles farther below.
