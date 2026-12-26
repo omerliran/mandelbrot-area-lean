@@ -457,3 +457,12 @@ If two traces meet on the circle, the two image neighborhoods intersect inside t
 * By reflection and the three modulus ranges, each local continuation is injective on a smaller neighborhood, so its derivative is nonzero on the line.
 
 Each integral period acts on the boundary by the [same shift](MandelbrotArea/LiftedArcPeriod.lean) as on the interior. Conversely, if a deck translate meets the arc of a lift of the same collar, its action between the two parametrizations must be a single integral shift. In particular these two arcs coincide after the translation. Disjoint physical annuli give disjoint lifted open arcs for different labels. Disjointness of the **closures** needs another argument.
+## Endpoints in a finite chart
+
+Cut the circle at a point $b$ of a third open arc. This pole is outside the closures of the first two, by their disjointness and relative openness. Lean uses the [Cayley coordinates](MandelbrotArea/ShoreChartBasic.lean)
+$$
+ C_b(z)=i\frac{b+z}{b-z},\qquad B_b(t)=b\frac{t-i}{t+i}.
+$$
+The first map carries the disk to the upper half-plane. The restriction to the circle minus $b$ has inverse $B_b$ on the real line. The [real image of each arc](MandelbrotArea/ShoreChartSegment.lean) is a bounded open interval $(l,r)$, by compactness of the closure away from the pole and connectedness of the arc. Its two endpoints on the circle are exactly $B_b(l)$ and $B_b(r)$.
+
+Any deck transformation fixing three distinct points on the circle is the identity on the closed disk. For the form $v(a-z)/(1-\bar a z)$, the [fixed point equation](MandelbrotArea/ShoreChartFixed.lean) is quadratic. Comparing the three equations forces $a=0$ and $v=-1$. These observations allow us to test whether endpoints can coincide across different lifted ends.

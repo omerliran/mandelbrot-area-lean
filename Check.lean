@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ShoreChartBasic
+import MandelbrotArea.ShoreChartCoords
+import MandelbrotArea.ShoreChartFixed
+import MandelbrotArea.ShoreChartInterval
+import MandelbrotArea.ShoreChartInverse
+import MandelbrotArea.ShoreChartSegment
+import MandelbrotArea.ShoreChartSide
+import MandelbrotArea.ShoreChartSigns
 import MandelbrotArea.LiftedArcAgree
 import MandelbrotArea.LiftedArcBasic
 import MandelbrotArea.LiftedArcConnected
@@ -3246,6 +3254,40 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.flatten
+#check Periods.Renorm.Coverage.Surface.bend
+#check Periods.Renorm.Coverage.Surface.linearize
+#check Periods.Renorm.Coverage.Surface.arcPoint
+#check Periods.Renorm.Coverage.Surface.Segment
+#check Periods.Renorm.Coverage.Surface.arcPoint_ne
+#check Periods.Renorm.Coverage.Surface.arcPoint_cont
+#check Periods.Renorm.Coverage.Surface.linearize_cont
+#check Periods.Renorm.Coverage.Surface.linearize_arcPoint
+#check Periods.Renorm.Coverage.Surface.arcPoint_inj
+#check Periods.Renorm.Coverage.Surface.arcPoint_linearize
+#check Periods.Renorm.Coverage.Surface.Bank.misses
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.form
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.three
+#check Periods.Renorm.Coverage.Surface.bounded_interval
+#check Periods.Renorm.Coverage.Surface.closure_interval
+#check Periods.Renorm.Coverage.Surface.flatten_reg
+#check Periods.Renorm.Coverage.Surface.bend_reg
+#check Periods.Renorm.Coverage.Surface.flatten_add
+#check Periods.Renorm.Coverage.Surface.bend_miss
+#check Periods.Renorm.Coverage.Surface.bend_flatten
+#check Periods.Renorm.Coverage.Surface.flatten_bend
+#check Periods.Renorm.Coverage.Surface.Bank.segment
+#check Periods.Renorm.Coverage.Surface.Segment.mem
+#check Periods.Renorm.Coverage.Surface.Segment.closed
+#check Periods.Renorm.Coverage.Surface.Segment.both
+#check Periods.Renorm.Coverage.Surface.Segment.ends
+#check Periods.Renorm.Coverage.Surface.interval_sides
+#check Periods.Renorm.Coverage.Surface.interval_pair
+#check Periods.Renorm.Coverage.Surface.flatten_im
+#check Periods.Renorm.Coverage.Surface.bend_norm
+#check Periods.Renorm.Coverage.Surface.flatten_pos
+#check Periods.Renorm.Coverage.Surface.bend_inside
+#check Periods.Renorm.Coverage.Surface.arcPoint_unit
 #check Periods.Renorm.Coverage.Surface.axis_eq
 #check Periods.Renorm.Coverage.Surface.Bank.pass
 #check Periods.Renorm.Coverage.Surface.Bank.push
@@ -13605,6 +13647,40 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.flatten
+#print axioms Periods.Renorm.Coverage.Surface.bend
+#print axioms Periods.Renorm.Coverage.Surface.linearize
+#print axioms Periods.Renorm.Coverage.Surface.arcPoint
+#print axioms Periods.Renorm.Coverage.Surface.Segment
+#print axioms Periods.Renorm.Coverage.Surface.arcPoint_ne
+#print axioms Periods.Renorm.Coverage.Surface.arcPoint_cont
+#print axioms Periods.Renorm.Coverage.Surface.linearize_cont
+#print axioms Periods.Renorm.Coverage.Surface.linearize_arcPoint
+#print axioms Periods.Renorm.Coverage.Surface.arcPoint_inj
+#print axioms Periods.Renorm.Coverage.Surface.arcPoint_linearize
+#print axioms Periods.Renorm.Coverage.Surface.Bank.misses
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.form
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.three
+#print axioms Periods.Renorm.Coverage.Surface.bounded_interval
+#print axioms Periods.Renorm.Coverage.Surface.closure_interval
+#print axioms Periods.Renorm.Coverage.Surface.flatten_reg
+#print axioms Periods.Renorm.Coverage.Surface.bend_reg
+#print axioms Periods.Renorm.Coverage.Surface.flatten_add
+#print axioms Periods.Renorm.Coverage.Surface.bend_miss
+#print axioms Periods.Renorm.Coverage.Surface.bend_flatten
+#print axioms Periods.Renorm.Coverage.Surface.flatten_bend
+#print axioms Periods.Renorm.Coverage.Surface.Bank.segment
+#print axioms Periods.Renorm.Coverage.Surface.Segment.mem
+#print axioms Periods.Renorm.Coverage.Surface.Segment.closed
+#print axioms Periods.Renorm.Coverage.Surface.Segment.both
+#print axioms Periods.Renorm.Coverage.Surface.Segment.ends
+#print axioms Periods.Renorm.Coverage.Surface.interval_sides
+#print axioms Periods.Renorm.Coverage.Surface.interval_pair
+#print axioms Periods.Renorm.Coverage.Surface.flatten_im
+#print axioms Periods.Renorm.Coverage.Surface.bend_norm
+#print axioms Periods.Renorm.Coverage.Surface.flatten_pos
+#print axioms Periods.Renorm.Coverage.Surface.bend_inside
+#print axioms Periods.Renorm.Coverage.Surface.arcPoint_unit
 #print axioms Periods.Renorm.Coverage.Surface.axis_eq
 #print axioms Periods.Renorm.Coverage.Surface.Bank.pass
 #print axioms Periods.Renorm.Coverage.Surface.Bank.push
