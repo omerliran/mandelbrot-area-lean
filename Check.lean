@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.OmitRunBasic
+import MandelbrotArea.OmitRunMain
+import MandelbrotArea.OmitRunMove
+import MandelbrotArea.OmitRunRest
+import MandelbrotArea.OmitRunStage
+import MandelbrotArea.OmitRunWitness
 import MandelbrotArea.OmitBandBasic
 import MandelbrotArea.OmitBandCover
 import MandelbrotArea.OmitBandDerivative
@@ -3763,6 +3769,14 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Layout.departure
+#check Periods.Renorm.Coverage.Surface.Passage.avoids_of_departure
+#check Periods.Renorm.Coverage.Surface.Passage.free_subset
+#check Periods.Renorm.Coverage.Surface.AtStage.departure_cost
+#check Periods.Renorm.Coverage.Surface.FullClass.normalize
+#check Periods.Renorm.Coverage.Surface.Layout.rest_total
+#check Periods.Renorm.Coverage.Surface.AtStage.free_test
+#check Periods.Renorm.Coverage.Surface.CappedRun.witness
 #check Periods.Renorm.Coverage.Surface.Passage.avoids
 #check Periods.Renorm.Coverage.Surface.Layout.freeStrips
 #check Periods.Renorm.Coverage.Surface.Layout.rest
@@ -15436,6 +15450,14 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Layout.departure
+#print axioms Periods.Renorm.Coverage.Surface.Passage.avoids_of_departure
+#print axioms Periods.Renorm.Coverage.Surface.Passage.free_subset
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.departure_cost
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.normalize
+#print axioms Periods.Renorm.Coverage.Surface.Layout.rest_total
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.free_test
+#print axioms Periods.Renorm.Coverage.Surface.CappedRun.witness
 #print axioms Periods.Renorm.Coverage.Surface.Passage.avoids
 #print axioms Periods.Renorm.Coverage.Surface.Layout.freeStrips
 #print axioms Periods.Renorm.Coverage.Surface.Layout.rest

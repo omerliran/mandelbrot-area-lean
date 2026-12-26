@@ -1100,3 +1100,11 @@ Choose any set $R$ of directed lanes. At a fixed starting label $i$ remove the o
 For the test, use the **open union** of enlarged strips for every unprescribed passage starting at the chosen lift of $i$. [Translate a point into the period](MandelbrotArea/OmitBandFrame.lean). Its passage translates with it. The translated passage has ordered base disjoint from each prescribed base, so the enlargement by one unit still misses each prescribed open middle. The translated point therefore lies over $D_i$.
 
 [The same translation reindexes the accessible sheets](MandelbrotArea/OmitBandPeriod.lean) at a fixed inverse mark. [Both the physical value and the Jacobian are preserved](MandelbrotArea/OmitBandCover.lean), even at the seam. Thus [the common cost for all these passages](MandelbrotArea/OmitBandMain.lean) is at most $d\,|D_i|$ for $d$ accessible sheets satisfying the indicated regularity and projection hypotheses. There is no cost per winding or per omitted class.
+
+## Omission cost for actual capped segments
+
+Let $j$ cover at most $N$ periods of the marked block, with the stage and lift within the eight-period window. Fix one inverse mark over label $i$ and the prescribed directed lanes $R$. The [departure condition](MandelbrotArea/OmitRunBasic.lean) asks for a nonperipheral capped class in the full inverse mark set whose ordered projection realizes none of $R$.
+
+Lean [recovers the starting label from the endpoint](MandelbrotArea/OmitRunWitness.lean), [normalizes the entire physical class](MandelbrotArea/OmitRunMove.lean) and [counts the accessible sheets](MandelbrotArea/OmitRunStage.lean). At most $2^N$ are needed. The resulting [single squared density](MandelbrotArea/OmitRunMain.lean) tests every such actual segment with integral at most $2^N|D_i|$. No lift data are required from the caller.
+
+[Summing the residual widths over starting labels](MandelbrotArea/OmitRunRest.lean) gives exactly the sum of the geometric gaps plus the buffered lengths of the omitted directed lanes. Each orientation counts separately.
