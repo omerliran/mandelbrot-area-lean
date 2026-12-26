@@ -9,6 +9,8 @@ the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not
 require a formula or a differential equation for $F(x)$.
 
+A [second residue formula](FixedTargetMoments.md) uses a single integer target for the difference of two orbit values. It recovers all polynomial moments. The obstruction to analytic continuation for the moment function does not settle the scalar $F(1)$.
+
 A [residue calculation](CenterResidues.md) recovers the area from poles of rational functions of the parameter. It also gives an arithmetic obstruction to using differential equations for this particular series. The obstruction does not apply to $F$ or to the value at $1$.
 
 The [Mellin calculation](Mellin.md) gives an informal mean-square formula
