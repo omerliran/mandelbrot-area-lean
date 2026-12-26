@@ -1336,3 +1336,16 @@ Consequently [one gap with a test costing eight suffices for the whole code](Man
 At each center choose just one representative per occupied code and one of its departures. [A single density tests all these choices](MandelbrotArea/CenterFamilyOne.lean), including any repetitions of the same exit. [Transporting back to all matching leaves and summing over the centers](MandelbrotArea/CenterFamilyMain.lean) gives sixteen disjoint tests on each leaf for a total cost at most 16(W + 4C). No measurable selection is required.
 
 [The excluded codes cost at most 8C per initial mark](MandelbrotArea/CenterFamilyCheap.lean), independently of the number of possible terminal marks.
+
+## Transverse measure of complete codes
+
+Let W bound the later widths and let C bound the number of codes per initial mark. Suppose the significant projections of the remaining leaves lie in the realized family at depth 4p and each remaining pair has distinct endpoints. [The squared test inequality](MandelbrotArea/PairMassSingle.lean) divides the common cost 16(W + 4C) by 16². This gives (W + 4C)/16 per ordered pair, even for a nonmeasurable choice of representatives.
+
+[Sum the inexpensive codes separately](MandelbrotArea/PairMassCheap.lean) at cost at most 8C per initial mark. [Finite subadditivity](MandelbrotArea/PairMassUnion.lean) over at most p initial marks and 16p/5 ordered pairs now gives [the complete-code bound](MandelbrotArea/PairMassMain.lean)
+
+$$
+  8pC+\frac{16p}{5}\frac{W+4C}{16}
+     =p\left(\frac W5+\frac{44C}5\right).
+$$
+
+This is a bound for the complete words. It does not include the threshold deletions or the paths stopped by an abundance of distinct marks.

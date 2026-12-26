@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Transverse measure of complete codes](InfiniteCoverage.md#transverse-measure-of-complete-codes). The conditional complete-code bound is p(W/5 + 44C/5), with the sixteen tests shared across all realizations of each ordered pair.
+
 [Sixteen tests for an occupied pair](InfiniteCoverage.md#sixteen-tests-for-an-occupied-pair). Every remaining leaf gets sixteen disjoint tests at a shared cost of at most 16(W + 4C) per ordered pair.
 
 [A single departure for each complete code](InfiniteCoverage.md#a-single-departure-for-each-complete-code). A single short test suffices for a complete code. The other codes have a transferable departure at each crossing center.

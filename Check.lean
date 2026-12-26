@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PairMassBasic
+import MandelbrotArea.PairMassCheap
+import MandelbrotArea.PairMassMain
+import MandelbrotArea.PairMassSingle
+import MandelbrotArea.PairMassUnion
 import MandelbrotArea.CenterFamilyBasic
 import MandelbrotArea.CenterFamilyCheap
 import MandelbrotArea.CenterFamilyCross
@@ -3960,6 +3965,15 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Layout.transverse_mono
+#check Periods.Renorm.Coverage.Surface.Layout.transverse_false
+#check Periods.Renorm.Coverage.Surface.coveredByCodes
+#check Periods.Renorm.Coverage.Surface.cheapCodes_bound
+#check Periods.Renorm.Coverage.Surface.coveredByCodes.split
+#check Periods.Renorm.Coverage.Surface.coveredByCodes.bound
+#check Periods.Renorm.Coverage.Surface.coveredByCodes.budget
+#check Periods.Renorm.Coverage.Surface.costlyLeaves.bound
+#check Periods.Renorm.Coverage.Surface.Layout.transverse_union
 #check Periods.Renorm.Coverage.Surface.costlyLeaves
 #check Periods.Renorm.Coverage.Surface.usedCodes
 #check Periods.Renorm.Coverage.Surface.usedCodes.select
@@ -16065,6 +16079,15 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Layout.transverse_mono
+#print axioms Periods.Renorm.Coverage.Surface.Layout.transverse_false
+#print axioms Periods.Renorm.Coverage.Surface.coveredByCodes
+#print axioms Periods.Renorm.Coverage.Surface.cheapCodes_bound
+#print axioms Periods.Renorm.Coverage.Surface.coveredByCodes.split
+#print axioms Periods.Renorm.Coverage.Surface.coveredByCodes.bound
+#print axioms Periods.Renorm.Coverage.Surface.coveredByCodes.budget
+#print axioms Periods.Renorm.Coverage.Surface.costlyLeaves.bound
+#print axioms Periods.Renorm.Coverage.Surface.Layout.transverse_union
 #print axioms Periods.Renorm.Coverage.Surface.costlyLeaves
 #print axioms Periods.Renorm.Coverage.Surface.usedCodes
 #print axioms Periods.Renorm.Coverage.Surface.usedCodes.select
