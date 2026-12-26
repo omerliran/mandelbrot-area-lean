@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Essential primary gaps for actual leaves](InfiniteCoverage.md#essential-primary-gaps-for-actual-leaves). Each leaf has one essential primary gap over the whole time interval with fixed labels throughout its box.
+
 [The class of a capped vertical](InfiniteCoverage.md#the-class-of-a-capped-vertical). The actual closed verticals determine both lifted sides and give nonperipheral paths for every compatible choice of caps.
 
 [Reducing the geometric input to two constructions](InfiniteCoverage.md#reducing-the-geometric-input-to-two-constructions). A base diagram and the initial primary gaps suffice for the complete-code estimate with the given cardinality bounds.

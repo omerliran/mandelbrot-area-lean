@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.VerticalGapBasic
+import MandelbrotArea.VerticalGapClass
+import MandelbrotArea.VerticalGapHit
+import MandelbrotArea.VerticalGapMain
+import MandelbrotArea.VerticalGapStage
 import MandelbrotArea.VerticalBasic
 import MandelbrotArea.VerticalEnds
 import MandelbrotArea.VerticalLow
@@ -3977,6 +3982,15 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Layout.AtDisks
+#check Periods.Renorm.Coverage.Surface.Layout.AtDisks.center
+#check Periods.Renorm.Coverage.Surface.Passage.rim_islands
+#check Periods.Renorm.Coverage.Surface.Passage.essential_of_arc
+#check Periods.Renorm.Coverage.Surface.Passage.primary_gap
+#check Periods.Renorm.Coverage.Surface.Passage.vertical_arc
+#check Periods.Renorm.Coverage.Surface.Passage.primary_vertical
+#check Periods.Renorm.Coverage.Surface.Passage.primary_leaves
+#check Periods.Renorm.Coverage.Surface.Layered.at_disks
 #check Periods.Renorm.Coverage.Surface.Passage.baseInterval
 #check Periods.Renorm.Coverage.Surface.Passage.leaf_box
 #check Periods.Renorm.Coverage.Surface.Passage.leaf_cont
@@ -16117,6 +16131,15 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Layout.AtDisks
+#print axioms Periods.Renorm.Coverage.Surface.Layout.AtDisks.center
+#print axioms Periods.Renorm.Coverage.Surface.Passage.rim_islands
+#print axioms Periods.Renorm.Coverage.Surface.Passage.essential_of_arc
+#print axioms Periods.Renorm.Coverage.Surface.Passage.primary_gap
+#print axioms Periods.Renorm.Coverage.Surface.Passage.vertical_arc
+#print axioms Periods.Renorm.Coverage.Surface.Passage.primary_vertical
+#print axioms Periods.Renorm.Coverage.Surface.Passage.primary_leaves
+#print axioms Periods.Renorm.Coverage.Surface.Layered.at_disks
 #print axioms Periods.Renorm.Coverage.Surface.Passage.baseInterval
 #print axioms Periods.Renorm.Coverage.Surface.Passage.leaf_box
 #print axioms Periods.Renorm.Coverage.Surface.Passage.leaf_cont

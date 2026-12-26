@@ -1361,3 +1361,9 @@ This is a bound for the complete words. It does not include the threshold deleti
 Each closed box includes its two outer verticals and the two rim intervals. [Use the original strip lift on the entire vertical](MandelbrotArea/VerticalRim.lean). [Its endpoints lie on the two prescribed arcs](MandelbrotArea/VerticalEnds.lean), and [continuity gives the required low tails](MandelbrotArea/VerticalLow.lean). This identifies the two lifted sides independently.
 
 For any compatible caps, [the identity projection now identifies the marked class](MandelbrotArea/VerticalSides.lean). A peripheral path would have equal lifted sides, contrary to the definition of a passage. [One fixed label at each end works throughout the closed box](MandelbrotArea/VerticalMain.lean), by taking [the point on the shore in a single side chart](MandelbrotArea/VerticalPort.lean). The two island labels need not be different.
+
+## Essential primary gaps for actual leaves
+
+[At the primary stage the disk and layout data agree](MandelbrotArea/VerticalGapStage.lean) on the marked centers and their closed islands. [There is a single gap spanning the full time interval](MandelbrotArea/VerticalGapHit.lean). Its vertical arc is the original strip vertical, so [any disk caps give a nonperipheral path](MandelbrotArea/VerticalGapClass.lean), even if the disk charts differ from the layout charts.
+
+[The same two primary labels work throughout each closed box](MandelbrotArea/VerticalGapMain.lean). This supplies the primary-leaf input for the counting argument. The construction of the simultaneous framed diagram is a separate step.
