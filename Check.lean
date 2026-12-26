@@ -12,6 +12,25 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.AnnulusTurnAdjust
+import MandelbrotArea.AnnulusTurnBasic
+import MandelbrotArea.AnnulusTurnCentered
+import MandelbrotArea.AnnulusTurnChart
+import MandelbrotArea.AnnulusTurnClear
+import MandelbrotArea.AnnulusTurnEstimate
+import MandelbrotArea.AnnulusTurnExp
+import MandelbrotArea.AnnulusTurnFill
+import MandelbrotArea.AnnulusTurnLeg
+import MandelbrotArea.AnnulusTurnLevel
+import MandelbrotArea.AnnulusTurnLog
+import MandelbrotArea.AnnulusTurnMain
+import MandelbrotArea.AnnulusTurnMatch
+import MandelbrotArea.AnnulusTurnMove
+import MandelbrotArea.AnnulusTurnOut
+import MandelbrotArea.AnnulusTurnRing
+import MandelbrotArea.AnnulusTurnSquare
+import MandelbrotArea.AnnulusTurnUnique
+import MandelbrotArea.AnnulusTurnWeak
 import MandelbrotArea.ReturnWidthBasic
 import MandelbrotArea.ReturnWidthBound
 import MandelbrotArea.ReturnWidthCycle
@@ -3507,6 +3526,38 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Layout.collar_turn
+#check Periods.Renorm.Coverage.Surface.Layout.OneTurn
+#check Periods.Renorm.Coverage.Surface.lap
+#check Periods.Renorm.Coverage.Surface.lap_cont
+#check Periods.Renorm.Coverage.Surface.leg_stage
+#check Periods.Renorm.Coverage.Surface.chart_log
+#check Periods.Renorm.Coverage.Surface.ClosedChart.clear
+#check Periods.Renorm.Coverage.Surface.Layout.annular
+#check Periods.Renorm.Coverage.Surface.between_turns
+#check Periods.Renorm.Coverage.Surface.Layout.OneTurn.clear
+#check Periods.Renorm.Coverage.Surface.leg_center
+#check Periods.Renorm.Coverage.Surface.leg_isolated
+#check Periods.Renorm.Coverage.Surface.collar_lap
+#check Periods.Renorm.Coverage.Surface.ring_lap
+#check Periods.Renorm.Coverage.Surface.Layout.collar_log
+#check Periods.Renorm.Coverage.Surface.Layout.OneTurn.width
+#check Periods.Renorm.Coverage.Surface.Layout.ring_turn
+#check Periods.Renorm.Coverage.Surface.Layout.OneTurn.transport
+#check Periods.Renorm.Coverage.Surface.ring_level
+#check Periods.Renorm.Coverage.Surface.ring_data
+#check Periods.Renorm.Coverage.Surface.annularHeight
+#check Periods.Renorm.Coverage.Surface.ringMap
+#check Periods.Renorm.Coverage.Surface.turnAt
+#check Periods.Renorm.Coverage.Surface.annular_pos
+#check Periods.Renorm.Coverage.Surface.turn_wind
+#check Periods.Renorm.Coverage.Surface.turn_closed
+#check Periods.Renorm.Coverage.Surface.turn_cont
+#check Periods.Renorm.Coverage.Surface.Projection.square
+#check Periods.Renorm.Coverage.Surface.Layout.square
+#check Periods.Renorm.Coverage.Surface.Projection.path_unique
+#check Periods.Renorm.Coverage.Surface.Layout.path_unique
+#check Periods.Renorm.Coverage.Surface.AtStage.initial_width
 #check Periods.Renorm.Coverage.Surface.RootStrip
 #check Periods.Renorm.Coverage.Surface.RootStrip.neg
 #check Periods.Renorm.Coverage.Surface.branched_width
@@ -14593,6 +14644,38 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Layout.collar_turn
+#print axioms Periods.Renorm.Coverage.Surface.Layout.OneTurn
+#print axioms Periods.Renorm.Coverage.Surface.lap
+#print axioms Periods.Renorm.Coverage.Surface.lap_cont
+#print axioms Periods.Renorm.Coverage.Surface.leg_stage
+#print axioms Periods.Renorm.Coverage.Surface.chart_log
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.clear
+#print axioms Periods.Renorm.Coverage.Surface.Layout.annular
+#print axioms Periods.Renorm.Coverage.Surface.between_turns
+#print axioms Periods.Renorm.Coverage.Surface.Layout.OneTurn.clear
+#print axioms Periods.Renorm.Coverage.Surface.leg_center
+#print axioms Periods.Renorm.Coverage.Surface.leg_isolated
+#print axioms Periods.Renorm.Coverage.Surface.collar_lap
+#print axioms Periods.Renorm.Coverage.Surface.ring_lap
+#print axioms Periods.Renorm.Coverage.Surface.Layout.collar_log
+#print axioms Periods.Renorm.Coverage.Surface.Layout.OneTurn.width
+#print axioms Periods.Renorm.Coverage.Surface.Layout.ring_turn
+#print axioms Periods.Renorm.Coverage.Surface.Layout.OneTurn.transport
+#print axioms Periods.Renorm.Coverage.Surface.ring_level
+#print axioms Periods.Renorm.Coverage.Surface.ring_data
+#print axioms Periods.Renorm.Coverage.Surface.annularHeight
+#print axioms Periods.Renorm.Coverage.Surface.ringMap
+#print axioms Periods.Renorm.Coverage.Surface.turnAt
+#print axioms Periods.Renorm.Coverage.Surface.annular_pos
+#print axioms Periods.Renorm.Coverage.Surface.turn_wind
+#print axioms Periods.Renorm.Coverage.Surface.turn_closed
+#print axioms Periods.Renorm.Coverage.Surface.turn_cont
+#print axioms Periods.Renorm.Coverage.Surface.Projection.square
+#print axioms Periods.Renorm.Coverage.Surface.Layout.square
+#print axioms Periods.Renorm.Coverage.Surface.Projection.path_unique
+#print axioms Periods.Renorm.Coverage.Surface.Layout.path_unique
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.initial_width
 #print axioms Periods.Renorm.Coverage.Surface.RootStrip
 #print axioms Periods.Renorm.Coverage.Surface.RootStrip.neg
 #print axioms Periods.Renorm.Coverage.Surface.branched_width

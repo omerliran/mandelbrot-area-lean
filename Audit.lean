@@ -1,5 +1,6 @@
 import Lean
 import MandelbrotArea.AlternatingAreas
+import MandelbrotArea.AnnulusTurnWeak
 import MandelbrotArea.BackwardExponent
 import MandelbrotArea.BackwardFailures
 import MandelbrotArea.CenterRecurrence
@@ -76,7 +77,6 @@ import MandelbrotArea.RescaleAbsoluteVisits
 import MandelbrotArea.RescaleRootTime
 import MandelbrotArea.RescaleSuffixTubeWindow
 import MandelbrotArea.RescaleWeightedWindow
-import MandelbrotArea.ReturnWidthCycle
 import MandelbrotArea.RimReturnGapNearRegular
 import MandelbrotArea.RimReturnGapPowerArcWide
 import MandelbrotArea.RimReturnGapPowerDiaTest
@@ -149,5 +149,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 9140 do throwError "Expected 9140 project modules, checked {found}"
+  unless found == 9159 do throwError "Expected 9159 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

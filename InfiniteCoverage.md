@@ -797,3 +797,17 @@ For [one step](MandelbrotArea/ReturnWidthMain.lean), write $K$ for the source di
 At the central disk $K=-K$. One target turn can change the sign of the root, so use two turns. Away from the central disk $K$ and $-K$ are disjoint. One sign of the root approaches $K$ by connectedness of low bands. Changing sign would force a sufficiently low band to meet both separated neighborhoods. Thus [a single turn suffices](MandelbrotArea/ReturnWidthBound.lean). Applying the preceding strip estimate gives the claimed factors.
 
 This controls how much the widths can grow under inverse steps. It leaves the lower comparison for nearly coincident nested holes open.
+
+## A period bound from the outer disk charts
+
+[AtStage.initial_width](MandelbrotArea/AnnulusTurnWeak.lean) gives, for each stage $0\le u\le8p$ of a finite block of period $p\ge3$,
+$$
+\frac{\log(1/R)}{2\pi}\,w_i^{(u)}\le1,\qquad R=b.r^2<1.
+$$
+Here $b$ denotes the initial weak geometry. The bound holds for every choice of stage layout, every label and every admissible slice.
+
+Each closed hole is contained in $G_i(\overline D_R)$ inside its open leg chart $G_i(\mathbb D)$, which [misses all the other holes](MandelbrotArea/AnnulusTurnLeg.lean). The round annulus $R<|z|<1$ therefore maps into the exterior. The point requiring proof is that one turn around this annulus represents exactly one period of the specified end.
+
+Recenter the inner chart $C$ at $G_i(0)$. On a slightly enlarged disk the map $G_i^{-1}C$ has the form $z\exp B(z)$ with [a continuous logarithm of the divided difference](MandelbrotArea/AnnulusTurnChart.lean). In these coordinates the thin collar loop can be deformed into a round loop by [interpolating the exponents](MandelbrotArea/AnnulusTurnExp.lean). The homotopy avoids the center. Its compact image can be [pushed off the entire hole](MandelbrotArea/AnnulusTurnFill.lean) while both loops stay fixed. [Lifting the resulting square](MandelbrotArea/AnnulusTurnMove.lean) shows that one turn is preserved even though the basepoint may move. [The strip mean estimate](MandelbrotArea/AnnulusTurnMain.lean) now applies.
+
+The width bound is uniform in the period. Its dependence on $b$ is still present. The remaining improvement seeks an absolute constant after taking enough returns.
