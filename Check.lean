@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SweepRadialBasic
+import MandelbrotArea.SweepRadialCancel
+import MandelbrotArea.SweepRadialInverse
+import MandelbrotArea.SweepRadialInvert
+import MandelbrotArea.SweepRadialMain
+import MandelbrotArea.SweepRadialPoint
+import MandelbrotArea.SweepRadialPole
 import MandelbrotArea.SweepFrameArc
 import MandelbrotArea.SweepFrameBasic
 import MandelbrotArea.SweepFrameCompact
@@ -4000,6 +4007,15 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Spokes
+#check Periods.Renorm.Coverage.Surface.Spokes.push
+#check Periods.Renorm.Coverage.Surface.spoke_cancel
+#check Periods.Renorm.Coverage.Surface.ClosedChart.radial_at
+#check Periods.Renorm.Coverage.Surface.ClosedChart.invert_at
+#check Periods.Renorm.Coverage.Surface.Spokes.radial
+#check Periods.Renorm.Coverage.Surface.Sweep.diagram
+#check Periods.Renorm.Coverage.Surface.spoke_input
+#check Periods.Renorm.Coverage.Surface.Sweep.pole
 #check Periods.Renorm.Coverage.Surface.Sweep.arcs
 #check Periods.Renorm.Coverage.Surface.Sweep
 #check Periods.Renorm.Coverage.Surface.Sweep.trace
@@ -16199,6 +16215,15 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Spokes
+#print axioms Periods.Renorm.Coverage.Surface.Spokes.push
+#print axioms Periods.Renorm.Coverage.Surface.spoke_cancel
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.radial_at
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.invert_at
+#print axioms Periods.Renorm.Coverage.Surface.Spokes.radial
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.diagram
+#print axioms Periods.Renorm.Coverage.Surface.spoke_input
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.pole
 #print axioms Periods.Renorm.Coverage.Surface.Sweep.arcs
 #print axioms Periods.Renorm.Coverage.Surface.Sweep
 #print axioms Periods.Renorm.Coverage.Surface.Sweep.trace

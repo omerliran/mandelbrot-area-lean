@@ -1391,3 +1391,9 @@ $$H_y(z)=f(z)-f(b(z))-(1-\lambda(z))(y-f(0))$$
 [Each unmarked point lies on an open arc reaching a mark in its closure](MandelbrotArea/SweepFrameArc.lean). In its strip the open square supplies a neighborhood. [The two open halves avoid the entire trace and cover the remaining points](MandelbrotArea/SweepFrameSides.lean). [Both closures contain every central point there](MandelbrotArea/SweepFrameHalves.lean). Hence [the trace has the required local sides](MandelbrotArea/SweepFrameMain.lean).
 
 For finitely many strips [one can choose a real pole outside the full squares and any given compact set](MandelbrotArea/SweepFrameCompact.lean). [An injective change of coordinates continuous on the squares transports the trace](MandelbrotArea/SweepFramePush.lean). [Applying inversion first](MandelbrotArea/SweepFrameInvert.lean) leaves just the radial condition at the marks to check.
+
+## Radial charts at the marks
+
+In each closed island assume [every noncentral point of the trace in its open chart lies on a full radius in the trace](MandelbrotArea/SweepRadialBasic.lean). If a positive contraction landed on such a radius, [it would still be a nonzero disk point](MandelbrotArea/SweepRadialPoint.lean) and [cancellation would recover the original direction and radius](MandelbrotArea/SweepRadialCancel.lean). Thus the chart complement is stable under positive contraction.
+
+[The inverse on the open disk supplies the local derivative and inverse data](MandelbrotArea/SweepRadialInverse.lean). [Choose a real pole avoiding every closed island and strip](MandelbrotArea/SweepRadialPole.lean). [Composition with inversion preserves the closed charts](MandelbrotArea/SweepRadialInvert.lean). [This gives a framed inverted diagram from the strip and radius conditions](MandelbrotArea/SweepRadialMain.lean), allowing isolated marks and loops.
