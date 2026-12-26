@@ -636,4 +636,6 @@ On $K_0$ the coefficient of $G_t$ is that of $X_t$, since $X_t(K_0)=K_t$, the ch
 
 [The integrated Lean proof](swarm/straightening/Straighten.lean) applies this to every complex line and then uses the attracting, boundary and fiber arguments. It proves the previously missing `Corridor.Regularity`. Consequently `Gluing.null_pullback` gives a principal chart at every parameter in the input disk and inverse-null transfer on its connectedness locus. The last theorem, `Gluing.fixed_target`, uses the [exact fixed-target statement](https://sciencejournal.ai/swarm/goal/goal:14efe3a8cbce1c0a551c3baddddb7e2b7f505a39aa39654530f18c3e2a13ada9/work). The original radius works. See the [replay instructions](swarm/straightening/README.md) for the pinned external sources.
 
+[ScienceJournal proof 3085](https://sciencejournal.ai/swarm/goal/goal:14efe3a8cbce1c0a551c3baddddb7e2b7f505a39aa39654530f18c3e2a13ada9/work) passed both independent checks on December 26, 2026 with no assumed goals. The [replay guide](swarm/straightening/README.md) links all the inputs and the two dependent goals this settled.
+
 The theorem concerns one specified return family. Constants may depend on the family. It does not give a uniform distortion estimate over infinitely many returns, a null set of all infinitely renormalizable parameters, or a finite evaluation of the area.

@@ -4,7 +4,6 @@ import MandelbrotArea.BackwardExponent
 import MandelbrotArea.BackwardFailures
 import MandelbrotArea.CenterRecurrence
 import MandelbrotArea.ClockCoverage
-import MandelbrotArea.ClosedShoreMain
 import MandelbrotArea.CriticalRank
 import MandelbrotArea.CubicCarveCoverage
 import MandelbrotArea.CubicWindowTest
@@ -93,6 +92,7 @@ import MandelbrotArea.RimReturnPlaneSeparatorWindowCoverage
 import MandelbrotArea.RimReturnStop
 import MandelbrotArea.RimReturnTimingCoverage
 import MandelbrotArea.SatelliteBudget
+import MandelbrotArea.ShoreAxisCircuit
 import MandelbrotArea.SingleDifferential
 import MandelbrotArea.SingleScale
 import MandelbrotArea.SmallReturn
@@ -149,5 +149,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 8893 do throwError "Expected 8893 project modules, checked {found}"
+  unless found == 8902 do throwError "Expected 8902 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ShoreAxisBasic
+import MandelbrotArea.ShoreAxisCircuit
+import MandelbrotArea.ShoreAxisDilation
+import MandelbrotArea.ShoreAxisFixed
+import MandelbrotArea.ShoreAxisLine
+import MandelbrotArea.ShoreAxisMap
+import MandelbrotArea.ShoreAxisNormalize
+import MandelbrotArea.ShoreAxisOrder
+import MandelbrotArea.ShoreAxisPair
 import MandelbrotArea.ClosedShoreMain
 import MandelbrotArea.ClosedShoreNear
 import MandelbrotArea.ClosedShoreOverlap
@@ -3260,6 +3269,35 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Ends
+#check Periods.Renorm.Coverage.Surface.target
+#check Periods.Renorm.Coverage.Surface.source
+#check Periods.Renorm.Coverage.Surface.Segment.ordered
+#check Periods.Renorm.Coverage.Surface.Ends.zero_im
+#check Periods.Renorm.Coverage.Surface.Ends.height
+#check Periods.Renorm.Coverage.Surface.Circuit
+#check Periods.Renorm.Coverage.Surface.Oriented.multiplier
+#check Periods.Renorm.Coverage.Surface.EndLift.circuit
+#check Periods.Renorm.Coverage.Surface.EndLift.has_circuit
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.dilation
+#check Periods.Renorm.Coverage.Surface.Segment.fixed
+#check Periods.Renorm.Coverage.Surface.arcPoint_flatten
+#check Periods.Renorm.Coverage.Surface.Segment.cross
+#check Periods.Renorm.Coverage.Surface.Ends.up
+#check Periods.Renorm.Coverage.Surface.Ends.in_disk
+#check Periods.Renorm.Coverage.Surface.Ends.undo
+#check Periods.Renorm.Coverage.Surface.Ends.back
+#check Periods.Renorm.Coverage.Surface.Ends.source_reg
+#check Periods.Renorm.Coverage.Surface.Ends.target_reg
+#check Periods.Renorm.Coverage.Surface.Oriented
+#check Periods.Renorm.Coverage.Surface.Segment.oriented
+#check Periods.Renorm.Coverage.Surface.Oriented.avoids
+#check Periods.Renorm.Coverage.Surface.Oriented.source_mem
+#check Periods.Renorm.Coverage.Surface.Oriented.negative
+#check Periods.Renorm.Coverage.Surface.interval_order
+#check Periods.Renorm.Coverage.Surface.cross_onto
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.pair_image
+#check Periods.Renorm.Coverage.Surface.EndLift.free_axis
 #check Periods.Renorm.Coverage.Surface.EndLift.apart
 #check Periods.Renorm.Coverage.Surface.EndLift.separate
 #check Periods.Renorm.Coverage.Surface.Segment.beside
@@ -13660,6 +13698,35 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Ends
+#print axioms Periods.Renorm.Coverage.Surface.target
+#print axioms Periods.Renorm.Coverage.Surface.source
+#print axioms Periods.Renorm.Coverage.Surface.Segment.ordered
+#print axioms Periods.Renorm.Coverage.Surface.Ends.zero_im
+#print axioms Periods.Renorm.Coverage.Surface.Ends.height
+#print axioms Periods.Renorm.Coverage.Surface.Circuit
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.multiplier
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.circuit
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.has_circuit
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.dilation
+#print axioms Periods.Renorm.Coverage.Surface.Segment.fixed
+#print axioms Periods.Renorm.Coverage.Surface.arcPoint_flatten
+#print axioms Periods.Renorm.Coverage.Surface.Segment.cross
+#print axioms Periods.Renorm.Coverage.Surface.Ends.up
+#print axioms Periods.Renorm.Coverage.Surface.Ends.in_disk
+#print axioms Periods.Renorm.Coverage.Surface.Ends.undo
+#print axioms Periods.Renorm.Coverage.Surface.Ends.back
+#print axioms Periods.Renorm.Coverage.Surface.Ends.source_reg
+#print axioms Periods.Renorm.Coverage.Surface.Ends.target_reg
+#print axioms Periods.Renorm.Coverage.Surface.Oriented
+#print axioms Periods.Renorm.Coverage.Surface.Segment.oriented
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.avoids
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.source_mem
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.negative
+#print axioms Periods.Renorm.Coverage.Surface.interval_order
+#print axioms Periods.Renorm.Coverage.Surface.cross_onto
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.pair_image
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.free_axis
 #print axioms Periods.Renorm.Coverage.Surface.EndLift.apart
 #print axioms Periods.Renorm.Coverage.Surface.EndLift.separate
 #print axioms Periods.Renorm.Coverage.Surface.Segment.beside

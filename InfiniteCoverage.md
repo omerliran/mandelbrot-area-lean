@@ -475,3 +475,20 @@ Take a pole on the third arc and let $g$ be the one-period deck shift of $I$. It
 Now $g^2J$ is disjoint from $I$ and approaches $a$. Hence it [meets](MandelbrotArea/ClosedShoreOverlap.lean) $J$ and is equal to $J$ by the lift dichotomy at that end. Thus $g^4$ fixes every endpoint of both arcs. There are at least three different endpoints, which forces $g^4$ to be the identity. But $g^4$ acts on $I$ by a shift of four in an injective parametrization. This contradiction excludes the contact.
 
 The conclusion is pairwise. It asserts no positive lower bound on the distances across an infinite collection of different pairs.
+## A dilation for one turn around a hole
+
+For a lifted arc $I$ write $L=B_b(l), R=B_b(r)$ as in the finite chart above. With $R$ itself as pole, let
+$$
+ M(z)=C_R(z)-C_R(L).
+$$
+This sends the disk bijectively to the upper half-plane, with inverse $w\mapsto B_R(w+C_R(L))$. In the original real coordinate the [formula on the circle](MandelbrotArea/ShoreAxisLine.lean) becomes
+$$
+ M(B_b(t))=\frac{(r^2+1)(t-l)}{(r-t)(r-l)}.
+$$
+Consequently $I$ maps onto the positive axis. Points of the circle outside its closure map to the negative axis, including the whole closed arc of any different lift under the disjointness hypotheses.
+
+Let $g$ act on the lifted collar by adding one to the unrolled coordinate. This deck map [fixes both endpoints](MandelbrotArea/ShoreAxisFixed.lean). Interchanging them would give a fixed point on the open arc by the intermediate value theorem, impossible for a nonzero shift. The coordinate $M$ is a constant multiple of $(z-L)/(z-R)$. Taking the ratio of the differences from the two fixed points in the fractional linear formula for $g$ cancels the denominator depending on $z$. Thus
+$$
+ M(gz)=k M(z).
+$$
+Evaluation at coordinate one gives $k>0$ and $k\ne1$. [EndLift.has_circuit](MandelbrotArea/ShoreAxisCircuit.lean) proves this with any second disjoint open arc to provide a pole for the initial finite chart. Taking a logarithm will turn this scaling into a translation.
