@@ -904,3 +904,13 @@ For $0<r<1/2$ use the open filled strip $V_i(r)$ at each physical disk. In the c
 Every exterior point over $V_i(r)$ [lies in a low band](MandelbrotArea/OpenCollarLift.lean) at a side of label $i$. The side is unique. A [connected lift](MandelbrotArea/OpenCollarStay.lean) remaining over that neighborhood cannot change to another such band, since it could not cross height $r$. The bands are [path connected](MandelbrotArea/OpenCollarPaths.lean). For matched sides, the inclusion lift sends $L_X(r)$ into $L_Y(r+\varepsilon)$, and [the corresponding inclusion](MandelbrotArea/OpenCollarNested.lean) holds for the physical neighborhoods.
 
 A [relative clearance map](MandelbrotArea/OpenCollarClear.lean) moves any compact trace missing the marks into the open exterior. It fixes a prescribed compact part of the exterior while mapping every $V_i(r)$ into itself. Choose disjoint, smaller neighborhoods avoiding the fixed part and clear the disks one at a time. This additional control keeps the two ends of a trimmed homotopy in their own neighborhoods.
+
+## Straightening a cap with unrestricted winding
+
+A cap runs from a marked point to an unmarked tip inside a chart disk containing no other mark. Its direction at the mark need not exist. In disk coordinates write the path as $a(t)$ with $a(0)=0$. For $v=\max(u,t)>0$ use the deformation
+$$
+H(u,t)=\frac{t}{v} a(v).
+$$
+Set $H(0,0)=0$. The [norm bound](MandelbrotArea/OpenCapOrigin.lean) $|H|\le |a(v)|$ gives continuity even at the exceptional corner. At every positive path time the factor is positive. Both endpoints remain fixed.
+
+[OpenCap.straighten](MandelbrotArea/OpenCapMain.lean) transports this deformation through the chart. Any two caps with the same tip are homotopic with fixed endpoints and open parts disjoint from all marks. The [radial cap](MandelbrotArea/OpenCapRay.lean) depends continuously on its tip, so one can use it when the tip moves.

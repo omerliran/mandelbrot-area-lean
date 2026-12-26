@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Straightening a cap with unrestricted winding](InfiniteCoverage.md#straightening-a-cap-with-unrestricted-winding). A path leaving a single mark in a disk can be deformed to a radial path with both endpoints fixed.
+
 [Keeping the two end neighborhoods separate](InfiniteCoverage.md#keeping-the-two-end-neighborhoods-separate). A compact trace can be moved off all holes while keeping each end in its own open neighborhood.
 
 [Testing a passage at a single point](InfiniteCoverage.md#testing-a-passage-at-a-single-point). At tolerance at most one percent, every later passage of span at least six matches an original passage of span greater than two.

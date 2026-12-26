@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.OpenCapBasic
+import MandelbrotArea.OpenCapMain
+import MandelbrotArea.OpenCapOrigin
+import MandelbrotArea.OpenCapRay
+import MandelbrotArea.OpenCapReverse
+import MandelbrotArea.OpenCapTravel
+import MandelbrotArea.OpenCapUnit
 import MandelbrotArea.OpenCollarBasic
 import MandelbrotArea.OpenCollarClear
 import MandelbrotArea.OpenCollarDisjoint
@@ -3603,6 +3610,26 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.CapChart
+#check Periods.Renorm.Coverage.Surface.OpenCap
+#check Periods.Renorm.Coverage.Surface.capDeform
+#check Periods.Renorm.Coverage.Surface.capRay
+#check Periods.Renorm.Coverage.Surface.backPath
+#check Periods.Renorm.Coverage.Surface.OpenCap.straighten
+#check Periods.Renorm.Coverage.Surface.OpenCap.same
+#check Periods.Renorm.Coverage.Surface.cap_deform_cont
+#check Periods.Renorm.Coverage.Surface.CapChart.ray_cont
+#check Periods.Renorm.Coverage.Surface.CapChart.ray
+#check Periods.Renorm.Coverage.Surface.CapChart.ray_tip
+#check Periods.Renorm.Coverage.Surface.CapChart.ray_cap
+#check Periods.Renorm.Coverage.Surface.backPath_zero
+#check Periods.Renorm.Coverage.Surface.backPath_one
+#check Periods.Renorm.Coverage.Surface.backPath_back
+#check Periods.Renorm.Coverage.Surface.backPath_same
+#check Periods.Renorm.Coverage.Surface.OpenCap.rev_miss
+#check Periods.Renorm.Coverage.Surface.splice_family
+#check Periods.Renorm.Coverage.Surface.splice_eq
+#check Periods.Renorm.Coverage.Surface.cap_deform
 #check Periods.Renorm.Coverage.Surface.Side.lowBand
 #check Periods.Renorm.Coverage.Surface.Side.lowBand_mono
 #check Periods.Renorm.Coverage.Surface.Layout.pool_mono
@@ -14870,6 +14897,26 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.CapChart
+#print axioms Periods.Renorm.Coverage.Surface.OpenCap
+#print axioms Periods.Renorm.Coverage.Surface.capDeform
+#print axioms Periods.Renorm.Coverage.Surface.capRay
+#print axioms Periods.Renorm.Coverage.Surface.backPath
+#print axioms Periods.Renorm.Coverage.Surface.OpenCap.straighten
+#print axioms Periods.Renorm.Coverage.Surface.OpenCap.same
+#print axioms Periods.Renorm.Coverage.Surface.cap_deform_cont
+#print axioms Periods.Renorm.Coverage.Surface.CapChart.ray_cont
+#print axioms Periods.Renorm.Coverage.Surface.CapChart.ray
+#print axioms Periods.Renorm.Coverage.Surface.CapChart.ray_tip
+#print axioms Periods.Renorm.Coverage.Surface.CapChart.ray_cap
+#print axioms Periods.Renorm.Coverage.Surface.backPath_zero
+#print axioms Periods.Renorm.Coverage.Surface.backPath_one
+#print axioms Periods.Renorm.Coverage.Surface.backPath_back
+#print axioms Periods.Renorm.Coverage.Surface.backPath_same
+#print axioms Periods.Renorm.Coverage.Surface.OpenCap.rev_miss
+#print axioms Periods.Renorm.Coverage.Surface.splice_family
+#print axioms Periods.Renorm.Coverage.Surface.splice_eq
+#print axioms Periods.Renorm.Coverage.Surface.cap_deform
 #print axioms Periods.Renorm.Coverage.Surface.Side.lowBand
 #print axioms Periods.Renorm.Coverage.Surface.Side.lowBand_mono
 #print axioms Periods.Renorm.Coverage.Surface.Layout.pool_mono
