@@ -144,3 +144,25 @@ $$
  \lim_{n\to\infty}\big(J_n(128)-J_n(64)\big)=2a\log2.
 $$
 Both sums are algebraic integers because the defining polynomials are monic and integral. There is no cutoff factor in the difference. This version arose from a [two-input calculation](OrbitSamples.md) in which the difference does require division by the cutoff.
+
+## A single integer and two consecutive depths
+
+There is also a formula using the single input $5$ in both sums. With $J_n$ as above,
+$$
+ \boxed{\displaystyle a=\lim_{n\to\infty}\frac{2J_{n-1}(5)-J_n(5)}{2\log5}.}       \tag{6}
+$$
+In particular the numerator is a real algebraic integer. The same formula holds for any fixed complex input $t$ of modulus greater than four, with denominator $2\log|t|$.
+
+To check this, put $G=\log|\Phi|$ on the exterior and zero on $M$. In local $L^1(dm)$ we have
+$$
+      \log|Q_n-t|-2^n G\ \longrightarrow\ (\log|t|)\mathbf1_M .
+$$
+The assertion on $M$ follows by the synchronized return and $|Q_n|\le4$. Off $M$, write $v=\Phi^{2^n}$. By (4) one has $|Q_n-v|\le6+\sqrt{|v|}$. For $|v|$ greater than a sufficiently large constant depending on $t$, the difference of the logarithms is bounded and tends pointwise to zero. The remaining exterior layer has shrinking area, and $2^nG$ and $|Q_n|$ are bounded on it. To handle the negative logarithm near $Q_n=t$, apply the submean estimate in the [short proof](#every-fixed-target-outside-the-disk-of-radius-four) with the integrable weight $|\log|u-t||$ on the small disk about $t$.
+
+Integrate over a fixed disk $|c|<D$ containing all roots at all depths. Each root $b$ contributes
+$$
+ \int_{|c|<D}\log|c-b|\,dm(c)=D^2\log D-D^2/2+|b|^2/2
+$$
+by angular averaging. Take twice the integral for $n-1$ minus the one for $n$. Both the Green function term and the constant per root cancel exactly because the degrees double. The limit is $a\log|t|$, proving (6).
+
+The operation of complex conjugation is still essential. Replacing $|b|^2$ by $b^2$ produces the same holomorphic second moment at every sufficiently large depth after dividing by the degree. Indeed the leading three coefficients agree with those of $P_n$, and squaring doubles the sum of squared roots while the low-degree perturbation leaves it unchanged. The resulting difference is zero.

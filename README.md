@@ -4,6 +4,10 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+**[A matrix test for membership and area](LogSingular.md).** An explicit sparse operator has adjoint point spectrum exactly $M$. On finite rectangular sections, the change in a sum of squared logarithms of singular values converges after normalization to $\mathbf1_M$ everywhere. The proof controls the integral through the boundary and shows which part of the determinant would still have to be evaluated. This is an informal calculation.
+
+**[One input, no derivatives](FixedTargetMoments.md#a-single-integer-and-two-consecutive-depths).** Let $J_n(5)$ be the sum of squared root distances for $P_n-P_{n-r_n}=5$, with $r_n$ the largest factorial at most $n/2$. Then $(2J_{n-1}(5)-J_n(5))/(2\log 5)$ tends to $|M|/\pi$. This uses the joint exceptional-null theorem and still requires a finite evaluation.
+
 **[A sum over the saddles of a real polynomial](SaddleTrace.md).** The area divided by $\pi$ is a limit of polynomial values at saddle points. Equivalently one can select just the period-two pairs exchanged by conjugation. The sum over all period-two points tends to zero. The argument is informal and uses no exceptional-area assumption.
 
 **[A single polynomial target for all area moments](FixedTargetMoments.md).** The equation $P_n(c)-P_{n-r_n}(c)=64$ gives an informal residue formula for $|M|/\pi$. The Cauchy transform of area has a natural boundary, which rules out one analytic formula for the entire family of moments in the stated functions. This leaves the constant coefficient open. A [related calculation](OrbitSamples.md) counts exactly $2^j$ roots in each exterior ring.
