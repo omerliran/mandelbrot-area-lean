@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ByEndsBasic
+import MandelbrotArea.ByEndsDeck
+import MandelbrotArea.ByEndsHeight
+import MandelbrotArea.ByEndsMain
+import MandelbrotArea.ByEndsProjection
+import MandelbrotArea.ByEndsTransfer
+import MandelbrotArea.ByEndsUnique
 import MandelbrotArea.LowTipsBasic
 import MandelbrotArea.LowTipsChange
 import MandelbrotArea.LowTipsLine
@@ -3624,6 +3631,25 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.AtSides
+#check Periods.Renorm.Coverage.Surface.ByEnds
+#check Periods.Renorm.Coverage.Surface.AtSides.byEnds
+#check Periods.Renorm.Coverage.Surface.AtSides.horizontal
+#check Periods.Renorm.Coverage.Surface.ByEnds.horizontal
+#check Periods.Renorm.Coverage.Surface.AtSides.move
+#check Periods.Renorm.Coverage.Surface.ByEnds.move
+#check Periods.Renorm.Coverage.Surface.Passage.related.ends
+#check Periods.Renorm.Coverage.Surface.AtSides.mono
+#check Periods.Renorm.Coverage.Surface.AtSides.same
+#check Periods.Renorm.Coverage.Surface.ByEnds.same
+#check Periods.Renorm.Coverage.Surface.ThinEnds.by_ends
+#check Periods.Renorm.Coverage.Surface.ThinEnds.base_class
+#check Periods.Renorm.Coverage.Surface.Layout.cap_projection
+#check Periods.Renorm.Coverage.Surface.Layout.at_sides
+#check Periods.Renorm.Coverage.Surface.ThinEnds.at_sides
+#check Periods.Renorm.Coverage.Surface.AtSides.unique
+#check Periods.Renorm.Coverage.Surface.ByEnds.unique
+#check Periods.Renorm.Coverage.Surface.ByEnds.at_height
 #check Periods.Renorm.Coverage.Surface.LowTips
 #check Periods.Renorm.Coverage.Surface.CapProjection
 #check Periods.Renorm.Coverage.Surface.CapWitness
@@ -14955,6 +14981,25 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.AtSides
+#print axioms Periods.Renorm.Coverage.Surface.ByEnds
+#print axioms Periods.Renorm.Coverage.Surface.AtSides.byEnds
+#print axioms Periods.Renorm.Coverage.Surface.AtSides.horizontal
+#print axioms Periods.Renorm.Coverage.Surface.ByEnds.horizontal
+#print axioms Periods.Renorm.Coverage.Surface.AtSides.move
+#print axioms Periods.Renorm.Coverage.Surface.ByEnds.move
+#print axioms Periods.Renorm.Coverage.Surface.Passage.related.ends
+#print axioms Periods.Renorm.Coverage.Surface.AtSides.mono
+#print axioms Periods.Renorm.Coverage.Surface.AtSides.same
+#print axioms Periods.Renorm.Coverage.Surface.ByEnds.same
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.by_ends
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.base_class
+#print axioms Periods.Renorm.Coverage.Surface.Layout.cap_projection
+#print axioms Periods.Renorm.Coverage.Surface.Layout.at_sides
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.at_sides
+#print axioms Periods.Renorm.Coverage.Surface.AtSides.unique
+#print axioms Periods.Renorm.Coverage.Surface.ByEnds.unique
+#print axioms Periods.Renorm.Coverage.Surface.ByEnds.at_height
 #print axioms Periods.Renorm.Coverage.Surface.LowTips
 #print axioms Periods.Renorm.Coverage.Surface.CapProjection
 #print axioms Periods.Renorm.Coverage.Surface.CapWitness

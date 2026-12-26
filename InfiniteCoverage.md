@@ -928,3 +928,11 @@ Fix a continuous map $G$ of the open unit disk into the physical plane avoiding 
 For $0<r\le1$ there is [exactly one marked homotopy class](MandelbrotArea/LowTipsMain.lean) with such a witness. Straighten $v$ to the chord of its tips. Join corresponding tips inside each band, using the strip coordinates, and [slide the chord](MandelbrotArea/LowTipsSlide.lean) between them. The motion of the middle can be projected and capped by the preceding theorem. Neither convexity of the low bands in the disk nor a boundary extension of $G$ is required. The statement includes $X=Y$.
 
 [Changing the lift](MandelbrotArea/LowTipsChange.lean) by a disk map preserves the witness when the two tips and the neighborhoods map appropriately and the physical projection agrees. The physical projection matters when there are several inverse sheets.
+
+## Long path classes come from the initial finite list
+
+For a physical layout of disjoint closed disks choose the indicated projection of its universal cover. The predicate [ByEnds](MandelbrotArea/ByEndsBasic.lean) allows any cutoff $0<r<1/2$ at the two lifted ends. The class is [independent of this choice](MandelbrotArea/ByEndsUnique.lean). Enlarge two cutoffs to their maximum and use uniqueness there. To reduce a cutoff, choose a fresh representative at the smaller height.
+
+For nested layouts with the same marks and thin ends, [ThinEnds.by_ends](MandelbrotArea/ByEndsMain.lean) proves that a matched ordered pair specifies exactly the same set of marked paths in both layouts. Transfer a witness at height $1/4$ to the later layout at height $1/4+\varepsilon$ using the same physical path and the inclusion lift. Apply uniqueness in the later layout for the reverse implication.
+
+Consequently, for $\varepsilon\le1/100$, **every later passage of span at least six specifies the same marked path class as an oriented member of the initial finite list**. This combines the one-point geometric test with invariance under a [common deck transformation](MandelbrotArea/ByEndsDeck.lean). Distinctness of the classes of inequivalent pairs, and the tests on actual paths that reach the boundary circles, require further arguments.

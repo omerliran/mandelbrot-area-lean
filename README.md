@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Long path classes come from the initial finite list](InfiniteCoverage.md#long-path-classes-come-from-the-initial-finite-list). With height errors at most 1/100, every later passage of span at least six represents the marked class of an initial oriented lane.
+
 [The class determined by two lifted ends](InfiniteCoverage.md#the-class-determined-by-two-lifted-ends). With a fixed physical projection, two low bands specify a unique marked path class.
 
 [Moving the middle between the two caps](InfiniteCoverage.md#moving-the-middle-between-the-two-caps). A continuous motion of the unmarked middle determines a homotopy of the full path, even as its tips move in their end disks.
