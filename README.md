@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Counting lifted visits in a physical word](InfiniteCoverage.md#counting-lifted-visits-in-a-physical-word). A one-gap return property suffices for the word-length bound.
+
 [A change of lifted component gives a physical gap](InfiniteCoverage.md#a-change-of-lifted-component-gives-a-physical-gap). Compactness on each side isolates a genuine change, even among infinitely many contacts.
 
 [What an overlap forces between starting components](InfiniteCoverage.md#what-an-overlap-forces-between-starting-components). A shared middle point and disjoint flanks force equality of starts or a prior visit.

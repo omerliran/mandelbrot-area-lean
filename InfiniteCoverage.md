@@ -1605,3 +1605,11 @@ Consequently if each closed prefix visits at most $b$ components, the union of a
 [If a closed leaf segment starts on one lifted component and later meets another, it contains an open physical gap whose ends are on different components](MandelbrotArea/VisitChangeMain.lean). [Contact times with the first component are compact](MandelbrotArea/VisitChangeClosed.lean). [Local separation](MandelbrotArea/VisitChangeNear.lean) makes [the set of all other contact times compact too](MandelbrotArea/VisitChangeOther.lean), without requiring finitely many lifted components.
 
 [Take the first of the other contacts, then the last contact with the starting component before it](MandelbrotArea/VisitChangeGap.lean). No contact of either kind lies between. [The preimage identity turns this into a gap for the physical disks](MandelbrotArea/VisitChangeHit.lean).
+
+## Counting lifted visits in a physical word
+
+[A signed record bounds the number of lifted components on its closed prefix by the word length plus one](MandelbrotArea/VisitWordMain.lean), assuming [each peripheral gap ends on the lifted component where it began](MandelbrotArea/VisitWordBasic.lean). The lower bound is the number of distinct visited physical marks.
+
+For the upper bound, [a part of the word containing no significant gap stays on one component at all its contact times](MandelbrotArea/VisitWordQuiet.lean). Otherwise the change lemma gives a gap contradicting the peripheral return assumption. [A significant gap contributes no open-time contacts](MandelbrotArea/VisitWordSplit.lean). [Induction counts one component per intervening part](MandelbrotArea/VisitWordCount.lean), including the final one. [The actual word and the recorded word have the same length](MandelbrotArea/VisitWordRealize.lean). [The first hit of each visited component is attained](MandelbrotArea/VisitWordFirst.lean).
+
+The peripheral return assumption requires comparing an ordinary lift of the gap with the lift in the common punctured cover.

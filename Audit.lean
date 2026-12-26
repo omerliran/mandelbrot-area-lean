@@ -123,7 +123,7 @@ import MandelbrotArea.TransportCoverage
 import MandelbrotArea.TreeFilterCount
 import MandelbrotArea.TwinCoverage
 import MandelbrotArea.TwoSlopes
-import MandelbrotArea.VisitChangeMain
+import MandelbrotArea.VisitWordMain
 import MandelbrotArea.WeakPullbackMain
 
 open Lean Elab Command
@@ -147,5 +147,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 9856 do throwError "Expected 9856 project modules, checked {found}"
+  unless found == 9863 do throwError "Expected 9863 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"
