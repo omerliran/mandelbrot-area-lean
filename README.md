@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[What an overlap forces between starting components](InfiniteCoverage.md#what-an-overlap-forces-between-starting-components). A shared middle point and disjoint flanks force equality of starts or a prior visit.
+
 [Matching first stops and distinct discoveries](InfiniteCoverage.md#matching-first-stops-and-distinct-discoveries). Distinct physical marks require distinct lifted components on one recovered lane.
 
 [Two flanks bound the entire set of visits](InfiniteCoverage.md#two-flanks-bound-the-entire-set-of-visits). With a common first-arrival component, a bound of b on the visits per prefix gives 2b for the union over the whole group.

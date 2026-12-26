@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TracePairBasic
+import MandelbrotArea.TracePairFlanks
+import MandelbrotArea.TracePairLists
+import MandelbrotArea.TracePairMain
+import MandelbrotArea.TracePairOpposite
+import MandelbrotArea.TracePairPrefix
+import MandelbrotArea.TracePairRails
 import MandelbrotArea.VisitMatchActual
 import MandelbrotArea.VisitMatchBasic
 import MandelbrotArea.VisitMatchContact
@@ -4209,6 +4216,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.TraceWitness
+#check Periods.Renorm.Coverage.Surface.TraceWitness.other
+#check Periods.Renorm.Coverage.Surface.Flanks.repel
+#check Periods.Renorm.Coverage.Surface.Encloses.account
+#check Periods.Renorm.Coverage.Surface.FirstOn.misses_start
+#check Periods.Renorm.Coverage.Surface.LiftedLane.witness
+#check Periods.Renorm.Coverage.Surface.PuncturedLayout.alternative
+#check Periods.Renorm.Coverage.Surface.TraceWitness.crossing
+#check Periods.Renorm.Coverage.Surface.LiftedLane.prefix
+#check Periods.Renorm.Coverage.Surface.Passage.short_subset
+#check Periods.Renorm.Coverage.Surface.Passage.rails_full
 #check Periods.Renorm.Coverage.Surface.SignedLayout.disk_match
 #check Periods.Renorm.Coverage.Surface.usesRecord.good
 #check Periods.Renorm.Coverage.Surface.DiskMatch
@@ -16865,6 +16883,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.TraceWitness
+#print axioms Periods.Renorm.Coverage.Surface.TraceWitness.other
+#print axioms Periods.Renorm.Coverage.Surface.Flanks.repel
+#print axioms Periods.Renorm.Coverage.Surface.Encloses.account
+#print axioms Periods.Renorm.Coverage.Surface.FirstOn.misses_start
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.witness
+#print axioms Periods.Renorm.Coverage.Surface.PuncturedLayout.alternative
+#print axioms Periods.Renorm.Coverage.Surface.TraceWitness.crossing
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.prefix
+#print axioms Periods.Renorm.Coverage.Surface.Passage.short_subset
+#print axioms Periods.Renorm.Coverage.Surface.Passage.rails_full
 #print axioms Periods.Renorm.Coverage.Surface.SignedLayout.disk_match
 #print axioms Periods.Renorm.Coverage.Surface.usesRecord.good
 #print axioms Periods.Renorm.Coverage.Surface.DiskMatch
