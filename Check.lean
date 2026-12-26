@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimExistAnalytic
+import MandelbrotArea.RimExistBasic
+import MandelbrotArea.RimExistMain
+import MandelbrotArea.RimExistPath
+import MandelbrotArea.RimExistSheet
+import MandelbrotArea.RimExistStage
+import MandelbrotArea.RimExistTogether
 import MandelbrotArea.RimWitnessBasic
 import MandelbrotArea.RimWitnessMain
 import MandelbrotArea.RimLiftAlign
@@ -3713,6 +3720,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.PhysicalSheet.regular
+#check Periods.Renorm.Coverage.Surface.PhysicalSheet.change
+#check Periods.Renorm.Coverage.Surface.Layout.over_time
+#check Periods.Renorm.Coverage.Surface.rim_lift_exists
+#check Periods.Renorm.Coverage.Surface.AtStage.marks_eq
+#check Periods.Renorm.Coverage.Surface.AtStage.rim_lift
+#check Periods.Renorm.Coverage.Surface.marked_stage
+#check Periods.Renorm.Coverage.Surface.Layout.open_lift
+#check Periods.Renorm.Coverage.Surface.sheet_exists
+#check Periods.Renorm.Coverage.Surface.AtStage.exterior
+#check Periods.Renorm.Coverage.Surface.PhysicalSheet.along
 #check Periods.Renorm.Coverage.Surface.middle_clock
 #check Periods.Renorm.Coverage.Surface.middle_clock_inner
 #check Periods.Renorm.Coverage.Surface.middle_clock_cut
@@ -15263,6 +15281,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet.regular
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet.change
+#print axioms Periods.Renorm.Coverage.Surface.Layout.over_time
+#print axioms Periods.Renorm.Coverage.Surface.rim_lift_exists
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.marks_eq
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.rim_lift
+#print axioms Periods.Renorm.Coverage.Surface.marked_stage
+#print axioms Periods.Renorm.Coverage.Surface.Layout.open_lift
+#print axioms Periods.Renorm.Coverage.Surface.sheet_exists
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.exterior
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet.along
 #print axioms Periods.Renorm.Coverage.Surface.middle_clock
 #print axioms Periods.Renorm.Coverage.Surface.middle_clock_inner
 #print axioms Periods.Renorm.Coverage.Surface.middle_clock_cut

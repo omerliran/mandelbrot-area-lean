@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Constructing the lift for an actual block](InfiniteCoverage.md#constructing-the-lift-for-an-actual-block). The open segment has a single regular holomorphic sheet compatible with both the polynomial and the pushed iterate.
+
 [Cutting a capped segment on its open part](InfiniteCoverage.md#cutting-a-capped-segment-on-its-open-part). The physical lift supplies witnesses for the original marked path at every positive height.
 
 [Actual paths approaching the rims](InfiniteCoverage.md#actual-paths-approaching-the-rims). A lift on the open segment determines both ends. For distinct ends its strip height approaches zero and one and its final tail lies over the base interval.
