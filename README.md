@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Two-sided width and height control](InfiniteCoverage.md#two-sided-width-and-height-control). The strip lift carries one turn to one turn. Both the period and the height of every point now have two-sided estimates.
+
 [A full horizontal band in the lift](InfiniteCoverage.md#a-full-horizontal-band-in-the-lift). The matched strip map reaches every point between the two specified heights, including both boundary lines.
 
 [The exact image of a lifted inclusion](InfiniteCoverage.md#the-exact-image-of-a-lifted-inclusion). For nested systems with the same marks, the inclusion lifts injectively onto all sheets above the original exterior.

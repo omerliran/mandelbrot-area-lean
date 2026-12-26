@@ -854,3 +854,17 @@ $$
 It follows that no point of the specified band projects to an original hole. The exact image result then gives every representative in that band, by [conjugating the lift with the strip coordinates](MandelbrotArea/NestedBandImage.lean).
 
 The integer translation factor still needs to be determined before this gives a two-sided comparison of the physical widths.
+
+## Two-sided width and height control
+
+The translation factor in the preceding construction is **one**. With original horizontal period $p$ and later period $q$, [ThinEnds.window](MandelbrotArea/StripBarrierMain.lean) gives a matched analytic injection $f$ with $f(z+p)=f(z)+q$. Write $a=\alpha_i$, $b=1-\varepsilon$. The [pointwise bounds](MandelbrotArea/StripBarrierBounds.lean) and [width comparison](MandelbrotArea/StripBarrierMain.lean) are
+$$
+ b\Im z\le \Im f(z)<a+\Im z,\qquad
+ (1-2\varepsilon)p\le(b-a)p\le q\le p.
+$$
+
+To determine the integer, first write $f(z+p)=f(z)+nq$. Injectivity gives $n\ne0$. The inverse of one [compact segment at height $b$](MandelbrotArea/StripBarrierLine.lean) stays below some height strictly less than one. [Integer translation](MandelbrotArea/StripBarrierCap.lean) extends this bound to the whole line, regardless of sign. On a connected upper tail, the image is therefore entirely above or entirely below that line.
+
+A [strict upper bound](MandelbrotArea/StripBarrierStrict.lean) for the imaginary part of an analytic function with real increment holds throughout the strip if it holds on both horizontal tails. A counterexample gives a global maximum on the remaining compact rectangle by periodicity. Apply maximum modulus to the exponential of the function times $-i$. Thus the image near the top [must be above height $b$](MandelbrotArea/StripBarrierHigh.lean), since $b$ is attained and the lower tail is below $a$. The horizontal mean then gives $n>0$. The same argument applied to $f(z)-z$ and $bz-f(z)$ gives the pointwise inequalities.
+
+Finally take two target points at height $1/4$ separated by $q$. Both have inverse points, and both inverse heights are below $1/2$. They project to the same physical point. Their difference is $mp$ for an integer $m$, so [one target turn](MandelbrotArea/StripBarrierTurn.lean) gives $mn=1$. This proves $n=1$. The width bounds follow by integration on the strip and on the part covered by the inverse.

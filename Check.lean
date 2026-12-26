@@ -12,6 +12,18 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StripBarrierBasic
+import MandelbrotArea.StripBarrierBounds
+import MandelbrotArea.StripBarrierCap
+import MandelbrotArea.StripBarrierCut
+import MandelbrotArea.StripBarrierHigh
+import MandelbrotArea.StripBarrierInt
+import MandelbrotArea.StripBarrierLine
+import MandelbrotArea.StripBarrierMain
+import MandelbrotArea.StripBarrierMax
+import MandelbrotArea.StripBarrierSign
+import MandelbrotArea.StripBarrierStrict
+import MandelbrotArea.StripBarrierTurn
 import MandelbrotArea.NestedBandBasic
 import MandelbrotArea.NestedBandHeight
 import MandelbrotArea.NestedBandImage
@@ -3563,6 +3575,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.StripWindow
+#check Periods.Renorm.Coverage.Surface.StripWindow.upper
+#check Periods.Renorm.Coverage.Surface.StripWindow.lower
+#check Periods.Renorm.Coverage.Surface.StripWindow.cap
+#check Periods.Renorm.Coverage.Surface.StripShift.max_middle
+#check Periods.Renorm.Coverage.Surface.StripWindow.high
+#check Periods.Renorm.Coverage.Surface.StripWindow.positive
+#check Periods.Renorm.Coverage.Surface.StripShift.int_step
+#check Periods.Renorm.Coverage.Surface.StripWindow.nonzero
+#check Periods.Renorm.Coverage.Surface.StripWindow.segment
+#check Periods.Renorm.Coverage.Surface.ThinEnds.window
+#check Periods.Renorm.Coverage.Surface.ThinEnds.width
+#check Periods.Renorm.Coverage.Surface.ThinEnds.width_uniform
+#check Periods.Renorm.Coverage.Surface.band_max_im
+#check Periods.Renorm.Coverage.Surface.StripWindow.sign
+#check Periods.Renorm.Coverage.Surface.StripShift.barrier
+#check Periods.Renorm.Coverage.Surface.LowMatch.one_turn
 #check Periods.Renorm.Coverage.Surface.ThinEnds
 #check Periods.Renorm.Coverage.Surface.LowMatch
 #check Periods.Renorm.Coverage.Surface.Side.height_sum
@@ -14755,6 +14784,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.StripWindow
+#print axioms Periods.Renorm.Coverage.Surface.StripWindow.upper
+#print axioms Periods.Renorm.Coverage.Surface.StripWindow.lower
+#print axioms Periods.Renorm.Coverage.Surface.StripWindow.cap
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.max_middle
+#print axioms Periods.Renorm.Coverage.Surface.StripWindow.high
+#print axioms Periods.Renorm.Coverage.Surface.StripWindow.positive
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.int_step
+#print axioms Periods.Renorm.Coverage.Surface.StripWindow.nonzero
+#print axioms Periods.Renorm.Coverage.Surface.StripWindow.segment
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.window
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.width
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.width_uniform
+#print axioms Periods.Renorm.Coverage.Surface.band_max_im
+#print axioms Periods.Renorm.Coverage.Surface.StripWindow.sign
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.barrier
+#print axioms Periods.Renorm.Coverage.Surface.LowMatch.one_turn
 #print axioms Periods.Renorm.Coverage.Surface.ThinEnds
 #print axioms Periods.Renorm.Coverage.Surface.LowMatch
 #print axioms Periods.Renorm.Coverage.Surface.Side.height_sum
