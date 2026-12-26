@@ -2,7 +2,9 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
-[A finite parameter test](InfiniteCoverage.md#a-finite-parameter-test). Lean derives a center estimate from finitely many nested parameter windows, with one depth bound valid across all periods. The proof counts roots with multiplicities and identifies the exact center. Constructing these windows and proving uniform separation on their frontiers remain open here.
+[Constructing the parameter windows](InfiniteCoverage.md#constructing-the-parameter-windows). Lean proves openness and compactness at the boundary for normalized return disks. A uniform bound on the number of further returns before exit implies the required boundary separation. The disk estimates and comparison of path classes still need geometric proofs.
+
+[A finite parameter test](InfiniteCoverage.md#a-finite-parameter-test). Lean derives a center estimate from finitely many nested parameter windows, with one depth bound valid across all periods. The proof counts roots with multiplicities and identifies the exact center.
 
 [Uniform marked regularity](CriticalValues.md). Lean proves that one open annulus just outside the unit circle contains no critical value of the multiplier of any exact cycle in the quadratic family. [The proof](MandelbrotArea/StationaryRegularity.lean) covers every period and every complex parameter. At multipliers tending to 1 it uses a displacement estimate from a single regular point, an entire product with a quadratic differential and a primitive evaluated at the marks.
 

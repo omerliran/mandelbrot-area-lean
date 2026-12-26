@@ -114,3 +114,31 @@ For any starting depth, use enough successive doublings to force a [collision](M
 Take a conformal chart of the component of $|B|<2L$ containing $D_k$, centered at this $a$. For the first list, divide the product of disk Blaschke factors at the interior roots by $h_n-h_i$. The maximum principle bounds the quotient by $1/\delta$. Thus each collision forces [one small factor](MandelbrotArea/WindowTransferTest.lean). The count bounds both the number and radii of the resulting disks uniformly in $p$. Connectedness and a [finite chain argument](MandelbrotArea/WindowTransferChain.lean) put all of $D_M$ within chart radius $t<1$ independent of $p$. Since $\rho'(a)=2B'(a)$, [Cauchy and Koebe](MandelbrotArea/WindowTransferDisk.lean) give the desired estimate with $C=4L/(1-t)^2$.
 
 The outstanding step for the primitive branch is to produce these windows, including the uniform frontier inequality and path compatibilities, from the disjoint filled sets of the actual returns. The eventual satellite branch and the finite evaluation of the area series are separate questions.
+
+## Constructing the parameter windows
+
+There is now a [canonical choice of window](MandelbrotArea/ReturnFramePatch.lean) for any specified disk bounds, return period and depth. The construction gives openness, nesting and boundary compactness. It does not yet give uniform bounds at the parameter of interest.
+
+Use the notation above and put $R_x(Z)=A f_x^p(Z/A)$, where $A\ne0$. The [disk conditions](MandelbrotArea/ReturnFrameBasic.lean) use injective holomorphic charts $\psi,\phi$ on the unit disk with
+$$
+\psi(0)=0,\qquad R_x(\psi(w))=\phi(w^2).
+$$
+Write $E,V$ for the images of $\psi,\phi$ respectively. In the physical plane the first $p-1$ positive iterates of $E/A$ must be pairwise disjoint and miss $V/A$. Fix positive $L,T,\sigma$ and $0<r<1$. The strict conditions are $|x|<4$, $|\psi'(0)|,|\phi'(0)|>\sigma$, both $|Z|<L$ and $|Z|<T|A|$ on $\overline V$, $\overline E\subset\phi(D_{r^2})$, and $h_j\in E$ for $0\le j\le n$. Here $D_a$ denotes the open disk of radius $a$ about zero in chart coordinates. These tests [supply a proper quadratic-like return](MandelbrotArea/ReturnFrameDisk.lean) with the required itinerary.
+
+### Why the conditions are open
+
+The parameter window is the connected component of the strict set through $c$. To prove [openness](MandelbrotArea/ReturnFrameOpen.lean), choose $t<1$ close to one with all margins still strict after two successive reductions by factors $t$ in the source and $t^2$ in the target. In the first reduction [move the target chart](MandelbrotArea/ReturnFrameLift.lean) by
+$$
+w\longmapsto \phi(t^2 w)+B(y)-B(x).
+$$
+The closed reduced target misses all earlier critical values in physical coordinates at $x$, so this persists at nearby $y$. Lift it through the polynomial return with initial point zero. These lifts are bounded. Under any converging ultrafilter, [a limiting lift](MandelbrotArea/ReturnFrameMoving.lean) agrees with $\psi(tw)$ up to sign by [local inversion and analytic continuation](MandelbrotArea/ReturnFrameUnique.lean). Either sign gives the same subdisk images. The second reduction places the closures inside the domains of convergence. Compact images remain disjoint and [the interior inclusions persist](MandelbrotArea/ReturnFrameNest.lean).
+
+### What survives at the frontier
+
+At fixed $p,n$ each point of the [closure](MandelbrotArea/ReturnFrameClosed.lean) has weak charts. Derivatives stay bounded away from zero. The physical bound rules out $A=0$, and [disjointness of open images persists](MandelbrotArea/ReturnFrameStable.lean) because any common interior value would be covered by both nearby images. The last mark may have left $E$, but it belongs to $\phi(\overline D_{r^2})$. Every earlier mark belongs to $\psi(\overline D_r)$ by the squaring equation.
+
+Here is the [finite replacement test](MandelbrotArea/ReturnFramePatch.lean). At a frontier parameter, if a weak witness keeps $h_0,\dots,h_{n+J}$ in its open source, show that there is a strict witness at depth $n$. Such a witness would place the parameter back inside the component, which forces an exit among $h_n,\dots,h_{n+J}$.
+
+Lean proves [uniform separation from this exit](MandelbrotArea/ReturnFrameShadow.lean). There is a common radius $\rho>0$ about every earlier mark inside $E$ and a common bound $C$ on expansion relative to that mark on the disk. If $|h_n-h_i|<\rho/(C+1)^J$ for some $i<n$, the next $J$ steps shadow earlier marks. Whenever the reference orbit reaches $h_n$, restart it at $h_i$. The error grows by at most a factor $C+1$ in the inductive bound. This contradicts exit, including when $i=n-1$.
+
+Thus [coverage follows](MandelbrotArea/ReturnFrameAmple.lean) from a strict witness at $c$ of the final finite depth at arbitrarily high periods, the replacement test with common $J$, and the path comparisons of the preceding section. Establishing these remaining conditions from primitive returns is open in this development.
