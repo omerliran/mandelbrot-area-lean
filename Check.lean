@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SewContactBasic
+import MandelbrotArea.SewContactClear
+import MandelbrotArea.SewContactJump
+import MandelbrotArea.SewContactMain
+import MandelbrotArea.SewContactNear
+import MandelbrotArea.SewContactPropagate
+import MandelbrotArea.SewContactSet
 import MandelbrotArea.SewPieceBasic
 import MandelbrotArea.SewPieceGap
 import MandelbrotArea.SewPieceLocal
@@ -3901,6 +3908,19 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.CutPiece.prefix
+#check Periods.Renorm.Coverage.Surface.CutPiece.between
+#check Periods.Renorm.Coverage.Surface.DiskCollar.op
+#check Periods.Renorm.Coverage.Surface.connectorHits
+#check Periods.Renorm.Coverage.Surface.DiskCollar.contract_inside
+#check Periods.Renorm.Coverage.Surface.Connector.clear
+#check Periods.Renorm.Coverage.Surface.Connector.cut
+#check Periods.Renorm.Coverage.Surface.Connector.contract_gap
+#check Periods.Renorm.Coverage.Surface.Connector.contract
+#check Periods.Renorm.Coverage.Surface.DiskFrames.contract_near
+#check Periods.Renorm.Coverage.Surface.propagate_short
+#check Periods.Renorm.Coverage.Surface.Connector.hits
+#check Periods.Renorm.Coverage.Surface.Connector.gap
 #check Periods.Renorm.Coverage.Surface.CutPiece
 #check Periods.Renorm.Coverage.Surface.DiskFrames.filledCap
 #check Periods.Renorm.Coverage.Surface.CutPiece.arc
@@ -15886,6 +15906,19 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.prefix
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.between
+#print axioms Periods.Renorm.Coverage.Surface.DiskCollar.op
+#print axioms Periods.Renorm.Coverage.Surface.connectorHits
+#print axioms Periods.Renorm.Coverage.Surface.DiskCollar.contract_inside
+#print axioms Periods.Renorm.Coverage.Surface.Connector.clear
+#print axioms Periods.Renorm.Coverage.Surface.Connector.cut
+#print axioms Periods.Renorm.Coverage.Surface.Connector.contract_gap
+#print axioms Periods.Renorm.Coverage.Surface.Connector.contract
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.contract_near
+#print axioms Periods.Renorm.Coverage.Surface.propagate_short
+#print axioms Periods.Renorm.Coverage.Surface.Connector.hits
+#print axioms Periods.Renorm.Coverage.Surface.Connector.gap
 #print axioms Periods.Renorm.Coverage.Surface.CutPiece
 #print axioms Periods.Renorm.Coverage.Surface.DiskFrames.filledCap
 #print axioms Periods.Renorm.Coverage.Surface.CutPiece.arc

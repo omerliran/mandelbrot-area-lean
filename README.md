@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Contracting all intervening excursions](InfiniteCoverage.md#contracting-all-intervening-excursions). Compactness handles arbitrarily many contacts between significant gaps after their common mark is removed.
+
 [Comparing subintervals through forgotten centers](InfiniteCoverage.md#comparing-subintervals-through-forgotten-centers). Peripheral extensions at removed marks preserve the marked class of the capped prefix.
 
 [Splitting a capped path at a filled disk](InfiniteCoverage.md#splitting-a-capped-path-at-a-filled-disk). Retracing the cap through a forgotten mark preserves the path class, even with coincident contact times.

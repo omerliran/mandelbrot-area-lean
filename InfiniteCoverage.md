@@ -1264,3 +1264,11 @@ When the center of an intermediate disk is removed from the mark set, the entire
 [A closed piece](MandelbrotArea/SewPieceBasic.lean) may run between contacts at marks that have been removed. Its entire middle, including both tips, must miss the retained marks. If a tip is a forgotten center, its cap can be constant at that center. [An actual gap gives the same path](MandelbrotArea/SewPieceGap.lean) in this description.
 
 [Cutting at a forgotten center](MandelbrotArea/SewPieceSplit.lean) splits the path up to homotopy. In a chart disjoint from the retained marks [a loop contracts to its base](MandelbrotArea/SewPieceLoop.lean). [A peripheral extension at a forgotten center leaves the prefix class unchanged](MandelbrotArea/SewPieceMain.lean) even if the original loop leaves the chart, because a small representative suffices.
+
+## Contracting all intervening excursions
+
+A connector between significant gaps can contain infinitely many contacts and peripheral excursions. Once its contact mark is removed, [the entire segment avoids every retained disk](MandelbrotArea/SewContactClear.lean).
+
+At each contact time, take the path along the connector up to that time with its two fixed caps. [For nearby times the intervening piece contracts in the chart](MandelbrotArea/SewContactNear.lean), so the statement that this prefix contracts is locally constant. [Consecutive contact times](MandelbrotArea/SewContactSet.lean) bound a genuine gap, where [peripherality gives the same contraction](MandelbrotArea/SewContactJump.lean).
+
+[Propagation on the compact set of contact times](MandelbrotArea/SewContactPropagate.lean) now carries the assertion from the initial constant middle to the entire connector. [The proof](MandelbrotArea/SewContactMain.lean) handles accumulation points and contacts at the removed center without constructing an infinite concatenation.
