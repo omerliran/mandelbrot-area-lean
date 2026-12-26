@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SpokeBasic
+import MandelbrotArea.SpokeBranch
+import MandelbrotArea.SpokeCenter
+import MandelbrotArea.SpokeDistinct
+import MandelbrotArea.SpokeFamily
+import MandelbrotArea.SpokeFinite
+import MandelbrotArea.SpokeMain
+import MandelbrotArea.SpokeRoof
 import MandelbrotArea.RailAvoidBasic
 import MandelbrotArea.RailAvoidBottom
 import MandelbrotArea.RailAvoidCount
@@ -4082,6 +4090,38 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.spoke
+#check Periods.Renorm.Coverage.Surface.ClosedChart.spoke_range
+#check Periods.Renorm.Coverage.Surface.spoke_center
+#check Periods.Renorm.Coverage.Surface.ClosedChart.spoke_tip
+#check Periods.Renorm.Coverage.Surface.ClosedChart.spoke_sub
+#check Periods.Renorm.Coverage.Surface.ClosedChart.spoke_compact
+#check Periods.Renorm.Coverage.Surface.ClosedChart.spoke_path
+#check Periods.Renorm.Coverage.Surface.spoiled
+#check Periods.Renorm.Coverage.Surface.spoke_off
+#check Periods.Renorm.Coverage.Surface.prescribed_branch
+#check Periods.Renorm.Coverage.Surface.HasBranches.union
+#check Periods.Renorm.Coverage.Surface.ClosedChart.off_center
+#check Periods.Renorm.Coverage.Surface.ClosedChart.spoke_interior
+#check Periods.Renorm.Coverage.Surface.ClosedChart.spoke_inj
+#check Periods.Renorm.Coverage.Surface.ClosedChart.spoke_unique
+#check Periods.Renorm.Coverage.Surface.branch_family
+#check Periods.Renorm.Coverage.Surface.spoiled_finite
+#check Periods.Renorm.Coverage.Surface.DiskRoof.join_branches
+#check Periods.Renorm.Coverage.Surface.DiskRoof.join_path
+#check Periods.Renorm.Coverage.Surface.ClosedChart.spoke_branches
+#check Periods.Renorm.Coverage.Surface.ClosedChart.roof
+#check Periods.Renorm.Coverage.Surface.DiskRoof
+#check Periods.Renorm.Coverage.Surface.DiskRoof.good
+#check Periods.Renorm.Coverage.Surface.DiskRoof.join
+#check Periods.Renorm.Coverage.Surface.DiskRoof.sub
+#check Periods.Renorm.Coverage.Surface.DiskRoof.tip
+#check Periods.Renorm.Coverage.Surface.DiskRoof.path
+#check Periods.Renorm.Coverage.Surface.DiskRoof.compact
+#check Periods.Renorm.Coverage.Surface.DiskRoof.piece_off
+#check Periods.Renorm.Coverage.Surface.DiskRoof.join_sub
+#check Periods.Renorm.Coverage.Surface.DiskRoof.join_off
+#check Periods.Renorm.Coverage.Surface.DiskRoof.join_compact
 #check Periods.Renorm.Coverage.Surface.railTests
 #check Periods.Renorm.Coverage.Surface.railTests_sub
 #check Periods.Renorm.Coverage.Surface.railSigns
@@ -16445,6 +16485,38 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.spoke
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.spoke_range
+#print axioms Periods.Renorm.Coverage.Surface.spoke_center
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.spoke_tip
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.spoke_sub
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.spoke_compact
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.spoke_path
+#print axioms Periods.Renorm.Coverage.Surface.spoiled
+#print axioms Periods.Renorm.Coverage.Surface.spoke_off
+#print axioms Periods.Renorm.Coverage.Surface.prescribed_branch
+#print axioms Periods.Renorm.Coverage.Surface.HasBranches.union
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.off_center
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.spoke_interior
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.spoke_inj
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.spoke_unique
+#print axioms Periods.Renorm.Coverage.Surface.branch_family
+#print axioms Periods.Renorm.Coverage.Surface.spoiled_finite
+#print axioms Periods.Renorm.Coverage.Surface.DiskRoof.join_branches
+#print axioms Periods.Renorm.Coverage.Surface.DiskRoof.join_path
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.spoke_branches
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.roof
+#print axioms Periods.Renorm.Coverage.Surface.DiskRoof
+#print axioms Periods.Renorm.Coverage.Surface.DiskRoof.good
+#print axioms Periods.Renorm.Coverage.Surface.DiskRoof.join
+#print axioms Periods.Renorm.Coverage.Surface.DiskRoof.sub
+#print axioms Periods.Renorm.Coverage.Surface.DiskRoof.tip
+#print axioms Periods.Renorm.Coverage.Surface.DiskRoof.path
+#print axioms Periods.Renorm.Coverage.Surface.DiskRoof.compact
+#print axioms Periods.Renorm.Coverage.Surface.DiskRoof.piece_off
+#print axioms Periods.Renorm.Coverage.Surface.DiskRoof.join_sub
+#print axioms Periods.Renorm.Coverage.Surface.DiskRoof.join_off
+#print axioms Periods.Renorm.Coverage.Surface.DiskRoof.join_compact
 #print axioms Periods.Renorm.Coverage.Surface.railTests
 #print axioms Periods.Renorm.Coverage.Surface.railTests_sub
 #print axioms Periods.Renorm.Coverage.Surface.railSigns

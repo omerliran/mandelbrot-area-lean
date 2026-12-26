@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Terminal connectors with finitely many excluded tips](InfiniteCoverage.md#terminal-connectors-with-finitely-many-excluded-tips). A common choice of branches works for every pair of retained endpoints in a punctured closed disk.
+
 [A finite sign test for the actual punctures](InfiniteCoverage.md#a-finite-sign-test-for-the-actual-punctures). Equal signs on visited disks suffice for a plane map fixing the trace and avoiding all inverse critical values.
 
 [Square roots on a pair of stopped paths](InfiniteCoverage.md#square-roots-on-a-pair-of-stopped-paths). At every unvisited mark the two physical paths and both connectors carry one continuous square root.
