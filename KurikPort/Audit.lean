@@ -1,3 +1,5 @@
+import KB.SwarmCoverage
+import KB.InfiniteCoverage
 import KB.RateParameter
 import KB.RateAllLevels
 import KB.Physical
@@ -61,3 +63,30 @@ open MandelbrotArea.Kurik.Rate
 #print axioms Phases.exponential_radii
 
 #print axioms Phases.all_levels_loss
+
+#print axioms Phases.back_orbit
+#print axioms Phases.BackOrbit.collision
+#print axioms Phases.moving_small
+#print axioms Phases.backward_to_forward
+#print axioms Phases.chart_lipschitz
+#print axioms Phases.from_zero
+#print axioms Phases.shadow_depth
+#print axioms Phases.reference
+#print axioms Phases.no_shadow
+#print axioms Phases.record_drop
+#print axioms Phases.clusters
+#print axioms Phases.Cluster.trap
+#print axioms Phases.attracting_disks
+
+#print axioms ScienceJournal.coverage
+#print axioms ScienceJournal.infinite_returns_null
+#print axioms ample_of_phases
+#print axioms bounded_satellite_coverage
+#print axioms infinite_returns_coverage
+#print axioms infinite_returns_null
+
+example : ∀ c : ℂ, MandelbrotArea.Periods.Renorm.InfiniteReturns c →
+    MandelbrotArea.Periods.Ample c := infinite_returns_coverage
+
+example : volume {c : ℂ | MandelbrotArea.Periods.Renorm.InfiniteReturns c} = 0 :=
+  infinite_returns_null

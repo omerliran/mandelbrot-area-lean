@@ -1,6 +1,6 @@
 # From a backward critical orbit to attracting disks
 
-26 December 2026. The inputs to §1 are proved in Lean. The implication from these estimates to attracting disks is proposed for review.
+26 December 2026. [The attracting-disk conclusion](KB/AttractingDisks.lean) is verified in Lean 4.35 and 4.36. [The application to coverage and nullity](KB/InfiniteCoverage.lean) is verified in Lean 4.35.
 
 ## 1. Data
 
@@ -110,4 +110,8 @@ The connected disk $B(u_*,d_*R)$ lies in a single attracting component and in $B
 
 ## 8. Verification status
 
-[The phase transfer](KB/Physical.lean) and [the exponential estimate](KB/RateParameter.lean) hold for every remaining counterexample to coverage. The [uniform contraction](KB/RateAllLevels.lean) proves the rate without an additional hypothesis. The continuation and comparison estimates in §§2–7 are proposed arguments, including the reference pair in §5. These steps aim at pointwise coverage and nullity. A finite evaluation of the area is a separate question.
+[The phase transfer](KB/Physical.lean) and [the exponential estimate](KB/RateParameter.lean) give §1 for any uncovered parameter. In §2 the continuation radius is [capped at a finite initial radius](KB/BackOrbit.lean), so a [strict drop](KB/BackCollision.lean) gives an attained center without taking limits of the branches. For smallness on concentric disks the proof uses [Schottky on a normalized zero-free difference](KB/BackSchottky.lean). This supplies a uniform threshold without choosing a numerical Harnack exponent.
+
+In §3 [continuous lifting over the product of disks](KB/MovingPair.lean) keeps both selected marks on the same sheet. The estimate extends to [the closed parameter disk](KB/MovingClosed.lean). In §§4–5 the [shadowing estimate](KB/MovingShadow.lean), [reference pair](KB/SecantReference.lean), [complex logarithmic bound](KB/SecantLog.lean) and [comparison of secants](KB/SecantContradiction.lean) force [a radius drop](KB/SecantDrop.lean).
+
+Finally the [backward grid](KB/BackGrid.lean) and [alignment theorem](KB/BackAlign.lean) prove §6. The [two tracks](KB/TrapTracks.lean) and [join estimate](KB/TrapJoin.lean) yield a [trap](KB/TrapDisk.lean) with radius reduced by a factor of eight. [Contraction on the inner quarter](KB/AttractingDisks.lean) gives the fixed point and its multiplier estimate. The [coverage proof](KB/InfiniteCoverage.lean) uses one connected component containing the entire parameter disk. A finite area formula remains open.

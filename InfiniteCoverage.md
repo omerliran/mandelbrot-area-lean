@@ -1,6 +1,6 @@
 # From return maps to pointwise coverage
 
-**December 26, 2026.** The [primitive](#primitive-coverage-and-nullity) and [unbounded satellite](KurikPort/KB/Coverage.lean#L109) cases are proved in Lean. The remaining case consists of [bounded satellite tails on the frontier](KurikPort/KB/Residual.lean#L55). In the alternative parameter argument below, Steps 1, 4 and 5 are proved in Lean. The unbounded case now uses weak cycles in place of the disk argument in Steps 2 and 3.
+**December 26, 2026.** [The coverage inequality](KurikPort/KB/SwarmCoverage.lean#L179) and [nullity](KurikPort/KB/SwarmCoverage.lean#L186) are proved in Lean for every parameter with infinite returns. [The proof](KurikPort/README.md) combines the [primitive](#primitive-coverage-and-nullity), [unbounded satellite](KurikPort/KB/Coverage.lean#L109) and [bounded satellite](KurikPort/KB/AttractingDisks.lean) cases. The last uses [finite cancellation](KurikPort/Cancellation.md) and [a backward critical orbit](KurikPort/Backward.md). The alternative argument below describes an earlier approach through parameter copies.
 
 ## Target and notation
 
