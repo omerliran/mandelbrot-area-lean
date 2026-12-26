@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ReturnIslandsBase
+import MandelbrotArea.ReturnIslandsBasic
+import MandelbrotArea.ReturnIslandsCenter
+import MandelbrotArea.ReturnIslandsForward
+import MandelbrotArea.ReturnIslandsMain
+import MandelbrotArea.ReturnIslandsRegion
+import MandelbrotArea.ReturnIslandsTurn
 import MandelbrotArea.RoundBoundAnnulus
 import MandelbrotArea.RoundBoundBasic
 import MandelbrotArea.RoundBoundCompose
@@ -4409,6 +4416,19 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.AtStage.pool_avoids
+#check Periods.Renorm.Coverage.Surface.AtStage.last_center
+#check Periods.Renorm.Coverage.Surface.AtStage.base_piece
+#check Periods.Renorm.Coverage.Surface.AtStage.center_size
+#check Periods.Renorm.Coverage.Surface.AtStage.contains_zero
+#check Periods.Renorm.Coverage.Surface.AtStage.initial_zero
+#check Periods.Renorm.Coverage.Surface.AtStage.return_image
+#check Periods.Renorm.Coverage.Surface.ReturnPair
+#check Periods.Renorm.Coverage.Surface.AtStage.return_pair
+#check Periods.Renorm.Coverage.Surface.AtStage.intermediate_piece
+#check Periods.Renorm.Coverage.Surface.AtStage.pull_region
+#check Periods.Renorm.Coverage.Surface.AtStage.image_region
+#check Periods.Renorm.Coverage.Surface.AtStage.turn_island
 #check Periods.Renorm.Coverage.Surface.roundTurn_inside
 #check Periods.Renorm.Coverage.Surface.roundTurn
 #check Periods.Renorm.Coverage.Surface.roundTurn_reg
@@ -17398,6 +17418,19 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.pool_avoids
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.last_center
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.base_piece
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.center_size
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.contains_zero
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.initial_zero
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.return_image
+#print axioms Periods.Renorm.Coverage.Surface.ReturnPair
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.return_pair
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.intermediate_piece
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.pull_region
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.image_region
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.turn_island
 #print axioms Periods.Renorm.Coverage.Surface.roundTurn_inside
 #print axioms Periods.Renorm.Coverage.Surface.roundTurn
 #print axioms Periods.Renorm.Coverage.Surface.roundTurn_reg

@@ -1770,3 +1770,9 @@ At tolerance $\epsilon\le\delta/4$, [the matched image of any height within $r$ 
 A very large centered disk inside the initial pool would contain [a round annulus of height one and period one](MandelbrotArea/RoundBoundAnnulus.lean) outside the island. [Lift to the ordinary strip starting low](MandelbrotArea/RoundBoundLift.lean). Equal low fibers force the lift to stay below the height of the pool. [The height estimate in both orientations then forces zero increment](MandelbrotArea/RoundBoundIncrement.lean).
 
 [Compose a logarithm of the strip projection with this lift](MandelbrotArea/RoundBoundCompose.lean). [The explicit round annulus changes its logarithm by a nonzero turn](MandelbrotArea/RoundBoundLog.lean), [a contradiction](MandelbrotArea/RoundBoundTest.lean). Together with the inner ball measured in the pool's own diameter and the original diameter comparison, [this bounds the outer radius by $2e^{2\pi}/\mathrm{clearance}(L)$ times the final island diameter](MandelbrotArea/RoundBoundMain.lean).
+
+## The distinguished pullback cycle
+
+[Identify the two central pieces](MandelbrotArea/ReturnIslandsBasic.lean) at depths $k$ and $k+1$. [For a noncentral label $i$ the pullback stage $p-i$ still has exactly the initial island at that label](MandelbrotArea/ReturnIslandsTurn.lean). [The last central piece maps onto the initial one](MandelbrotArea/ReturnIslandsForward.lean) and [their diameters differ by at most the required factor](MandelbrotArea/ReturnIslandsCenter.lean).
+
+[The base pool avoids the critical values of the last $p-1$ steps](MandelbrotArea/ReturnIslandsBase.lean). [Pulling back the exterior avoids every obstacle at the corresponding stage](MandelbrotArea/ReturnIslandsRegion.lean). [Together these facts describe the return pair](MandelbrotArea/ReturnIslandsMain.lean), including the full quadratic preimage of the first noncentral island.
