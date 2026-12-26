@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LiftedArcAgree
+import MandelbrotArea.LiftedArcBasic
+import MandelbrotArea.LiftedArcConnected
+import MandelbrotArea.LiftedArcEnd
+import MandelbrotArea.LiftedArcMeet
+import MandelbrotArea.LiftedArcOpen
+import MandelbrotArea.LiftedArcPeriod
+import MandelbrotArea.LiftedArcReverse
+import MandelbrotArea.LiftedArcSeam
 import MandelbrotArea.EdgePoissonAffine
 import MandelbrotArea.EdgePoissonAnalytic
 import MandelbrotArea.EdgePoissonBasic
@@ -3237,6 +3246,45 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.axis_eq
+#check Periods.Renorm.Coverage.Surface.Bank.pass
+#check Periods.Renorm.Coverage.Surface.Bank.push
+#check Periods.Renorm.Coverage.Surface.axis
+#check Periods.Renorm.Coverage.Surface.shore
+#check Periods.Renorm.Coverage.Surface.Bank
+#check Periods.Renorm.Coverage.Surface.Bank.continuous
+#check Periods.Renorm.Coverage.Surface.Bank.bound
+#check Periods.Renorm.Coverage.Surface.seam
+#check Periods.Renorm.Coverage.Surface.seam_eq
+#check Periods.Renorm.Coverage.Surface.axis_connected
+#check Periods.Renorm.Coverage.Surface.Bank.connected
+#check Periods.Renorm.Coverage.Surface.Bank.closure_bound
+#check Periods.Renorm.Coverage.Surface.Bank.compact
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.shore_closure
+#check Periods.Renorm.Coverage.Surface.EndLift
+#check Periods.Renorm.Coverage.Surface.Port.sewn
+#check Periods.Renorm.Coverage.Surface.Port.has_lift
+#check Periods.Renorm.Coverage.Surface.Port.at_point
+#check Periods.Renorm.Coverage.Surface.EndLift.axis_inj
+#check Periods.Renorm.Coverage.Surface.EndLift.axis_deriv
+#check Periods.Renorm.Coverage.Surface.EndLift.move
+#check Periods.Renorm.Coverage.Surface.EndLift.different
+#check Periods.Renorm.Coverage.Surface.Bank.meet
+#check Periods.Renorm.Coverage.Surface.Bank.inj
+#check Periods.Renorm.Coverage.Surface.Bank.disjoint
+#check Periods.Renorm.Coverage.Surface.Bank.exposed
+#check Periods.Renorm.Coverage.Surface.Bank.near
+#check Periods.Renorm.Coverage.Surface.Bank.open_at
+#check Periods.Renorm.Coverage.Surface.Bank.touch
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.identity
+#check Periods.Renorm.Coverage.Surface.EndLift.period
+#check Periods.Renorm.Coverage.Surface.EndLift.pair
+#check Periods.Renorm.Coverage.Surface.EndLift.alternative
+#check Periods.Renorm.Coverage.Surface.EndLift.unique
+#check Periods.Renorm.Coverage.Surface.Bank.local_one
+#check Periods.Renorm.Coverage.Surface.Bank.simple
+#check Periods.Renorm.Coverage.Surface.Across.seam_eqOn
+#check Periods.Renorm.Coverage.Surface.Port.bank
 #check Periods.Renorm.Coverage.Surface.smooth_bound
 #check Periods.Renorm.Coverage.Surface.smooth_real
 #check Periods.Renorm.Coverage.Surface.RealTrace
@@ -13557,6 +13605,45 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.axis_eq
+#print axioms Periods.Renorm.Coverage.Surface.Bank.pass
+#print axioms Periods.Renorm.Coverage.Surface.Bank.push
+#print axioms Periods.Renorm.Coverage.Surface.axis
+#print axioms Periods.Renorm.Coverage.Surface.shore
+#print axioms Periods.Renorm.Coverage.Surface.Bank
+#print axioms Periods.Renorm.Coverage.Surface.Bank.continuous
+#print axioms Periods.Renorm.Coverage.Surface.Bank.bound
+#print axioms Periods.Renorm.Coverage.Surface.seam
+#print axioms Periods.Renorm.Coverage.Surface.seam_eq
+#print axioms Periods.Renorm.Coverage.Surface.axis_connected
+#print axioms Periods.Renorm.Coverage.Surface.Bank.connected
+#print axioms Periods.Renorm.Coverage.Surface.Bank.closure_bound
+#print axioms Periods.Renorm.Coverage.Surface.Bank.compact
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.shore_closure
+#print axioms Periods.Renorm.Coverage.Surface.EndLift
+#print axioms Periods.Renorm.Coverage.Surface.Port.sewn
+#print axioms Periods.Renorm.Coverage.Surface.Port.has_lift
+#print axioms Periods.Renorm.Coverage.Surface.Port.at_point
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.axis_inj
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.axis_deriv
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.move
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.different
+#print axioms Periods.Renorm.Coverage.Surface.Bank.meet
+#print axioms Periods.Renorm.Coverage.Surface.Bank.inj
+#print axioms Periods.Renorm.Coverage.Surface.Bank.disjoint
+#print axioms Periods.Renorm.Coverage.Surface.Bank.exposed
+#print axioms Periods.Renorm.Coverage.Surface.Bank.near
+#print axioms Periods.Renorm.Coverage.Surface.Bank.open_at
+#print axioms Periods.Renorm.Coverage.Surface.Bank.touch
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.identity
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.period
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.pair
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.alternative
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.unique
+#print axioms Periods.Renorm.Coverage.Surface.Bank.local_one
+#print axioms Periods.Renorm.Coverage.Surface.Bank.simple
+#print axioms Periods.Renorm.Coverage.Surface.Across.seam_eqOn
+#print axioms Periods.Renorm.Coverage.Surface.Port.bank
 #print axioms Periods.Renorm.Coverage.Surface.smooth_bound
 #print axioms Periods.Renorm.Coverage.Surface.smooth_real
 #print axioms Periods.Renorm.Coverage.Surface.RealTrace

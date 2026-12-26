@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Open arcs of lifted ends](InfiniteCoverage.md#open-arcs-of-lifted-ends). Boundary overlap forces interior overlap, giving injective analytic arc parametrizations, nonzero derivatives and an exact description of changes of sheet.
+
 [Recovering the boundary from the modulus](InfiniteCoverage.md#recovering-the-boundary-from-the-modulus). A Poisson integral of the log modulus gives analytic continuation through each point of the lower edge of the lifted collar without any boundary argument hypothesis.
 
 [Unrolling a collar](InfiniteCoverage.md#unrolling-a-collar). A collar about an omitted disk lifts to an embedded strip. Its stabilizer acts by exactly the integral shifts and its modulus tends to one at the lower edge.

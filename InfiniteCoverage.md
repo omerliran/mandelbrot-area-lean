@@ -444,3 +444,16 @@ $$
 On the circle the multiplier of $A$ is $|z-b|^2$, so for any positive $\delta$ a large enough $A$ works. These real affine functions are harmonic. Positivity and reproduction transfer both inequalities to the Poisson integral in the disk. This gives unrestricted convergence at $b$.
 
 Put $q(z)=G(z)-\overline{G(\bar z)}$. The modulus of $u\exp(-q)$ extends to the closed upper half disk by $\exp(h(z)+V(\bar z)-V(z))$, with boundary value one on both the semicircle and the diameter. By the [maximum and minimum principles](MandelbrotArea/EdgePoissonRigid.lean), the zero-free analytic function $u\exp(-q)$ is constant there in the interior. Thus $u=b_0\exp q$ with $|b_0|=1$, providing the required extension. The radius is local because zeros on the upper side could give reflected poles farther below.
+## Open arcs of lifted ends
+
+Use [EndLift](MandelbrotArea/LiftedArcEnd.lean) to keep an unrolled collar together with its analytic continuation. The map on the real line is forced by continuity. Its image $I$ lies in the unit circle and is called $\mathrm{shore}(u)$ in Lean. It is connected and relatively open there.
+
+To see this, fix a point on the line and any neighborhood $V$ of that point. The lift is analytic there and cannot be locally constant since the modulus is one on the line and smaller above it. Its [open image](MandelbrotArea/LiftedArcOpen.lean) contains a neighborhood of the boundary value, with the disk side covered by $u(V\cap S_\varepsilon)$ and the circle covered by $u(V\cap\mathbb R)$. The strict modulus inequality below the line comes from reciprocal reflection. This proves relative openness. The disk side can be restricted to an arbitrarily thin band by shrinking $V$.
+
+If two traces meet on the circle, the two image neighborhoods intersect inside the disk. The [overlap on the upper sides](MandelbrotArea/LiftedArcMeet.lean) gives these conclusions.
+
+* Two disjoint lifted collars have disjoint open arcs.
+* The parametrization of each arc is one-to-one. Otherwise disjoint neighborhoods at two distinct real arguments would contradict the injectivity upstairs.
+* By reflection and the three modulus ranges, each local continuation is injective on a smaller neighborhood, so its derivative is nonzero on the line.
+
+Each integral period acts on the boundary by the [same shift](MandelbrotArea/LiftedArcPeriod.lean) as on the interior. Conversely, if a deck translate meets the arc of a lift of the same collar, its action between the two parametrizations must be a single integral shift. In particular these two arcs coincide after the translation. Disjoint physical annuli give disjoint lifted open arcs for different labels. Disjointness of the **closures** needs another argument.
