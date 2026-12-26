@@ -1108,3 +1108,13 @@ Let $j$ cover at most $N$ periods of the marked block, with the stage and lift w
 Lean [recovers the starting label from the endpoint](MandelbrotArea/OmitRunWitness.lean), [normalizes the entire physical class](MandelbrotArea/OmitRunMove.lean) and [counts the accessible sheets](MandelbrotArea/OmitRunStage.lean). At most $2^N$ are needed. The resulting [single squared density](MandelbrotArea/OmitRunMain.lean) tests every such actual segment with integral at most $2^N|D_i|$. No lift data are required from the caller.
 
 [Summing the residual widths over starting labels](MandelbrotArea/OmitRunRest.lean) gives exactly the sum of the geometric gaps plus the buffered lengths of the omitted directed lanes. Each orientation counts separately.
+
+## Selecting lanes by buffered width
+
+Retain both directions of every lane whose span less two is at least $\theta>0$. For $p$ labels the [sum of the remaining widths](MandelbrotArea/LaneSelectBudget.lean) is bounded by
+$$
+ p\big(4e^\pi + \tfrac{32}{5}\theta\big).
+$$
+If a label has width at most $q\theta$, [at most $q$ directed lanes enter and at most $q$ leave](MandelbrotArea/LaneSelectDegree.lean). The outgoing estimate sums disjoint open middles within its period. [Reversing a path](MandelbrotArea/LaneSelectEnds.lean) interchanges the endpoint labels and preserves the selected width, giving the incoming estimate even for loops.
+
+For up to $b$ possible inverse marks per label and at most $N$ periods, [one common density](MandelbrotArea/LaneSelectMain.lean) tests every rejected departure at cost at most $b\,2^N p(4e^\pi+32\theta/5)$. If all label widths are at most $W$, testing every nonperipheral departure from those marks costs at most $b\,2^N pW$. These bounds leave the count of possible inverse marks as a separate task.

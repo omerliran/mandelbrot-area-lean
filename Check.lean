@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LaneSelectBasic
+import MandelbrotArea.LaneSelectBudget
+import MandelbrotArea.LaneSelectDegree
+import MandelbrotArea.LaneSelectEnds
+import MandelbrotArea.LaneSelectMain
+import MandelbrotArea.LaneSelectSum
+import MandelbrotArea.LaneSelectSums
 import MandelbrotArea.OmitRunBasic
 import MandelbrotArea.OmitRunMain
 import MandelbrotArea.OmitRunMove
@@ -3769,6 +3776,26 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Layout.selected
+#check Periods.Renorm.Coverage.Surface.Lane.opposite
+#check Periods.Renorm.Coverage.Surface.Lane.source
+#check Periods.Renorm.Coverage.Surface.Lane.target
+#check Periods.Renorm.Coverage.Surface.Lane.carries
+#check Periods.Renorm.Coverage.Surface.Layout.outgoing
+#check Periods.Renorm.Coverage.Surface.Layout.incoming
+#check Periods.Renorm.Coverage.Surface.Lane.twice
+#check Periods.Renorm.Coverage.Surface.Lane.opposite_inj
+#check Periods.Renorm.Coverage.Surface.Layout.selected_mono
+#check Periods.Renorm.Coverage.Surface.Lane.opposite_selected
+#check Periods.Renorm.Coverage.Surface.Layout.selected_bound
+#check Periods.Renorm.Coverage.Surface.Layout.selected_degree
+#check Periods.Renorm.Coverage.Surface.Lane.carries_reverse
+#check Periods.Renorm.Coverage.Surface.Lane.carries_ends
+#check Periods.Renorm.Coverage.Surface.Lane.carries_unique
+#check Periods.Renorm.Coverage.Surface.AtStage.rejections
+#check Periods.Renorm.Coverage.Surface.AtStage.all_departures
+#check Periods.Renorm.Coverage.Surface.AtStage.many_departures
+#check Periods.Renorm.Coverage.Surface.StripCost.by_label
 #check Periods.Renorm.Coverage.Surface.Layout.departure
 #check Periods.Renorm.Coverage.Surface.Passage.avoids_of_departure
 #check Periods.Renorm.Coverage.Surface.Passage.free_subset
@@ -15450,6 +15477,26 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Layout.selected
+#print axioms Periods.Renorm.Coverage.Surface.Lane.opposite
+#print axioms Periods.Renorm.Coverage.Surface.Lane.source
+#print axioms Periods.Renorm.Coverage.Surface.Lane.target
+#print axioms Periods.Renorm.Coverage.Surface.Lane.carries
+#print axioms Periods.Renorm.Coverage.Surface.Layout.outgoing
+#print axioms Periods.Renorm.Coverage.Surface.Layout.incoming
+#print axioms Periods.Renorm.Coverage.Surface.Lane.twice
+#print axioms Periods.Renorm.Coverage.Surface.Lane.opposite_inj
+#print axioms Periods.Renorm.Coverage.Surface.Layout.selected_mono
+#print axioms Periods.Renorm.Coverage.Surface.Lane.opposite_selected
+#print axioms Periods.Renorm.Coverage.Surface.Layout.selected_bound
+#print axioms Periods.Renorm.Coverage.Surface.Layout.selected_degree
+#print axioms Periods.Renorm.Coverage.Surface.Lane.carries_reverse
+#print axioms Periods.Renorm.Coverage.Surface.Lane.carries_ends
+#print axioms Periods.Renorm.Coverage.Surface.Lane.carries_unique
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.rejections
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.all_departures
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.many_departures
+#print axioms Periods.Renorm.Coverage.Surface.StripCost.by_label
 #print axioms Periods.Renorm.Coverage.Surface.Layout.departure
 #print axioms Periods.Renorm.Coverage.Surface.Passage.avoids_of_departure
 #print axioms Periods.Renorm.Coverage.Surface.Passage.free_subset
