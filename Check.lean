@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ExitChargeBasic
+import MandelbrotArea.ExitChargeCount
+import MandelbrotArea.ExitChargeLabels
+import MandelbrotArea.ExitChargeMain
+import MandelbrotArea.ExitChargeWidth
 import MandelbrotArea.RunChargeBasic
 import MandelbrotArea.RunChargeLanes
 import MandelbrotArea.RunChargeMain
@@ -3945,6 +3950,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.RunTest
+#check Periods.Renorm.Coverage.Surface.RunTest.increase
+#check Periods.Renorm.Coverage.Surface.RunTest.same
+#check Periods.Renorm.Coverage.Surface.ExitPath
+#check Periods.Renorm.Coverage.Surface.testCount_of_gaps
+#check Periods.Renorm.Coverage.Surface.StripCost.sum_runs
+#check Periods.Renorm.Coverage.Surface.Lane.projected_labels
+#check Periods.Renorm.Coverage.Surface.ExitPath.same
+#check Periods.Renorm.Coverage.Surface.ExitPath.charge
+#check Periods.Renorm.Coverage.Surface.ExitPath.charge_family
+#check Periods.Renorm.Coverage.Surface.Layout.one_source
 #check Periods.Renorm.Coverage.Surface.RunCost
 #check Periods.Renorm.Coverage.Surface.RunCost.mono
 #check Periods.Renorm.Coverage.Surface.RunCost.same
@@ -16018,6 +16034,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.RunTest
+#print axioms Periods.Renorm.Coverage.Surface.RunTest.increase
+#print axioms Periods.Renorm.Coverage.Surface.RunTest.same
+#print axioms Periods.Renorm.Coverage.Surface.ExitPath
+#print axioms Periods.Renorm.Coverage.Surface.testCount_of_gaps
+#print axioms Periods.Renorm.Coverage.Surface.StripCost.sum_runs
+#print axioms Periods.Renorm.Coverage.Surface.Lane.projected_labels
+#print axioms Periods.Renorm.Coverage.Surface.ExitPath.same
+#print axioms Periods.Renorm.Coverage.Surface.ExitPath.charge
+#print axioms Periods.Renorm.Coverage.Surface.ExitPath.charge_family
+#print axioms Periods.Renorm.Coverage.Surface.Layout.one_source
 #print axioms Periods.Renorm.Coverage.Surface.RunCost
 #print axioms Periods.Renorm.Coverage.Surface.RunCost.mono
 #print axioms Periods.Renorm.Coverage.Surface.RunCost.same

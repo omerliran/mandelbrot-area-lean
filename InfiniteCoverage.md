@@ -1314,3 +1314,11 @@ The conclusion still requires the geometric input for the base lanes and an area
 [One density can test a class on many leaves](MandelbrotArea/RunChargeBasic.lean). For a significant gap, [normalize the side pair and its physical sheet together](MandelbrotArea/RunChargePassage.lean). If the span is at most six, the common test costs at most eight. Otherwise [there are directed lanes at both the original and the current stage](MandelbrotArea/RunChargeLanes.lean). The later lane has exactly the required span.
 
 [The resulting alternative](MandelbrotArea/RunChargeMain.lean) keeps the test cost equal to the later span plus two. [On a matching complete word](MandelbrotArea/RunChargeTransfer.lean), the test applies to a real interval in the same class, with identical ordered physical labels. This makes it possible to reject a whole code at the expense of one short test.
+
+## One width budget per crossing center
+
+Fix a crossing center and choose one exit per representative. Take the **set** of these exits. [Ordered physical endpoints determine their classes](MandelbrotArea/ExitChargeLabels.lean) by uniqueness upstairs, and the injectivity condition on the crossing makes distinct exits use different directed lanes.
+
+All these lanes have the same source label. [Their buffered spans sum to at most the width of that label](MandelbrotArea/ExitChargeWidth.lean). The cost of a lane is its buffered span plus four. Thus [one density costing at most W + 4C](MandelbrotArea/ExitChargeMain.lean) works for the whole center when the width is at most W and there are at most C representatives. Repeated exits cost nothing extra.
+
+[Different starting marks supply disjoint testing intervals](MandelbrotArea/ExitChargeCount.lean) on any leaf where the selected exits are realized.
