@@ -19,11 +19,11 @@ $$
 $$
 The required estimate is a single $R_0>1$ such that the derivative of this map is invertible at every exact $p$-cycle with $1<|\lambda|<R_0$, for every $p$. Equivalently, since $\lambda-1\ne0$, the multiplier has nonzero derivative along the locally moving cycle. This is the repelling part of the critical-value exclusion in [Jaswal, Corollary 1.5](https://hexagonmath.org/2612.06494v1). We treat this as an open obligation in Lean.
 
-One proposed proof is to assume critical multipliers approaching the unit circle and form the invariant rational quadratic differential of the cycle. Compare masses in the different local charts. A packing argument should supply a chart with a large circle separated from the first two periods of critical values. If transfer of mass saturates for an inverse, any different continuation around the circle contributes positive extra mass, which should be impossible. A single closed inverse on an annulus then extends across its disk. Indeed, if $J$ is the forward polynomial, $G$ its inverse and $m\ge0$, the change of variable $z=G(w)$ gives
+The [proposed proof and verification record](CriticalValues.md) start by assuming critical multipliers approaching the unit circle and form the invariant rational quadratic differential of the cycle. Compare masses in the different local charts. A packing argument should supply a chart with a large circle separated from the first two periods of critical values. If transfer of mass saturates for an inverse, any different continuation around the circle contributes positive extra mass, which should be impossible. A single closed inverse on an annulus then extends across its disk. Indeed, if $J$ is the forward polynomial, $G$ its inverse and $m\ge0$, the change of variable $z=G(w)$ gives
 $$
  \oint G(w)w^m\,dw=\oint zJ(z)^mJ'(z)\,dz=0.
 $$
-The negative Laurent coefficients vanish. After rescaling at a closest pair of orbit points the continued inverses would force an affine limit. The case of a limiting multiplier 1 still requires a separate argument using the normalized displacement and its winding. The transfer, limiting arguments and winding computation have not been proved here.
+The negative Laurent coefficients vanish. After rescaling at a closest pair of orbit points the continued inverses would force an affine limit. The case of a limiting multiplier 1 still requires a separate argument using the normalized displacement and its winding. The transfer and the circle theorem have now been checked. Forcing the lift to close, the limiting arguments and the winding computation remain to be proved in Lean.
 
 ## From this input to extended inverse multipliers
 

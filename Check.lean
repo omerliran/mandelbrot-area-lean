@@ -12,6 +12,27 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StationaryTransfer
+import MandelbrotArea.StationaryExcess
+import MandelbrotArea.StationaryPoles
+import MandelbrotArea.StationaryHoles
+import MandelbrotArea.StationaryMass
+import MandelbrotArea.StationaryTotal
+import MandelbrotArea.StationaryOverlap
+import MandelbrotArea.StationaryIntegral
+import MandelbrotArea.StationaryPath
+import MandelbrotArea.StationaryBranch
+import MandelbrotArea.StationaryComparison
+import MandelbrotArea.StationaryIdentity
+import MandelbrotArea.StationaryFrame
+import MandelbrotArea.StationaryRatios
+import MandelbrotArea.StationaryPacking
+import MandelbrotArea.StationaryGrid
+import MandelbrotArea.StationaryLoop
+import MandelbrotArea.StationaryLift
+import MandelbrotArea.StationaryTransport
+import MandelbrotArea.StationaryCircle
+import MandelbrotArea.StationaryFill
 import MandelbrotArea.SheetBasis
 import MandelbrotArea.SheetDomain
 import MandelbrotArea.SheetSectors
@@ -2697,6 +2718,110 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.CenterGap.packing_family
+#check Periods.Stationary.transfer_at
+#check Periods.Stationary.transfer_pointwise
+#check Periods.Stationary.transfer
+#check Periods.Stationary.loss
+#check Periods.Stationary.loss_nn
+#check Periods.Stationary.excess
+#check Periods.Stationary.continuous
+#check Periods.Stationary.integrable
+#check Periods.Stationary.last_pole
+#check Periods.Stationary.scales
+#check Periods.Stationary.holes
+#check Periods.Stationary.annulus
+#check Periods.Stationary.loss_bound
+#check Periods.Stationary.total
+#check Periods.Stationary.witness
+#check Periods.Stationary.region
+#check Periods.Stationary.OverlapBound
+#check Periods.Stationary.overlap
+#check Periods.Stationary.OverlapBound.nodes
+#check Periods.Stationary.overlap_integral
+#check Periods.Stationary.PullPath
+#check Periods.Stationary.pathValue
+#check Periods.Stationary.pathCost
+#check Periods.Stationary.PullPath.omitted
+#check Periods.Stationary.PullPath.variation
+#check Periods.Stationary.PullPath.partial_le
+#check Periods.Stationary.PullPath.one
+#check Periods.Stationary.PullPath.two
+#check Periods.Stationary.Inverse
+#check Periods.Stationary.node
+#check Periods.Stationary.pull
+#check Periods.Stationary.Multiplicity
+#check Periods.Stationary.cost
+#check Periods.Stationary.Invariant
+#check Periods.Stationary.invariant
+#check Periods.Stationary.node_step
+#check Periods.Stationary.node_last
+#check Periods.Stationary.Inverse.base
+#check Periods.Stationary.Inverse.analytic
+#check Periods.Stationary.Inverse.iterate
+#check Periods.Stationary.Inverse.injective
+#check Periods.Stationary.Inverse.nonzero
+#check Periods.Stationary.Inverse.input
+#check Periods.Stationary.Inverse.avoids
+#check Periods.Stationary.Inverse.path
+#check Periods.Stationary.mass
+#check Periods.Stationary.error
+#check Periods.Stationary.Inverse.value_base
+#check Periods.Stationary.Inverse.value_last
+#check Periods.Stationary.Inverse.compare
+#check Periods.Stationary.Inverse.compare_two
+#check Periods.Stationary.Inverse.cost_integral
+#check Periods.Stationary.Inverse.node_integrable
+#check Periods.Stationary.Inverse.integrable
+#check Periods.Stationary.Inverse.initial
+#check Periods.Stationary.Inverse.one
+#check Periods.Stationary.Inverse.two
+#check Periods.Stationary.Inverse.agree
+#check Periods.Stationary.Inverse.forced
+#check Periods.Stationary.Frame
+#check Periods.Stationary.frame
+#check Periods.Stationary.turn
+#check Periods.Stationary.ratio_eq
+#check Periods.Stationary.ratios
+#check Periods.Stationary.label
+#check Periods.Stationary.label_lt
+#check Periods.Stationary.label_add
+#check Periods.Stationary.point_label
+#check Periods.Stationary.label_ratios
+#check Periods.Stationary.label_count
+#check Periods.Stationary.packing
+#check Periods.Stationary.clearance
+#check Periods.Stationary.stem
+#check Periods.Stationary.lap
+#check Periods.Stationary.continuous_stem
+#check Periods.Stationary.continuous_lap
+#check Periods.Stationary.stem_zero
+#check Periods.Stationary.stem_one
+#check Periods.Stationary.stem_im
+#check Periods.Stationary.stem_re
+#check Periods.Stationary.stem_injective
+#check Periods.Stationary.norm_stem_one
+#check Periods.Stationary.stem_inside
+#check Periods.Stationary.norm_stem_le
+#check Periods.Stationary.lap_periodic
+#check Periods.Stationary.lap_zero
+#check Periods.Stationary.lap_one
+#check Periods.Stationary.norm_lap
+#check Periods.Stationary.lap_bijOn
+#check Periods.Stationary.lap_descend
+#check Periods.Stationary.track_clear
+#check Periods.Stationary.tracks
+#check Periods.Stationary.lift_regular
+#check Periods.Stationary.lift_unique
+#check Periods.Stationary.interval_lift
+#check Periods.Stationary.interval_unique
+#check Periods.Stationary.ball_lift
+#check Periods.Stationary.path_transport
+#check Periods.Stationary.lift_moment
+#check Periods.Stationary.lift_exterior
+#check Periods.Stationary.circle_inverse
+#check Periods.Stationary.track_agree
+#check Periods.Stationary.fill_track
 #check Periods.Sheets.Regular
 #check Periods.Sheets.Sheet
 #check Periods.Sheets.lift_compact
@@ -11472,6 +11597,110 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.CenterGap.packing_family
+#print axioms Periods.Stationary.transfer_at
+#print axioms Periods.Stationary.transfer_pointwise
+#print axioms Periods.Stationary.transfer
+#print axioms Periods.Stationary.loss
+#print axioms Periods.Stationary.loss_nn
+#print axioms Periods.Stationary.excess
+#print axioms Periods.Stationary.continuous
+#print axioms Periods.Stationary.integrable
+#print axioms Periods.Stationary.last_pole
+#print axioms Periods.Stationary.scales
+#print axioms Periods.Stationary.holes
+#print axioms Periods.Stationary.annulus
+#print axioms Periods.Stationary.loss_bound
+#print axioms Periods.Stationary.total
+#print axioms Periods.Stationary.witness
+#print axioms Periods.Stationary.region
+#print axioms Periods.Stationary.OverlapBound
+#print axioms Periods.Stationary.overlap
+#print axioms Periods.Stationary.OverlapBound.nodes
+#print axioms Periods.Stationary.overlap_integral
+#print axioms Periods.Stationary.PullPath
+#print axioms Periods.Stationary.pathValue
+#print axioms Periods.Stationary.pathCost
+#print axioms Periods.Stationary.PullPath.omitted
+#print axioms Periods.Stationary.PullPath.variation
+#print axioms Periods.Stationary.PullPath.partial_le
+#print axioms Periods.Stationary.PullPath.one
+#print axioms Periods.Stationary.PullPath.two
+#print axioms Periods.Stationary.Inverse
+#print axioms Periods.Stationary.node
+#print axioms Periods.Stationary.pull
+#print axioms Periods.Stationary.Multiplicity
+#print axioms Periods.Stationary.cost
+#print axioms Periods.Stationary.Invariant
+#print axioms Periods.Stationary.invariant
+#print axioms Periods.Stationary.node_step
+#print axioms Periods.Stationary.node_last
+#print axioms Periods.Stationary.Inverse.base
+#print axioms Periods.Stationary.Inverse.analytic
+#print axioms Periods.Stationary.Inverse.iterate
+#print axioms Periods.Stationary.Inverse.injective
+#print axioms Periods.Stationary.Inverse.nonzero
+#print axioms Periods.Stationary.Inverse.input
+#print axioms Periods.Stationary.Inverse.avoids
+#print axioms Periods.Stationary.Inverse.path
+#print axioms Periods.Stationary.mass
+#print axioms Periods.Stationary.error
+#print axioms Periods.Stationary.Inverse.value_base
+#print axioms Periods.Stationary.Inverse.value_last
+#print axioms Periods.Stationary.Inverse.compare
+#print axioms Periods.Stationary.Inverse.compare_two
+#print axioms Periods.Stationary.Inverse.cost_integral
+#print axioms Periods.Stationary.Inverse.node_integrable
+#print axioms Periods.Stationary.Inverse.integrable
+#print axioms Periods.Stationary.Inverse.initial
+#print axioms Periods.Stationary.Inverse.one
+#print axioms Periods.Stationary.Inverse.two
+#print axioms Periods.Stationary.Inverse.agree
+#print axioms Periods.Stationary.Inverse.forced
+#print axioms Periods.Stationary.Frame
+#print axioms Periods.Stationary.frame
+#print axioms Periods.Stationary.turn
+#print axioms Periods.Stationary.ratio_eq
+#print axioms Periods.Stationary.ratios
+#print axioms Periods.Stationary.label
+#print axioms Periods.Stationary.label_lt
+#print axioms Periods.Stationary.label_add
+#print axioms Periods.Stationary.point_label
+#print axioms Periods.Stationary.label_ratios
+#print axioms Periods.Stationary.label_count
+#print axioms Periods.Stationary.packing
+#print axioms Periods.Stationary.clearance
+#print axioms Periods.Stationary.stem
+#print axioms Periods.Stationary.lap
+#print axioms Periods.Stationary.continuous_stem
+#print axioms Periods.Stationary.continuous_lap
+#print axioms Periods.Stationary.stem_zero
+#print axioms Periods.Stationary.stem_one
+#print axioms Periods.Stationary.stem_im
+#print axioms Periods.Stationary.stem_re
+#print axioms Periods.Stationary.stem_injective
+#print axioms Periods.Stationary.norm_stem_one
+#print axioms Periods.Stationary.stem_inside
+#print axioms Periods.Stationary.norm_stem_le
+#print axioms Periods.Stationary.lap_periodic
+#print axioms Periods.Stationary.lap_zero
+#print axioms Periods.Stationary.lap_one
+#print axioms Periods.Stationary.norm_lap
+#print axioms Periods.Stationary.lap_bijOn
+#print axioms Periods.Stationary.lap_descend
+#print axioms Periods.Stationary.track_clear
+#print axioms Periods.Stationary.tracks
+#print axioms Periods.Stationary.lift_regular
+#print axioms Periods.Stationary.lift_unique
+#print axioms Periods.Stationary.interval_lift
+#print axioms Periods.Stationary.interval_unique
+#print axioms Periods.Stationary.ball_lift
+#print axioms Periods.Stationary.path_transport
+#print axioms Periods.Stationary.lift_moment
+#print axioms Periods.Stationary.lift_exterior
+#print axioms Periods.Stationary.circle_inverse
+#print axioms Periods.Stationary.track_agree
+#print axioms Periods.Stationary.fill_track
 #print axioms Periods.Sheets.Regular
 #print axioms Periods.Sheets.Sheet
 #print axioms Periods.Sheets.lift_compact

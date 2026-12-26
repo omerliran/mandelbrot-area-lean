@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Stationary multipliers and one closed inverse](CriticalValues.md). A singular marked equation forces an invariant differential. Lean proves a global bound on the error in transporting its mass, independent of period. It also proves that a closed, regular lift of a circle supplies an inverse on the disk. Forcing the lift to close and completing the limiting argument remain open in Lean.
+
 [Coverage from weak repellers or attracting disks](MultiplierSheets.md). Lean proves that the inner half of every component has a uniform multiplier gap for repelling competitors of the same period. A separate critical-value estimate would give a uniform shape bound and pointwise coverage by either route. Proving that estimate and reaching every parameter with infinite returns remain open here.
 
 [A uniform multiplier gap at centers](CenterMultiplierGap.md). Lean proves an absolute lower bound above one for the modulus of every nonzero multiplier of exact period at least the critical period, at every quadratic center. The proof uses one deep inverse branch, propagation around a critical point and finite packing across scales.

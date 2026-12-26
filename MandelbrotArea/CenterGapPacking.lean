@@ -64,14 +64,15 @@ private lemma representatives {ι : Type} (A : Finset ι) (s : ι → ℝ) (p : 
       exact (min_le_right _ _).trans (far _ h)
     · exact sep _ h _ k ne
 
-variable {M C n : ℕ} {a R : ℝ} {X B : Finset ℂ} {r : ℂ → ℝ}
+variable {ι : Type} {M C n : ℕ} {a R K : ℝ} {X : Finset ι} {B : Finset ℂ}
+  {b : ι → ℂ} {r : ι → ℝ}
 
 /-- A fixed representative at scale R can be charged at most C times
 in each of n half-open bands. -/
-private lemma count_bands (cap : Capacity 6 (1/8) C)
-    (sep : ∀ x ∈ X, ∀ y ∈ X, x ≠ y → r x/8 ≤ dist x y)
-    (z : ℂ) (hr : 0 < R) (S : Finset ℂ) (sub : S ⊆ X)
-    (h : ∀ x ∈ S, dist z x < 3*r x ∧ r x ≤ R ∧ R < 2^n*r x) :
+private lemma count_bands (pos : 0 ≤ K) (cap : Capacity (2*(K+1)) (1/8) C)
+    (sep : ∀ x ∈ X, ∀ y ∈ X, x ≠ y → r x/8 ≤ dist (b x) (b y))
+    (z : ℂ) (hr : 0 < R) (S : Finset ι) (sub : S ⊆ X)
+    (h : ∀ x ∈ S, dist z (b x) < (K+1)*r x ∧ r x ≤ R ∧ R < 2^n*r x) :
     S.card ≤ n*C := by
   induction n generalizing S R with
   | zero =>
@@ -84,18 +85,18 @@ private lemma count_bands (cap : Capacity 6 (1/8) C)
     let P := fun x ↦ R/2 < r x
     have upper : (S.filter P).card ≤ C := by
       rw [← Fintype.card_coe]
-      apply cap (fun x : ↥(S.filter P) ↦ x.val) (a:=z) (half_pos hr)
+      apply cap (fun x : ↥(S.filter P) ↦ b x.val) (a:=z) (half_pos hr)
       · intro x
         obtain ⟨u,_⟩ := Finset.mem_filter.mp x.property
         obtain ⟨d,l,_⟩ := h _ u
         rw [dist_comm]
-        linarith only [d,l]
+        linarith only [d,l,mul_le_mul_of_nonneg_left l pos]
       intro x y ne
-      obtain ⟨u,b⟩ := Finset.mem_filter.mp x.property
+      obtain ⟨u,lo⟩ := Finset.mem_filter.mp x.property
       have d := sep _ (sub u) _ (sub (Finset.mem_filter.mp y.property).1)
         (fun e ↦ ne (Subtype.ext e))
-      change R/2 < r x.val at b
-      linarith only [d,b]
+      change R/2 < r x.val at lo
+      linarith only [d,lo]
     have lower : (S.filter fun x ↦ ¬ P x).card ≤ n*C := by
       refine ih (half_pos hr) _ ((Finset.filter_subset _ _).trans sub) ?_
       intro x hx
@@ -106,19 +107,20 @@ private lemma count_bands (cap : Capacity 6 (1/8) C)
     rw [← Finset.card_filter_add_card_filter_not (s:=S) P,Nat.succ_mul]
     exact (Nat.add_le_add upper lower).trans_eq (Nat.add_comm _ _)
 
-private def incident (r : ℂ → ℝ) (n : ℕ) (x : ℂ) (y : ℂ × ℂ) : Prop :=
-  dist y.2 x < 3*r x ∧ r x ≤ r y.1 ∧ r y.1 < 2^n*r x
+private def incident (b : ι → ℂ) (r : ι → ℝ) (K : ℝ) (n : ℕ) (x : ι)
+    (y : ι × ℂ) : Prop :=
+  dist y.2 (b x) < (K+1)*r x ∧ r x ≤ r y.1 ∧ r y.1 < 2^n*r x
 
 /-- All M witnesses give distinct nearby representatives. Two representatives
 above the scale cutoff would be too far apart to lie in the same disk. -/
-private lemma count_marks (J : Finset (ℂ × ℂ)) (x : ℂ)
-    (pos : 0 < r x) (ha : 0 < a) (small : a ≤ 1) (wide : 6 ≤ a*2^n)
+private lemma count_marks (J : Finset (ι × ℂ)) (x : ι)
+    (pos : 0 < r x) (ha : 0 < a) (small : a ≤ 1) (wide : 2*(K+1) ≤ a*2^n)
     (cover : ∀ t ∈ B, ∃ y ∈ J, r x ≤ r y.1 ∧ dist t y.2 < a*r x)
     (sep : ∀ y ∈ J, ∀ z ∈ J, y ≠ z → min (a*r y.1) (a*r z.1) ≤ dist y.2 z.2)
-    (t : Fin M → ℂ) (mem : ∀ i, t i ∈ B) (near : ∀ i, dist (t i) x < 2*r x)
+    (t : Fin M → ℂ) (mem : ∀ i, t i ∈ B) (near : ∀ i, dist (t i) (b x) ≤ K*r x)
     (apart : ∀ i j, i ≠ j → 2*a*r x ≤ dist (t i) (t j)) :
-    M-1 ≤ (J.bipartiteAbove (incident r n) x).card := by
-  let S := J.filter fun y ↦ dist y.2 x < 3*r x ∧ r x ≤ r y.1
+    M-1 ≤ (J.bipartiteAbove (incident b r K n) x).card := by
+  let S := J.filter fun y ↦ dist y.2 (b x) < (K+1)*r x ∧ r x ≤ r y.1
   have many : M ≤ S.card := by
     choose f jf bf df using fun i ↦ cover (t i) (mem i)
     have fits (i) : f i ∈ S := by
@@ -134,22 +136,22 @@ private lemma count_marks (J : Finset (ℂ × ℂ)) (x : ℂ)
       rw [e] at d
       linarith only [apart i j ne,dist_triangle_right (t i) (t j) (f j).2,d,df j]
     simpa only [Fintype.card_fin,Fintype.card_coe] using Fintype.card_le_of_injective g inj
-  let P := fun y : ℂ × ℂ ↦ r y.1 < 2^n*r x
+  let P := fun y : ι × ℂ ↦ r y.1 < 2^n*r x
   have few : (S.filter fun y ↦ ¬ P y).card ≤ 1 := by
-    have large (y) (hy : ¬ P y) : 6*r x ≤ a*r y.1 := by
+    have large (y) (hy : ¬ P y) : 2*(K+1)*r x ≤ a*r y.1 := by
       apply (mul_le_mul_of_nonneg_right wide pos.le).trans
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left (not_lt.mp hy) ha.le
     apply Finset.card_le_one.mpr
     intro y hy z hz
     by_contra ne
-    obtain ⟨u,b⟩ := Finset.mem_filter.mp hy
+    obtain ⟨u,w⟩ := Finset.mem_filter.mp hy
     obtain ⟨v,c⟩ := Finset.mem_filter.mp hz
     obtain ⟨i,d,_⟩ := Finset.mem_filter.mp u
     obtain ⟨j,e,_⟩ := Finset.mem_filter.mp v
-    have bound := (le_min (large y b) (large z c)).trans (sep y i z j ne)
-    linarith only [bound,d,e,dist_triangle_right y.2 z.2 x]
-  have sub : S.filter P ⊆ J.bipartiteAbove (incident r n) x := by
+    have bound := (le_min (large y w) (large z c)).trans (sep y i z j ne)
+    linarith only [bound,d,e,dist_triangle_right y.2 z.2 (b x)]
+  have sub : S.filter P ⊆ J.bipartiteAbove (incident b r K n) x := by
     intro y hy
     obtain ⟨u,b⟩ := Finset.mem_filter.mp hy
     obtain ⟨i,d,e⟩ := Finset.mem_filter.mp u
@@ -157,40 +159,41 @@ private lemma count_marks (J : Finset (ℂ × ℂ)) (x : ℂ)
   have split := Finset.card_filter_add_card_filter_not (s:=S) P
   exact le_trans (by omega) (Finset.card_le_card sub)
 
-/-- When the marks are no more numerous than the centers, some center
-has fewer than M separated marks in its doubled disk. -/
-public theorem packing :
-    ∃ M : ℕ, 2 ≤ M ∧ ∀ (X B : Finset ℂ) (r : ℂ → ℝ), X.Nonempty → B.card ≤ X.card →
-      (∀ x ∈ X, 0 < r x) →
-      (∀ x ∈ X, ∀ y ∈ X, x ≠ y → r x/8 ≤ dist x y) →
-      (∀ x ∈ X, ∃ t : Fin M → ℂ, (∀ i, t i ∈ B) ∧ (∀ i, dist (t i) x < 2*r x) ∧
-        ∀ i j, i ≠ j → (1/(100*(M:ℝ)))*r x ≤ dist (t i) (t j)) → False := by
-  obtain ⟨C,cap⟩ := capacity 6 (show (0:ℝ) < 1/8 by norm_num)
-  -- The extra eleven halvings ensure 2^n ≥ 1200 M, while n C < M - 1.
-  let k := C+11
+/-- An indexed family with at most two marks per center on average cannot
+have arbitrarily many separated marks in every fixed multiple of its disks. -/
+public theorem packing_family {ι : Type} {η K : ℝ} (ep : 0 < η) (es : η ≤ 1) (kp : 0 ≤ K) :
+    ∃ M : ℕ, 2 ≤ M ∧ ∀ (X : Finset ι) (B : Finset ℂ) (b : ι → ℂ) (r : ι → ℝ),
+      X.Nonempty → B.card ≤ 2*X.card → (∀ x ∈ X, 0 < r x) →
+      (∀ x ∈ X, ∀ y ∈ X, x ≠ y → r x/8 ≤ dist (b x) (b y)) →
+      (∀ x ∈ X, ∃ t : Fin M → ℂ, (∀ i, t i ∈ B) ∧ (∀ i, dist (t i) (b x) ≤ K*r x) ∧
+        ∀ i j, i ≠ j → (η/(10*(M:ℝ)))*r x ≤ dist (t i) (t j)) → False := by
+  obtain ⟨C,cap⟩ := capacity (2*(K+1)) (show (0:ℝ) < 1/8 by norm_num)
+  obtain ⟨d,g⟩ := pow_unbounded_of_one_lt (40*(K+1)/η) (show (1:ℝ) < 2 by norm_num)
+  -- The extra d halvings cover the ratio of the disk size to the mark spacing.
+  let k := 2*C+d+1
   let M : ℕ := 2^(2*k)
-  let n := 2*k+11
-  have growth : n*C+1 < M := by
+  let n := 2*k+d
+  have growth : 2*(n*C)+1 < M := by
     apply lt_of_lt_of_le _ (Nat.two_mul_sq_add_one_le_two_pow_two_mul k)
     dsimp [n,k]
     nlinarith
   have two : 2 ≤ M := by omega
-  have big : n*C < M-1 := by omega
-  let a := 1/(100*(M:ℝ))/2
+  have big : 2*(n*C) < M-1 := by omega
+  let a := η/(10*(M:ℝ))/2
   have m : (2:ℝ) ≤ M := by exact_mod_cast two
   have ha : 0 < a := by unfold a; positivity
   have small : a ≤ 1 := by
     unfold a
     field_simp
-    linarith only [m]
-  have wide : 6 ≤ a*2^n := by
-    have e : (2:ℝ)^n = M*(2:ℝ)^11 := by simp only [M,n,pow_add,Nat.cast_pow,Nat.cast_ofNat]
+    linarith only [m,es]
+  have wide : 2*(K+1) ≤ a*2^n := by
+    have e : (2:ℝ)^n = M*(2:ℝ)^d := by simp only [M,n,pow_add,Nat.cast_pow,Nat.cast_ofNat]
     rw [e]
     unfold a
     field_simp
-    norm_num
+    linarith only [(div_lt_iff₀ ep).mp g]
   refine ⟨M,two,?_⟩
-  intro X B r nonempty card pos sep marks
+  intro X B b r nonempty card pos sep marks
   obtain ⟨J,sub,cover,apart⟩ := representatives (X ×ˢ B) (fun y ↦ r y.1) Prod.snd ha
     (fun y h ↦ pos _ (Finset.mem_product.mp h).1)
   have size : J.card ≤ B.card := by
@@ -202,21 +205,40 @@ public theorem packing :
     exact d.not_gt (lt_min (mul_pos ha (pos _ (Finset.mem_product.mp (sub u)).1))
       (mul_pos ha (pos _ (Finset.mem_product.mp (sub v)).1)))
   have counted : X.card*(M-1) ≤ J.card*(n*C) := by
-    apply Finset.card_mul_le_card_mul (incident r n)
+    apply Finset.card_mul_le_card_mul (incident b r K n)
     · intro x hx
       obtain ⟨t,mem,near,far⟩ := marks x hx
-      refine count_marks J x (pos _ hx) ha small wide
+      refine count_marks (b:=b) J x (pos _ hx) ha small wide
         (fun z hz ↦ cover (x,z) (Finset.mem_product.mpr ⟨hx,hz⟩)) apart t mem near ?_
       intro i j ne
-      rw [show 2*a = 1/(100*(M:ℝ)) by unfold a; ring]
+      rw [show 2*a = η/(10*(M:ℝ)) by unfold a; ring]
       exact far i j ne
     intro y hy
-    refine count_bands cap sep y.2 (pos _ (Finset.mem_product.mp (sub hy)).1) _
+    refine count_bands kp cap sep y.2 (pos _ (Finset.mem_product.mp (sub hy)).1) _
       (Finset.filter_subset _ _) ?_
     intro x hx
     exact (Finset.mem_filter.mp hx).2
   exact (Nat.mul_lt_mul_of_pos_left big (Finset.card_pos.mpr nonempty)).not_ge
-    (counted.trans (Nat.mul_le_mul_right _ (size.trans card)))
+    (counted.trans ((Nat.mul_le_mul_right _ (size.trans card)).trans_eq (by ring)))
+
+/-- When the marks are no more numerous than the centers, some center
+has fewer than M separated marks in its doubled disk. -/
+public theorem packing :
+    ∃ M : ℕ, 2 ≤ M ∧ ∀ (X B : Finset ℂ) (r : ℂ → ℝ), X.Nonempty → B.card ≤ X.card →
+      (∀ x ∈ X, 0 < r x) →
+      (∀ x ∈ X, ∀ y ∈ X, x ≠ y → r x/8 ≤ dist x y) →
+      (∀ x ∈ X, ∃ t : Fin M → ℂ, (∀ i, t i ∈ B) ∧ (∀ i, dist (t i) x < 2*r x) ∧
+        ∀ i j, i ≠ j → (1/(100*(M:ℝ)))*r x ≤ dist (t i) (t j)) → False := by
+  obtain ⟨M,two,pack⟩ := packing_family (ι:=ℂ) (η:=1/10) (K:=2)
+    (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨M,two,?_⟩
+  intro X B r ne card pos sep marks
+  apply pack X B id r ne (by omega) pos sep
+  intro x hx
+  obtain ⟨t,mem,near,apart⟩ := marks x hx
+  refine ⟨t,mem,fun i ↦ (near i).le,?_⟩
+  rw [show (1:ℝ)/10/(10*M) = 1/(100*M) by rw [div_div]; congr 1; ring]
+  exact apart
 
 end
 end MandelbrotArea.Periods.CenterGap
