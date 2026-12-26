@@ -1738,3 +1738,9 @@ $$
 The constants are intentionally left [symbolic](MandelbrotArea/VisitWidthBasic.lean).
 
 [The estimate applies to every initial label for periods at least three](MandelbrotArea/VisitWidthMain.lean). [The width ceiling is chosen before any weak sizes or any finer strip tolerance](MandelbrotArea/VisitWidthUniform.lean). The required accuracy of the marked block is allowed to depend on them. This gives the width input of the physical room argument. It leaves the construction of the return disk with a uniform collar to be proved.
+
+## Exactly one turn at a physical end
+
+[A low band of the physical strip has open image under the lift](MandelbrotArea/ExactTurnOpen.lean). If this image meets its translate by $k$ ordinary periods then [the integer increment divides $k$](MandelbrotArea/ExactTurnCollision.lean), because equal physical values have exactly the source period fibers. In that case [the two open images coincide](MandelbrotArea/ExactTurnSlide.lean).
+
+[These translates cover a sufficiently low ordinary band](MandelbrotArea/ExactTurnCover.lean) since the filled source strip is open around the island. [Connectedness puts the entire ordinary band in the original image](MandelbrotArea/ExactTurnConnect.lean). In particular it contains two points one ordinary period apart. [The positive integer increment must therefore equal one](MandelbrotArea/ExactTurnMain.lean). This compares the strip coordinates. The degree of the physical polynomial return is a separate matter.

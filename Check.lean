@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ExactTurnBasic
+import MandelbrotArea.ExactTurnCollision
+import MandelbrotArea.ExactTurnConnect
+import MandelbrotArea.ExactTurnCover
+import MandelbrotArea.ExactTurnMain
+import MandelbrotArea.ExactTurnOpen
+import MandelbrotArea.ExactTurnSlide
 import MandelbrotArea.VisitWidthBasic
 import MandelbrotArea.VisitWidthBound
 import MandelbrotArea.VisitWidthBuffer
@@ -4372,6 +4379,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.EndMap
+#check Periods.Renorm.Coverage.Surface.slide
+#check Periods.Renorm.Coverage.Surface.slide_open
+#check Periods.Renorm.Coverage.Surface.EndMap.small
+#check Periods.Renorm.Coverage.Surface.EndMap.divides
+#check Periods.Renorm.Coverage.Surface.in_one_slide
+#check Periods.Renorm.Coverage.Surface.EndMap.cover
+#check Periods.Renorm.Coverage.Surface.EndMap.one
+#check Periods.Renorm.Coverage.Surface.StripEnd.one_turn
+#check Periods.Renorm.Coverage.Surface.EndMap.image_open
+#check Periods.Renorm.Coverage.Surface.EndMap.slide_eq
 #check Periods.Renorm.Coverage.Surface.SignedLayout.earlySet
 #check Periods.Renorm.Coverage.Surface.visitBudget
 #check Periods.Renorm.Coverage.Surface.visitCeiling
@@ -17303,6 +17321,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.EndMap
+#print axioms Periods.Renorm.Coverage.Surface.slide
+#print axioms Periods.Renorm.Coverage.Surface.slide_open
+#print axioms Periods.Renorm.Coverage.Surface.EndMap.small
+#print axioms Periods.Renorm.Coverage.Surface.EndMap.divides
+#print axioms Periods.Renorm.Coverage.Surface.in_one_slide
+#print axioms Periods.Renorm.Coverage.Surface.EndMap.cover
+#print axioms Periods.Renorm.Coverage.Surface.EndMap.one
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.one_turn
+#print axioms Periods.Renorm.Coverage.Surface.EndMap.image_open
+#print axioms Periods.Renorm.Coverage.Surface.EndMap.slide_eq
 #print axioms Periods.Renorm.Coverage.Surface.SignedLayout.earlySet
 #print axioms Periods.Renorm.Coverage.Surface.visitBudget
 #print axioms Periods.Renorm.Coverage.Surface.visitCeiling
