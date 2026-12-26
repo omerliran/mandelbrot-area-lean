@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Counting the possible tips of a lifted cap](InfiniteCoverage.md#counting-the-possible-tips-of-a-lifted-cap). One factor of two suffices per critical visit, so at most 256 tips are possible over eight periods from a fixed start.
+
 [Comparing inverse classes in both directions](InfiniteCoverage.md#comparing-inverse-classes-in-both-directions). The simultaneous deck equivalence of the sheet and the two sides characterizes full inverse homotopy for represented paths.
 
 [Recovering the physical inverse sheet](InfiniteCoverage.md#recovering-the-physical-inverse-sheet). A homotopy retaining every inverse mark identifies the sheet and both sides under one deck transformation.

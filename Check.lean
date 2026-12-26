@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TipCountBasic
+import MandelbrotArea.TipCountGap
+import MandelbrotArea.TipCountInject
+import MandelbrotArea.TipCountMain
+import MandelbrotArea.TipCountProject
+import MandelbrotArea.TipCountTimes
+import MandelbrotArea.TipCountVisits
 import MandelbrotArea.FollowTipBasic
 import MandelbrotArea.FollowTipExtend
 import MandelbrotArea.FollowTipFamily
@@ -3687,6 +3694,19 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.tipValues
+#check Periods.Renorm.Coverage.Surface.criticalTimes
+#check Periods.Renorm.Coverage.Surface.mem_criticalTimes
+#check Periods.Renorm.Coverage.Surface.tipValues_off
+#check Periods.Renorm.Coverage.Surface.tipValues_finite
+#check Periods.Renorm.Coverage.Surface.critical_gap
+#check Periods.Renorm.Coverage.Surface.tipValues_injective
+#check Periods.Renorm.Coverage.Surface.tipValues_count
+#check Periods.Renorm.Coverage.Surface.tipValues_periods
+#check Periods.Renorm.Coverage.Surface.tipValues_step
+#check Periods.Renorm.Coverage.Surface.tipValues_double
+#check Periods.Renorm.Coverage.Surface.criticalTimes_step
+#check Periods.Renorm.Coverage.Surface.criticalTimes_bound
 #check Periods.Renorm.Coverage.Surface.OnlyTips
 #check Periods.Renorm.Coverage.Surface.followTip
 #check Periods.Renorm.Coverage.Surface.followTip_one
@@ -15173,6 +15193,19 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.tipValues
+#print axioms Periods.Renorm.Coverage.Surface.criticalTimes
+#print axioms Periods.Renorm.Coverage.Surface.mem_criticalTimes
+#print axioms Periods.Renorm.Coverage.Surface.tipValues_off
+#print axioms Periods.Renorm.Coverage.Surface.tipValues_finite
+#print axioms Periods.Renorm.Coverage.Surface.critical_gap
+#print axioms Periods.Renorm.Coverage.Surface.tipValues_injective
+#print axioms Periods.Renorm.Coverage.Surface.tipValues_count
+#print axioms Periods.Renorm.Coverage.Surface.tipValues_periods
+#print axioms Periods.Renorm.Coverage.Surface.tipValues_step
+#print axioms Periods.Renorm.Coverage.Surface.tipValues_double
+#print axioms Periods.Renorm.Coverage.Surface.criticalTimes_step
+#print axioms Periods.Renorm.Coverage.Surface.criticalTimes_bound
 #print axioms Periods.Renorm.Coverage.Surface.OnlyTips
 #print axioms Periods.Renorm.Coverage.Surface.followTip
 #print axioms Periods.Renorm.Coverage.Surface.followTip_one

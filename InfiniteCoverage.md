@@ -1004,3 +1004,13 @@ If the two ordered pairs already coincide and their sides are distinct, [the sta
 For the new direction align the second witness using $g$. Move the two lifted middles inside the disk with tips staying in the same low bands. Project that motion by the common physical sheet. At each time [append the two tip tracks](MandelbrotArea/FollowTipMotion.lean) up to that time to the original caps. This gives a continuous family of paths. At its initial and final rows, [the fixed-tip argument](MandelbrotArea/FollowTipFixed.lean) compares the appended caps with the given caps. This uses the [complete preimages](MandelbrotArea/FollowTipPreimage.lean) of the two target neighborhoods, with no assumption that an inverse neighborhood is itself a disk.
 
 Only classes admitting witnesses are being compared. The argument retains every inverse mark. Forgetting extra marks can identify different classes.
+
+## Counting the possible tips of a lifted cap
+
+Fix the starting point $a$ upstairs and a path downstairs avoiding the target marks at every positive time. Let $D$ be the pushed quadratic and $E_j(a)$ the terminal values of its exact lifts through $D^j$. [The count](MandelbrotArea/TipCountMain.lean) is
+$$
+\#E_j(a)\ \le\ 2^{\#\{0\le k<j:D^k(a)=0\}} .
+$$
+After one application of $D$, the tips lie in $E_{j-1}(D(a))$. Each image has at most two inverse values. When $a\ne0$, two lifts with the same image tip have identical projected paths by uniqueness from that tip. Then [the quadratic sign](MandelbrotArea/TipCountInject.lean) is fixed by the initial point. Thus only a visit to zero can cost a factor two.
+
+For a marked cycle of period $p$, successive visits to zero are [at least $p$ steps apart](MandelbrotArea/TipCountGap.lean). Hence for $j\le np$ the bound is $2^n$, including when the specified starting point is an extra inverse mark.
