@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[A lifted strip with a detour around the mark](InfiniteCoverage.md#a-lifted-strip-with-a-detour-around-the-mark). A strip with a local detour on the seed propagates through every quadratic lift. If a detour ends on the opposite branch, Lean verifies a repair using the reflected strip and path.
+
 [From separate slit tests to a single class](InfiniteCoverage.md#from-separate-slit-tests-to-a-single-class). A local deformation at each late ray suffices for endpoint uniqueness. Lean proves the reduction using logarithms on short endpoint intervals and a common disk chart around the remaining four sides.
 
 [Joining lifted paths and doubling walk lengths](InfiniteCoverage.md#joining-lifted-paths-and-doubling-walk-lengths). Lean proves that late avoidance survives joins through extra inverse marks. Under an explicit uniqueness hypothesis, every walk between distinct primary marks at five full inverse periods uses at least 32 edges.

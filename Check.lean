@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RayStripAll
+import MandelbrotArea.RayStripAxis
+import MandelbrotArea.RayStripBasic
+import MandelbrotArea.RayStripBypass
+import MandelbrotArea.RayStripFamily
+import MandelbrotArea.RayStripInduction
+import MandelbrotArea.RayStripLift
+import MandelbrotArea.RayStripOpposite
+import MandelbrotArea.RayStripRegion
+import MandelbrotArea.RayStripRepair
+import MandelbrotArea.RayStripSide
+import MandelbrotArea.RayStripSign
+import MandelbrotArea.RayStripSquare
 import MandelbrotArea.SlitFoldBasic
 import MandelbrotArea.SlitFoldCaps
 import MandelbrotArea.SlitFoldCompare
@@ -3102,6 +3115,33 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Windows.splice_all
+#check Periods.Renorm.Coverage.Windows.band_axis
+#check Periods.Renorm.Coverage.Windows.band_top
+#check Periods.Renorm.Coverage.Windows.RayChart.axes
+#check Periods.Renorm.Coverage.Windows.RayChart.slit_in
+#check Periods.Renorm.Coverage.Windows.RayChart.off_zero
+#check Periods.Renorm.Coverage.Windows.Rays.free_preimage
+#check Periods.Renorm.Coverage.Windows.negate_project
+#check Periods.Renorm.Coverage.Windows.band
+#check Periods.Renorm.Coverage.Windows.RayChart
+#check Periods.Renorm.Coverage.Windows.Bypass
+#check Periods.Renorm.Coverage.Windows.Ribbon
+#check Periods.Renorm.Coverage.Windows.Bypass.lift
+#check Periods.Renorm.Coverage.Windows.splice_family
+#check Periods.Renorm.Coverage.Windows.RayChart.vertical
+#check Periods.Renorm.Coverage.Windows.Rays.bypass
+#check Periods.Renorm.Coverage.Windows.Rays.ribbon
+#check Periods.Renorm.Coverage.Windows.Rays.chart
+#check Periods.Renorm.Coverage.Windows.RayChart.opposite
+#check Periods.Renorm.Coverage.Windows.band_upper
+#check Periods.Renorm.Coverage.Windows.RayChart.lift_region
+#check Periods.Renorm.Coverage.Windows.RayChart.lift_escape
+#check Periods.Renorm.Coverage.Windows.RayChart.repair
+#check Periods.Renorm.Coverage.Windows.RayChart.side
+#check Periods.Renorm.Coverage.Windows.pushed_sign
+#check Periods.Renorm.Coverage.Windows.close_radius
+#check Periods.Renorm.Coverage.Windows.band_lift
 #check Periods.Renorm.Coverage.Windows.uncut
 #check Periods.Renorm.Coverage.Windows.Sweeps
 #check Periods.Renorm.Coverage.Windows.InitialBridge
@@ -13110,6 +13150,33 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Windows.splice_all
+#print axioms Periods.Renorm.Coverage.Windows.band_axis
+#print axioms Periods.Renorm.Coverage.Windows.band_top
+#print axioms Periods.Renorm.Coverage.Windows.RayChart.axes
+#print axioms Periods.Renorm.Coverage.Windows.RayChart.slit_in
+#print axioms Periods.Renorm.Coverage.Windows.RayChart.off_zero
+#print axioms Periods.Renorm.Coverage.Windows.Rays.free_preimage
+#print axioms Periods.Renorm.Coverage.Windows.negate_project
+#print axioms Periods.Renorm.Coverage.Windows.band
+#print axioms Periods.Renorm.Coverage.Windows.RayChart
+#print axioms Periods.Renorm.Coverage.Windows.Bypass
+#print axioms Periods.Renorm.Coverage.Windows.Ribbon
+#print axioms Periods.Renorm.Coverage.Windows.Bypass.lift
+#print axioms Periods.Renorm.Coverage.Windows.splice_family
+#print axioms Periods.Renorm.Coverage.Windows.RayChart.vertical
+#print axioms Periods.Renorm.Coverage.Windows.Rays.bypass
+#print axioms Periods.Renorm.Coverage.Windows.Rays.ribbon
+#print axioms Periods.Renorm.Coverage.Windows.Rays.chart
+#print axioms Periods.Renorm.Coverage.Windows.RayChart.opposite
+#print axioms Periods.Renorm.Coverage.Windows.band_upper
+#print axioms Periods.Renorm.Coverage.Windows.RayChart.lift_region
+#print axioms Periods.Renorm.Coverage.Windows.RayChart.lift_escape
+#print axioms Periods.Renorm.Coverage.Windows.RayChart.repair
+#print axioms Periods.Renorm.Coverage.Windows.RayChart.side
+#print axioms Periods.Renorm.Coverage.Windows.pushed_sign
+#print axioms Periods.Renorm.Coverage.Windows.close_radius
+#print axioms Periods.Renorm.Coverage.Windows.band_lift
 #print axioms Periods.Renorm.Coverage.Windows.uncut
 #print axioms Periods.Renorm.Coverage.Windows.Sweeps
 #print axioms Periods.Renorm.Coverage.Windows.InitialBridge
