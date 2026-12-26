@@ -4,6 +4,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+**[A mean square on one real ray](Mellin.md).** An informal derivation gives $F(1)$ as a vertical mean square. The first poles involve ordinary Riemann zeta values. Their normalized mean is $\pi^4/54$. [Comparison maps](Mellin.md#7-how-much-coefficient-arithmetic-can-be-kept) show why the residues and even strong binary congruences leave the area undetermined without more dynamics. The [positive integral](Heat.md) recovers the same exterior data and has an explicit Bessel limit at fixed scale.
+
 **[Infinite-return coverage and nullity are proved in Lean 4.35](KurikPort/KB/InfiniteCoverage.lean).** For every parameter $c$ admitting arbitrarily large quadratic-like returns there is $K>0$ such that for every sufficiently large $N$ one can find $N$ distinct attracting components $H$ with centers $a_H$ satisfying $\pi|c-a_H|^2\le K N |H|$. The set of these parameters has planar measure zero. [The swarm statement](KurikPort/KB/SwarmCoverage.lean#L179) is checked in a separate namespace with its own definitions.
 
 The [coverage proof split and dependency report](swarm/coverage/README.md) isolate the two satellite cases, prove each in Lean and identify their largest shared dependencies.
