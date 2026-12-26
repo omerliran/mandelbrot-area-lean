@@ -1230,3 +1230,11 @@ The same choice works at every earlier stage where that disk remains. We can [dr
 [Record two contact times](MandelbrotArea/DiskGapBasic.lean) with their disk marks and assume that the open time interval between them misses the retained disks. The times may include either endpoint of the leaf. [One-sided continuity puts both tips on the rims](MandelbrotArea/DiskGapRim.lean), and the closed middle misses all retained marks. [The projected open segment lies in the layout exterior](MandelbrotArea/DiskGapChange.lean).
 
 With the fixed radial paths, [each such gap realizes the traversal used in the area tests](MandelbrotArea/DiskGapMain.lean) on its original open interval. [Two distinct gaps have disjoint interiors](MandelbrotArea/DiskGapApart.lean). This construction makes no finiteness assumption on the contact set.
+
+## Finitely many significant intervals
+
+Fix any continuous leaf on the closed unit interval. [An enlarged chart around a retained disk](MandelbrotArea/DiskShortCollar.lean) avoids every other retained disk. [By uniform continuity](MandelbrotArea/DiskShortUniform.lean), a sufficiently short gap starting on that disk [returns to the same disk and stays in that chart with both caps](MandelbrotArea/DiskShortContained.lean).
+
+[Multiplication by a positive scalar in the chart](MandelbrotArea/DiskShortShrink.lean) gives representatives in arbitrarily small neighborhoods of the mark. Open times stay unmarked throughout the homotopy. Such a gap is peripheral.
+
+Thus [the significant gaps have a positive lower bound on length](MandelbrotArea/DiskShortMain.lean) for the fixed leaf and finite family. [Disjointness gives finiteness](MandelbrotArea/DiskShortFinite.lean) even when the full contact set and the collection of peripheral gaps are infinite. This argument requires no bound on the number of contacts across different leaves.

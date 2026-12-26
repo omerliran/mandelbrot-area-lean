@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DiskShortBasic
+import MandelbrotArea.DiskShortCollar
+import MandelbrotArea.DiskShortContained
+import MandelbrotArea.DiskShortFinite
+import MandelbrotArea.DiskShortMain
+import MandelbrotArea.DiskShortShrink
+import MandelbrotArea.DiskShortUniform
 import MandelbrotArea.DiskGapApart
 import MandelbrotArea.DiskGapBasic
 import MandelbrotArea.DiskGapChange
@@ -3865,6 +3872,19 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.DiskCollar
+#check Periods.Renorm.Coverage.Surface.DiskGap.essential
+#check Periods.Renorm.Coverage.Surface.DiskGap.of_ne
+#check Periods.Renorm.Coverage.Surface.DiskGap.significant
+#check Periods.Renorm.Coverage.Surface.DiskLayer.collar
+#check Periods.Renorm.Coverage.Surface.DiskGap.in_collar
+#check Periods.Renorm.Coverage.Surface.finite_separated_gaps
+#check Periods.Renorm.Coverage.Surface.activeGaps
+#check Periods.Renorm.Coverage.Surface.DiskFrames.cutoff
+#check Periods.Renorm.Coverage.Surface.DiskFrames.active_finite
+#check Periods.Renorm.Coverage.Surface.CapChart.radial_same
+#check Periods.Renorm.Coverage.Surface.CapChart.peripheral
+#check Periods.Renorm.Coverage.Surface.DiskCollar.short
 #check Periods.Renorm.Coverage.Surface.DiskGap.compare
 #check Periods.Renorm.Coverage.Surface.DiskHit
 #check Periods.Renorm.Coverage.Surface.DiskGap
@@ -15774,6 +15794,19 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.DiskCollar
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.essential
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.of_ne
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.significant
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer.collar
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.in_collar
+#print axioms Periods.Renorm.Coverage.Surface.finite_separated_gaps
+#print axioms Periods.Renorm.Coverage.Surface.activeGaps
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.cutoff
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.active_finite
+#print axioms Periods.Renorm.Coverage.Surface.CapChart.radial_same
+#print axioms Periods.Renorm.Coverage.Surface.CapChart.peripheral
+#print axioms Periods.Renorm.Coverage.Surface.DiskCollar.short
 #print axioms Periods.Renorm.Coverage.Surface.DiskGap.compare
 #print axioms Periods.Renorm.Coverage.Surface.DiskHit
 #print axioms Periods.Renorm.Coverage.Surface.DiskGap
