@@ -89,6 +89,7 @@ import MandelbrotArea.RimReturnPlaneSeparatorStable
 import MandelbrotArea.RimReturnPlaneSeparatorWindowCoverage
 import MandelbrotArea.RimReturnStop
 import MandelbrotArea.RimReturnTimingCoverage
+import MandelbrotArea.RootStepArrival
 import MandelbrotArea.SatelliteBudget
 import MandelbrotArea.SingleDifferential
 import MandelbrotArea.SingleScale
@@ -123,7 +124,6 @@ import MandelbrotArea.TransportCoverage
 import MandelbrotArea.TreeFilterCount
 import MandelbrotArea.TwinCoverage
 import MandelbrotArea.TwoSlopes
-import MandelbrotArea.UnvisitedMain
 import MandelbrotArea.WeakPullbackMain
 
 open Lean Elab Command
@@ -147,5 +147,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 9691 do throwError "Expected 9691 project modules, checked {found}"
+  unless found == 9699 do throwError "Expected 9699 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

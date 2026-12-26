@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RootStepArrival
+import MandelbrotArea.RootStepBasic
+import MandelbrotArea.RootStepJoin
+import MandelbrotArea.RootStepLift
+import MandelbrotArea.RootStepMain
+import MandelbrotArea.RootStepParts
+import MandelbrotArea.RootStepSame
+import MandelbrotArea.RootStepUnique
 import MandelbrotArea.UnvisitedBasic
 import MandelbrotArea.UnvisitedBlock
 import MandelbrotArea.UnvisitedHit
@@ -4058,6 +4066,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Arrival.step_iff
+#check Periods.Renorm.Coverage.Surface.RootStep
+#check Periods.Renorm.Coverage.Surface.RootStep.left
+#check Periods.Renorm.Coverage.Surface.RootStep.right
+#check Periods.Renorm.Coverage.Surface.RootStep.rev
+#check Periods.Renorm.Coverage.Surface.RootStep.neg
+#check Periods.Renorm.Coverage.Surface.rootStep_on
+#check Periods.Renorm.Coverage.Surface.RootStep.join
+#check Periods.Renorm.Coverage.Surface.rootStep_lift
+#check Periods.Renorm.Coverage.Surface.BranchOn
+#check Periods.Renorm.Coverage.Surface.BranchOn.mono
+#check Periods.Renorm.Coverage.Surface.BranchOn.neg
+#check Periods.Renorm.Coverage.Surface.RootStep.capped
+#check Periods.Renorm.Coverage.Surface.RootStep.parts
+#check Periods.Renorm.Coverage.Surface.RootStep.transfer
+#check Periods.Renorm.Coverage.Surface.RootStep.unique
 #check Periods.Renorm.Coverage.Surface.AvoidDisks
 #check Periods.Renorm.Coverage.Surface.Arrival.avoids_disks
 #check Periods.Renorm.Coverage.Surface.Arrival.cut
@@ -16371,6 +16395,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.step_iff
+#print axioms Periods.Renorm.Coverage.Surface.RootStep
+#print axioms Periods.Renorm.Coverage.Surface.RootStep.left
+#print axioms Periods.Renorm.Coverage.Surface.RootStep.right
+#print axioms Periods.Renorm.Coverage.Surface.RootStep.rev
+#print axioms Periods.Renorm.Coverage.Surface.RootStep.neg
+#print axioms Periods.Renorm.Coverage.Surface.rootStep_on
+#print axioms Periods.Renorm.Coverage.Surface.RootStep.join
+#print axioms Periods.Renorm.Coverage.Surface.rootStep_lift
+#print axioms Periods.Renorm.Coverage.Surface.BranchOn
+#print axioms Periods.Renorm.Coverage.Surface.BranchOn.mono
+#print axioms Periods.Renorm.Coverage.Surface.BranchOn.neg
+#print axioms Periods.Renorm.Coverage.Surface.RootStep.capped
+#print axioms Periods.Renorm.Coverage.Surface.RootStep.parts
+#print axioms Periods.Renorm.Coverage.Surface.RootStep.transfer
+#print axioms Periods.Renorm.Coverage.Surface.RootStep.unique
 #print axioms Periods.Renorm.Coverage.Surface.AvoidDisks
 #print axioms Periods.Renorm.Coverage.Surface.Arrival.avoids_disks
 #print axioms Periods.Renorm.Coverage.Surface.Arrival.cut

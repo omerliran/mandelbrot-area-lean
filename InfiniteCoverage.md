@@ -1459,3 +1459,9 @@ If the hull contained $a$, [take the component containing zero](MandelbrotArea/S
 [Two stopped prefixes with matching physical words and the same initial and final labels are homotopic after capping, relative to all unvisited marks at once](MandelbrotArea/UnvisitedMain.lean). The homotopy fixes the endpoints. This reduces the square-root comparison at each unvisited mark to lifting one homotopy square.
 
 [The two prefixes miss all the omitted disks](MandelbrotArea/UnvisitedBasic.lean), since [the lists of visited labels agree](MandelbrotArea/UnvisitedHit.lean). [Transfer the splice of the significant gaps](MandelbrotArea/UnvisitedBlock.lean). [Restoring the last connector preserves its class](MandelbrotArea/UnvisitedTrim.lean). [Restoring the first connector on both paths](MandelbrotArea/UnvisitedSplit.lean) gives the full capped paths. The connector argument allows infinitely many contact times.
+
+## Root transport at omitted marks
+
+[At an unvisited mark, matching stopped words determine identical square-root transitions between the two endpoint disks](MandelbrotArea/RootStepArrival.lean). Each disk may use any fixed continuous branch.
+
+[Prescribe the two endpoint values](MandelbrotArea/RootStepBasic.lean). Along a path avoiding the mark [a root lifts from the initial value](MandelbrotArea/RootStepLift.lean), and [that value determines its terminal value](MandelbrotArea/RootStepUnique.lean). [Lift the homotopy square](MandelbrotArea/RootStepSame.lean) to transfer both endpoint values. [Joining](MandelbrotArea/RootStepJoin.lean) and [restricting](MandelbrotArea/RootStepParts.lean) at the exact cap times show that [the caps do not change the transition relative to the fixed branches](MandelbrotArea/RootStepMain.lean). This is why the comparison requires no separate sign information at unvisited marks.
