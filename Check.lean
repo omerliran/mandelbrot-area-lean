@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PathScaleBasic
+import MandelbrotArea.PathScaleFrequent
+import MandelbrotArea.PathScaleMain
+import MandelbrotArea.PathScaleRejected
+import MandelbrotArea.PathScaleSchedule
 import MandelbrotArea.PathRejectAccept
 import MandelbrotArea.PathRejectBasic
 import MandelbrotArea.PathRejectLong
@@ -3801,6 +3806,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.poolBound
+#check Periods.Renorm.Coverage.Surface.choiceQuota
+#check Periods.Renorm.Coverage.Surface.widthCut
+#check Periods.Renorm.Coverage.Surface.visitLimit
+#check Periods.Renorm.Coverage.Surface.cutoffCost
+#check Periods.Renorm.Coverage.Surface.reach_pool
+#check Periods.Renorm.Coverage.Surface.pool_pos
+#check Periods.Renorm.Coverage.Surface.quota_pos
+#check Periods.Renorm.Coverage.Surface.limit_pos
+#check Periods.Renorm.Coverage.Surface.visit_loss
+#check Periods.Renorm.Coverage.Surface.AtStage.scale_loss
+#check Periods.Renorm.Coverage.Surface.cutoff_sum
+#check Periods.Renorm.Coverage.Surface.cutoff_pos
+#check Periods.Renorm.Coverage.Surface.quota_width
+#check Periods.Renorm.Coverage.Surface.pool_mono
+#check Periods.Renorm.Coverage.Surface.cutoff_antitone
 #check Periods.Renorm.Coverage.Surface.Significant.advance
 #check Periods.Renorm.Coverage.Surface.Significant
 #check Periods.Renorm.Coverage.Surface.Layout.rejected
@@ -15552,6 +15573,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.poolBound
+#print axioms Periods.Renorm.Coverage.Surface.choiceQuota
+#print axioms Periods.Renorm.Coverage.Surface.widthCut
+#print axioms Periods.Renorm.Coverage.Surface.visitLimit
+#print axioms Periods.Renorm.Coverage.Surface.cutoffCost
+#print axioms Periods.Renorm.Coverage.Surface.reach_pool
+#print axioms Periods.Renorm.Coverage.Surface.pool_pos
+#print axioms Periods.Renorm.Coverage.Surface.quota_pos
+#print axioms Periods.Renorm.Coverage.Surface.limit_pos
+#print axioms Periods.Renorm.Coverage.Surface.visit_loss
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.scale_loss
+#print axioms Periods.Renorm.Coverage.Surface.cutoff_sum
+#print axioms Periods.Renorm.Coverage.Surface.cutoff_pos
+#print axioms Periods.Renorm.Coverage.Surface.quota_width
+#print axioms Periods.Renorm.Coverage.Surface.pool_mono
+#print axioms Periods.Renorm.Coverage.Surface.cutoff_antitone
 #print axioms Periods.Renorm.Coverage.Surface.Significant.advance
 #print axioms Periods.Renorm.Coverage.Surface.Significant
 #print axioms Periods.Renorm.Coverage.Surface.Layout.rejected

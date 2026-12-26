@@ -1154,3 +1154,18 @@ $$
     + dR_h pW/b^2.
 $$
 For rejection, [sum one common test for each step](MandelbrotArea/PathRejectShort.lean). For repeated departures [take the empty prescription at all accessible marks](MandelbrotArea/PathRejectLong.lean). Both are tested on [the same family of physical leaf rectangles](MandelbrotArea/PathRejectOuter.lean), even when the starting layout differs from the target of the tests. The hypotheses concern only actual intervals, with no need to construct a word on every leaf first.
+
+## A uniform loss at the chosen thresholds
+
+Fix a positive stopping count $h$ and $d=2^N$. [Choose the schedule](MandelbrotArea/PathScaleBasic.lean) recursively, starting with $R_0=1$.
+$$
+ q_s=1400dhR_s,\qquad R_{s+1}=(1+dq_s)R_s,\qquad
+ \theta_s=W/q_s,\qquad b=200dR_h.
+$$
+Each threshold has the required width bound and [decreases with the step](MandelbrotArea/PathScaleSchedule.lean). In each rejection estimate $dR_s\theta_s=W/(1400h)$. The $h$ variable terms therefore [sum to at most $pW/200$](MandelbrotArea/PathScaleRejected.lean). The [frequent-departure term](MandelbrotArea/PathScaleFrequent.lean) is at most another $pW/200$.
+
+Thus [Lean bounds the total outer width of the union](MandelbrotArea/PathScaleMain.lean) by
+$$
+ p\left(\frac{W}{100}+4e^\pi d\sum_{s<h}R_s\right).
+$$
+The additive term per label is independent of the actual widths. The estimate is uniform even when the leaf and target rectangles come from distinct layouts. This accounts for rejected and frequent departures. It leaves paths reaching many different disks in a bounded number of traversals.
