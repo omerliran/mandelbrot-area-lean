@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DiskCapBasic
+import MandelbrotArea.DiskCapChange
+import MandelbrotArea.DiskCapChosen
+import MandelbrotArea.DiskCapEnds
+import MandelbrotArea.DiskCapInterior
+import MandelbrotArea.DiskCapMain
+import MandelbrotArea.DiskCapMiss
 import MandelbrotArea.DiskRimAgree
 import MandelbrotArea.DiskRimBad
 import MandelbrotArea.DiskRimBasic
@@ -3851,6 +3858,26 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.DiskFrames
+#check Periods.Renorm.Coverage.Surface.closedCoord
+#check Periods.Renorm.Coverage.Surface.ClosedChart.coord_mem
+#check Periods.Renorm.Coverage.Surface.ClosedChart.radiusPath
+#check Periods.Renorm.Coverage.Surface.DiskFrames.cap
+#check Periods.Renorm.Coverage.Surface.DiskFrames.cap_eq
+#check Periods.Renorm.Coverage.Surface.OpenCap.change
+#check Periods.Renorm.Coverage.Surface.CapJoin.change
+#check Periods.Renorm.Coverage.Surface.CapJoin.same_path
+#check Periods.Renorm.Coverage.Surface.DiskLayer.frames
+#check Periods.Renorm.Coverage.Surface.DiskLayer.rim_unmarked
+#check Periods.Renorm.Coverage.Surface.DiskFrames.cap_start
+#check Periods.Renorm.Coverage.Surface.DiskFrames.cap_tip
+#check Periods.Renorm.Coverage.Surface.DiskFrames.cap_inside
+#check Periods.Renorm.Coverage.Surface.ClosedChart.coord_in
+#check Periods.Renorm.Coverage.Surface.DiskFrames.cap_in
+#check Periods.Renorm.Coverage.Surface.DiskFrames.openCap
+#check Periods.Renorm.Coverage.Surface.DiskFrames.join
+#check Periods.Renorm.Coverage.Surface.Layered.join
+#check Periods.Renorm.Coverage.Surface.DiskFrames.cap_miss
 #check Periods.Renorm.Coverage.Surface.Layered.agree_off
 #check Periods.Renorm.Coverage.Surface.rawPost_inside
 #check Periods.Renorm.Coverage.Surface.Layered.bad_inside
@@ -15716,6 +15743,26 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames
+#print axioms Periods.Renorm.Coverage.Surface.closedCoord
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.coord_mem
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.radiusPath
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.cap
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.cap_eq
+#print axioms Periods.Renorm.Coverage.Surface.OpenCap.change
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.change
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.same_path
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer.frames
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer.rim_unmarked
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.cap_start
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.cap_tip
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.cap_inside
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.coord_in
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.cap_in
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.openCap
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.join
+#print axioms Periods.Renorm.Coverage.Surface.Layered.join
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.cap_miss
 #print axioms Periods.Renorm.Coverage.Surface.Layered.agree_off
 #print axioms Periods.Renorm.Coverage.Surface.rawPost_inside
 #print axioms Periods.Renorm.Coverage.Surface.Layered.bad_inside

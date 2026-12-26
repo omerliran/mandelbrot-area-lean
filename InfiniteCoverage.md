@@ -1218,3 +1218,9 @@ $$
 For $j\le h$, retain the disks whose marks reach the primary labels after $j$ pushed steps. [Their union is the preimage of the target obstacles](MandelbrotArea/DiskRimBasic.lean) for both maps. [Every other disk](MandelbrotArea/DiskRimOuter.lean) maps entirely into the exterior. [The preimages of all raw critical values](MandelbrotArea/DiskRimBad.lean) at that time are interior to the retained union.
 
 A point on a retained rim [lies outside this interior](MandelbrotArea/DiskRimPoint.lean). There [the two iterates agree pointwise](MandelbrotArea/DiskRimAgree.lean), project to the same target rim and have [a nonzero polynomial derivative](MandelbrotArea/DiskRimMain.lean). Agreement and polynomial regularity hold on all terminal rims at every earlier time. [Interiors project into interiors](MandelbrotArea/DiskRimInside.lean), where pointwise equality is unnecessary.
+
+## Choosing caps through all stages
+
+[Fix a centered chart](MandelbrotArea/DiskCapChosen.lean) for every terminal disk and use [its inverse on the closed disk](MandelbrotArea/DiskCapBasic.lean). For a tip with chart coordinate $z$, take the radius with coordinate $tz$ for $0\le t\le1$. [The radius is interior before the tip](MandelbrotArea/DiskCapInterior.lean) and [avoids every terminal mark](MandelbrotArea/DiskCapMiss.lean) at positive times if the tip differs from its center.
+
+The same choice works at every earlier stage where that disk remains. We can [drop marks and enlarge the target neighborhoods](MandelbrotArea/DiskCapChange.lean) while keeping the actual path. In particular [a traversal between retained disks](MandelbrotArea/DiskCapMain.lean) can use its two fixed caps even when its middle passes through a mark that has already been filled.

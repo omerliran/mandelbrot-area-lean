@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Choosing caps through all stages](InfiniteCoverage.md#choosing-caps-through-all-stages). A single choice of radial paths works for all retained disks and all rim tips.
+
 [Agreement on every physical rim](InfiniteCoverage.md#agreement-on-every-physical-rim). Literal equality of both iterates and regularity of the raw polynomial at the rim points used to lift paths.
 
 [Exceptional points above critical values](InfiniteCoverage.md#exceptional-points-above-critical-values). At most eight distinct critical values per base disk and 2048 marked exceptions per inverse disk.
