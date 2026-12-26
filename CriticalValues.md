@@ -2,17 +2,23 @@
 
 **Proposed mathematical argument, December 26, 2026.** This is a plan for proving the missing regularity assumption in [the coverage argument](MultiplierSheets.md). The implication from that assumption to coverage in the two stated cases has passed Lean verification. The argument for the assumption below still needs verification. The existence of the requisite disks or weak cycles at every infinitely renormalizable parameter and the value of the area sum are separate questions.
 
-The reference is Manvir Jaswal, [*Nearly neutral cycles of unicritical polynomials*](https://hexagonmath.org/2612.06494v1), especially §§6 and 10.3. The main changes here are a choice of two different charts, a single closed inverse lift around one circle, the normalization of the displacement and a winding argument on the unmodified polygon. We give the details because these changes and their interaction with the limit are potential sources of error. No assertion from this preprint is used as a Lean axiom.
+The reference is Manvir Jaswal, [*Nearly neutral cycles of unicritical polynomials*](https://hexagonmath.org/2612.06494v1), especially §§6 and 10.3. The main changes here are a choice of two different charts, a single closed inverse lift around one circle, the normalization of the displacement and a primitive argument on the images of a single segment. We give the details because these changes and their interaction with the limit are potential sources of error. No assertion from this preprint is used as a Lean axiom.
 
 ## What Lean verifies so far
 
-* Starting with singularity of the exact marked equations, [the transfer calculation](MandelbrotArea/StationaryTransfer.lean) supplies the invariant differential via the cyclic residue recurrence. This works for parameters outside the connectedness locus too. The argument in Lean does not need a formula involving the second derivative at this stage.
-* [The shrinking disks](MandelbrotArea/StationaryHoles.lean) and [the global source-plane estimate](MandelbrotArea/StationaryTotal.lean) give $\int \Delta\le 4\pi(|\mu|^4-1)$. This weaker version of the small-mass bound in §1 suffices. [The exact path identity](MandelbrotArea/StationaryPath.lean) and [integrated bounds](MandelbrotArea/StationaryComparison.lean) give the estimates for one or two inverse branches, counting the final node. The [identity criterion](MandelbrotArea/StationaryIdentity.lean) says that if the mass of a second lift exceeds the first lift's transport error plus both defect budgets, the lifts agree on the connected chart.
-* [The frame](MandelbrotArea/StationaryFrame.lean) uses successive doublings of the radii. At the selected scale doubling fails somewhere, either by encountering another mark or by failure of the inverse. This gives a factor of two when locating the first neighboring mark. One can then use an actual closest pair for the later normalization. [The scale ratios](MandelbrotArea/StationaryRatios.lean) are exact.
-* [The finite choice of paths](MandelbrotArea/StationaryLoop.lean) in §3 includes clearance for both the access segment and the entire circle. [Lifting](MandelbrotArea/StationaryLift.lean), [distortion along a path](MandelbrotArea/StationaryTransport.lean) and [the packing bound on overlap](MandelbrotArea/StationaryOverlap.lean) have separate proofs.
-* Given a closed lift, [the circle theorem](MandelbrotArea/StationaryCircle.lean) and [its path version](MandelbrotArea/StationaryFill.lean) in §4 supply an analytic inverse on the disk matching the original access segment. The proof needs a single continuous lift, with nonzero derivative of the forward map along it. An inverse on a whole annulus need not be given in advance.
+**Unconditional regularity away from 1.** Fix $\varepsilon>0$. There exists $R>1$ such that for every parameter and every exact cycle with $1<|\mu|<R$ and $|\mu-1|\ge\varepsilon$, the derivative of the marked system is invertible. See [regular_away](MandelbrotArea/StationaryUniform.lean). In particular a counterexample sequence to the full estimate must have **complex** multipliers tending to 1. The proof does not yet exclude this last possibility.
 
-The remaining issue in §§2–4 is proving that the lift must close, including the required error and lower mass estimates after rescaling. The limiting and winding arguments in §§5–8 are informal.
+The code follows §§1–4 and the first part of §5, with several changes to the argument.
+
+* Starting with singularity of the exact marked equations, [the transfer calculation](MandelbrotArea/StationaryTransfer.lean) supplies the invariant differential via the cyclic residue recurrence. This works for parameters outside the connectedness locus too. [The second derivative identity](MandelbrotArea/StationarySecond.lean) identifies the simple coefficients.
+* [The shrinking disks](MandelbrotArea/StationaryHoles.lean) and [the global source-plane estimate](MandelbrotArea/StationaryTotal.lean) give $\int \Delta\le 4\pi(|\mu|^4-1)$. This weaker version of the small-mass bound in §1 suffices. [The exact path identity](MandelbrotArea/StationaryPath.lean) and [integrated bounds](MandelbrotArea/StationaryComparison.lean) give the estimates for one or two inverse branches, counting the final node. By [the identity criterion](MandelbrotArea/StationaryIdentity.lean), if the mass of a second lift exceeds the first lift's transport error plus both defect budgets, the lifts agree on the connected chart.
+* [The frame](MandelbrotArea/StationaryFrame.lean) uses successive doublings of the radii. At the selected scale doubling fails somewhere, either by encountering another mark or by failure of the inverse. This gives a factor of two when locating the first neighboring mark. [The scale ratios](MandelbrotArea/StationaryRatios.lean) are exact.
+* Work at a mark of least radius. [The profile](MandelbrotArea/StationaryProfile.lean) normalizes the differential by a quarter-circle maximum and controls the simple coefficients. A [uniform mass bound from below](MandelbrotArea/StationaryFloor.lean) follows by clearing finitely many nearby poles and controlling the distant part up to an affine function. This avoids taking a global meromorphic limit in §4.
+* On the principal two-turn inverse, [the integral budget](MandelbrotArea/StationaryBudget.lean) bounds the normalized triangle defect by twice the total loss. [Saturation](MandelbrotArea/StationarySaturation.lean) uses compactness and the maximum principle to show that the absolute error tends to zero on every compact subset of the punctured inner disk. [One error bound](MandelbrotArea/StationaryPatch.lean) then applies to every moving subpatch.
+* [The finite choice of tracks](MandelbrotArea/StationaryTracks.lean) fixes both the path clearance and distortion bound uniformly in the period. A [closed lift](MandelbrotArea/StationaryCircle.lean) gives an inverse on the full disk. Otherwise [the competing lift](MandelbrotArea/StationaryAlternate.lean) is spliced into the two-turn inverse on the original input chart. It has [bounded overlap](MandelbrotArea/StationaryCrowding.lean) and [positive normalized mass](MandelbrotArea/StationaryAlternateMass.lean). Thus the comparison forces [closure and univalence](MandelbrotArea/StationaryClosure.lean).
+* [Propagation](MandelbrotArea/StationaryPropagate.lean) gives injective disks of every prescribed enlargement at every mark once the multiplier excess is sufficiently small. [Failed doubling](MandelbrotArea/StationaryNearby.lean) now supplies a second fixed point within twice some frame radius. [Linear approximation](MandelbrotArea/StationaryAffine.lean) at that pair yields $|\mu-1|\le512/R$ for a common injectivity enlargement $R\ge64$. The limit argument is uniformized by testing arbitrary contrary sequences.
+
+The rest of §5 and §§6–8 are proposed mathematics. The last step now uses an entire primitive in place of polygon winding. The references below to asymptotic equalities and specific constants describe the informal proof. The formal proof uses the estimates above where they suffice.
 
 ## Target
 
@@ -192,24 +198,41 @@ Strip integrability gives a sequence $t\to0$ with $D(t)\to0$. All negative coeff
 
 In all remaining cases $S=0$. Thus $(v^2q)'=vS=0$ and the value at 0 yields $v^2q=1$. All zeros of $v$ are exactly $E$. The finite case is impossible since the rotation fixes its center, where equivariance forces a zero of $v$, whereas a nonidentity group element cannot fix any orbit point.
 
-## 8. Winding on the original polygon
+## 8. A primitive on the whole plane
 
-We now have $E=\mathbb Z$, $v$ periodic. The group generator is translation by 1, the limit of $G_j$. For fixed integer $m$, the point with label $mj$ modulo $p$ tends in chart 0 to $m$, by the composition and inverse argument of §5. Uniform transport gives the same statement for $b_{k+mj}$ in chart $k$. In each fixed bounded disk all marks eventually have these labels with bounded $|m|$. In particular
-$e_k=b_{k+j}-b_k=(1+o(1))\ell_k$ and $e_{k+j}/e_k\to1$ uniformly. The order of $j$ modulo $p$ tends to infinity, since a fixed positive multiple cannot limit to 0.
+The last remaining case has $E=\mathbb Z$, $v$ entire and periodic with period 1, $v'(m)=1$ at every integer and $v^2q=1$. Write $\lambda=2\pi i$, $w=e^{\lambda x}$. The difference
+$$
+ \frac1{v(x)}-\frac{\lambda}{w-1}
+$$
+has removable singularities at the integers because both residues are 1. It is periodic and bounded on the middle strip by compactness of one period cell. At both ends it is $O(\sqrt{1+|x|})$ by $|1/v|^2=|q|$ and §7. Cauchy's derivative estimate makes the difference a constant $B$. If $B\notin\{0,\lambda\}$, take $w=1-\lambda/B$, a nonzero value different from 1. Then $1/v=0$ at a noninteger, impossible. Thus $v=(w-1)/\lambda$ or $v=(1-w^{-1})/\lambda$. In either case
+$$
+ qv(v'-1)=(v'-1)/v=A,\qquad A\in\{\lambda,-\lambda\}.
+$$
+The same nonzero constant works for the whole limiting configuration. The growth estimate for $q$ is essential here.
 
-Join each $b_k$ to $b_{k+j}$ by a segment. If two intersect, use the longer edge's chart. Both endpoints of the shorter then lie in a bounded disk and must be consecutive labels $k+mj,k+(m+1)j$ for bounded $m$. In the limit the segments are $[0,1]$ and $[m,m+1]$. Only the same edge or one of its two neighbors is possible, and adjacent edges share only their endpoint because the directions approach each other. Thus there are pairwise disjoint simple polygons. Choose an innermost polygon, with no other marked point in its interior. Orient it positively. If reversed, use $-j$, the edge in the reverse direction, and replace the limiting pair by $-v(-x),q(-x)$. This preserves periodicity, unit derivatives at the marks and the product identity.
+Return to the finite cycle and set $V=(F-\mathrm{id})/\tau$. At every mark $b$ one has $V(b)=0$ and $V'(b)=1$. Thus
+$$
+ J=Q V (V'-1)
+$$
+extends to an entire polynomial. Explicitly one may sum
+$$
+ (1+a_b(z-b))\frac{V(z)-V(b)}{z-b}\frac{V'(z)-V'(b)}{z-b}
+$$
+over the marks, using the analytic values of the divided differences at $z=b$. This avoids any convention for the value of $Q$ at its poles. Take a primitive $L$ of $J$ on the plane.
 
-Conjugate $\tilde F$ by $T_k$ and use the convergence of $T_k$ and its derivative to the identity to get
+Use the maps $Y_k=P^k\Psi=b_k+\ell_k T_k$, so $Y_k(0)=b_k$ and $Y_k(1)=P^k(b_j)$ is another mark. Write $v_n=(\tilde F-\mathrm{id})/\tau$ and $U_k=V(Y_k)/\ell_k$. Commutation gives
 $$
- \frac{F(b_k+e_k x)-b_k-e_k x}{\tau e_k}\longrightarrow v(x)
+ U_k(x)=\frac{T_k(x+\tau v_n(x))-T_k(x)}{\tau}.
 $$
-locally uniformly in $x$, uniformly in $k$. The same change of length in (3) gives $e_k^2Q(b_k+e_k x)\to q(x)$ off the integers. The function $H(z)=Q(z)(F(z)-z)^2/\tau^2$ is entire since the poles cancel. It tends uniformly to 1 on all edges by the product identity, using the maximum principle on small endpoint disks to include the vertices. The maximum principle on the polygon interior for $H-1$ excludes any interior zero of $H$. There are no poles of $Q$ inside. Thus $F(z)-z$ has no interior zero and its only zeros on the edges are the simple vertices.
-
-On each edge consider the quotient
+Because $v_n\to v$ and $T_k'\to1$ locally uniformly, integration on the short segment gives $U_k\to v$ locally uniformly, uniformly in $k$. The derivatives converge as well. Use (3) after removing the normalization. On the circle $|x|=3/2$, which stays away from the integer poles, the identity
 $$
- \frac{F(b_k+t e_k)-b_k-t e_k}{\tau e_k\,t(1-t)},\qquad 0\le t\le1.
+ Y_k' J(Y_k)=(\Psi_k^*Q)(T_k)\,U_k\,(U_k'-T_k')
 $$
-It has endpoint values exactly $1,-1$ by the derivative at the two fixed points. It converges uniformly including the endpoints to the nonvanishing path $v(t)/(t(1-t))$, using holomorphic convergence and the two fixed zeros. Therefore every open edge has the same change $(2h+1)\pi$ of argument of $F(z)-z$. The straight-line homotopy of quotients fixes endpoints, so no approximation error accumulates. On the other hand the sum of these changes equals the sum of the interior angles. Indeed indent each vertex by a tiny circular arc inside the polygon. The resulting loop encloses no zeros and its argument change is zero. The change on the indented arc tends to the negative interior angle because the vertex zero is simple. With $m$ edges this gives $m(2h+1)=m-2$, impossible for $m>1$. This proves the proposed contradiction.
+gives uniform convergence to $A$. The left side is entire, so the bound $|Y_k'J(Y_k)/A-1|\le1/2$ holds throughout the closed disk for every $k$ once the sequence index is large. Integrating along $[0,1]$ yields
+$$
+ \Re(L(Y_k(1))/A)\ \ge\ \Re(L(b_k)/A)+1/2 .
+$$
+Choose a mark maximizing $\Re(L(b_k)/A)$. The other endpoint is also a mark, a contradiction. There is no topological assumption on the curves $Y_k([0,1])$.
 
 ## Scope and checks still needed
 
@@ -217,8 +240,8 @@ The proposed contradiction yields a common $R>1$ in [the marked regularity state
 
 The main remaining formal obligations are as follows.
 
-1. Identify the residues with the derivative formula of §1, or obtain the required size and transport bounds directly from their recurrence.
-2. Establish compactness of the normalized differentials, including escape of the affine coefficients, and the separation estimates for variable-scale continuation. Combine the clearance grid and bounded overlap with lower and upper mass estimates to justify the monodromy contradiction.
-3. Use the filled disk to pass back through the cycle to uniform affine transport. Verify explicitly how moving marks are recovered in the source chart.
-4. Justify all limits used in the displacement argument, particularly uniform control of the annular means, vanishing of the poles of $S$ and integrability in a fundamental region. A second check is needed at the two ends of the periodic strip.
-5. Construct the finite polygons and check winding at vertices. Uniform convergence through the two zeros on every edge and the absence of enclosed poles are essential.
+1. Normalize at a closest pair after choosing the frame. Prove the limiting configuration and the bounded-overlap and disjointness claims of §5 for arbitrary fixed compact sets.
+2. Establish compactness of the normalized differentials on the whole plane away from the limiting marks, including the case when the affine coefficients escape. Prove transport into every moving chart as in (3).
+3. Justify the displacement estimate and all limits in §6, particularly uniform control of the annular means and the principal parts of the limiting differential.
+4. Verify the fundamental-region estimate and the two ends of the periodic strip in §7. Finiteness of the integral suffices for that step, so the weaker global loss budget from Lean is adequate.
+5. Formalize the periodic classification, the analytic extension at every mark, and uniform convergence on the fixed circle in §8.

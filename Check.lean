@@ -12,6 +12,46 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StationaryAccess
+import MandelbrotArea.StationaryAffine
+import MandelbrotArea.StationaryAlternate
+import MandelbrotArea.StationaryAlternateMass
+import MandelbrotArea.StationaryBudget
+import MandelbrotArea.StationaryCancel
+import MandelbrotArea.StationaryCenter
+import MandelbrotArea.StationaryChart
+import MandelbrotArea.StationaryCircuit
+import MandelbrotArea.StationaryClosure
+import MandelbrotArea.StationaryCrowding
+import MandelbrotArea.StationaryDefect
+import MandelbrotArea.StationaryEquality
+import MandelbrotArea.StationaryFar
+import MandelbrotArea.StationaryFloor
+import MandelbrotArea.StationaryLarge
+import MandelbrotArea.StationaryLimits
+import MandelbrotArea.StationaryMassImage
+import MandelbrotArea.StationaryMotion
+import MandelbrotArea.StationaryNearby
+import MandelbrotArea.StationaryNode
+import MandelbrotArea.StationaryNormal
+import MandelbrotArea.StationaryPatch
+import MandelbrotArea.StationaryPeak
+import MandelbrotArea.StationaryPositive
+import MandelbrotArea.StationaryPrincipal
+import MandelbrotArea.StationaryPrincipalOverlap
+import MandelbrotArea.StationaryProfile
+import MandelbrotArea.StationaryPropagate
+import MandelbrotArea.StationaryRemainder
+import MandelbrotArea.StationaryResidue
+import MandelbrotArea.StationaryRoute
+import MandelbrotArea.StationarySample
+import MandelbrotArea.StationarySaturation
+import MandelbrotArea.StationarySecond
+import MandelbrotArea.StationarySlope
+import MandelbrotArea.StationaryTail
+import MandelbrotArea.StationaryTracks
+import MandelbrotArea.StationaryUniform
+import MandelbrotArea.StationaryWeights
 import MandelbrotArea.StationaryTransfer
 import MandelbrotArea.StationaryExcess
 import MandelbrotArea.StationaryPoles
@@ -2718,6 +2758,126 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Stationary.access
+#check Periods.Stationary.access_properties
+#check Periods.Stationary.access_lift
+#check Periods.Stationary.access_point
+#check Periods.Stationary.affine_deriv_bound
+#check Periods.Stationary.affine_bound
+#check Periods.Stationary.reach_label
+#check Periods.Stationary.splice
+#check Periods.Stationary.alternative
+#check Periods.Stationary.alternate_mass
+#check Periods.Stationary.weighted_error
+#check Periods.Stationary.budget
+#check Periods.Stationary.product_analytic
+#check Periods.Stationary.product_upper
+#check Periods.Stationary.product_lower
+#check Periods.Stationary.cancel_poles
+#check Periods.Stationary.principal_centered
+#check Periods.Stationary.Centered.mono
+#check Periods.Stationary.Centered.transport
+#check Periods.Stationary.chart
+#check Periods.Stationary.coord
+#check Periods.Stationary.chart_injective
+#check Periods.Stationary.coord_injective
+#check Periods.Stationary.chart_analytic
+#check Periods.Stationary.coord_analytic
+#check Periods.Stationary.chart_deriv
+#check Periods.Stationary.coord_deriv
+#check Periods.Stationary.chart_dist
+#check Periods.Stationary.coord_dist
+#check Periods.Stationary.chart_center
+#check Periods.Stationary.coord_norm
+#check Periods.Stationary.Along
+#check Periods.Stationary.circuit
+#check Periods.Stationary.Sample.close_lift
+#check Periods.Stationary.Sample.large_return
+#check Periods.Stationary.Centered
+#check Periods.Stationary.Centered.node_region
+#check Periods.Stationary.crowding
+#check Periods.Stationary.defect_limit
+#check Periods.Stationary.weighted_close
+#check Periods.Stationary.saturation_eq
+#check Periods.Stationary.far
+#check Periods.Stationary.floor_mass
+#check Periods.Stationary.large
+#check Periods.Stationary.limits
+#check Periods.Stationary.image_mass
+#check Periods.Stationary.chart_image_ball
+#check Periods.Stationary.chart_lift
+#check Periods.Stationary.speed
+#check Periods.Stationary.speed_pos
+#check Periods.Stationary.Inverse.deriv_speed
+#check Periods.Stationary.motion
+#check Periods.Stationary.Sample.neighbor
+#check Periods.Stationary.Sample.near_one
+#check Periods.Stationary.Inverse.mono
+#check Periods.Stationary.node_drop
+#check Periods.Stationary.Inverse.node_slope
+#check Periods.Stationary.Inverse.speed_ratio
+#check Periods.Stationary.Inverse.same_node
+#check Periods.Stationary.Inverse.tail_bounds
+#check Periods.Stationary.normal
+#check Periods.Stationary.Sample.small_error
+#check Periods.Stationary.Sample.patch_error
+#check Periods.Stationary.pull_chart
+#check Periods.Stationary.peak
+#check Periods.Stationary.positive
+#check Periods.Stationary.Inverse.mul_deriv
+#check Periods.Stationary.Inverse.node_deriv
+#check Periods.Stationary.principal_deriv
+#check Periods.Stationary.principal_bounds
+#check Periods.Stationary.principal
+#check Periods.Stationary.chart_avoids
+#check Periods.Stationary.principal_overlap
+#check Periods.Stationary.Profile
+#check Periods.Stationary.profile
+#check Periods.Stationary.propagate
+#check Periods.Stationary.inverses
+#check Periods.Stationary.pole_remainder
+#check Periods.Stationary.affine_remainder
+#check Periods.Stationary.remainder
+#check Periods.Stationary.residue_second
+#check Periods.Stationary.frame_injective
+#check Periods.Stationary.residue_add
+#check Periods.Stationary.residue_bound
+#check Periods.Stationary.residue_scaled
+#check Periods.Stationary.Along.truncate
+#check Periods.Stationary.route
+#check Periods.Stationary.Sample
+#check Periods.Stationary.sample
+#check Periods.Stationary.Sample.X
+#check Periods.Stationary.Sample.μ
+#check Periods.Stationary.Sample.Q
+#check Periods.Stationary.Sample.f
+#check Periods.Stationary.Sample.T
+#check Periods.Stationary.Sample.F
+#check Periods.Stationary.Sample.pos
+#check Periods.Stationary.Sample.rp
+#check Periods.Stationary.Sample.mp
+#check Periods.Stationary.Sample.loss_zero
+#check Periods.Stationary.saturate
+#check Periods.Stationary.second
+#check Periods.Stationary.weighted
+#check Periods.Stationary.weighted_eq
+#check Periods.Stationary.weighted_zero
+#check Periods.Stationary.weighted_control
+#check Periods.Stationary.disk_count
+#check Periods.Stationary.tail
+#check Periods.Stationary.track_alternative
+#check Periods.Stationary.Sample.uniformize
+#check Periods.Stationary.Sample.uniform_disks
+#check Periods.Stationary.Sample.concentrate
+#check Periods.Stationary.Sample.growing
+#check Periods.Stationary.Sample.complex_limit
+#check Periods.Stationary.regular_away
+#check Periods.Stationary.weights
+#check Periods.Stationary.principal_weight
+#check Periods.Stationary.chart_zero
+#check Periods.Stationary.coord_self
+#check Periods.Stationary.chart_coord
+#check Periods.Stationary.coord_chart
 #check Periods.CenterGap.packing_family
 #check Periods.Stationary.transfer_at
 #check Periods.Stationary.transfer_pointwise
@@ -11597,6 +11757,126 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Stationary.access
+#print axioms Periods.Stationary.access_properties
+#print axioms Periods.Stationary.access_lift
+#print axioms Periods.Stationary.access_point
+#print axioms Periods.Stationary.affine_deriv_bound
+#print axioms Periods.Stationary.affine_bound
+#print axioms Periods.Stationary.reach_label
+#print axioms Periods.Stationary.splice
+#print axioms Periods.Stationary.alternative
+#print axioms Periods.Stationary.alternate_mass
+#print axioms Periods.Stationary.weighted_error
+#print axioms Periods.Stationary.budget
+#print axioms Periods.Stationary.product_analytic
+#print axioms Periods.Stationary.product_upper
+#print axioms Periods.Stationary.product_lower
+#print axioms Periods.Stationary.cancel_poles
+#print axioms Periods.Stationary.principal_centered
+#print axioms Periods.Stationary.Centered.mono
+#print axioms Periods.Stationary.Centered.transport
+#print axioms Periods.Stationary.chart
+#print axioms Periods.Stationary.coord
+#print axioms Periods.Stationary.chart_injective
+#print axioms Periods.Stationary.coord_injective
+#print axioms Periods.Stationary.chart_analytic
+#print axioms Periods.Stationary.coord_analytic
+#print axioms Periods.Stationary.chart_deriv
+#print axioms Periods.Stationary.coord_deriv
+#print axioms Periods.Stationary.chart_dist
+#print axioms Periods.Stationary.coord_dist
+#print axioms Periods.Stationary.chart_center
+#print axioms Periods.Stationary.coord_norm
+#print axioms Periods.Stationary.Along
+#print axioms Periods.Stationary.circuit
+#print axioms Periods.Stationary.Sample.close_lift
+#print axioms Periods.Stationary.Sample.large_return
+#print axioms Periods.Stationary.Centered
+#print axioms Periods.Stationary.Centered.node_region
+#print axioms Periods.Stationary.crowding
+#print axioms Periods.Stationary.defect_limit
+#print axioms Periods.Stationary.weighted_close
+#print axioms Periods.Stationary.saturation_eq
+#print axioms Periods.Stationary.far
+#print axioms Periods.Stationary.floor_mass
+#print axioms Periods.Stationary.large
+#print axioms Periods.Stationary.limits
+#print axioms Periods.Stationary.image_mass
+#print axioms Periods.Stationary.chart_image_ball
+#print axioms Periods.Stationary.chart_lift
+#print axioms Periods.Stationary.speed
+#print axioms Periods.Stationary.speed_pos
+#print axioms Periods.Stationary.Inverse.deriv_speed
+#print axioms Periods.Stationary.motion
+#print axioms Periods.Stationary.Sample.neighbor
+#print axioms Periods.Stationary.Sample.near_one
+#print axioms Periods.Stationary.Inverse.mono
+#print axioms Periods.Stationary.node_drop
+#print axioms Periods.Stationary.Inverse.node_slope
+#print axioms Periods.Stationary.Inverse.speed_ratio
+#print axioms Periods.Stationary.Inverse.same_node
+#print axioms Periods.Stationary.Inverse.tail_bounds
+#print axioms Periods.Stationary.normal
+#print axioms Periods.Stationary.Sample.small_error
+#print axioms Periods.Stationary.Sample.patch_error
+#print axioms Periods.Stationary.pull_chart
+#print axioms Periods.Stationary.peak
+#print axioms Periods.Stationary.positive
+#print axioms Periods.Stationary.Inverse.mul_deriv
+#print axioms Periods.Stationary.Inverse.node_deriv
+#print axioms Periods.Stationary.principal_deriv
+#print axioms Periods.Stationary.principal_bounds
+#print axioms Periods.Stationary.principal
+#print axioms Periods.Stationary.chart_avoids
+#print axioms Periods.Stationary.principal_overlap
+#print axioms Periods.Stationary.Profile
+#print axioms Periods.Stationary.profile
+#print axioms Periods.Stationary.propagate
+#print axioms Periods.Stationary.inverses
+#print axioms Periods.Stationary.pole_remainder
+#print axioms Periods.Stationary.affine_remainder
+#print axioms Periods.Stationary.remainder
+#print axioms Periods.Stationary.residue_second
+#print axioms Periods.Stationary.frame_injective
+#print axioms Periods.Stationary.residue_add
+#print axioms Periods.Stationary.residue_bound
+#print axioms Periods.Stationary.residue_scaled
+#print axioms Periods.Stationary.Along.truncate
+#print axioms Periods.Stationary.route
+#print axioms Periods.Stationary.Sample
+#print axioms Periods.Stationary.sample
+#print axioms Periods.Stationary.Sample.X
+#print axioms Periods.Stationary.Sample.μ
+#print axioms Periods.Stationary.Sample.Q
+#print axioms Periods.Stationary.Sample.f
+#print axioms Periods.Stationary.Sample.T
+#print axioms Periods.Stationary.Sample.F
+#print axioms Periods.Stationary.Sample.pos
+#print axioms Periods.Stationary.Sample.rp
+#print axioms Periods.Stationary.Sample.mp
+#print axioms Periods.Stationary.Sample.loss_zero
+#print axioms Periods.Stationary.saturate
+#print axioms Periods.Stationary.second
+#print axioms Periods.Stationary.weighted
+#print axioms Periods.Stationary.weighted_eq
+#print axioms Periods.Stationary.weighted_zero
+#print axioms Periods.Stationary.weighted_control
+#print axioms Periods.Stationary.disk_count
+#print axioms Periods.Stationary.tail
+#print axioms Periods.Stationary.track_alternative
+#print axioms Periods.Stationary.Sample.uniformize
+#print axioms Periods.Stationary.Sample.uniform_disks
+#print axioms Periods.Stationary.Sample.concentrate
+#print axioms Periods.Stationary.Sample.growing
+#print axioms Periods.Stationary.Sample.complex_limit
+#print axioms Periods.Stationary.regular_away
+#print axioms Periods.Stationary.weights
+#print axioms Periods.Stationary.principal_weight
+#print axioms Periods.Stationary.chart_zero
+#print axioms Periods.Stationary.coord_self
+#print axioms Periods.Stationary.chart_coord
+#print axioms Periods.Stationary.coord_chart
 #print axioms Periods.CenterGap.packing_family
 #print axioms Periods.Stationary.transfer_at
 #print axioms Periods.Stationary.transfer_pointwise
