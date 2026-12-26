@@ -972,3 +972,11 @@ A path is called peripheral when its class has representatives in every neighbor
 * Its two lifted sides coincide.
 
 A peripheral path has a representative inside one centered chart disk. There it agrees with its reversal up to homotopy by [comparing two caps](MandelbrotArea/EndReversalLoop.lean). An exchange of distinct sides cannot preserve a class since no deck transformation can flip a passage. For equal sides choose a constant exterior middle at a low point and identical radial caps. The resulting loop lies inside one disk with a single mark and shrinks there by positive factors. The two physical endpoint marks can agree even for distinct lifted sides.
+
+## Projecting a path with all inverse marks retained
+
+Let $Q$ be the iterate of the pushed quadratic and $M$ the target marks. Retain $Q^{-1}M$ in the physical plane. A [physical sheet](MandelbrotArea/PhysicalSheetBasic.lean) is a continuous $G$ on the open disk with $Q\circ G$ equal to the target projection. For the caps use the full preimages of the two target neighborhoods. They need not be connected.
+
+[FullClass.project](MandelbrotArea/PhysicalSheetMain.lean) sends the complete witness to the target at the same height. When the marks form the indicated nontrivial cycle, peripheral status is equivalent to equality of the two target sides even upstairs. One direction projects the homotopy. In the other direction a small representative lifts into a prescribed neighborhood by the [finite-fiber argument](MandelbrotArea/MarkedJoinPeripheral.lean).
+
+Two inverse caps over the same marked chart disk with the same unmarked tip are homotopic with fixed endpoints. Project the caps, straighten and lift the resulting homotopy. On positive times the lift is [unique from its tip](MandelbrotArea/PhysicalSheetTip.lean), by [induction through the quadratic signs](MandelbrotArea/PhysicalSheetUnique.lean). Continuity gives agreement at the initial mark. In particular the initial inverse marks must be equal.

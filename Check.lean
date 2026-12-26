@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PhysicalSheetBasic
+import MandelbrotArea.PhysicalSheetCaps
+import MandelbrotArea.PhysicalSheetMain
+import MandelbrotArea.PhysicalSheetMove
+import MandelbrotArea.PhysicalSheetProject
+import MandelbrotArea.PhysicalSheetTip
+import MandelbrotArea.PhysicalSheetUnique
 import MandelbrotArea.EndReversalBasic
 import MandelbrotArea.EndReversalLoop
 import MandelbrotArea.EndReversalMain
@@ -3659,6 +3666,26 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.PhysicalSheet
+#check Periods.Renorm.Coverage.Surface.FullClass
+#check Periods.Renorm.Coverage.Surface.FullClass.horizontal
+#check Periods.Renorm.Coverage.Surface.PhysicalSheet.avoids
+#check Periods.Renorm.Coverage.Surface.push_cont
+#check Periods.Renorm.Coverage.Surface.OpenCap.project
+#check Periods.Renorm.Coverage.Surface.CapJoin.project
+#check Periods.Renorm.Coverage.Surface.CapJoin.project_path
+#check Periods.Renorm.Coverage.Surface.FullClass.project
+#check Periods.Renorm.Coverage.Surface.FullClass.peripheral_iff
+#check Periods.Renorm.Coverage.Surface.full_tip_same
+#check Periods.Renorm.Coverage.Surface.FullClass.same
+#check Periods.Renorm.Coverage.Surface.FullClass.reverse
+#check Periods.Renorm.Coverage.Surface.FullClass.mono
+#check Periods.Renorm.Coverage.Surface.FullClass.move
+#check Periods.Renorm.Coverage.Surface.push_same
+#check Periods.Renorm.Coverage.Surface.push_peripheral
+#check Periods.Renorm.Coverage.Surface.push_tip
+#check Periods.Renorm.Coverage.Surface.push_tip_same
+#check Periods.Renorm.Coverage.Surface.push_unique
 #check Periods.Renorm.Coverage.Surface.midCut
 #check Periods.Renorm.Coverage.Surface.lateCut
 #check Periods.Renorm.Coverage.Surface.midCut_in
@@ -15084,6 +15111,26 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet
+#print axioms Periods.Renorm.Coverage.Surface.FullClass
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.horizontal
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet.avoids
+#print axioms Periods.Renorm.Coverage.Surface.push_cont
+#print axioms Periods.Renorm.Coverage.Surface.OpenCap.project
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.project
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.project_path
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.project
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.peripheral_iff
+#print axioms Periods.Renorm.Coverage.Surface.full_tip_same
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.same
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.reverse
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.mono
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.move
+#print axioms Periods.Renorm.Coverage.Surface.push_same
+#print axioms Periods.Renorm.Coverage.Surface.push_peripheral
+#print axioms Periods.Renorm.Coverage.Surface.push_tip
+#print axioms Periods.Renorm.Coverage.Surface.push_tip_same
+#print axioms Periods.Renorm.Coverage.Surface.push_unique
 #print axioms Periods.Renorm.Coverage.Surface.midCut
 #print axioms Periods.Renorm.Coverage.Surface.lateCut
 #print axioms Periods.Renorm.Coverage.Surface.midCut_in
