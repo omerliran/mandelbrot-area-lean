@@ -141,7 +141,7 @@ Here is the [finite replacement test](MandelbrotArea/ReturnFramePatch.lean). At 
 
 Lean proves [uniform separation from this exit](MandelbrotArea/ReturnFrameShadow.lean). There is a common radius $\rho>0$ about every earlier mark inside $E$ and a common bound $C$ on expansion relative to that mark on the disk. If $|h_n-h_i|<\rho/(C+1)^J$ for some $i<n$, the next $J$ steps shadow earlier marks. Whenever the reference orbit reaches $h_n$, restart it at $h_i$. The error grows by at most a factor $C+1$ in the inductive bound. This contradicts exit, including when $i=n-1$.
 
-Thus [coverage follows](MandelbrotArea/ReturnFrameAmple.lean) from a strict witness at $c$ of the final finite depth at arbitrarily high periods, the replacement test with common $J$, and the path comparisons of the preceding section. Establishing these remaining conditions from primitive returns is open in this development.
+Thus [coverage follows](MandelbrotArea/ReturnFrameAmple.lean) from a strict witness at $c$ of the final finite depth at arbitrarily high periods, the replacement test with common $J$, and the path comparisons of the preceding section. The next two sections discharge the path comparisons.
 
 ## Comparing different return disks
 
@@ -166,3 +166,30 @@ A small closed ball about the limiting point of any long surviving trajectory, t
 ### Transporting the classes
 
 For sufficiently deep itineraries both zero and $B$ survive the comparison depth. After undoing the scaling, the two physical sources therefore contain [a common path](MandelbrotArea/CommonReturnCenter.lean) between $z_p$ and zero. They miss the earlier marks. All paths between these endpoints in either source are homotopic to that path in the punctured plane. Local transport follows by [adjusting the endpoints](MandelbrotArea/CommonReturnTrailShiftJoin.lean) of an entire compact homotopy and [passing to a limit of weak witnesses](MandelbrotArea/CommonReturnTrailMove.lean) along any converging ultrafilter. The same argument works at a center with the constant path. This first application of the comparison theorem concerns the physical marked orbit. The paths on the frontier for the two root counts involve additional avoidance of later marks.
+
+## A disk replacement criterion
+
+Lean now proves [coverage from two disk tests](MandelbrotArea/BoundaryTrailAutomatic.lean). Fix bounds $b$, a finite allowance $J$ and any minimum depth $l$. There are depths $l\le k\le N$ such that $\mathrm{Ample}(c)$ follows if, for arbitrarily large periods $p$, the following both hold.
+
+1. At $c$ there is a strict disk witness of depth $N$.
+2. At every depth $k\le n\le N$, on the frontier of the open component through $c$, a weak witness whose critical orbit stays in its open source through time $n+J$ can be replaced by a strict witness of depth $n$ at that same parameter.
+
+The second test forces exit from every weak source by time $n+J$. The two path comparisons on the frontier follow from that exit. In particular, one need not choose the disks continuously in the parameter. The test still requires uniform geometric estimates to apply it to primitive returns.
+
+### Paths to the first return
+
+Write $P Y=E\cap R^{-1}(Y)$ and $C_i(Y)=\bigcap_{t=0}^i R^{-t}(Y)$. Use open disks $Y\subseteq E$ with $P Y\subseteq Y$. Let $d$ be the first index with $h_d\notin Y$. When $d\ge2$, [the terminal disk](MandelbrotArea/BoundaryTrailFirst.lean) $C_{d-2}(Y)$ contains $0,h_1$. The square chart gives the disk property by [successive pullbacks](MandelbrotArea/BoundaryTrailCuts.lean). If $2d\ge n+J+2$ this disk misses every $h_j$ with $2\le j\le n$. Indeed for $j\le d$ the tests reach the first failure. For $j>d$ they reach the forced exit from $E$.
+
+Whenever $P Y\subseteq Y'\subseteq Y$, [the two first failures differ by at most one](MandelbrotArea/BoundaryTrailFirstCompare.lean). Equal failures give inclusion of terminal disks in the original order. A difference of one gives reverse inclusion. Either way paths between the same endpoints agree up to homotopy avoiding all the later marks.
+
+For two sources $E,E'$ take the component $D$ of $E\cap E'$ through zero. For some fixed $a$ the comparison above gives $C_a(E),C_a(E')\subseteq D$. In particular $D$ contains both endpoints at sufficiently large $n$. [Both pullbacks](MandelbrotArea/BoundaryTrailCross.lean) of $D$ stay in $D$. In the first source take the [chain](MandelbrotArea/BoundaryTrailChain.lean)
+$$
+ Y_i=\operatorname{cc}_0(D\cap C_i(E)),\qquad 0\le i\le a .
+$$
+It runs from $D$ to $C_a(E)$ with $P Y_i\subseteq Y_{i+1}\subseteq Y_i$. Each first failure is at least $n-a$, so $n\ge 2a+J+2$ suffices. The terminal disk for $C_a(E)$ is identical to that for $E$ because the failure index drops by $a$. Repeating in the second source gives the same class through the terminal disk for $D$.
+
+To move paths, use a slightly smaller source $\psi(D_s)$ with $r<s<1$. It contains $P E$. Choose $s$ [avoiding all tested inverse radii](MandelbrotArea/BoundaryTrailAvoid.lean) through time $n+J$. The first failure is then stable under convergence of the charts. Compact paths persist with the endpoint adjustments used above. This gives [local compatibility](MandelbrotArea/BoundaryTrailWitnessMove.lean) even when a mark lies on the original source boundary.
+
+### Paths to earlier marks
+
+For $2i\le n$, [the disk](MandelbrotArea/BoundaryTrailSecond.lean) $C_J(E)$ contains $0,h_i$ for sufficiently large $n$, and omits $h_n$ by forced exit. The two choices contain the common disk $C_{a+J}(E)$ with the same endpoints. This handles the second family of paths. Together with the central comparison this removes every path hypothesis in the finite replacement test.
