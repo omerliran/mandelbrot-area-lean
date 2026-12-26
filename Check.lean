@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SewBlockBasic
+import MandelbrotArea.SewBlockClear
+import MandelbrotArea.SewBlockCut
+import MandelbrotArea.SewBlockList
+import MandelbrotArea.SewBlockMain
+import MandelbrotArea.SewBlockProject
+import MandelbrotArea.SewBlockTransfer
 import MandelbrotArea.SewContactBasic
 import MandelbrotArea.SewContactClear
 import MandelbrotArea.SewContactJump
@@ -3908,6 +3915,21 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.SewBlock
+#check Periods.Renorm.Coverage.Surface.SewBlock.cases_cons
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.nil_iff
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.pos_duration
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.occurrence
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.block_of_clear
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.cut
+#check Periods.Renorm.Coverage.Surface.DiskHit.connector
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.cut_list
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.interval_word
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.word_interval
+#check Periods.Renorm.Coverage.Surface.MatchWord.middle
+#check Periods.Renorm.Coverage.Surface.SewBlock.project
+#check Periods.Renorm.Coverage.Surface.SewBlock.transfer
+#check Periods.Renorm.Coverage.Surface.MatchWord.split_left
 #check Periods.Renorm.Coverage.Surface.CutPiece.prefix
 #check Periods.Renorm.Coverage.Surface.CutPiece.between
 #check Periods.Renorm.Coverage.Surface.DiskCollar.op
@@ -15906,6 +15928,21 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.SewBlock
+#print axioms Periods.Renorm.Coverage.Surface.SewBlock.cases_cons
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.nil_iff
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.pos_duration
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.occurrence
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.block_of_clear
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.cut
+#print axioms Periods.Renorm.Coverage.Surface.DiskHit.connector
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.cut_list
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.interval_word
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.word_interval
+#print axioms Periods.Renorm.Coverage.Surface.MatchWord.middle
+#print axioms Periods.Renorm.Coverage.Surface.SewBlock.project
+#print axioms Periods.Renorm.Coverage.Surface.SewBlock.transfer
+#print axioms Periods.Renorm.Coverage.Surface.MatchWord.split_left
 #print axioms Periods.Renorm.Coverage.Surface.CutPiece.prefix
 #print axioms Periods.Renorm.Coverage.Surface.CutPiece.between
 #print axioms Periods.Renorm.Coverage.Surface.DiskCollar.op

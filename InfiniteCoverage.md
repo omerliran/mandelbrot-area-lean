@@ -1272,3 +1272,9 @@ A connector between significant gaps can contain infinitely many contacts and pe
 At each contact time, take the path along the connector up to that time with its two fixed caps. [For nearby times the intervening piece contracts in the chart](MandelbrotArea/SewContactNear.lean), so the statement that this prefix contracts is locally constant. [Consecutive contact times](MandelbrotArea/SewContactSet.lean) bound a genuine gap, where [peripherality gives the same contraction](MandelbrotArea/SewContactJump.lean).
 
 [Propagation on the compact set of contact times](MandelbrotArea/SewContactPropagate.lean) now carries the assertion from the initial constant middle to the entire connector. [The proof](MandelbrotArea/SewContactMain.lean) handles accumulation points and contacts at the removed center without constructing an infinite concatenation.
+
+## Matching blocks of paths
+
+[Cutting at specified contact times](MandelbrotArea/SewBlockCut.lean) splits the physical word, even if a cut falls on the endpoint of a recorded gap. Conversely [a split in the list](MandelbrotArea/SewBlockList.lean) can be realized by a cut on the original path. Applying these operations twice [identifies contiguous blocks on matching leaves](MandelbrotArea/SewBlockMain.lean).
+
+On an interval with no interior contact with a retained disk, [a nonempty block can be joined](MandelbrotArea/SewBlockClear.lean) because each internal junction is a mark that disappears. The outer endpoints are unrestricted. [Letterwise comparison lifts to the joined paths](MandelbrotArea/SewBlockTransfer.lean) and [projection puts the result in the one-step sewing family](MandelbrotArea/SewBlockProject.lean). The next question is whether this formal joining represents the corresponding original path after its end connectors have been removed.
