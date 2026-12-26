@@ -1,29 +1,25 @@
 # Extending the center gap to parameter estimates
 
-**Conditional theorem, December 26, 2026.** The [uniform gap at centers](CenterMultiplierGap.md) is proved. Here is how to use it for component shape and pointwise coverage. A separate critical-value estimate is required. This argument alone does not prove coverage for arbitrary infinite returns.
+**Lean verification, December 26, 2026.** The [gap at centers](CenterMultiplierGap.md) and the [critical-value exclusion](CriticalValues.md) together give a uniform shape estimate for attracting components. They yield [pointwise coverage in two cases](MandelbrotArea/StationaryRegularity.lean). Whether these cases reach every parameter with infinite returns is a separate question.
 
 ## What Lean verified
 
-* [Core separation](MandelbrotArea/SheetCore.lean) and [omission](MandelbrotArea/SheetShape.lean) are unconditional. The former separates same-period repelling competitors throughout the inner half of every component. The latter applies to any sheet satisfying the stated fiber equations. Its existence on a common larger disk needs a separate argument.
+* [Core separation](MandelbrotArea/SheetCore.lean) and [omission](MandelbrotArea/SheetShape.lean) are unconditional. The former separates same-period repelling competitors throughout the inner half of every component. The latter applies to any sheet satisfying the stated fiber equations. Existence on a common larger disk follows from regularity as described below.
 * The [compact lift](MandelbrotArea/SheetBasis.lean), [marking bounds](MandelbrotArea/SheetDomain.lean), [analytic sectors](MandelbrotArea/SheetSectors.lean) and [sector lifts](MandelbrotArea/SheetLift.lean) give [extension and the converse](MandelbrotArea/SheetExtension.lean) under the hypothesis `Regular R` for some $R>1$. The converse identifies **every** exact marked solution away from multiplier 1, without assuming the parameter is already in $M$.
 * The [growth estimate](MandelbrotArea/SheetGrowth.lean) and [control theorem](MandelbrotArea/SheetShape.lean) give uniform component shape and distance bounds in a smaller common disk under that same hypothesis. There is no condition on the degree of the extension or how often it folds.
-* [Unbounded periods](MandelbrotArea/SheetWeak.lean) and [pointwise coverage](MandelbrotArea/SheetCoverage.lean) give two conditional routes. With regularity as above, arbitrarily weak repelling returns suffice. For parameters with infinite returns, relative attracting disks also suffice. If coverage fails under regularity, the final theorem gives a positive lower bound on the dynamical derivative along shielded visits of comparable size.
+* [Unbounded periods](MandelbrotArea/SheetWeak.lean) and [pointwise coverage](MandelbrotArea/SheetCoverage.lean) give two routes. Arbitrarily weak repelling returns suffice. For parameters with infinite returns, relative attracting disks also suffice. If coverage fails under regularity, the final theorem gives a positive lower bound on the dynamical derivative along shielded visits of comparable size.
 
-All statements are in `MandelbrotArea.Periods.Sheets`. The proof does not use a conclusion from the preprint as a Lean axiom. The precise missing hypothesis can be seen in [the definition of regularity](MandelbrotArea/SheetBasis.lean).
+The implications are in `MandelbrotArea.Periods.Sheets` and the assembled results are in `MandelbrotArea.Periods.Stationary`. The proof does not use a conclusion from the preprint as a Lean axiom. The precise regularity condition can be seen in [the definition of regularity](MandelbrotArea/SheetBasis.lean).
 
-## Input to be proved
+## Uniform regularity
 
 For $p=n+1$ write $\lambda=(f_c^p)'(z)$ and consider the marked equations
 $$
  (c,z)\longmapsto (f_c^p(z)-z,\lambda).
 $$
-The required estimate is a single $R_0>1$ such that the derivative of this map is invertible at every exact $p$-cycle with $1<|\lambda|<R_0$, for every $p$. Equivalently, since $\lambda-1\ne0$, the multiplier has nonzero derivative along the locally moving cycle. This is the repelling part of the critical-value exclusion in [Jaswal, Corollary 1.5](https://hexagonmath.org/2612.06494v1). We treat this as an open obligation in Lean.
+The required estimate is a single $R_0>1$ such that the derivative of this map is invertible at every exact $p$-cycle with $1<|\lambda|<R_0$, for every $p$. Equivalently, since $\lambda-1\ne0$, the multiplier has nonzero derivative along the locally moving cycle. This is the repelling part of the critical-value exclusion in [Jaswal, Corollary 1.5](https://hexagonmath.org/2612.06494v1). The theorem `uniform_regularity` proves this statement for quadratic polynomials.
 
-The [proposed proof and verification record](CriticalValues.md) start by assuming critical multipliers approaching the unit circle and form the invariant rational quadratic differential of the cycle. Compare masses in the different local charts. A packing argument should supply a chart with a large circle separated from the first two periods of critical values. If transfer of mass saturates for an inverse, any different continuation around the circle contributes positive extra mass, which should be impossible. A single closed inverse on an annulus then extends across its disk. Indeed, if $J$ is the forward polynomial, $G$ its inverse and $m\ge0$, the change of variable $z=G(w)$ gives
-$$
- \oint G(w)w^m\,dw=\oint zJ(z)^mJ'(z)\,dz=0.
-$$
-The negative Laurent coefficients vanish. After rescaling at a closest pair of orbit points the continued inverses would force an affine limit. The case of a limiting multiplier 1 still requires a separate argument using the normalized displacement and its winding. The transfer and the circle theorem have now been checked. Forcing the lift to close, the limiting arguments and the winding computation remain to be proved in Lean.
+The [proof and verification record](CriticalValues.md) start with a contrary sequence of singular marked systems. Each cycle gives an invariant rational quadratic differential. Transfer of mass forces a selected inverse branch to close around a circle. Its continuation yields arbitrarily large normalized disks and forces the multipliers to tend to 1. At this limit the displacements divided by the multiplier excess converge to an entire function. The product of its square with the normalized limiting differential is constant. An entire primitive on the original dynamical plane then gives a contradiction.
 
 ## From this input to extended inverse multipliers
 

@@ -12,6 +12,46 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StationaryAbsorb
+import MandelbrotArea.StationaryBase
+import MandelbrotArea.StationaryCentral
+import MandelbrotArea.StationaryCentralZero
+import MandelbrotArea.StationaryConfiguration
+import MandelbrotArea.StationaryControl
+import MandelbrotArea.StationaryDefectDisk
+import MandelbrotArea.StationaryDerivativeControl
+import MandelbrotArea.StationaryEndBounds
+import MandelbrotArea.StationaryEndControl
+import MandelbrotArea.StationaryExtension
+import MandelbrotArea.StationaryExterior
+import MandelbrotArea.StationaryExteriorControl
+import MandelbrotArea.StationaryExteriorMean
+import MandelbrotArea.StationaryExteriorVanish
+import MandelbrotArea.StationaryFiniteGrowth
+import MandelbrotArea.StationaryGlobal
+import MandelbrotArea.StationaryInfinitesimal
+import MandelbrotArea.StationaryInfinity
+import MandelbrotArea.StationaryIntegratedPhase
+import MandelbrotArea.StationaryKernel
+import MandelbrotArea.StationaryPeriodMean
+import MandelbrotArea.StationaryPeriodicInputs
+import MandelbrotArea.StationaryPeriodicModel
+import MandelbrotArea.StationaryPeriodicVanish
+import MandelbrotArea.StationaryPhase
+import MandelbrotArea.StationaryPhaseDisk
+import MandelbrotArea.StationaryPrincipalLimit
+import MandelbrotArea.StationaryRegularSet
+import MandelbrotArea.StationaryRegularity
+import MandelbrotArea.StationaryRelative
+import MandelbrotArea.StationaryRelativeReal
+import MandelbrotArea.StationaryRelativeVariation
+import MandelbrotArea.StationaryRemovable
+import MandelbrotArea.StationarySpeed
+import MandelbrotArea.StationarySpread
+import MandelbrotArea.StationaryStripTail
+import MandelbrotArea.StationaryTranslated
+import MandelbrotArea.StationaryZeroLimit
+import MandelbrotArea.StationaryZeroPhase
 import MandelbrotArea.StationaryCompose
 import MandelbrotArea.StationaryContact
 import MandelbrotArea.StationaryEquivariant
@@ -2801,6 +2841,116 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Stationary.derivative_estimate
+#check Periods.Stationary.absorb
+#check Periods.Stationary.Focus.displ
+#check Periods.Stationary.Focus.φ
+#check Periods.Stationary.Focus.τ
+#check Periods.Stationary.Focus.size
+#check Periods.Stationary.Focus.scale
+#check Periods.Stationary.Focus.rescale
+#check Periods.Stationary.Focus.tau_ne
+#check Periods.Stationary.Focus.size_nn
+#check Periods.Stationary.Focus.scale_pos
+#check Periods.Stationary.Focus.scale_ne_zero
+#check Periods.Stationary.Focus.tau_le
+#check Periods.Stationary.Focus.size_le
+#check Periods.Stationary.Focus.norm_u
+#check Periods.Stationary.Focus.norm_phi
+#check Periods.Stationary.Focus.u_diff
+#check Periods.Stationary.Focus.rescale_diff
+#check Periods.Stationary.Focus.rescale_eq
+#check Periods.Stationary.Focus.rescale_norm
+#check Periods.Stationary.Focus.rescale_zero
+#check Periods.Stationary.Focus.rescale_deriv
+#check Periods.Stationary.Focus.normalized_sum
+#check Periods.Stationary.Focus.central
+#check Periods.Stationary.central_zero
+#check Periods.Stationary.Configuration
+#check Periods.Stationary.Configuration.obtain_data
+#check Periods.Stationary.Configuration.initial
+#check Periods.Stationary.Configuration.second
+#check Periods.Stationary.Configuration.mass
+#check Periods.Stationary.Configuration.product
+#check Periods.Stationary.Configuration.contradiction
+#check Periods.Stationary.regular_of_product
+#check Periods.Stationary.Focus.local_step
+#check Periods.Stationary.Focus.control
+#check Periods.Stationary.relative
+#check Periods.Stationary.relative_defect
+#check Periods.Stationary.relative_bound
+#check Periods.Stationary.Focus.derivative_control
+#check Periods.Stationary.periodic_end_bounds
+#check Periods.Stationary.end_control
+#check Periods.Stationary.extension
+#check Periods.Stationary.Configuration.far
+#check Periods.Stationary.Configuration.exterior
+#check Periods.Stationary.Configuration.finite
+#check Periods.Stationary.exterior_control
+#check Periods.Stationary.exterior_mean
+#check Periods.Stationary.exterior_vanish
+#check Periods.Stationary.periodic_growth_false
+#check Periods.Stationary.finite_growth_bound
+#check Periods.Stationary.finite_growth
+#check Periods.Stationary.Focus.scale_zero
+#check Periods.Stationary.Focus.global_control
+#check Periods.Stationary.Focus.rescaled_limit
+#check Periods.Stationary.Focus.infinitesimal_zero
+#check Periods.Stationary.infinity_of_growth
+#check Periods.Stationary.infinity
+#check Periods.Stationary.Focus.integrated_phase
+#check Periods.Stationary.periodL
+#check Periods.Stationary.periodKernel
+#check Periods.Stationary.periodL_ne
+#check Periods.Stationary.periodL_re
+#check Periods.Stationary.period_exp_norm
+#check Periods.Stationary.period_exp_eq_one_iff
+#check Periods.Stationary.periodKernel_periodic
+#check Periods.Stationary.periodKernel_analytic
+#check Periods.Stationary.period_exp_gap
+#check Periods.Stationary.periodKernel_bound
+#check Periods.Stationary.period_mean
+#check Periods.Stationary.Focus.periodic_inputs
+#check Periods.Stationary.periodKernel_part
+#check Periods.Stationary.periodic_model
+#check Periods.Stationary.periodic_vanish
+#check Periods.Stationary.phase
+#check Periods.Stationary.phase_nn
+#check Periods.Stationary.phase_limit
+#check Periods.Stationary.phase_continuousOn
+#check Periods.Stationary.phase_uniform
+#check Periods.Stationary.difference_limit
+#check Periods.Stationary.phase_eq
+#check Periods.Stationary.phase_disk
+#check Periods.Stationary.Focus.principal_limit
+#check Periods.Stationary.Focus.E_countable
+#check Periods.Stationary.Focus.E_connected
+#check Periods.Stationary.Focus.regular_open
+#check Periods.Stationary.Focus.regular_countable
+#check Periods.Stationary.Focus.regular_connected
+#check Periods.Stationary.Focus.regular_dense
+#check Periods.Stationary.Focus.regular_circle
+#check Periods.Stationary.Configuration.vanish
+#check Periods.Stationary.uniform_regularity
+#check Periods.Stationary.center_control
+#check Periods.Stationary.components_of_weak
+#check Periods.Stationary.ample_of_weak
+#check Periods.Stationary.ample_of_disks
+#check Periods.Stationary.Focus.relative_limit
+#check Periods.Stationary.Focus.relative_data
+#check Periods.Stationary.Focus.real_limit
+#check Periods.Stationary.Focus.relative_variation
+#check Periods.Stationary.Focus.first_variation
+#check Periods.Stationary.Focus.removable_growth
+#check Periods.Stationary.Focus.slope_survives
+#check Periods.Stationary.Focus.slope_restore
+#check Periods.Stationary.Focus.displacement
+#check Periods.Stationary.spread
+#check Periods.Stationary.strip_tail
+#check Periods.Stationary.Configuration.narrow
+#check Periods.Stationary.Configuration.translated
+#check Periods.Stationary.Configuration.removable
+#check Periods.Stationary.Focus.zero_phase
 #check Periods.Stationary.Focus.Track.compose
 #check Periods.Stationary.Focus.Track.commute
 #check Periods.Stationary.Focus.chain
@@ -11967,6 +12117,116 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Stationary.derivative_estimate
+#print axioms Periods.Stationary.absorb
+#print axioms Periods.Stationary.Focus.displ
+#print axioms Periods.Stationary.Focus.φ
+#print axioms Periods.Stationary.Focus.τ
+#print axioms Periods.Stationary.Focus.size
+#print axioms Periods.Stationary.Focus.scale
+#print axioms Periods.Stationary.Focus.rescale
+#print axioms Periods.Stationary.Focus.tau_ne
+#print axioms Periods.Stationary.Focus.size_nn
+#print axioms Periods.Stationary.Focus.scale_pos
+#print axioms Periods.Stationary.Focus.scale_ne_zero
+#print axioms Periods.Stationary.Focus.tau_le
+#print axioms Periods.Stationary.Focus.size_le
+#print axioms Periods.Stationary.Focus.norm_u
+#print axioms Periods.Stationary.Focus.norm_phi
+#print axioms Periods.Stationary.Focus.u_diff
+#print axioms Periods.Stationary.Focus.rescale_diff
+#print axioms Periods.Stationary.Focus.rescale_eq
+#print axioms Periods.Stationary.Focus.rescale_norm
+#print axioms Periods.Stationary.Focus.rescale_zero
+#print axioms Periods.Stationary.Focus.rescale_deriv
+#print axioms Periods.Stationary.Focus.normalized_sum
+#print axioms Periods.Stationary.Focus.central
+#print axioms Periods.Stationary.central_zero
+#print axioms Periods.Stationary.Configuration
+#print axioms Periods.Stationary.Configuration.obtain_data
+#print axioms Periods.Stationary.Configuration.initial
+#print axioms Periods.Stationary.Configuration.second
+#print axioms Periods.Stationary.Configuration.mass
+#print axioms Periods.Stationary.Configuration.product
+#print axioms Periods.Stationary.Configuration.contradiction
+#print axioms Periods.Stationary.regular_of_product
+#print axioms Periods.Stationary.Focus.local_step
+#print axioms Periods.Stationary.Focus.control
+#print axioms Periods.Stationary.relative
+#print axioms Periods.Stationary.relative_defect
+#print axioms Periods.Stationary.relative_bound
+#print axioms Periods.Stationary.Focus.derivative_control
+#print axioms Periods.Stationary.periodic_end_bounds
+#print axioms Periods.Stationary.end_control
+#print axioms Periods.Stationary.extension
+#print axioms Periods.Stationary.Configuration.far
+#print axioms Periods.Stationary.Configuration.exterior
+#print axioms Periods.Stationary.Configuration.finite
+#print axioms Periods.Stationary.exterior_control
+#print axioms Periods.Stationary.exterior_mean
+#print axioms Periods.Stationary.exterior_vanish
+#print axioms Periods.Stationary.periodic_growth_false
+#print axioms Periods.Stationary.finite_growth_bound
+#print axioms Periods.Stationary.finite_growth
+#print axioms Periods.Stationary.Focus.scale_zero
+#print axioms Periods.Stationary.Focus.global_control
+#print axioms Periods.Stationary.Focus.rescaled_limit
+#print axioms Periods.Stationary.Focus.infinitesimal_zero
+#print axioms Periods.Stationary.infinity_of_growth
+#print axioms Periods.Stationary.infinity
+#print axioms Periods.Stationary.Focus.integrated_phase
+#print axioms Periods.Stationary.periodL
+#print axioms Periods.Stationary.periodKernel
+#print axioms Periods.Stationary.periodL_ne
+#print axioms Periods.Stationary.periodL_re
+#print axioms Periods.Stationary.period_exp_norm
+#print axioms Periods.Stationary.period_exp_eq_one_iff
+#print axioms Periods.Stationary.periodKernel_periodic
+#print axioms Periods.Stationary.periodKernel_analytic
+#print axioms Periods.Stationary.period_exp_gap
+#print axioms Periods.Stationary.periodKernel_bound
+#print axioms Periods.Stationary.period_mean
+#print axioms Periods.Stationary.Focus.periodic_inputs
+#print axioms Periods.Stationary.periodKernel_part
+#print axioms Periods.Stationary.periodic_model
+#print axioms Periods.Stationary.periodic_vanish
+#print axioms Periods.Stationary.phase
+#print axioms Periods.Stationary.phase_nn
+#print axioms Periods.Stationary.phase_limit
+#print axioms Periods.Stationary.phase_continuousOn
+#print axioms Periods.Stationary.phase_uniform
+#print axioms Periods.Stationary.difference_limit
+#print axioms Periods.Stationary.phase_eq
+#print axioms Periods.Stationary.phase_disk
+#print axioms Periods.Stationary.Focus.principal_limit
+#print axioms Periods.Stationary.Focus.E_countable
+#print axioms Periods.Stationary.Focus.E_connected
+#print axioms Periods.Stationary.Focus.regular_open
+#print axioms Periods.Stationary.Focus.regular_countable
+#print axioms Periods.Stationary.Focus.regular_connected
+#print axioms Periods.Stationary.Focus.regular_dense
+#print axioms Periods.Stationary.Focus.regular_circle
+#print axioms Periods.Stationary.Configuration.vanish
+#print axioms Periods.Stationary.uniform_regularity
+#print axioms Periods.Stationary.center_control
+#print axioms Periods.Stationary.components_of_weak
+#print axioms Periods.Stationary.ample_of_weak
+#print axioms Periods.Stationary.ample_of_disks
+#print axioms Periods.Stationary.Focus.relative_limit
+#print axioms Periods.Stationary.Focus.relative_data
+#print axioms Periods.Stationary.Focus.real_limit
+#print axioms Periods.Stationary.Focus.relative_variation
+#print axioms Periods.Stationary.Focus.first_variation
+#print axioms Periods.Stationary.Focus.removable_growth
+#print axioms Periods.Stationary.Focus.slope_survives
+#print axioms Periods.Stationary.Focus.slope_restore
+#print axioms Periods.Stationary.Focus.displacement
+#print axioms Periods.Stationary.spread
+#print axioms Periods.Stationary.strip_tail
+#print axioms Periods.Stationary.Configuration.narrow
+#print axioms Periods.Stationary.Configuration.translated
+#print axioms Periods.Stationary.Configuration.removable
+#print axioms Periods.Stationary.Focus.zero_phase
 #print axioms Periods.Stationary.Focus.Track.compose
 #print axioms Periods.Stationary.Focus.Track.commute
 #print axioms Periods.Stationary.Focus.chain

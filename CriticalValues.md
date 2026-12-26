@@ -1,14 +1,14 @@
 # Stationary multipliers and one closed inverse
 
-**Proposed mathematical argument, December 26, 2026.** This is a plan for proving the missing regularity assumption in [the coverage argument](MultiplierSheets.md). The implication from that assumption to coverage in the two stated cases has passed Lean verification. The argument for the assumption below still needs verification. The existence of the requisite disks or weak cycles at every infinitely renormalizable parameter and the value of the area sum are separate questions.
+**Lean verification, December 26, 2026.** The [uniform theorem and its applications](MandelbrotArea/StationaryRegularity.lean) give one radius $R>1$ such that every exact repelling cycle of every quadratic map with multiplier modulus below $R$ is regular for the marked equations. The proof covers the approach to multiplier 1. Together with [the parameter estimates](MultiplierSheets.md) it yields pointwise coverage for arbitrarily weak repelling cycles and for infinite returns with attracting disks of fixed relative size at arbitrarily small scales. It remains to reach all parameters with infinite returns and to evaluate the area sum.
 
 The reference is Manvir Jaswal, [*Nearly neutral cycles of unicritical polynomials*](https://hexagonmath.org/2612.06494v1), especially §§6 and 10.3. The main changes here are a choice of two different charts, a single closed inverse lift around one circle, the normalization of the displacement and a primitive argument on the images of a single segment. We give the details because these changes and their interaction with the limit are potential sources of error. No assertion from this preprint is used as a Lean axiom.
 
-## What Lean verifies so far
+## Guide to the Lean proof
 
-**Unconditional regularity away from 1.** Fix $\varepsilon>0$. There exists $R>1$ such that for every parameter and every exact cycle with $1<|\mu|<R$ and $|\mu-1|\ge\varepsilon$, the derivative of the marked system is invertible. See [regular_away](MandelbrotArea/StationaryUniform.lean). In particular a counterexample sequence to the full estimate must have **complex** multipliers tending to 1. The proof does not yet exclude this last possibility.
+**Unconditional regularity away from 1.** Fix $\varepsilon>0$. There exists $R>1$ such that for every parameter and every exact cycle with $1<|\mu|<R$ and $|\mu-1|\ge\varepsilon$, the derivative of the marked system is invertible. See [regular_away](MandelbrotArea/StationaryUniform.lean). In particular a counterexample sequence to the full estimate must have **complex** multipliers tending to 1. The second part of the proof excludes that possibility.
 
-The code follows §§1–4 and the first part of §5, with several changes to the argument.
+The first part follows §§1–4 and the start of §5. Those sections describe the underlying argument. The implementation uses the following estimates and simplifications.
 
 * Starting with singularity of the exact marked equations, [the transfer calculation](MandelbrotArea/StationaryTransfer.lean) supplies the invariant differential via the cyclic residue recurrence. This works for parameters outside the connectedness locus too. [The second derivative identity](MandelbrotArea/StationarySecond.lean) identifies the simple coefficients.
 * [The shrinking disks](MandelbrotArea/StationaryHoles.lean) and [the global source-plane estimate](MandelbrotArea/StationaryTotal.lean) give $\int \Delta\le 4\pi(|\mu|^4-1)$. This weaker version of the small-mass bound in §1 suffices. [The exact path identity](MandelbrotArea/StationaryPath.lean) and [integrated bounds](MandelbrotArea/StationaryComparison.lean) give the estimates for one or two inverse branches, counting the final node. By [the identity criterion](MandelbrotArea/StationaryIdentity.lean), if the mass of a second lift exceeds the first lift's transport error plus both defect budgets, the lifts agree on the connected chart.
@@ -18,12 +18,7 @@ The code follows §§1–4 and the first part of §5, with several changes to th
 * [The finite choice of tracks](MandelbrotArea/StationaryTracks.lean) fixes both the path clearance and distortion bound uniformly in the period. A [closed lift](MandelbrotArea/StationaryCircle.lean) gives an inverse on the full disk. Otherwise [the competing lift](MandelbrotArea/StationaryAlternate.lean) is spliced into the two-turn inverse on the original input chart. It has [bounded overlap](MandelbrotArea/StationaryCrowding.lean) and [positive normalized mass](MandelbrotArea/StationaryAlternateMass.lean). Thus the comparison forces [closure and univalence](MandelbrotArea/StationaryClosure.lean).
 * [Propagation](MandelbrotArea/StationaryPropagate.lean) gives injective disks of every prescribed enlargement at every mark once the multiplier excess is sufficiently small. [Failed doubling](MandelbrotArea/StationaryNearby.lean) now supplies a second fixed point within twice some frame radius. [Linear approximation](MandelbrotArea/StationaryAffine.lean) at that pair yields $|\mu-1|\le512/R$ for a common injectivity enlargement $R\ge64$. The limit argument is uniformized by testing arbitrary contrary sequences.
 
-**Reduction at multiplier 1.** The [main conditional theorem](MandelbrotArea/StationaryKey.lean), `regular_of_limits`, reduces the remaining problem to two conclusions about any sequence of these singular cycles. Use a complex chart taking the smallest mark and its nearest neighbor to $0,1$ respectively. Write $F_n$ for the full return in that chart. Let $q$ be a nonzero locally uniform limit off the marks of the pulled-back differential divided by $M_n$, and let $d$ be the limit of $1/M_n$. The limits are taken along one ultrafilter. Lean constructs such a $q$ and $d$. The two conclusions still required are
-
-1. The displacements $v_n=(F_n-\mathrm{id})/(\mu_n-1)$ converge locally uniformly to an entire $v$.
-2. The identity $v^2 q=d$ holds away from the limiting marks.
-
-The theorem includes the possibility $d=0$. In that case the product identity forces $v$ to vanish identically, contradicting $v'(0)=1$. For $d>0$ Lean proves the contradiction by the primitive described in §8. Neither limiting conclusion is an axiom of the development. Both appear explicitly in the hypothesis of the conditional theorem.
+**The remaining case at multiplier 1.** Use the chart taking the mark of least frame radius and its closest neighbor to $0,1$. Divide the pulled-back differential by its normalization $M_n$. Its limit off the marks is a nonzero $q$. Let $d$ be the limit of $1/M_n$. [The reduction](MandelbrotArea/StationaryKey.lean) isolates two tasks. The [displacement theorem](MandelbrotArea/StationarySpeed.lean) proves convergence of $v_n=(F_n-\mathrm{id})/(\mu_n-1)$ to an entire $v$ for the full return $F_n$ in this chart. The [limiting configuration](MandelbrotArea/StationaryConfiguration.lean) packages the simultaneous limits. [Vanishing of the variation](MandelbrotArea/StationaryRegularity.lean) then gives $v^2q=d$ away from the limiting marks. The construction includes the possibility $d=0$.
 
 * [Closest coordinates](MandelbrotArea/StationaryFocus.lean) have scale between one and sixteen times the smallest frame radius, so their marks are $1/16$-separated. The second selected mark is at unit distance and there is no closer one. [The limiting marks](MandelbrotArea/StationaryMarks.lean) are closed and discrete. The [nonzero differential limit](MandelbrotArea/StationaryModel.lean) comes from compactness on every compact subset avoiding them. No global convergence near poles is assumed.
 * [Bounded returns](MandelbrotArea/StationaryContact.lean) yield [affine isometries](MandelbrotArea/StationaryIsometry.lean) by using the derivative of the complementary iterate at the image of a point. Both factors are asymptotically bounded below by one and the product approaches one. This avoids first identifying the preimages of moving marks in all charts. [Composition and commutation](MandelbrotArea/StationaryCompose.lean) hold also when the labels cross a full period.
@@ -31,13 +26,13 @@ The theorem includes the possibility $d=0$. In that case the product identity fo
 * [Transport](MandelbrotArea/StationaryNormalized.lean) gives the same limiting normalized differential through any sequence of intermediate iterates. The [cubic growth bound](MandelbrotArea/StationaryPolynomialGrowth.lean) is uniform at every fixed clearance from the marks. Lean also proves the [first variation formula](MandelbrotArea/StationaryVariation.lean) under convergence of the rescaled displacements and a [moving-pole lemma](MandelbrotArea/StationaryMovingPole.lean).
 * Given the displacement limit, [equivariance](MandelbrotArea/StationaryEquivariant.lean) and unit derivatives at the marks follow. The product identity rules out [rotations](MandelbrotArea/StationaryNoRotation.lean). The remaining [translation case](MandelbrotArea/StationaryPeriods.lean) has exactly the integers as limiting marks. The [reciprocal calculation](MandelbrotArea/StationaryReciprocal.lean) uses [periodicity and polynomial growth](MandelbrotArea/StationaryPowerGrowth.lean). [The entire test](MandelbrotArea/StationaryTest.lean) and the [periodic contradiction](MandelbrotArea/StationaryPeriodicEnd.lean) implement §8, including the divided differences at poles.
 
-The endpoint argument in the code only requires cubic growth at the two ends. The periodic difference of reciprocals then has polynomial growth, hence is a polynomial and is constant by periodicity. The stronger estimates in the informal argument are used in the proposed proof of the product identity.
+The endpoint argument in the code only requires cubic growth at the two ends. The periodic difference of reciprocals then has polynomial growth, hence is a polynomial and is constant by periodicity. The product argument in §7 also works with cubic growth. It requires neither a Laurent coefficient estimate for the variation nor a choice of a square root on an end.
 
 ## Target
 
 For $P(z)=z^2+c$, there exists $\eta>0$ such that at every exact $p$-cycle with $1<|\mu|<1+\eta$ the locally continued multiplier has nonzero parameter derivative. At a marked root of $P^p(z)-z$, the derivative in $z$ is $\mu-1$. Thus the determinant of the marked equations is, up to sign, $(\mu-1)\mu'(c)$. For $p=1$ the derivative is $2/(1-\mu)$.
 
-Assume a contrary sequence, with $p\ge2$, $B=\{b_i\}_{i\bmod p}$ an exact cycle, $P(b_i)=b_{i+1}$, $F=P^p$, $\mu=F'(b_i)$, $|\mu|>1$, $|\mu|\to1$, and $\mu'(c)=0$. All data may vary. Extract subsequences as specified below. Only elementary complex analysis, finite packing, the mass identities proved below, and the elementary topology of simple polygons are used.
+Assume a contrary sequence, with $p\ge2$, $B=\{b_i\}_{i\bmod p}$ an exact cycle, $P(b_i)=b_{i+1}$, $F=P^p$, $\mu=F'(b_i)$, $|\mu|>1$, $|\mu|\to1$, and $\mu'(c)=0$. All data may vary. Extract subsequences as specified below. Only elementary complex analysis, finite packing, the mass identities proved below, and the topology of inverse lifts are used.
 
 ## 1. Mass of the differential
 
@@ -71,7 +66,7 @@ $$
 $$
 In detail, telescope the pullbacks of $Q$ by the successive partial branches. At a step the difference is the pullback along the other square root by invariance. Its absolute integral equals that omitted child's mass. These single-branch estimates work for any compact $V$ in the branch domain avoiding poles, including annuli. All statements scale by the same positive normalization. Compare Lemma 6.3. It matters that the last depth is excluded.
 
-**A weaker bound suffices and avoids singular integrals at infinity.** Here is the version planned for Lean. Set $m=|\mu|>1$. Integrate over any compact target away from the poles. Enlarge it to a disk centered at zero so large that its preimage is inside it, and remove small open disks of radii $t r_i$ centered on the marks. Use $r_0=1$ and $r_{i+1}=(2|b_i|+\sigma)r_i$ with $\sigma>0$ so small that $r_p<m^2$. Choose $t$ small enough that $t r_i\le\sigma$ throughout. Then $P$ sends each removed disk into the next, except at the last step where the disk of radius $t r_{p-1}/m^2$ still maps inside the first one. Hence the excess of preimage mass over target mass is bounded by the mass of a single annulus. With $a=t r_{p-1}/m^2$, the annulus has radii $a,m^2a$. Since the double coefficient is one, $|Q|\le 2/a^2$ there when $t$ is sufficiently small. This gives the upper bound $2\pi(m^4-1)$, which is $O(|\mu-1|)$ as $m\to1$.
+**A weaker bound suffices and avoids singular integrals at infinity.** The following bound suffices in Lean. Set $m=|\mu|>1$. Integrate over any compact target away from the poles. Enlarge it to a disk centered at zero so large that its preimage is inside it, and remove small open disks of radii $t r_i$ centered on the marks. Use $r_0=1$ and $r_{i+1}=(2|b_i|+\sigma)r_i$ with $\sigma>0$ so small that $r_p<m^2$. Choose $t$ small enough that $t r_i\le\sigma$ throughout. Then $P$ sends each removed disk into the next, except at the last step where the disk of radius $t r_{p-1}/m^2$ still maps inside the first one. Hence the excess of preimage mass over target mass is bounded by the mass of a single annulus. With $a=t r_{p-1}/m^2$, the annulus has radii $a,m^2a$. Since the double coefficient is one, $|Q|\le 2/a^2$ there when $t$ is sufficiently small. This gives the upper bound $2\pi(m^4-1)$, which is $O(|\mu-1|)$ as $m\to1$.
 
 One can work solely in the source plane. The nonnegative function
 $$
@@ -164,32 +159,9 @@ $$
 $$
 Use the uniform overlap above and $\Theta\to0$. Since $M_p-M_0\to0$, the integral tends to zero uniformly. The holomorphic mean bound on smaller disks and $T_k I_n\to\mathrm{id}$ with local inverses prove (3). For labels tending to a bounded mark, transforming back to chart 0 now proves $g_a^*q=q$. In particular the limiting differential is periodic when these maps are translations.
 
-Put $\tau=\mu-1$. We show that $(\tilde F-\mathrm{id})/\tau$ has a subsequential entire limit $v$. Take any annulus $A$ avoiding the discrete poles, marks and zeros of $q$. Its center is 0 and its radii can be taken arbitrarily large. Define
-$$
- u=I_n-\mathrm{id},\qquad \zeta=I_n^*q_n/q_n-1.
-$$
-Since $|1+\zeta|\ge1+\Re\zeta$, (2), the uniform overlap and uniform lower bound on $|q_n|$ imply
-$$
- \int_A(|\zeta|+\Re\zeta)\le C_A\log|\mu|/N_n\le C_A|\tau|.
-$$
-Fix a circle of interior radius $\rho$ in the annulus and let $\epsilon=\max_{|z|\le\rho}|u|$. If $\epsilon/|\tau|\to\infty$, Cauchy estimates on a smaller circle still in $A$ give $\zeta=O(\epsilon)$ there. The circular mean is independent of radius, as follows by integrating $\zeta(z)/z$. Thus the area mean of $\Re\zeta$ is $O(\epsilon)$ and $\int_A|\zeta|=O(\epsilon)$. Holomorphic mean bounds imply $\zeta/\epsilon$ has locally convergent subsequences with real nonpositive constant limit $\gamma$. The exact identity
-$$
- (1+u')^2=(1+\zeta)\,q_n(z)/q_n(z+u)
-$$
-gives $u'=O(\epsilon)$ on the chosen circle, since $u'\to0$ and $q_n$ and their derivatives are uniformly controlled there. By maximum modulus and equicontinuity, $u/\epsilon$ converges along a subsequence uniformly on the closed disk to a nonzero $w$, with $w(0)=w'(0)=0$. Expanding to first order on the inner portion of $A$ now gives
-$2w'q+wq'=\gamma q$, extending meromorphically to the disk. Order at 0 forces $\gamma=0$, then $w^2q$ is constant and zero at 0, impossible. This proves $\epsilon=O(|\tau|)$. Exhaust the plane and invert near the identity to get the claimed $v$, with $u/\tau\to-v$.
+### Displacement from one regular point
 
-At every $a\in E$ the moving fixed points and their derivatives give $v(a)=0,\ v'(a)=1$. The simple coefficient at the corresponding point in the unnormalized chart is $\tilde F''/(\mu(1-\mu))\to-v''(a)$. In particular $r_0|a_0|$ is bounded. Put $S=2v'q+vq'$ and extract $\tau/|\tau|\to\theta$. On fixed compacts away from $E$ and the zeros of $q$, the integrand of (2) divided by $|\tau|N_n$ in the original coordinates has, in the normalized coordinates, limit
-$$
- D=|S|-\Re(\theta S\overline q/|q|)\ge0.
-$$
-If $N_n\to\infty$, the bound tends to zero, so $S/q$ is constant. Here $q$ is a nonzero affine polynomial by §2. A constant $q$ makes $v'$ constant. With $q$ proportional to $z-z_0$, the Taylor coefficients $v_j$ about $z_0$ satisfy $(2j+1)v_j=0$ for $j\ne1$. Again $v$ is affine, contradicting its zeros at 0 and 1 and $v'(0)=1$.
-
-Hence we can extract bounded $N_n$ tending to a finite value, then remove the normalization altogether. Use $q,S,D$ for the resulting limits. The principal parts of $q$ at $a\in E$ are $(z-a)^{-2}-v''(a)(z-a)^{-1}$. Direct expansion cancels both poles in $S$, so $S$ is entire. The commutation of $G_h$ with $\tilde F$ divided by $\tau$ yields $v(g_a z)=\chi_a v(z)$.
-
-### A shorter displacement argument from one regular point
-
-This is a proposed replacement for the annulus step of §6. We use the forward return $F_n$ in the normalized chart, $u_n=F_n-\mathrm{id}$, $\tau_n=\mu_n-1$, and write $q_n$ for the differential divided by $M_n\ge1$. By §5 and the transport step, $F_n\to\mathrm{id}$ including derivatives, while $q_n\to q$ locally uniformly with derivatives away from $E$, and $q$ is nonzero. All limits may be taken along one ultrafilter. Let $\Omega=\mathbb C\setminus(E\cup q^{-1}(0))$, taking zeros only off $E$. The complement is countable by separation of $E$ and analytic uniqueness on its connected complement. Thus $\Omega$ is open and connected.
+[The Lean proof](MandelbrotArea/StationarySpeed.lean) works directly in the forward chart. We use the forward return $F_n$ in the normalized chart, $u_n=F_n-\mathrm{id}$, $\tau_n=\mu_n-1$, and write $q_n$ for the differential divided by $M_n\ge1$. By §5 and the transport step, $F_n\to\mathrm{id}$ including derivatives, while $q_n\to q$ locally uniformly with derivatives away from $E$, and $q$ is nonzero. All limits may be taken along one ultrafilter. Let $\Omega=\mathbb C\setminus(E\cup q^{-1}(0))$, taking zeros only off $E$. The complement is countable by separation of $E$ and analytic uniqueness on its connected complement. Thus $\Omega$ is open and connected.
 
 On every compact subset of $\Omega$ the function
 $$
@@ -223,27 +195,56 @@ The new proof depends on the mean identity on disks, propagation on the connecte
 
 ## 7. The product is constant
 
-If some $g_a$ has a nontrivial rotation, all elements fix its center by commutation. The orbit is discrete and bounded, hence a finite regular polygon. Otherwise the maps are translations by a discrete subgroup. Two independent periods would make $v$ bounded and constant. Since the subgroup contains 1 and has minimum spacing 1, the remaining case is $E=\mathbb Z$.
+This section follows [the Lean proof](MandelbrotArea/StationaryRegularity.lean). Retain the normalization by $M_n$ and take $1/M_n\to d$ and $\tau_n/|\tau_n|\to\theta$. At every limiting mark $a$, the [values and slopes](MandelbrotArea/StationaryEquivariant.lean) satisfy $v(a)=0$, $v'(a)=1$. Convergence through the moving mark gives the [principal parts](MandelbrotArea/StationaryPrincipalLimit.lean)
+$$
+ q(z)=\frac d{(z-a)^2}-\frac{d v''(a)}{z-a}+\text{holomorphic part}.
+$$
+Thus $T=v^2q$ extends across every mark with $T(a)=d$ and $T'(a)=0$. So $S=2v'q+vq'$ also [extends to an entire function](MandelbrotArea/StationaryExtension.lean). At the marks use $T'/v$, dividing out the common zero. At any other zeros of $v$ use the displayed formula for $S$. Everywhere $T'=vS$.
 
-In the finite case take an open angular sector fundamental for the rotations. In the translation case take $0<\Re z<1$. Any compact contained in this region and away from poles and zeros has overlap one in §5, so (2) gives $\int D\le2\pi$ there after division by $|\tau|$ and passage to the limit. Exhaust the region. Discarded discrete sets and boundary rays or lines have zero area. In the finite case the same argument on all sectors implies integrability over the plane. This removes the need for a period-dependent multiplicity estimate on large disks. If $\log|\mu|=o(|\tau|)$, already $D=0$, so $S/q$ is constant and the poles of $q$ give $S=0$.
+For a compact regular patch $K$ of eventual overlap at most $N$, the [integrated first variation](MandelbrotArea/StationaryIntegratedPhase.lean) gives
+$$
+ \int_K D \le 60\pi N d,\quad
+ D=|S|-\frac{\Re(\theta S\overline q)}{|q|}\ge0.
+$$
+The direction $\theta$ is constant, with $|\theta|=1$. Where $q$ is nonzero and analytic, put $P=\theta S/q$. On a closed disk of radius $r$ about $x$ with $|q|\ge c>0$, the [disk mean estimate](MandelbrotArea/StationaryPhaseDisk.lean) gives
+$$
+ |P(x)|-\Re P(x)\le\frac{\int_{\overline B(x,r)} D}{c\pi r^2}.
+$$
 
-For the general finite case, $q$ is rational by the expansion of §2, with $q(z)\sim c z^m$ at infinity for $c\ne0$, $m\le1$. Let $H(t),D(t)$ denote circular means of $|S|,D$ respectively at radius $t$. The phase of $\overline q$ differs by $O(1/t)$ from a constant times $e^{-im\arg z}$. Hence
-$$
- (1-O(1/t))H(t)\le D(t)+|\gamma_m|t^m,
-$$
-where $\gamma_m$ is the Taylor coefficient of $S$, zero if $m<0$. Integrability gives arbitrarily large $t$ with $D(t)\le1/t$. If $m<0$, all Taylor coefficients vanish by the circle bounds. Otherwise $S$ is a polynomial of degree at most $m$. Along each ray at large radii integrate $(v\sqrt q)'=S/(2\sqrt q)$. Uniform bounds on a fixed starting circle and $|q|\asymp |z|^m$ imply $v=O(|z|)$, impossible.
+### Exterior disks
 
-In the translation case $v,q,S$ are 1-periodic. The expansion in §2 gives
-$$
- |q''(x+iy)|\le C\sum_{j\in\mathbb Z}|x+iy-j|^{-3}=O(|y|^{-2})\qquad(|y|\ge1).
-$$
-The bound uses bounded simple coefficients from periodicity. Integrating twice gives $q=O(1+|y|)$ uniformly over one period. Thus in $w=e^{2\pi iz}$ it has removable singularities at both ends, since logarithmic growth excludes every negative Laurent coefficient. Near the upper end $q=c w^h(1+O(w))$, $h\ge0,\ c\ne0$. Now take horizontal means over one period, corresponding to circles $|w|=t$. With $\gamma_h$ the Laurent coefficient of $S$, the same phase estimate gives
-$$
- (1-O(t))H(t)\le D(t)+|\gamma_h|t^h.
-$$
-Strip integrability gives a sequence $t\to0$ with $D(t)\to0$. All negative coefficients of $S$ vanish and the constant coefficient vanishes if $h>0$. Apply the same argument at the lower end in $1/w$. Consequently $S$ is constant and is zero if $q$ tends to zero at either end. If $q$ has a nonzero limit at the upper end, choose a periodic square root there. Integrating $(v\sqrt q)'=S/(2\sqrt q)$ over one period and taking the upper limit gives $S=0$ as well.
+Two cases yield a differential analytic outside a fixed disk with at most cubic growth and bounded phase mass on all compact regular patches there.
 
-In all remaining cases $S=0$. Thus $(v^2q)'=vS=0$ and the value at 0 yields $v^2q=1$. All zeros of $v$ are exactly $E$. The finite case is impossible since the rotation fixes its center, where equivariance forces a zero of $v$, whereas a nonidentity group element cannot fix any orbit point.
+* If $d=0$, all principal parts vanish. [Maximum modulus on the circles of radius $1/64$](MandelbrotArea/StationaryRemovable.lean) gives the cubic bound for the entire extension. [The phase loss is zero](MandelbrotArea/StationaryZeroPhase.lean) on regular disks, and the finitely many marks in any compact set do not change the integral.
+* If some limiting isometry has nontrivial rotation, commutation makes every isometry fix the same center. The orbit is bounded and discrete, hence [finite](MandelbrotArea/StationaryTypes.lean). Outside a disk containing the marks with a margin of one, use the cubic bound from [the polynomial growth estimate](MandelbrotArea/StationaryPolynomialGrowth.lean) and the uniform multiplicity $N=|E|$.
+
+Analyticity near infinity, polynomial growth and nontriviality imply $|q(x)|\asymp |x|^m$ there for [some integer $m$](MandelbrotArea/StationaryInfinity.lean). On a large circle of radius $2R$ use disks of radius $R$ to bound $|P|-\Re P$ by $O(R^{-m-2})$. The circle mean of $P$ is independent of radius, by integrating $P(z)/z$ around the annulus. Thus the circle mean of $|P|$ is at most $G+O(R^{-m-2})$ for fixed $G$. Cauchy's formula for $S$ now gives the [uniform estimate](MandelbrotArea/StationaryExteriorControl.lean)
+$$
+ \sup_{|z|\le R}|S(z)|\le C(R^{-2}+R^m).
+$$
+For $m<0$ let $R\to\infty$. For $m\ge0$, set $V_R=\max_{|z|=R}|v(z)|$. Since $v(0)=v(1)=0$ and $v'(0)=1$, maximum modulus applied to $v(z)/(z(z-1))$ gives $V_R\ge R(R-1)$. Integrating $T'=vS$ out to a point of maximum gives
+$$
+ c R^m V_R^2\le |T(0)|+2C R^{m+1} V_R.
+$$
+This [contradicts the lower bound](MandelbrotArea/StationaryExteriorVanish.lean) for large $R$. Hence the only possible exterior case has $S=0$.
+
+### Periodic ends
+
+It remains to take $d>0$ and all isometries translations. The unit slope at zero excludes a constant $v$. Independent periods would make $v$ bounded. Equivariance and the nearest neighbor at 1 therefore give [exactly $E=\mathbb Z$ and period 1](MandelbrotArea/StationaryPeriods.lean). Both $q$ and $S$ are periodic as well. Put $H(z)=2\pi i/(\exp(2\pi iz)-1)$. Subtract $dH^2+B H$ from $q$ to cancel the two poles at zero and hence every integer. The remainder is entire and periodic with polynomial growth, so it is constant. This proves the [exact model](MandelbrotArea/StationaryPeriodicModel.lean)
+$$
+ q=dH^2+B H+C.
+$$
+In exponential coordinates this is a nonzero rational function regular at both ends. Factoring the order of any zero there gives [uniform bounds](MandelbrotArea/StationaryEndBounds.lean) at large absolute heights. On either end $0<|q(x)|\le M$ and $|q(x)|\le K |q(y)|$ for $|x-y|\le4$.
+
+Every compact subset of the ends of real width strictly less than one has [overlap at most one](MandelbrotArea/StationaryTranslated.lean). The mass of $D$ on radius $1/4$ disks therefore [tends uniformly to zero](MandelbrotArea/StationaryStripTail.lean) as their centers go to either end. To see this, translate the centers into $[0,1)$ in real part. Split this interval into two half-open intervals of length $1/2$. For each, allow the center interval enlarged by $1/4$ on each side. The supremum of the mass over compact sets in this column on the ends is finite. Take a compact set within $\varepsilon$ of that supremum. A disk in the column sufficiently far out is disjoint from this set, so its mass is at most $\varepsilon$.
+
+The horizontal mean of $P$ over a period is constant on each end. A holomorphic primitive has constant increment under translation by one, and the real mean value theorem places a point with the required real part within distance one of $x$. Two [disk mean estimates](MandelbrotArea/StationaryPeriodMean.lean) imply $|P(x)|\le 4(G+B_0)$ if $|P|-\Re P\le B_0$ on the radius-three disk about $x$, with $G$ fixed. Use the radius-$1/4$ estimate above throughout that disk, with lower bound $|q(x)|/K$. Multiplication by $|q(x)|$ gives, [for some fixed $C_1>0$](MandelbrotArea/StationaryEndControl.lean),
+$$
+ |S(x)|\le C_1|q(x)|+o(1).
+$$
+Consequently $S$ is bounded on the ends and on the middle by periodicity. Liouville makes it constant. A nonzero constant would bound $|q|$ away from zero on both ends. The maximum of $|v|$ on a large disk must be on the ends since it is bounded on the middle strip. Integrating $T'=vS$ as above then forces at most linear growth of $v$, [which is impossible](MandelbrotArea/StationaryPeriodicVanish.lean).
+
+Thus $S=0$ in every case. It follows that $T$ is constant and $T(0)=d$, proving $v^2q=d$ off the marks. For $d=0$ this contradicts $v'(0)=1$ by analytic uniqueness. For $d>0$ divide $q$ by $d$ to undo normalization. The zeros of $v$ are then exactly the marks. A nontrivial rotation would force a zero at its fixed center by equivariance, whereas no nonidentity element fixes an orbit point. Only the periodic case remains.
 
 ## 8. A primitive on the whole plane
 
@@ -251,7 +252,7 @@ The last remaining case has $E=\mathbb Z$, $v$ entire and periodic with period 1
 $$
  \frac1{v(x)}-\frac{\lambda}{w-1}
 $$
-has removable singularities at the integers because both residues are 1. It is periodic and bounded on the middle strip by compactness of one period cell. At both ends it is $O(\sqrt{1+|x|})$ by $|1/v|^2=|q|$ and §7. Cauchy's derivative estimate makes the difference a constant $B$. If $B\notin\{0,\lambda\}$, take $w=1-\lambda/B$, a nonzero value different from 1. Then $1/v=0$ at a noninteger, impossible. Thus $v=(w-1)/\lambda$ or $v=(1-w^{-1})/\lambda$. In either case
+has removable singularities at the integers because both residues are 1. It is periodic and bounded on the middle strip by compactness of one period cell. At both ends the difference has polynomial growth by $|1/v|^2=|q|$ and the cubic bound away from the marks. The Cauchy estimates make it a polynomial, and periodicity makes it a constant $B$. If $B\notin\{0,\lambda\}$, take $w=1-\lambda/B$, a nonzero value different from 1. Then $1/v=0$ at a noninteger, impossible. Thus $v=(w-1)/\lambda$ or $v=(1-w^{-1})/\lambda$. In either case
 $$
  qv(v'-1)=(v'-1)/v=A,\qquad A\in\{\lambda,-\lambda\}.
 $$
@@ -281,8 +282,6 @@ $$
 $$
 Choose a mark maximizing $\Re(L(b_k)/A)$. The other endpoint is also a mark, a contradiction. There is no topological assumption on the curves $Y_k([0,1])$.
 
-## Scope and checks still needed
+## Consequences and scope
 
-The proposed contradiction yields a common $R>1$ in [the marked regularity statement](MandelbrotArea/SheetBasis.lean). The proofs of [extension and its converse](MandelbrotArea/SheetExtension.lean), [shape control](MandelbrotArea/SheetShape.lean) and [coverage](MandelbrotArea/SheetCoverage.lean) then apply. The covered parameters include all those admitting arbitrarily weak repelling returns, and those with infinite returns admitting arbitrarily small relative attracting disks. No assertion that these two cases exhaust infinite returns is used here.
-
-The two remaining tasks for this route are the displacement bound and the product identity as specified at the beginning. For the first, the one-point argument in §6 is the current plan. For the second, one needs to take the scaled first variation through the mass inequality, identify the singular coefficients and prove the consequences of the integral bound in §7. Establishing the closed-lift estimate, the compactness of the normalized differential, the transport identity, the isometry structure and the last contradiction no longer requires any new formal assumption beyond the two stated ones.
+The contradiction yields a common $R>1$ in [the marked regularity statement](MandelbrotArea/SheetBasis.lean). The proofs of [extension and its converse](MandelbrotArea/SheetExtension.lean), [shape control](MandelbrotArea/SheetShape.lean) and [coverage](MandelbrotArea/SheetCoverage.lean) now apply. See [the assembled theorems](MandelbrotArea/StationaryRegularity.lean). They do not assert that the two covered classes exhaust infinite returns. In the remaining case all repelling multipliers have a common gap above one in modulus at the parameter, and relative attracting disks at small scales have vanishing relative radius. Excluding such a parameter or proving coverage there by another method remains a separate problem.
