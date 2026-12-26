@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DiskRimAgree
+import MandelbrotArea.DiskRimBad
+import MandelbrotArea.DiskRimBasic
+import MandelbrotArea.DiskRimInside
+import MandelbrotArea.DiskRimMain
+import MandelbrotArea.DiskRimOuter
+import MandelbrotArea.DiskRimPoint
 import MandelbrotArea.DiskPostBasic
 import MandelbrotArea.DiskPostLocal
 import MandelbrotArea.DiskPostLocate
@@ -3844,6 +3851,20 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Layered.agree_off
+#check Periods.Renorm.Coverage.Surface.rawPost_inside
+#check Periods.Renorm.Coverage.Surface.Layered.bad_inside
+#check Periods.Renorm.Coverage.Surface.keptDisks
+#check Periods.Renorm.Coverage.Surface.kept_mono
+#check Periods.Renorm.Coverage.Surface.Layered.kept_preimage
+#check Periods.Renorm.Coverage.Surface.Layered.stage_exterior
+#check Periods.Renorm.Coverage.Surface.raw_cont
+#check Periods.Renorm.Coverage.Surface.Layered.mapsTo_inside
+#check Periods.Renorm.Coverage.Surface.Layered.rim
+#check Periods.Renorm.Coverage.Surface.Layered.rim_all
+#check Periods.Renorm.Coverage.Surface.Layered.kept_iff
+#check Periods.Renorm.Coverage.Surface.Layered.off_mapsTo
+#check Periods.Renorm.Coverage.Surface.Layered.rim_off
 #check Periods.Renorm.Coverage.Surface.rawPost
 #check Periods.Renorm.Coverage.Surface.rawBad
 #check Periods.Renorm.Coverage.Surface.rawPost_finite
@@ -15695,6 +15716,20 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Layered.agree_off
+#print axioms Periods.Renorm.Coverage.Surface.rawPost_inside
+#print axioms Periods.Renorm.Coverage.Surface.Layered.bad_inside
+#print axioms Periods.Renorm.Coverage.Surface.keptDisks
+#print axioms Periods.Renorm.Coverage.Surface.kept_mono
+#print axioms Periods.Renorm.Coverage.Surface.Layered.kept_preimage
+#print axioms Periods.Renorm.Coverage.Surface.Layered.stage_exterior
+#print axioms Periods.Renorm.Coverage.Surface.raw_cont
+#print axioms Periods.Renorm.Coverage.Surface.Layered.mapsTo_inside
+#print axioms Periods.Renorm.Coverage.Surface.Layered.rim
+#print axioms Periods.Renorm.Coverage.Surface.Layered.rim_all
+#print axioms Periods.Renorm.Coverage.Surface.Layered.kept_iff
+#print axioms Periods.Renorm.Coverage.Surface.Layered.off_mapsTo
+#print axioms Periods.Renorm.Coverage.Surface.Layered.rim_off
 #print axioms Periods.Renorm.Coverage.Surface.rawPost
 #print axioms Periods.Renorm.Coverage.Surface.rawBad
 #print axioms Periods.Renorm.Coverage.Surface.rawPost_finite

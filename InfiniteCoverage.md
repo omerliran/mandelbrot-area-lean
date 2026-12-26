@@ -1212,3 +1212,9 @@ $$
 $$
 
 [This bound](MandelbrotArea/DiskPostMain.lean) is independent of the period. [Outside the finite exceptional set](MandelbrotArea/DiskPostRegular.lean) the raw iterate has nonzero derivative. These facts supply local data for path lifting. The count of overlapping families of paths is a separate problem.
+
+## Agreement on every physical rim
+
+For $j\le h$, retain the disks whose marks reach the primary labels after $j$ pushed steps. [Their union is the preimage of the target obstacles](MandelbrotArea/DiskRimBasic.lean) for both maps. [Every other disk](MandelbrotArea/DiskRimOuter.lean) maps entirely into the exterior. [The preimages of all raw critical values](MandelbrotArea/DiskRimBad.lean) at that time are interior to the retained union.
+
+A point on a retained rim [lies outside this interior](MandelbrotArea/DiskRimPoint.lean). There [the two iterates agree pointwise](MandelbrotArea/DiskRimAgree.lean), project to the same target rim and have [a nonzero polynomial derivative](MandelbrotArea/DiskRimMain.lean). Agreement and polynomial regularity hold on all terminal rims at every earlier time. [Interiors project into interiors](MandelbrotArea/DiskRimInside.lean), where pointwise equality is unnecessary.
