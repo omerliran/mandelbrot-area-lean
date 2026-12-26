@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.BufferedPatchBasic
+import MandelbrotArea.BufferedPatchClock
+import MandelbrotArea.BufferedPatchContinuous
+import MandelbrotArea.BufferedPatchImage
+import MandelbrotArea.BufferedPatchMain
+import MandelbrotArea.BufferedPatchMiss
+import MandelbrotArea.BufferedPatchOpen
 import MandelbrotArea.BufferedLaneAlternatives
 import MandelbrotArea.BufferedLaneBasic
 import MandelbrotArea.BufferedLaneFiber
@@ -4317,6 +4324,19 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.railPrefix
+#check Periods.Renorm.Coverage.Surface.BufferedLane.positions
+#check Periods.Renorm.Coverage.Surface.BufferedLane.avoid_iff
+#check Periods.Renorm.Coverage.Surface.prefix_open
+#check Periods.Renorm.Coverage.Surface.BufferedLane.prefix_cont
+#check Periods.Renorm.Coverage.Surface.BufferedLane.prefix_into
+#check Periods.Renorm.Coverage.Surface.BufferedLane.patch_image
+#check Periods.Renorm.Coverage.Surface.BufferedLane.positions_in
+#check Periods.Renorm.Coverage.Surface.BufferedLane.positions_open
+#check Periods.Renorm.Coverage.Surface.BufferedLane.patch_open
+#check Periods.Renorm.Coverage.Surface.PuncturedLayout.open_outside
+#check Periods.Renorm.Coverage.Surface.BufferedLane.open_image
+#check Periods.Renorm.Coverage.Surface.BufferedLane.cont
 #check Periods.Renorm.Coverage.Surface.BufferedLane.compare
 #check Periods.Renorm.Coverage.Surface.BufferedLane.size
 #check Periods.Renorm.Coverage.Surface.BufferedLane
@@ -17160,6 +17180,19 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.railPrefix
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.positions
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.avoid_iff
+#print axioms Periods.Renorm.Coverage.Surface.prefix_open
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.prefix_cont
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.prefix_into
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.patch_image
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.positions_in
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.positions_open
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.patch_open
+#print axioms Periods.Renorm.Coverage.Surface.PuncturedLayout.open_outside
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.open_image
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.cont
 #print axioms Periods.Renorm.Coverage.Surface.BufferedLane.compare
 #print axioms Periods.Renorm.Coverage.Surface.BufferedLane.size
 #print axioms Periods.Renorm.Coverage.Surface.BufferedLane
