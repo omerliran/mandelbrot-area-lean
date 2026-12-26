@@ -110,3 +110,37 @@ for p in range(1, N+1):
         E = (u**2+2*inverse(u,C)*norm)%C
         assert E == (15*X**2 + 9*X - 4)/1472
         print('E3',E,'at the unique real root')
+
+def real_count(c):
+    """Sturm count from the signs at the two infinities."""
+    seq = [c, c.derivative()]
+    while seq[-1].degree():
+        r = -(seq[-2] % seq[-1])
+        seq.append(r / abs(r.leading_coefficient()))
+    def changes(direction):
+        signs = [t.leading_coefficient() * direction**t.degree() > 0 for t in seq]
+        return sum(i != j for i, j in zip(signs, signs[1:]))
+    return changes(-1) - changes(1)
+
+real = {p: real_count(centers[p]) for p in range(1, N+1, 2)}
+for p in real:
+    assert sum(q * real[q] for q in real if p % q == 0) == 2**(p-1)
+print("Real centers by odd period", real)
+
+def valuation(n, l):
+    assert n > 0
+    value = 0
+    while n % l == 0:
+        n //= l
+        value += 1
+    return value
+
+for ell in (3, 5, 7, 11, 13, 1093, 3511):
+    loss = valuation(2**(ell - 1) - 1, ell) - 1
+    for k in (1, 2, 3, 4):
+        # Compute v_ell of the real count using only modular powers.
+        p = ell**k
+        exponent = p - p//ell
+        test = pow(2, exponent, ell**(k+loss+1)) - 1
+        assert valuation(test, ell) == k + loss
+    print("Odd prime", ell, "lost powers", loss)

@@ -36,7 +36,7 @@ $$
  \ \gg\ \frac{N^{1/4}}{\sqrt{\log N}}\qquad(N\to\infty).
  \tag{3}
 $$
-Consequently the series $\sum E_n t^n$ satisfies **no nonzero algebraic differential equation over $\mathbb C(t)$**. The argument does not require irreducibility of center polynomials. It gives no lower bound on the degree of the limiting value.
+Consequently the series $\sum E_n t^n$ satisfies **no nonzero algebraic differential equation over $\mathbb C(t)$**. [Counting real centers](#much-faster-degree-growth-using-the-real-centers) improves (3) to a bound faster than every power of $N$. The argument does not require irreducibility of center polynomials. It gives no lower bound on the degree of the limiting value.
 
 ## Recovering a complete inverse multiplier from poles
 
@@ -214,3 +214,76 @@ $$
  \tag{11}
 $$
 Indeed the means account for just the main and period-two components, and the last sum uses ordered pairs. This isolates what is lost on replacing individual labels by holomorphic traces. A route via resultants would have to calculate the squared differences or an equivalent correlation of the labels.
+
+## Much faster degree growth using the real centers
+
+One can replace (3) by the stronger bound
+$$
+ \boxed{\quad [\mathbb Q(a):\mathbb Q]\ \ge\
+ \exp\!\left(c_0\frac{(\log N)^2}{\log\log N}\right)\quad}
+ \tag{12}
+$$
+for some absolute $c_0>0$ and all sufficiently large $N$. In particular no uniform polynomial bound in $N$ is possible. This argument uses [positive transversality at real centers](MandelbrotArea/PositiveCrossing.lean#L97) in addition to the earlier algebra. Here is a proof that accounts for the possible exceptions to the simplest prime counting argument.
+
+Let $r_p$ count real centers of exact period $p$. For odd $n$ we claim
+$$
+ \sum_{p\mid n}p r_p=2^{n-1}.
+ \tag{13}
+$$
+For a real parameter $c$ count real fixed points of $f_c^n$ with **negative** dynamical derivative. They are simple roots of $f_c^n(x)-x$, so none can be lost locally except at derivative zero. In detail, a change of count requires a limiting fixed point with derivative $\le0$, by compactness on bounded parameter intervals. At every such point there is a unique real continuation by the implicit function theorem.
+
+At $c=-2$ the parametrization $x=2\cos\theta$ gives $f_{-2}^n(x)=2\cos(2^n\theta)$. On each of the $2^{n-1}$ decreasing full branches in the $x$ coordinate there is exactly one fixed point, interior to the branch. No point outside $[-2,2]$ is periodic. At $c>1/4$ there are no real fixed points of any iterate. A zero of the dynamical derivative occurs only on a critical cycle of some exact period $p\mid n$. There are then $p$ continued fixed points of $f_c^n$ on that cycle with derivative $\alpha(c)^{n/p}$. At the center $b$ we have
+$$
+ \alpha'(b)=2d_{p-1}(b)P_{p-1}'(b)>0.
+$$
+The inequality is the theorem `center_positive` with index $p-1$. Since $n/p$ is odd, exactly $p$ negative derivatives disappear as $c$ increases through $b$. Counting all the changes gives (13).
+
+For an odd prime $\ell$ and $k\ge1$ set $p=\ell^k$. Subtract (13) for $p/\ell$ from (13) for $p$ to get
+$$
+ p r_p=2^{p-1}-2^{p/\ell-1},\qquad
+ v_\ell(r_p)=v_\ell(2^{\ell-1}-1)-1=:s_\ell .
+ \tag{14}
+$$
+Indeed $p-p/\ell=(\ell-1)\ell^{k-1}$, and raising a number congruent to 1 modulo $\ell$ to the power $\ell$ raises the valuation of the difference from 1 by exactly one by binomial expansion. The loss $s_\ell$ is independent of $k$. We do not assume $s_\ell=0$.
+
+Return to the splitting field $L$ used in (8) and choose a Frobenius element $\phi$ above 2. It acts on reductions by $B\mapsto B^2$. This uses the [existence of Frobenius elements for finite Galois extensions](https://kconrad.math.uconn.edu/math5230f12/handouts/frobeniuspf.pdf). Inertia is trivial here since all the roots of each $P_j$ have distinct reductions. If $p$ is **any odd period**, every period $p$ center has orbit length exactly $p$ under $\phi$. Indeed the degree $d$ of its reduction divides $p$. If $d<p$ then $T_p(B)=(p/d)T_d(B)=T_d(B)$ in characteristic two. Hence $B$ would be the reduction of a root of $P_{d-1}$. All these roots are roots of $P_{p-1}$ as well, contradicting distinctness of reductions in that polynomial. Conversely the $p$-th Frobenius power fixes the reduction and therefore the center.
+
+Let $f$ be the length of the orbit of $a$ under $\phi$, so $f\le[\mathbb Q(a):\mathbb Q]$. The separation proof uses only oddness in the identity $s^2+s=B$. Thus (8) applied to $\sigma=\phi^f$ shows that $\phi^f$ permutes the real period $p$ centers whenever $p$ is odd and $p(p-1)\le N$. Its cycles on that set have length $p/\gcd(p,f)$. For $p=\ell^k$ this length divides $r_p$, so
+$$
+ v_\ell(f)\ge k-s_\ell .
+ \tag{15}
+$$
+
+Set $D=\lfloor\sqrt N\rfloor$ and take all odd primes $\ell\le(\log D)/(2\log 2)$. For each choose $k$ maximal with $\ell^k\le D$. Since $\ell^{s_\ell+1}\le 2^{\ell-1}-1$,
+$$
+ \ell^{v_\ell(f)}\ge\ell^{k-s_\ell}>
+ \frac{D}{2^{\ell-1}}\ge\sqrt D .
+$$
+There are $\gg\log D/\log\log D$ such primes by the elementary Chebyshev bound. Multiplying these coprime contributions proves (12).
+
+The same reasoning applies, without a change of constants, to any finite positive rational weighting of the individual terms $m|u_{b,m}|^2$ in which the weight depends on $(p,m)$ and the support contains all odd prime powers $p\le\sqrt N$ and all $1\le m<p$ for those periods. No estimate on the sizes of the weights is necessary.
+
+## The periodic orbit interpretation
+
+The series in (1) is a Ruelle zeta function. See [Eremenko, Levin and Sodin, p. 3](https://arxiv.org/pdf/1707.03441#page=3), who credit Levin, Sodin and Yuditskii for the explicit formula in the real escaping case. In the present notation the identity, as a formal series over the parameter field, is
+$$
+ L_n(c)=\frac1n\sum_{x:f_c^n(x)=x}\frac1{(f_c^n)'(x)},\qquad
+ S(t,c)=\prod_C\left(1-\frac{t^{\operatorname{per}(C)}}{\lambda_C(c)}\right)^{-1}.
+ \tag{16}
+$$
+The product ranges over primitive cycles and $\lambda_C$ is their multiplier. Indeed the first sum with multiplicities is rational by symmetry. It is locally bounded away from centers even at collisions, because all periodic points stay bounded on compact parameter sets and the only vanishing multipliers occur on critical cycles. At a center of period $p\mid n$ the cycle contributes exactly $1/(m\alpha^m)$ after division by $n=pm$. The other terms remain bounded. This matches the principal parts proved above. Both sides vanish at infinity, proving the first identity. The second follows on expanding the logarithm.
+
+There is also a direct link to the exterior conformal map $\Phi=\Psi^{-1}$. At an escaping parameter,
+$$
+ S(1,c)=\frac{c\Phi'(c)}{\Phi(c)}\, S(2,c).
+ \tag{17}
+$$
+For a common truncation through $j=k$, the two sums are $P_k'(c)/d_k(c)$ and $2^kP_k(c)/(c\,d_k(c))$, respectively. Their ratio gives $cP_k'(c)/(2^kP_k(c))$. The first finite identity follows by differentiating $P_{k+1}=P_k^2+c$ in $c$. The second follows by subtracting the expressions at $k+1$ and $k$. Both infinite sums converge since the orbit escapes at double exponential speed. The second is nonzero, by the convergent product $\prod_{j\ge0}(1+c/P_j^2)$ with no zero factors. The locally uniform Green function limit $2^{-k}\log|P_k|\to\log|\Phi|$ gives convergence of the logarithmic derivatives by harmonicity, proving (17).
+
+In particular as a **formal Laurent series at infinity** one has
+$$
+ \log\!\left(\frac{c\Phi'(c)}{\Phi(c)}\right)
+ =\sum_{n\ge1}(1-2^n)L_n(c).
+ \tag{18}
+$$
+For each Laurent coefficient this sum is finite since $\deg d_j=2^j-1\ge j$. Formula (18) gives a holomorphic combination of the same rational functions that encode the component areas. Recovering the squared magnitudes in (2) is a separate step.
