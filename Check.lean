@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ShoreStripAxis
+import MandelbrotArea.ShoreStripBasic
+import MandelbrotArea.ShoreStripExp
+import MandelbrotArea.ShoreStripLid
+import MandelbrotArea.ShoreStripLog
+import MandelbrotArea.ShoreStripMaps
+import MandelbrotArea.ShoreStripMono
+import MandelbrotArea.ShoreStripPositive
+import MandelbrotArea.ShoreStripSign
 import MandelbrotArea.ShoreAxisBasic
 import MandelbrotArea.ShoreAxisCircuit
 import MandelbrotArea.ShoreAxisDilation
@@ -3269,6 +3278,49 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Oriented.to_axis
+#check Periods.Renorm.Coverage.Surface.Oriented.from_axis
+#check Periods.Renorm.Coverage.Surface.Oriented.axis_reg
+#check Periods.Renorm.Coverage.Surface.Ends.reverse_axis_reg
+#check Periods.Renorm.Coverage.Surface.Oriented.axis_inv
+#check Periods.Renorm.Coverage.Surface.Oriented.axis_bij
+#check Periods.Renorm.Coverage.Surface.Oriented.opposite
+#check Periods.Renorm.Coverage.Surface.Segment.lid
+#check Periods.Renorm.Coverage.Surface.level
+#check Periods.Renorm.Coverage.Surface.unfoldLevel
+#check Periods.Renorm.Coverage.Surface.channel
+#check Periods.Renorm.Coverage.Surface.unchannel
+#check Periods.Renorm.Coverage.Surface.stride
+#check Periods.Renorm.Coverage.Surface.stride_ne
+#check Periods.Renorm.Coverage.Surface.unfold_up
+#check Periods.Renorm.Coverage.Surface.unfold_real
+#check Periods.Renorm.Coverage.Surface.unfold_lid
+#check Periods.Renorm.Coverage.Surface.unfold_regular
+#check Periods.Renorm.Coverage.Surface.unfold_reverse
+#check Periods.Renorm.Coverage.Surface.level_reverse
+#check Periods.Renorm.Coverage.Surface.level_lid
+#check Periods.Renorm.Coverage.Surface.Ends.source_unit
+#check Periods.Renorm.Coverage.Surface.Ends.source_avoids
+#check Periods.Renorm.Coverage.Surface.level_band
+#check Periods.Renorm.Coverage.Surface.level_axis
+#check Periods.Renorm.Coverage.Surface.level_regular
+#check Periods.Renorm.Coverage.Surface.level_scale
+#check Periods.Renorm.Coverage.Surface.Ends.ne_right
+#check Periods.Renorm.Coverage.Surface.Ends.to_band
+#check Periods.Renorm.Coverage.Surface.Ends.to_disk
+#check Periods.Renorm.Coverage.Surface.Ends.channel_reg
+#check Periods.Renorm.Coverage.Surface.Ends.unchannel_reg
+#check Periods.Renorm.Coverage.Surface.Ends.undo_level
+#check Periods.Renorm.Coverage.Surface.Ends.reverse_level
+#check Periods.Renorm.Coverage.Surface.Ends.inverse
+#check Periods.Renorm.Coverage.Surface.Ends.chart
+#check Periods.Renorm.Coverage.Surface.Ends.reverse_chart
+#check Periods.Renorm.Coverage.Surface.monotone_base
+#check Periods.Renorm.Coverage.Surface.Circuit.channel_step
+#check Periods.Renorm.Coverage.Surface.Circuit.base_step
+#check Periods.Renorm.Coverage.Surface.Circuit.upper_step
+#check Periods.Renorm.Coverage.Surface.Circuit.positive
+#check Periods.Renorm.Coverage.Surface.upper_sign
 #check Periods.Renorm.Coverage.Surface.Ends
 #check Periods.Renorm.Coverage.Surface.target
 #check Periods.Renorm.Coverage.Surface.source
@@ -13698,6 +13750,49 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.to_axis
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.from_axis
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.axis_reg
+#print axioms Periods.Renorm.Coverage.Surface.Ends.reverse_axis_reg
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.axis_inv
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.axis_bij
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.opposite
+#print axioms Periods.Renorm.Coverage.Surface.Segment.lid
+#print axioms Periods.Renorm.Coverage.Surface.level
+#print axioms Periods.Renorm.Coverage.Surface.unfoldLevel
+#print axioms Periods.Renorm.Coverage.Surface.channel
+#print axioms Periods.Renorm.Coverage.Surface.unchannel
+#print axioms Periods.Renorm.Coverage.Surface.stride
+#print axioms Periods.Renorm.Coverage.Surface.stride_ne
+#print axioms Periods.Renorm.Coverage.Surface.unfold_up
+#print axioms Periods.Renorm.Coverage.Surface.unfold_real
+#print axioms Periods.Renorm.Coverage.Surface.unfold_lid
+#print axioms Periods.Renorm.Coverage.Surface.unfold_regular
+#print axioms Periods.Renorm.Coverage.Surface.unfold_reverse
+#print axioms Periods.Renorm.Coverage.Surface.level_reverse
+#print axioms Periods.Renorm.Coverage.Surface.level_lid
+#print axioms Periods.Renorm.Coverage.Surface.Ends.source_unit
+#print axioms Periods.Renorm.Coverage.Surface.Ends.source_avoids
+#print axioms Periods.Renorm.Coverage.Surface.level_band
+#print axioms Periods.Renorm.Coverage.Surface.level_axis
+#print axioms Periods.Renorm.Coverage.Surface.level_regular
+#print axioms Periods.Renorm.Coverage.Surface.level_scale
+#print axioms Periods.Renorm.Coverage.Surface.Ends.ne_right
+#print axioms Periods.Renorm.Coverage.Surface.Ends.to_band
+#print axioms Periods.Renorm.Coverage.Surface.Ends.to_disk
+#print axioms Periods.Renorm.Coverage.Surface.Ends.channel_reg
+#print axioms Periods.Renorm.Coverage.Surface.Ends.unchannel_reg
+#print axioms Periods.Renorm.Coverage.Surface.Ends.undo_level
+#print axioms Periods.Renorm.Coverage.Surface.Ends.reverse_level
+#print axioms Periods.Renorm.Coverage.Surface.Ends.inverse
+#print axioms Periods.Renorm.Coverage.Surface.Ends.chart
+#print axioms Periods.Renorm.Coverage.Surface.Ends.reverse_chart
+#print axioms Periods.Renorm.Coverage.Surface.monotone_base
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.channel_step
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.base_step
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.upper_step
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.positive
+#print axioms Periods.Renorm.Coverage.Surface.upper_sign
 #print axioms Periods.Renorm.Coverage.Surface.Ends
 #print axioms Periods.Renorm.Coverage.Surface.target
 #print axioms Periods.Renorm.Coverage.Surface.source

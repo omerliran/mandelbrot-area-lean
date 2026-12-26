@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[A height-one strip with positive period](InfiniteCoverage.md#a-height-one-strip-with-positive-period). Each lifted collar has a conformal strip coordinate. The physical circuit translates it to the right.
+
 [A dilation for one turn around a hole](InfiniteCoverage.md#a-dilation-for-one-turn-around-a-hole). The two endpoints normalize the lifted arc to the positive axis. The physical period becomes a positive scaling different from one.
 
 [Disjoint closures](InfiniteCoverage.md#disjoint-closures). In the presence of a third disjoint lifted arc, two disjoint open arcs cannot share even a single endpoint. Contact would force the fourth power of a nonzero shift to be the identity.

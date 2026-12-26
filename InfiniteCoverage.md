@@ -492,3 +492,13 @@ $$
  M(gz)=k M(z).
 $$
 Evaluation at coordinate one gives $k>0$ and $k\ne1$. [EndLift.has_circuit](MandelbrotArea/ShoreAxisCircuit.lean) proves this with any second disjoint open arc to provide a pole for the initial finite chart. Taking a logarithm will turn this scaling into a translation.
+
+## A height-one strip with positive period
+
+Define $Z(z)=\log(M(z))/\pi$ on the disk using the logarithm of argument in $(0,\pi)$ on the upper half-plane. The [strip and inverse](MandelbrotArea/ShoreStripMaps.lean) are conformal and inverse between the disk and $0<\Im w<1$. On the chosen ideal arc the chart is analytic and bijective to the real axis. On the circle beyond the two endpoints the [opposite arc](MandelbrotArea/ShoreStripAxis.lean) has imaginary coordinate one. This last assertion is a boundary value, with no analyticity claim for the principal logarithm there.
+
+For the unrolled physical collar $u$ the composite $f=Z\circ u$ maps the real line into itself, the upper band into the strip, and has
+$$
+ f(s+1)=f(s)+\log(k)/\pi .
+$$
+To determine the sign, take the [difference quotient from above](MandelbrotArea/ShoreStripSign.lean) at real $x$. Its real part is $\Im f(x+iy)/y>0$. Hence $\Re f'(x)\ge0$ on the real line. The restriction is nondecreasing and $k\ne1$, so [the period is strictly positive](MandelbrotArea/ShoreStripPositive.lean). This fixes the orientation needed when comparing a thin band in the physical collar to one in the normalized strip.
