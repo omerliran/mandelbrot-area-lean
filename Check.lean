@@ -12,6 +12,10 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.WeakPullbackBasic
+import MandelbrotArea.WeakPullbackMain
+import MandelbrotArea.WeakPullbackNear
+import MandelbrotArea.WeakPullbackPower
 import MandelbrotArea.HalfCylinderApart
 import MandelbrotArea.HalfCylinderBasic
 import MandelbrotArea.HalfCylinderBuild
@@ -3320,6 +3324,14 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Parapuzzle.Rim.pull_slope
+#check Periods.Parapuzzle.Rim.Chart.ample_of_small
+#check Periods.Parapuzzle.Rim.Chart.uniform_gap
+#check Periods.Parapuzzle.Rim.Straight.ample_of_weak
+#check Periods.Parapuzzle.Rim.ample_of_principal_limit
+#check Periods.Parapuzzle.Rim.Chart.iterate_near
+#check Periods.Parapuzzle.Rim.Chart.bound_pull
+#check Periods.Parapuzzle.Rim.Chart.pull_threshold
 #check Periods.Renorm.Coverage.Surface.Collars.apart
 #check Periods.Renorm.Coverage.Surface.Collars.closed_apart
 #check Periods.Renorm.Coverage.Surface.Collars
@@ -13907,6 +13919,14 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Parapuzzle.Rim.pull_slope
+#print axioms Periods.Parapuzzle.Rim.Chart.ample_of_small
+#print axioms Periods.Parapuzzle.Rim.Chart.uniform_gap
+#print axioms Periods.Parapuzzle.Rim.Straight.ample_of_weak
+#print axioms Periods.Parapuzzle.Rim.ample_of_principal_limit
+#print axioms Periods.Parapuzzle.Rim.Chart.iterate_near
+#print axioms Periods.Parapuzzle.Rim.Chart.bound_pull
+#print axioms Periods.Parapuzzle.Rim.Chart.pull_threshold
 #print axioms Periods.Renorm.Coverage.Surface.Collars.apart
 #print axioms Periods.Renorm.Coverage.Surface.Collars.closed_apart
 #print axioms Periods.Renorm.Coverage.Surface.Collars

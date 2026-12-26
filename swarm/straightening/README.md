@@ -65,3 +65,22 @@ The stronger conclusion `Gluing.on_disk` uses the compact buffer in the actual r
 [Attracting.lean](Attracting.lean) proves holomorphy at every attracting label for the actual marked family. Together with the analytic fiber and cluster arguments, the only remaining local test for regularity is holomorphy along both coordinate lines in a connected neighborhood with empty filled interior at its base.
 
 [Straighten.lean](Straighten.lean) proves `Gluing.regularity` and removes the regularity hypothesis from `Gluing.regular_disk`. The theorem `Gluing.null_pullback` preserves the full parameter radius. The last theorem `Gluing.fixed_target` uses the exact [ScienceJournal goal statement](https://sciencejournal.ai/swarm/goal/goal:14efe3a8cbce1c0a551c3baddddb7e2b7f505a39aa39654530f18c3e2a13ada9/work). The definitions of `HybridStraightening` and `HasIsolatedReturn` come from that goal’s public Lean context. This replay checks the theorem in the research project with the pinned dependencies. It does not register a proof with the ScienceJournal checker.
+
+## Weak repellers after straightening
+
+The optional [joint corollary](WeakJoint.lean) concerns infinite returns. It is separate from the submitted fixed-target proof. The argument uses `Gluing.realize` from [Connect.lean](Connect.lean) and the [weak-cycle transfer](../../MandelbrotArea/WeakPullbackMain.lean). If coverage fails, each connected positive-period restriction has a principal straightening whose multiplier norms are uniformly separated from one on the repelling side, over all periodic points and all periods. The gap may depend on the chosen restriction.
+
+To check the corollary, use the pinned project environment with the full Mathlib cache as in the local replay above. Keep the generated inputs in a fresh directory so that the extra theorem can import `Connect`.
+
+```sh
+lake build MandelbrotArea.WeakPullbackMain MandelbrotArea.HybridDiskBlend
+work=$(mktemp -d)
+lake env python3 swarm/straightening/replay.py --keep "$work/joint"
+cp swarm/straightening/WeakJoint.lean "$work/joint/"
+lake env sh -ec '
+  cd "$1"
+  export LEAN_PATH="$PWD:$LEAN_PATH"
+  lean -DwarningAsError=true -o WeakJoint.olean WeakJoint.lean
+  leanchecker -v WeakJoint
+' sh "$work/joint"
+```

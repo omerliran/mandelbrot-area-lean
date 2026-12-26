@@ -543,3 +543,15 @@ Take at least three analytic holes with disjoint physical collars. For the end o
 For the first claim, pull any coincidence to the covering disk by one deck change. The ratio for each chosen arc is $\cot(\pi\Im z)>0$ at the corresponding strip point. This is impossible for distinct arcs by the preceding comparison. Hence the labels agree and the deck change preserves the arc when we started from one chosen lift. For the second claim, a deck change preserving its arc fixes the ordered endpoints and therefore [translates the whole strip](MandelbrotArea/HalfCylinderShift.lean). Evaluating at a single sufficiently low point and using the thin-collar criterion forces this translation to be an integer multiple of $w_i$. A half-open period has just one representative.
 
 This proves that the lower cylinders can be removed disjointly when estimating the area of the remaining region in the covering metric. The measure estimate on that region is a separate step.
+
+## Weak cycles through one fixed dynamical straightening
+
+Take an infinite-return parameter $c$, a connected quadratic-like restriction of $Q_c^n$ for $n>0$, and one principal straightening $h$ to $Q_w$. There is [a single constant](MandelbrotArea/WeakPullbackNear.lean) $C\ge1$ for the inverse chart that works for every period. If a point of $Q_w$ returns after $m>0$ turns with multiplier $\mu$ of norm less than two, then its preimage returns after $nm$ turns of $Q_c$ with multiplier norm at most $C$.
+
+Indeed $|Q_w^m(y)-p|\le2|y-p|$ near that point $p$. The conjugacy holds on a neighborhood through this finite number of turns. Apply the distortion estimate for triples to $h^{-1}$ and pass to the [limit of the difference quotients](MandelbrotArea/WeakPullbackBasic.lean). This step includes boundary points of the filled sets. It uses no derivative of the straightening.
+
+For a desired excess $\eta>0$ choose $N$ with $(1+\eta)^N>C$. If $|\mu|$ is sufficiently close to one, then $|\mu|^N<2$. Apply the same estimate for $mN$ turns. The physical multiplier for $nm$ turns has norm at most $C^{1/N}<1+\eta$ and is strictly repelling by infinite returns. This gives [one threshold for every period](MandelbrotArea/WeakPullbackPower.lean). Therefore [arbitrarily weak cycles in this one straightened quadratic give coverage at the original parameter](MandelbrotArea/WeakPullbackMain.lean).
+
+The [joint proof with the straightening construction](swarm/straightening/WeakJoint.lean) gives the contrapositive directly for every connected restriction. If coverage fails, the restriction has a straightening with a uniform positive lower bound on the excess of **all** periodic multiplier norms above one. The bound can depend on the restriction. See the [replay instructions](swarm/straightening/README.md#weak-repellers-after-straightening).
+
+This removes any need to transport parameter disks back through a fixed prefix when weak cycles are available. Existence of the required cycles in a general satellite nest remains open in this proof.
