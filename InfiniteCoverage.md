@@ -996,3 +996,11 @@ The two target sides do not record which inverse sheet carries the compact middl
 Lift the cleared target square starting at the specified first middle. Its final row matches the second middle lift by a deck transformation $g$. The two low bands match under that same $g$. Following the first tip track in the first physical sheet $G$ gives a lift through the pushed iterate. By uniqueness it ends at the original second physical tip. Consequently $G\circ g$ and the second sheet agree at one disk point. [Uniqueness on the disk](MandelbrotArea/SheetMatchUnique.lean) gives equality everywhere.
 
 If the two ordered pairs already coincide and their sides are distinct, [the stabilizer is trivial](MandelbrotArea/SheetMatchBasic.lean). Thus the physical sheets are identical on the open disk. This conclusion is useful for charging a forced group of paths to just one sheet.
+
+## Comparing inverse classes in both directions
+
+[FullClass.same_iff](MandelbrotArea/FollowTipMain.lean) now proves the exact criterion. Assume a finite layout with disjoint closed disks and the given nontrivial cycle of marks. Two paths with full inverse witnesses, possibly at different positive cutoffs below $1/2$, are homotopic relative to the full inverse marks **if and only if** there is one target deck transformation $g$ matching their ordered side pairs and their physical sheets, with $G\circ g=R$ on the open disk.
+
+For the new direction align the second witness using $g$. Move the two lifted middles inside the disk with tips staying in the same low bands. Project that motion by the common physical sheet. At each time [append the two tip tracks](MandelbrotArea/FollowTipMotion.lean) up to that time to the original caps. This gives a continuous family of paths. At its initial and final rows, [the fixed-tip argument](MandelbrotArea/FollowTipFixed.lean) compares the appended caps with the given caps. This uses the [complete preimages](MandelbrotArea/FollowTipPreimage.lean) of the two target neighborhoods, with no assumption that an inverse neighborhood is itself a disk.
+
+Only classes admitting witnesses are being compared. The argument retains every inverse mark. Forgetting extra marks can identify different classes.

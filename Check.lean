@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FollowTipBasic
+import MandelbrotArea.FollowTipExtend
+import MandelbrotArea.FollowTipFamily
+import MandelbrotArea.FollowTipFixed
+import MandelbrotArea.FollowTipMain
+import MandelbrotArea.FollowTipMotion
+import MandelbrotArea.FollowTipPreimage
 import MandelbrotArea.SheetMatchBasic
 import MandelbrotArea.SheetMatchCut
 import MandelbrotArea.SheetMatchDisk
@@ -3680,6 +3687,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.OnlyTips
+#check Periods.Renorm.Coverage.Surface.followTip
+#check Periods.Renorm.Coverage.Surface.followTip_one
+#check Periods.Renorm.Coverage.Surface.TipSquare.lastTrack
+#check Periods.Renorm.Coverage.Surface.TipSquare.row
+#check Periods.Renorm.Coverage.Surface.OpenCap.follow
+#check Periods.Renorm.Coverage.Surface.followTip_cont
+#check Periods.Renorm.Coverage.Surface.CapJoin.family
+#check Periods.Renorm.Coverage.Surface.CapJoin.tips
+#check Periods.Renorm.Coverage.Surface.CapJoin.follow
+#check Periods.Renorm.Coverage.Surface.CapWitness.tips_same
+#check Periods.Renorm.Coverage.Surface.FullClass.fixed
+#check Periods.Renorm.Coverage.Surface.FullClass.same_iff
+#check Periods.Renorm.Coverage.Surface.TipSquare.motion
+#check Periods.Renorm.Coverage.Surface.CapChart.preimage
+#check Periods.Renorm.Coverage.Surface.Layout.only_tips
 #check Periods.Renorm.Coverage.Surface.SheetMatch
 #check Periods.Renorm.Coverage.Surface.SheetMatch.ends
 #check Periods.Renorm.Coverage.Surface.SheetMatch.rigid
@@ -15150,6 +15173,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.OnlyTips
+#print axioms Periods.Renorm.Coverage.Surface.followTip
+#print axioms Periods.Renorm.Coverage.Surface.followTip_one
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare.lastTrack
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare.row
+#print axioms Periods.Renorm.Coverage.Surface.OpenCap.follow
+#print axioms Periods.Renorm.Coverage.Surface.followTip_cont
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.family
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.tips
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.follow
+#print axioms Periods.Renorm.Coverage.Surface.CapWitness.tips_same
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.fixed
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.same_iff
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare.motion
+#print axioms Periods.Renorm.Coverage.Surface.CapChart.preimage
+#print axioms Periods.Renorm.Coverage.Surface.Layout.only_tips
 #print axioms Periods.Renorm.Coverage.Surface.SheetMatch
 #print axioms Periods.Renorm.Coverage.Surface.SheetMatch.ends
 #print axioms Periods.Renorm.Coverage.Surface.SheetMatch.rigid
