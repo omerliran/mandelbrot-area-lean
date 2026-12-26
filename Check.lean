@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SheetBasis
+import MandelbrotArea.SheetDomain
+import MandelbrotArea.SheetSectors
+import MandelbrotArea.SheetCore
+import MandelbrotArea.SheetLift
+import MandelbrotArea.SheetExtension
+import MandelbrotArea.SheetGrowth
+import MandelbrotArea.SheetShape
+import MandelbrotArea.SheetWeak
+import MandelbrotArea.SheetCoverage
 import MandelbrotArea.CenterGapBranch
 import MandelbrotArea.CenterGapCycles
 import MandelbrotArea.CenterGapPacking
@@ -2687,6 +2697,38 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Sheets.Regular
+#check Periods.Sheets.Sheet
+#check Periods.Sheets.lift_compact
+#check Periods.Sheets.exact_of_mark
+#check Periods.Sheets.interior_mark
+#check Periods.Sheets.Patch
+#check Periods.Sheets.half_patch
+#check Periods.Sheets.patch_at
+#check Periods.Sheets.Patch.inside
+#check Periods.Sheets.Patch.toward
+#check Periods.Sheets.Patch.overlap
+#check Periods.Sheets.patch_unique
+#check Periods.Sheets.Patch.agree
+#check Periods.Sheets.patch_glue
+#check Periods.Sheets.core
+#check Periods.Sheets.regular_at
+#check Periods.Sheets.solves_iff
+#check Periods.Sheets.sector_lift
+#check Periods.Sheets.identify
+#check Periods.Sheets.sector
+#check Periods.Sheets.extend
+#check Periods.Sheets.represents
+#check Periods.Sheets.growth
+#check Periods.Sheets.inner_disk
+#check Periods.Sheets.omission
+#check Periods.Sheets.Regular.mono
+#check Periods.Sheets.control
+#check Periods.Sheets.weak_periods
+#check Periods.Sheets.infinitely_many
+#check Periods.Sheets.of_weak
+#check Periods.Sheets.of_disks
+#check Periods.Sheets.shielded_lower
 #check Periods.CenterGap.Back.inj
 #check Periods.CenterGap.Back.slope
 #check Periods.CenterGap.Back.grow
@@ -11430,6 +11472,38 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Sheets.Regular
+#print axioms Periods.Sheets.Sheet
+#print axioms Periods.Sheets.lift_compact
+#print axioms Periods.Sheets.exact_of_mark
+#print axioms Periods.Sheets.interior_mark
+#print axioms Periods.Sheets.Patch
+#print axioms Periods.Sheets.half_patch
+#print axioms Periods.Sheets.patch_at
+#print axioms Periods.Sheets.Patch.inside
+#print axioms Periods.Sheets.Patch.toward
+#print axioms Periods.Sheets.Patch.overlap
+#print axioms Periods.Sheets.patch_unique
+#print axioms Periods.Sheets.Patch.agree
+#print axioms Periods.Sheets.patch_glue
+#print axioms Periods.Sheets.core
+#print axioms Periods.Sheets.regular_at
+#print axioms Periods.Sheets.solves_iff
+#print axioms Periods.Sheets.sector_lift
+#print axioms Periods.Sheets.identify
+#print axioms Periods.Sheets.sector
+#print axioms Periods.Sheets.extend
+#print axioms Periods.Sheets.represents
+#print axioms Periods.Sheets.growth
+#print axioms Periods.Sheets.inner_disk
+#print axioms Periods.Sheets.omission
+#print axioms Periods.Sheets.Regular.mono
+#print axioms Periods.Sheets.control
+#print axioms Periods.Sheets.weak_periods
+#print axioms Periods.Sheets.infinitely_many
+#print axioms Periods.Sheets.of_weak
+#print axioms Periods.Sheets.of_disks
+#print axioms Periods.Sheets.shielded_lower
 #print axioms Periods.CenterGap.Back.inj
 #print axioms Periods.CenterGap.Back.slope
 #print axioms Periods.CenterGap.Back.grow

@@ -2,7 +2,9 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
-[A uniform multiplier gap at centers](CenterMultiplierGap.md). Lean proves an absolute lower bound above one for the modulus of every nonzero multiplier of exact period at least the critical period, at every quadratic center. The proof uses one deep inverse branch, propagation around a critical point and finite packing across scales. Extending control away from the centers remains a separate step.
+[Coverage from weak repellers or attracting disks](MultiplierSheets.md). Lean proves that the inner half of every component has a uniform multiplier gap for repelling competitors of the same period. A separate critical-value estimate would give a uniform shape bound and pointwise coverage by either route. Proving that estimate and reaching every parameter with infinite returns remain open here.
+
+[A uniform multiplier gap at centers](CenterMultiplierGap.md). Lean proves an absolute lower bound above one for the modulus of every nonzero multiplier of exact period at least the critical period, at every quadratic center. The proof uses one deep inverse branch, propagation around a critical point and finite packing across scales.
 
 [From arbitrary returns to disjoint cycles](InfiniteCoverage.md). Lean proves the hypotheses of McMullen’s Theorem 8.5 for arbitrarily large periods, including when the original returns have overlapping translates. At the other end of the argument Lean proves pointwise coverage given attracting disks and a component shape estimate. The intermediate geometric steps remain open in Lean.
 
