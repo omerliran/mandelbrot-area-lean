@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CenterFamilyBasic
+import MandelbrotArea.CenterFamilyCheap
+import MandelbrotArea.CenterFamilyCross
+import MandelbrotArea.CenterFamilyMain
+import MandelbrotArea.CenterFamilyOne
 import MandelbrotArea.CodeLeafBasic
 import MandelbrotArea.CodeLeafCenters
 import MandelbrotArea.CodeLeafMain
@@ -3955,6 +3960,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.costlyLeaves
+#check Periods.Renorm.Coverage.Surface.usedCodes
+#check Periods.Renorm.Coverage.Surface.usedCodes.select
+#check Periods.Renorm.Coverage.Surface.costlyLeaves.used
+#check Periods.Renorm.Coverage.Surface.TestCount.increase
+#check Periods.Renorm.Coverage.Surface.cheapCodes_test
+#check Periods.Renorm.Coverage.Surface.costlyLeaves.crossings
+#check Periods.Renorm.Coverage.Surface.usedCodes.nonempty
+#check Periods.Renorm.Coverage.Surface.costlyLeaves.one_center
+#check Periods.Renorm.Coverage.Surface.costlyLeaves.sixteen_cost
+#check Periods.Renorm.Coverage.Surface.ExitPath.at_center
 #check Periods.Renorm.Coverage.Surface.CodeLeaf
 #check Periods.Renorm.Coverage.Surface.CheapCode
 #check Periods.Renorm.Coverage.Surface.CodeLeaf.terminal
@@ -16049,6 +16065,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.costlyLeaves
+#print axioms Periods.Renorm.Coverage.Surface.usedCodes
+#print axioms Periods.Renorm.Coverage.Surface.usedCodes.select
+#print axioms Periods.Renorm.Coverage.Surface.costlyLeaves.used
+#print axioms Periods.Renorm.Coverage.Surface.TestCount.increase
+#print axioms Periods.Renorm.Coverage.Surface.cheapCodes_test
+#print axioms Periods.Renorm.Coverage.Surface.costlyLeaves.crossings
+#print axioms Periods.Renorm.Coverage.Surface.usedCodes.nonempty
+#print axioms Periods.Renorm.Coverage.Surface.costlyLeaves.one_center
+#print axioms Periods.Renorm.Coverage.Surface.costlyLeaves.sixteen_cost
+#print axioms Periods.Renorm.Coverage.Surface.ExitPath.at_center
 #print axioms Periods.Renorm.Coverage.Surface.CodeLeaf
 #print axioms Periods.Renorm.Coverage.Surface.CheapCode
 #print axioms Periods.Renorm.Coverage.Surface.CodeLeaf.terminal

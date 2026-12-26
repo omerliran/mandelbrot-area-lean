@@ -1328,3 +1328,11 @@ All these lanes have the same source label. [Their buffered spans sum to at most
 [Match a full word to a code](MandelbrotArea/CodeLeafBasic.lean) by comparing physical paths before filling. The code itself can be an abstract list. A shared test at any significant gap of the representative [transfers to all matching leaves](MandelbrotArea/CodeLeafTest.lean) with the same initial mark. It preserves the ordered labels at the ends of the tested interval.
 
 Consequently [one gap with a test costing eight suffices for the whole code](MandelbrotArea/CodeLeafMain.lean). Outside these codes every significant occurrence has the two lane witnesses. At a selected depth [record the word on the surviving marks](MandelbrotArea/CodeLeafWord.lean). For each prescribed center a single departure on the representative suffices for all matching leaves. Summing densities over distinct centers [gives the corresponding number of disjoint tested intervals](MandelbrotArea/CodeLeafCenters.lean).
+
+## Sixteen tests for an occupied pair
+
+[Group complete leaves by the two ordered primary labels](MandelbrotArea/CenterFamilyBasic.lean). Exclude the codes admitting a shared test costing eight. A single walk from the group then [selects sixteen centers that work for every representative](MandelbrotArea/CenterFamilyCross.lean) when the diagram and the projection conditions hold.
+
+At each center choose just one representative per occupied code and one of its departures. [A single density tests all these choices](MandelbrotArea/CenterFamilyOne.lean), including any repetitions of the same exit. [Transporting back to all matching leaves and summing over the centers](MandelbrotArea/CenterFamilyMain.lean) gives sixteen disjoint tests on each leaf for a total cost at most 16(W + 4C). No measurable selection is required.
+
+[The excluded codes cost at most 8C per initial mark](MandelbrotArea/CenterFamilyCheap.lean), independently of the number of possible terminal marks.
