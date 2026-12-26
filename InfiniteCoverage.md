@@ -1703,3 +1703,9 @@ At a coordinate in this window require that the projection is inside the clippin
 [Choose one inverse sheet through every preimage over the center of the ordinary disk](MandelbrotArea/StripFamilyIndex.lean). [Their values remain distinct and exhaust the fiber at each disk point](MandelbrotArea/StripFamilyEval.lean). [Composing with the ordinary strip lift gives regular maps](MandelbrotArea/StripFamilyMap.lean). [Agreement at one strip coordinate forces agreement on the whole band](MandelbrotArea/StripFamilyUnique.lean) by uniqueness for the polynomial away from its critical values.
 
 [Charge each sheet separately, using a family with one member](MandelbrotArea/StripFamilyCost.lean). The cost is the area of its own open active set. [The resulting domination extends from the finite family to any physical sheet over this strip](MandelbrotArea/StripFamilyMain.lean). The global degree of the polynomial does not multiply this cost.
+
+## A common density for all active strips
+
+[Count the open sheets using indicators](MandelbrotArea/ActiveMassCount.lean) and [integrate the count](MandelbrotArea/ActiveMassIntegral.lean). At each coordinate the family of active sheets has cardinality at most $256(4h+5)$. Thus [their total coordinate area](MandelbrotArea/ActiveMassBound.lean) is at most this factor times [twice the label width](MandelbrotArea/ActiveMassWidth.lean). [Combine their physical tests](MandelbrotArea/ActiveMassSum.lean) and [sum over the labels](MandelbrotArea/ActiveMassTotal.lean).
+
+[The common density](MandelbrotArea/ActiveMassMain.lean) has squared integral at most $2pW \cdot 256(4h+5)$ for $p$ labels of width at most $W$. This linear dependence on the visit budget $h$ is essential when comparing with a lower bound quadratic in $h$. One still has to show that the physical passages to the selected first hits are tested by this density.

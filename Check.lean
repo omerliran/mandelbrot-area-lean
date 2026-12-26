@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ActiveMassBasic
+import MandelbrotArea.ActiveMassBound
+import MandelbrotArea.ActiveMassCount
+import MandelbrotArea.ActiveMassIntegral
+import MandelbrotArea.ActiveMassMain
+import MandelbrotArea.ActiveMassSum
+import MandelbrotArea.ActiveMassTotal
+import MandelbrotArea.ActiveMassWidth
 import MandelbrotArea.StripFamilyBasic
 import MandelbrotArea.StripFamilyCost
 import MandelbrotArea.StripFamilyEval
@@ -4339,6 +4347,16 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.sheetCount
+#check Periods.Renorm.Coverage.Surface.AnchoredBand.pays
+#check Periods.Renorm.Coverage.Surface.active_total
+#check Periods.Renorm.Coverage.Surface.AnchoredBand.pay
+#check Periods.Renorm.Coverage.Surface.sheetCount_le
+#check Periods.Renorm.Coverage.Surface.sheetCount_integral
+#check Periods.Renorm.Coverage.Surface.SignedLayout.active_charge
+#check Periods.Renorm.Coverage.Surface.pay_family
+#check Periods.Renorm.Coverage.Surface.pay_all
+#check Periods.Renorm.Coverage.Surface.SignedLayout.active_card
 #check Periods.Renorm.Coverage.Surface.OverStrip
 #check Periods.Renorm.Coverage.Surface.SheetIndex
 #check Periods.Renorm.Coverage.Surface.OverStrip.cost
@@ -17224,6 +17242,16 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.sheetCount
+#print axioms Periods.Renorm.Coverage.Surface.AnchoredBand.pays
+#print axioms Periods.Renorm.Coverage.Surface.active_total
+#print axioms Periods.Renorm.Coverage.Surface.AnchoredBand.pay
+#print axioms Periods.Renorm.Coverage.Surface.sheetCount_le
+#print axioms Periods.Renorm.Coverage.Surface.sheetCount_integral
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.active_charge
+#print axioms Periods.Renorm.Coverage.Surface.pay_family
+#print axioms Periods.Renorm.Coverage.Surface.pay_all
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.active_card
 #print axioms Periods.Renorm.Coverage.Surface.OverStrip
 #print axioms Periods.Renorm.Coverage.Surface.SheetIndex
 #print axioms Periods.Renorm.Coverage.Surface.OverStrip.cost
