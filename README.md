@@ -2,7 +2,9 @@
 
 **Open problem.** The project proves exact series identities and coverage for all infinitely primitive parameters. General nullity of the nonattracting locus and a finite closed form for the area remain unresolved.
 
-**[What the local connectivity preprint would imply](Connectivity.md).** The small attracting disks asserted in Jaswal's Theorem 1.2 would suffice for the remaining coverage estimate. The link from renormalizations to parameter copies and the existence of these disks remain to be proved in Lean.
+**[Weak cycles for unbounded satellite ratios](KurikBridge/README.md).** The [new Lean 4.36 theorem](KurikBridge/KB/Unbounded.lean#L72) finds arbitrarily weak repelling cycles at the original parameter, including after a fixed tuning prefix. It uses [Kurik's formalization](https://github.com/KaarelKurik/mandelbrot-mlc/tree/1927e00ddc59c199d6968d699b3ab8f20c5e8296) of the local connectivity argument. Work continues on the combined Lean 4.35 proof and bounded satellite ratios.
+
+**[Local connectivity and area](Connectivity.md).** Jaswal's separate disk assertion would suffice for the remaining coverage estimate. The component sum would still need a finite evaluation.
 
 **[Visits before a return](ReturnIntersections.md).** A [Lean estimate](MandelbrotArea/ReturnVisitBound.lean) bounds the number of critical visits in terms of the nearest earlier preimage of zero. The informal argument explains how this gives a common neighborhood for inverse branches, provided the bound holds at the scale of entire return sets.
 

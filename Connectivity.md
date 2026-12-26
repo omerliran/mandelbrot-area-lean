@@ -1,6 +1,12 @@
-# What the local connectivity claim would give for area
+# Local connectivity and the Mandelbrot area problem
 
-26 December 2026 UTC. This is a comparison of the preprint and the existing Lean results. It does not certify the preprint.
+26 December 2026 UTC. The local connectivity theorem has a Lean proof. The other claims of the preprint require separate arguments.
+
+## What was checked
+
+I built [Kurik's proof](https://github.com/KaarelKurik/mandelbrot-mlc/blob/1927e00ddc59c199d6968d699b3ab8f20c5e8296/lean/Solution.lean) under Lean 4.36. Both the topological and metric statements depend only on `propext`, `Classical.choice` and `Quot.sound`. The set in the theorem is precisely the set of parameters with bounded orbit of 0 for $z\mapsto z^2+c$. The [authors' account](https://github.com/KaarelKurik/mandelbrot-mlc/blob/1927e00ddc59c199d6968d699b3ab8f20c5e8296/README.md) explains where their proof differs from Jaswal's argument and what it omits.
+
+For the area problem we can reuse a quantitative theorem inside this proof. The [new unbounded-ratio argument](KurikBridge/README.md) extracts weak cycles at the original parameter from records of the satellite ratios. This bypasses the need to transport attracting disks by a parameter map. It proves the contact-to-cycle implication in the separate 4.36 project. The 4.35 project already proves the [cycle-to-coverage implication](MandelbrotArea/StationaryRegularity.lean#L71). The combined formal proof still needs the version port and the translation of the input hypotheses.
 
 ## Which claim matters
 
@@ -37,6 +43,6 @@ This avoids all consecutive-scale derivative estimates and the bound on dimensio
 
 ## Unbounded ratios and the remaining sum
 
-At large record denominators in a pure satellite nest, the two alternatives in Theorem 3.4 both give distance from $c$ to the child root at most the parent's conformal radius $s_H$. The root is in $\overline H$, so $|c-a_H|\le (C_{\rm sat}+1)s_H$. This already supplies the center estimate. After a last primitive level the argument of Proposition 5.3(b) uses a fixed local quasiconformal map to transfer disks. The main difficulties are the two record estimates in the [satellite paper](https://zenodo.org/records/25559521) and controlling the parameter correspondence. Our [quadratic jump criterion](MandelbrotArea/SatelliteOrderMain.lean) does not cover arbitrary unbounded ratios. For instance, successive ratios $j+2$ are unbounded while their products grow much faster than those ratios.
+At large record denominators in a pure satellite nest, the two alternatives in Theorem 3.4 both give distance from $c$ to the child root at most the parent's conformal radius $s_H$. The root is in $\overline H$, so $|c-a_H|\le (C_{\rm sat}+1)s_H$. This already supplies the center estimate. After a last primitive level the argument of Proposition 5.3(b) uses a fixed local quasiconformal map to transfer disks. The unbounded branch now has a different argument using formalized record estimates and a fixed dynamical conjugacy in [KurikBridge](KurikBridge/README.md). Our [quadratic jump criterion](MandelbrotArea/SatelliteOrderMain.lean) does not cover arbitrary unbounded ratios. For instance, successive ratios $j+2$ are unbounded while their products grow much faster than those ratios.
 
-If both headline theorems hold, $M$ agrees up to a null set with the disjoint union of its attracting components. The union is countable since each open component contains a rational point of the plane. Consequently $|M|=\sum_H |H|$. Neither the porosity proof nor this identity evaluates the sum in the finite grammar of the area problem.
+If the remaining assertions on interior and boundary area hold, $M$ agrees up to a null set with the disjoint union of its attracting components. The union is countable since each open component contains a rational point of the plane. Consequently $|M|=\sum_H |H|$. Neither the porosity proof nor this identity evaluates the sum in the finite grammar of the area problem.

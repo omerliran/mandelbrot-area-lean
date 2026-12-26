@@ -6,3 +6,4 @@
 *.ir.sig
 __pycache__/
 /standalone/.lake/
+/KurikBridge/.lake/

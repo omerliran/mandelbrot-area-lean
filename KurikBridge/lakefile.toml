@@ -1,0 +1,14 @@
+name = "kurikBridge"
+defaultTargets = ["KB.Unbounded"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "MLC"
+git = "https://github.com/KaarelKurik/mandelbrot-mlc.git"
+rev = "1927e00ddc59c199d6968d699b3ab8f20c5e8296"
+subDir = "lean"
+
+[[lean_lib]]
+name = "KB"
