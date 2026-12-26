@@ -1169,3 +1169,11 @@ $$
  p\left(\frac{W}{100}+4e^\pi d\sum_{s<h}R_s\right).
 $$
 The additive term per label is independent of the actual widths. The estimate is uniform even when the leaf and target rectangles come from distinct layouts. This accounts for rejected and frequent departures. It leaves paths reaching many different disks in a bounded number of traversals.
+
+## Stopping an actual word at new disks
+
+Start with a consecutive list of nonperipheral capped segments on a leaf, with disjoint original open time intervals. The initial point is a primary mark. If the list has more than $h$ distinct departing marks, [stop immediately on reaching the first mark outside the first $h$](MandelbrotArea/TraceScanStop.lean). Otherwise use the complete list. The last new mark of the stopped list makes no departure.
+
+Outside the rejected family, [induct on the ordered list](MandelbrotArea/TraceScanInduction.lean) with the set of marks seen so far. The pool index is the size of that set less one. Each new arrival advances the index, while every revisit keeps the old certificates. The final threshold is small enough to keep all accepted directions. Outside the frequent family the [stopped list is shorter than the visit limit](MandelbrotArea/TraceScanStopped.lean).
+
+For the $N$-period map and $d=2^N$, [a single finite set of at most $(1+dq_h)^b$ representatives](MandelbrotArea/TraceScanCodes.lean) now covers all these stopped lists per primary. The time intervals belong to the particular realization. This assumes the consecutive list of actual traversals is given. Constructing such lists from the disk contacts, and controlling the case of many distinct disks, are separate problems.

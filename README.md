@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Stopping an actual word at new disks](InfiniteCoverage.md#stopping-an-actual-word-at-new-disks). After removing the two charged families, the bound on word length and the finite code count apply to actual consecutive traversals.
+
 [A uniform loss at the chosen thresholds](InfiniteCoverage.md#a-uniform-loss-at-the-chosen-thresholds). Rejected and frequent departures together cost at most $pW/100$ plus a fixed constant per label.
 
 [Simultaneous loss for rejected and frequent departures](InfiniteCoverage.md#simultaneous-loss-for-rejected-and-frequent-departures). One outer-width estimate combines failures at arbitrary thresholds with repeated traversals from reachable marks.

@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TraceScanBasic
+import MandelbrotArea.TraceScanCodes
+import MandelbrotArea.TraceScanInduction
+import MandelbrotArea.TraceScanLink
+import MandelbrotArea.TraceScanMain
+import MandelbrotArea.TraceScanPrefix
+import MandelbrotArea.TraceScanStop
+import MandelbrotArea.TraceScanStopped
+import MandelbrotArea.TraceScanVisit
 import MandelbrotArea.PathScaleBasic
 import MandelbrotArea.PathScaleFrequent
 import MandelbrotArea.PathScaleMain
@@ -3806,6 +3815,26 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.LinkedFrom
+#check Periods.Renorm.Coverage.Surface.sourcesOf
+#check Periods.Renorm.Coverage.Surface.Traversals
+#check Periods.Renorm.Coverage.Surface.Layout.seen
+#check Periods.Renorm.Coverage.Surface.Layout.seen_insert
+#check Periods.Renorm.Coverage.Surface.codeLimit
+#check Periods.Renorm.Coverage.Surface.Layout.stopped_codes
+#check Periods.Renorm.Coverage.Surface.scan_marks
+#check Periods.Renorm.Coverage.Surface.LinkedFrom.first
+#check Periods.Renorm.Coverage.Surface.LinkedFrom.build
+#check Periods.Renorm.Coverage.Surface.LinkedFrom.take
+#check Periods.Renorm.Coverage.Surface.Traversals.scanned
+#check Periods.Renorm.Coverage.Surface.Traversals.take
+#check Periods.Renorm.Coverage.Surface.sourcesOf_mono
+#check Periods.Renorm.Coverage.Surface.sourcesOf_count
+#check Periods.Renorm.Coverage.Surface.stop_prefix
+#check Periods.Renorm.Coverage.Surface.FirstStop
+#check Periods.Renorm.Coverage.Surface.Traversals.stopped
+#check Periods.Renorm.Coverage.Surface.Traversals.member
+#check Periods.Renorm.Coverage.Surface.Traversals.frequent
 #check Periods.Renorm.Coverage.Surface.poolBound
 #check Periods.Renorm.Coverage.Surface.choiceQuota
 #check Periods.Renorm.Coverage.Surface.widthCut
@@ -15573,6 +15602,26 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.LinkedFrom
+#print axioms Periods.Renorm.Coverage.Surface.sourcesOf
+#print axioms Periods.Renorm.Coverage.Surface.Traversals
+#print axioms Periods.Renorm.Coverage.Surface.Layout.seen
+#print axioms Periods.Renorm.Coverage.Surface.Layout.seen_insert
+#print axioms Periods.Renorm.Coverage.Surface.codeLimit
+#print axioms Periods.Renorm.Coverage.Surface.Layout.stopped_codes
+#print axioms Periods.Renorm.Coverage.Surface.scan_marks
+#print axioms Periods.Renorm.Coverage.Surface.LinkedFrom.first
+#print axioms Periods.Renorm.Coverage.Surface.LinkedFrom.build
+#print axioms Periods.Renorm.Coverage.Surface.LinkedFrom.take
+#print axioms Periods.Renorm.Coverage.Surface.Traversals.scanned
+#print axioms Periods.Renorm.Coverage.Surface.Traversals.take
+#print axioms Periods.Renorm.Coverage.Surface.sourcesOf_mono
+#print axioms Periods.Renorm.Coverage.Surface.sourcesOf_count
+#print axioms Periods.Renorm.Coverage.Surface.stop_prefix
+#print axioms Periods.Renorm.Coverage.Surface.FirstStop
+#print axioms Periods.Renorm.Coverage.Surface.Traversals.stopped
+#print axioms Periods.Renorm.Coverage.Surface.Traversals.member
+#print axioms Periods.Renorm.Coverage.Surface.Traversals.frequent
 #print axioms Periods.Renorm.Coverage.Surface.poolBound
 #print axioms Periods.Renorm.Coverage.Surface.choiceQuota
 #print axioms Periods.Renorm.Coverage.Surface.widthCut
