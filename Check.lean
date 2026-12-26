@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SewStageBasic
+import MandelbrotArea.SewStageEdge
+import MandelbrotArea.SewStageMain
+import MandelbrotArea.SewStageMatch
+import MandelbrotArea.SewStageProject
+import MandelbrotArea.SewStageReverse
+import MandelbrotArea.SewStageWalk
 import MandelbrotArea.SewTrimBasic
 import MandelbrotArea.SewTrimClear
 import MandelbrotArea.SewTrimMain
@@ -3921,6 +3928,20 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.DiskHit.promote
+#check Periods.Renorm.Coverage.Surface.Same.not_peripheral
+#check Periods.Renorm.Coverage.Surface.DiskGap.disjoint_of_left_ne
+#check Periods.Renorm.Coverage.Surface.wordEdge
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.edge
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.terminal
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.transfer_gap
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.mem_iff
+#check Periods.Renorm.Coverage.Surface.ActiveSpan.partner
+#check Periods.Renorm.Coverage.Surface.DiskGap.sewn
+#check Periods.Renorm.Coverage.Surface.back_splice
+#check Periods.Renorm.Coverage.Surface.Sewn.reverse
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.steps
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.walk
 #check Periods.Renorm.Coverage.Surface.ActiveSpan
 #check Periods.Renorm.Coverage.Surface.ActiveSpan.ends
 #check Periods.Renorm.Coverage.Surface.ActiveSpan.gap
@@ -15946,6 +15967,20 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.DiskHit.promote
+#print axioms Periods.Renorm.Coverage.Surface.Same.not_peripheral
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.disjoint_of_left_ne
+#print axioms Periods.Renorm.Coverage.Surface.wordEdge
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.edge
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.terminal
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.transfer_gap
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.mem_iff
+#print axioms Periods.Renorm.Coverage.Surface.ActiveSpan.partner
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.sewn
+#print axioms Periods.Renorm.Coverage.Surface.back_splice
+#print axioms Periods.Renorm.Coverage.Surface.Sewn.reverse
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.steps
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.walk
 #print axioms Periods.Renorm.Coverage.Surface.ActiveSpan
 #print axioms Periods.Renorm.Coverage.Surface.ActiveSpan.ends
 #print axioms Periods.Renorm.Coverage.Surface.ActiveSpan.gap

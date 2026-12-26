@@ -1284,3 +1284,11 @@ On an interval with no interior contact with a retained disk, [a nonempty block 
 A joined block describes a path only up to homotopy after intermediate marks are removed. To recover a physical interval, [retain its first and last gap endpoints](MandelbrotArea/SewTrimBasic.lean) and leave the outer connectors untouched. [Each internal connector is clear of all surviving disks](MandelbrotArea/SewTrimClear.lean). Its contraction allows the first gap to be joined to the trimmed tail. Induction gives [the path on the entire intervening span](MandelbrotArea/SewTrimMain.lean).
 
 For a significant gap at the coarser level, [the fine word cannot be empty](MandelbrotArea/SewTrimSignificant.lean). Otherwise the gap would already be peripheral at the fine level and stay peripheral after filling. Since the two endpoint labels survive, [the trimmed ends are exactly the original gap ends](MandelbrotArea/SewTrimPin.lean). This proves the required block identity even for a nonperipheral return to the same label.
+
+## Carrying gaps across levels and between paths
+
+[One-step projection](MandelbrotArea/SewStageProject.lean) now realizes a significant gap at depth j by a nonempty sewing of lifts from depth j+1. Each interior joint projects to an extra inverse mark. The finer paths use the additional projection separately, so the joints are never marked inside the assembled path. [Reversing the order and direction](MandelbrotArea/SewStageReverse.lean) preserves these joints.
+
+For two matching fine words, [transfer an entire significant coarse gap](MandelbrotArea/SewStageMain.lean) by cutting out its block, finding the matching block and trimming the latter in physical time. [The partner has the same ordered endpoints and marked class](MandelbrotArea/SewStageMatch.lean). For a collection with distinct starting marks the [partner intervals have disjoint interiors](MandelbrotArea/SewStageBasic.lean). This does not assert disjointness for arbitrary repeated starts.
+
+The recorded gaps [give a walk](MandelbrotArea/SewStageWalk.lean), and [each used edge has an actual occurrence](MandelbrotArea/SewStageEdge.lean). A common initial mark and matching words also force identical terminal marks, including the empty-word case.

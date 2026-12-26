@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Carrying gaps across levels and between paths](InfiniteCoverage.md#carrying-gaps-across-levels-and-between-paths). Projected gaps admit a one-step sewing, and matching fine words transfer significant coarse gaps with their ordered endpoints.
+
 [Realizing the joined path on the original interval](InfiniteCoverage.md#realizing-the-joined-path-on-the-original-interval). Every essential coarse gap is represented by a nonempty contiguous block of fine gaps.
 
 [Matching blocks of paths](InfiniteCoverage.md#matching-blocks-of-paths). Cuts at contacts and splits in the list identify corresponding time intervals on matching leaves.
