@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StripAnchorBasic
+import MandelbrotArea.StripAnchorExists
+import MandelbrotArea.StripAnchorJoin
+import MandelbrotArea.StripAnchorMain
+import MandelbrotArea.StripAnchorMatch
+import MandelbrotArea.StripAnchorRoom
+import MandelbrotArea.StripAnchorTail
 import MandelbrotArea.LiftRetractionBasic
 import MandelbrotArea.LiftRetractionClip
 import MandelbrotArea.LiftRetractionContinuous
@@ -4237,6 +4244,19 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.StripRoom
+#check Periods.Renorm.Coverage.Surface.Anchors
+#check Periods.Renorm.Coverage.Surface.AttachedAt
+#check Periods.Renorm.Coverage.Surface.Layout.anchor
+#check Periods.Renorm.Coverage.Surface.StripRoom.join
+#check Periods.Renorm.Coverage.Surface.StripRoom.attached
+#check Periods.Renorm.Coverage.Surface.StripRoom.anchor_in
+#check Periods.Renorm.Coverage.Surface.StripRoom.at_zero
+#check Periods.Renorm.Coverage.Surface.StripRoom.at_one
+#check Periods.Renorm.Coverage.Surface.Anchors.match_path
+#check Periods.Renorm.Coverage.Surface.Layout.strip_room
+#check Periods.Renorm.Coverage.Surface.tail_join_zero
+#check Periods.Renorm.Coverage.Surface.tail_join_one
 #check Periods.Renorm.Coverage.Surface.Grown
 #check Periods.Renorm.Coverage.Surface.clipAt
 #check Periods.Renorm.Coverage.Surface.clipChart
@@ -16945,6 +16965,19 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.StripRoom
+#print axioms Periods.Renorm.Coverage.Surface.Anchors
+#print axioms Periods.Renorm.Coverage.Surface.AttachedAt
+#print axioms Periods.Renorm.Coverage.Surface.Layout.anchor
+#print axioms Periods.Renorm.Coverage.Surface.StripRoom.join
+#print axioms Periods.Renorm.Coverage.Surface.StripRoom.attached
+#print axioms Periods.Renorm.Coverage.Surface.StripRoom.anchor_in
+#print axioms Periods.Renorm.Coverage.Surface.StripRoom.at_zero
+#print axioms Periods.Renorm.Coverage.Surface.StripRoom.at_one
+#print axioms Periods.Renorm.Coverage.Surface.Anchors.match_path
+#print axioms Periods.Renorm.Coverage.Surface.Layout.strip_room
+#print axioms Periods.Renorm.Coverage.Surface.tail_join_zero
+#print axioms Periods.Renorm.Coverage.Surface.tail_join_one
 #print axioms Periods.Renorm.Coverage.Surface.Grown
 #print axioms Periods.Renorm.Coverage.Surface.clipAt
 #print axioms Periods.Renorm.Coverage.Surface.clipChart

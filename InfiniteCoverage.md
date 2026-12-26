@@ -1619,3 +1619,9 @@ The peripheral return assumption requires comparing an ordinary lift of the gap 
 [Two lifts above the original disk that can be joined over a sufficiently small enlargement were already joined over the original disk](MandelbrotArea/LiftRetractionMain.lean). [Choose the larger chart to contain no new punctures](MandelbrotArea/LiftRetractionGrow.lean). The original punctures are all strictly interior.
 
 [In chart coordinates](MandelbrotArea/LiftRetractionInverse.lean) [clip to a radius decreasing continuously from the enlarged radius to one](MandelbrotArea/LiftRetractionContinuous.lean). [All exterior points stay outside the old interior and the closed old disk stays fixed](MandelbrotArea/LiftRetractionClip.lean). The projected path therefore deforms without crossing any puncture. [Lifting with both ends fixed](MandelbrotArea/LiftRetractionSquare.lean) places the new path above the original disk.
+
+## A unique component at the low end of a lifted strip
+
+[Fix one ordinary target strip and lift it into the auxiliary cover](MandelbrotArea/StripAnchorExists.lean), clipping the projection outside the radius used by the physical boxes. [There is a sufficiently thin lower band inside a grown target chart](MandelbrotArea/StripAnchorRoom.lean). [Its lifted image is path connected over the enlargement](MandelbrotArea/StripAnchorJoin.lean).
+
+[All points over the original closed target that attach to this band are on the same lifted component](MandelbrotArea/StripAnchorMain.lean). Indeed their connecting paths concatenate over the enlargement, so the retraction applies. [A terminal tail supplies such a connection by continuity of the physical lift](MandelbrotArea/StripAnchorTail.lean). [Agreement at one open time fixes the comparison along the whole open path](MandelbrotArea/StripAnchorMatch.lean). This requires neither a limiting horizontal coordinate at the rim nor periodicity of the auxiliary strip lift.
