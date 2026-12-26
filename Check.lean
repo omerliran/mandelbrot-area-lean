@@ -12,6 +12,23 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RayFoldBasic
+import MandelbrotArea.RayFoldConnect
+import MandelbrotArea.RayFoldCoords
+import MandelbrotArea.RayFoldCutoff
+import MandelbrotArea.RayFoldDescent
+import MandelbrotArea.RayFoldGlobal
+import MandelbrotArea.RayFoldLimit
+import MandelbrotArea.RayFoldPanel
+import MandelbrotArea.RayFoldPosition
+import MandelbrotArea.RayFoldProper
+import MandelbrotArea.RayFoldRibbon
+import MandelbrotArea.RayFoldSafe
+import MandelbrotArea.RayFoldSlide
+import MandelbrotArea.RayFoldSweep
+import MandelbrotArea.RayFoldTaper
+import MandelbrotArea.RayFoldTrace
+import MandelbrotArea.RayFoldTravel
 import MandelbrotArea.RayStripAll
 import MandelbrotArea.RayStripAxis
 import MandelbrotArea.RayStripBasic
@@ -3115,6 +3132,40 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Windows.Taper
+#check Periods.Renorm.Coverage.Windows.Row
+#check Periods.Renorm.Coverage.Windows.openRows
+#check Periods.Renorm.Coverage.Windows.rowPos
+#check Periods.Renorm.Coverage.Windows.Panel
+#check Periods.Renorm.Coverage.Windows.Reroute
+#check Periods.Renorm.Coverage.Windows.Panel.connect
+#check Periods.Renorm.Coverage.Windows.Taper.bound
+#check Periods.Renorm.Coverage.Windows.Taper.inside_band
+#check Periods.Renorm.Coverage.Windows.Taper.coords_into
+#check Periods.Renorm.Coverage.Windows.Taper.coord_cont
+#check Periods.Renorm.Coverage.Windows.Taper.coord_open
+#check Periods.Renorm.Coverage.Windows.Taper.local_paths
+#check Periods.Renorm.Coverage.Windows.continuous_from_cover
+#check Periods.Renorm.Coverage.Windows.Panel.global
+#check Periods.Renorm.Coverage.Windows.Bypass.limit
+#check Periods.Renorm.Coverage.Windows.Taper.panel
+#check Periods.Renorm.Coverage.Windows.Taper.tip
+#check Periods.Renorm.Coverage.Windows.Taper.index
+#check Periods.Renorm.Coverage.Windows.Taper.mark
+#check Periods.Renorm.Coverage.Windows.Taper.middle
+#check Periods.Renorm.Coverage.Windows.Taper.proper
+#check Periods.Renorm.Coverage.Windows.Ribbon.foldable
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.unique_of_ribbon
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.steps_of_ribbon
+#check Periods.Renorm.Coverage.Windows.SafeRow
+#check Periods.Renorm.Coverage.Windows.Panel.side
+#check Periods.Renorm.Coverage.Windows.stopAt
+#check Periods.Renorm.Coverage.Windows.Panel.slide
+#check Periods.Renorm.Coverage.Windows.Panel.sweep
+#check Periods.Renorm.Coverage.Windows.RayChart.taper
+#check Periods.Renorm.Coverage.Windows.Panel.trace
+#check Periods.Renorm.Coverage.Windows.side_travel
+#check Periods.Renorm.Coverage.Windows.reverse_family
 #check Periods.Renorm.Coverage.Windows.splice_all
 #check Periods.Renorm.Coverage.Windows.band_axis
 #check Periods.Renorm.Coverage.Windows.band_top
@@ -13150,6 +13201,40 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Windows.Taper
+#print axioms Periods.Renorm.Coverage.Windows.Row
+#print axioms Periods.Renorm.Coverage.Windows.openRows
+#print axioms Periods.Renorm.Coverage.Windows.rowPos
+#print axioms Periods.Renorm.Coverage.Windows.Panel
+#print axioms Periods.Renorm.Coverage.Windows.Reroute
+#print axioms Periods.Renorm.Coverage.Windows.Panel.connect
+#print axioms Periods.Renorm.Coverage.Windows.Taper.bound
+#print axioms Periods.Renorm.Coverage.Windows.Taper.inside_band
+#print axioms Periods.Renorm.Coverage.Windows.Taper.coords_into
+#print axioms Periods.Renorm.Coverage.Windows.Taper.coord_cont
+#print axioms Periods.Renorm.Coverage.Windows.Taper.coord_open
+#print axioms Periods.Renorm.Coverage.Windows.Taper.local_paths
+#print axioms Periods.Renorm.Coverage.Windows.continuous_from_cover
+#print axioms Periods.Renorm.Coverage.Windows.Panel.global
+#print axioms Periods.Renorm.Coverage.Windows.Bypass.limit
+#print axioms Periods.Renorm.Coverage.Windows.Taper.panel
+#print axioms Periods.Renorm.Coverage.Windows.Taper.tip
+#print axioms Periods.Renorm.Coverage.Windows.Taper.index
+#print axioms Periods.Renorm.Coverage.Windows.Taper.mark
+#print axioms Periods.Renorm.Coverage.Windows.Taper.middle
+#print axioms Periods.Renorm.Coverage.Windows.Taper.proper
+#print axioms Periods.Renorm.Coverage.Windows.Ribbon.foldable
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.unique_of_ribbon
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.steps_of_ribbon
+#print axioms Periods.Renorm.Coverage.Windows.SafeRow
+#print axioms Periods.Renorm.Coverage.Windows.Panel.side
+#print axioms Periods.Renorm.Coverage.Windows.stopAt
+#print axioms Periods.Renorm.Coverage.Windows.Panel.slide
+#print axioms Periods.Renorm.Coverage.Windows.Panel.sweep
+#print axioms Periods.Renorm.Coverage.Windows.RayChart.taper
+#print axioms Periods.Renorm.Coverage.Windows.Panel.trace
+#print axioms Periods.Renorm.Coverage.Windows.side_travel
+#print axioms Periods.Renorm.Coverage.Windows.reverse_family
 #print axioms Periods.Renorm.Coverage.Windows.splice_all
 #print axioms Periods.Renorm.Coverage.Windows.band_axis
 #print axioms Periods.Renorm.Coverage.Windows.band_top

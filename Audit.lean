@@ -63,7 +63,7 @@ import MandelbrotArea.RadialSumWeightedUnique
 import MandelbrotArea.RadialSumWeightedZeroCandidates
 import MandelbrotArea.RadialSumWindowTail
 import MandelbrotArea.RadicalLength
-import MandelbrotArea.RayStripInduction
+import MandelbrotArea.RayFoldRibbon
 import MandelbrotArea.RealAnyGap
 import MandelbrotArea.RealFixedGap
 import MandelbrotArea.RealTravel
@@ -148,5 +148,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 8748 do throwError "Expected 8748 project modules, checked {found}"
+  unless found == 8765 do throwError "Expected 8765 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"
