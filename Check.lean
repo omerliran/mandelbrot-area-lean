@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DiskLayerApart
+import MandelbrotArea.DiskLayerBase
+import MandelbrotArea.DiskLayerBasic
+import MandelbrotArea.DiskLayerLink
+import MandelbrotArea.DiskLayerMain
+import MandelbrotArea.DiskLayerSelection
+import MandelbrotArea.DiskLayerSize
 import MandelbrotArea.DiskPairBasic
 import MandelbrotArea.DiskPairCover
 import MandelbrotArea.DiskPairMain
@@ -3823,6 +3830,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.DiskLayer.signs
+#check Periods.Renorm.Coverage.Surface.initial_layer
+#check Periods.Renorm.Coverage.Surface.DiskLayer
+#check Periods.Renorm.Coverage.Surface.signedLayer
+#check Periods.Renorm.Coverage.Surface.DiskLink
+#check Periods.Renorm.Coverage.Surface.HasPrimaries
+#check Periods.Renorm.Coverage.Surface.DiskLayer.unique
+#check Periods.Renorm.Coverage.Surface.signed_link
+#check Periods.Renorm.Coverage.Surface.next_layer
+#check Periods.Renorm.Coverage.Surface.select_pairs
+#check Periods.Renorm.Coverage.Surface.DiskPair.count
 #check Periods.Renorm.Coverage.Surface.PointedChart
 #check Periods.Renorm.Coverage.Surface.DiskPair
 #check Periods.Renorm.Coverage.Surface.signDisk
@@ -15630,6 +15648,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer.signs
+#print axioms Periods.Renorm.Coverage.Surface.initial_layer
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer
+#print axioms Periods.Renorm.Coverage.Surface.signedLayer
+#print axioms Periods.Renorm.Coverage.Surface.DiskLink
+#print axioms Periods.Renorm.Coverage.Surface.HasPrimaries
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer.unique
+#print axioms Periods.Renorm.Coverage.Surface.signed_link
+#print axioms Periods.Renorm.Coverage.Surface.next_layer
+#print axioms Periods.Renorm.Coverage.Surface.select_pairs
+#print axioms Periods.Renorm.Coverage.Surface.DiskPair.count
 #print axioms Periods.Renorm.Coverage.Surface.PointedChart
 #print axioms Periods.Renorm.Coverage.Surface.DiskPair
 #print axioms Periods.Renorm.Coverage.Surface.signDisk

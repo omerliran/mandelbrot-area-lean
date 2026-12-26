@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Simultaneous preimages for both maps](InfiniteCoverage.md#simultaneous-preimages-for-both-maps). One disjoint disk per inverse mark and a multiplicity estimate valid at critical values.
+
 [Taking preimages of the marked disks](InfiniteCoverage.md#taking-preimages-of-the-marked-disks). One common choice gives the correct signs for both maps and preserves the prescribed primary disks.
 
 [Stopping an actual word at new disks](InfiniteCoverage.md#stopping-an-actual-word-at-new-disks). After removing the two charged families, the bound on word length and the finite code count apply to actual consecutive traversals.

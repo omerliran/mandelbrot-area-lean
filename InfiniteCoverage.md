@@ -1186,3 +1186,9 @@ For a fixed marked block, consider one closed analytic disk containing its speci
 * A nonprimary disk [avoids the support of the push and the critical value](MandelbrotArea/DiskPairSupport.lean). On a slightly enlarged parameter disk one can [take an analytic square root](MandelbrotArea/DiskPairRoot.lean). Both signs give injective charts with disjoint closed images.
 
 [One choice over each target](MandelbrotArea/DiskPairMain.lean) thus suffices. [Selecting a sign by its inverse mark](MandelbrotArea/DiskPairSigns.lean) gives [the exact preimage](MandelbrotArea/DiskPairCover.lean) for both maps. The pushed map supplies the mark labels. The polynomial sends the disks onto the specified disks even when its value at the chosen center differs from the pushed center.
+
+## Simultaneous preimages for both maps
+
+[The initial layer](MandelbrotArea/DiskLayerBase.lean) contains the prescribed analytic disks. From any layer containing those primary marks, [select a pair over each mark](MandelbrotArea/DiskLayerSelection.lean). The [two signs remain disjoint](MandelbrotArea/DiskLayerApart.lean) whenever their marks differ. [Both preimage tests](MandelbrotArea/DiskLayerLink.lean) give the same union.
+
+Thus [the next layer](MandelbrotArea/DiskLayerMain.lean) preserves the specified primary disks and has one disjoint disk per inverse mark. On each child disk, [the preimage of any finite set](MandelbrotArea/DiskLayerSize.lean) has at most one point per value in the parent, with a factor of two allowed on the disk marked by zero. This estimate includes critical values.
