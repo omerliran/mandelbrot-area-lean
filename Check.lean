@@ -12,6 +12,9 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SeamSquareBasic
+import MandelbrotArea.SeamSquareMain
+import MandelbrotArea.SeamSquarePlane
 import MandelbrotArea.OpenSeamAvoid
 import MandelbrotArea.OpenSeamBasic
 import MandelbrotArea.OpenSeamDiff
@@ -3989,6 +3992,16 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.seamSquare
+#check Periods.Renorm.Coverage.Surface.seamClip
+#check Periods.Renorm.Coverage.Surface.seamClip_cont
+#check Periods.Renorm.Coverage.Surface.seamSquare_open
+#check Periods.Renorm.Coverage.Surface.seamClip_surj
+#check Periods.Renorm.Coverage.Surface.seamClip_val
+#check Periods.Renorm.Coverage.Surface.seamClip_inj
+#check Periods.Renorm.Coverage.Surface.open_image_seam
+#check Periods.Renorm.Coverage.Surface.seam_neighborhood
+#check Periods.Renorm.Coverage.Surface.open_image_plane
 #check Periods.Renorm.Coverage.Surface.seamDiff_ne
 #check Periods.Renorm.Coverage.Surface.seamScale
 #check Periods.Renorm.Coverage.Surface.seamBack
@@ -16157,6 +16170,16 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.seamSquare
+#print axioms Periods.Renorm.Coverage.Surface.seamClip
+#print axioms Periods.Renorm.Coverage.Surface.seamClip_cont
+#print axioms Periods.Renorm.Coverage.Surface.seamSquare_open
+#print axioms Periods.Renorm.Coverage.Surface.seamClip_surj
+#print axioms Periods.Renorm.Coverage.Surface.seamClip_val
+#print axioms Periods.Renorm.Coverage.Surface.seamClip_inj
+#print axioms Periods.Renorm.Coverage.Surface.open_image_seam
+#print axioms Periods.Renorm.Coverage.Surface.seam_neighborhood
+#print axioms Periods.Renorm.Coverage.Surface.open_image_plane
 #print axioms Periods.Renorm.Coverage.Surface.seamDiff_ne
 #print axioms Periods.Renorm.Coverage.Surface.seamScale
 #print axioms Periods.Renorm.Coverage.Surface.seamBack

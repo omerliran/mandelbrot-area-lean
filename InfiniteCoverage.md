@@ -1377,3 +1377,9 @@ Set $\lambda(z)=\max(0,2|z|-1)$ and $b(z)=-\lambda(z)z$. [The back map](Mandelbr
 $$H_y(z)=f(z)-f(b(z))-(1-\lambda(z))(y-f(0))$$
 
 [cannot vanish on that annulus](MandelbrotArea/OpenSeamAvoid.lean). It [is odd on the unit circle and equals $f-y$ on the inner disk](MandelbrotArea/OpenSeamDiff.lean). If $H_y$ never vanished, its continuous logarithm would have [equal imaginary parts at some antipodal pair](MandelbrotArea/OpenSeamSphere.lean). [The ratio there would be positive and equal to $-1$](MandelbrotArea/OpenSeamOdd.lean). Thus $y$ has a preimage on the inner disk.
+
+## Interior neighborhoods on the parameter square
+
+[Rescaling the disk lemma](MandelbrotArea/SeamSquarePlane.lean) gives openness for a continuous injection on an open subset of the plane. [Clipping both coordinates to the unit interval](MandelbrotArea/SeamSquareBasic.lean) is surjective onto the square and injective over its interior.
+
+[Every open subset of the interior has open image](MandelbrotArea/SeamSquareMain.lean) for a continuous square map injective on the interior. Thus the image of the full interior is a neighborhood at each interior time, even if the end edges collapse to marked points.
