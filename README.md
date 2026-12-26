@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[A physical density for overlapping strip maps](InfiniteCoverage.md#a-physical-density-for-overlapping-strip-maps). A pointwise test at every witness costs at most the common accounting area times the number of charts.
+
 [Energy of disjoint physical crossings](InfiniteCoverage.md#energy-of-disjoint-physical-crossings). With one admissible squared density, k disjoint tested segments force at least k² energy on the leaf.
 
 [A compact crossing in the enlarged band](InfiniteCoverage.md#a-compact-crossing-in-the-enlarged-band). For every distance below one the actual open lift travels that distance on a compact subinterval of the test band.

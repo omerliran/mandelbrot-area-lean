@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StripBudgetBasic
+import MandelbrotArea.StripBudgetBound
+import MandelbrotArea.StripBudgetImage
+import MandelbrotArea.StripBudgetLayer
+import MandelbrotArea.StripBudgetMain
+import MandelbrotArea.StripBudgetMeasure
+import MandelbrotArea.StripBudgetOpen
+import MandelbrotArea.StripBudgetSpectrum
 import MandelbrotArea.StripTraceBasic
 import MandelbrotArea.StripTraceCharge
 import MandelbrotArea.StripTraceChart
@@ -3731,6 +3739,35 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.StripMap
+#check Periods.Renorm.Coverage.Surface.stripJac
+#check Periods.Renorm.Coverage.Surface.stripWeight
+#check Periods.Renorm.Coverage.Surface.stripMeasure
+#check Periods.Renorm.Coverage.Surface.stripJac_in
+#check Periods.Renorm.Coverage.Surface.stripJac_nonneg
+#check Periods.Renorm.Coverage.Surface.stripWeight_nonneg
+#check Periods.Renorm.Coverage.Surface.StripMap.positive
+#check Periods.Renorm.Coverage.Surface.StripMap.cancel
+#check Periods.Renorm.Coverage.Surface.Side.physical_map
+#check Periods.Renorm.Coverage.Surface.StripMap.physical_bound
+#check Periods.Renorm.Coverage.Surface.StripMap.image_le
+#check Periods.Renorm.Coverage.Surface.finite_layer_bound
+#check Periods.Renorm.Coverage.Surface.stripValues_bdd
+#check Periods.Renorm.Coverage.Surface.stripSup_lower
+#check Periods.Renorm.Coverage.Surface.CoversStrip.budget
+#check Periods.Renorm.Coverage.Surface.StripMap.jac_meas
+#check Periods.Renorm.Coverage.Surface.StripMap.weight_meas
+#check Periods.Renorm.Coverage.Surface.StripMap.weight_integral
+#check Periods.Renorm.Coverage.Surface.StripMap.open_level
+#check Periods.Renorm.Coverage.Surface.stripValues
+#check Periods.Renorm.Coverage.Surface.stripSup
+#check Periods.Renorm.Coverage.Surface.CoversStrip
+#check Periods.Renorm.Coverage.Surface.strip_zero
+#check Periods.Renorm.Coverage.Surface.stripSup_nonneg
+#check Periods.Renorm.Coverage.Surface.stripWeight_le_sup
+#check Periods.Renorm.Coverage.Surface.stripSup_test
+#check Periods.Renorm.Coverage.Surface.stripSup_high
+#check Periods.Renorm.Coverage.Surface.CoversStrip.level
 #check Periods.Renorm.Coverage.Surface.leafTime
 #check Periods.Renorm.Coverage.Surface.stripTime
 #check Periods.Renorm.Coverage.Surface.StripTrace
@@ -15320,6 +15357,35 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.StripMap
+#print axioms Periods.Renorm.Coverage.Surface.stripJac
+#print axioms Periods.Renorm.Coverage.Surface.stripWeight
+#print axioms Periods.Renorm.Coverage.Surface.stripMeasure
+#print axioms Periods.Renorm.Coverage.Surface.stripJac_in
+#print axioms Periods.Renorm.Coverage.Surface.stripJac_nonneg
+#print axioms Periods.Renorm.Coverage.Surface.stripWeight_nonneg
+#print axioms Periods.Renorm.Coverage.Surface.StripMap.positive
+#print axioms Periods.Renorm.Coverage.Surface.StripMap.cancel
+#print axioms Periods.Renorm.Coverage.Surface.Side.physical_map
+#print axioms Periods.Renorm.Coverage.Surface.StripMap.physical_bound
+#print axioms Periods.Renorm.Coverage.Surface.StripMap.image_le
+#print axioms Periods.Renorm.Coverage.Surface.finite_layer_bound
+#print axioms Periods.Renorm.Coverage.Surface.stripValues_bdd
+#print axioms Periods.Renorm.Coverage.Surface.stripSup_lower
+#print axioms Periods.Renorm.Coverage.Surface.CoversStrip.budget
+#print axioms Periods.Renorm.Coverage.Surface.StripMap.jac_meas
+#print axioms Periods.Renorm.Coverage.Surface.StripMap.weight_meas
+#print axioms Periods.Renorm.Coverage.Surface.StripMap.weight_integral
+#print axioms Periods.Renorm.Coverage.Surface.StripMap.open_level
+#print axioms Periods.Renorm.Coverage.Surface.stripValues
+#print axioms Periods.Renorm.Coverage.Surface.stripSup
+#print axioms Periods.Renorm.Coverage.Surface.CoversStrip
+#print axioms Periods.Renorm.Coverage.Surface.strip_zero
+#print axioms Periods.Renorm.Coverage.Surface.stripSup_nonneg
+#print axioms Periods.Renorm.Coverage.Surface.stripWeight_le_sup
+#print axioms Periods.Renorm.Coverage.Surface.stripSup_test
+#print axioms Periods.Renorm.Coverage.Surface.stripSup_high
+#print axioms Periods.Renorm.Coverage.Surface.CoversStrip.level
 #print axioms Periods.Renorm.Coverage.Surface.leafTime
 #print axioms Periods.Renorm.Coverage.Surface.stripTime
 #print axioms Periods.Renorm.Coverage.Surface.StripTrace

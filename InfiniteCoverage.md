@@ -1064,3 +1064,13 @@ $$
 2k^2\le\int_0^1 (W+k^2),\qquad \int_0^1 W\ge k^2 .
 $$
 The disjointness is in time. Counting different certificates of the same passage would not justify this estimate. A separate area bound on the common density is needed to use the estimate over many leaves.
+
+## A physical density for overlapping strip maps
+
+Let $H_i$ be finitely many regular holomorphic maps on the open strip. For $z$ in an open test set $A$, assign the value $|H'_i(z)|^{-2}$ to $H_i(z)$. Include zero everywhere and take the [pointwise supremum](MandelbrotArea/StripBudgetSpectrum.lean) $V$ over all witnesses. If every map lifts the same target chart through a holomorphic map $Q$, the [strip metric identity](MandelbrotArea/StripBudgetBound.lean) bounds the supremum over each individual physical point. The strict superlevels are [open](MandelbrotArea/StripBudgetOpen.lean), so $V$ is measurable and meets the metric requirement at every witness.
+
+Suppose each witness can be moved into a measurable subset $D$ of the strip without changing its physical image or reducing its assigned value. Then [the area bound](MandelbrotArea/StripBudgetMain.lean) is
+$$
+\int_{\mathbb C} V\,dA \ \le\ \#\{i\}\,|D|.
+$$
+Indeed, for positive $t$, the superlevel of $V$ is covered by the images of the corresponding superlevels in $D$. The [Jacobian inequality](MandelbrotArea/StripBudgetImage.lean) bounds the outer areas of those images. [Integrating in $t$](MandelbrotArea/StripBudgetLayer.lean) leaves a product of the assigned weight and the Jacobian. [Their product is one](MandelbrotArea/StripBudgetMeasure.lean) on $D$. This permits overlaps and allows the cost to be measured on a fundamental interval even when the test includes all windings.
