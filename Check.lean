@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SewTrimBasic
+import MandelbrotArea.SewTrimClear
+import MandelbrotArea.SewTrimMain
+import MandelbrotArea.SewTrimPin
+import MandelbrotArea.SewTrimSignificant
+import MandelbrotArea.SewTrimSingle
 import MandelbrotArea.SewBlockBasic
 import MandelbrotArea.SewBlockClear
 import MandelbrotArea.SewBlockCut
@@ -3915,6 +3921,18 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.ActiveSpan
+#check Periods.Renorm.Coverage.Surface.ActiveSpan.ends
+#check Periods.Renorm.Coverage.Surface.ActiveSpan.gap
+#check Periods.Renorm.Coverage.Surface.ActiveSpan.at_gap
+#check Periods.Renorm.Coverage.Surface.ActiveSpan.join_clear
+#check Periods.Renorm.Coverage.Surface.ActiveSpan.cons
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.trim_block
+#check Periods.Renorm.Coverage.Surface.DiskGap.block
+#check Periods.Renorm.Coverage.Surface.DiskGap.pin
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.no_empty
+#check Periods.Renorm.Coverage.Surface.ActiveSpan.single
+#check Periods.Renorm.Coverage.Surface.CutPiece.append
 #check Periods.Renorm.Coverage.Surface.SewBlock
 #check Periods.Renorm.Coverage.Surface.SewBlock.cases_cons
 #check Periods.Renorm.Coverage.Surface.PhysicalWord.nil_iff
@@ -15928,6 +15946,18 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.ActiveSpan
+#print axioms Periods.Renorm.Coverage.Surface.ActiveSpan.ends
+#print axioms Periods.Renorm.Coverage.Surface.ActiveSpan.gap
+#print axioms Periods.Renorm.Coverage.Surface.ActiveSpan.at_gap
+#print axioms Periods.Renorm.Coverage.Surface.ActiveSpan.join_clear
+#print axioms Periods.Renorm.Coverage.Surface.ActiveSpan.cons
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.trim_block
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.block
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.pin
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.no_empty
+#print axioms Periods.Renorm.Coverage.Surface.ActiveSpan.single
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.append
 #print axioms Periods.Renorm.Coverage.Surface.SewBlock
 #print axioms Periods.Renorm.Coverage.Surface.SewBlock.cases_cons
 #print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.nil_iff

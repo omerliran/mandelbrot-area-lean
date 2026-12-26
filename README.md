@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Realizing the joined path on the original interval](InfiniteCoverage.md#realizing-the-joined-path-on-the-original-interval). Every essential coarse gap is represented by a nonempty contiguous block of fine gaps.
+
 [Matching blocks of paths](InfiniteCoverage.md#matching-blocks-of-paths). Cuts at contacts and splits in the list identify corresponding time intervals on matching leaves.
 
 [Contracting all intervening excursions](InfiniteCoverage.md#contracting-all-intervening-excursions). Compactness handles arbitrarily many contacts between significant gaps after their common mark is removed.
