@@ -633,3 +633,13 @@ $$
 with equality to $\lambda^2$ on $T$. The integral of $DB$ on the plane is [zero by Green's formula](MandelbrotArea/CoreCutoffCompact.lean). It vanishes on the holes, while the removed half-cylinders each contribute $-2\pi$. Their [finite sum](MandelbrotArea/CoreCutoffRegion.lean) leaves $2\pi p$ on $K$. Thus every such $T$ has area at most $2\pi p$. [Exhaustion by balls](MandelbrotArea/CoreCutoffExhaust.lean) gives the full statement, including the end at infinity.
 
 This supplies the area budget for a counting argument. To count long opposite intervals one still has to put disjoint regions of sufficient area inside $K$.
+
+## Identifying passages under the covering
+
+An [ordered passage](MandelbrotArea/CorePassageBasic.lean) consists of two distinct lifted ends $I,J$. They may belong to one physical hole. Its span is $\log(q/p)/\pi$ when the opposite interval in the $I$ half-plane is $(-q,-p)$. A change of [deck representative](MandelbrotArea/CorePassageRel.lean) preserves the span, as does reversal.
+
+At a point of the covering disk suppose $I$ has strictly larger rank than every competing arc and this rank is negative. A point of a removed half-cylinder has a lift with positive rank. Since deck changes transport all the arcs, this proves [membership in the core](MandelbrotArea/CorePassageCore.lean).
+
+There is a convenient way to identify the second arc as well. For the $I$ coordinate $Z$, take the boundary point whose coordinate is $-|Z|$. This choice is [equivariant](MandelbrotArea/CorePassageFoot.lean) because the half-plane coordinate changes only by positive scale. Require this boundary point to belong to $J$. Now any coincidence of projections gives a deck transformation matching $I$ by the unique maximum, then $J$ by the boundary point. The stabilizer of the pair is trivial.
+
+Consequently the [whole selected region embeds](MandelbrotArea/CorePassageMatch.lean) and distinct ordered classes give disjoint images. The [two directions](MandelbrotArea/CorePassageDirection.lean) of each unoriented representative give different ordered classes even in the case of a return to the same physical hole.
