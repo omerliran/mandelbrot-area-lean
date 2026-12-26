@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LowTipsBasic
+import MandelbrotArea.LowTipsChange
+import MandelbrotArea.LowTipsLine
+import MandelbrotArea.LowTipsMain
+import MandelbrotArea.LowTipsMotion
+import MandelbrotArea.LowTipsRadial
+import MandelbrotArea.LowTipsSlide
 import MandelbrotArea.CapJoinBasic
 import MandelbrotArea.CapJoinEdges
 import MandelbrotArea.CapJoinFixed
@@ -3617,6 +3624,29 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.LowTips
+#check Periods.Renorm.Coverage.Surface.CapProjection
+#check Periods.Renorm.Coverage.Surface.CapWitness
+#check Periods.Renorm.Coverage.Surface.tipLine
+#check Periods.Renorm.Coverage.Surface.LowTips.mono
+#check Periods.Renorm.Coverage.Surface.CapWitness.change
+#check Periods.Renorm.Coverage.Surface.CapWitness.same
+#check Periods.Renorm.Coverage.Surface.tipLine_zero
+#check Periods.Renorm.Coverage.Surface.tipLine_one
+#check Periods.Renorm.Coverage.Surface.tipLine_self
+#check Periods.Renorm.Coverage.Surface.tipLine_in
+#check Periods.Renorm.Coverage.Surface.tipLine_cont
+#check Periods.Renorm.Coverage.Surface.tipChord
+#check Periods.Renorm.Coverage.Surface.LowTips.joined
+#check Periods.Renorm.Coverage.Surface.CapProjection.witness
+#check Periods.Renorm.Coverage.Surface.CapProjection.same
+#check Periods.Renorm.Coverage.Surface.low_square
+#check Periods.Renorm.Coverage.Surface.LowTips.line
+#check Periods.Renorm.Coverage.Surface.CapProjection.has_witness
+#check Periods.Renorm.Coverage.Surface.CapWitness.ends
+#check Periods.Renorm.Coverage.Surface.CapWitness.horizontal
+#check Periods.Renorm.Coverage.Surface.LowTips.slide
+#check Periods.Renorm.Coverage.Surface.low_tips_exist
 #check Periods.Renorm.Coverage.Surface.CapMiddle
 #check Periods.Renorm.Coverage.Surface.CapJoin
 #check Periods.Renorm.Coverage.Surface.CapJoin.middle
@@ -14925,6 +14955,29 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.LowTips
+#print axioms Periods.Renorm.Coverage.Surface.CapProjection
+#print axioms Periods.Renorm.Coverage.Surface.CapWitness
+#print axioms Periods.Renorm.Coverage.Surface.tipLine
+#print axioms Periods.Renorm.Coverage.Surface.LowTips.mono
+#print axioms Periods.Renorm.Coverage.Surface.CapWitness.change
+#print axioms Periods.Renorm.Coverage.Surface.CapWitness.same
+#print axioms Periods.Renorm.Coverage.Surface.tipLine_zero
+#print axioms Periods.Renorm.Coverage.Surface.tipLine_one
+#print axioms Periods.Renorm.Coverage.Surface.tipLine_self
+#print axioms Periods.Renorm.Coverage.Surface.tipLine_in
+#print axioms Periods.Renorm.Coverage.Surface.tipLine_cont
+#print axioms Periods.Renorm.Coverage.Surface.tipChord
+#print axioms Periods.Renorm.Coverage.Surface.LowTips.joined
+#print axioms Periods.Renorm.Coverage.Surface.CapProjection.witness
+#print axioms Periods.Renorm.Coverage.Surface.CapProjection.same
+#print axioms Periods.Renorm.Coverage.Surface.low_square
+#print axioms Periods.Renorm.Coverage.Surface.LowTips.line
+#print axioms Periods.Renorm.Coverage.Surface.CapProjection.has_witness
+#print axioms Periods.Renorm.Coverage.Surface.CapWitness.ends
+#print axioms Periods.Renorm.Coverage.Surface.CapWitness.horizontal
+#print axioms Periods.Renorm.Coverage.Surface.LowTips.slide
+#print axioms Periods.Renorm.Coverage.Surface.low_tips_exist
 #print axioms Periods.Renorm.Coverage.Surface.CapMiddle
 #print axioms Periods.Renorm.Coverage.Surface.CapJoin
 #print axioms Periods.Renorm.Coverage.Surface.CapJoin.middle

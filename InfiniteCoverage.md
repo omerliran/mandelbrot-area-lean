@@ -920,3 +920,11 @@ Set $H(0,0)=0$. The [norm bound](MandelbrotArea/OpenCapOrigin.lean) $|H|\le |a(v
 [CapJoin.moving](MandelbrotArea/CapJoinMain.lean) joins the first cap, a compact middle and the reverse of the final cap. Suppose the middle varies continuously and avoids all the marks, including at its two tips. Each tip can move in its own chart disk. Then the two resulting paths between marks are homotopic with fixed endpoints, for **any** allowed choices of caps at the beginning and end of the motion.
 
 First [replace each cap](MandelbrotArea/CapJoinFixed.lean) with a radial one at the same tip. Then [splice the moving paths](MandelbrotArea/CapJoinTravel.lean) as a continuous family. The two marks can be equal. The proof fixes the seams at $1/4$ and $1/2$. [Changing time](MandelbrotArea/CapJoinReparam.lean) by a continuous map preserving the endpoints and the open interval preserves the marked homotopy class.
+
+## The class determined by two lifted ends
+
+Fix a continuous map $G$ of the open unit disk into the physical plane avoiding all marks. Suppose $G$ sends the two low bands $L_X(r)$ and $L_Y(r)$ into specified chart disks, each with a single centered mark. A [witness](MandelbrotArea/LowTipsBasic.lean) for a path class consists of a representative with caps in those chart disks and a compact middle of the form $G\circ v$, with the two tips of $v$ in the indicated low bands. Other paths in the class may leave the chosen neighborhoods.
+
+For $0<r\le1$ there is [exactly one marked homotopy class](MandelbrotArea/LowTipsMain.lean) with such a witness. Straighten $v$ to the chord of its tips. Join corresponding tips inside each band, using the strip coordinates, and [slide the chord](MandelbrotArea/LowTipsSlide.lean) between them. The motion of the middle can be projected and capped by the preceding theorem. Neither convexity of the low bands in the disk nor a boundary extension of $G$ is required. The statement includes $X=Y$.
+
+[Changing the lift](MandelbrotArea/LowTipsChange.lean) by a disk map preserves the witness when the two tips and the neighborhoods map appropriately and the physical projection agrees. The physical projection matters when there are several inverse sheets.
