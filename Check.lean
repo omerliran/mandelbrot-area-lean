@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.IslandHullBasic
+import MandelbrotArea.IslandHullImage
+import MandelbrotArea.IslandHullMain
+import MandelbrotArea.IslandHullOmit
+import MandelbrotArea.IslandHullPrefix
+import MandelbrotArea.IslandHullRecover
+import MandelbrotArea.IslandHullSide
 import MandelbrotArea.IslandLocalBasic
 import MandelbrotArea.IslandLocalClosed
 import MandelbrotArea.IslandLocalDisk
@@ -4160,6 +4167,18 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.projectedPart
+#check Periods.Renorm.Coverage.Surface.Projection.part_near
+#check Periods.Renorm.Coverage.Surface.Projection.part_excludes
+#check Periods.Renorm.Coverage.Surface.Projection.island_miss
+#check Periods.Renorm.Coverage.Surface.Projection.island_outside
+#check Periods.Renorm.Coverage.Surface.RawSheet.added_side
+#check Periods.Renorm.Coverage.Surface.AtStage.omitted
+#check Periods.Renorm.Coverage.Surface.RawSheet.near_side
+#check Periods.Renorm.Coverage.Surface.accumulated_patch
+#check Periods.Renorm.Coverage.Surface.patch_prefix
+#check Periods.Renorm.Coverage.Surface.Reached.lifted
+#check Periods.Renorm.Coverage.Surface.Layout.only_near
 #check Periods.Renorm.Coverage.Surface.LocalIslands
 #check Periods.Renorm.Coverage.Surface.LocalIslands.near
 #check Periods.Renorm.Coverage.Surface.LocalIslands.stable
@@ -16718,6 +16737,18 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.projectedPart
+#print axioms Periods.Renorm.Coverage.Surface.Projection.part_near
+#print axioms Periods.Renorm.Coverage.Surface.Projection.part_excludes
+#print axioms Periods.Renorm.Coverage.Surface.Projection.island_miss
+#print axioms Periods.Renorm.Coverage.Surface.Projection.island_outside
+#print axioms Periods.Renorm.Coverage.Surface.RawSheet.added_side
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.omitted
+#print axioms Periods.Renorm.Coverage.Surface.RawSheet.near_side
+#print axioms Periods.Renorm.Coverage.Surface.accumulated_patch
+#print axioms Periods.Renorm.Coverage.Surface.patch_prefix
+#print axioms Periods.Renorm.Coverage.Surface.Reached.lifted
+#print axioms Periods.Renorm.Coverage.Surface.Layout.only_near
 #print axioms Periods.Renorm.Coverage.Surface.LocalIslands
 #print axioms Periods.Renorm.Coverage.Surface.LocalIslands.near
 #print axioms Periods.Renorm.Coverage.Surface.LocalIslands.stable
