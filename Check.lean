@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimLiftAlign
+import MandelbrotArea.RimLiftBase
+import MandelbrotArea.RimLiftBasic
+import MandelbrotArea.RimLiftCut
+import MandelbrotArea.RimLiftLimit
+import MandelbrotArea.RimLiftMain
+import MandelbrotArea.RimLiftReverse
+import MandelbrotArea.RimLiftStart
 import MandelbrotArea.SheetEndsBasic
 import MandelbrotArea.SheetEndsMain
 import MandelbrotArea.SheetCountBasic
@@ -3703,6 +3711,28 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.same_low_start
+#check Periods.Renorm.Coverage.Surface.LowStart.unique
+#check Periods.Renorm.Coverage.Surface.LowFinish.unique
+#check Periods.Renorm.Coverage.Surface.Passage.near_finish
+#check Periods.Renorm.Coverage.Surface.Passage.tail_base
+#check Periods.Renorm.Coverage.Surface.RimLift
+#check Periods.Renorm.Coverage.Surface.LowStart
+#check Periods.Renorm.Coverage.Surface.LowFinish
+#check Periods.Renorm.Coverage.Surface.RimLift.project
+#check Periods.Renorm.Coverage.Surface.RimLift.off
+#check Periods.Renorm.Coverage.Surface.reverse_time
+#check Periods.Renorm.Coverage.Surface.low_times
+#check Periods.Renorm.Coverage.Surface.RimLift.part
+#check Periods.Renorm.Coverage.Surface.LowStart.limit
+#check Periods.Renorm.Coverage.Surface.LowFinish.limit
+#check Periods.Renorm.Coverage.Surface.RimLift.start
+#check Periods.Renorm.Coverage.Surface.RimLift.finish
+#check Periods.Renorm.Coverage.Surface.RimLift.ends
+#check Periods.Renorm.Coverage.Surface.RimLift.reverse
+#check Periods.Renorm.Coverage.Surface.LowStart.reverse
+#check Periods.Renorm.Coverage.Surface.LowFinish.reverse
+#check Periods.Renorm.Coverage.Surface.RimLift.start_below
 #check Periods.Renorm.Coverage.Surface.FromMark.step
 #check Periods.Renorm.Coverage.Surface.FromMark.descend
 #check Periods.Renorm.Coverage.Surface.FromMark.separated
@@ -15224,6 +15254,28 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.same_low_start
+#print axioms Periods.Renorm.Coverage.Surface.LowStart.unique
+#print axioms Periods.Renorm.Coverage.Surface.LowFinish.unique
+#print axioms Periods.Renorm.Coverage.Surface.Passage.near_finish
+#print axioms Periods.Renorm.Coverage.Surface.Passage.tail_base
+#print axioms Periods.Renorm.Coverage.Surface.RimLift
+#print axioms Periods.Renorm.Coverage.Surface.LowStart
+#print axioms Periods.Renorm.Coverage.Surface.LowFinish
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.project
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.off
+#print axioms Periods.Renorm.Coverage.Surface.reverse_time
+#print axioms Periods.Renorm.Coverage.Surface.low_times
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.part
+#print axioms Periods.Renorm.Coverage.Surface.LowStart.limit
+#print axioms Periods.Renorm.Coverage.Surface.LowFinish.limit
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.start
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.finish
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.ends
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.reverse
+#print axioms Periods.Renorm.Coverage.Surface.LowStart.reverse
+#print axioms Periods.Renorm.Coverage.Surface.LowFinish.reverse
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.start_below
 #print axioms Periods.Renorm.Coverage.Surface.FromMark.step
 #print axioms Periods.Renorm.Coverage.Surface.FromMark.descend
 #print axioms Periods.Renorm.Coverage.Surface.FromMark.separated

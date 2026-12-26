@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Actual paths approaching the rims](InfiniteCoverage.md#actual-paths-approaching-the-rims). A lift on the open segment determines both ends. For distinct ends its strip height approaches zero and one and its final tail lies over the base interval.
+
 [When the two endpoints determine the sheet](InfiniteCoverage.md#when-the-two-endpoints-determine-the-sheet). Equality of inverse endpoints and alignment of the target sides suffice if the endpoints never hit zero at the same step.
 
 [A uniform count of accessible sheets](InfiniteCoverage.md#a-uniform-count-of-accessible-sheets). One inverse endpoint and one target side give at most 16 sheets over four periods and 256 over eight periods, across all admissible cuts.
