@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Paying once for a physical class](InfiniteCoverage.md#paying-once-for-a-physical-class). Each significant gap gives a common test costing at most eight or a pair of directed lanes with a controlled test cost.
+
 [Sixteen crossings on actual paths](InfiniteCoverage.md#sixteen-crossings-on-actual-paths). Given the base diagram and lane membership, each forced crossing comes from an actual significant gap with the prescribed starting mark.
 
 [Closing the family of projected paths](InfiniteCoverage.md#closing-the-family-of-projected-paths). One pair of levels using the same lanes suffices for the realization required by the crossing argument.

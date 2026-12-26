@@ -1308,3 +1308,9 @@ Start with a fixed collection of physical leaves and keep the same disk frames a
 [This family has no loops](MandelbrotArea/PathHistoryDiagram.lean), so [each recorded edge gives a strand](MandelbrotArea/PathHistoryEdge.lean). At depth 4p one walk between distinct initial labels now gives at least sixteen crossing centers common to **all** such walks between those same labels. [Each center has a genuine gap departing from it](MandelbrotArea/PathHistoryMain.lean). Distinct starts are what allow the transferred crossing intervals to be used together.
 
 The conclusion still requires the geometric input for the base lanes and an area budget for the selected tests.
+
+## Paying once for a physical class
+
+[One density can test a class on many leaves](MandelbrotArea/RunChargeBasic.lean). For a significant gap, [normalize the side pair and its physical sheet together](MandelbrotArea/RunChargePassage.lean). If the span is at most six, the common test costs at most eight. Otherwise [there are directed lanes at both the original and the current stage](MandelbrotArea/RunChargeLanes.lean). The later lane has exactly the required span.
+
+[The resulting alternative](MandelbrotArea/RunChargeMain.lean) keeps the test cost equal to the later span plus two. [On a matching complete word](MandelbrotArea/RunChargeTransfer.lean), the test applies to a real interval in the same class, with identical ordered physical labels. This makes it possible to reject a whole code at the expense of one short test.

@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RunChargeBasic
+import MandelbrotArea.RunChargeLanes
+import MandelbrotArea.RunChargeMain
+import MandelbrotArea.RunChargePassage
+import MandelbrotArea.RunChargeTransfer
 import MandelbrotArea.PathHistoryBasic
 import MandelbrotArea.PathHistoryDiagram
 import MandelbrotArea.PathHistoryEdge
@@ -3940,6 +3945,14 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.RunCost
+#check Periods.Renorm.Coverage.Surface.RunCost.mono
+#check Periods.Renorm.Coverage.Surface.RunCost.same
+#check Periods.Renorm.Coverage.Surface.ThinEnds.long_lanes
+#check Periods.Renorm.Coverage.Surface.AtStage.cost_of_passage
+#check Periods.Renorm.Coverage.Surface.Significant.cost_or_lanes
+#check Periods.Renorm.Coverage.Surface.Significant.passage
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.transfer_test
 #check Periods.Renorm.Coverage.Surface.projectedGaps
 #check Periods.Renorm.Coverage.Surface.DiskGap.projected
 #check Periods.Renorm.Coverage.Surface.CrossingFamily
@@ -16005,6 +16018,14 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.RunCost
+#print axioms Periods.Renorm.Coverage.Surface.RunCost.mono
+#print axioms Periods.Renorm.Coverage.Surface.RunCost.same
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.long_lanes
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.cost_of_passage
+#print axioms Periods.Renorm.Coverage.Surface.Significant.cost_or_lanes
+#print axioms Periods.Renorm.Coverage.Surface.Significant.passage
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.transfer_test
 #print axioms Periods.Renorm.Coverage.Surface.projectedGaps
 #print axioms Periods.Renorm.Coverage.Surface.DiskGap.projected
 #print axioms Periods.Renorm.Coverage.Surface.CrossingFamily
