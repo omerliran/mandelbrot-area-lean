@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.OpenCollarBasic
+import MandelbrotArea.OpenCollarClear
+import MandelbrotArea.OpenCollarDisjoint
+import MandelbrotArea.OpenCollarLift
+import MandelbrotArea.OpenCollarLocal
+import MandelbrotArea.OpenCollarNested
+import MandelbrotArea.OpenCollarPaths
+import MandelbrotArea.OpenCollarStay
 import MandelbrotArea.MatchedSideAlign
 import MandelbrotArea.MatchedSideBasic
 import MandelbrotArea.MatchedSideCanonical
@@ -3595,6 +3603,24 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Side.lowBand
+#check Periods.Renorm.Coverage.Surface.Side.lowBand_mono
+#check Periods.Renorm.Coverage.Surface.Layout.pool_mono
+#check Periods.Renorm.Coverage.Surface.Layout.island_pool
+#check Periods.Renorm.Coverage.Surface.Layout.pool_chart
+#check Periods.Renorm.Coverage.Surface.Layout.pool_clear
+#check Periods.Renorm.Coverage.Surface.Layout.pool_disjoint
+#check Periods.Renorm.Coverage.Surface.Layout.pool_small
+#check Periods.Renorm.Coverage.Surface.Layout.pool_lift
+#check Periods.Renorm.Coverage.Surface.Side.in_pool
+#check Periods.Renorm.Coverage.Surface.Layout.pool_clear_one
+#check Periods.Renorm.Coverage.Surface.Layout.pool_mark
+#check Periods.Renorm.Coverage.Surface.ThinEnds.pool
+#check Periods.Renorm.Coverage.Surface.Aligned.low
+#check Periods.Renorm.Coverage.Surface.Side.low_path
+#check Periods.Renorm.Coverage.Surface.Side.low_nonempty
+#check Periods.Renorm.Coverage.Surface.Side.low_unique
+#check Periods.Renorm.Coverage.Surface.Side.stays
 #check Periods.Renorm.Coverage.Surface.Layout.base_label
 #check Periods.Renorm.Coverage.Surface.ThinEnds.match_right
 #check Periods.Renorm.Coverage.Surface.ThinEnds.match_left
@@ -14844,6 +14870,24 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Side.lowBand
+#print axioms Periods.Renorm.Coverage.Surface.Side.lowBand_mono
+#print axioms Periods.Renorm.Coverage.Surface.Layout.pool_mono
+#print axioms Periods.Renorm.Coverage.Surface.Layout.island_pool
+#print axioms Periods.Renorm.Coverage.Surface.Layout.pool_chart
+#print axioms Periods.Renorm.Coverage.Surface.Layout.pool_clear
+#print axioms Periods.Renorm.Coverage.Surface.Layout.pool_disjoint
+#print axioms Periods.Renorm.Coverage.Surface.Layout.pool_small
+#print axioms Periods.Renorm.Coverage.Surface.Layout.pool_lift
+#print axioms Periods.Renorm.Coverage.Surface.Side.in_pool
+#print axioms Periods.Renorm.Coverage.Surface.Layout.pool_clear_one
+#print axioms Periods.Renorm.Coverage.Surface.Layout.pool_mark
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.pool
+#print axioms Periods.Renorm.Coverage.Surface.Aligned.low
+#print axioms Periods.Renorm.Coverage.Surface.Side.low_path
+#print axioms Periods.Renorm.Coverage.Surface.Side.low_nonempty
+#print axioms Periods.Renorm.Coverage.Surface.Side.low_unique
+#print axioms Periods.Renorm.Coverage.Surface.Side.stays
 #print axioms Periods.Renorm.Coverage.Surface.Layout.base_label
 #print axioms Periods.Renorm.Coverage.Surface.ThinEnds.match_right
 #print axioms Periods.Renorm.Coverage.Surface.ThinEnds.match_left

@@ -896,3 +896,11 @@ $$
 x^2+y^2+pq < 2qy/25.
 $$
 [Completing the square](MandelbrotArea/MatchedSideLarge.lean) yields $q>625p$. Since $e^{2\pi}<625$, the original span exceeds two.
+
+## Keeping the two end neighborhoods separate
+
+For $0<r<1/2$ use the open filled strip $V_i(r)$ at each physical disk. In the covering disk use $L_X(r)$, the points of height less than $r$ on a specified lifted side $X$. The neighborhoods of distinct physical disks are disjoint. Each contains just its own mark and has a disk chart centered there.
+
+Every exterior point over $V_i(r)$ [lies in a low band](MandelbrotArea/OpenCollarLift.lean) at a side of label $i$. The side is unique. A [connected lift](MandelbrotArea/OpenCollarStay.lean) remaining over that neighborhood cannot change to another such band, since it could not cross height $r$. The bands are [path connected](MandelbrotArea/OpenCollarPaths.lean). For matched sides, the inclusion lift sends $L_X(r)$ into $L_Y(r+\varepsilon)$, and [the corresponding inclusion](MandelbrotArea/OpenCollarNested.lean) holds for the physical neighborhoods.
+
+A [relative clearance map](MandelbrotArea/OpenCollarClear.lean) moves any compact trace missing the marks into the open exterior. It fixes a prescribed compact part of the exterior while mapping every $V_i(r)$ into itself. Choose disjoint, smaller neighborhoods avoiding the fixed part and clear the disks one at a time. This additional control keeps the two ends of a trimmed homotopy in their own neighborhoods.
