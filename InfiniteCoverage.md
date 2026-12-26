@@ -311,3 +311,19 @@ Here is why the waiting time exists.
 4. A meeting of $a_i,a_{i+d}$ would project to one of those initial meetings. Its joined prefixes give an $i$-step primary chain. They have distinct endpoints and cannot be peripheral. Thus [all such meetings cease](MandelbrotArea/LateAccessApart.lean) after a finite time. Take a common threshold over the finitely many offsets.
 
 The waiting time can exceed the duration of the finite exterior tests. Only the marked map is used for these late rays. No equality with polynomial iterates beyond the proved range is needed.
+
+## Joining lifted paths and doubling walk lengths
+
+Write $M_j=F^{-j}M$ with $F=P\circ f$. Let $X$ consist of horizontal paths whose class can avoid the open ray $a_i$ for every sufficiently large $i$. Each test can use a different representative. The [join theorem](MandelbrotArea/MarkedJoinJoins.lean) in Lean gives two closure properties.
+
+* If a family avoids the seed and every member has a representative obtained by joining lifts of family members at points in $M_1\setminus M$, it is contained in $X$.
+* A finite join of $j$-step lifts of members of $X$, at points of $M_j\setminus M$, belongs to $X$ if the two outer endpoints are primary.
+
+To test against $a_{i+j}$, lift each witness for $a_i$ while retaining every inverse mark and both actual endpoints. The intermediate joining points are off the test ray by projection, so the [new representatives splice](MandelbrotArea/MarkedJoinSkips.lean). The threshold in the second assertion need only dominate finitely many thresholds.
+
+An edge at depth $j$ joins distinct points by a path projecting under $F^j$ to a member of $X$. **Assume** that any two members of $X$ with the same ordered endpoints are homotopic relative to those endpoints off the marks in the open interval. This includes coincident endpoints. Lean proves that every walk at depth $j p$ between distinct primary marks has [at least $2^j$ steps](MandelbrotArea/MarkedJoinDoubling.lean), hence at least 32 after five periods.
+
+1. No edge at depth $t+p$ joins two distinct points of $M_t$. Project it by $F^t$. This gives a path in $X$ by the join theorem. It has the same endpoints as its projection by $F^p$, which is also in $X$. Uniqueness and finite lifetime make that last projection peripheral. [Lifting a peripheral class](MandelbrotArea/MarkedJoinPeripheral.lean) keeps it peripheral even relative to all the inverse marks, so the original edge would have equal endpoints.
+2. A run between points of $M_t$ with no internal visit to $M_t$ [collapses](MandelbrotArea/MarkedJoinCollect.lean) to one depth-$t$ edge if its endpoints differ. Project the actual paths by $F^t$ and join through $M_p\setminus M$. Discard runs that return to the same vertex. The [shortened walk](MandelbrotArea/MarkedJoinShorten.lean) uses at most half as many edges. No chosen sheet needs to survive filling.
+
+Lean also [counts](MandelbrotArea/MarkedJoinSize.lean) $(p-1)2^t+1$ inverse marks and $2^t$ inverse images of each unmarked point. Uniqueness for the late family, geometric realization of the joins, compulsory sets of edges for the metric argument, and the width estimate remain to be proved.

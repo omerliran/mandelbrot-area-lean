@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.MarkedJoinBasic
+import MandelbrotArea.MarkedJoinCollect
+import MandelbrotArea.MarkedJoinDoubling
+import MandelbrotArea.MarkedJoinFiber
+import MandelbrotArea.MarkedJoinJoins
+import MandelbrotArea.MarkedJoinPeripheral
+import MandelbrotArea.MarkedJoinShorten
+import MandelbrotArea.MarkedJoinSize
+import MandelbrotArea.MarkedJoinSkips
+import MandelbrotArea.MarkedJoinSkipsBasic
+import MandelbrotArea.MarkedJoinSplice
+import MandelbrotArea.MarkedJoinStrand
+import MandelbrotArea.MarkedJoinWitness
 import MandelbrotArea.LateAccessApart
 import MandelbrotArea.LateAccessBasic
 import MandelbrotArea.LateAccessCompact
@@ -3074,6 +3087,47 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Windows.slit
+#check Periods.Renorm.Coverage.Windows.extra
+#check Periods.Renorm.Coverage.Windows.Skips
+#check Periods.Renorm.Coverage.Windows.late
+#check Periods.Renorm.Coverage.Windows.splice
+#check Periods.Renorm.Coverage.Windows.Sewn
+#check Periods.Renorm.Coverage.Windows.Realized
+#check Periods.Renorm.Coverage.Windows.splice_zero
+#check Periods.Renorm.Coverage.Windows.splice_one
+#check Periods.Renorm.Coverage.Windows.Steps.Run.collect
+#check Periods.Renorm.Coverage.Windows.Rays.compress
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.shorten
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.doubling
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.thirty_two
+#check Periods.Renorm.Coverage.Windows.pushed_finite
+#check Periods.Renorm.Coverage.Windows.fiber_sphere
+#check Periods.Renorm.Coverage.Windows.Rays.join_at
+#check Periods.Renorm.Coverage.Windows.Rays.stable
+#check Periods.Renorm.Coverage.Windows.Rays.includes
+#check Periods.Renorm.Coverage.Windows.Rays.joins
+#check Periods.Renorm.Coverage.Windows.Cycles.peripheral
+#check Periods.Renorm.Coverage.Windows.Steps
+#check Periods.Renorm.Coverage.Windows.Steps.Run
+#check Periods.Renorm.Coverage.Windows.Steps.shorten
+#check Periods.Renorm.Coverage.Windows.inverse_marks_size
+#check Periods.Renorm.Coverage.Windows.inverse_regular_size
+#check Periods.Renorm.Coverage.Windows.Cycles.labels_size
+#check Periods.Renorm.Coverage.Windows.Cycles.count
+#check Periods.Renorm.Coverage.Windows.Cycles.sheets
+#check Periods.Renorm.Coverage.Windows.Skips.splice
+#check Periods.Renorm.Coverage.Windows.splice_avoids
+#check Periods.Renorm.Coverage.Windows.project_splice
+#check Periods.Renorm.Coverage.Windows.Same.splice
+#check Periods.Renorm.Coverage.Windows.UniqueEnds
+#check Periods.Renorm.Coverage.Windows.strand
+#check Periods.Renorm.Coverage.Windows.strand.ends
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.no_strand
+#check Periods.Renorm.Coverage.Windows.Same.shrink
+#check Periods.Renorm.Coverage.Windows.Skips.change
+#check Periods.Renorm.Coverage.Windows.Rays.no_extra
+#check Periods.Renorm.Coverage.Windows.Rays.pull
 #check Periods.Renorm.Coverage.Windows.closed_labels
 #check Periods.Renorm.Coverage.Windows.Rays.meet_down
 #check Periods.Renorm.Coverage.Windows.Rays.apart
@@ -13004,6 +13058,47 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Windows.slit
+#print axioms Periods.Renorm.Coverage.Windows.extra
+#print axioms Periods.Renorm.Coverage.Windows.Skips
+#print axioms Periods.Renorm.Coverage.Windows.late
+#print axioms Periods.Renorm.Coverage.Windows.splice
+#print axioms Periods.Renorm.Coverage.Windows.Sewn
+#print axioms Periods.Renorm.Coverage.Windows.Realized
+#print axioms Periods.Renorm.Coverage.Windows.splice_zero
+#print axioms Periods.Renorm.Coverage.Windows.splice_one
+#print axioms Periods.Renorm.Coverage.Windows.Steps.Run.collect
+#print axioms Periods.Renorm.Coverage.Windows.Rays.compress
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.shorten
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.doubling
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.thirty_two
+#print axioms Periods.Renorm.Coverage.Windows.pushed_finite
+#print axioms Periods.Renorm.Coverage.Windows.fiber_sphere
+#print axioms Periods.Renorm.Coverage.Windows.Rays.join_at
+#print axioms Periods.Renorm.Coverage.Windows.Rays.stable
+#print axioms Periods.Renorm.Coverage.Windows.Rays.includes
+#print axioms Periods.Renorm.Coverage.Windows.Rays.joins
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.peripheral
+#print axioms Periods.Renorm.Coverage.Windows.Steps
+#print axioms Periods.Renorm.Coverage.Windows.Steps.Run
+#print axioms Periods.Renorm.Coverage.Windows.Steps.shorten
+#print axioms Periods.Renorm.Coverage.Windows.inverse_marks_size
+#print axioms Periods.Renorm.Coverage.Windows.inverse_regular_size
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.labels_size
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.count
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.sheets
+#print axioms Periods.Renorm.Coverage.Windows.Skips.splice
+#print axioms Periods.Renorm.Coverage.Windows.splice_avoids
+#print axioms Periods.Renorm.Coverage.Windows.project_splice
+#print axioms Periods.Renorm.Coverage.Windows.Same.splice
+#print axioms Periods.Renorm.Coverage.Windows.UniqueEnds
+#print axioms Periods.Renorm.Coverage.Windows.strand
+#print axioms Periods.Renorm.Coverage.Windows.strand.ends
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.no_strand
+#print axioms Periods.Renorm.Coverage.Windows.Same.shrink
+#print axioms Periods.Renorm.Coverage.Windows.Skips.change
+#print axioms Periods.Renorm.Coverage.Windows.Rays.no_extra
+#print axioms Periods.Renorm.Coverage.Windows.Rays.pull
 #print axioms Periods.Renorm.Coverage.Windows.closed_labels
 #print axioms Periods.Renorm.Coverage.Windows.Rays.meet_down
 #print axioms Periods.Renorm.Coverage.Windows.Rays.apart
