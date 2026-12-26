@@ -1567,3 +1567,9 @@ At a starting point [all the other physical holes can be excluded locally](Mande
 [Fix two retained verticals ending on the same path-connected lifted set](MandelbrotArea/HullRailsBasic.lean). [Choose one compact connector in that set](MandelbrotArea/HullRailsRoof.lean), [attach the two closed vertical segments](MandelbrotArea/HullRailsTrace.lean) and close the trace with the bottom. [The trace stays in the covering disk](MandelbrotArea/HullRailsBase.lean) and [no middle vertical meets the two flanks](MandelbrotArea/HullRailsSeparate.lean).
 
 [The same trace encloses every intervening positive prefix](MandelbrotArea/HullRailsMain.lean) for which the local exterior condition holds and the closed prefix avoids the terminal set. The prefix need not have the earlier itinerary of either flank. [Flanks starting outside another hull stay outside until their stops if they avoid its trace before those stops](MandelbrotArea/HullRailsPrior.lean). The final contact can be on the other trace.
+
+## One physical disk for each lifted component
+
+[The target layout and the punctured cover define a family of nonempty path components](MandelbrotArea/LiftedFamilyBasic.lean). [They are disjoint](MandelbrotArea/LiftedFamilyApart.lean), and [their union inside the covering disk is the preimage of the complement of the exterior](MandelbrotArea/LiftedFamilyOutside.lean). [The marked construction supplies the required omissions and the actual physical preimage identity](MandelbrotArea/LiftedFamilyMarked.lean).
+
+[Each component recovers into one physical disk under a given inverse sheet](MandelbrotArea/LiftedFamilyMain.lean). Indeed [a connected set in a finite union of disjoint compact disks remains in the disk it meets](MandelbrotArea/LiftedFamilyMap.lean). The lifted family itself may be infinite. [Its compact intersections and the hull exclusion apply component by component](MandelbrotArea/LiftedFamilyCompact.lean).

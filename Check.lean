@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LiftedFamilyApart
+import MandelbrotArea.LiftedFamilyBasic
+import MandelbrotArea.LiftedFamilyCompact
+import MandelbrotArea.LiftedFamilyMain
+import MandelbrotArea.LiftedFamilyMap
+import MandelbrotArea.LiftedFamilyMarked
+import MandelbrotArea.LiftedFamilyOutside
 import MandelbrotArea.HullRailsBase
 import MandelbrotArea.HullRailsBasic
 import MandelbrotArea.HullRailsMain
@@ -4181,6 +4188,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.PuncturedLayout.through
+#check Periods.Renorm.Coverage.Surface.PuncturedLayout.disjoint
+#check Periods.Renorm.Coverage.Surface.Layout.lifted
+#check Periods.Renorm.Coverage.Surface.PuncturedLayout
+#check Periods.Renorm.Coverage.Surface.Layout.lifted_path
+#check Periods.Renorm.Coverage.Surface.Layout.lifted_sub
+#check Periods.Renorm.Coverage.Surface.PuncturedLayout.inter_compact
+#check Periods.Renorm.Coverage.Surface.PuncturedLayout.miss
+#check Periods.Renorm.Coverage.Surface.RawSheet.one_disk
+#check Periods.Renorm.Coverage.Surface.PuncturedLayout.trace_hit
+#check Periods.Renorm.Coverage.Surface.DiskLayer.stays
+#check Periods.Renorm.Coverage.Surface.SignedLayout.punctured_layout
+#check Periods.Renorm.Coverage.Surface.Layered.final_exterior
+#check Periods.Renorm.Coverage.Surface.Layout.lifted_exterior
+#check Periods.Renorm.Coverage.Surface.Layout.lifted_contains
+#check Periods.Renorm.Coverage.Surface.Layout.lifted_iff
 #check Periods.Renorm.Coverage.Surface.Recovered.rise_off_foot
 #check Periods.Renorm.Coverage.Surface.Flanks.in_disk
 #check Periods.Renorm.Coverage.Surface.Flanks
@@ -16782,6 +16805,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.PuncturedLayout.through
+#print axioms Periods.Renorm.Coverage.Surface.PuncturedLayout.disjoint
+#print axioms Periods.Renorm.Coverage.Surface.Layout.lifted
+#print axioms Periods.Renorm.Coverage.Surface.PuncturedLayout
+#print axioms Periods.Renorm.Coverage.Surface.Layout.lifted_path
+#print axioms Periods.Renorm.Coverage.Surface.Layout.lifted_sub
+#print axioms Periods.Renorm.Coverage.Surface.PuncturedLayout.inter_compact
+#print axioms Periods.Renorm.Coverage.Surface.PuncturedLayout.miss
+#print axioms Periods.Renorm.Coverage.Surface.RawSheet.one_disk
+#print axioms Periods.Renorm.Coverage.Surface.PuncturedLayout.trace_hit
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer.stays
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.punctured_layout
+#print axioms Periods.Renorm.Coverage.Surface.Layered.final_exterior
+#print axioms Periods.Renorm.Coverage.Surface.Layout.lifted_exterior
+#print axioms Periods.Renorm.Coverage.Surface.Layout.lifted_contains
+#print axioms Periods.Renorm.Coverage.Surface.Layout.lifted_iff
 #print axioms Periods.Renorm.Coverage.Surface.Recovered.rise_off_foot
 #print axioms Periods.Renorm.Coverage.Surface.Flanks.in_disk
 #print axioms Periods.Renorm.Coverage.Surface.Flanks

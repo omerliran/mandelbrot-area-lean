@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[One physical disk for each lifted component](InfiniteCoverage.md#one-physical-disk-for-each-lifted-component). Under a fixed inverse sheet, a lifted component cannot switch physical disks.
+
 [One enclosing trace for all the intervening paths](InfiniteCoverage.md#one-enclosing-trace-for-all-the-intervening-paths). A common roof and two closed flanks serve even when the middle paths have different earlier visits.
 
 [Entry between two connected starting points](InfiniteCoverage.md#entry-between-two-connected-starting-points). Relative neighborhoods at the bottom determine the side containing an entire middle prefix.
