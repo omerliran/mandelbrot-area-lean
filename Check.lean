@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RailRootArc
+import MandelbrotArea.RailRootArrival
+import MandelbrotArea.RailRootBasic
+import MandelbrotArea.RailRootChart
+import MandelbrotArea.RailRootGlue
+import MandelbrotArea.RailRootMain
+import MandelbrotArea.RailRootMeet
+import MandelbrotArea.RailRootSign
 import MandelbrotArea.RootStepArrival
 import MandelbrotArea.RootStepBasic
 import MandelbrotArea.RootStepJoin
@@ -4066,6 +4074,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.RootStep.on_range
+#check Periods.Renorm.Coverage.Surface.Arrival.path
+#check Periods.Renorm.Coverage.Surface.Arrival.omitted_disjoint
+#check Periods.Renorm.Coverage.Surface.Arrival.omitted_root
+#check Periods.Renorm.Coverage.Surface.Rail
+#check Periods.Renorm.Coverage.Surface.RailPair
+#check Periods.Renorm.Coverage.Surface.railSet
+#check Periods.Renorm.Coverage.Surface.RailPair.compact
+#check Periods.Renorm.Coverage.Surface.RailPair.off
+#check Periods.Renorm.Coverage.Surface.positiveStep
+#check Periods.Renorm.Coverage.Surface.ClosedChart.branch
+#check Periods.Renorm.Coverage.Surface.BranchOn.glue
+#check Periods.Renorm.Coverage.Surface.RailPair.compatible
+#check Periods.Renorm.Coverage.Surface.RailPair.root
+#check Periods.Renorm.Coverage.Surface.Rail.meet
+#check Periods.Renorm.Coverage.Surface.Rail.switch
 #check Periods.Renorm.Coverage.Surface.Arrival.step_iff
 #check Periods.Renorm.Coverage.Surface.RootStep
 #check Periods.Renorm.Coverage.Surface.RootStep.left
@@ -16395,6 +16419,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.RootStep.on_range
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.path
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.omitted_disjoint
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.omitted_root
+#print axioms Periods.Renorm.Coverage.Surface.Rail
+#print axioms Periods.Renorm.Coverage.Surface.RailPair
+#print axioms Periods.Renorm.Coverage.Surface.railSet
+#print axioms Periods.Renorm.Coverage.Surface.RailPair.compact
+#print axioms Periods.Renorm.Coverage.Surface.RailPair.off
+#print axioms Periods.Renorm.Coverage.Surface.positiveStep
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.branch
+#print axioms Periods.Renorm.Coverage.Surface.BranchOn.glue
+#print axioms Periods.Renorm.Coverage.Surface.RailPair.compatible
+#print axioms Periods.Renorm.Coverage.Surface.RailPair.root
+#print axioms Periods.Renorm.Coverage.Surface.Rail.meet
+#print axioms Periods.Renorm.Coverage.Surface.Rail.switch
 #print axioms Periods.Renorm.Coverage.Surface.Arrival.step_iff
 #print axioms Periods.Renorm.Coverage.Surface.RootStep
 #print axioms Periods.Renorm.Coverage.Surface.RootStep.left

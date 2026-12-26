@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Square roots on a pair of stopped paths](InfiniteCoverage.md#square-roots-on-a-pair-of-stopped-paths). At every unvisited mark the two physical paths and both connectors carry one continuous square root.
+
 [Root transport at omitted marks](InfiniteCoverage.md#root-transport-at-omitted-marks). Matching stopped words determine the same transition between fixed branches at every omitted mark.
 
 [The whole prefix relative to omitted marks](InfiniteCoverage.md#the-whole-prefix-relative-to-omitted-marks). Matching stopped words give a homotopy of the two capped prefixes relative to all unvisited marks simultaneously.
