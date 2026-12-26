@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Reachable marks after a new disk is visited](InfiniteCoverage.md#reachable-marks-after-a-new-disk-is-visited). The count per label is independent of how often the path returns to a previously visited mark.
+
 [Counting physical choices at a fixed departure](InfiniteCoverage.md#counting-physical-choices-at-a-fixed-departure). A directed lane and starting mark allow at most $2^N$ physical classes before filling, with the same bound for terminal marks.
 
 [Selecting lanes by buffered width](InfiniteCoverage.md#selecting-lanes-by-buffered-width). The same threshold controls the cost of rejected departures and the number of choices at both ends.

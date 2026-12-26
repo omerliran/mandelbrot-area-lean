@@ -1124,3 +1124,13 @@ For up to $b$ possible inverse marks per label and at most $N$ periods, [one com
 Fix a directed lane, an inverse starting mark and $j$ iterates within $N$ periods. The projected class fixes the target pair of ends. [Use a simultaneous deck transformation](MandelbrotArea/LaneRecordMove.lean) to put both lifted ends of an actual capped path at that exact pair. Its inverse sheet restricted to the open disk then belongs to the finite set of sheets accessible from the starting mark at height $1/4$.
 
 [Two paths with the same restriction](MandelbrotArea/LaneRecordMatch.lean) represent the same class with **all** inverse marks retained. Choosing just one path from each used restriction therefore gives [at most $2^N$ representatives and at most $2^N$ terminal marks](MandelbrotArea/LaneRecordMain.lean). Each representative can itself be [tested at the cost of the span plus two](MandelbrotArea/LaneRecordCost.lean). One needs neither a global choice of homotopies nor a bound on the number of path parametrizations.
+
+## Reachable marks after a new disk is visited
+
+Fix a schedule of width thresholds. Begin with one primary mark over each label. At step $s$ keep all earlier marks and [adjoin every possible arrival](MandelbrotArea/LaneReachBasic.lean) from them along the selected directions. A selected [actual capped segment](MandelbrotArea/LaneReachAdvance.lean) from an accessible mark has accessible endpoint at the next step. When the endpoint has already been seen it is still in the old pool, so a revisit needs no enlargement.
+
+Suppose at most $q_s$ directions enter any label and put $d=2^N$ for the bound on physical classes per direction and starting mark. Each incoming direction fixes its source label. The [uniform bound on the size of each pool](MandelbrotArea/LaneReachMain.lean) is therefore
+$$
+ R_0=1,\qquad R_{s+1}=(1+dq_s)R_s.
+$$
+Each label holds at most $R_s$ marks independently of the number of labels. [The rejection test](MandelbrotArea/LaneReachMetric.lean) applies to all nonperipheral capped departures from the resulting pools at once.

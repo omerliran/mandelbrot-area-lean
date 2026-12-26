@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LaneReachAdvance
+import MandelbrotArea.LaneReachBasic
+import MandelbrotArea.LaneReachMain
+import MandelbrotArea.LaneReachMetric
+import MandelbrotArea.LaneReachStart
+import MandelbrotArea.LaneReachUnion
 import MandelbrotArea.LaneRecordArrivals
 import MandelbrotArea.LaneRecordBasic
 import MandelbrotArea.LaneRecordCost
@@ -3783,6 +3789,18 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.CappedRun.advance
+#check Periods.Renorm.Coverage.Surface.Layout.enlarge
+#check Periods.Renorm.Coverage.Surface.Layout.reached
+#check Periods.Renorm.Coverage.Surface.Layout.accessible
+#check Periods.Renorm.Coverage.Surface.reachBound
+#check Periods.Renorm.Coverage.Surface.Layout.reached_mono
+#check Periods.Renorm.Coverage.Surface.Layout.accessible_mono
+#check Periods.Renorm.Coverage.Surface.Layout.enlarge_size
+#check Periods.Renorm.Coverage.Surface.Layout.reached_size
+#check Periods.Renorm.Coverage.Surface.AtStage.accessible_test
+#check Periods.Renorm.Coverage.Surface.Layout.accessible_zero
+#check Periods.Renorm.Coverage.Surface.finite_union_size
 #check Periods.Renorm.Coverage.Surface.Lane.arrivals
 #check Periods.Renorm.Coverage.Surface.Lane.arrivals_bound
 #check Periods.Renorm.Coverage.Surface.Lane.record
@@ -15497,6 +15515,18 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.CappedRun.advance
+#print axioms Periods.Renorm.Coverage.Surface.Layout.enlarge
+#print axioms Periods.Renorm.Coverage.Surface.Layout.reached
+#print axioms Periods.Renorm.Coverage.Surface.Layout.accessible
+#print axioms Periods.Renorm.Coverage.Surface.reachBound
+#print axioms Periods.Renorm.Coverage.Surface.Layout.reached_mono
+#print axioms Periods.Renorm.Coverage.Surface.Layout.accessible_mono
+#print axioms Periods.Renorm.Coverage.Surface.Layout.enlarge_size
+#print axioms Periods.Renorm.Coverage.Surface.Layout.reached_size
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.accessible_test
+#print axioms Periods.Renorm.Coverage.Surface.Layout.accessible_zero
+#print axioms Periods.Renorm.Coverage.Surface.finite_union_size
 #print axioms Periods.Renorm.Coverage.Surface.Lane.arrivals
 #print axioms Periods.Renorm.Coverage.Surface.Lane.arrivals_bound
 #print axioms Periods.Renorm.Coverage.Surface.Lane.record
