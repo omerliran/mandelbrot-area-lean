@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.HullEntryBall
+import MandelbrotArea.HullEntryBasic
+import MandelbrotArea.HullEntryFloor
+import MandelbrotArea.HullEntryMain
+import MandelbrotArea.HullEntryMiddle
+import MandelbrotArea.HullEntryPatch
+import MandelbrotArea.HullEntryShort
 import MandelbrotArea.IslandHullBasic
 import MandelbrotArea.IslandHullImage
 import MandelbrotArea.IslandHullMain
@@ -4167,6 +4174,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Recovered.foot_ball
+#check Periods.Renorm.Coverage.Surface.Passage.rise
+#check Periods.Renorm.Coverage.Surface.Passage.foot
+#check Periods.Renorm.Coverage.Surface.Passage.joinTrace
+#check Periods.Renorm.Coverage.Surface.Recovered.box_cont
+#check Periods.Renorm.Coverage.Surface.Recovered.box_left
+#check Periods.Renorm.Coverage.Surface.Recovered.foot_cont
+#check Periods.Renorm.Coverage.Surface.Recovered.foot_inj
+#check Periods.Renorm.Coverage.Surface.Recovered.foot_into
+#check Periods.Renorm.Coverage.Surface.Recovered.rise_cont
+#check Periods.Renorm.Coverage.Surface.Recovered.enter_trace
+#check Periods.Renorm.Coverage.Surface.Recovered.patch_away
+#check Periods.Renorm.Coverage.Surface.Recovered.patch_connected
+#check Periods.Renorm.Coverage.Surface.Recovered.patch_near
+#check Periods.Renorm.Coverage.Surface.Passage.rise_patch
+#check Periods.Renorm.Coverage.Surface.Passage.reached_foot
 #check Periods.Renorm.Coverage.Surface.projectedPart
 #check Periods.Renorm.Coverage.Surface.Projection.part_near
 #check Periods.Renorm.Coverage.Surface.Projection.part_excludes
@@ -16737,6 +16760,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.foot_ball
+#print axioms Periods.Renorm.Coverage.Surface.Passage.rise
+#print axioms Periods.Renorm.Coverage.Surface.Passage.foot
+#print axioms Periods.Renorm.Coverage.Surface.Passage.joinTrace
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.box_cont
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.box_left
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.foot_cont
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.foot_inj
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.foot_into
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.rise_cont
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.enter_trace
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.patch_away
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.patch_connected
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.patch_near
+#print axioms Periods.Renorm.Coverage.Surface.Passage.rise_patch
+#print axioms Periods.Renorm.Coverage.Surface.Passage.reached_foot
 #print axioms Periods.Renorm.Coverage.Surface.projectedPart
 #print axioms Periods.Renorm.Coverage.Surface.Projection.part_near
 #print axioms Periods.Renorm.Coverage.Surface.Projection.part_excludes

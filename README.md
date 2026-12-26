@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Entry between two connected starting points](InfiniteCoverage.md#entry-between-two-connected-starting-points). Relative neighborhoods at the bottom determine the side containing an entire middle prefix.
+
 [A missing interior point excludes an entire lifted component](InfiniteCoverage.md#a-missing-interior-point-excludes-an-entire-lifted-component). A trace confined to the rim on one component cannot enclose any new points of that component.
 
 [Local geometry above the rim](InfiniteCoverage.md#local-geometry-above-the-rim). A nearby lift over the same closed disk stays on the same path component, including at a rim point.
