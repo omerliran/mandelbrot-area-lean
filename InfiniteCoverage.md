@@ -683,3 +683,22 @@ For each physical hole choose the first lift in the layout. All lifts of this ho
 A period window $[s,s+w)$ therefore contains [exactly one left endpoint](MandelbrotArea/BaseShiftFrame.lean) per ordered orbit starting at this hole. Also, among points where the starting end wins, the [whole window projects injectively](MandelbrotArea/BaseShiftMatch.lean). Any collision would identify the physical labels and then give an integer shift inside one window.
 
 Choose $s$ to be a left endpoint of any opposite interval. Then $s+w$ is another such endpoint. Neither can lie inside any open interval because distinct opposite intervals are disjoint. Thus [no interval is cut](MandelbrotArea/BaseShiftSeams.lean). The [normalized occurrences](MandelbrotArea/BaseShiftEntry.lean) correspond exactly to the two directions of each long passage. Their lengths are independent of all choices.
+
+## How much length the long passages retain
+
+Remove one unit from each end of every long interval, keeping its open middle. In a finite layout let $G_i$ be the part of the chosen period window of end $i$ outside the retained intervals. These sets are measurable. Writing $w_i$ for the periods and $u_j$ for the spans, the [exact decomposition](MandelbrotArea/WindowLengthDecomp.lean) is
+
+$$
+\sum_i w_i=\sum_i |G_i|+2\sum_j (u_j-2).
+$$
+
+Each unoriented class $j$ contributes [once in each direction](MandelbrotArea/WindowLengthCharge.lean). For any $x\in G_i$ no opposite interval can contain $x$ in its buffered middle, by [completeness of the list](MandelbrotArea/WindowLengthOccur.lean). Thus with $r=e^{\pi x}$, every opposite interval $(-q,-p)$ has either $p/r\ge e^{-\pi}$ or $r/q\ge e^{-\pi}$.
+
+Charge the flat region with $x\in G_i$ and $0<\pi(y-1/2)<e^{-\pi}/2$. The [strict rank test](MandelbrotArea/WindowLengthReady.lean) holds against every competitor, including at horizontal endpoints. These regions project injectively into the core with disjoint images. Each uses at least $\tfrac12\pi e^{-\pi}|G_i|$ of hyperbolic area. The $2\pi p$ core budget gives both [length bounds](MandelbrotArea/WindowLengthLimit.lean)
+
+$$
+\sum_i |G_i|\le 4e^\pi p,\qquad
+\sum_j (u_j-2)\ge \frac12\sum_i w_i-2e^\pi p
+$$
+
+for $p$ physical holes. These are statements about horizontal length. The embedding of the entire height above each retained interval needs a second rank comparison.
