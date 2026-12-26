@@ -1192,3 +1192,11 @@ For a fixed marked block, consider one closed analytic disk containing its speci
 [The initial layer](MandelbrotArea/DiskLayerBase.lean) contains the prescribed analytic disks. From any layer containing those primary marks, [select a pair over each mark](MandelbrotArea/DiskLayerSelection.lean). The [two signs remain disjoint](MandelbrotArea/DiskLayerApart.lean) whenever their marks differ. [Both preimage tests](MandelbrotArea/DiskLayerLink.lean) give the same union.
 
 Thus [the next layer](MandelbrotArea/DiskLayerMain.lean) preserves the specified primary disks and has one disjoint disk per inverse mark. On each child disk, [the preimage of any finite set](MandelbrotArea/DiskLayerSize.lean) has at most one point per value in the parent, with a factor of two allowed on the disk marked by zero. This estimate includes critical values.
+
+## One physical filtration for all iterates
+
+Fix a marked block of period $p=m+1$, with polynomial $f$, pushed map $F$, and primary marks $c_i=f^{[i]}(0)$ for $0\le i<p$. [At any depth](MandelbrotArea/DiskDepthMain.lean) $h\le 8p$ there is one family of pairwise disjoint closed analytic disks $Y_a$, indexed by the marks $a\in (F^{[h]})^{-1}(\{c_0,\ldots,c_m\})$. Each mark is interior to its own disk, [which contains no other mark](MandelbrotArea/DiskDepthInside.lean).
+
+For every $j\le h$, the inverse image of the stage $h-j$ primary disk at $i$ is the union of exactly the $Y_a$ with $F^{[j]}a=c_i$. [The same disks work](MandelbrotArea/DiskDepthCut.lean) for the two choices of map, $f$ and $F$. The chosen family does not depend on $j$.
+
+[For any finite target set](MandelbrotArea/DiskDepthCount.lean) $U$, the number of points in $Y_a$ mapping into $U$ under $f^{[j]}$ is at most $2^v |U|$, where $v$ counts visits of the pushed mark to zero at times $0,\ldots,j-1$. Through eight periods [each fiber therefore has at most 256 points per disk](MandelbrotArea/DiskDepthDegree.lean). The polynomial is used for the fibers even where a center moves under the push.

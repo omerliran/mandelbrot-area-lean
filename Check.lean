@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DiskDepthBasic
+import MandelbrotArea.DiskDepthCount
+import MandelbrotArea.DiskDepthCut
+import MandelbrotArea.DiskDepthDegree
+import MandelbrotArea.DiskDepthInside
+import MandelbrotArea.DiskDepthMain
+import MandelbrotArea.DiskDepthZero
 import MandelbrotArea.DiskLayerApart
 import MandelbrotArea.DiskLayerBase
 import MandelbrotArea.DiskLayerBasic
@@ -3830,6 +3837,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.markSet
+#check Periods.Renorm.Coverage.Surface.markSet_succ
+#check Periods.Renorm.Coverage.Surface.markSet_mono
+#check Periods.Renorm.Coverage.Surface.labels_subset_markSet
+#check Periods.Renorm.Coverage.Surface.PullCut
+#check Periods.Renorm.Coverage.Surface.PullCount
+#check Periods.Renorm.Coverage.Surface.Layered
+#check Periods.Renorm.Coverage.Surface.PullCount.step
+#check Periods.Renorm.Coverage.Surface.PullCut.step
+#check Periods.Renorm.Coverage.Surface.PullCount.bound
+#check Periods.Renorm.Coverage.Surface.Layered.fiber
+#check Periods.Renorm.Coverage.Surface.DiskLayer.isolated
+#check Periods.Renorm.Coverage.Surface.DiskLayer.interior_union
+#check Periods.Renorm.Coverage.Surface.layered_exists
+#check Periods.Renorm.Coverage.Surface.Layered.agreement
+#check Periods.Renorm.Coverage.Surface.HasPrimaries.zero_cut
+#check Periods.Renorm.Coverage.Surface.zero_count
 #check Periods.Renorm.Coverage.Surface.DiskLayer.signs
 #check Periods.Renorm.Coverage.Surface.initial_layer
 #check Periods.Renorm.Coverage.Surface.DiskLayer
@@ -15648,6 +15672,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.markSet
+#print axioms Periods.Renorm.Coverage.Surface.markSet_succ
+#print axioms Periods.Renorm.Coverage.Surface.markSet_mono
+#print axioms Periods.Renorm.Coverage.Surface.labels_subset_markSet
+#print axioms Periods.Renorm.Coverage.Surface.PullCut
+#print axioms Periods.Renorm.Coverage.Surface.PullCount
+#print axioms Periods.Renorm.Coverage.Surface.Layered
+#print axioms Periods.Renorm.Coverage.Surface.PullCount.step
+#print axioms Periods.Renorm.Coverage.Surface.PullCut.step
+#print axioms Periods.Renorm.Coverage.Surface.PullCount.bound
+#print axioms Periods.Renorm.Coverage.Surface.Layered.fiber
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer.isolated
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer.interior_union
+#print axioms Periods.Renorm.Coverage.Surface.layered_exists
+#print axioms Periods.Renorm.Coverage.Surface.Layered.agreement
+#print axioms Periods.Renorm.Coverage.Surface.HasPrimaries.zero_cut
+#print axioms Periods.Renorm.Coverage.Surface.zero_count
 #print axioms Periods.Renorm.Coverage.Surface.DiskLayer.signs
 #print axioms Periods.Renorm.Coverage.Surface.initial_layer
 #print axioms Periods.Renorm.Coverage.Surface.DiskLayer

@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[One physical filtration for all iterates](InfiniteCoverage.md#one-physical-filtration-for-all-iterates). Both maps cut out the same disks through eight periods, with at most 256 points of a polynomial fiber per disk.
+
 [Simultaneous preimages for both maps](InfiniteCoverage.md#simultaneous-preimages-for-both-maps). One disjoint disk per inverse mark and a multiplicity estimate valid at critical values.
 
 [Taking preimages of the marked disks](InfiniteCoverage.md#taking-preimages-of-the-marked-disks). One common choice gives the correct signs for both maps and preserves the prescribed primary disks.
