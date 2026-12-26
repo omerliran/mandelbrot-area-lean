@@ -675,3 +675,11 @@ The proof needs no preliminary finiteness or bound on the strip periods. For any
 For a list of size $m$ the [combined charge](MandelbrotArea/ColumnBudgetCount.lean) gives $2m(99/100)\le 2\pi p$. The [quotient of all long passages](MandelbrotArea/ColumnBudgetLanes.lean) cannot be infinite since that would give finite lists of arbitrary size. Taking the whole quotient gives [the claimed bound](MandelbrotArea/ColumnBudgetFinite.lean).
 
 This uses the covering and analytic collar data in the layout. It does not assume that the parameter family already realizes such a layout or that the long passages account for most of its horizontal length. Those questions are separate from the counting estimate.
+
+## Counting each interval in one period
+
+For each physical hole choose the first lift in the layout. All lifts of this hole are [deck equivalent](MandelbrotArea/BaseShiftCanon.lean) by matching a point in the thin collar. The [horizontal shifts](MandelbrotArea/BaseShiftPeriod.lean) that preserve the chosen end are exactly the integer multiples of its positive period. A change of scale in the half-plane moves the [logarithmic endpoint of a passage](MandelbrotArea/BaseShiftCarry.lean) by the same amount as every interior point in strip coordinates.
+
+A period window $[s,s+w)$ therefore contains [exactly one left endpoint](MandelbrotArea/BaseShiftFrame.lean) per ordered orbit starting at this hole. Also, among points where the starting end wins, the [whole window projects injectively](MandelbrotArea/BaseShiftMatch.lean). Any collision would identify the physical labels and then give an integer shift inside one window.
+
+Choose $s$ to be a left endpoint of any opposite interval. Then $s+w$ is another such endpoint. Neither can lie inside any open interval because distinct opposite intervals are disjoint. Thus [no interval is cut](MandelbrotArea/BaseShiftSeams.lean). The [normalized occurrences](MandelbrotArea/BaseShiftEntry.lean) correspond exactly to the two directions of each long passage. Their lengths are independent of all choices.

@@ -12,6 +12,18 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.BaseShiftBasic
+import MandelbrotArea.BaseShiftCanon
+import MandelbrotArea.BaseShiftCarry
+import MandelbrotArea.BaseShiftEntry
+import MandelbrotArea.BaseShiftFrame
+import MandelbrotArea.BaseShiftLabel
+import MandelbrotArea.BaseShiftMatch
+import MandelbrotArea.BaseShiftOrder
+import MandelbrotArea.BaseShiftPeriod
+import MandelbrotArea.BaseShiftReady
+import MandelbrotArea.BaseShiftRoll
+import MandelbrotArea.BaseShiftSeams
 import MandelbrotArea.ColumnBudgetBasic
 import MandelbrotArea.ColumnBudgetBound
 import MandelbrotArea.ColumnBudgetCost
@@ -3413,6 +3425,52 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Side.place
+#check Periods.Renorm.Coverage.Surface.Side.ready
+#check Periods.Renorm.Coverage.Surface.Layout.frame
+#check Periods.Renorm.Coverage.Surface.Passage.lo
+#check Periods.Renorm.Coverage.Surface.Passage.hi
+#check Periods.Renorm.Coverage.Surface.Passage.base
+#check Periods.Renorm.Coverage.Surface.Passage.middle
+#check Periods.Renorm.Coverage.Surface.Passage.span_log
+#check Periods.Renorm.Coverage.Surface.Passage.sorted
+#check Periods.Renorm.Coverage.Surface.Passage.middle_sub
+#check Periods.Renorm.Coverage.Surface.Passage.long_of_mem
+#check Periods.Renorm.Coverage.Surface.Side.placed
+#check Periods.Renorm.Coverage.Surface.Side.ready_core
+#check Periods.Renorm.Coverage.Surface.Side.canonical
+#check Periods.Renorm.Coverage.Surface.Passage.carry
+#check Periods.Renorm.Coverage.Surface.Passage.slide
+#check Periods.Renorm.Coverage.Surface.Entry
+#check Periods.Renorm.Coverage.Surface.Entry.exists_of
+#check Periods.Renorm.Coverage.Surface.Entry.unique
+#check Periods.Renorm.Coverage.Surface.Entry.contained
+#check Periods.Renorm.Coverage.Surface.Lane.station
+#check Periods.Renorm.Coverage.Surface.Lane.located
+#check Periods.Renorm.Coverage.Surface.Lane.station_span
+#check Periods.Renorm.Coverage.Surface.Lane.station_sep
+#check Periods.Renorm.Coverage.Surface.Lane.station_all
+#check Periods.Renorm.Coverage.Surface.Passage.framed
+#check Periods.Renorm.Coverage.Surface.Passage.framed_unique
+#check Periods.Renorm.Coverage.Surface.Layout.label
+#check Periods.Renorm.Coverage.Surface.Layout.label_eq
+#check Periods.Renorm.Coverage.Surface.Layout.ready_eq
+#check Periods.Renorm.Coverage.Surface.Layout.ready_inj
+#check Periods.Renorm.Coverage.Surface.Passage.order
+#check Periods.Renorm.Coverage.Surface.Passage.same_lo
+#check Periods.Renorm.Coverage.Surface.Passage.endpoint
+#check Periods.Renorm.Coverage.Surface.Layout.translation
+#check Periods.Renorm.Coverage.Surface.Layout.quantized
+#check Periods.Renorm.Coverage.Surface.Side.ready_match
+#check Periods.Renorm.Coverage.Surface.Layout.frame_eq
+#check Periods.Renorm.Coverage.Surface.Passage.translate_lo
+#check Periods.Renorm.Coverage.Surface.Passage.roll
+#check Periods.Renorm.Coverage.Surface.Layout.clear
+#check Periods.Renorm.Coverage.Surface.Layout.exists_clear
+#check Periods.Renorm.Coverage.Surface.Layout.seam
+#check Periods.Renorm.Coverage.Surface.Layout.clear_seam
+#check Periods.Renorm.Coverage.Surface.Passage.lo_in
+#check Periods.Renorm.Coverage.Surface.Passage.base_in
 #check Periods.Renorm.Coverage.Surface.Passage.patch
 #check Periods.Renorm.Coverage.Surface.Layout.mass
 #check Periods.Renorm.Coverage.Surface.Side.reg
@@ -14263,6 +14321,52 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Side.place
+#print axioms Periods.Renorm.Coverage.Surface.Side.ready
+#print axioms Periods.Renorm.Coverage.Surface.Layout.frame
+#print axioms Periods.Renorm.Coverage.Surface.Passage.lo
+#print axioms Periods.Renorm.Coverage.Surface.Passage.hi
+#print axioms Periods.Renorm.Coverage.Surface.Passage.base
+#print axioms Periods.Renorm.Coverage.Surface.Passage.middle
+#print axioms Periods.Renorm.Coverage.Surface.Passage.span_log
+#print axioms Periods.Renorm.Coverage.Surface.Passage.sorted
+#print axioms Periods.Renorm.Coverage.Surface.Passage.middle_sub
+#print axioms Periods.Renorm.Coverage.Surface.Passage.long_of_mem
+#print axioms Periods.Renorm.Coverage.Surface.Side.placed
+#print axioms Periods.Renorm.Coverage.Surface.Side.ready_core
+#print axioms Periods.Renorm.Coverage.Surface.Side.canonical
+#print axioms Periods.Renorm.Coverage.Surface.Passage.carry
+#print axioms Periods.Renorm.Coverage.Surface.Passage.slide
+#print axioms Periods.Renorm.Coverage.Surface.Entry
+#print axioms Periods.Renorm.Coverage.Surface.Entry.exists_of
+#print axioms Periods.Renorm.Coverage.Surface.Entry.unique
+#print axioms Periods.Renorm.Coverage.Surface.Entry.contained
+#print axioms Periods.Renorm.Coverage.Surface.Lane.station
+#print axioms Periods.Renorm.Coverage.Surface.Lane.located
+#print axioms Periods.Renorm.Coverage.Surface.Lane.station_span
+#print axioms Periods.Renorm.Coverage.Surface.Lane.station_sep
+#print axioms Periods.Renorm.Coverage.Surface.Lane.station_all
+#print axioms Periods.Renorm.Coverage.Surface.Passage.framed
+#print axioms Periods.Renorm.Coverage.Surface.Passage.framed_unique
+#print axioms Periods.Renorm.Coverage.Surface.Layout.label
+#print axioms Periods.Renorm.Coverage.Surface.Layout.label_eq
+#print axioms Periods.Renorm.Coverage.Surface.Layout.ready_eq
+#print axioms Periods.Renorm.Coverage.Surface.Layout.ready_inj
+#print axioms Periods.Renorm.Coverage.Surface.Passage.order
+#print axioms Periods.Renorm.Coverage.Surface.Passage.same_lo
+#print axioms Periods.Renorm.Coverage.Surface.Passage.endpoint
+#print axioms Periods.Renorm.Coverage.Surface.Layout.translation
+#print axioms Periods.Renorm.Coverage.Surface.Layout.quantized
+#print axioms Periods.Renorm.Coverage.Surface.Side.ready_match
+#print axioms Periods.Renorm.Coverage.Surface.Layout.frame_eq
+#print axioms Periods.Renorm.Coverage.Surface.Passage.translate_lo
+#print axioms Periods.Renorm.Coverage.Surface.Passage.roll
+#print axioms Periods.Renorm.Coverage.Surface.Layout.clear
+#print axioms Periods.Renorm.Coverage.Surface.Layout.exists_clear
+#print axioms Periods.Renorm.Coverage.Surface.Layout.seam
+#print axioms Periods.Renorm.Coverage.Surface.Layout.clear_seam
+#print axioms Periods.Renorm.Coverage.Surface.Passage.lo_in
+#print axioms Periods.Renorm.Coverage.Surface.Passage.base_in
 #print axioms Periods.Renorm.Coverage.Surface.Passage.patch
 #print axioms Periods.Renorm.Coverage.Surface.Layout.mass
 #print axioms Periods.Renorm.Coverage.Surface.Side.reg
