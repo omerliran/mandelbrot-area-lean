@@ -9,7 +9,7 @@ import MandelbrotArea.CubicCarveCoverage
 import MandelbrotArea.CubicWindowTest
 import MandelbrotArea.DirectBoundary
 import MandelbrotArea.DiskJetOscillation
-import MandelbrotArea.DiskVisitMain
+import MandelbrotArea.DiskWordMain
 import MandelbrotArea.DistortionRim
 import MandelbrotArea.DistortionSurgery
 import MandelbrotArea.Dyadic
@@ -148,5 +148,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 9512 do throwError "Expected 9512 project modules, checked {found}"
+  unless found == 9519 do throwError "Expected 9519 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

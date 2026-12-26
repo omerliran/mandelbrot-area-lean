@@ -1244,3 +1244,9 @@ Thus [the significant gaps have a positive lower bound on length](MandelbrotArea
 [Contact times with any subset of the disks are compact](MandelbrotArea/DiskGapContact.lean). If the two ends of a closed interval meet different disks, take [the first contact with a different disk](MandelbrotArea/DiskVisitFirst.lean), then [the last preceding contact with the original disk](MandelbrotArea/DiskVisitLast.lean). [The intervening open interval is a significant gap](MandelbrotArea/DiskVisitMain.lean) because a peripheral traversal has equal endpoint marks.
 
 Consequently every contact between consecutive significant gaps has the same mark. [The first significant gap](MandelbrotArea/DiskVisitLeast.lean) leaves an interval with [strictly fewer significant gaps](MandelbrotArea/DiskVisitFewer.lean). These conclusions also apply when the contact set has accumulation points.
+
+## The ordered list of actual traversals
+
+[Strong induction on the number of significant gaps](MandelbrotArea/DiskWordExists.lean) records the original capped paths in time order. [Consecutive paths have matching marks](MandelbrotArea/DiskWordLinked.lean). The list includes [every significant gap](MandelbrotArea/DiskWordAll.lean), and [the marks it visits](MandelbrotArea/DiskWordVisit.lean) are exactly the departure marks together with the final mark.
+
+[The original intervals are ordered and disjoint](MandelbrotArea/DiskWordTimes.lean). For any continuous leaf with marked disk contacts at its two ends, [the resulting finite list satisfies the traversal and linking requirements](MandelbrotArea/DiskWordMain.lean) of the stopped-code estimate at each stage with the indicated layout. Compatibility of the lists across different stages is a further topological question.

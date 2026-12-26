@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DiskWordAll
+import MandelbrotArea.DiskWordBasic
+import MandelbrotArea.DiskWordExists
+import MandelbrotArea.DiskWordLinked
+import MandelbrotArea.DiskWordMain
+import MandelbrotArea.DiskWordTimes
+import MandelbrotArea.DiskWordVisit
 import MandelbrotArea.DiskVisitBasic
 import MandelbrotArea.DiskVisitFewer
 import MandelbrotArea.DiskVisitFirst
@@ -3879,6 +3886,19 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.includes
+#check Periods.Renorm.Coverage.Surface.PhysicalWord
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.ends
+#check Periods.Renorm.Coverage.Surface.DiskGap.path_zero
+#check Periods.Renorm.Coverage.Surface.DiskGap.path_one
+#check Periods.Renorm.Coverage.Surface.record_word
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.linked
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.clean
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.sources
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.traversals
+#check Periods.Renorm.Coverage.Surface.Layered.record
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.times
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.visits
 #check Periods.Renorm.Coverage.Surface.gapsWithin
 #check Periods.Renorm.Coverage.Surface.gapsWithin_finite
 #check Periods.Renorm.Coverage.Surface.Connector
@@ -15818,6 +15838,19 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.includes
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.ends
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.path_zero
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.path_one
+#print axioms Periods.Renorm.Coverage.Surface.record_word
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.linked
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.clean
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.sources
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.traversals
+#print axioms Periods.Renorm.Coverage.Surface.Layered.record
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.times
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.visits
 #print axioms Periods.Renorm.Coverage.Surface.gapsWithin
 #print axioms Periods.Renorm.Coverage.Surface.gapsWithin_finite
 #print axioms Periods.Renorm.Coverage.Surface.Connector

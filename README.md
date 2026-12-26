@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[The ordered list of actual traversals](InfiniteCoverage.md#the-ordered-list-of-actual-traversals). Continuous leaves with endpoint contacts supply the finite linked lists, visited marks and disjoint time intervals used in the path count.
+
 [Every change of disk produces a significant gap](InfiniteCoverage.md#every-change-of-disk-produces-a-significant-gap). Compact contact sets force matching labels across the intervals between significant gaps.
 
 [Finitely many significant intervals](InfiniteCoverage.md#finitely-many-significant-intervals). Every continuous leaf has only finitely many nonperipheral gaps for the fixed finite disk family.
