@@ -571,3 +571,19 @@ $$
  \lambda(F(s))|F'(s)|=\pi/\sin(\pi\Im s).
 $$
 Indeed the [Cayley transform](MandelbrotArea/CoverMetricCayley.lean) carries the disk density to $1/\Im Z$ and $Z=\exp(\pi s)$. The logarithm of the strip density has [zero differential on the middle line](MandelbrotArea/CoverMetricExp.lean). These are local identities needed for a global estimate on core area.
+
+## Curvature and the middle line
+
+For $h=\log\lambda$ write $A=h_x-i h_y$. Then $dh_z(w)=\Re(A(z)w)$. In a local disk coordinate $v$ differentiating $\log 2+\log|v'|-\log(1-|v|^2)$ gives the [field formula](MandelbrotArea/MetricFieldFormula.lean)
+$$
+ A=\frac{v''}{v'}+\frac{2\overline v v'}{1-|v|^2}.
+$$
+We can choose $v$ with $v(z)=0$. The first term is holomorphic, the numerator of the second vanishes at $z$ and the denominator there is one. Thus the [derivative of the field](MandelbrotArea/MetricFieldSmooth.lean) recovers the exact area density
+$$
+ (\partial_x+i\partial_y)A(z)=4|v'(z)|^2=\lambda(z)^2 .
+$$
+This uses the convention for the complex differential operator in [FaberPolar](MandelbrotArea/FaberPolar.lean). On any strip $F$ the [middle line calculation](MandelbrotArea/MetricFieldTop.lean) gives
+$$
+ A(F(s))F'(s)=-F''(s)/F'(s),\qquad \Im s=1/2,
+$$
+because the real differential of $h(F(s))+\log|F'(s)|$ is zero there. The next question is the period of a logarithm of $F'$ along this line.

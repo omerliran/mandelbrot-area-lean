@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Curvature and the middle line](InfiniteCoverage.md#curvature-and-the-middle-line). The logarithmic density satisfies Liouville’s equation on the exterior. Its differential pulled back to the middle of each strip equals the negative logarithmic derivative of the strip projection’s derivative.
+
 [The covering metric in the plane and on strips](InfiniteCoverage.md#the-covering-metric-in-the-plane-and-on-strips). Lean verifies that the density is independent of the sheet, computes the exact metric on every end strip and bounds it near infinity.
 
 [Weak cycles through one fixed dynamical straightening](InfiniteCoverage.md#weak-cycles-through-one-fixed-dynamical-straightening). Arbitrarily weak periodic multipliers of the straightened map imply pointwise coverage for the original parameter. The transfer includes Julia set points.

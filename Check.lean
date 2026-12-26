@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.MetricFieldBasic
+import MandelbrotArea.MetricFieldBranch
+import MandelbrotArea.MetricFieldCurvature
+import MandelbrotArea.MetricFieldFormula
+import MandelbrotArea.MetricFieldMiddle
+import MandelbrotArea.MetricFieldPotential
+import MandelbrotArea.MetricFieldRegular
+import MandelbrotArea.MetricFieldSmooth
+import MandelbrotArea.MetricFieldSpeed
+import MandelbrotArea.MetricFieldTop
+import MandelbrotArea.MetricFieldZero
 import MandelbrotArea.CoverMetricBasic
 import MandelbrotArea.CoverMetricBound
 import MandelbrotArea.CoverMetricCayley
@@ -3335,6 +3346,33 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.slope
+#check Periods.Renorm.Coverage.Surface.logDensity
+#check Periods.Renorm.Coverage.Surface.field
+#check Periods.Renorm.Coverage.Surface.preSchwarz
+#check Periods.Renorm.Coverage.Surface.correction
+#check Periods.Renorm.Coverage.Surface.chartLog
+#check Periods.Renorm.Coverage.Surface.slope_eq
+#check Periods.Renorm.Coverage.Surface.slope_apply
+#check Periods.Renorm.Coverage.Surface.Projection.log_branch
+#check Periods.Renorm.Coverage.Surface.bar_chart
+#check Periods.Renorm.Coverage.Surface.slope_chartLog
+#check Periods.Renorm.Coverage.Surface.field_chart
+#check Periods.Renorm.Coverage.Surface.Ends.strip_log
+#check Periods.Renorm.Coverage.Surface.Ends.middle_zero
+#check Periods.Renorm.Coverage.Surface.gap_diff
+#check Periods.Renorm.Coverage.Surface.gap_apply
+#check Periods.Renorm.Coverage.Surface.chartLog_smooth
+#check Periods.Renorm.Coverage.Surface.correction_smooth
+#check Periods.Renorm.Coverage.Surface.preSchwarz_reg
+#check Periods.Renorm.Coverage.Surface.Projection.smooth_log
+#check Periods.Renorm.Coverage.Surface.Projection.smooth_field
+#check Periods.Renorm.Coverage.Surface.Projection.bar_field
+#check Periods.Renorm.Coverage.Surface.log_norm_diff
+#check Periods.Renorm.Coverage.Surface.log_norm_apply
+#check Periods.Renorm.Coverage.Surface.pull_neg
+#check Periods.Renorm.Coverage.Surface.Ends.field_top
+#check Periods.Renorm.Coverage.Surface.correction_zero
 #check Periods.Renorm.Coverage.Surface.diskDensity
 #check Periods.Renorm.Coverage.Surface.density
 #check Periods.Renorm.Coverage.Surface.bandDensity
@@ -13958,6 +13996,33 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.slope
+#print axioms Periods.Renorm.Coverage.Surface.logDensity
+#print axioms Periods.Renorm.Coverage.Surface.field
+#print axioms Periods.Renorm.Coverage.Surface.preSchwarz
+#print axioms Periods.Renorm.Coverage.Surface.correction
+#print axioms Periods.Renorm.Coverage.Surface.chartLog
+#print axioms Periods.Renorm.Coverage.Surface.slope_eq
+#print axioms Periods.Renorm.Coverage.Surface.slope_apply
+#print axioms Periods.Renorm.Coverage.Surface.Projection.log_branch
+#print axioms Periods.Renorm.Coverage.Surface.bar_chart
+#print axioms Periods.Renorm.Coverage.Surface.slope_chartLog
+#print axioms Periods.Renorm.Coverage.Surface.field_chart
+#print axioms Periods.Renorm.Coverage.Surface.Ends.strip_log
+#print axioms Periods.Renorm.Coverage.Surface.Ends.middle_zero
+#print axioms Periods.Renorm.Coverage.Surface.gap_diff
+#print axioms Periods.Renorm.Coverage.Surface.gap_apply
+#print axioms Periods.Renorm.Coverage.Surface.chartLog_smooth
+#print axioms Periods.Renorm.Coverage.Surface.correction_smooth
+#print axioms Periods.Renorm.Coverage.Surface.preSchwarz_reg
+#print axioms Periods.Renorm.Coverage.Surface.Projection.smooth_log
+#print axioms Periods.Renorm.Coverage.Surface.Projection.smooth_field
+#print axioms Periods.Renorm.Coverage.Surface.Projection.bar_field
+#print axioms Periods.Renorm.Coverage.Surface.log_norm_diff
+#print axioms Periods.Renorm.Coverage.Surface.log_norm_apply
+#print axioms Periods.Renorm.Coverage.Surface.pull_neg
+#print axioms Periods.Renorm.Coverage.Surface.Ends.field_top
+#print axioms Periods.Renorm.Coverage.Surface.correction_zero
 #print axioms Periods.Renorm.Coverage.Surface.diskDensity
 #print axioms Periods.Renorm.Coverage.Surface.density
 #print axioms Periods.Renorm.Coverage.Surface.bandDensity
