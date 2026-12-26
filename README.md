@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[A change of lifted component gives a physical gap](InfiniteCoverage.md#a-change-of-lifted-component-gives-a-physical-gap). Compactness on each side isolates a genuine change, even among infinitely many contacts.
+
 [What an overlap forces between starting components](InfiniteCoverage.md#what-an-overlap-forces-between-starting-components). A shared middle point and disjoint flanks force equality of starts or a prior visit.
 
 [Matching first stops and distinct discoveries](InfiniteCoverage.md#matching-first-stops-and-distinct-discoveries). Distinct physical marks require distinct lifted components on one recovered lane.

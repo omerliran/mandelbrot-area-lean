@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.VisitChangeBasic
+import MandelbrotArea.VisitChangeClosed
+import MandelbrotArea.VisitChangeGap
+import MandelbrotArea.VisitChangeHit
+import MandelbrotArea.VisitChangeMain
+import MandelbrotArea.VisitChangeNear
+import MandelbrotArea.VisitChangeOther
 import MandelbrotArea.TracePairBasic
 import MandelbrotArea.TracePairFlanks
 import MandelbrotArea.TracePairLists
@@ -4216,6 +4223,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.timesOn
+#check Periods.Renorm.Coverage.Surface.Layout.others
+#check Periods.Renorm.Coverage.Surface.Layout.other_iff
+#check Periods.Renorm.Coverage.Surface.Layout.times_disjoint
+#check Periods.Renorm.Coverage.Surface.PuncturedLayout.times
+#check Periods.Renorm.Coverage.Surface.time_gap
+#check Periods.Renorm.Coverage.Surface.DiskMatch.hit_iff
+#check Periods.Renorm.Coverage.Surface.Recovered.rise_into
+#check Periods.Renorm.Coverage.Surface.DiskMatch.change
+#check Periods.Renorm.Coverage.Surface.PuncturedLayout.alone
+#check Periods.Renorm.Coverage.Surface.times_others
 #check Periods.Renorm.Coverage.Surface.TraceWitness
 #check Periods.Renorm.Coverage.Surface.TraceWitness.other
 #check Periods.Renorm.Coverage.Surface.Flanks.repel
@@ -16883,6 +16901,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.timesOn
+#print axioms Periods.Renorm.Coverage.Surface.Layout.others
+#print axioms Periods.Renorm.Coverage.Surface.Layout.other_iff
+#print axioms Periods.Renorm.Coverage.Surface.Layout.times_disjoint
+#print axioms Periods.Renorm.Coverage.Surface.PuncturedLayout.times
+#print axioms Periods.Renorm.Coverage.Surface.time_gap
+#print axioms Periods.Renorm.Coverage.Surface.DiskMatch.hit_iff
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.rise_into
+#print axioms Periods.Renorm.Coverage.Surface.DiskMatch.change
+#print axioms Periods.Renorm.Coverage.Surface.PuncturedLayout.alone
+#print axioms Periods.Renorm.Coverage.Surface.times_others
 #print axioms Periods.Renorm.Coverage.Surface.TraceWitness
 #print axioms Periods.Renorm.Coverage.Surface.TraceWitness.other
 #print axioms Periods.Renorm.Coverage.Surface.Flanks.repel
