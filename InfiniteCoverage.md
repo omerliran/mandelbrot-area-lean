@@ -1383,3 +1383,11 @@ $$H_y(z)=f(z)-f(b(z))-(1-\lambda(z))(y-f(0))$$
 [Rescaling the disk lemma](MandelbrotArea/SeamSquarePlane.lean) gives openness for a continuous injection on an open subset of the plane. [Clipping both coordinates to the unit interval](MandelbrotArea/SeamSquareBasic.lean) is surjective onto the square and injective over its interior.
 
 [Every open subset of the interior has open image](MandelbrotArea/SeamSquareMain.lean) for a continuous square map injective on the interior. Thus the image of the full interior is a neighborhood at each interior time, even if the end edges collapse to marked points.
+
+## Two sides of simultaneous strips
+
+[Use one closed square per strip](MandelbrotArea/SweepFrameBasic.lean). At interior times the maps avoid the marks and the strip, transverse parameter and time are jointly determined by the point. Both end edges can map to the same mark. Keep all marks and one common interior transverse coordinate in each strip.
+
+[Each unmarked point lies on an open arc reaching a mark in its closure](MandelbrotArea/SweepFrameArc.lean). In its strip the open square supplies a neighborhood. [The two open halves avoid the entire trace and cover the remaining points](MandelbrotArea/SweepFrameSides.lean). [Both closures contain every central point there](MandelbrotArea/SweepFrameHalves.lean). Hence [the trace has the required local sides](MandelbrotArea/SweepFrameMain.lean).
+
+For finitely many strips [one can choose a real pole outside the full squares and any given compact set](MandelbrotArea/SweepFrameCompact.lean). [An injective change of coordinates continuous on the squares transports the trace](MandelbrotArea/SweepFramePush.lean). [Applying inversion first](MandelbrotArea/SweepFrameInvert.lean) leaves just the radial condition at the marks to check.

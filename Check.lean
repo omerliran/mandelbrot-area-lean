@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SweepFrameArc
+import MandelbrotArea.SweepFrameBasic
+import MandelbrotArea.SweepFrameCompact
+import MandelbrotArea.SweepFrameHalves
+import MandelbrotArea.SweepFrameInvert
+import MandelbrotArea.SweepFrameMain
+import MandelbrotArea.SweepFramePush
+import MandelbrotArea.SweepFrameSides
 import MandelbrotArea.SeamSquareBasic
 import MandelbrotArea.SeamSquareMain
 import MandelbrotArea.SeamSquarePlane
@@ -3992,6 +4000,27 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Sweep.arcs
+#check Periods.Renorm.Coverage.Surface.Sweep
+#check Periods.Renorm.Coverage.Surface.Sweep.trace
+#check Periods.Renorm.Coverage.Surface.Sweep.trace_mem
+#check Periods.Renorm.Coverage.Surface.Sweep.trace_cases
+#check Periods.Renorm.Coverage.Surface.Sweep.single
+#check Periods.Renorm.Coverage.Surface.Sweep.in_trace
+#check Periods.Renorm.Coverage.Surface.Sweep.compact
+#check Periods.Renorm.Coverage.Surface.Sweep.bounded
+#check Periods.Renorm.Coverage.Surface.Sweep.avoid
+#check Periods.Renorm.Coverage.Surface.Sweep.both
+#check Periods.Renorm.Coverage.Surface.invertAt_inj
+#check Periods.Renorm.Coverage.Surface.invertAt_cont
+#check Periods.Renorm.Coverage.Surface.Sweep.inverted
+#check Periods.Renorm.Coverage.Surface.Sweep.sides
+#check Periods.Renorm.Coverage.Surface.Sweep.framed
+#check Periods.Renorm.Coverage.Surface.Sweep.push
+#check Periods.Renorm.Coverage.Surface.Sweep.push_trace
+#check Periods.Renorm.Coverage.Surface.Sweep.cover
+#check Periods.Renorm.Coverage.Surface.Sweep.inside
+#check Periods.Renorm.Coverage.Surface.Sweep.off
 #check Periods.Renorm.Coverage.Surface.seamSquare
 #check Periods.Renorm.Coverage.Surface.seamClip
 #check Periods.Renorm.Coverage.Surface.seamClip_cont
@@ -16170,6 +16199,27 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.arcs
+#print axioms Periods.Renorm.Coverage.Surface.Sweep
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.trace
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.trace_mem
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.trace_cases
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.single
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.in_trace
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.compact
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.bounded
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.avoid
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.both
+#print axioms Periods.Renorm.Coverage.Surface.invertAt_inj
+#print axioms Periods.Renorm.Coverage.Surface.invertAt_cont
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.inverted
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.sides
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.framed
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.push
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.push_trace
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.cover
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.inside
+#print axioms Periods.Renorm.Coverage.Surface.Sweep.off
 #print axioms Periods.Renorm.Coverage.Surface.seamSquare
 #print axioms Periods.Renorm.Coverage.Surface.seamClip
 #print axioms Periods.Renorm.Coverage.Surface.seamClip_cont

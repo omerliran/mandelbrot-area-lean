@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Two sides of simultaneous strips](InfiniteCoverage.md#two-sides-of-simultaneous-strips). Joint injectivity at interior times gives the arc and side conditions of the inverted diagram, including at both joins.
+
 [Interior neighborhoods on the parameter square](InfiniteCoverage.md#interior-neighborhoods-on-the-parameter-square). Images of open subrectangles remain open across joins even when each end edge collapses to a point.
 
 [Open images at the seams](InfiniteCoverage.md#open-images-at-the-seams). A continuous injection on a closed disk has image containing a neighborhood of the image of its center.
