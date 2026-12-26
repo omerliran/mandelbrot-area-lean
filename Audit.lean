@@ -11,6 +11,7 @@ import MandelbrotArea.DirectBoundary
 import MandelbrotArea.DiskJetOscillation
 import MandelbrotArea.DistortionRim
 import MandelbrotArea.DistortionSurgery
+import MandelbrotArea.DoubleReturnMain
 import MandelbrotArea.Dyadic
 import MandelbrotArea.EscapeWindow
 import MandelbrotArea.ExceptionalIntegral
@@ -74,7 +75,6 @@ import MandelbrotArea.RescaleAbsoluteVisits
 import MandelbrotArea.RescaleRootTime
 import MandelbrotArea.RescaleSuffixTubeWindow
 import MandelbrotArea.RescaleWeightedWindow
-import MandelbrotArea.ReturnStripMain
 import MandelbrotArea.RimReturnGapNearRegular
 import MandelbrotArea.RimReturnGapPowerArcWide
 import MandelbrotArea.RimReturnGapPowerDiaTest
@@ -147,5 +147,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 10063 do throwError "Expected 10063 project modules, checked {found}"
+  unless found == 10070 do throwError "Expected 10070 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

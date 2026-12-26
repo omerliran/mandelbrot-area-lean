@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[The physical domain and intermediate images](InfiniteCoverage.md#the-physical-domain-and-intermediate-images). The doubled end equals the full chosen preimage. Its intermediate images avoid the target under the strip estimates.
+
 [Why the inverse branches switch](InfiniteCoverage.md#why-the-inverse-branches-switch). Openness around the symmetric physical piece forces the negative sign after one turn.
 
 [The inverse chosen by the critical value](InfiniteCoverage.md#the-inverse-chosen-by-the-critical-value). One inverse and the full quadratic preimage give properness and the degree-two chart.

@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DoubleReturnBasic
+import MandelbrotArea.DoubleReturnFibers
+import MandelbrotArea.DoubleReturnIntermediate
+import MandelbrotArea.DoubleReturnIterate
+import MandelbrotArea.DoubleReturnMain
+import MandelbrotArea.DoubleReturnSource
+import MandelbrotArea.DoubleReturnWindow
 import MandelbrotArea.ReturnStripAgree
 import MandelbrotArea.ReturnStripBasic
 import MandelbrotArea.ReturnStripMain
@@ -4430,6 +4437,18 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.double
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.period
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.fibers
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.along
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.into
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.advance
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.end_of_double
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.folded
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.outside
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.source
+#check Periods.Renorm.Coverage.Surface.AtStage.next_pool
+#check Periods.Renorm.Coverage.Surface.image_filled
 #check Periods.Renorm.Coverage.Surface.ReturnPair.agree
 #check Periods.Renorm.Coverage.Surface.ReturnStrip
 #check Periods.Renorm.Coverage.Surface.ReturnStrip.misses
@@ -17458,6 +17477,18 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.double
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.period
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.fibers
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.along
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.into
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.advance
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.end_of_double
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.folded
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.outside
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.source
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.next_pool
+#print axioms Periods.Renorm.Coverage.Surface.image_filled
 #print axioms Periods.Renorm.Coverage.Surface.ReturnPair.agree
 #print axioms Periods.Renorm.Coverage.Surface.ReturnStrip
 #print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.misses

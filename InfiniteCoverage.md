@@ -1788,3 +1788,9 @@ A very large centered disk inside the initial pool would contain [a round annulu
 [Select a lift of the full iterate over the ordinary disk at one low strip point](MandelbrotArea/ReturnStripSelect.lean). [Its quadratic image agrees with the regular inverse on the entire low band](MandelbrotArea/ReturnStripAgree.lean), [is periodic on the full strip](MandelbrotArea/ReturnStripPeriodic.lean) and [determines the lift up to a single sign](MandelbrotArea/ReturnStripSign.lean). [The lifted strip approaches the actual physical piece](MandelbrotArea/ReturnStripNear.lean).
 
 [The sign must be negative](MandelbrotArea/ReturnStripMain.lean). If the lift had the original period, its filled low band would be open around the symmetric piece. Negatives of sufficiently low points would lie in the same band outside the piece. Equal projections would then differ by an integer period and would give the same lifted value. A point and its negative could coincide only at zero, which the lift omits.
+
+## The physical domain and intermediate images
+
+[The period doubles exactly](MandelbrotArea/DoubleReturnFibers.lean). Two lifted values agree precisely at an even number of the original periods. [The full quadratic preimage of the regular inverse disk](MandelbrotArea/DoubleReturnSource.lean) is the filled low strip, including its entire central island. Both signs occur by the one-turn switch.
+
+[Push the end forward](MandelbrotArea/DoubleReturnIterate.lean) and [locate it in the region at the appropriate remaining depth](MandelbrotArea/DoubleReturnIntermediate.lean). [The image of the filled end](MandelbrotArea/DoubleReturnWindow.lean) uses exactly the island indexed by the elapsed time. [The separation estimate now applies to the actual intermediate domains](MandelbrotArea/DoubleReturnMain.lean), including their islands. It uses the comparison with the layout at that depth.
