@@ -12,6 +12,10 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.AnalyticPieceBasic
+import MandelbrotArea.AnalyticPieceMain
+import MandelbrotArea.AnalyticPiecePointed
+import MandelbrotArea.AnalyticPieceSystem
 import MandelbrotArea.ClosedChartBasic
 import MandelbrotArea.ClosedChartCenter
 import MandelbrotArea.ClosedChartFactor
@@ -3477,6 +3481,12 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Windows.Weak.layer_closed
+#check Periods.Renorm.Coverage.Windows.Weak.coords_closed
+#check Periods.Renorm.Coverage.Windows.Block.rectangles
+#check Periods.Renorm.Coverage.Windows.Legs.pointed
+#check Periods.Renorm.Coverage.Windows.Legs.holes
+#check Periods.Renorm.Coverage.Windows.Block.hole_system
 #check Periods.Renorm.Coverage.Surface.ClosedChart
 #check Periods.Renorm.Coverage.Surface.ClosedChart.reg
 #check Periods.Renorm.Coverage.Surface.ClosedChart.inj
@@ -14508,6 +14518,12 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Windows.Weak.layer_closed
+#print axioms Periods.Renorm.Coverage.Windows.Weak.coords_closed
+#print axioms Periods.Renorm.Coverage.Windows.Block.rectangles
+#print axioms Periods.Renorm.Coverage.Windows.Legs.pointed
+#print axioms Periods.Renorm.Coverage.Windows.Legs.holes
+#print axioms Periods.Renorm.Coverage.Windows.Block.hole_system
 #print axioms Periods.Renorm.Coverage.Surface.ClosedChart
 #print axioms Periods.Renorm.Coverage.Surface.ClosedChart.reg
 #print axioms Periods.Renorm.Coverage.Surface.ClosedChart.inj

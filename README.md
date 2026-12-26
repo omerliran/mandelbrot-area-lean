@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Disjoint rectangles for the primary return disks](InfiniteCoverage.md#disjoint-rectangles-for-the-primary-return-disks). The finite block itself supplies the analytic charts, the covering and both passage estimates at each stage through eight turns.
+
 [Closed analytic disks under degree two](InfiniteCoverage.md#closed-analytic-disks-under-degree-two). The complete quadratic pullback of a closed analytic disk containing the critical value in its interior has a chart injective past the rim.
 
 [Starting with analytic disks alone](InfiniteCoverage.md#starting-with-analytic-disks-alone). Any finite family of at least three disjoint closed analytic disks gives the layout, the uniform passage bound and the disjoint closed rectangles.

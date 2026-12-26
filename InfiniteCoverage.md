@@ -738,3 +738,17 @@ Suppose a quadratic-like map $f:U\to V$ has critical point $0$ and $K\subset V$ 
 First [recenter the target chart](MandelbrotArea/ClosedChartCenter.lean) at the critical value, then [pass into the target coordinate](MandelbrotArea/ClosedChartFactor.lean) in which the map is squaring. The resulting chart $g$ sends $0$ to $0$. On a slightly enlarged disk, $g(w)/w$ extends to a nonvanishing analytic function with an analytic square root $b$. The new chart $d(z)=zb(z^2)$ satisfies $d(z)^2=g(z^2)$. Equality of two values forces the arguments to be equal or opposite. Oddness and the unique zero give injectivity. Oddness also supplies [both preimages on the closed disk](MandelbrotArea/ClosedChartSquare.lean). Composing with the source coordinate [preserves this identity through the rim](MandelbrotArea/ClosedChartPull.lean).
 
 Only an interior critical value is needed at each step. The radius of analytic continuation may decrease with depth.
+
+## Disjoint rectangles for the primary return disks
+
+[Block.rectangles](MandelbrotArea/AnalyticPieceMain.lean) applies to a finite return block with $p=m+1\ge3$ labels. For each stage $0\le u\le8p$ it uses precisely the holes of [FiniteExteriorBasic](MandelbrotArea/FiniteExteriorBasic.lean) at that stage. The disk at label $i$ has chart center $f_x^i(0)$, where $f_x(z)=z^2+x$. The layout covers the complement of the union of these disks.
+
+The resulting family of long passages is finite with size at most $16p/5$. Its closed rectangles map continuously and injectively, with pairwise disjoint images. Their buffered intervals retain total length at least
+
+$$
+\frac12\sum_{i=0}^{p-1} w_i-2e^\pi p,
+$$
+
+where $w_i$ is the horizontal period in the strip of height one at that label.
+
+The base layer uses a scaled chart. For each successive layer the [marked itinerary puts the critical value in the previous interior](MandelbrotArea/AnalyticPieceBasic.lean), so the complete pullback has an enlarged analytic chart. The [physical branches transport these charts](MandelbrotArea/AnalyticPiecePointed.lean), with distinct labels disjoint even at different depths. The [stage bound](MandelbrotArea/AnalyticPieceSystem.lean) ensures there are enough turns to mark all centers. No independent layout or rectangle hypothesis remains in this step. The estimates apply stage by stage. They leave open the comparison of periods at different stages and the polynomial crossing estimates needed for uniform separation.
