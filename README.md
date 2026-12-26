@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[A single multiplicity bound across all arrival ranks](InfiniteCoverage.md#a-single-multiplicity-bound-across-all-arrival-ranks). With a common terminal and a common auxiliary point at most 256(4h+5) distinct physical positions occur.
+
 [Comparing two actual lanes at a common point](InfiniteCoverage.md#comparing-two-actual-lanes-at-a-common-point). When two interior paths meet, one of their starts occurs among the other's possible visits or the starts agree.
 
 [Bounding the area of intersecting pairs](InfiniteCoverage.md#bounding-the-area-of-intersecting-pairs). A real Jacobian estimate bounds the area of pairs of verticals even when a pair intersects more than once.

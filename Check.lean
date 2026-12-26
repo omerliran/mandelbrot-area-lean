@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.BufferedLaneAlternatives
+import MandelbrotArea.BufferedLaneBasic
+import MandelbrotArea.BufferedLaneFiber
+import MandelbrotArea.BufferedLaneMain
+import MandelbrotArea.BufferedLanePairs
+import MandelbrotArea.BufferedLaneStart
+import MandelbrotArea.BufferedLaneStarts
+import MandelbrotArea.BufferedLaneValue
 import MandelbrotArea.RailChartAnalytic
 import MandelbrotArea.RailChartBasic
 import MandelbrotArea.RailChartBuffered
@@ -4309,6 +4317,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.BufferedLane.compare
+#check Periods.Renorm.Coverage.Surface.BufferedLane.size
+#check Periods.Renorm.Coverage.Surface.BufferedLane
+#check Periods.Renorm.Coverage.Surface.BufferedLane.visits
+#check Periods.Renorm.Coverage.Surface.BufferedLane.patch
+#check Periods.Renorm.Coverage.Surface.range_fibers
+#check Periods.Renorm.Coverage.Surface.count_injection
+#check Periods.Renorm.Coverage.Surface.SignedLayout.count_start
+#check Periods.Renorm.Coverage.Surface.SignedLayout.count_buffered
+#check Periods.Renorm.Coverage.Surface.bounded_graph
+#check Periods.Renorm.Coverage.Surface.BufferedLane.start_point
+#check Periods.Renorm.Coverage.Surface.BufferedLane.label_eq
+#check Periods.Renorm.Coverage.Surface.BufferedLane.count_starts
+#check Periods.Renorm.Coverage.Surface.BufferedLane.patch_sub
+#check Periods.Renorm.Coverage.Surface.BufferedLane.value
+#check Periods.Renorm.Coverage.Surface.BufferedLane.sheet_eq
 #check Periods.Renorm.Coverage.Surface.LiftedLane.rail_chart
 #check Periods.Renorm.Coverage.Surface.RailChart
 #check Periods.Renorm.Coverage.Surface.LiftedLane.base_finite
@@ -17136,6 +17160,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.compare
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.size
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.visits
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.patch
+#print axioms Periods.Renorm.Coverage.Surface.range_fibers
+#print axioms Periods.Renorm.Coverage.Surface.count_injection
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.count_start
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.count_buffered
+#print axioms Periods.Renorm.Coverage.Surface.bounded_graph
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.start_point
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.label_eq
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.count_starts
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.patch_sub
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.value
+#print axioms Periods.Renorm.Coverage.Surface.BufferedLane.sheet_eq
 #print axioms Periods.Renorm.Coverage.Surface.LiftedLane.rail_chart
 #print axioms Periods.Renorm.Coverage.Surface.RailChart
 #print axioms Periods.Renorm.Coverage.Surface.LiftedLane.base_finite
