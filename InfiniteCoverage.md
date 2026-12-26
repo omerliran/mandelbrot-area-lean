@@ -1439,3 +1439,9 @@ $$
 [The rectangle areas give the total transverse mass](MandelbrotArea/BoxStopArea.lean). [Outer subadditivity](MandelbrotArea/BoxStopSplit.lean) and [the complete-code estimate](MandelbrotArea/BoxStopMain.lean) charge at most $21pW/100$ plus additive terms for the complete words and losses, with $W$ the maximum width. The earlier area lower bound contributes $2401pW/10000$ before additive terms. Their difference gives the coefficient above.
 
 The missing upper estimate has to control many new arrivals simultaneously. For any fixed $h$, a bound $p(\lambda W+C)$ with $\lambda<301/10000$ and uniform $C$ on these stopped prefixes would force a uniform bound for $W$.
+
+## First contact with the stopping disk
+
+[A stopped code determines the terminal label and the entire set of visited disks](MandelbrotArea/FirstArrivalMain.lean). With $h$ distinct departure labels the set has exactly $h+1$ members. [Matching a code preserves the relevant labels and length](MandelbrotArea/FirstArrivalLabels.lean).
+
+[Cut the physical word at the end of its last recorded gap](MandelbrotArea/FirstArrivalCut.lean), before any further connector. [The earlier half-open time interval visits exactly the departure labels](MandelbrotArea/FirstArrivalEarlier.lean). In particular [the last disk was not touched earlier](MandelbrotArea/FirstArrivalBasic.lean), including at a tangency. [The resulting time is unique](MandelbrotArea/FirstArrivalUnique.lean) and [the endpoint lies on the frontier of that disk](MandelbrotArea/FirstArrivalEdge.lean). The endpoint may be the very end of the vertical.

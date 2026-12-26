@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FirstArrivalBasic
+import MandelbrotArea.FirstArrivalCut
+import MandelbrotArea.FirstArrivalEarlier
+import MandelbrotArea.FirstArrivalEdge
+import MandelbrotArea.FirstArrivalLabels
+import MandelbrotArea.FirstArrivalMain
+import MandelbrotArea.FirstArrivalUnique
 import MandelbrotArea.BoxStopArea
 import MandelbrotArea.BoxStopBasic
 import MandelbrotArea.BoxStopClass
@@ -4038,6 +4045,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Arrival
+#check Periods.Renorm.Coverage.Surface.Arrival.miss
+#check Periods.Renorm.Coverage.Surface.Arrival.start
+#check Periods.Renorm.Coverage.Surface.Arrival.distinct
+#check Periods.Renorm.Coverage.Surface.reachedMarks
+#check Periods.Renorm.Coverage.Surface.Arrival.visited
+#check Periods.Renorm.Coverage.Surface.stopMark
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.arrival_cut
+#check Periods.Renorm.Coverage.Surface.Arrival.earlier
+#check Periods.Renorm.Coverage.Surface.Arrival.card
+#check Periods.Renorm.Coverage.Surface.Arrival.edge
+#check Periods.Renorm.Coverage.Surface.stopMark_append
+#check Periods.Renorm.Coverage.Surface.MatchWord.stop
+#check Periods.Renorm.Coverage.Surface.FirstStop.arrive
+#check Periods.Renorm.Coverage.Surface.earlyCode.arrival
+#check Periods.Renorm.Coverage.Surface.Arrival.unique_time
+#check Periods.Renorm.Coverage.Surface.Arrival.marked
 #check Periods.Renorm.Coverage.Surface.Layout.total_mass
 #check Periods.Renorm.Coverage.Surface.earlyCode
 #check Periods.Renorm.Coverage.Surface.Layout.scanLoss
@@ -16310,6 +16334,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Arrival
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.miss
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.start
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.distinct
+#print axioms Periods.Renorm.Coverage.Surface.reachedMarks
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.visited
+#print axioms Periods.Renorm.Coverage.Surface.stopMark
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.arrival_cut
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.earlier
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.card
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.edge
+#print axioms Periods.Renorm.Coverage.Surface.stopMark_append
+#print axioms Periods.Renorm.Coverage.Surface.MatchWord.stop
+#print axioms Periods.Renorm.Coverage.Surface.FirstStop.arrive
+#print axioms Periods.Renorm.Coverage.Surface.earlyCode.arrival
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.unique_time
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.marked
 #print axioms Periods.Renorm.Coverage.Surface.Layout.total_mass
 #print axioms Periods.Renorm.Coverage.Surface.earlyCode
 #print axioms Periods.Renorm.Coverage.Surface.Layout.scanLoss

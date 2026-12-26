@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[First contact with the stopping disk](InfiniteCoverage.md#first-contact-with-the-stopping-disk). A stopped code identifies the exact set of visited disks, and each leaf reaches the new last disk for the first time at its recorded endpoint.
+
 [How much mass must reach new disks](InfiniteCoverage.md#how-much-mass-must-reach-new-disks). Early prefixes carry at least $p(301W/10000-E(h))$ at the largest base width. The matching upper estimate remains open.
 
 [Full codes on physical leaves](InfiniteCoverage.md#full-codes-on-physical-leaves). The full-code bound now follows from the stage and disk data, including the diagram, primary contacts and pair count.
