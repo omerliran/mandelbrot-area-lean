@@ -1445,3 +1445,11 @@ The missing upper estimate has to control many new arrivals simultaneously. For 
 [A stopped code determines the terminal label and the entire set of visited disks](MandelbrotArea/FirstArrivalMain.lean). With $h$ distinct departure labels the set has exactly $h+1$ members. [Matching a code preserves the relevant labels and length](MandelbrotArea/FirstArrivalLabels.lean).
 
 [Cut the physical word at the end of its last recorded gap](MandelbrotArea/FirstArrivalCut.lean), before any further connector. [The earlier half-open time interval visits exactly the departure labels](MandelbrotArea/FirstArrivalEarlier.lean). In particular [the last disk was not touched earlier](MandelbrotArea/FirstArrivalBasic.lean), including at a tangency. [The resulting time is unique](MandelbrotArea/FirstArrivalUnique.lean) and [the endpoint lies on the frontier of that disk](MandelbrotArea/FirstArrivalEdge.lean). The endpoint may be the very end of the vertical.
+
+## Excluding points by square roots on a trace
+
+[If a compact planar set $K$ misses $a$ and carries a continuous square root of $z-a$, then $a$ lies outside its filled hull](MandelbrotArea/SquareHullMain.lean). The root must be single-valued on the set. A choice along a parametrization alone would allow a circle traversed twice.
+
+If the hull contained $a$, [take the component containing zero](MandelbrotArea/SquareHullBasic.lean) in its preimage under $z\mapsto z^2+a$. [It is compact](MandelbrotArea/SquareHullCompact.lean). Its connected outer boundary [maps into the frontier of the hull](MandelbrotArea/SquareHullFrontier.lean), hence into $K$, and [is invariant under negation](MandelbrotArea/SquareHullSign.lean). [The root would give incompatible choices at two opposite points](MandelbrotArea/SquareHullSplit.lean).
+
+[Excluding one point excludes its entire connected set disjoint from the trace](MandelbrotArea/SquareHullAvoid.lean). Thus for a finite set of exceptional points, it suffices to test one mark per unvisited disk and the remaining exceptional points directly. The resulting continuous map on the plane fixes the trace and omits all exceptional points.

@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SquareHullAvoid
+import MandelbrotArea.SquareHullBasic
+import MandelbrotArea.SquareHullCompact
+import MandelbrotArea.SquareHullFrontier
+import MandelbrotArea.SquareHullMain
+import MandelbrotArea.SquareHullSign
+import MandelbrotArea.SquareHullSplit
 import MandelbrotArea.FirstArrivalBasic
 import MandelbrotArea.FirstArrivalCut
 import MandelbrotArea.FirstArrivalEarlier
@@ -4045,6 +4052,20 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.outside_of_connected
+#check Periods.Renorm.Coverage.Surface.RootOn
+#check Periods.Renorm.Coverage.Surface.RootOn.mono
+#check Periods.Renorm.Coverage.Surface.rootPart
+#check Periods.Renorm.Coverage.Surface.rootPart_subset
+#check Periods.Renorm.Coverage.Surface.rootPart_zero
+#check Periods.Renorm.Coverage.Surface.rootPart_con
+#check Periods.Renorm.Coverage.Surface.rootPart_neg
+#check Periods.Renorm.Coverage.Surface.rootPart_compact
+#check Periods.Renorm.Coverage.Surface.rootPart_frontier
+#check Periods.Renorm.Coverage.Surface.RootOn.outside
+#check Periods.Renorm.Coverage.Surface.roots_avoid
+#check Periods.Renorm.Coverage.Surface.negative_shell
+#check Periods.Renorm.Coverage.Surface.no_even_section
 #check Periods.Renorm.Coverage.Surface.Arrival
 #check Periods.Renorm.Coverage.Surface.Arrival.miss
 #check Periods.Renorm.Coverage.Surface.Arrival.start
@@ -16334,6 +16355,20 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.outside_of_connected
+#print axioms Periods.Renorm.Coverage.Surface.RootOn
+#print axioms Periods.Renorm.Coverage.Surface.RootOn.mono
+#print axioms Periods.Renorm.Coverage.Surface.rootPart
+#print axioms Periods.Renorm.Coverage.Surface.rootPart_subset
+#print axioms Periods.Renorm.Coverage.Surface.rootPart_zero
+#print axioms Periods.Renorm.Coverage.Surface.rootPart_con
+#print axioms Periods.Renorm.Coverage.Surface.rootPart_neg
+#print axioms Periods.Renorm.Coverage.Surface.rootPart_compact
+#print axioms Periods.Renorm.Coverage.Surface.rootPart_frontier
+#print axioms Periods.Renorm.Coverage.Surface.RootOn.outside
+#print axioms Periods.Renorm.Coverage.Surface.roots_avoid
+#print axioms Periods.Renorm.Coverage.Surface.negative_shell
+#print axioms Periods.Renorm.Coverage.Surface.no_even_section
 #print axioms Periods.Renorm.Coverage.Surface.Arrival
 #print axioms Periods.Renorm.Coverage.Surface.Arrival.miss
 #print axioms Periods.Renorm.Coverage.Surface.Arrival.start
