@@ -502,3 +502,17 @@ $$
  f(s+1)=f(s)+\log(k)/\pi .
 $$
 To determine the sign, take the [difference quotient from above](MandelbrotArea/ShoreStripSign.lean) at real $x$. Its real part is $\Im f(x+iy)/y>0$. Hence $\Re f'(x)\ge0$ on the real line. The restriction is nondecreasing and $k\ne1$, so [the period is strictly positive](MandelbrotArea/ShoreStripPositive.lean). This fixes the orientation needed when comparing a thin band in the physical collar to one in the normalized strip.
+
+## Comparing thin collars in both coordinates
+
+Put $F(s)=Z(u(s))$. For every $\delta>0$, the preimage of the strip $0<\Im z<\delta$ inside the unrolled collar contains a sufficiently low **whole** band. And the image of any $0<\Im s<\delta$ inside the original collar contains a whole band in strip coordinates.
+
+For the first assertion, continuity at the base gives inclusion in a neighborhood on the upper side. For the second, use the analytic inverse of the strip coordinate and the fact that the lift covers a disk-side neighborhood of each point of its open boundary arc. In either direction the desired set is invariant under one positive real period. [Compactness over one period](MandelbrotArea/StripCollarCompact.lean) and reduction by integer translations give [uniform heights](MandelbrotArea/StripCollarMain.lean). These heights depend on the end and the requested band.
+
+At a point of the open arc the projection has an [analytic extension with nonzero derivative](MandelbrotArea/StripCollarOpen.lean). Compose the local inverse of $u$ with $s\mapsto C(\exp(-2\pi i s))$. The disk side is covered by that local lift, so this extension agrees there with the projection. On the real line of the normalized strip the inside limits therefore parametrize exactly the [physical boundary circle](MandelbrotArea/StripCollarFace.lean) in its chart.
+
+Write $w=\log k/\pi>0$ and let $\Pi$ denote the physical projection in the normalized strip. It is periodic on the open strip. On some band $0\le\Im z<\eta$ one has the [exact fiber criterion](MandelbrotArea/StripCollarFiber.lean)
+$$
+ \Pi(x)=\Pi(y)\quad\Longleftrightarrow\quad x-y\in w\mathbb Z .
+$$
+Indeed every point there comes from $F$, the chart $C$ is injective, and a full turn in the annulus translates $F$ by $w$. This is a local embedding of the cylinder at the end. Embedding the whole lower half of the cylinder requires separation from all other lifted arcs.

@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StripCollarBasic
+import MandelbrotArea.StripCollarCompact
+import MandelbrotArea.StripCollarFace
+import MandelbrotArea.StripCollarFiber
+import MandelbrotArea.StripCollarMain
+import MandelbrotArea.StripCollarOpen
+import MandelbrotArea.StripCollarPost
+import MandelbrotArea.StripCollarPre
+import MandelbrotArea.StripCollarProject
+import MandelbrotArea.StripCollarRim
+import MandelbrotArea.StripCollarShift
+import MandelbrotArea.StripCollarTranslate
+import MandelbrotArea.StripCollarWind
 import MandelbrotArea.ShoreStripAxis
 import MandelbrotArea.ShoreStripBasic
 import MandelbrotArea.ShoreStripExp
@@ -3278,6 +3291,42 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Repeats
+#check Periods.Renorm.Coverage.Surface.adjust
+#check Periods.Renorm.Coverage.Surface.band_shift
+#check Periods.Renorm.Coverage.Surface.band_step
+#check Periods.Renorm.Coverage.Surface.band_thin
+#check Periods.Renorm.Coverage.Surface.compact_base
+#check Periods.Renorm.Coverage.Surface.EndLift.rim
+#check Periods.Renorm.Coverage.Surface.Circuit.base_image
+#check Periods.Renorm.Coverage.Surface.Circuit.project_closed
+#check Periods.Renorm.Coverage.Surface.Circuit.boundary
+#check Periods.Renorm.Coverage.Surface.Circuit.adjust_closed
+#check Periods.Renorm.Coverage.Surface.Circuit.identify
+#check Periods.Renorm.Coverage.Surface.Circuit.cylinder
+#check Periods.Renorm.Coverage.Surface.Repeats.uniform
+#check Periods.Renorm.Coverage.Surface.Circuit.thin
+#check Periods.Renorm.Coverage.Surface.Circuit.fills
+#check Periods.Renorm.Coverage.Surface.EndLift.extension
+#check Periods.Renorm.Coverage.Surface.Circuit.post_repeats
+#check Periods.Renorm.Coverage.Surface.Circuit.post_local
+#check Periods.Renorm.Coverage.Surface.Circuit.pre_repeats
+#check Periods.Renorm.Coverage.Surface.Circuit.pre_local
+#check Periods.Renorm.Coverage.Surface.projectStrip
+#check Periods.Renorm.Coverage.Surface.Ends.project
+#check Periods.Renorm.Coverage.Surface.Ends.project_reg
+#check Periods.Renorm.Coverage.Surface.Circuit.project_step
+#check Periods.Renorm.Coverage.Surface.Circuit.project_adjust
+#check Periods.Renorm.Coverage.Surface.rimValue
+#check Periods.Renorm.Coverage.Surface.Projection.rim
+#check Periods.Renorm.Coverage.Surface.rim_of_extension
+#check Periods.Renorm.Coverage.Surface.Repeats.int
+#check Periods.Renorm.Coverage.Surface.reduce_point
+#check Periods.Renorm.Coverage.Surface.Circuit.int_base
+#check Periods.Renorm.Coverage.Surface.Circuit.int_upper
+#check Periods.Renorm.Coverage.Surface.wind_simple
+#check Periods.Renorm.Coverage.Surface.wind_onto
+#check Periods.Renorm.Coverage.Surface.wind_band
 #check Periods.Renorm.Coverage.Surface.Oriented.to_axis
 #check Periods.Renorm.Coverage.Surface.Oriented.from_axis
 #check Periods.Renorm.Coverage.Surface.Oriented.axis_reg
@@ -13750,6 +13799,42 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Repeats
+#print axioms Periods.Renorm.Coverage.Surface.adjust
+#print axioms Periods.Renorm.Coverage.Surface.band_shift
+#print axioms Periods.Renorm.Coverage.Surface.band_step
+#print axioms Periods.Renorm.Coverage.Surface.band_thin
+#print axioms Periods.Renorm.Coverage.Surface.compact_base
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.rim
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.base_image
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.project_closed
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.boundary
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.adjust_closed
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.identify
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.cylinder
+#print axioms Periods.Renorm.Coverage.Surface.Repeats.uniform
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.thin
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.fills
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.extension
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.post_repeats
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.post_local
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.pre_repeats
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.pre_local
+#print axioms Periods.Renorm.Coverage.Surface.projectStrip
+#print axioms Periods.Renorm.Coverage.Surface.Ends.project
+#print axioms Periods.Renorm.Coverage.Surface.Ends.project_reg
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.project_step
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.project_adjust
+#print axioms Periods.Renorm.Coverage.Surface.rimValue
+#print axioms Periods.Renorm.Coverage.Surface.Projection.rim
+#print axioms Periods.Renorm.Coverage.Surface.rim_of_extension
+#print axioms Periods.Renorm.Coverage.Surface.Repeats.int
+#print axioms Periods.Renorm.Coverage.Surface.reduce_point
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.int_base
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.int_upper
+#print axioms Periods.Renorm.Coverage.Surface.wind_simple
+#print axioms Periods.Renorm.Coverage.Surface.wind_onto
+#print axioms Periods.Renorm.Coverage.Surface.wind_band
 #print axioms Periods.Renorm.Coverage.Surface.Oriented.to_axis
 #print axioms Periods.Renorm.Coverage.Surface.Oriented.from_axis
 #print axioms Periods.Renorm.Coverage.Surface.Oriented.axis_reg
