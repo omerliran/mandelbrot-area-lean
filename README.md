@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Euclidean clearance of the folded source](InfiniteCoverage.md#euclidean-clearance-of-the-folded-source). Comparison at the outer boundary gives a uniform margin on the whole closed source.
+
 [Separating the boundary levels](InfiniteCoverage.md#separating-the-boundary-levels). A fixed pair of comparison lengths works at every actual initial width below the ceiling.
 
 [Height loss from the period ratio](InfiniteCoverage.md#height-loss-from-the-period-ratio). The mean defect and a horizontal chain give a uniform fractional drop on the whole low band.

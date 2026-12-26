@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FoldedRoomAvoid
+import MandelbrotArea.FoldedRoomBasic
+import MandelbrotArea.FoldedRoomGap
+import MandelbrotArea.FoldedRoomInclude
+import MandelbrotArea.FoldedRoomIntermediate
+import MandelbrotArea.FoldedRoomMain
+import MandelbrotArea.FoldedRoomTower
 import MandelbrotArea.RoomScaleBall
 import MandelbrotArea.RoomScaleBasic
 import MandelbrotArea.RoomScaleCut
@@ -4394,6 +4401,15 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.FoldedEnd.avoid
+#check Periods.Renorm.Coverage.Surface.FoldedEnd
+#check Periods.Renorm.Coverage.Surface.FoldedEnd.compact
+#check Periods.Renorm.Coverage.Surface.RoomCut.gap
+#check Periods.Renorm.Coverage.Surface.StripEnd.enclose
+#check Periods.Renorm.Coverage.Surface.ThinEnds.intermediate
+#check Periods.Renorm.Coverage.Surface.FoldedEnd.enclosed
+#check Periods.Renorm.Coverage.Surface.FoldedEnd.margin
+#check Periods.Renorm.Coverage.Surface.tower_separate
 #check Periods.Renorm.Coverage.Surface.RoomCut.ball
 #check Periods.Renorm.Coverage.Surface.RoomCut.core
 #check Periods.Renorm.Coverage.Surface.RoomScale
@@ -17363,6 +17379,15 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.FoldedEnd.avoid
+#print axioms Periods.Renorm.Coverage.Surface.FoldedEnd
+#print axioms Periods.Renorm.Coverage.Surface.FoldedEnd.compact
+#print axioms Periods.Renorm.Coverage.Surface.RoomCut.gap
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.enclose
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.intermediate
+#print axioms Periods.Renorm.Coverage.Surface.FoldedEnd.enclosed
+#print axioms Periods.Renorm.Coverage.Surface.FoldedEnd.margin
+#print axioms Periods.Renorm.Coverage.Surface.tower_separate
 #print axioms Periods.Renorm.Coverage.Surface.RoomCut.ball
 #print axioms Periods.Renorm.Coverage.Surface.RoomCut.core
 #print axioms Periods.Renorm.Coverage.Surface.RoomScale
