@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PathHistoryBasic
+import MandelbrotArea.PathHistoryDiagram
+import MandelbrotArea.PathHistoryEdge
+import MandelbrotArea.PathHistoryLift
+import MandelbrotArea.PathHistoryMain
 import MandelbrotArea.LaneHistoryBasic
 import MandelbrotArea.LaneHistoryDistinct
 import MandelbrotArea.LaneHistoryEarlier
@@ -3935,6 +3940,16 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.projectedGaps
+#check Periods.Renorm.Coverage.Surface.DiskGap.projected
+#check Periods.Renorm.Coverage.Surface.CrossingFamily
+#check Periods.Renorm.Coverage.Surface.Layout.crossing_family
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.to_strand
+#check Periods.Renorm.Coverage.Surface.projectedGaps_step
+#check Periods.Renorm.Coverage.Surface.projectedGaps_family
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.strand_walk
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.sixteen
+#check Periods.Renorm.Coverage.Surface.PhysicalWord.crossing_gap
 #check Periods.Renorm.Coverage.Surface.Layout.usedThrough
 #check Periods.Renorm.Coverage.Surface.Layout.carried
 #check Periods.Renorm.Coverage.Surface.LiftJoin
@@ -15990,6 +16005,16 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.projectedGaps
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.projected
+#print axioms Periods.Renorm.Coverage.Surface.CrossingFamily
+#print axioms Periods.Renorm.Coverage.Surface.Layout.crossing_family
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.to_strand
+#print axioms Periods.Renorm.Coverage.Surface.projectedGaps_step
+#print axioms Periods.Renorm.Coverage.Surface.projectedGaps_family
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.strand_walk
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.sixteen
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.crossing_gap
 #print axioms Periods.Renorm.Coverage.Surface.Layout.usedThrough
 #print axioms Periods.Renorm.Coverage.Surface.Layout.carried
 #print axioms Periods.Renorm.Coverage.Surface.LiftJoin

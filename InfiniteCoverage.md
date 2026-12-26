@@ -1300,3 +1300,11 @@ Let p be the number of labels. Record the unoriented base lanes used by projecte
 Take both orientations and every representative carried by these lanes. [Each has an earlier witness up to orientation and marked homotopy](MandelbrotArea/LaneHistoryEarlier.lean). Given a base lane for each projection and a one-step sewing at every preceding depth, [one equality suffices to realize this family by its own lifts](MandelbrotArea/LaneHistoryMain.lean). [Reversal preserves the lift construction](MandelbrotArea/LaneHistoryReverse.lean).
 
 If a framed diagram depicts the family, [ordered endpoints determine its marked classes](MandelbrotArea/LaneHistoryUnique.lean). A loop would have the same class as its reversal, contradicting [distinct lifted sides](MandelbrotArea/LaneHistoryDistinct.lean). The diagram and lane membership are separate geometric requirements.
+
+## Sixteen crossings on actual paths
+
+Start with a fixed collection of physical leaves and keep the same disk frames at all depths. [The gap projection theorem supplies each lift-and-join step directly](MandelbrotArea/PathHistoryLift.lean). If every significant gap through depth 8p projects to a base lane and a framed diagram depicts the base lanes, [the lane argument gives one realized family containing the projected gaps through 4p](MandelbrotArea/PathHistoryMain.lean).
+
+[This family has no loops](MandelbrotArea/PathHistoryDiagram.lean), so [each recorded edge gives a strand](MandelbrotArea/PathHistoryEdge.lean). At depth 4p one walk between distinct initial labels now gives at least sixteen crossing centers common to **all** such walks between those same labels. [Each center has a genuine gap departing from it](MandelbrotArea/PathHistoryMain.lean). Distinct starts are what allow the transferred crossing intervals to be used together.
+
+The conclusion still requires the geometric input for the base lanes and an area budget for the selected tests.
