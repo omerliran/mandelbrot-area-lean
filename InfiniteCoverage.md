@@ -587,3 +587,21 @@ $$
  A(F(s))F'(s)=-F''(s)/F'(s),\qquad \Im s=1/2,
 $$
 because the real differential of $h(F(s))+\log|F'(s)|$ is zero there. The next question is the period of a logarithm of $F'$ along this line.
+
+## The signed contribution from a middle line
+
+For the end projection $F$ of period $w$ take a [logarithm](MandelbrotArea/StripWindingLog.lean) $L$ of $F'$ on the full strip. Its increment $L(s+w)-L(s)$ is constant since $F'$ is periodic. To determine it use the adjusted lift $D$ of the physical chart $C$, writing $c=-2\pi i$. They satisfy
+$$
+ F(D(t))=C(\exp(ct)),\qquad D(t+1)=D(t)+w .
+$$
+On the real axis $D'$ is nonzero and has nonnegative real part. Thus over one [sufficiently low horizontal segment](MandelbrotArea/StripWindingAxis.lean) of length one, the principal logarithm of $D'$ is continuous. Choose a logarithm $J$ of $C'$ on the enlarged physical disk. Differentiating gives
+$$
+ L(D(t))+\log D'(t)-J(\exp(ct))-ct-\log c
+$$
+with constant exponential one. Comparing the endpoints proves [the exact increment](MandelbrotArea/StripWindingJump.lean) $L(s+w)-L(s)=-2\pi i$ everywhere.
+
+Let $B$ agree with the differential field $A$ of the preceding section on the projected middle line. There, $B(F(s))F'(s)=-L'(s)$. Integration over one period gives the [signed flux](MandelbrotArea/StripWindingFlux.lean)
+$$
+ i\int_0^w B(F(x+i/2)) F'(x+i/2)\,dx = -2\pi .
+$$
+Only the behavior on this line enters the formula. The planar integral over the removed region still needs a cutoff near the physical boundary and a change of variables.

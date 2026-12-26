@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StripWindingAxis
+import MandelbrotArea.StripWindingBalance
+import MandelbrotArea.StripWindingBasic
+import MandelbrotArea.StripWindingDeriv
+import MandelbrotArea.StripWindingFlux
+import MandelbrotArea.StripWindingIntegral
+import MandelbrotArea.StripWindingJump
+import MandelbrotArea.StripWindingLog
+import MandelbrotArea.StripWindingShift
+import MandelbrotArea.StripWindingSpeed
+import MandelbrotArea.StripWindingStep
 import MandelbrotArea.MetricFieldBasic
 import MandelbrotArea.MetricFieldBranch
 import MandelbrotArea.MetricFieldCurvature
@@ -3346,6 +3357,36 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Circuit.axis_slit
+#check Periods.Renorm.Coverage.Surface.Circuit.low_slit
+#check Periods.Renorm.Coverage.Surface.balance
+#check Periods.Renorm.Coverage.Surface.balance_unit
+#check Periods.Renorm.Coverage.Surface.balance_cont
+#check Periods.Renorm.Coverage.Surface.balance_change
+#check Periods.Renorm.Coverage.Surface.LogOf
+#check Periods.Renorm.Coverage.Surface.turnRate
+#check Periods.Renorm.Coverage.Surface.turnRate_ne
+#check Periods.Renorm.Coverage.Surface.deriv_wind
+#check Periods.Renorm.Coverage.Surface.hline
+#check Periods.Renorm.Coverage.Surface.hline_re
+#check Periods.Renorm.Coverage.Surface.hline_im
+#check Periods.Renorm.Coverage.Surface.hline_in
+#check Periods.Renorm.Coverage.Surface.hline_cont
+#check Periods.Renorm.Coverage.Surface.hline_end
+#check Periods.Renorm.Coverage.Surface.Circuit.adjust_in
+#check Periods.Renorm.Coverage.Surface.Circuit.adjust_reg
+#check Periods.Renorm.Coverage.Surface.LogOf.reg
+#check Periods.Renorm.Coverage.Surface.LogOf.deriv_eq
+#check Periods.Renorm.Coverage.Surface.Layout.top_flux
+#check Periods.Renorm.Coverage.Surface.LogOf.integral
+#check Periods.Renorm.Coverage.Surface.Circuit.integral_speed
+#check Periods.Renorm.Coverage.Surface.Circuit.speed_increment
+#check Periods.Renorm.Coverage.Surface.Port.speed_log
+#check Periods.Renorm.Coverage.Surface.Ends.speed_log
+#check Periods.Renorm.Coverage.Surface.LogOf.increment
+#check Periods.Renorm.Coverage.Surface.Circuit.speed
+#check Periods.Renorm.Coverage.Surface.Circuit.strip_step
+#check Periods.Renorm.Coverage.Surface.Circuit.adjust_step
 #check Periods.Renorm.Coverage.Surface.slope
 #check Periods.Renorm.Coverage.Surface.logDensity
 #check Periods.Renorm.Coverage.Surface.field
@@ -13996,6 +14037,36 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.axis_slit
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.low_slit
+#print axioms Periods.Renorm.Coverage.Surface.balance
+#print axioms Periods.Renorm.Coverage.Surface.balance_unit
+#print axioms Periods.Renorm.Coverage.Surface.balance_cont
+#print axioms Periods.Renorm.Coverage.Surface.balance_change
+#print axioms Periods.Renorm.Coverage.Surface.LogOf
+#print axioms Periods.Renorm.Coverage.Surface.turnRate
+#print axioms Periods.Renorm.Coverage.Surface.turnRate_ne
+#print axioms Periods.Renorm.Coverage.Surface.deriv_wind
+#print axioms Periods.Renorm.Coverage.Surface.hline
+#print axioms Periods.Renorm.Coverage.Surface.hline_re
+#print axioms Periods.Renorm.Coverage.Surface.hline_im
+#print axioms Periods.Renorm.Coverage.Surface.hline_in
+#print axioms Periods.Renorm.Coverage.Surface.hline_cont
+#print axioms Periods.Renorm.Coverage.Surface.hline_end
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.adjust_in
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.adjust_reg
+#print axioms Periods.Renorm.Coverage.Surface.LogOf.reg
+#print axioms Periods.Renorm.Coverage.Surface.LogOf.deriv_eq
+#print axioms Periods.Renorm.Coverage.Surface.Layout.top_flux
+#print axioms Periods.Renorm.Coverage.Surface.LogOf.integral
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.integral_speed
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.speed_increment
+#print axioms Periods.Renorm.Coverage.Surface.Port.speed_log
+#print axioms Periods.Renorm.Coverage.Surface.Ends.speed_log
+#print axioms Periods.Renorm.Coverage.Surface.LogOf.increment
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.speed
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.strip_step
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.adjust_step
 #print axioms Periods.Renorm.Coverage.Surface.slope
 #print axioms Periods.Renorm.Coverage.Surface.logDensity
 #print axioms Periods.Renorm.Coverage.Surface.field
