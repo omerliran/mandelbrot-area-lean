@@ -12,6 +12,21 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SlitFoldBasic
+import MandelbrotArea.SlitFoldCaps
+import MandelbrotArea.SlitFoldCompare
+import MandelbrotArea.SlitFoldComposite
+import MandelbrotArea.SlitFoldExtension
+import MandelbrotArea.SlitFoldFill
+import MandelbrotArea.SlitFoldHull
+import MandelbrotArea.SlitFoldInward
+import MandelbrotArea.SlitFoldLocal
+import MandelbrotArea.SlitFoldPass
+import MandelbrotArea.SlitFoldPaste
+import MandelbrotArea.SlitFoldReverse
+import MandelbrotArea.SlitFoldRim
+import MandelbrotArea.SlitFoldTracks
+import MandelbrotArea.SlitFoldUnique
 import MandelbrotArea.MarkedJoinBasic
 import MandelbrotArea.MarkedJoinCollect
 import MandelbrotArea.MarkedJoinDoubling
@@ -3087,6 +3102,43 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Windows.uncut
+#check Periods.Renorm.Coverage.Windows.Sweeps
+#check Periods.Renorm.Coverage.Windows.InitialBridge
+#check Periods.Renorm.Coverage.Windows.trimRim
+#check Periods.Renorm.Coverage.Windows.ChartRoom
+#check Periods.Renorm.Coverage.Windows.initial_bridge
+#check Periods.Renorm.Coverage.Windows.ChartRoom.same
+#check Periods.Renorm.Coverage.Windows.tests
+#check Periods.Renorm.Coverage.Windows.Swept
+#check Periods.Renorm.Coverage.Windows.Slits.composite
+#check Periods.Renorm.Coverage.Windows.ChartRoom.extend
+#check Periods.Renorm.Coverage.Windows.ChartRoom.compare
+#check Periods.Renorm.Coverage.Windows.ray_closed
+#check Periods.Renorm.Coverage.Windows.Slits.room
+#check Periods.Renorm.Coverage.Windows.FromMark.free
+#check Periods.Renorm.Coverage.Windows.Sweeps.tracks
+#check Periods.Renorm.Coverage.Windows.Foldable
+#check Periods.Renorm.Coverage.Windows.Sweeps.omit
+#check Periods.Renorm.Coverage.Windows.Slits.avoid_other
+#check Periods.Renorm.Coverage.Windows.Slits.fold
+#check Periods.Renorm.Coverage.Windows.Same.post
+#check Periods.Renorm.Coverage.Windows.Sweeps.preserve
+#check Periods.Renorm.Coverage.Windows.same_from_middle
+#check Periods.Renorm.Coverage.Windows.FinalBridge
+#check Periods.Renorm.Coverage.Windows.reverseMarks
+#check Periods.Renorm.Coverage.Windows.Horizontal.back
+#check Periods.Renorm.Coverage.Windows.InitialBridge.turn
+#check Periods.Renorm.Coverage.Windows.trimRim.closed
+#check Periods.Renorm.Coverage.Windows.trimRim.connected
+#check Periods.Renorm.Coverage.Windows.trimRim.stitch
+#check Periods.Renorm.Coverage.Windows.Tracks
+#check Periods.Renorm.Coverage.Windows.Tracks.idle
+#check Periods.Renorm.Coverage.Windows.Tracks.combine
+#check Periods.Renorm.Coverage.Windows.Slits.unique
+#check Periods.Renorm.Coverage.Windows.late.tests
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.unique_late
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.steps_of_folds
 #check Periods.Renorm.Coverage.Windows.slit
 #check Periods.Renorm.Coverage.Windows.extra
 #check Periods.Renorm.Coverage.Windows.Skips
@@ -13058,6 +13110,43 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Windows.uncut
+#print axioms Periods.Renorm.Coverage.Windows.Sweeps
+#print axioms Periods.Renorm.Coverage.Windows.InitialBridge
+#print axioms Periods.Renorm.Coverage.Windows.trimRim
+#print axioms Periods.Renorm.Coverage.Windows.ChartRoom
+#print axioms Periods.Renorm.Coverage.Windows.initial_bridge
+#print axioms Periods.Renorm.Coverage.Windows.ChartRoom.same
+#print axioms Periods.Renorm.Coverage.Windows.tests
+#print axioms Periods.Renorm.Coverage.Windows.Swept
+#print axioms Periods.Renorm.Coverage.Windows.Slits.composite
+#print axioms Periods.Renorm.Coverage.Windows.ChartRoom.extend
+#print axioms Periods.Renorm.Coverage.Windows.ChartRoom.compare
+#print axioms Periods.Renorm.Coverage.Windows.ray_closed
+#print axioms Periods.Renorm.Coverage.Windows.Slits.room
+#print axioms Periods.Renorm.Coverage.Windows.FromMark.free
+#print axioms Periods.Renorm.Coverage.Windows.Sweeps.tracks
+#print axioms Periods.Renorm.Coverage.Windows.Foldable
+#print axioms Periods.Renorm.Coverage.Windows.Sweeps.omit
+#print axioms Periods.Renorm.Coverage.Windows.Slits.avoid_other
+#print axioms Periods.Renorm.Coverage.Windows.Slits.fold
+#print axioms Periods.Renorm.Coverage.Windows.Same.post
+#print axioms Periods.Renorm.Coverage.Windows.Sweeps.preserve
+#print axioms Periods.Renorm.Coverage.Windows.same_from_middle
+#print axioms Periods.Renorm.Coverage.Windows.FinalBridge
+#print axioms Periods.Renorm.Coverage.Windows.reverseMarks
+#print axioms Periods.Renorm.Coverage.Windows.Horizontal.back
+#print axioms Periods.Renorm.Coverage.Windows.InitialBridge.turn
+#print axioms Periods.Renorm.Coverage.Windows.trimRim.closed
+#print axioms Periods.Renorm.Coverage.Windows.trimRim.connected
+#print axioms Periods.Renorm.Coverage.Windows.trimRim.stitch
+#print axioms Periods.Renorm.Coverage.Windows.Tracks
+#print axioms Periods.Renorm.Coverage.Windows.Tracks.idle
+#print axioms Periods.Renorm.Coverage.Windows.Tracks.combine
+#print axioms Periods.Renorm.Coverage.Windows.Slits.unique
+#print axioms Periods.Renorm.Coverage.Windows.late.tests
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.unique_late
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.steps_of_folds
 #print axioms Periods.Renorm.Coverage.Windows.slit
 #print axioms Periods.Renorm.Coverage.Windows.extra
 #print axioms Periods.Renorm.Coverage.Windows.Skips
