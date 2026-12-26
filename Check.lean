@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StripFluxBasic
+import MandelbrotArea.StripFluxDiff
+import MandelbrotArea.StripFluxMain
+import MandelbrotArea.StripFluxPeriod
+import MandelbrotArea.StripFluxPull
+import MandelbrotArea.StripFluxRectangle
+import MandelbrotArea.StripFluxSeam
+import MandelbrotArea.StripFluxTile
+import MandelbrotArea.StripFluxTrim
 import MandelbrotArea.StripWindingAxis
 import MandelbrotArea.StripWindingBalance
 import MandelbrotArea.StripWindingBasic
@@ -3357,6 +3366,28 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.trimWindow
+#check Periods.Renorm.Coverage.Surface.tile
+#check Periods.Renorm.Coverage.Surface.xy
+#check Periods.Renorm.Coverage.Surface.xy_re
+#check Periods.Renorm.Coverage.Surface.xy_im
+#check Periods.Renorm.Coverage.Surface.xy_eq
+#check Periods.Renorm.Coverage.Surface.xy_in
+#check Periods.Renorm.Coverage.Surface.window_meas
+#check Periods.Renorm.Coverage.Surface.trimWindow_meas
+#check Periods.Renorm.Coverage.Surface.Layout.strip_reg
+#check Periods.Renorm.Coverage.Surface.Layout.strip_in
+#check Periods.Renorm.Coverage.Surface.xy_flux
+#check Periods.Renorm.Coverage.Surface.xy_div
+#check Periods.Renorm.Coverage.Surface.Layout.lower_flux
+#check Periods.Renorm.Coverage.Surface.Layout.pull_reg
+#check Periods.Renorm.Coverage.Surface.Layout.pull_step
+#check Periods.Renorm.Coverage.Surface.integral_holomorphic_image
+#check Periods.Renorm.Coverage.Surface.Layout.lower_pull
+#check Periods.Renorm.Coverage.Surface.window_flux
+#check Periods.Renorm.Coverage.Surface.trimWindow_integral
+#check Periods.Renorm.Coverage.Surface.tile_divergence
+#check Periods.Renorm.Coverage.Surface.trim_low
 #check Periods.Renorm.Coverage.Surface.Circuit.axis_slit
 #check Periods.Renorm.Coverage.Surface.Circuit.low_slit
 #check Periods.Renorm.Coverage.Surface.balance
@@ -14037,6 +14068,28 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.trimWindow
+#print axioms Periods.Renorm.Coverage.Surface.tile
+#print axioms Periods.Renorm.Coverage.Surface.xy
+#print axioms Periods.Renorm.Coverage.Surface.xy_re
+#print axioms Periods.Renorm.Coverage.Surface.xy_im
+#print axioms Periods.Renorm.Coverage.Surface.xy_eq
+#print axioms Periods.Renorm.Coverage.Surface.xy_in
+#print axioms Periods.Renorm.Coverage.Surface.window_meas
+#print axioms Periods.Renorm.Coverage.Surface.trimWindow_meas
+#print axioms Periods.Renorm.Coverage.Surface.Layout.strip_reg
+#print axioms Periods.Renorm.Coverage.Surface.Layout.strip_in
+#print axioms Periods.Renorm.Coverage.Surface.xy_flux
+#print axioms Periods.Renorm.Coverage.Surface.xy_div
+#print axioms Periods.Renorm.Coverage.Surface.Layout.lower_flux
+#print axioms Periods.Renorm.Coverage.Surface.Layout.pull_reg
+#print axioms Periods.Renorm.Coverage.Surface.Layout.pull_step
+#print axioms Periods.Renorm.Coverage.Surface.integral_holomorphic_image
+#print axioms Periods.Renorm.Coverage.Surface.Layout.lower_pull
+#print axioms Periods.Renorm.Coverage.Surface.window_flux
+#print axioms Periods.Renorm.Coverage.Surface.trimWindow_integral
+#print axioms Periods.Renorm.Coverage.Surface.tile_divergence
+#print axioms Periods.Renorm.Coverage.Surface.trim_low
 #print axioms Periods.Renorm.Coverage.Surface.Circuit.axis_slit
 #print axioms Periods.Renorm.Coverage.Surface.Circuit.low_slit
 #print axioms Periods.Renorm.Coverage.Surface.balance

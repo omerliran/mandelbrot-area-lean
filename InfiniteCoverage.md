@@ -605,3 +605,13 @@ $$
  i\int_0^w B(F(x+i/2)) F'(x+i/2)\,dx = -2\pi .
 $$
 Only the behavior on this line enters the formula. The planar integral over the removed region still needs a cutoff near the physical boundary and a change of variables.
+
+## The flux of a removed half-cylinder
+
+Let $B$ be a complex field on the plane, once continuously differentiable over the reals. For the chosen end $i$ suppose it vanishes on the image of some low band $0<\Im s<\eta$ and agrees with the log density field on the projected middle line. Write $D=\partial_x+i\partial_y$. Then the [total signed integral](MandelbrotArea/StripFluxMain.lean) over the open lower half-cylinder $\Omega_i$ satisfies
+$$
+ \int_{\Omega_i} DB\,dA = -2\pi .
+$$
+The [holomorphic change of variables](MandelbrotArea/StripFluxPull.lean) sends the integral to that of $DG$ on one half-open period for $G=(B\circ F_i)F_i'$. The factor $|F_i'|^2$ is exactly the Jacobian. The [trim](MandelbrotArea/StripFluxTrim.lean) to a strictly positive lower height removes only points where the integrand is zero.
+
+We can now [include the seams](MandelbrotArea/StripFluxSeam.lean) in the source rectangle. The real [divergence theorem](MandelbrotArea/StripFluxTile.lean) applied to $G$ and $iG$ gives the four boundary integrals. The bottom vanishes and the vertical integrals cancel by periodicity. The surviving top integral is exactly the signed contribution from the previous section. This uses no injectivity on the middle line.

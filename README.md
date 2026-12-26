@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[The flux of a removed half-cylinder](InfiniteCoverage.md#the-flux-of-a-removed-half-cylinder). The signed integral is exactly $-2\pi$ for any continuously differentiable field with the specified low and middle values.
+
 [The signed contribution from a middle line](InfiniteCoverage.md#the-signed-contribution-from-a-middle-line). A logarithm of the strip projection’s derivative loses one turn per period. Its increment determines the signed boundary integral exactly.
 
 [Curvature and the middle line](InfiniteCoverage.md#curvature-and-the-middle-line). The logarithmic density satisfies Liouville’s equation on the exterior. Its differential pulled back to the middle of each strip equals the negative logarithmic derivative of the strip projection’s derivative.
