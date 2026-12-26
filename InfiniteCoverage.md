@@ -1721,3 +1721,20 @@ At a coordinate in this window require that the projection is inside the clippin
 [Align the recovered gap to the chosen anchor at one open point](MandelbrotArea/PaidArcAlign.lean). By uniqueness of lifts the paths agree throughout the open gap. [Their terminal component attaches to the low band](MandelbrotArea/PaidArcEligible.lean). [Invariance of the buffers](MandelbrotArea/PaidArcPatch.lean) places [the same physical point in the active patch](MandelbrotArea/PaidArcActive.lean).
 
 For every point choose an integer period putting it strictly inside the doubled window. [Translate the physical inverse in the opposite direction](MandelbrotArea/PaidArcShift.lean). [Its weight is unchanged](MandelbrotArea/PaidArcCost.lean), so [the one physical density dominates along the original gap](MandelbrotArea/PaidArcTest.lean). No continuity of the chosen integer is needed. [An actual gap to a different lifted component departs high and arrives low](MandelbrotArea/PaidArcMain.lean), giving the full energy test.
+
+## An absolute ceiling on initial widths
+
+[First select the targets along one retained vertical](MandelbrotArea/VisitWidthTest.lean). They have disjoint open gaps, each tested by the same density. [Cut buffers for the whole finite pool in each lane](MandelbrotArea/VisitWidthBuffer.lean) and [sum the losses](MandelbrotArea/VisitWidthSum.lean). With $p=m+1$ and $C(h)$ the pool bound, this costs at most $64pC(h)$ in transverse length.
+
+Let $V$ be the remaining length and $W$ the largest initial width. [Disjoint tests on the retained verticals and disjoint physical lane rectangles](MandelbrotArea/VisitWidthBound.lean) give
+$$
+   Vh^2\le 2pW\cdot 256(4h+5),
+   \qquad p(301W/10000-E(h))\le V+64pC(h).
+$$
+[Take $h=500\cdot256$](MandelbrotArea/VisitWidthCoefficient.lean). Now $V\le pW/50$. [Cancel the period](MandelbrotArea/VisitWidthCancel.lean) to obtain
+$$
+    W \le (10000/101)(E(h)+64C(h)).
+$$
+The constants are intentionally left [symbolic](MandelbrotArea/VisitWidthBasic.lean).
+
+[The estimate applies to every initial label for periods at least three](MandelbrotArea/VisitWidthMain.lean). [The width ceiling is chosen before any weak sizes or any finer strip tolerance](MandelbrotArea/VisitWidthUniform.lean). The required accuracy of the marked block is allowed to depend on them. This gives the width input of the physical room argument. It leaves the construction of the return disk with a uniform collar to be proved.

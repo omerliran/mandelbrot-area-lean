@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[An absolute ceiling on initial widths](InfiniteCoverage.md#an-absolute-ceiling-on-initial-widths). The period cancels, and the same bound works before any finer tolerance is chosen.
+
 [Charging each actual first arrival](InfiniteCoverage.md#charging-each-actual-first-arrival). Changing the lift and translating the inverse puts each crossing under the common density.
 
 [Changing lift preserves the entire buffered group](InfiniteCoverage.md#changing-lift-preserves-the-entire-buffered-group). The two cuts are invariant under a common deck transformation.

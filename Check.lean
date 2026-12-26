@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.VisitWidthBasic
+import MandelbrotArea.VisitWidthBound
+import MandelbrotArea.VisitWidthBuffer
+import MandelbrotArea.VisitWidthCancel
+import MandelbrotArea.VisitWidthCoefficient
+import MandelbrotArea.VisitWidthMain
+import MandelbrotArea.VisitWidthSum
+import MandelbrotArea.VisitWidthTest
+import MandelbrotArea.VisitWidthUniform
 import MandelbrotArea.PaidArcActive
 import MandelbrotArea.PaidArcAlign
 import MandelbrotArea.PaidArcBasic
@@ -4363,6 +4372,21 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.SignedLayout.earlySet
+#check Periods.Renorm.Coverage.Surface.visitBudget
+#check Periods.Renorm.Coverage.Surface.visitCeiling
+#check Periods.Renorm.Coverage.Surface.SignedLayout.lane_test
+#check Periods.Renorm.Coverage.Surface.SignedLayout.width_bound
+#check Periods.Renorm.Coverage.Surface.SignedLayout.buffer
+#check Periods.Renorm.Coverage.Surface.visit_cancel
+#check Periods.Renorm.Coverage.Surface.visit_coefficient
+#check Periods.Renorm.Coverage.Surface.visit_upper
+#check Periods.Renorm.Coverage.Surface.FitsStages.width_ceiling
+#check Periods.Renorm.Coverage.Surface.SignedLayout.loss
+#check Periods.Renorm.Coverage.Surface.SignedLayout.prefix_test
+#check Periods.Renorm.Coverage.Surface.FitsStages.mono
+#check Periods.Renorm.Coverage.Surface.InitialCeiling
+#check Periods.Renorm.Coverage.Surface.initial_ceiling
 #check Periods.Renorm.Coverage.Surface.HitGap.active
 #check Periods.Renorm.Coverage.Surface.StripArc.align
 #check Periods.Renorm.Coverage.Surface.shiftedInverse
@@ -17279,6 +17303,21 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.earlySet
+#print axioms Periods.Renorm.Coverage.Surface.visitBudget
+#print axioms Periods.Renorm.Coverage.Surface.visitCeiling
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.lane_test
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.width_bound
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.buffer
+#print axioms Periods.Renorm.Coverage.Surface.visit_cancel
+#print axioms Periods.Renorm.Coverage.Surface.visit_coefficient
+#print axioms Periods.Renorm.Coverage.Surface.visit_upper
+#print axioms Periods.Renorm.Coverage.Surface.FitsStages.width_ceiling
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.loss
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.prefix_test
+#print axioms Periods.Renorm.Coverage.Surface.FitsStages.mono
+#print axioms Periods.Renorm.Coverage.Surface.InitialCeiling
+#print axioms Periods.Renorm.Coverage.Surface.initial_ceiling
 #print axioms Periods.Renorm.Coverage.Surface.HitGap.active
 #print axioms Periods.Renorm.Coverage.Surface.StripArc.align
 #print axioms Periods.Renorm.Coverage.Surface.shiftedInverse
