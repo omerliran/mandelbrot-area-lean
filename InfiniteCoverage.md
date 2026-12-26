@@ -730,3 +730,11 @@ Both the lower line of the strip and the [appropriate part of its upper line](Ma
 The two key input steps are elementary. By compactness and finiteness there is [room to enlarge all the charts](MandelbrotArea/HoleLayoutRoom.lean) without overlaps. The exterior stays connected as disks are removed. In a putative separation after one more removal, the [connected surrounding annulus](MandelbrotArea/HoleLayoutShell.lean) lies on one side. Adjoining the enlarged open disk to this side would [separate the previous domain](MandelbrotArea/HoleLayoutRemoval.lean).
 
 The exterior now meets the hypotheses of the disk projection theorem. The enlarged charts [supply disjoint collars](MandelbrotArea/HoleLayoutPort.lean), so the lifted ends and circuits exist. The argument never requires a uniform positive lower bound on how much the input charts can be enlarged. It remains to implement the analytic parametrizations of the particular finite return disks and to compare the resulting layouts under the polynomial maps.
+
+## Closed analytic disks under degree two
+
+Suppose a quadratic-like map $f:U\to V$ has critical point $0$ and $K\subset V$ is a closed disk with a holomorphic chart injective past the rim. If $f(0)$ lies in the interior of $K$, [ClosedChart.pull](MandelbrotArea/ClosedChartMain.lean) parametrizes all of $U\cap f^{-1}(K)$ by a chart of the same kind centered at $0$.
+
+First [recenter the target chart](MandelbrotArea/ClosedChartCenter.lean) at the critical value, then [pass into the target coordinate](MandelbrotArea/ClosedChartFactor.lean) in which the map is squaring. The resulting chart $g$ sends $0$ to $0$. On a slightly enlarged disk, $g(w)/w$ extends to a nonvanishing analytic function with an analytic square root $b$. The new chart $d(z)=zb(z^2)$ satisfies $d(z)^2=g(z^2)$. Equality of two values forces the arguments to be equal or opposite. Oddness and the unique zero give injectivity. Oddness also supplies [both preimages on the closed disk](MandelbrotArea/ClosedChartSquare.lean). Composing with the source coordinate [preserves this identity through the rim](MandelbrotArea/ClosedChartPull.lean).
+
+Only an interior critical value is needed at each step. The radius of analytic continuation may decrease with depth.

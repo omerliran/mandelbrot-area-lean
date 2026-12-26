@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ClosedChartBasic
+import MandelbrotArea.ClosedChartCenter
+import MandelbrotArea.ClosedChartFactor
+import MandelbrotArea.ClosedChartHoles
+import MandelbrotArea.ClosedChartInner
+import MandelbrotArea.ClosedChartMain
+import MandelbrotArea.ClosedChartMob
+import MandelbrotArea.ClosedChartPull
+import MandelbrotArea.ClosedChartRoom
+import MandelbrotArea.ClosedChartScale
+import MandelbrotArea.ClosedChartSquare
 import MandelbrotArea.HoleLayoutBasic
 import MandelbrotArea.HoleLayoutCircuit
 import MandelbrotArea.HoleLayoutExtra
@@ -3466,6 +3477,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.ClosedChart
+#check Periods.Renorm.Coverage.Surface.ClosedChart.reg
+#check Periods.Renorm.Coverage.Surface.ClosedChart.inj
+#check Periods.Renorm.Coverage.Surface.ClosedChart.bij
+#check Periods.Renorm.Coverage.Surface.ClosedChart.compact
+#check Periods.Renorm.Coverage.Surface.ClosedChart.recenter
+#check Periods.Renorm.Coverage.Surface.ClosedChart.factor
+#check Periods.Renorm.Coverage.Surface.charts_to_holes
+#check Periods.Renorm.Coverage.Surface.ClosedChart.inside
+#check Periods.Renorm.Coverage.Surface.ClosedChart.restrict
+#check Periods.Renorm.Coverage.Surface.ClosedChart.pull
+#check Periods.Renorm.Coverage.Surface.mob_chart
+#check Periods.Renorm.Coverage.Surface.ClosedChart.pull_centered
+#check Periods.Renorm.Coverage.Surface.ClosedChart.grow
+#check Periods.Renorm.Coverage.Surface.ClosedChart.compose
+#check Periods.Renorm.Coverage.Surface.DiskMap.closed_scale
+#check Periods.Renorm.Coverage.Surface.ClosedChart.square
 #check Periods.Renorm.Coverage.Surface.Holes
 #check Periods.Renorm.Coverage.Surface.Holes.hole
 #check Periods.Renorm.Coverage.Surface.Holes.exterior
@@ -14480,6 +14508,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.reg
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.inj
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.bij
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.compact
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.recenter
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.factor
+#print axioms Periods.Renorm.Coverage.Surface.charts_to_holes
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.inside
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.restrict
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.pull
+#print axioms Periods.Renorm.Coverage.Surface.mob_chart
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.pull_centered
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.grow
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.compose
+#print axioms Periods.Renorm.Coverage.Surface.DiskMap.closed_scale
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.square
 #print axioms Periods.Renorm.Coverage.Surface.Holes
 #print axioms Periods.Renorm.Coverage.Surface.Holes.hole
 #print axioms Periods.Renorm.Coverage.Surface.Holes.exterior
