@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Recovering the physical inverse sheet](InfiniteCoverage.md#recovering-the-physical-inverse-sheet). A homotopy retaining every inverse mark identifies the sheet and both sides under one deck transformation.
+
 [Clearing the first tip track](InfiniteCoverage.md#clearing-the-first-tip-track). After clearance on the target, the initial tip track still lifts with its original two physical endpoints.
 
 [Projecting a path with all inverse marks retained](InfiniteCoverage.md#projecting-a-path-with-all-inverse-marks-retained). Equality of target sides detects peripheral status before filling. The unmarked tip determines the class of an inverse cap.

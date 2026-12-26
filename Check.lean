@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SheetMatchBasic
+import MandelbrotArea.SheetMatchCut
+import MandelbrotArea.SheetMatchDisk
+import MandelbrotArea.SheetMatchMain
+import MandelbrotArea.SheetMatchPair
+import MandelbrotArea.SheetMatchRecover
+import MandelbrotArea.SheetMatchUnique
 import MandelbrotArea.TipTraceApply
 import MandelbrotArea.TipTraceBasic
 import MandelbrotArea.TipTraceBuild
@@ -3673,6 +3680,18 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.SheetMatch
+#check Periods.Renorm.Coverage.Surface.SheetMatch.ends
+#check Periods.Renorm.Coverage.Surface.SheetMatch.rigid
+#check Periods.Renorm.Coverage.Surface.PhysicalSheet.predeck
+#check Periods.Renorm.Coverage.Surface.CapWitness.full_cut
+#check Periods.Renorm.Coverage.Surface.TipSquare.align
+#check Periods.Renorm.Coverage.Surface.FullClass.compare_at
+#check Periods.Renorm.Coverage.Surface.FullClass.compare
+#check Periods.Renorm.Coverage.Surface.FullClass.common
+#check Periods.Renorm.Coverage.Surface.PhysicalSheet.recover
+#check Periods.Renorm.Coverage.Surface.PhysicalSheet.unique
+#check Periods.Renorm.Coverage.Surface.PhysicalSheet.track
 #check Periods.Renorm.Coverage.Surface.TipSquare.apply_clear
 #check Periods.Renorm.Coverage.Surface.TipSquare.track
 #check Periods.Renorm.Coverage.Surface.TipClearance
@@ -15131,6 +15150,18 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.SheetMatch
+#print axioms Periods.Renorm.Coverage.Surface.SheetMatch.ends
+#print axioms Periods.Renorm.Coverage.Surface.SheetMatch.rigid
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet.predeck
+#print axioms Periods.Renorm.Coverage.Surface.CapWitness.full_cut
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare.align
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.compare_at
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.compare
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.common
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet.recover
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet.unique
+#print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet.track
 #print axioms Periods.Renorm.Coverage.Surface.TipSquare.apply_clear
 #print axioms Periods.Renorm.Coverage.Surface.TipSquare.track
 #print axioms Periods.Renorm.Coverage.Surface.TipClearance

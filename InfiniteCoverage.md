@@ -988,3 +988,11 @@ The first tip of a moving middle traces a path between two exterior points. A cl
 First move the compact square off the disks, keeping both end paths fixed. This motion avoids the marks. Next clear the whole trace of that motion by a map preserving every pool. Require the map to fix both end paths and the entire final image of the first motion. The original tip track and its image under the map are now [both homotopic to the same path](MandelbrotArea/TipTraceCompare.lean) with fixed endpoints.
 
 [TipSquare.clear_project](MandelbrotArea/TipTraceMain.lean) applies this to a projected square. The first tip track in the cleared target square lifts through the pushed iterate with exactly its original two physical endpoints. This needs the homotopy lifting result for a single path, even when the inverse neighborhoods have several components.
+
+## Recovering the physical inverse sheet
+
+The two target sides do not record which inverse sheet carries the compact middle. [FullClass.compare](MandelbrotArea/SheetMatchMain.lean) proves that a homotopy avoiding **all** inverse marks determines both the ordered pair and the sheet up to a single target deck transformation.
+
+Lift the cleared target square starting at the specified first middle. Its final row matches the second middle lift by a deck transformation $g$. The two low bands match under that same $g$. Following the first tip track in the first physical sheet $G$ gives a lift through the pushed iterate. By uniqueness it ends at the original second physical tip. Consequently $G\circ g$ and the second sheet agree at one disk point. [Uniqueness on the disk](MandelbrotArea/SheetMatchUnique.lean) gives equality everywhere.
+
+If the two ordered pairs already coincide and their sides are distinct, [the stabilizer is trivial](MandelbrotArea/SheetMatchBasic.lean). Thus the physical sheets are identical on the open disk. This conclusion is useful for charging a forced group of paths to just one sheet.
