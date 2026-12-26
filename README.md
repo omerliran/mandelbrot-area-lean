@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Cutting a capped segment on its open part](InfiniteCoverage.md#cutting-a-capped-segment-on-its-open-part). The physical lift supplies witnesses for the original marked path at every positive height.
+
 [Actual paths approaching the rims](InfiniteCoverage.md#actual-paths-approaching-the-rims). A lift on the open segment determines both ends. For distinct ends its strip height approaches zero and one and its final tail lies over the base interval.
 
 [When the two endpoints determine the sheet](InfiniteCoverage.md#when-the-two-endpoints-determine-the-sheet). Equality of inverse endpoints and alignment of the target sides suffice if the endpoints never hit zero at the same step.

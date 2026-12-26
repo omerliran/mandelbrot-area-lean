@@ -12,6 +12,8 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RimWitnessBasic
+import MandelbrotArea.RimWitnessMain
 import MandelbrotArea.RimLiftAlign
 import MandelbrotArea.RimLiftBase
 import MandelbrotArea.RimLiftBasic
@@ -3711,6 +3713,13 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.middle_clock
+#check Periods.Renorm.Coverage.Surface.middle_clock_inner
+#check Periods.Renorm.Coverage.Surface.middle_clock_cut
+#check Periods.Renorm.Coverage.Surface.CapJoin.early
+#check Periods.Renorm.Coverage.Surface.CapJoin.late
+#check Periods.Renorm.Coverage.Surface.RimLift.full
+#check Periods.Renorm.Coverage.Surface.RimLift.capped
 #check Periods.Renorm.Coverage.Surface.same_low_start
 #check Periods.Renorm.Coverage.Surface.LowStart.unique
 #check Periods.Renorm.Coverage.Surface.LowFinish.unique
@@ -15254,6 +15263,13 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.middle_clock
+#print axioms Periods.Renorm.Coverage.Surface.middle_clock_inner
+#print axioms Periods.Renorm.Coverage.Surface.middle_clock_cut
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.early
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.late
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.full
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.capped
 #print axioms Periods.Renorm.Coverage.Surface.same_low_start
 #print axioms Periods.Renorm.Coverage.Surface.LowStart.unique
 #print axioms Periods.Renorm.Coverage.Surface.LowFinish.unique

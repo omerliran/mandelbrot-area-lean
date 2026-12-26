@@ -1032,3 +1032,9 @@ In particular, distinct projected endpoints imply disjoint critical visit times.
 Suppose a physical segment is continuous on the closed interval and its lift into the covering disk is continuous on just the open interval. Its projected endpoints belong to the two specified islands. Then the lift [approaches one uniquely determined side at each end](MandelbrotArea/RimLiftMain.lean), simultaneously for every positive cut height. The projected physical path enters an open neighborhood of the island. Its lift stays in a single low band on a connected tail. Any two such tails overlap, so shrinking the height cannot change the side.
 
 For distinct sides, in the strip coordinate of the first side the [height limits are zero and one](MandelbrotArea/RimLiftLimit.lean). Near the far end even the real coordinate [lies inside the base interval](MandelbrotArea/RimLiftBase.lean), by the sign of the opposite rank. These statements hold along the original segment. They make no assumption about an endpoint limit for the lift in the disk or about a limiting real coordinate.
+
+## Cutting a capped segment on its open part
+
+Suppose the two caps lie in the full preimages of their target islands, start at inverse marks and reach the two physical endpoints. Their positive parts and the entire physical segment avoid all inverse marks. If this segment has a lift on its open part, then [one pair of lifted sides witnesses the original marked path at every positive height](MandelbrotArea/RimWitnessMain.lean).
+
+Take a short tail at each end where the lift is low. Attach each tail to the corresponding cap, inside the full preimage of the target pool. The intervening compact segment now has a continuous lift with both tips low. The [affine change of time](MandelbrotArea/RimWitnessBasic.lean) recovers the original path up to marked homotopy. In particular the representative works for the sheet comparison and for arbitrarily low tests on the same physical segment.
