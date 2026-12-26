@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Moving the middle between the two caps](InfiniteCoverage.md#moving-the-middle-between-the-two-caps). A continuous motion of the unmarked middle determines a homotopy of the full path, even as its tips move in their end disks.
+
 [Straightening a cap with unrestricted winding](InfiniteCoverage.md#straightening-a-cap-with-unrestricted-winding). A path leaving a single mark in a disk can be deformed to a radial path with both endpoints fixed.
 
 [Keeping the two end neighborhoods separate](InfiniteCoverage.md#keeping-the-two-end-neighborhoods-separate). A compact trace can be moved off all holes while keeping each end in its own open neighborhood.

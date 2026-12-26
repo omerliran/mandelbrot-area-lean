@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CapJoinBasic
+import MandelbrotArea.CapJoinEdges
+import MandelbrotArea.CapJoinFixed
+import MandelbrotArea.CapJoinMain
+import MandelbrotArea.CapJoinReparam
+import MandelbrotArea.CapJoinTimes
+import MandelbrotArea.CapJoinTravel
 import MandelbrotArea.OpenCapBasic
 import MandelbrotArea.OpenCapMain
 import MandelbrotArea.OpenCapOrigin
@@ -3610,6 +3617,27 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.CapMiddle
+#check Periods.Renorm.Coverage.Surface.CapJoin
+#check Periods.Renorm.Coverage.Surface.CapJoin.middle
+#check Periods.Renorm.Coverage.Surface.CapJoin.meet
+#check Periods.Renorm.Coverage.Surface.CapJoin.path
+#check Periods.Renorm.Coverage.Surface.CapMiddle.radial
+#check Periods.Renorm.Coverage.Surface.CapJoin.zero
+#check Periods.Renorm.Coverage.Surface.CapJoin.one
+#check Periods.Renorm.Coverage.Surface.CapJoin.avoids
+#check Periods.Renorm.Coverage.Surface.CapJoin.horizontal
+#check Periods.Renorm.Coverage.Surface.CapJoin.eq_path
+#check Periods.Renorm.Coverage.Surface.CapJoin.fixed
+#check Periods.Renorm.Coverage.Surface.CapJoin.moving
+#check Periods.Renorm.Coverage.Surface.same_reparam
+#check Periods.Renorm.Coverage.Surface.splice_left_time
+#check Periods.Renorm.Coverage.Surface.splice_right_time
+#check Periods.Renorm.Coverage.Surface.CapJoin.left_time
+#check Periods.Renorm.Coverage.Surface.CapJoin.middle_time
+#check Periods.Renorm.Coverage.Surface.CapJoin.right_time
+#check Periods.Renorm.Coverage.Surface.CapJoin.travel
+#check Periods.Renorm.Coverage.Surface.CapMiddle.travel
 #check Periods.Renorm.Coverage.Surface.CapChart
 #check Periods.Renorm.Coverage.Surface.OpenCap
 #check Periods.Renorm.Coverage.Surface.capDeform
@@ -14897,6 +14925,27 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.CapMiddle
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.middle
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.meet
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.path
+#print axioms Periods.Renorm.Coverage.Surface.CapMiddle.radial
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.zero
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.one
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.avoids
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.horizontal
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.eq_path
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.fixed
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.moving
+#print axioms Periods.Renorm.Coverage.Surface.same_reparam
+#print axioms Periods.Renorm.Coverage.Surface.splice_left_time
+#print axioms Periods.Renorm.Coverage.Surface.splice_right_time
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.left_time
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.middle_time
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.right_time
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.travel
+#print axioms Periods.Renorm.Coverage.Surface.CapMiddle.travel
 #print axioms Periods.Renorm.Coverage.Surface.CapChart
 #print axioms Periods.Renorm.Coverage.Surface.OpenCap
 #print axioms Periods.Renorm.Coverage.Surface.capDeform

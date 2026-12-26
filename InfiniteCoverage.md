@@ -914,3 +914,9 @@ $$
 Set $H(0,0)=0$. The [norm bound](MandelbrotArea/OpenCapOrigin.lean) $|H|\le |a(v)|$ gives continuity even at the exceptional corner. At every positive path time the factor is positive. Both endpoints remain fixed.
 
 [OpenCap.straighten](MandelbrotArea/OpenCapMain.lean) transports this deformation through the chart. Any two caps with the same tip are homotopic with fixed endpoints and open parts disjoint from all marks. The [radial cap](MandelbrotArea/OpenCapRay.lean) depends continuously on its tip, so one can use it when the tip moves.
+
+## Moving the middle between the two caps
+
+[CapJoin.moving](MandelbrotArea/CapJoinMain.lean) joins the first cap, a compact middle and the reverse of the final cap. Suppose the middle varies continuously and avoids all the marks, including at its two tips. Each tip can move in its own chart disk. Then the two resulting paths between marks are homotopic with fixed endpoints, for **any** allowed choices of caps at the beginning and end of the motion.
+
+First [replace each cap](MandelbrotArea/CapJoinFixed.lean) with a radial one at the same tip. Then [splice the moving paths](MandelbrotArea/CapJoinTravel.lean) as a continuous family. The two marks can be equal. The proof fixes the seams at $1/4$ and $1/2$. [Changing time](MandelbrotArea/CapJoinReparam.lean) by a continuous map preserving the endpoints and the open interval preserves the marked homotopy class.
