@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[When the two endpoints determine the sheet](InfiniteCoverage.md#when-the-two-endpoints-determine-the-sheet). Equality of inverse endpoints and alignment of the target sides suffice if the endpoints never hit zero at the same step.
+
 [A uniform count of accessible sheets](InfiniteCoverage.md#a-uniform-count-of-accessible-sheets). One inverse endpoint and one target side give at most 16 sheets over four periods and 256 over eight periods, across all admissible cuts.
 
 [Counting the possible tips of a lifted cap](InfiniteCoverage.md#counting-the-possible-tips-of-a-lifted-cap). One factor of two suffices per critical visit, so at most 256 tips are possible over eight periods from a fixed start.

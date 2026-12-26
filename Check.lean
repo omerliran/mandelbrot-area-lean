@@ -12,6 +12,8 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SheetEndsBasic
+import MandelbrotArea.SheetEndsMain
 import MandelbrotArea.SheetCountBasic
 import MandelbrotArea.SheetCountEvaluate
 import MandelbrotArea.SheetCountLift
@@ -3701,6 +3703,13 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.FromMark.step
+#check Periods.Renorm.Coverage.Surface.FromMark.descend
+#check Periods.Renorm.Coverage.Surface.FromMark.separated
+#check Periods.Renorm.Coverage.Surface.criticalTimes_disjoint
+#check Periods.Renorm.Coverage.Surface.FullClass.toMark
+#check Periods.Renorm.Coverage.Surface.FullClass.ends_match
+#check Periods.Renorm.Coverage.Surface.FullClass.ends_iff
 #check Periods.Renorm.Coverage.Surface.FromMark
 #check Periods.Renorm.Coverage.Surface.sheetSet
 #check Periods.Renorm.Coverage.Surface.FullClass.fromMark
@@ -15215,6 +15224,13 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.FromMark.step
+#print axioms Periods.Renorm.Coverage.Surface.FromMark.descend
+#print axioms Periods.Renorm.Coverage.Surface.FromMark.separated
+#print axioms Periods.Renorm.Coverage.Surface.criticalTimes_disjoint
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.toMark
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.ends_match
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.ends_iff
 #print axioms Periods.Renorm.Coverage.Surface.FromMark
 #print axioms Periods.Renorm.Coverage.Surface.sheetSet
 #print axioms Periods.Renorm.Coverage.Surface.FullClass.fromMark
