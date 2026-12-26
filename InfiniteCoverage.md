@@ -1587,3 +1587,9 @@ At a starting point [all the other physical holes can be excluded locally](Mande
 [The shared component differs from the start and the shorter prefixes miss it](MandelbrotArea/LiftedVisitStop.lean). A positive contact before arrival lies inside the common hull, so its lifted component must meet the trace. [Each component meeting the trace occurs on a flank](MandelbrotArea/LiftedVisitTrace.lean), including [the bottom and terminal components](MandelbrotArea/LiftedVisitEnds.lean). [The marked layout supplies the shared lane geometry](MandelbrotArea/LiftedVisitLane.lean).
 
 Consequently if each closed prefix visits at most $b$ components, the union of all visits has size at most $2b$. [For a finite sample take its two extreme parameters](MandelbrotArea/LiftedVisitOrder.lean). If the assertion failed for any group, finitely many witness parameters would already violate the finite bound. No measurability, closedness or attained extrema of the full group are needed. The bound per individual prefix still has to be proved for the stopped codes.
+
+## Matching first stops and distinct discoveries
+
+[The physical disk system is the full inverse image of the target holes](MandelbrotArea/VisitMatchActual.lean). [Every physical contact along a retained path produces a lifted component](MandelbrotArea/VisitMatchContact.lean). Under the chosen inverse sheet the entire component returns to the same physical disk. [Choosing a component for each visited mark is therefore injective](MandelbrotArea/VisitMatchCount.lean).
+
+[Every signed stopped record discovers at least as many distinct lifted components as distinct physical marks](MandelbrotArea/VisitMatchMain.lean), provided the lifted list is finite. [The final stop lies over its specified target](MandelbrotArea/VisitMatchEnd.lean). [The physical first arrival is the first visit to that component](MandelbrotArea/VisitMatchFirst.lean), even if a different lift of the same target label appeared earlier.

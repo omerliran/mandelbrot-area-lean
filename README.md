@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Matching first stops and distinct discoveries](InfiniteCoverage.md#matching-first-stops-and-distinct-discoveries). Distinct physical marks require distinct lifted components on one recovered lane.
+
 [Two flanks bound the entire set of visits](InfiniteCoverage.md#two-flanks-bound-the-entire-set-of-visits). With a common first-arrival component, a bound of b on the visits per prefix gives 2b for the union over the whole group.
 
 [The starting island and the correct side of the trace](InfiniteCoverage.md#the-starting-island-and-the-correct-side-of-the-trace). The marked construction and open verticals discharge the local side assumption.

@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.VisitMatchActual
+import MandelbrotArea.VisitMatchBasic
+import MandelbrotArea.VisitMatchContact
+import MandelbrotArea.VisitMatchCount
+import MandelbrotArea.VisitMatchEnd
+import MandelbrotArea.VisitMatchFirst
+import MandelbrotArea.VisitMatchMain
 import MandelbrotArea.LiftedVisitBasic
 import MandelbrotArea.LiftedVisitEnds
 import MandelbrotArea.LiftedVisitLane
@@ -4202,6 +4209,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.SignedLayout.disk_match
+#check Periods.Renorm.Coverage.Surface.usesRecord.good
+#check Periods.Renorm.Coverage.Surface.DiskMatch
+#check Periods.Renorm.Coverage.Surface.DiskMatch.through
+#check Periods.Renorm.Coverage.Surface.DiskMatch.contact
+#check Periods.Renorm.Coverage.Surface.DiskMatch.label_unique
+#check Periods.Renorm.Coverage.Surface.count_reached
+#check Periods.Renorm.Coverage.Surface.usesRecord.over
+#check Periods.Renorm.Coverage.Surface.usesRecord.first_on
+#check Periods.Renorm.Coverage.Surface.usesRecord.many
+#check Periods.Renorm.Coverage.Surface.usesRecord.first_component
 #check Periods.Renorm.Coverage.Surface.LiftedLane
 #check Periods.Renorm.Coverage.Surface.FirstOn
 #check Periods.Renorm.Coverage.Surface.Passage.met
@@ -16847,6 +16865,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.disk_match
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord.good
+#print axioms Periods.Renorm.Coverage.Surface.DiskMatch
+#print axioms Periods.Renorm.Coverage.Surface.DiskMatch.through
+#print axioms Periods.Renorm.Coverage.Surface.DiskMatch.contact
+#print axioms Periods.Renorm.Coverage.Surface.DiskMatch.label_unique
+#print axioms Periods.Renorm.Coverage.Surface.count_reached
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord.over
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord.first_on
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord.many
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord.first_component
 #print axioms Periods.Renorm.Coverage.Surface.LiftedLane
 #print axioms Periods.Renorm.Coverage.Surface.FirstOn
 #print axioms Periods.Renorm.Coverage.Surface.Passage.met
