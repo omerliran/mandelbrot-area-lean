@@ -1,0 +1,4 @@
+* text eol=lf
+*.patch whitespace=-blank-at-eol,-space-before-tab
+# Preserve the exact verified compatibility source recorded in port.lock.json.
+Compat/Norms.lean whitespace=-blank-at-eof

@@ -1,0 +1,65 @@
+{
+  "area": {
+    "files": 10084,
+    "sha256": "33f33be74d08a5e578af23c6c5d0fc739dba27fdf8c0641be2cebe322a211315"
+  },
+  "assets": {
+    "files": 10,
+    "sha256": "b703edae979650367908739bca74e27f819d18029baa7b70eb28362e589a987d"
+  },
+  "format": 1,
+  "output": {
+    "files": 12162,
+    "sha256": "d32383dee9170d722f9bd5254a1adbbafefe161ef1514d7c9c8500186558cd94"
+  },
+  "project": {
+    "Audit.lean": "7961858656bf5b7d11f74c2d338a4b3aeae191db9d1f326d028e62ef8beee631",
+    "Compat/AreaImports.lean": "c23a1fd509901a23306ba68dd68d4b2d0e501a1b12795dbdf44bf215029f4dc9",
+    "Compat/LaurentRoots.lean": "8707609eb1780898c254c875502c211297582504a4ecb50bd16376e09bae92df",
+    "Compat/ModularGeneration.lean": "3112ab1fe0a0a4bc367d975a7f4fcb50a33d01418e2f530db502fd3ccccde28b",
+    "Compat/Norms.lean": "8c42377697c27ae78c822c38348c17f22e9395fce639c6530a379473de1e3238",
+    "Compat/ParametricIntegral.lean": "2a1b661745445a0256618e71d0a73dcc542dd339c12610d64ec459c37d486a45",
+    "KB/Bounded.lean": "b76fe33f11749792364fb989dba3f56dac538b7a48af826a663eb9a239a9a16a",
+    "KB/Coverage.lean": "2a260ee8824c8e57cd9ee275e2017f4bc4d2f7cce9529c932b7fa8bf2c410ab0",
+    "KB/Records.lean": "e54e2567490c323f9b43891bfc67070ab124fe4b890baa929f739d3d96b240a1",
+    "KB/Residual.lean": "a432f089010b23ed22f0a32850b283dcee61aa28cdcd962613f108b98b202f15",
+    "KB/Tower.lean": "eb04a6596959340ddd99e8806c10b2ee46133cf80cde38d554fc0d18af7da9a9",
+    "KB/Transfer.lean": "25bd2448c3f4acd55fc3a00d094b3a0a1785da136a1d765355d9e27aa5507e9c",
+    "KB/TransferGerm.lean": "aa56d07542f487f5cc5c9f9309515118bd2060184f7eb3f39ca4a713ff2ec3a2",
+    "KB/Unbounded.lean": "ba028953ffe44b1e98a6e6cc05d7e5b0fe7c7f8d4076d4b8e1f24d0703e7abd0",
+    "LICENSE-Kurik": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "LICENSE-Mathlib": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "LICENSE-TauCeti": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "lake-manifest.json": "b66b219b04836fff253c397e28c5690f9abe25c5bd92c36412ffc89e54fdace6",
+    "lakefile.toml": "63017588dbe8837e9eebbaf5c287a60eff3b205d89a132f244324ee1824eab31",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "sources": {
+    "kurik": {
+      "changed": 150,
+      "input": {
+        "files": 1215,
+        "sha256": "eb14d2351b5078f93723834bc2dc0c39f6a8771c473b3c7dbe619fae1dddd205"
+      },
+      "output": {
+        "files": 1215,
+        "sha256": "867eb481a8a7167aeca78ec6bae89787daa23f3fd389cd42c2b3626f057bd775"
+      },
+      "revision": "1927e00ddc59c199d6968d699b3ab8f20c5e8296",
+      "url": "https://github.com/KaarelKurik/mandelbrot-mlc.git"
+    },
+    "tauceti": {
+      "changed": 117,
+      "input": {
+        "files": 845,
+        "sha256": "fccdd8ec085911781950a1f86673a85c3ba1a92fce4c6c2b8c921ee6a3b96fc1"
+      },
+      "output": {
+        "files": 845,
+        "sha256": "f185b11bb67d2122a2dee54f00474e7555c4ec767f423418e6dad9eeb3f98b6d"
+      },
+      "revision": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
+      "url": "https://github.com/TauCetiProject/TauCeti.git"
+    }
+  }
+}

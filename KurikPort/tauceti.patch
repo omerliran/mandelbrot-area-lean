@@ -1,0 +1,2865 @@
+diff --git a/TauCeti/Algebra/Group/ZMultiples.lean b/TauCeti/Algebra/Group/ZMultiples.lean
+--- a/TauCeti/Algebra/Group/ZMultiples.lean
++++ b/TauCeti/Algebra/Group/ZMultiples.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -88,7 +89,9 @@
+     [IsAddTorsionFree B] (f : A →+ B) {a : A} (ha : f a ≠ 0) :
+     Function.Injective (f.comp (AddSubgroup.zmultiples a).subtype) := by
+   rintro ⟨_, m, rfl⟩ ⟨_, n, rfl⟩ h
+-  obtain rfl : m = n := IsAddTorsionFree.zsmul_left_injective ha (by simpa using h)
++  have he : m • f a = n • f a := by simpa using h
++  obtain rfl : m = n := sub_eq_zero.mp
++    ((IsAddTorsionFree.zsmul_eq_zero_iff_left ha).mp (by rw [sub_zsmul, he, add_neg_cancel]))
+   rfl
+ 
+ /-- If `k ↦ k • g` identifies `ℤ` with `H` and an additive endomorphism of `H` sends `x` to `g`,
+diff --git a/TauCeti/Algebra/Homology/Homotopy.lean b/TauCeti/Algebra/Homology/Homotopy.lean
+--- a/TauCeti/Algebra/Homology/Homotopy.lean
++++ b/TauCeti/Algebra/Homology/Homotopy.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -387,7 +388,7 @@
+   -- The cocycle of `Cocycle.fromSingleMk` is the zero-cochain of `χ`.
+   have h : (Cocycle.fromSingleMk _ (add_zero p) (p + 1) rfl hf : Cochain _ _ 0) =
+       Cochain.ofHom χ :=
+-    (Cochain.fromSingleEquiv (add_zero p)).injective (by simp [Cochain.fromSingleEquiv_apply])
++    (Cochain.fromSingleEquiv (add_zero p)).injective (by simp [Cochain.fromSingleEquiv])
+   rw [h]
+   exact ⟨fun ⟨ho⟩ ↦ ⟨Cochain.ofHomotopy ho, by simp [δ_ofHomotopy]⟩,
+     fun ⟨z, hz⟩ ↦ ⟨(Cochain.equivHomotopy _ _).symm ⟨z, by simpa using hz.symm⟩⟩⟩
+diff --git a/TauCeti/AlgebraicTopology/SimplicialSet/TopAdj.lean b/TauCeti/AlgebraicTopology/SimplicialSet/TopAdj.lean
+--- a/TauCeti/AlgebraicTopology/SimplicialSet/TopAdj.lean
++++ b/TauCeti/AlgebraicTopology/SimplicialSet/TopAdj.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -136,7 +137,7 @@
+   apply (X.toSSetObjEquiv _).injective
+   ext w
+   rw [TopCat.toSSetObjEquiv_δ_apply, toSSetObjEquiv_simplex₁, ContinuousMap.comp_apply,
+-    ContinuousMap.coe_ofClass, ht, TopCat.toSSetObj₀Equiv_symm_apply, Equiv.apply_symm_apply]
++    ContinuousMap.coe_coe, ht, TopCat.toSSetObj₀Equiv_symm_apply, Equiv.apply_symm_apply]
+   -- The right-hand side is the constant map at `g t`, written as a structure.
+   rfl
+ 
+@@ -178,20 +179,20 @@
+ 
+ lemma path₁_apply (s : (TopCat.toSSet.obj X) _⦋1⦌) (t : I) :
+     path₁ s t = X.toSSetObjEquiv _ s (StdSimplex.homeomorphI.symm t) := by
+-  rw [path₁, ← Path.coe_toContinuousMap, ContinuousMap.comp_apply, ContinuousMap.coe_ofClass]
++  rw [path₁, ← Path.coe_toContinuousMap, ContinuousMap.comp_apply, ContinuousMap.coe_coe]
+ 
+ /-- The first vertex of the singular `1`-simplex of a map from the unit interval is its value
+ at `0`. -/
+ @[simp]
+ lemma source₁_simplex₁ (g : C(I, X)) : source₁ (simplex₁ g) = g 0 := by
+-  rw [source₁, toSSetObjEquiv_simplex₁, ContinuousMap.comp_apply, ContinuousMap.coe_ofClass,
++  rw [source₁, toSSetObjEquiv_simplex₁, ContinuousMap.comp_apply, ContinuousMap.coe_coe,
+     StdSimplex.homeomorphI_single_zero]
+ 
+ /-- The last vertex of the singular `1`-simplex of a map from the unit interval is its value
+ at `1`. -/
+ @[simp]
+ lemma target₁_simplex₁ (g : C(I, X)) : target₁ (simplex₁ g) = g 1 := by
+-  rw [target₁, toSSetObjEquiv_simplex₁, ContinuousMap.comp_apply, ContinuousMap.coe_ofClass,
++  rw [target₁, toSSetObjEquiv_simplex₁, ContinuousMap.comp_apply, ContinuousMap.coe_coe,
+     StdSimplex.homeomorphI_single_one]
+ 
+ @[simp]
+diff --git a/TauCeti/AlgebraicTopology/Singular/MayerVietoris/Reduced.lean b/TauCeti/AlgebraicTopology/Singular/MayerVietoris/Reduced.lean
+--- a/TauCeti/AlgebraicTopology/Singular/MayerVietoris/Reduced.lean
++++ b/TauCeti/AlgebraicTopology/Singular/MayerVietoris/Reduced.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -270,7 +271,7 @@
+     rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply]
+     dsimp only [iU, iUV]
+     rw [isoOfHomeo_hom, isoOfHomeo_hom]
+-    simp only [ConcreteCategory.hom_ofHom, ContinuousMap.coe_ofClass,
++    simp only [ConcreteCategory.hom_ofHom, ContinuousMap.coe_coe,
+       IsEmbedding.homeomorphOfSubsetRange_apply_coe, ContinuousMap.inclusion_apply_coe, U, V, eU]
+     -- `U ∩ V` is `Subtype.val ⁻¹' (A ∩ B)` by `Set.preimage_inter`, which holds by definition.
+     exact (IsEmbedding.homeomorphOfSubsetRange_apply_coe (s := A ∩ B) _ _ x).symm
+@@ -280,7 +281,7 @@
+     rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply]
+     dsimp only [iV, iUV]
+     rw [isoOfHomeo_hom, isoOfHomeo_hom]
+-    simp only [ConcreteCategory.hom_ofHom, ContinuousMap.coe_ofClass,
++    simp only [ConcreteCategory.hom_ofHom, ContinuousMap.coe_coe,
+       IsEmbedding.homeomorphOfSubsetRange_apply_coe, ContinuousMap.inclusion_apply_coe, U, V, eV]
+     -- `U ∩ V` is `Subtype.val ⁻¹' (A ∩ B)` by `Set.preimage_inter`, which holds by definition.
+     exact (IsEmbedding.homeomorphOfSubsetRange_apply_coe (s := A ∩ B) _ _ x).symm
+diff --git a/TauCeti/AlgebraicTopology/Singular/Relative.lean b/TauCeti/AlgebraicTopology/Singular/Relative.lean
+--- a/TauCeti/AlgebraicTopology/Singular/Relative.lean
++++ b/TauCeti/AlgebraicTopology/Singular/Relative.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -460,9 +461,7 @@
+     apply eq_of_heq
+     simp only [singularHomologyMap.eq_def, eqToHom_comp_heq_iff,
+       comp_eqToHom_heq_iff, heq_eqToHom_comp_iff, heq_comp_eqToHom_iff]
+-    -- After unfolding `singularHomologyMap` and stripping the `eqToHom` casts, both sides are
+-    -- the same homology map, so the `HEq` goal closes by `rfl`.
+-    rfl
++    exact (comp_eqToHom_heq _ _).symm
+   · intro Q
+     exact (singularHomologyFunctor_obj Q R n).trans <|
+       (congrArg (fun K : ChainComplex C ℕ ↦ K.homology n)
+diff --git a/TauCeti/Analysis/Analytic/ExtractZeros.lean b/TauCeti/Analysis/Analytic/ExtractZeros.lean
+--- a/TauCeti/Analysis/Analytic/ExtractZeros.lean
++++ b/TauCeti/Analysis/Analytic/ExtractZeros.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -46,13 +47,24 @@
+ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+   {f : 𝕜 → E} {a : 𝕜}
+ 
++private theorem analyticAt_dslope_compat {z : 𝕜} (hf : AnalyticAt 𝕜 f z) (a : 𝕜) :
++    AnalyticAt 𝕜 (dslope f a) z := by
++  by_cases hz : z = a
++  · subst z
++    obtain ⟨p, hp⟩ := hf
++    exact hp.has_fpower_series_dslope_fslope.analyticAt
++  have hd : AnalyticAt 𝕜 (fun w : 𝕜 ↦ w - a) z := analyticAt_id.sub analyticAt_const
++  have hn : AnalyticAt 𝕜 (fun w ↦ f w - f a) z := hf.sub analyticAt_const
++  exact ((hd.inv (sub_ne_zero.mpr hz)).smul hn).congr
++    (dslope_eventuallyEq_slope_of_ne f hz).symm
++
+ /-- Iterated divided differences at `a` preserve analyticity at every point where `f` is
+ analytic. -/
+ theorem AnalyticAt.iterate_dslope {z : 𝕜} (hf : AnalyticAt 𝕜 f z) (n : ℕ) :
+     AnalyticAt 𝕜 ((swap dslope a)^[n] f) z := by
+   induction n with
+   | zero => exact hf
+-  | succ n ih => rw [iterate_succ_apply']; exact ih.dslope a
++  | succ n ih => rw [iterate_succ_apply']; exact analyticAt_dslope_compat ih a
+ 
+ /-- The `n`-th iterated divided difference at `z₀` of a function with power series `p` at `z₀`
+ takes the value `p.coeff n` at `z₀`: these values are the Taylor coefficients. -/
+@@ -73,7 +85,7 @@
+     (hH : ∀ᶠ x in 𝓝[≠] a, H x = A x / B x) : DifferentiableAt 𝕜 H a := by
+   have hBd : dslope B a a ≠ 0 := by
+     rwa [dslope_same, hdB.deriv]
+-  refine ((hA.dslope a).differentiableAt.div (hB.dslope a).differentiableAt
++  refine ((analyticAt_dslope_compat hA a).differentiableAt.div (analyticAt_dslope_compat hB a).differentiableAt
+     hBd).congr_of_eventuallyEq ?_
+   filter_upwards [eventually_nhdsWithin_iff.mp hH] with x hx
+   by_cases hx₀ : x = a
+diff --git a/TauCeti/Analysis/Analytic/OfScalars.lean b/TauCeti/Analysis/Analytic/OfScalars.lean
+--- a/TauCeti/Analysis/Analytic/OfScalars.lean
++++ b/TauCeti/Analysis/Analytic/OfScalars.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.Analytic.Composition
+ public import Mathlib.Analysis.Analytic.OfScalars
+@@ -223,7 +226,7 @@
+     r ≤ (ofScalars 𝕜 a).radius := by
+   refine ENNReal.le_of_forall_nnreal_lt fun t ht ↦ ?_
+   obtain ⟨u, htu, hur⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp ht
+-  obtain ⟨z, htz, hzu⟩ := NormedField.exists_lt_nnNorm_lt 𝕜 (ENNReal.coe_lt_coe.mp htu)
++  obtain ⟨z, htz, hzu⟩ := NormedField.exists_lt_nnnorm_lt 𝕜 (ENNReal.coe_lt_coe.mp htu)
+   have hz : ‖z‖ₑ < r := (eNorm_lt_coe.mpr hzu).trans hur
+   have hsum : Summable fun n : ℕ ↦ a n * z ^ n := by
+     by_contra h
+diff --git a/TauCeti/Analysis/Analytic/Order.lean b/TauCeti/Analysis/Analytic/Order.lean
+--- a/TauCeti/Analysis/Analytic/Order.lean
++++ b/TauCeti/Analysis/Analytic/Order.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -227,9 +228,12 @@
+     [NormedSpace 𝕜 E] {f : 𝕜 → E} {a : 𝕜} (hf : AnalyticAt 𝕜 f a) (ha : f a = 0) :
+     analyticOrderAt (dslope f a) a + 1 = analyticOrderAt f a := by
+   have hfa : ((· - a) • dslope f a) = f := funext fun z ↦ sub_smul_dslope_of_zero ha z
++  have hds : AnalyticAt 𝕜 (dslope f a) a := by
++    obtain ⟨p, hp⟩ := hf
++    exact ⟨p.fslope, hp.has_fpower_series_dslope_fslope⟩
+   calc analyticOrderAt (dslope f a) a + 1
+       = analyticOrderAt ((· - a) • dslope f a) a := by
+-        rw [analyticOrderAt_smul (by fun_prop) (hf.dslope a), analyticOrderAt_id_sub_const_self,
++        rw [analyticOrderAt_smul (by fun_prop) hds, analyticOrderAt_id_sub_const_self,
+           add_comm]
+     _ = analyticOrderAt f a := by rw [hfa]
+ 
+diff --git a/TauCeti/Analysis/Calculus/BumpFunction/Convolution.lean b/TauCeti/Analysis/Calculus/BumpFunction/Convolution.lean
+--- a/TauCeti/Analysis/Calculus/BumpFunction/Convolution.lean
++++ b/TauCeti/Analysis/Calculus/BumpFunction/Convolution.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -284,8 +285,8 @@
+     {μ : Measure E} [μ.IsAddHaarMeasure] {f : E → F} {N : ℕ∞} {k : ℕ}
+     (hfc : HasCompactSupport f) (hf : ContDiff ℝ N f) (ρ : ContDiffBump (0 : E))
+     (hk : k ≤ N) :
+-    iteratedFDeriv ℝ k (ρ.normed μ ⋆[lsmul ℝ ℝ, μ] f) =
+-      ρ.normed μ ⋆[lsmul ℝ ℝ, μ] iteratedFDeriv ℝ k f := by
++    _root_.iteratedFDeriv ℝ k (ρ.normed μ ⋆[lsmul ℝ ℝ, μ] f) =
++      ρ.normed μ ⋆[lsmul ℝ ℝ, μ] _root_.iteratedFDeriv ℝ k f := by
+   have hL : (compContinuousMultilinearMapL ℝ (fun _ : Fin k ↦ E) F F).comp
+       (lsmul ℝ ℝ) = lsmul ℝ ℝ := by
+     ext a m
+diff --git a/TauCeti/Analysis/Calculus/BumpFunction/Cutoff.lean b/TauCeti/Analysis/Calculus/BumpFunction/Cutoff.lean
+--- a/TauCeti/Analysis/Calculus/BumpFunction/Cutoff.lean
++++ b/TauCeti/Analysis/Calculus/BumpFunction/Cutoff.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -250,7 +251,7 @@
+     refine MeasureTheory.ae_restrict_of_forall_mem hK fun z hz ↦ ?_
+     refine (Filter.EventuallyEq.fderiv_eq ?_).symm
+     filter_upwards [isOpen_interior.mem_nhds (hKχ hz)] with y hy
+-    have hy1 : χ y = 1 := interior_subset hy
++    have hy1 : χ y = 1 := (interior_subset hy : y ∈ χ ⁻¹' {1})
+     simp [hy1]
+   rw [MeasureTheory.eLpNorm_congr_ae heq]
+   exact MeasureTheory.eLpNorm_mono_measure _ MeasureTheory.Measure.restrict_le_self
+diff --git a/TauCeti/Analysis/Calculus/ContDiff/Bounds.lean b/TauCeti/Analysis/Calculus/ContDiff/Bounds.lean
+--- a/TauCeti/Analysis/Calculus/ContDiff/Bounds.lean
++++ b/TauCeti/Analysis/Calculus/ContDiff/Bounds.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -116,7 +117,7 @@
+ smooth. -/
+ theorem HasCompactSupport.exists_bound_iteratedFDeriv_of_contDiff {f : E → F} {n : ℕ}
+     (hf : HasCompactSupport f) (hf' : ContDiff 𝕜 n f) :
+-    ∃ C, 0 ≤ C ∧ ∀ i ≤ n, ∀ y, ‖iteratedFDeriv 𝕜 i f y‖ ≤ C := by
++    ∃ C, 0 ≤ C ∧ ∀ i ≤ n, ∀ y, ‖_root_.iteratedFDeriv 𝕜 i f y‖ ≤ C := by
+   induction n with
+   | zero =>
+     obtain ⟨C, hC⟩ := (hf'.continuous_iteratedFDeriv le_rfl).bounded_above_of_compact_support
+diff --git a/TauCeti/Analysis/Calculus/ContDiff/PiecewiseC1On/AbsolutelyContinuous.lean b/TauCeti/Analysis/Calculus/ContDiff/PiecewiseC1On/AbsolutelyContinuous.lean
+--- a/TauCeti/Analysis/Calculus/ContDiff/PiecewiseC1On/AbsolutelyContinuous.lean
++++ b/TauCeti/Analysis/Calculus/ContDiff/PiecewiseC1On/AbsolutelyContinuous.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import TauCeti.Analysis.Calculus.ContDiff.PiecewiseC1On
+ public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
+diff --git a/TauCeti/Analysis/Calculus/DSlope/Continuous.lean b/TauCeti/Analysis/Calculus/DSlope/Continuous.lean
+--- a/TauCeti/Analysis/Calculus/DSlope/Continuous.lean
++++ b/TauCeti/Analysis/Calculus/DSlope/Continuous.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -111,7 +112,7 @@
+   · -- On the diagonal, `dslope f c c = deriv f c` is controlled by continuity of `deriv f`, and
+     -- the off-diagonal difference quotients by strict differentiability of `f` at `w₀`.
+     have hstrict := (hasDerivAtFilter_iff_isLittleO.mp ((hf.contDiffAt
+-      (hU.mem_nhds hw₀)).hasStrictDerivAt_deriv one_ne_zero)).comp_tendsto
++      (hU.mem_nhds hw₀)).hasStrictDerivAt one_ne_zero)).comp_tendsto
+         (continuous_swap.tendsto (w₀, w₀))
+     have hderiv : Tendsto (fun p : 𝕜 × 𝕜 ↦ deriv f p.1) (𝓝 (w₀, w₀)) (𝓝 (deriv f w₀)) :=
+       ((hf.continuousOn_deriv_of_isOpen hU le_rfl).continuousAt
+diff --git a/TauCeti/Analysis/Calculus/Deriv/Slope.lean b/TauCeti/Analysis/Calculus/Deriv/Slope.lean
+--- a/TauCeti/Analysis/Calculus/Deriv/Slope.lean
++++ b/TauCeti/Analysis/Calculus/Deriv/Slope.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -121,7 +122,7 @@
+     [NormedSpace ℝ E] {γ₁ γ₂ : ℝ → E} {u : E} {t a : ℝ}
+     (h₁ : HasDerivWithinAt γ₁ u (Ioi t) t) (h₂ : HasDerivWithinAt γ₂ u (Ioi t) t)
+     (h0 : γ₁ t = γ₂ t) (hle : ∀ᶠ s in 𝓝[>] t, (s - t) * a ≤ ‖γ₁ s - γ₂ s‖) : a ≤ 0 := by
+-  have hslope := (hasDerivWithinAt_iff_tendsto_slope' (lt_irrefl t)).mp (h₁.sub h₂)
++  have hslope := (hasDerivWithinAt_iff_tendsto_slope' (s := Ioi t) self_notMem_Ioi).mp (h₁.sub h₂)
+   rw [sub_self] at hslope
+   refine ge_of_tendsto (by simpa using hslope.norm) ?_
+   filter_upwards [hle, self_mem_nhdsWithin] with s hs (hst : t < s)
+diff --git a/TauCeti/Analysis/Calculus/DerivativeTest.lean b/TauCeti/Analysis/Calculus/DerivativeTest.lean
+--- a/TauCeti/Analysis/Calculus/DerivativeTest.lean
++++ b/TauCeti/Analysis/Calculus/DerivativeTest.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -206,13 +207,19 @@
+     (hα : α ∈ I) (hf' : ContinuousOn (deriv f) I) (hfα : deriv f α = 0)
+     (hf'' : 0 < deriv (deriv f) α) (hne : ∀ u ∈ I, u ≠ α → deriv f u ≠ 0) (ht : t ∈ I) :
+     SignType.sign (deriv f t) = SignType.sign (t - α) := by
++  have hsign {s : Set ℝ} (hs : IsPreconnected s) (hc : ContinuousOn (deriv f) s)
++      (hne' : ∀ w ∈ s, deriv f w ≠ 0) {x y : ℝ} (hx : x ∈ s) (hy : y ∈ s) :
++      SignType.sign (deriv f x) = SignType.sign (deriv f y) :=
++    hs.constant (f := SignType.sign ∘ deriv f)
++      (fun w hw ↦ (continuousAt_sign_of_ne_zero (hne' w hw)).comp_continuousWithinAt (hc w hw))
++      hx hy
+   have hloc := eventually_nhdsWithin_sign_eq_of_deriv_pos hf'' hfα
+   rcases lt_trichotomy t α with hlt | rfl | hgt
+   · obtain ⟨u, hu_sign, htu, huα⟩ :=
+       ((eventually_nhdsWithin_of_eventually_nhds hloc).and (Ioo_mem_nhdsLT hlt)).exists
+     have huI : u ∈ I ∩ Set.Iio α := ⟨hord.out ht hα ⟨htu.le, huα.le⟩, huα⟩
+     have hconn : IsPreconnected (I ∩ Set.Iio α) := (hord.inter Set.ordConnected_Iio).isPreconnected
+-    rw [hconn.sign_eq_of_continuousOn (hf'.mono Set.inter_subset_left)
++    rw [hsign hconn (hf'.mono Set.inter_subset_left)
+       (fun z hz => hne z hz.1 hz.2.ne) ⟨ht, hlt⟩ huI, hu_sign,
+       sign_neg (sub_neg.mpr huα), sign_neg (sub_neg.mpr hlt)]
+   · simp [hfα]
+@@ -220,7 +227,7 @@
+       ((eventually_nhdsWithin_of_eventually_nhds hloc).and (Ioo_mem_nhdsGT hgt)).exists
+     have huI : u ∈ I ∩ Set.Ioi α := ⟨hord.out hα ht ⟨hαu.le, hut.le⟩, hαu⟩
+     have hconn : IsPreconnected (I ∩ Set.Ioi α) := (hord.inter Set.ordConnected_Ioi).isPreconnected
+-    rw [hconn.sign_eq_of_continuousOn (hf'.mono Set.inter_subset_left)
++    rw [hsign hconn (hf'.mono Set.inter_subset_left)
+       (fun z hz => hne z hz.1 hz.2.ne') ⟨ht, hgt⟩ huI, hu_sign,
+       sign_pos (sub_pos.mpr hαu), sign_pos (sub_pos.mpr hgt)]
+ 
+diff --git a/TauCeti/Analysis/Calculus/IntervalIntegral/ParametricPrimitive.lean b/TauCeti/Analysis/Calculus/IntervalIntegral/ParametricPrimitive.lean
+--- a/TauCeti/Analysis/Calculus/IntervalIntegral/ParametricPrimitive.lean
++++ b/TauCeti/Analysis/Calculus/IntervalIntegral/ParametricPrimitive.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,7 +7,8 @@
+ module
+ 
+ public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+-import Mathlib.Analysis.Calculus.ContDiff.Deriv
++public import Compat.ParametricIntegral
++public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+ 
+ /-!
+diff --git a/TauCeti/Analysis/Calculus/IteratedDeriv/Within.lean b/TauCeti/Analysis/Calculus/IteratedDeriv/Within.lean
+--- a/TauCeti/Analysis/Calculus/IteratedDeriv/Within.lean
++++ b/TauCeti/Analysis/Calculus/IteratedDeriv/Within.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -45,7 +46,7 @@
+   have hev (j : ℕ) : iteratedDerivWithin j g s =ᶠ[𝓝 x] iteratedDerivWithin j g (interior s) := by
+     have hset : s =ᶠ[𝓝 x] interior s := by
+       filter_upwards [hu] with y hy
+-      exact ⟨fun _ => hy, fun _ => interior_subset hy⟩
++      exact propext ⟨fun _ => hy, fun _ => interior_subset hy⟩
+     filter_upwards [iteratedFDerivWithin_eventually_congr_set (𝕜 := 𝕜) (f := g) hset j] with y hy
+     simp only [iteratedDerivWithin_eq_iteratedFDerivWithin, hy]
+   have h : HasDerivAt (iteratedDerivWithin k g (interior s))
+diff --git a/TauCeti/Analysis/Calculus/IteratedFDeriv/FDerivApply.lean b/TauCeti/Analysis/Calculus/IteratedFDeriv/FDerivApply.lean
+--- a/TauCeti/Analysis/Calculus/IteratedFDeriv/FDerivApply.lean
++++ b/TauCeti/Analysis/Calculus/IteratedFDeriv/FDerivApply.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -191,8 +192,8 @@
+     [NormedSpace ℝ F] {n : WithTop ℕ∞} {f : E → F} (hfc : HasCompactSupport f)
+     (hf : ContDiff ℝ n f) {i : ℕ} (hi : i + 1 ≤ n) {ε : ℝ} (hε : 0 < ε) :
+     ∃ δ > 0, ∀ h : E, ‖h‖ < δ → ∀ y,
+-      ‖iteratedFDeriv ℝ i (fun z ↦ f (z - h) - f z + fderiv ℝ f z h) y‖ ≤ ε * ‖h‖ := by
+-  set g := iteratedFDeriv ℝ i f
++      ‖_root_.iteratedFDeriv ℝ i (fun z ↦ f (z - h) - f z + fderiv ℝ f z h) y‖ ≤ ε * ‖h‖ := by
++  set g := _root_.iteratedFDeriv ℝ i f
+   have hg : ContDiff ℝ 1 g := hf.iteratedFDeriv_right (by rwa [add_comm])
+   have hgu : UniformContinuous (fderiv ℝ g) :=
+     ((hfc.iteratedFDeriv (𝕜 := ℝ) i).fderiv (𝕜 := ℝ)).uniformContinuous_of_continuous
+@@ -226,7 +227,7 @@
+     {g : P × E → F} (hgc : HasCompactSupport g) (hg : ContDiff ℝ n g) {i : ℕ} (hi : i + 1 ≤ n)
+     (p : P) {ε : ℝ} (hε : 0 < ε) :
+     ∃ δ > 0, ∀ h : P, ‖h‖ < δ → ∀ y,
+-      ‖iteratedFDeriv ℝ i (fun x ↦ g (p + h, x) - g (p, x) - fderiv ℝ g (p, x) (h, 0)) y‖ ≤
++      ‖_root_.iteratedFDeriv ℝ i (fun x ↦ g (p + h, x) - g (p, x) - fderiv ℝ g (p, x) (h, 0)) y‖ ≤
+         ε * ‖h‖ := by
+   obtain ⟨δ, hδ, hrem⟩ := hgc.exists_norm_iteratedFDeriv_sub_sub_add_fderiv_le hg hi hε
+   refine ⟨δ, hδ, fun h hh y ↦ ?_⟩
+@@ -249,5 +250,5 @@
+   have hprod : ∏ _ : Fin i, ‖ContinuousLinearMap.inr ℝ P E‖ ≤ 1 := by
+     rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+     exact pow_le_one₀ (norm_nonneg _) (ContinuousLinearMap.norm_inr_le_one ..)
+-  calc _ ≤ ‖iteratedFDeriv ℝ i R (p, y)‖ * 1 := mul_le_mul_of_nonneg_left hprod (norm_nonneg _)
++  calc _ ≤ ‖_root_.iteratedFDeriv ℝ i R (p, y)‖ * 1 := mul_le_mul_of_nonneg_left hprod (norm_nonneg _)
+     _ ≤ ε * ‖h‖ := by rw [mul_one, ← hw]; exact hrem _ (hw ▸ hh) _
+diff --git a/TauCeti/Analysis/Calculus/ParametricIntegral/Basic.lean b/TauCeti/Analysis/Calculus/ParametricIntegral/Basic.lean
+--- a/TauCeti/Analysis/Calculus/ParametricIntegral/Basic.lean
++++ b/TauCeti/Analysis/Calculus/ParametricIntegral/Basic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -6,6 +7,7 @@
+ module
+ 
+ public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
++public import Compat.ParametricIntegral
+ public import Mathlib.Analysis.Calculus.ContDiff.Operations
+ public import TauCeti.Topology.Compactness.Compact
+ public import TauCeti.Topology.Compactness.Normed
+@@ -613,6 +615,7 @@
+ 
+ include hs hf hjets
+ 
++set_option maxHeartbeats 800000 in
+ /-- The spatial Taylor series of a compact continuous-jet integral consists of the integrated
+ spatial jets. -/
+ theorem hasFTaylorSeriesUpToOn_integral_of_continuous_jets :
+diff --git a/TauCeti/Analysis/Calculus/RealCharts.lean b/TauCeti/Analysis/Calculus/RealCharts.lean
+--- a/TauCeti/Analysis/Calculus/RealCharts.lean
++++ b/TauCeti/Analysis/Calculus/RealCharts.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -92,7 +93,7 @@
+ lemma injOn_sq_div_const_Ioi {ν : α} (hν : ν ≠ 0) :
+     InjOn (fun z : α => z ^ 2 / ν) (Ioi 0) := fun _ hz _ hw h =>
+   (pow_left_strictMonoOn₀ two_ne_zero).injOn (mem_Ici.2 (le_of_lt hz)) (mem_Ici.2 (le_of_lt hw))
+-    ((div_left_inj₀ hν).1 h)
++    ((div_left_inj' hν).1 h)
+ 
+ /-- The derivative of the chart `z ↦ z ^ 2 / ν`. -/
+ lemma hasDerivAt_sq_div_const (ν z : 𝕜) :
+diff --git a/TauCeti/Analysis/Calculus/SegmentIncrement.lean b/TauCeti/Analysis/Calculus/SegmentIncrement.lean
+--- a/TauCeti/Analysis/Calculus/SegmentIncrement.lean
++++ b/TauCeti/Analysis/Calculus/SegmentIncrement.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.Calculus.TaylorIntegral
+ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+diff --git a/TauCeti/Analysis/Complex/Conformal/Area.lean b/TauCeti/Analysis/Complex/Conformal/Area.lean
+--- a/TauCeti/Analysis/Complex/Conformal/Area.lean
++++ b/TauCeti/Analysis/Complex/Conformal/Area.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.MeasureTheory.Function.Jacobian
+ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+diff --git a/TauCeti/Analysis/Complex/Conformal/LengthArea.lean b/TauCeti/Analysis/Complex/Conformal/LengthArea.lean
+--- a/TauCeti/Analysis/Complex/Conformal/LengthArea.lean
++++ b/TauCeti/Analysis/Complex/Conformal/LengthArea.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -321,7 +322,7 @@
+   calc edist (f (γ a)) (f (γ b))
+       = ‖f (γ b) - f (γ a)‖ₑ := by rw [edist_comm, eDist_eq_eNorm_sub]
+     _ ≤ ∫⁻ t in Icc a b, ‖deriv (fun t => f (γ t)) t‖ₑ :=
+-        eNorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hcd hab
++        enorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hcd hab
+     _ = ∫⁻ t in Ioo a b, ‖deriv (fun t => f (γ t)) t‖ₑ := by rw [restrict_Ioo_eq_restrict_Icc]
+     _ = ∫⁻ t in Ioo a b, ‖deriv γ t‖ₑ * ‖deriv f (γ t)‖ₑ :=
+         setLIntegral_congr_fun measurableSet_Ioo hderiv
+diff --git a/TauCeti/Analysis/Complex/Fuchsian/Compactification/Manifold.lean b/TauCeti/Analysis/Complex/Fuchsian/Compactification/Manifold.lean
+--- a/TauCeti/Analysis/Complex/Fuchsian/Compactification/Manifold.lean
++++ b/TauCeti/Analysis/Complex/Fuchsian/Compactification/Manifold.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -212,7 +213,7 @@
+       Periodic.cuspFunction D.width ((fun z : ℍ ↦ f (D.scaling⁻¹ • z)) ∘ ofComplex) := by
+     filter_upwards [isOpen_ne.mem_nhds hu0] with v hv
+     rw [OpenPartialHomeomorph.trans_apply, cuspChart_symm_of_ne_zero D hA hv,
+-      Function.Periodic.cuspFunction_eq_of_ne_zero _ _ hv]
++      Function.Periodic.cuspFunction_eq_of_nonzero _ _ hv]
+     rfl
+   -- The logarithmic lift of `u`, at which the scaled pullback is holomorphic.
+   set τ₀ : ℍ := ⟨Periodic.invQParam D.width u,
+diff --git a/TauCeti/Analysis/Complex/Fuchsian/Compactification/Meromorphic.lean b/TauCeti/Analysis/Complex/Fuchsian/Compactification/Meromorphic.lean
+--- a/TauCeti/Analysis/Complex/Fuchsian/Compactification/Meromorphic.lean
++++ b/TauCeti/Analysis/Complex/Fuchsian/Compactification/Meromorphic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -129,7 +130,7 @@
+   filter_upwards [self_mem_nhdsWithin] with q hq0
+   rw [Function.comp_apply, cuspChart_symm_of_ne_zero D hA hq0, hF,
+     cuspExtension_def, UpperHalfPlane.cuspFunction,
+-    Function.Periodic.cuspFunction_eq_of_ne_zero _ _ hq0, Function.comp_apply]
++    Function.Periodic.cuspFunction_eq_of_nonzero _ _ hq0, Function.comp_apply]
+ 
+ /-- **Meromorphy at a cusp.** A function on the compactified quotient is meromorphic at the cusp
+ orbit of a cusp datum `D` exactly when the cusp extension at `D` of its pullback `f` to the upper
+diff --git a/TauCeti/Analysis/Complex/Fuchsian/Cusp/Coordinate.lean b/TauCeti/Analysis/Complex/Fuchsian/Cusp/Coordinate.lean
+--- a/TauCeti/Analysis/Complex/Fuchsian/Cusp/Coordinate.lean
++++ b/TauCeti/Analysis/Complex/Fuchsian/Cusp/Coordinate.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -137,7 +138,7 @@
+   have h := congrFun hfg a
+   have hw : (D.width : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr D.width_pos.ne'
+   have hc : (2 * (Real.pi : ℂ) * Complex.I) ≠ 0 := Complex.two_pi_I_ne_zero
+-  exact mul_left_cancel₀ hc ((div_left_inj₀ hw).mp h)
++  exact mul_left_cancel₀ hc ((div_left_inj' hw).mp h)
+ 
+ /-- In the scaling coordinate, powers of the primitive cusp generator are integral-width
+ translations. -/
+diff --git a/TauCeti/Analysis/Complex/Fuchsian/Cusp/Growth.lean b/TauCeti/Analysis/Complex/Fuchsian/Cusp/Growth.lean
+--- a/TauCeti/Analysis/Complex/Fuchsian/Cusp/Growth.lean
++++ b/TauCeti/Analysis/Complex/Fuchsian/Cusp/Growth.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -183,7 +184,7 @@
+   have hpos : 0 < (Function.Periodic.invQParam D.width q).im :=
+     Function.Periodic.im_invQParam_pos_of_norm_lt_one D.width_pos hq_norm hq
+   simp only [twistedExtension_def, cuspExtension_def, UpperHalfPlane.cuspFunction,
+-    Function.Periodic.cuspFunction_eq_of_ne_zero _ _ hq]
++    Function.Periodic.cuspFunction_eq_of_nonzero _ _ hq]
+   simp only [comp_apply, ofComplex_apply_of_im_pos hpos, cuspTwist_apply, coordinate_inv_smul,
+     UpperHalfPlane.coe_mk, Function.Periodic.qParam_right_inv D.width_pos.ne' hq]
+   rw [← mul_assoc, ← zpow_add₀ hq]
+diff --git a/TauCeti/Analysis/Complex/Fuchsian/LevelOne/Cusp.lean b/TauCeti/Analysis/Complex/Fuchsian/LevelOne/Cusp.lean
+--- a/TauCeti/Analysis/Complex/Fuchsian/LevelOne/Cusp.lean
++++ b/TauCeti/Analysis/Complex/Fuchsian/LevelOne/Cusp.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -66,7 +67,7 @@
+       have hc : a 1 0 = 0 := by
+         rw [OnePoint.smul_infty_eq_self_iff, Matrix.SpecialLinearGroup.coe_GL_coe_matrix] at hfix
+         simp only [Matrix.SpecialLinearGroup.map_apply_coe,
+-          Matrix.map_apply, Int.coe_castRingHom] at hfix
++          RingHom.mapMatrix_apply, Matrix.map_apply, Int.coe_castRingHom] at hfix
+         exact_mod_cast hfix
+       obtain ⟨n, hn⟩ := _root_.ModularGroup.exists_eq_T_zpow_of_c_eq_zero hc
+       apply mem_zpowers_iff.mpr
+diff --git a/TauCeti/Analysis/Complex/RootsOfUnity/Descent.lean b/TauCeti/Analysis/Complex/RootsOfUnity/Descent.lean
+--- a/TauCeti/Analysis/Complex/RootsOfUnity/Descent.lean
++++ b/TauCeti/Analysis/Complex/RootsOfUnity/Descent.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -130,7 +131,17 @@
+   rw [hρw] at hρt
+   have heq : descendPow m f =ᶠ[𝓝 (u ^ m)] f ∘ ρ := (hρt.eventually hf).mono fun v hv ↦ by
+     rw [Function.comp_apply, ← descendPow_pow hv, hρpow]
+-  exact ((by rwa [hρw] : DifferentiableAt ℂ f (ρ (u ^ m))).comp _ hρ).congr_of_eventuallyEq heq
++  -- In 4.35 the chain rule assumes a norm on the target. Keep the general target
++  -- by composing the first-order remainders in the topological vector space.
++  obtain ⟨A, hA⟩ : DifferentiableAt ℂ f (ρ (u ^ m)) := by rwa [hρw]
++  obtain ⟨B, hB⟩ := hρ
++  refine DifferentiableAt.congr_of_eventuallyEq ?_ heq
++  refine ⟨A.comp B, HasFDerivAt.of_isLittleOTVS ?_⟩
++  have houter := (hA.isLittleOTVS.comp_tendsto hB.continuousAt.tendsto).trans_isBigOTVS
++    hB.isBigOTVS_sub
++  have hinner := A.isBigOTVS_comp.trans_isLittleOTVS hB.isLittleOTVS
++  refine (houter.add hinner).congr_left fun z ↦ ?_
++  simp [Function.comp_def]
+ 
+ variable [NormedAddCommGroup E] [NormedSpace ℂ E]
+ 
+diff --git a/TauCeti/Analysis/Complex/UnitDisc/Basic.lean b/TauCeti/Analysis/Complex/UnitDisc/Basic.lean
+--- a/TauCeti/Analysis/Complex/UnitDisc/Basic.lean
++++ b/TauCeti/Analysis/Complex/UnitDisc/Basic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -60,9 +61,10 @@
+ of the closed Euclidean ball of radius `ρ`, which the hypothesis `ρ < 1` places inside the open
+ disc. -/
+ lemma isCompact_setOf_norm_le {ρ : ℝ} (hρ : ρ < 1) : IsCompact {z : 𝔻 | ‖(z : ℂ)‖ ≤ ρ} := by
+-  convert isEmbedding_coe.isInducing.isCompact_preimage' (isCompact_closedBall (0 : ℂ) ρ) _
+-  · simp
+-  · exact fun w hw => ⟨mk w ((mem_closedBall_zero_iff.1 hw).trans_lt hρ), rfl⟩
++  have hsub : closedBall (0 : ℂ) ρ ⊆ Set.range ((↑) : 𝔻 → ℂ) :=
++    fun w hw => ⟨mk w ((mem_closedBall_zero_iff.1 hw).trans_lt hρ), rfl⟩
++  simpa only [Metric.closedBall, dist_zero_right, Set.preimage_ofPred_eq] using
++    isEmbedding_coe.isInducing.isCompact_preimage' (isCompact_closedBall (0 : ℂ) ρ) hsub
+ 
+ /-- The inclusion of the open unit disc into `ℂ` is an open embedding. -/
+ theorem isOpenEmbedding_coe : Topology.IsOpenEmbedding ((↑) : 𝔻 → ℂ) :=
+diff --git a/TauCeti/Analysis/Complex/UpperHalfPlane/CuspCoordinate.lean b/TauCeti/Analysis/Complex/UpperHalfPlane/CuspCoordinate.lean
+--- a/TauCeti/Analysis/Complex/UpperHalfPlane/CuspCoordinate.lean
++++ b/TauCeti/Analysis/Complex/UpperHalfPlane/CuspCoordinate.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -110,7 +111,7 @@
+       ring
+   obtain ⟨m, hm⟩ := Function.Periodic.qParam_left_inv_mod_period hw.ne' (z : ℂ)
+   have him : 0 < ((z : ℂ) + m * w).im := by simpa using z.im_pos
+-  rw [Function.Periodic.cuspFunction_eq_of_ne_zero _ _ (Function.Periodic.qParam_ne_zero _),
++  rw [Function.Periodic.cuspFunction_eq_of_nonzero _ _ (Function.Periodic.qParam_ne_zero _),
+     comp_apply, hm, ofComplex_apply_of_im_pos him, ← hzpow m]
+   congr 1
+   ext
+@@ -133,8 +134,8 @@
+     have him : A < (Function.Periodic.invQParam w q).im := by
+       rwa [← Function.Periodic.norm_qParam_lt_iff hw,
+         Function.Periodic.qParam_right_inv hw.ne' hq]
+-    rw [Function.Periodic.cuspFunction_eq_of_ne_zero _ _ hq,
+-      Function.Periodic.cuspFunction_eq_of_ne_zero _ _ hq, comp_apply, comp_apply,
++    rw [Function.Periodic.cuspFunction_eq_of_nonzero _ _ hq,
++      Function.Periodic.cuspFunction_eq_of_nonzero _ _ hq, comp_apply, comp_apply,
+       ofComplex_apply_of_im_pos (hA.trans_lt him)]
+     exact hfg _ him
+   intro q hq
+diff --git a/TauCeti/Analysis/Complex/UpperHalfPlane/MoebiusAction.lean b/TauCeti/Analysis/Complex/UpperHalfPlane/MoebiusAction.lean
+--- a/TauCeti/Analysis/Complex/UpperHalfPlane/MoebiusAction.lean
++++ b/TauCeti/Analysis/Complex/UpperHalfPlane/MoebiusAction.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -344,8 +345,7 @@
+       Matrix.SpecialLinearGroup.coe_neg, coe_S, coe_T_zpow]
+     norm_num [Matrix.mul_apply, Fin.sum_univ_two]
+   rw [hg, denom, mapGL_coe_matrix, map_apply_coe]
+-  simp only [Matrix.map_apply, h10, h11]
+-  simp [algebraMap_int_eq]
++  simp [algebraMap_int_eq, h10, h11]
+ 
+ open Matrix.SpecialLinearGroup in
+ /-- The denominators of `(S T S⁻¹) ^ (n * m)` at a point `z` are pairwise distinct as `m` varies,
+diff --git a/TauCeti/Analysis/Complex/UpperHalfPlane/Rotation.lean b/TauCeti/Analysis/Complex/UpperHalfPlane/Rotation.lean
+--- a/TauCeti/Analysis/Complex/UpperHalfPlane/Rotation.lean
++++ b/TauCeti/Analysis/Complex/UpperHalfPlane/Rotation.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -63,7 +64,7 @@
+     k • UpperHalfPlane.I = UpperHalfPlane.I ↔ k 1 1 = k 0 0 ∧ k 1 0 = -k 0 1 := by
+   rw [MulAction.compHom_smul_def, gl_smul_I_eq_I_iff_of_pos (by simp)]
+   simp only [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
+-    Matrix.map_apply, Algebra.algebraMap_self_apply]
++    RingHom.mapMatrix_apply, Matrix.map_apply, Algebra.algebraMap_self_apply]
+   constructor
+   · rintro ⟨h₀, h₁⟩
+     exact ⟨h₀.symm, by linear_combination h₁⟩
+diff --git a/TauCeti/Analysis/Complex/UpperHalfPlane/SmulDeriv.lean b/TauCeti/Analysis/Complex/UpperHalfPlane/SmulDeriv.lean
+--- a/TauCeti/Analysis/Complex/UpperHalfPlane/SmulDeriv.lean
++++ b/TauCeti/Analysis/Complex/UpperHalfPlane/SmulDeriv.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -241,7 +242,7 @@
+ /-- The derivative of the dilation `z ↦ exp s * z` is `exp s`. -/
+ theorem smulDeriv_dilation (s : ℝ) (z : ℍ) : smulDeriv (↑(dilation s)) z = Real.exp s := by
+   rw [smulDeriv_coe]
+-  simp only [denom, mapGL_coe_matrix, map_apply_coe, Matrix.map_apply,
++  simp only [denom, mapGL_coe_matrix, map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply,
+     Algebra.algebraMap_self_apply, coe_dilation, Matrix.of_apply, Matrix.cons_val',
+     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.ofReal_zero,
+     zero_mul, zero_add]
+diff --git a/TauCeti/Analysis/Complex/UpperHalfPlane/Stabilizer.lean b/TauCeti/Analysis/Complex/UpperHalfPlane/Stabilizer.lean
+--- a/TauCeti/Analysis/Complex/UpperHalfPlane/Stabilizer.lean
++++ b/TauCeti/Analysis/Complex/UpperHalfPlane/Stabilizer.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -99,7 +100,7 @@
+     rw [h1, hd, eq_div_iff hne] at h2
+     rw [← h2]
+     ring
+-  simp only [num, denom, mapGL_coe_matrix, map_apply_coe, Matrix.map_apply,
++  simp only [num, denom, mapGL_coe_matrix, map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply,
+     RingHom.id_apply, Algebra.algebraMap_self, Complex.ext_iff, Complex.add_re, Complex.add_im,
+     Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
+     add_zero] at hd hn
+diff --git a/TauCeti/Analysis/Complex/Wirtinger/Weyl.lean b/TauCeti/Analysis/Complex/Wirtinger/Weyl.lean
+--- a/TauCeti/Analysis/Complex/Wirtinger/Weyl.lean
++++ b/TauCeti/Analysis/Complex/Wirtinger/Weyl.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -179,7 +180,7 @@
+     [FiniteDimensional ℂ F] [μ.IsAddHaarMeasure] :
+     HasWeakConjWirtingerDerivOn μ Ω u 0 ↔
+       ∃ v : ℂ → F, DifferentiableOn ℂ v Ω ∧ u =ᵐ[μ.restrict Ω] v := by
+-  have := FiniteDimensional.completeSpace ℂ F
++  have := FiniteDimensional.complete ℂ F
+   refine ⟨HasWeakConjWirtingerDerivOn.exists_differentiableOn_ae_eq, ?_⟩
+   rintro ⟨v, hv, huv⟩
+   exact hv.hasWeakConjWirtingerDerivOn_zero.congr_ae huv.symm
+@@ -189,7 +190,7 @@
+ theorem hasWeakConjWirtingerDerivOn_zero_iff_of_continuousOn
+     [FiniteDimensional ℂ F] [μ.IsAddHaarMeasure] (hu : ContinuousOn u Ω) :
+     HasWeakConjWirtingerDerivOn μ Ω u 0 ↔ DifferentiableOn ℂ u Ω := by
+-  have := FiniteDimensional.completeSpace ℂ F
++  have := FiniteDimensional.complete ℂ F
+   exact ⟨fun h ↦ h.differentiableOn hu, DifferentiableOn.hasWeakConjWirtingerDerivOn_zero⟩
+ 
+ 
+diff --git a/TauCeti/Analysis/Convex/Separation.lean b/TauCeti/Analysis/Convex/Separation.lean
+--- a/TauCeti/Analysis/Convex/Separation.lean
++++ b/TauCeti/Analysis/Convex/Separation.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -95,7 +96,7 @@
+       Submodule.exists_mem_ne_zero_of_ne_bot (mt Submodule.orthogonal_eq_bot_iff.mp hdir_ne)
+     refine ⟨y, hy0, fun z hz => ?_⟩
+     have hcl_sub : closure C ⊆ (affineSpan ℝ C : Set E) :=
+-      (affineSpan ℝ C).isClosed_of_finiteDimensional.closure_subset_iff.mpr (subset_affineSpan ℝ C)
++      (affineSpan ℝ C).closed_of_finiteDimensional.closure_subset_iff.mpr (subset_affineSpan ℝ C)
+     have hsub_mem : z - x ∈ vectorSpan ℝ C := by
+       rw [← direction_affineSpan]
+       exact AffineSubspace.vsub_mem_direction (hcl_sub hz) (hcl_sub hx_cl)
+diff --git a/TauCeti/Analysis/Convex/Topology.lean b/TauCeti/Analysis/Convex/Topology.lean
+--- a/TauCeti/Analysis/Convex/Topology.lean
++++ b/TauCeti/Analysis/Convex/Topology.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -51,7 +52,7 @@
+   · refine subset_antisymm (fun x hx ↦ False.elim (hne ?_)) (interior_mono subset_closure)
+     rw [ht.interior_nonempty_iff_affineSpan_eq_top, ← top_le_iff,
+       ← ht.closure.interior_nonempty_iff_affineSpan_eq_top.1 ⟨x, hx⟩, affineSpan_le]
+-    exact closure_minimal (subset_affineSpan ℝ t) (affineSpan ℝ t).isClosed_of_finiteDimensional
++    exact closure_minimal (subset_affineSpan ℝ t) (affineSpan ℝ t).closed_of_finiteDimensional
+ 
+ /-- In a Hausdorff finite-dimensional real topological vector space, the interior of the closure of
+ a convex set equals its interior (Rockafellar, *Convex Analysis*, Theorem 6.3). Both hypotheses on
+diff --git a/TauCeti/Analysis/Convolution/Basic.lean b/TauCeti/Analysis/Convolution/Basic.lean
+--- a/TauCeti/Analysis/Convolution/Basic.lean
++++ b/TauCeti/Analysis/Convolution/Basic.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.Convolution
+ public import Mathlib.Topology.Semicontinuity.Defs
+@@ -160,7 +163,7 @@
+ 
+ omit [MeasurableAdd G] in
+ /-- If `p` and `q` are Hölder conjugate, the convolution `f ⋆[L, μ] g` of `f ∈ Lᵖ` with
+-`g ∈ L^q` has bounded range. See `MeasureTheory.eNorm_convolution_le` for the pointwise bound. -/
++`g ∈ L^q` has bounded range. See `MeasureTheory.enorm_convolution_le` for the pointwise bound. -/
+ theorem isBounded_range_convolution_of_memLp [NormedSpace ℝ F] [MeasurableAdd₂ G]
+     {p q : ENNReal} [p.HolderConjugate q] (hf : MemLp f p μ) (hg : MemLp g q μ) :
+     Bornology.IsBounded (Set.range (f ⋆[L, μ] g)) := by
+@@ -168,7 +171,7 @@
+   rintro _ ⟨x, rfl⟩
+   rw [← toReal_eNorm]
+   exact ENNReal.toReal_mono (ENNReal.mul_ne_top (ENNReal.mul_ne_top eNorm_ne_top
+-    hf.eLpNorm_ne_top) hg.eLpNorm_ne_top) (eNorm_convolution_le L hf.aestronglyMeasurable
++    hf.eLpNorm_ne_top) hg.eLpNorm_ne_top) (enorm_convolution_le L hf.aestronglyMeasurable
+       hg.aestronglyMeasurable x)
+ 
+ section Assoc
+diff --git a/TauCeti/Analysis/Fourier/AddCircle.lean b/TauCeti/Analysis/Fourier/AddCircle.lean
+--- a/TauCeti/Analysis/Fourier/AddCircle.lean
++++ b/TauCeti/Analysis/Fourier/AddCircle.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -10,6 +11,7 @@
+ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+ public import Mathlib.MeasureTheory.Function.Holder
++public import Mathlib.MeasureTheory.Measure.Haar.Unique
+ public import Mathlib.Topology.Algebra.PontryaginDual
+ public import TauCeti.MeasureTheory.Function.Lp.PiLp
+ 
+diff --git a/TauCeti/Analysis/Fourier/SineSeries.lean b/TauCeti/Analysis/Fourier/SineSeries.lean
+--- a/TauCeti/Analysis/Fourier/SineSeries.lean
++++ b/TauCeti/Analysis/Fourier/SineSeries.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.Fourier.AddCircle
+ public import Mathlib.MeasureTheory.Constructions.Pi
+@@ -270,7 +273,7 @@
+       simp only [Fin.succAbove_zero] at h
+       exact h
+     have he (t : ℝ) (y : Fin n → ℝ) : e.symm (t, y) = Fin.cons t y := by
+-      simp [e, MeasurableEquiv.piFinSuccAbove_symm_apply]
++      simp [e, MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.consEquiv]
+     set G : ℝ × (Fin n → ℝ) → ℝ := g ∘ e.symm
+     have hG : Integrable G ((μ 0).prod ν) :=
+       (hmp.symm e).integrable_comp_emb e.symm.measurableEmbedding |>.2 hg
+diff --git a/TauCeti/Analysis/InnerProductSpace/Dual.lean b/TauCeti/Analysis/InnerProductSpace/Dual.lean
+--- a/TauCeti/Analysis/InnerProductSpace/Dual.lean
++++ b/TauCeti/Analysis/InnerProductSpace/Dual.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -207,7 +208,7 @@
+ 
+ variable (𝕜 E) [FiniteDimensional 𝕜 E]
+ 
+-local instance : CompleteSpace E := FiniteDimensional.completeSpace 𝕜 E
++local instance : CompleteSpace E := FiniteDimensional.complete 𝕜 E
+ 
+ /-- The Hermitian metric on the algebraic dual transported through the conjugate-linear Riesz
+ isomorphism. Its value on `⟪x, ·⟫` and `⟪y, ·⟫` is `⟪y, x⟫`. -/
+@@ -279,7 +280,7 @@
+ variable {𝕜 E} {F : Type*} [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
+   [FiniteDimensional 𝕜 F]
+ 
+-local instance : CompleteSpace F := FiniteDimensional.completeSpace 𝕜 F
++local instance : CompleteSpace F := FiniteDimensional.complete 𝕜 F
+ 
+ /-- The transpose of an operator acts on Riesz functionals through its Hermitian adjoint. -/
+ @[simp]
+diff --git a/TauCeti/Analysis/InnerProductSpace/Laplacian/WeakMaximumPrinciple.lean b/TauCeti/Analysis/InnerProductSpace/Laplacian/WeakMaximumPrinciple.lean
+--- a/TauCeti/Analysis/InnerProductSpace/Laplacian/WeakMaximumPrinciple.lean
++++ b/TauCeti/Analysis/InnerProductSpace/Laplacian/WeakMaximumPrinciple.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -270,7 +271,7 @@
+     exact (htK hyt : f y < f x / 2).not_ge hy
+   have hle := le_of_laplacian_nonneg_le_frontier hK hf.continuous.continuousOn
+     (fun _ _ => hf.contDiffAt)
+-    (fun y hy => hpos y ((half_pos hx).trans_le (interior_subset hy : f x / 2 ≤ f y)))
++    (fun y hy => hpos y ((half_pos hx).trans_le (interior_subset hy : y ∈ K)))
+     (fun y hy => (frontier_le_subset_eq continuous_const hf.continuous hy).ge)
+     (half_le_self hx.le : f x / 2 ≤ f x)
+   linarith
+diff --git a/TauCeti/Analysis/MeanInequalities.lean b/TauCeti/Analysis/MeanInequalities.lean
+--- a/TauCeti/Analysis/MeanInequalities.lean
++++ b/TauCeti/Analysis/MeanInequalities.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -229,10 +230,10 @@
+       (∑' i, f i ^ p) ^ (1 / p) + (∑' i, g i ^ p) ^ (1 / p) := by
+   have hp0 : 0 < p := zero_lt_one.trans_le hp
+   -- Bound each finite partial sum by the finite Minkowski inequality.
+-  rw [one_div, rpow_inv_le_iff hp0, _root_.tsum_eq_iSup_sum]
++  rw [one_div, rpow_inv_le_iff hp0, ENNReal.tsum_eq_iSup_sum]
+   refine iSup_le fun s ↦ ?_
+   rw [← rpow_inv_le_iff hp0, ← one_div]
+-  grw [Lp_add_le s f g hp, _root_.sum_le_tsum s, _root_.sum_le_tsum (f := fun i ↦ g i ^ p) s]
++  grw [Lp_add_le s f g hp, ENNReal.sum_le_tsum s, ENNReal.sum_le_tsum (f := fun i ↦ g i ^ p) s]
+ 
+ /-- **Hölder's inequality** for unconditional sums in `ℝ≥0∞`: for conjugate exponents `p` and `q`,
+ `∑' i, f i * g i ≤ (∑' i, f i ^ p) ^ (1 / p) * (∑' i, g i ^ q) ^ (1 / q)`.
+@@ -241,13 +242,13 @@
+     (hpq : p.HolderConjugate q) :
+     ∑' i, f i * g i ≤ (∑' i, f i ^ p) ^ (1 / p) * (∑' i, g i ^ q) ^ (1 / q) := by
+   -- Bound each finite partial sum by the finite Hölder inequality.
+-  rw [_root_.tsum_eq_iSup_sum]
++  rw [ENNReal.tsum_eq_iSup_sum]
+   refine iSup_le fun s ↦ (inner_le_Lp_mul_Lq s f g hpq).trans ?_
+   gcongr
+   · exact one_div_nonneg.2 hpq.nonneg
+-  · exact _root_.sum_le_tsum s
++  · exact ENNReal.sum_le_tsum s
+   · exact one_div_nonneg.2 hpq.symm.nonneg
+-  · exact _root_.sum_le_tsum s
++  · exact ENNReal.sum_le_tsum s
+ 
+ /-- The `ℓᵖ` norms of an `ℝ≥0∞`-valued family decrease as the exponent grows: for `0 < p ≤ q`,
+ `(∑' i, f i ^ q) ^ (1 / q) ≤ (∑' i, f i ^ p) ^ (1 / p)`. No summability hypotheses are needed;
+@@ -259,7 +260,7 @@
+   -- Each term is at most the `ℓᵖ` norm `S`, so `f i ^ q ≤ f i ^ p * S ^ (q - p)`.
+   have hfS (i : ι) : f i ≤ S := by
+     rw [hS, one_div, le_rpow_inv_iff hp]
+-    exact _root_.le_tsum (f := fun i ↦ f i ^ p) i
++    exact ENNReal.le_tsum (f := fun i ↦ f i ^ p) i
+   have hSp : S ^ p = ∑' i, f i ^ p := by rw [hS, one_div, rpow_inv_rpow hp.ne']
+   rw [one_div, rpow_inv_le_iff (hp.trans_le hpq)]
+   calc ∑' i, f i ^ q = ∑' i, f i ^ p * f i ^ (q - p) := by
+@@ -294,7 +295,7 @@
+       _ ≤ 2 * L * ∑' j, a j ^ 2 := by
+           rw [← Finset.mul_sum]
+           gcongr
+-          exact _root_.sum_le_tsum _
++          exact ENNReal.sum_le_tsum _
+   have hb : ∑ x ∈ T, b x.2 ^ (2 : ℝ) ≤ 2 * L * ∑' k, b k ^ 2 := by
+     rw [Finset.sum_sigma, Finset.sum_comm' (t' := Finset.range (N + L))
+       (s' := fun k ↦ (Finset.range N).filter (· ∈ W k))]
+@@ -307,7 +308,7 @@
+         _ ≤ 2 * L * ∑' k, b k ^ 2 := by
+             rw [← Finset.mul_sum]
+             gcongr
+-            exact _root_.sum_le_tsum _
++            exact ENNReal.sum_le_tsum _
+     · intro j k
+       simp only [Finset.mem_filter, Finset.mem_range, W, Finset.mem_Ico]
+       omega
+diff --git a/TauCeti/Analysis/Meromorphic/PrincipalPart.lean b/TauCeti/Analysis/Meromorphic/PrincipalPart.lean
+--- a/TauCeti/Analysis/Meromorphic/PrincipalPart.lean
++++ b/TauCeti/Analysis/Meromorphic/PrincipalPart.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -254,7 +255,7 @@
+     obtain ⟨hP, g, hg, hgφ⟩ := (exists_principalPart (c • φ)).choose_spec
+     obtain ⟨hP₁, g₁, hg₁, hgφ₁⟩ := (exists_principalPart φ).choose_spec
+     refine eq_of_coe_sub_evalInvSub_eq (Q := c • (exists_principalPart φ).choose)
+-      hP (by rw [AddMonoidAlgebra.coeff_smul_apply, hP₁, smul_zero]) hg (hg₁.const_smul (c := c))
++      hP (by rw [Polynomial.coeff_smul, hP₁, smul_zero]) hg (hg₁.const_smul (c := c))
+       hgφ ?_
+     have heval : evalInvSub a (c • (exists_principalPart φ).choose) =
+         c • evalInvSub a (exists_principalPart φ).choose := by
+diff --git a/TauCeti/Analysis/Normed/Group/Real.lean b/TauCeti/Analysis/Normed/Group/Real.lean
+--- a/TauCeti/Analysis/Normed/Group/Real.lean
++++ b/TauCeti/Analysis/Normed/Group/Real.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.Normed.Group.Real
+ 
+diff --git a/TauCeti/Analysis/Normed/Module/FiniteDimension.lean b/TauCeti/Analysis/Normed/Module/FiniteDimension.lean
+--- a/TauCeti/Analysis/Normed/Module/FiniteDimension.lean
++++ b/TauCeti/Analysis/Normed/Module/FiniteDimension.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -257,7 +258,7 @@
+   rw [h', continuous_iff_continuousAt]
+   intro y
+   have := (B y).finiteDimensional_of_finite
+-  have := FiniteDimensional.completeSpace 𝕜 F
++  have := FiniteDimensional.complete 𝕜 F
+   exact ContinuousAt.comp (g := ContinuousLinearMap.inverse)
+     (contDiffAt_map_inverse (n := 0) (B y).equivFunL.symm).continuousAt
+     (continuous_equivFunL_symm_of_continuous h).continuousAt
+diff --git a/TauCeti/Analysis/Normed/Operator/Basic.lean b/TauCeti/Analysis/Normed/Operator/Basic.lean
+--- a/TauCeti/Analysis/Normed/Operator/Basic.lean
++++ b/TauCeti/Analysis/Normed/Operator/Basic.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.Normed.Module.RCLike.Basic
+ public import Mathlib.Analysis.Normed.Operator.Basic
+diff --git a/TauCeti/Analysis/Polynomial/SymmetricPower.lean b/TauCeti/Analysis/Polynomial/SymmetricPower.lean
+--- a/TauCeti/Analysis/Polynomial/SymmetricPower.lean
++++ b/TauCeti/Analysis/Polynomial/SymmetricPower.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.Normed.Group.Bounded
+ public import Mathlib.Analysis.Polynomial.CauchyBound
+diff --git a/TauCeti/Analysis/SpecialFunctions/ImproperIntegrals.lean b/TauCeti/Analysis/SpecialFunctions/ImproperIntegrals.lean
+--- a/TauCeti/Analysis/SpecialFunctions/ImproperIntegrals.lean
++++ b/TauCeti/Analysis/SpecialFunctions/ImproperIntegrals.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+ public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+diff --git a/TauCeti/Analysis/SpecialFunctions/Pow/Complex.lean b/TauCeti/Analysis/SpecialFunctions/Pow/Complex.lean
+--- a/TauCeti/Analysis/SpecialFunctions/Pow/Complex.lean
++++ b/TauCeti/Analysis/SpecialFunctions/Pow/Complex.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -297,7 +298,7 @@
+   have hq := analyticAt_prod_one_sub_mul_cpow a e
+   have hq' := hasDerivAt_prod_one_sub_mul_cpow a e
+   have hq'' := hasDerivAt_deriv_prod_one_sub_mul_cpow a e
+-  have hseries := hq.hasFPowerSeriesAt.dslope_fslope
++  have hseries := hq.hasFPowerSeriesAt.has_fpower_series_dslope_fslope
+   have hcoeff : deriv (dslope q 0) 0 =
+       ((∑ i, e i * a i) ^ 2 - ∑ i, e i * a i ^ 2) / 2 := by
+     have h := hseries.deriv
+diff --git a/TauCeti/Analysis/SpecialFunctions/Pow/Integral.lean b/TauCeti/Analysis/SpecialFunctions/Pow/Integral.lean
+--- a/TauCeti/Analysis/SpecialFunctions/Pow/Integral.lean
++++ b/TauCeti/Analysis/SpecialFunctions/Pow/Integral.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -589,7 +590,7 @@
+     refine congrArg _ (setLIntegral_congr_fun measurableSet_Ioi fun t ht => congrArg₂ _ ?_ rfl)
+     refine measure_congr ?_
+     filter_upwards [hfin] with y hy
+-    exact (ENNReal.ofReal_lt_iff_lt_toReal (le_of_lt ht) hy).symm
++    exact propext (ENNReal.ofReal_lt_iff_lt_toReal (le_of_lt ht) hy).symm
+   · -- `u = ∞` on a set of positive measure: both sides are `∞`.
+     have hL : ∫⁻ y, u y ^ p ∂ν = ∞ := by
+       have hlevel : {y | u y ^ p = ∞} = {y | u y = ∞} :=
+diff --git a/TauCeti/Analysis/SpecialFunctions/Pow/NNReal.lean b/TauCeti/Analysis/SpecialFunctions/Pow/NNReal.lean
+--- a/TauCeti/Analysis/SpecialFunctions/Pow/NNReal.lean
++++ b/TauCeti/Analysis/SpecialFunctions/Pow/NNReal.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+diff --git a/TauCeti/Analysis/SpecialFunctions/SmoothTransition.lean b/TauCeti/Analysis/SpecialFunctions/SmoothTransition.lean
+--- a/TauCeti/Analysis/SpecialFunctions/SmoothTransition.lean
++++ b/TauCeti/Analysis/SpecialFunctions/SmoothTransition.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+ public import Mathlib.Analysis.InnerProductSpace.Calculus
+diff --git a/TauCeti/Data/Set/Lattice.lean b/TauCeti/Data/Set/Lattice.lean
+--- a/TauCeti/Data/Set/Lattice.lean
++++ b/TauCeti/Data/Set/Lattice.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -90,7 +91,7 @@
+     Disjoint (⋃ i ∈ Finset.range k, C i) (C k ∪ ⋃ i, ⋃ (_ : k < i), C i) ∧
+     Disjoint (C k) (⋃ i, ⋃ (_ : k < i), C i) := by
+   refine ⟨?_, ?_, ?_⟩
+-  · simpa only [Finset.mem_range, not_lt, Set.biUnion_ge, Set.iSup_eq_iUnion]
++  · simpa only [Finset.mem_range, not_lt, Set.biUnion_ge, Set.iSup_eq_iUnion, Set.sup_eq_union]
+       using iSup_split C (fun i ↦ i < k)
+   · simp only [disjoint_union_right, disjoint_iUnion_left, disjoint_iUnion_right,
+       Finset.mem_range]
+diff --git a/TauCeti/Data/Sym/Basic.lean b/TauCeti/Data/Sym/Basic.lean
+--- a/TauCeti/Data/Sym/Basic.lean
++++ b/TauCeti/Data/Sym/Basic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -14,6 +15,7 @@
+ import Mathlib.Algebra.BigOperators.Fin
+ import Mathlib.Data.Finset.NatAntidiagonal
+ import Mathlib.Data.Fintype.EquivFin
++import Mathlib.Data.Fintype.Fin
+ import Mathlib.Data.List.FinRange
+ import Mathlib.Logic.Equiv.Fin.Basic
+ import TauCeti.Data.Finsupp.Multiset
+@@ -84,7 +86,7 @@
+ /-- The multiplicity of a value in `ofFn f` is the number of entries of `f` equal to it. -/
+ theorem count_coe_ofFn [DecidableEq α] (f : Fin n → α) (a : α) :
+     Multiset.count a (ofFn f : Multiset α) = (Finset.univ.filter fun i => f i = a).card := by
+-  simp
++  simpa using (Fin.card_filter_univ_eq_vector_get_eq_count a (List.Vector.ofFn f)).symm
+ 
+ /-- The points of `ofFn f` are exactly the values of `f`. -/
+ @[simp]
+diff --git a/TauCeti/Data/ZMod/Units.lean b/TauCeti/Data/ZMod/Units.lean
+--- a/TauCeti/Data/ZMod/Units.lean
++++ b/TauCeti/Data/ZMod/Units.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -92,17 +93,17 @@
+ variable {d : ℕ}
+ 
+ /-- **An integer is a unit mod `d` exactly when it is coprime to `d`.** The `Int.gcd` form is
+-what consumers of `Nat.Coprime` want; `ZMod.isUnit_intCast_iff_isCoprime` states the same
++what consumers of `Nat.Coprime` want; `ZMod.coe_int_isUnit_iff_isCoprime` states the same
+ equivalence with `IsCoprime` over `ℤ` on the right, in the opposite argument order. -/
+ theorem Int.isUnit_intCast_iff_gcd_eq_one {a : ℤ} :
+     IsUnit ((a : ℤ) : ZMod d) ↔ Int.gcd a d = 1 :=
+-  (ZMod.isUnit_intCast_iff_isCoprime _ _).trans
++  (ZMod.coe_int_isUnit_iff_isCoprime _ _).trans
+     (isCoprime_comm.trans Int.isCoprime_iff_gcd_eq_one)
+ 
+ /-- An odd integer is a unit modulo any power of two, including exponent zero. -/
+ theorem ZMod.isUnit_intCast_two_pow_of_odd (n : ℕ) {a : ℤ} (ha : Odd a) :
+     IsUnit (a : ZMod (2 ^ n)) := by
+-  apply (ZMod.isUnit_intCast_iff_isCoprime a (2 ^ n)).mpr
++  apply (ZMod.coe_int_isUnit_iff_isCoprime a (2 ^ n)).mpr
+   simpa only [Nat.cast_pow, Nat.cast_ofNat] using (ha.isCoprime_two.pow_right (n := n)).symm
+ 
+ /-- The absolute value of the integer `ZMod.cast` of a residue is its `ZMod.val`: for `d ≠ 0` the
+@@ -169,7 +170,7 @@
+         (a₀ : ZMod d) = a₁ ∧ (c₀ : ZMod d) = 0 ∧ IsCoprime a₀ c₀ := by
+     intro a₁ hac
+     have hunit : IsUnit (a₁ : ZMod d) := by rwa [isCoprime_zero_right] at hac
+-    rw [ZMod.isUnit_intCast_iff_isCoprime] at hunit
++    rw [ZMod.coe_int_isUnit_iff_isCoprime] at hunit
+     exact ⟨a₁, d, rfl, by simp, hunit.symm⟩
+   intro n
+   induction n with
+diff --git a/TauCeti/Geometry/Euclidean/Volume/Measure.lean b/TauCeti/Geometry/Euclidean/Volume/Measure.lean
+--- a/TauCeti/Geometry/Euclidean/Volume/Measure.lean
++++ b/TauCeti/Geometry/Euclidean/Volume/Measure.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -79,7 +80,7 @@
+ @[simp]
+ theorem euclideanHausdorffMeasure_eq_zero_iff {d : ℕ} {s : Set X} :
+     μHE[d] s = 0 ↔ μH[d] s = 0 := by
+-  rw [euclideanHausdorffMeasure_def, smul_apply, ENNReal.smul_def, smul_eq_mul, mul_eq_zero,
++  rw [euclideanHausdorffMeasure_def, Measure.smul_apply, ENNReal.smul_def, smul_eq_mul, mul_eq_zero,
+     ENNReal.coe_eq_zero,
+     or_iff_right (addHaarScalarFactor_volume_hausdorffMeasure_ne_zero d)]
+ 
+@@ -88,7 +89,7 @@
+ @[simp]
+ theorem euclideanHausdorffMeasure_lt_top_iff {d : ℕ} {s : Set X} :
+     μHE[d] s < ∞ ↔ μH[d] s < ∞ := by
+-  rw [euclideanHausdorffMeasure_def, smul_apply, ENNReal.smul_def, smul_eq_mul]
++  rw [euclideanHausdorffMeasure_def, Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
+   simp [lt_top_iff_ne_top, ENNReal.mul_eq_top, addHaarScalarFactor_volume_hausdorffMeasure_ne_zero]
+ 
+ end Comparison
+@@ -105,7 +106,7 @@
+   have hc : addHaarScalarFactor (volume : Measure (EuclideanSpace ℝ (Fin 1)))
+       μH[((1 : ℕ) : ℝ)] = 1 := by
+     have h := congr($hℝ (Icc (0 : ℝ) 1))
+-    rw [euclideanHausdorffMeasure_def, smul_apply, hreal, hausdorffMeasure_real] at h
++    rw [euclideanHausdorffMeasure_def, Measure.smul_apply, hreal, hausdorffMeasure_real] at h
+     simpa using h
+   rw [euclideanHausdorffMeasure_def, hc, one_smul, Nat.cast_one]
+ 
+@@ -123,7 +124,7 @@
+         ∫⁻ y, μH[(k : ℝ)] (g y) ∂μ := by
+   rw [← lintegral_const_mul' _ _ ENNReal.coe_ne_top]
+   refine lintegral_congr fun y ↦ ?_
+-  rw [euclideanHausdorffMeasure_def, smul_apply, ENNReal.smul_def, smul_eq_mul]
++  rw [euclideanHausdorffMeasure_def, Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
+ 
+ /-- A Lebesgue-null subset of a finite-dimensional real inner product space `E` is `μH[d]`-null in
+ every dimension `d ≥ finrank ℝ E`. -/
+@@ -190,15 +191,15 @@
+   · -- Isodiametric inequality: `volume s ≤ ω' ediam s ^ k`.
+     have hle : ω'⁻¹ • (volume : Measure (EuclideanSpace ℝ (Fin k))) ≤ μH[k] :=
+       le_hausdorffMeasure _ _ 1 one_pos fun t _ => by
+-        rw [_root_.smul_apply, smul_eq_mul, ENNReal.inv_mul_le_iff hω0 hωtop, ENNReal.rpow_natCast]
++        rw [Measure.smul_apply, smul_eq_mul, ENNReal.inv_mul_le_iff hω0 hωtop, ENNReal.rpow_natCast]
+         refine (Measure.addHaar_le_ediam_div_two_pow_mul_addHaar_ball volume t).trans_eq ?_
+         simp only [finrank_euclideanSpace_fin, ω', div_eq_mul_inv, mul_pow, ENNReal.inv_pow]
+         ring
+-    rw [_root_.smul_apply, smul_eq_mul, ← ENNReal.inv_mul_le_iff hω0 hωtop]
++    rw [Measure.smul_apply, smul_eq_mul, ← ENNReal.inv_mul_le_iff hω0 hωtop]
+     simpa using hle s
+-  · rw [_root_.smul_apply, smul_eq_mul]
++  · rw [Measure.smul_apply, smul_eq_mul]
+     exact mul_hausdorffMeasure_le_measure volume (Nat.cast_nonneg k) fun x _ =>
+-      (eventually_mem_nhdsWithin.mono fun r (hr : 0 < r) =>
++      ((eventually_mem_nhdsWithin : ∀ᶠ r : ℝ in 𝓝[>] 0, r ∈ Ioi 0).mono fun r (hr : 0 < r) =>
+         (volume_closedBall_eq_div_mul x hr.le).ge).frequently
+ 
+ end EuclideanSpace
+@@ -222,8 +223,8 @@
+     (ball (0 : EuclideanSpace ℝ (Fin k)) 1))
+   have hvol := congr($(EuclideanSpace.volume_eq_smul_hausdorffMeasure k)
+     (ball (0 : EuclideanSpace ℝ (Fin k)) 1))
+-  rw [euclideanHausdorffMeasure_def, _root_.smul_apply, ENNReal.smul_def, smul_eq_mul] at hdef
+-  rw [_root_.smul_apply, smul_eq_mul] at hvol
++  rw [euclideanHausdorffMeasure_def, Measure.smul_apply, ENNReal.smul_def, smul_eq_mul] at hdef
++  rw [Measure.smul_apply, smul_eq_mul] at hvol
+   have hB0 : μH[k] (ball (0 : EuclideanSpace ℝ (Fin k)) 1) ≠ 0 := fun h0 =>
+     (measure_ball_pos volume (0 : EuclideanSpace ℝ (Fin k)) one_pos).ne'
+       (by rw [hvol, h0, mul_zero])
+@@ -247,7 +248,7 @@
+     (h : ∀ x ∈ A, ∃ᶠ r in 𝓝[>] 0,
+       c * volume (closedBall (0 : EuclideanSpace ℝ (Fin k)) r) ≤ μ (closedBall x r)) :
+     c * μHE[k] A ≤ μ U := by
+-  rw [TauCeti.euclideanHausdorffMeasure_eq_smul_hausdorffMeasure, smul_apply, smul_eq_mul,
++  rw [TauCeti.euclideanHausdorffMeasure_eq_smul_hausdorffMeasure, Measure.smul_apply, smul_eq_mul,
+     ← mul_assoc]
+   refine mul_hausdorffMeasure_le_measure_of_isOpen μ (Nat.cast_nonneg k) hU hAU fun x hx =>
+     (h x hx).mp (eventually_mem_nhdsWithin.mono fun r (hr : 0 < r) hle => ?_)
+@@ -280,7 +281,7 @@
+   have key := measure_le_mul_hausdorffMeasure μ (d := k) (mul_ne_zero hc0 hω0)
+     (ENNReal.mul_ne_top hc hωtop) fun x hx => (h x hx).mp
+       (eventually_mem_nhdsWithin.mono fun r (hr : 0 < r) hle => ?_)
+-  · rw [TauCeti.euclideanHausdorffMeasure_eq_smul_hausdorffMeasure, smul_apply, smul_eq_mul]
++  · rw [TauCeti.euclideanHausdorffMeasure_eq_smul_hausdorffMeasure, Measure.smul_apply, smul_eq_mul]
+     rw [ENNReal.rpow_natCast] at key
+     exact key.trans_eq (by ring)
+   · rwa [EuclideanSpace.volume_closedBall_eq_div_mul 0 hr.le, ← mul_assoc] at hle
+@@ -304,13 +305,13 @@
+   have hωtop : ω' ≠ ∞ := EuclideanSpace.volume_ball_div_two_pow_ne_top k
+   rw [euclideanHausdorffMeasure_eq_smul_hausdorffMeasure] at hA hAfin ⊢
+   replace hAfin : μH[k] A ≠ ∞ := fun h => hAfin (by
+-    rw [_root_.smul_apply, smul_eq_mul, h]; exact ENNReal.mul_top hω0)
++    rw [Measure.smul_apply, smul_eq_mul, h]; exact ENNReal.mul_top hω0)
+   refine ae_smul_measure ?_ _
+   filter_upwards [ae_tendsto_hausdorffMeasure_inter_closedBall_div (Nat.cast_nonneg k)
+     (hA.mono_ac (absolutelyContinuous_smul hω0)) hAfin] with x hx hxA
+   refine (hx hxA).congr' (eventually_mem_nhdsWithin.mono fun r (hr : 0 < r) => ?_)
+   dsimp only
+-  rw [_root_.smul_apply, smul_eq_mul, EuclideanSpace.volume_closedBall_eq_div_mul 0 hr.le,
++  rw [Measure.smul_apply, smul_eq_mul, EuclideanSpace.volume_closedBall_eq_div_mul 0 hr.le,
+     ENNReal.mul_div_mul_left _ _ hω0 hωtop]
+ 
+ /-- **Zero density outside a locally finite set**, Euclidean normalization. In a proper
+diff --git a/TauCeti/Geometry/Manifold/Complex/Analytic.lean b/TauCeti/Geometry/Manifold/Complex/Analytic.lean
+--- a/TauCeti/Geometry/Manifold/Complex/Analytic.lean
++++ b/TauCeti/Geometry/Manifold/Complex/Analytic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -69,7 +70,7 @@
+ private theorem contDiffGroupoid_one_le : contDiffGroupoid 1 I ≤ contDiffGroupoid n I := by
+   have key {g : E → E} {u : Set H} (hu : IsOpen u) (hg : ContDiffOn ℂ 1 g (I.symm ⁻¹' u)) :
+       ContDiffOn ℂ n g (I.symm ⁻¹' u) :=
+-    have := FiniteDimensional.completeSpace ℂ E
++    have := FiniteDimensional.complete ℂ E
+     (hg.differentiableOn one_ne_zero).contDiffOn_of_finiteDimensional
+       (hu.preimage I.continuous_symm)
+   refine StructureGroupoid.le_iff.2 fun e he ↦ ?_
+diff --git a/TauCeti/Geometry/Manifold/MFDeriv/Chart/Basic.lean b/TauCeti/Geometry/Manifold/MFDeriv/Chart/Basic.lean
+--- a/TauCeti/Geometry/Manifold/MFDeriv/Chart/Basic.lean
++++ b/TauCeti/Geometry/Manifold/MFDeriv/Chart/Basic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -940,7 +941,7 @@
+     HasStrictFDerivAt (extChartAt I' (f y) ∘ f ∘ (extChartAt I y).symm)
+       (fderiv 𝕜 (extChartAt I' (f y) ∘ f ∘ (extChartAt I y).symm) (extChartAt I y y))
+       (extChartAt I y y) :=
+-  hf.contDiffAt_writtenInExtChartAt.hasStrictFDerivAt_fderiv one_ne_zero
++  hf.contDiffAt_writtenInExtChartAt.hasStrictFDerivAt one_ne_zero
+ 
+ end RCLikeCharts
+ 
+diff --git a/TauCeti/LinearAlgebra/BilinearForm/Isometry/Basic.lean b/TauCeti/LinearAlgebra/BilinearForm/Isometry/Basic.lean
+--- a/TauCeti/LinearAlgebra/BilinearForm/Isometry/Basic.lean
++++ b/TauCeti/LinearAlgebra/BilinearForm/Isometry/Basic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -119,9 +120,9 @@
+   have step (k : ℕ) (hk : (f - 1) ^ (k + 2) = 0) : (f - 1) ^ (k + 1) = 0 := by
+     refine LinearMap.ext fun v ↦ ?_
+     have hw : ((f - 1) ^ (k + 1)) v = f (((f - 1) ^ k) v) - ((f - 1) ^ k) v := by
+-      rw [pow_succ', mul_apply_eq_comp, LinearMap.sub_apply, one_apply_eq_self]
++      rw [pow_succ', Module.End.mul_apply, LinearMap.sub_apply, Module.End.one_apply]
+     have hfw := LinearMap.congr_fun hk v
+-    rw [pow_succ', mul_apply_eq_comp, hw, LinearMap.sub_apply, one_apply_eq_self,
++    rw [pow_succ', Module.End.mul_apply, hw, LinearMap.sub_apply, Module.End.one_apply,
+       LinearMap.zero_apply, sub_eq_zero] at hfw
+     rw [hw, key _ hfw, LinearMap.zero_apply]
+   have descend (n : ℕ) : (f - 1) ^ (n + 1) = 0 → (f - 1) ^ 1 = 0 := by
+diff --git a/TauCeti/LinearAlgebra/BilinearMap/Multilinear.lean b/TauCeti/LinearAlgebra/BilinearMap/Multilinear.lean
+--- a/TauCeti/LinearAlgebra/BilinearMap/Multilinear.lean
++++ b/TauCeti/LinearAlgebra/BilinearMap/Multilinear.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -84,7 +85,7 @@
+ namespace MultilinearMap
+ 
+ /-- The bilinear map `(x, y) ↦ m ![x, y]` of a multilinear map `m` in two variables. -/
+-def toBilinMap (m : MultilinearMap (RingHom.id R) (fun _ : Fin 2 => V)
++def toBilinMap (m : MultilinearMap R (fun _ : Fin 2 => V)
+     N) : LinearMap.BilinMap R V N :=
+   LinearMap.mk₂ R (fun x y => m ![x, y])
+     (fun x x' y => m.cons_add ![y] x x')
+@@ -93,25 +94,25 @@
+     (fun c x y => by simpa using m.snoc_smul ![x] c y)
+ 
+ @[simp]
+-theorem toBilinMap_apply (m : MultilinearMap (RingHom.id R) (fun _ : Fin 2 => V) N) (x y : V) :
++theorem toBilinMap_apply (m : MultilinearMap R (fun _ : Fin 2 => V) N) (x y : V) :
+     m.toBilinMap x y = m ![x, y] :=
+   (rfl)
+ 
+ /-- The form of a scalar-valued multilinear map that is unchanged by swapping its two arguments
+ is symmetric. -/
+-theorem isSymm_toBilinMap {m : MultilinearMap (RingHom.id R) (fun _ : Fin 2 => V) R}
++theorem isSymm_toBilinMap {m : MultilinearMap R (fun _ : Fin 2 => V) R}
+     (h : ∀ x y : V, m ![y, x] = m ![x, y]) : LinearMap.BilinForm.IsSymm m.toBilinMap :=
+   ⟨fun x y => (h x y).symm⟩
+ 
+ /-- The bilinear map of a multilinear map that vanishes on a repeated argument is alternating. -/
+-theorem isAlt_toBilinMap {m : MultilinearMap (RingHom.id R) (fun _ : Fin 2 => V) N}
++theorem isAlt_toBilinMap {m : MultilinearMap R (fun _ : Fin 2 => V) N}
+     (h : ∀ x : V, m ![x, x] = 0) : m.toBilinMap.IsAlt :=
+   fun x => (toBilinMap_apply m x x).trans (h x)
+ 
+ /-- **A multilinear map in two variables is determined by its bilinear map.**  Every argument of
+ `m` is a `![x, y]`, and the bilinear map records the value of `m` there. -/
+ theorem toBilinMap_injective :
+-    Function.Injective (toBilinMap : MultilinearMap (RingHom.id R) (fun _ : Fin 2 => V) N → _) := by
++    Function.Injective (toBilinMap : MultilinearMap R (fun _ : Fin 2 => V) N → _) := by
+   intro m n h
+   ext f
+   rw [← FinVec.etaExpand_eq f]
+diff --git a/TauCeti/LinearAlgebra/Dimension/FinrankOne.lean b/TauCeti/LinearAlgebra/Dimension/FinrankOne.lean
+--- a/TauCeti/LinearAlgebra/Dimension/FinrankOne.lean
++++ b/TauCeti/LinearAlgebra/Dimension/FinrankOne.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -42,7 +43,7 @@
+ theorem span_singleton_eq_top_iff_ne_zero_of_finrank_eq_one {K V : Type*} [DivisionRing K]
+     [AddCommGroup V] [Module K V] (hV : finrank K V = 1) (v : V) :
+     Submodule.span K {v} = ⊤ ↔ v ≠ 0 := by
+-  refine ⟨?_, fun hv ↦ (finrank_eq_one_iff_of_ne_zero v hv).mp hV⟩
++  refine ⟨?_, fun hv ↦ (finrank_eq_one_iff_of_nonzero v hv).mp hV⟩
+   rintro h rfl
+   have := Module.nontrivial_of_finrank_eq_succ hV
+   simp at h
+@@ -95,7 +96,7 @@
+     ∃ c : K, 0 < c ∧ ψ = c • φ := by
+   have hx : x ≠ 0 := fun h ↦ by simp [h] at hφ
+   refine ⟨ψ x / φ x, div_pos hψ hφ, LinearMap.ext fun y ↦ ?_⟩
+-  obtain ⟨t, rfl⟩ := (finrank_eq_one_iff_of_ne_zero' x hx).1 hM y
++  obtain ⟨t, rfl⟩ := (finrank_eq_one_iff_of_nonzero' x hx).1 hM y
+   simp only [map_smul, LinearMap.smul_apply, smul_eq_mul]
+   field_simp
+ 
+diff --git a/TauCeti/LinearAlgebra/Matrix/SpecialLinearGroup/Basic.lean b/TauCeti/LinearAlgebra/Matrix/SpecialLinearGroup/Basic.lean
+--- a/TauCeti/LinearAlgebra/Matrix/SpecialLinearGroup/Basic.lean
++++ b/TauCeti/LinearAlgebra/Matrix/SpecialLinearGroup/Basic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -137,8 +138,8 @@
+ theorem map_intCast_coe {R S : Type*} [CommRing R] [CommRing S] {n : Type*} [Fintype n]
+     [DecidableEq n] (f : R →+* S) (g : SpecialLinearGroup n ℤ) :
+     map f (g : SpecialLinearGroup n R) = (g : SpecialLinearGroup n S) := by
+-  rw [← MonoidHom.comp_apply, map_comp_map,
+-    RingHom.ext_int (f.comp (Int.castRingHom R)) (Int.castRingHom S)]
++  ext i j
++  exact map_intCast f (g i j)
+ 
+ /-- The inclusion into the general linear group commutes with entrywise ring maps. -/
+ theorem toGL_map {R S : Type*} [CommRing R] [CommRing S] {n : Type*}
+@@ -146,7 +147,8 @@
+     toGL (map f g) = GeneralLinearGroup.map f (toGL g) := by
+   apply GeneralLinearGroup.ext
+   intro i j
+-  simp only [coe_GL_coe_matrix, map_apply_coe, GeneralLinearGroup.map_apply, Matrix.map_apply]
++  simp only [coe_GL_coe_matrix, map_apply_coe, GeneralLinearGroup.map_apply,
++    RingHom.mapMatrix_apply, Matrix.map_apply]
+ 
+ /-- Base change of special linear groups along an injective ring hom is injective. -/
+ theorem map_injective {R S : Type*} [CommRing R] [CommRing S] {n : Type*} [Fintype n]
+@@ -614,7 +616,7 @@
+   set M := SpecialLinearGroup.map (Int.castRingHom (ZMod d)) σ with hMdef
+   have hentry : ∀ i j, M i j = ((σ i j : ℤ) : ZMod d) := fun i j => by
+     rw [hMdef]
+-    simp only [map_apply_coe, Matrix.map_apply, Int.coe_castRingHom]
++    simp only [map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply, Int.coe_castRingHom]
+   have hcol0 : M 0 0 = g 0 0 := by rw [hentry, hσ0, ha₀]
+   have hcol1 : M 1 0 = g 1 0 := by rw [hentry, hσ1, hc₀]
+   obtain ⟨τ, hτ⟩ := exists_map_eq_of_col_eq (M⁻¹ * g)
+@@ -629,16 +631,55 @@
+     Function.Surjective
+       ((map (Int.castRingHom (ZMod d))).prod (map (Int.castRingHom (ZMod d'))) :
+         SL(2, ℤ) →* SL(2, ZMod d) × SL(2, ZMod d')) := by
+-  -- `map_intCast_zmod_surjective` is the one-modulus statement, applied here at `d * d'`: by the
+-  -- Chinese remainder theorem `SL₂(ℤ/dd'ℤ) ≃* SL₂(ℤ/dℤ × ℤ/d'ℤ) ≃* SL₂(ℤ/dℤ) × SL₂(ℤ/d'ℤ)`, and
+-  -- the joint reduction is reduction modulo `d * d'` followed by this equivalence.
+-  set E := (mapEquiv (Fin 2) (ZMod.chineseRemainder hcop)).trans
+-    (prodEquiv (Fin 2) (ZMod d) (ZMod d'))
+-  have h : E.toMonoidHom.comp (map (Int.castRingHom (ZMod (d * d')))) =
+-      (map (Int.castRingHom (ZMod d))).prod (map (Int.castRingHom (ZMod d'))) := by
+-    ext γ i j <;> simp [E]
+-  rw [← h, MonoidHom.coe_comp, MulEquiv.coe_toMonoidHom]
+-  exact E.surjective.comp map_intCast_zmod_surjective
++  -- `map_intCast_zmod_surjective` is the one-modulus statement, applied here at `d * d'`: the
++  -- Chinese remainder theorem glues the pair of targets into one matrix over `ZMod (d * d')`,
++  -- whose determinant is `1` because it is `1` in each factor separately.
++  rintro ⟨A, B⟩
++  set e := ZMod.chineseRemainder hcop with hE
++  -- The two targets, glued entrywise into a single matrix over `ZMod (d * d')`.
++  set C : Matrix (Fin 2) (Fin 2) (ZMod (d * d')) :=
++    .of fun i j => e.symm (A i j, B i j) with hC
++  -- `e` carries `C.det` to the determinant of the glued matrix, and each coordinate ring hom
++  -- carries that to the determinant of the corresponding target, which is `1`.
++  have hfst : (RingHom.fst (ZMod d) (ZMod d')).mapMatrix (e.mapMatrix C) =
++      (A : Matrix (Fin 2) (Fin 2) (ZMod d)) := by ext i j; simp [hC]
++  have hsnd : (RingHom.snd (ZMod d) (ZMod d')).mapMatrix (e.mapMatrix C) =
++      (B : Matrix (Fin 2) (Fin 2) (ZMod d')) := by ext i j; simp [hC]
++  have hdet : C.det = 1 := by
++    refine e.injective ?_
++    rw [map_one, e.map_det]
++    -- each coordinate projection is a ring hom (`RingHom.coe_fst`/`coe_snd` name the identity
++    -- with `Prod.fst`/`Prod.snd`), so `RingHom.map_det` applies to it
++    have hp1 : ∀ x : ZMod d × ZMod d', x.1 = RingHom.fst (ZMod d) (ZMod d') x :=
++      fun x => congrFun RingHom.coe_fst.symm x
++    have hp2 : ∀ x : ZMod d × ZMod d', x.2 = RingHom.snd (ZMod d) (ZMod d') x :=
++      fun x => congrFun RingHom.coe_snd.symm x
++    have h1 : ((e.mapMatrix C).det).1 = 1 := by
++      rw [hp1, RingHom.map_det, hfst, A.det_coe]
++    have h2 : ((e.mapMatrix C).det).2 = 1 := by
++      rw [hp2, RingHom.map_det, hsnd, B.det_coe]
++    exact Prod.ext h1 h2
++  obtain ⟨γ, hγ⟩ := map_intCast_zmod_surjective (d := d * d') ⟨C, hdet⟩
++  -- Reading the glued matrix back off in each factor is applying a ring hom to an integer cast.
++  have hentry : ∀ i j, ((γ i j : ℤ) : ZMod (d * d')) = e.symm (A i j, B i j) := fun i j => by
++    have := congrArg (fun M : SL(2, ZMod (d * d')) => M i j) hγ
++    simpa only [map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply, hC, Matrix.of_apply,
++      Int.coe_castRingHom] using this
++  -- the two prescribed reductions, read off together: `e` is a ring hom, so `map_intCast`
++  -- carries the class of an integer modulo `d * d'` to the pair of its classes, and cancelling
++  -- `e` against `e.symm` in `hentry` then gives both components at once
++  have hpair : ∀ i j, ((((γ i j : ℤ) : ZMod d)), (((γ i j : ℤ) : ZMod d'))) = (A i j, B i j) :=
++    fun i j => by
++      rw [show ((((γ i j : ℤ) : ZMod d)), (((γ i j : ℤ) : ZMod d'))) =
++          e (((γ i j : ℤ) : ZMod (d * d'))) from by rw [hE, map_intCast]; rfl,
++        hentry i j, RingEquiv.apply_symm_apply]
++  refine ⟨γ, Prod.ext ?_ ?_⟩
++  · ext i j
++    simpa only [MonoidHom.prod_apply, map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply,
++      Int.coe_castRingHom] using congrArg Prod.fst (hpair i j)
++  · ext i j
++    simpa only [MonoidHom.prod_apply, map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply,
++      Int.coe_castRingHom] using congrArg Prod.snd (hpair i j)
+ 
+ /-- **Entrywise kernel test**: `γ ∈ SL(ι, ℤ)` lies in the principal congruence subgroup of level
+ `N`, the kernel of reduction modulo `N`, iff it is congruent to the identity modulo `N`
+diff --git a/TauCeti/LinearAlgebra/Multilinear/Basis.lean b/TauCeti/LinearAlgebra/Multilinear/Basis.lean
+--- a/TauCeti/LinearAlgebra/Multilinear/Basis.lean
++++ b/TauCeti/LinearAlgebra/Multilinear/Basis.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -29,11 +30,11 @@
+ 
+ /-- **Multilinear maps in coordinates.** For finite bases `b i` of the modules `M i`,
+ `f m = ∑ s, (∏ i, (b i).repr (m i) (s i)) • f (fun i ↦ b i (s i))`. -/
+-theorem apply_eq_sum_prod_repr_smul (f : MultilinearMap (RingHom.id R) M N)
++theorem apply_eq_sum_prod_repr_smul (f : MultilinearMap R M N)
+     (b : ∀ i, Module.Basis (κ i) R (M i)) (m : ∀ i, M i) :
+     f m = ∑ s : ∀ i, κ i, (∏ i, (b i).repr (m i) (s i)) • f fun i ↦ b i (s i) := by
+   conv_lhs => rw [← funext fun i ↦ (b i).sum_repr (m i)]
+   rw [f.map_sum]
+-  simp_rw [f.map_smul_univ, RingHom.id_apply]
++  simp_rw [f.map_smul_univ]
+ 
+ end MultilinearMap
+diff --git a/TauCeti/LinearAlgebra/Multilinear/Span.lean b/TauCeti/LinearAlgebra/Multilinear/Span.lean
+--- a/TauCeti/LinearAlgebra/Multilinear/Span.lean
++++ b/TauCeti/LinearAlgebra/Multilinear/Span.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -39,7 +40,7 @@
+ 
+ /-- The value of a multilinear map at arguments drawn from the spans of sets `s i` lies in the
+ span of its values at arguments drawn from the sets `s i`. -/
+-theorem map_mem_span_image_pi (f : MultilinearMap (RingHom.id R) M N) (s : ∀ i, Set (M i)) {m : ∀
++theorem map_mem_span_image_pi (f : MultilinearMap R M N) (s : ∀ i, Set (M i)) {m : ∀
+     i, M i}
+     (hm : ∀ i, m i ∈ Submodule.span R (s i)) :
+     f m ∈ Submodule.span R (f '' Set.univ.pi s) := by
+diff --git a/TauCeti/LinearAlgebra/QuadraticForm/CartanDieudonne/Basic.lean b/TauCeti/LinearAlgebra/QuadraticForm/CartanDieudonne/Basic.lean
+--- a/TauCeti/LinearAlgebra/QuadraticForm/CartanDieudonne/Basic.lean
++++ b/TauCeti/LinearAlgebra/QuadraticForm/CartanDieudonne/Basic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -319,7 +320,7 @@
+   have horthogonal_ker : B.orthogonal (LinearMap.ker f) = LinearMap.range f := by
+     rw [hker_range, B.orthogonal_orthogonal hB hBsymm.isRefl]
+   refine ⟨LinearMap.ext fun x ↦ by
+-      rw [pow_two, mul_apply_eq_comp, LinearMap.zero_apply]; exact hrange_le_ker ⟨x, rfl⟩,
++      rw [pow_two, Module.End.mul_apply, LinearMap.zero_apply]; exact hrange_le_ker ⟨x, rfl⟩,
+     le_antisymm (by simpa only [horthogonal_ker] using hker_le_orthogonal) hrange_le_ker⟩
+ 
+ private theorem exceptional_det_eq_one
+@@ -500,7 +501,7 @@
+     (g : QuadraticMap.orthogonalGroup Q) :
+     ∃ l : List (AnisotropicVector Q), l.length ≤ n ∧ reflectionWord Q l = g := by
+   induction n using Nat.strong_induction_on generalizing V with
+-  | ind n ih =>
++  | h n ih =>
+       have good := exists_reflectionWord_of_good Q
+         (exists_reflectionWord_of_apply_eq_self hn Q hQ ih)
+       rcases Nat.eq_zero_or_pos n with rfl | hpos
+diff --git a/TauCeti/LinearAlgebra/QuadraticForm/CartanDieudonne/SpecialOrthogonal.lean b/TauCeti/LinearAlgebra/QuadraticForm/CartanDieudonne/SpecialOrthogonal.lean
+--- a/TauCeti/LinearAlgebra/QuadraticForm/CartanDieudonne/SpecialOrthogonal.lean
++++ b/TauCeti/LinearAlgebra/QuadraticForm/CartanDieudonne/SpecialOrthogonal.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -67,7 +68,7 @@
+     (Q : QuadraticForm K V) (u v x : V) [Invertible (Q u)] [Invertible (Q v)] :
+     (reflectionPairSpecialOrthogonal Q u v : V ≃ₗ[K] V) x =
+       reflection Q u (reflection Q v x) := by
+-  simp only [reflectionPairSpecialOrthogonal, Subgroup.coe_mk, mul_apply_eq_comp,
++  simp only [reflectionPairSpecialOrthogonal, Subgroup.coe_mk, LinearEquiv.mul_apply,
+     coe_reflectionOrthogonal]
+ 
+ end QuadraticMap
+diff --git a/TauCeti/LinearAlgebra/QuadraticForm/OrthogonalGroup/Basic.lean b/TauCeti/LinearAlgebra/QuadraticForm/OrthogonalGroup/Basic.lean
+--- a/TauCeti/LinearAlgebra/QuadraticForm/OrthogonalGroup/Basic.lean
++++ b/TauCeti/LinearAlgebra/QuadraticForm/OrthogonalGroup/Basic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -1060,7 +1061,7 @@
+   let e := orthogonalGroupEquivIsometryEquiv Q g
+   have hv : e v = (g : M ≃ₗ[R] M) v := congrFun (coe_orthogonalGroupEquivIsometryEquiv Q g) v
+   simp only [Subgroup.coe_mul, Subgroup.coe_inv, coe_reflectionOrthogonal,
+-    mul_apply_eq_comp, LinearEquiv.coe_inv]
++    LinearEquiv.mul_apply, LinearEquiv.coe_inv]
+   -- Generalize over the `Invertible` instance so that `g v` can be rewritten to `e v` under it.
+   revert ‹Invertible (Q ((g : M ≃ₗ[R] M) v))›
+   rw [← hv]
+diff --git a/TauCeti/LinearAlgebra/QuadraticForm/Radical.lean b/TauCeti/LinearAlgebra/QuadraticForm/Radical.lean
+--- a/TauCeti/LinearAlgebra/QuadraticForm/Radical.lean
++++ b/TauCeti/LinearAlgebra/QuadraticForm/Radical.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -587,7 +588,7 @@
+ 
+ namespace QuadraticMap
+ 
+-variable {K : Type*} [Field K] [AddCommGroup V] [Module K V]
++variable {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V]
+ 
+ /-- A nondegenerate quadratic space of dimension at least two has an anisotropic vector
+ orthogonal to any given anisotropic vector. -/
+@@ -637,8 +638,9 @@
+     QuadraticMap.isTotallyIsotropic_iff.mpr fun w hw ↦ h w
+       (QuadraticMap.isOrtho_polarBilin.mp (hw y (Submodule.mem_span_singleton_self y))).symm
+   have hle : B.orthogonal (K ∙ y) ≤ K ∙ y := by
+-    refine le_trans (fun w hw z hz ↦ ?_)
++    refine le_trans ?_
+       (B.orthogonal_orthogonal hB Q.isSymm_polarBilin.isRefl (K ∙ y)).le
++    intro w hw z hz
+     exact hW.polar_eq_zero hz hw
+   have hy := finrank_span_le_card (R := K) ({y} : Set V)
+   have hmono := Submodule.finrank_mono hle
+diff --git a/TauCeti/LinearAlgebra/Reflection.lean b/TauCeti/LinearAlgebra/Reflection.lean
+--- a/TauCeti/LinearAlgebra/Reflection.lean
++++ b/TauCeti/LinearAlgebra/Reflection.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -120,7 +121,7 @@
+   induction l with
+   | nil => simp
+   | cons i l ih =>
+-    rw [List.map_cons, List.prod_cons, mul_apply_eq_comp, preReflection_apply, sub_right_comm]
++    rw [List.map_cons, List.prod_cons, Module.End.mul_apply, preReflection_apply, sub_right_comm]
+     refine sub_mem (Submodule.span_mono (Set.image_mono fun j hj ↦ ?_) ih)
+       (Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, by simp, rfl⟩))
+     exact List.mem_cons_of_mem i hj
+@@ -137,7 +138,7 @@
+   | nil => simp
+   | cons i l ih =>
+     rw [List.nodup_cons] at hl
+-    rw [List.map_cons, List.prod_cons, mul_apply_eq_comp, preReflection_apply, List.forall_mem_cons,
++    rw [List.map_cons, List.prod_cons, Module.End.mul_apply, preReflection_apply, List.forall_mem_cons,
+       ← ih hl.2]
+     set z := (l.map fun i ↦ preReflection (v i) (g i)).prod y
+     -- The vectors `g i z • v i` and `z - y` lie in the spans of disjoint sets of the `v j`.
+@@ -263,7 +264,7 @@
+ `4 ≠ 0`. -/
+ theorem orderOf_reflection_mul_reflection_eq_four (h : f y * g x = 2) (h4 : (4 : R) ≠ 0) :
+     orderOf (reflection hf * reflection hg) = 4 := by
+-  refine orderOf_eq_of_pow_and_pow_div_prime
++  refine orderOf_eq_of_pow_and_pow_div_prime (by decide : 0 < 4)
+     (reflection_mul_reflection_pow_four_eq_one hf hg h) fun p hp hpd ↦ ?_
+   obtain rfl : p = 2 :=
+     (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp (hp.dvd_of_dvd_pow (n := 2) hpd)
+@@ -278,7 +279,7 @@
+ theorem orderOf_reflection_mul_reflection_eq_six (h : f y * g x = 3) (h3 : (3 : R) ≠ 0)
+     (h4 : (4 : R) ≠ 0) :
+     orderOf (reflection hf * reflection hg) = 6 := by
+-  refine orderOf_eq_of_pow_and_pow_div_prime
++  refine orderOf_eq_of_pow_and_pow_div_prime (by decide : 0 < 6)
+     (reflection_mul_reflection_pow_six_eq_one hf hg h) fun p hp hpd ↦ ?_
+   have hp' : p = 2 ∨ p = 3 := by
+     have hpd' : p ∣ 2 * 3 := by simpa using hpd
+diff --git a/TauCeti/MeasureTheory/Constructions/BorelSpace/ContinuousMap.lean b/TauCeti/MeasureTheory/Constructions/BorelSpace/ContinuousMap.lean
+--- a/TauCeti/MeasureTheory/Constructions/BorelSpace/ContinuousMap.lean
++++ b/TauCeti/MeasureTheory/Constructions/BorelSpace/ContinuousMap.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -145,8 +146,12 @@
+ /-- A map into based continuous maps is a.e. measurable exactly when every evaluation is. -/
+ theorem aemeasurable_iff_eval {μ : Measure Ω} {f : Ω → BasedMap T E t₀ x₀} :
+     AEMeasurable f μ ↔ ∀ t, AEMeasurable (fun ω ↦ (f ω).1 t) μ := by
+-  rw [aemeasurable_comap_iff Subtype.val_injective, ContinuousMap.aemeasurable_iff_eval]
+-  rfl
++  constructor
++  · intro hf
++    exact ContinuousMap.aemeasurable_iff_eval.1 (measurable_subtype_coe.comp_aemeasurable hf)
++  · intro hf
++    have h : AEMeasurable (fun ω ↦ (f ω).1) μ := ContinuousMap.aemeasurable_iff_eval.2 hf
++    exact h.subtype_mk (s := {g : C(T, E) | g t₀ = x₀}) (hfs := fun ω ↦ (f ω).2)
+ 
+ end TauCeti.BasedMap
+ 
+diff --git a/TauCeti/MeasureTheory/Covering/HausdorffDensity.lean b/TauCeti/MeasureTheory/Covering/HausdorffDensity.lean
+--- a/TauCeti/MeasureTheory/Covering/HausdorffDensity.lean
++++ b/TauCeti/MeasureTheory/Covering/HausdorffDensity.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -102,7 +103,7 @@
+   refine ⟨hcount, ?_⟩
+   rw [ENNReal.le_div_iff_mul_le (Or.inl hc0) (Or.inr hUtop), ← ENNReal.tsum_mul_right]
+   calc ∑' p : u, ENNReal.ofReal (2 * p.1.2) ^ d * c ≤ ∑' p : u, μ (closedBall p.1.1 p.1.2) :=
+-        tsum_le_tsum fun p => by rw [mul_comm]; exact (hu _ p.2).2.2
++        ENNReal.tsum_le_tsum fun p => by rw [mul_comm]; exact (hu _ p.2).2.2
+     _ = μ (⋃ p ∈ u, closedBall p.1 p.2) :=
+         (measure_biUnion hcount hud fun _ _ => measurableSet_closedBall).symm
+     _ ≤ μ U := measure_mono (iUnion₂_subset fun p hp => (hu p hp).2.1)
+@@ -119,13 +120,13 @@
+     rw [mul_left_comm, ENNReal.ofReal_mul_rpow zero_le_three, ENNReal.ofReal_ofNat]
+   calc _ ≤ ∑' i, (ENNReal.ofReal (2 * ρ i) ^ d +
+         {i | i ∉ F}.indicator (fun i => 3 ^ d * ENNReal.ofReal (2 * ρ i) ^ d) i) :=
+-        tsum_le_tsum fun i => by
++        ENNReal.tsum_le_tsum fun i => by
+           by_cases hi : i ∈ F
+           · simp [hi]
+           · rw [ite_eq_right hi, h3, indicator_of_mem (by exact hi)]
+             exact le_add_self
+     _ = _ := by
+-        rw [tsum_add, ← tsum_subtype, ENNReal.tsum_mul_left]
++        rw [ENNReal.tsum_add, ← tsum_subtype, ENNReal.tsum_mul_left]
+         -- `↥{i | i ∉ F}` is notation for the subtype `{i // i ∉ F}`.
+         rfl
+ 
+@@ -166,7 +167,7 @@
+         rw [← Measure.mkMetric_toOuterMeasure, toOuterMeasure_apply]
+     _ ≤ ((2 ^ d * c) • μH[d]) B :=
+         Measure.mkMetric_mono_smul h2top h2 (Eventually.of_forall fun _ => le_rfl) _
+-    _ = 2 ^ d * c * μH[d] B := by rw [smul_apply, smul_eq_mul]
++    _ = 2 ^ d * c * μH[d] B := by rw [Measure.smul_apply, smul_eq_mul]
+ 
+ end TauCeti
+ 
+diff --git a/TauCeti/MeasureTheory/Function/AEEqOfIntegralContinuous.lean b/TauCeti/MeasureTheory/Function/AEEqOfIntegralContinuous.lean
+--- a/TauCeti/MeasureTheory/Function/AEEqOfIntegralContinuous.lean
++++ b/TauCeti/MeasureTheory/Function/AEEqOfIntegralContinuous.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+diff --git a/TauCeti/MeasureTheory/Function/L1Space/Integrable.lean b/TauCeti/MeasureTheory/Function/L1Space/Integrable.lean
+--- a/TauCeti/MeasureTheory/Function/L1Space/Integrable.lean
++++ b/TauCeti/MeasureTheory/Function/L1Space/Integrable.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+@@ -85,8 +88,8 @@
+     [SeminormedAddGroup F] {f : X → F} {μ : Measure X} (hf : Integrable f μ)
+     (h_one : ∀ᵐ x ∂μ, 1 ≤ ‖f x‖) : IsFiniteMeasure μ :=
+   (hasFiniteIntegral_const_iff_isFiniteMeasure (one_ne_zero (α := ℝ))).1 <|
+-    hf.hasFiniteIntegral.mono_eNorm <| h_one.mono fun _ hx ↦ by
+-      rwa [eNorm_le_iff_norm_le, norm_one]
++    hf.hasFiniteIntegral.mono_enorm <| h_one.mono fun _ hx ↦ by
++      rwa [enorm_le_iff_norm_le, norm_one]
+ 
+ /-- The pointwise supremum over a nonempty finset of integrable functions with values in a normed
+ lattice is integrable. -/
+@@ -186,7 +189,7 @@
+     (hν : MemLp id (ENNReal.ofReal p) ν) : Integrable (fun x : E ↦ ‖x‖ ^ p) ν := by
+   -- Apply the normed-target moment lemma to the real-valued norm.
+   simpa only [ENNReal.toReal_ofReal hp, id_eq, norm_norm] using
+-    (hν.of_le_eNorm hν.aestronglyMeasurable.norm (by simp)).integrable_norm_rpow'
++    (hν.of_le_enorm hν.aestronglyMeasurable.norm (by simp)).integrable_norm_rpow'
+ 
+ /-- For a positive real order, `Lᵖ` membership of the identity on the real line is
+ equivalent to integrability of the absolute power. -/
+diff --git a/TauCeti/MeasureTheory/Function/Lp/Translation.lean b/TauCeti/MeasureTheory/Function/Lp/Translation.lean
+--- a/TauCeti/MeasureTheory/Function/Lp/Translation.lean
++++ b/TauCeti/MeasureTheory/Function/Lp/Translation.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import TauCeti.Analysis.Calculus.SegmentIncrement
+ public import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreservingEquiv
+diff --git a/TauCeti/MeasureTheory/Function/LpSeminorm/AddMeasure.lean b/TauCeti/MeasureTheory/Function/LpSeminorm/AddMeasure.lean
+--- a/TauCeti/MeasureTheory/Function/LpSeminorm/AddMeasure.lean
++++ b/TauCeti/MeasureTheory/Function/LpSeminorm/AddMeasure.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+ import Mathlib.Analysis.MeanInequalitiesPow
+diff --git a/TauCeti/MeasureTheory/Function/LpSeminorm/CompareExp.lean b/TauCeti/MeasureTheory/Function/LpSeminorm/CompareExp.lean
+--- a/TauCeti/MeasureTheory/Function/LpSeminorm/CompareExp.lean
++++ b/TauCeti/MeasureTheory/Function/LpSeminorm/CompareExp.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+diff --git a/TauCeti/MeasureTheory/Function/LpSeminorm/ContinuousOn.lean b/TauCeti/MeasureTheory/Function/LpSeminorm/ContinuousOn.lean
+--- a/TauCeti/MeasureTheory/Function/LpSeminorm/ContinuousOn.lean
++++ b/TauCeti/MeasureTheory/Function/LpSeminorm/ContinuousOn.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+@@ -63,7 +66,7 @@
+   by_contra h
+   push Not at h
+   -- Near `x`, `‖f‖ₑ` exceeds the essential supremum on a neighbourhood, of positive measure.
+-  have hV := hf.eNorm.eventually_const_lt h
++  have hV := hf.enorm.eventually_const_lt h
+   have hae : ∀ᵐ y ∂μ, ‖f y‖ₑ ≤ eLpNorm f ∞ μ := by
+     rw [eLpNorm_exponent_top hm]
+     exact eNorm_ae_le_eLpNormEssSup f μ
+diff --git a/TauCeti/MeasureTheory/Function/LpSeminorm/Lintegral.lean b/TauCeti/MeasureTheory/Function/LpSeminorm/Lintegral.lean
+--- a/TauCeti/MeasureTheory/Function/LpSeminorm/Lintegral.lean
++++ b/TauCeti/MeasureTheory/Function/LpSeminorm/Lintegral.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
+ import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+@@ -134,13 +137,16 @@
+   · simp only [eLpNorm_exponent_zero (AEMeasurable.iSup hf).aestronglyMeasurable,
+       eLpNorm_exponent_zero (hf _).aestronglyMeasurable, iSup_const]
+   have hr : 0 < p.toReal := ENNReal.toReal_pos hp0 hp
++  have hpow {r : ℝ} (h : 0 < r) (g : ℕ → ℝ≥0∞) :
++      (⨆ n, g n) ^ r = ⨆ n, g n ^ r :=
++    (ENNReal.orderIsoRpow r h).map_iSup g
+   simp_rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp
+       (AEMeasurable.iSup hf).aestronglyMeasurable,
+     eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp (hf _).aestronglyMeasurable, eNorm_eq_self,
+-    ENNReal.iSup_rpow_of_pos hr]
++    hpow hr]
+   rw [lintegral_iSup' (fun n ↦ (hf n).pow_const _)
+     (hmono.mono fun x hx m n hmn ↦ ENNReal.rpow_le_rpow (hx hmn) hr.le),
+-    ENNReal.iSup_rpow_of_pos (by positivity)]
++    hpow (by positivity)]
+ 
+ end MeasureTheory
+ 
+diff --git a/TauCeti/MeasureTheory/Function/MetricDerivative/Basic.lean b/TauCeti/MeasureTheory/Function/MetricDerivative/Basic.lean
+--- a/TauCeti/MeasureTheory/Function/MetricDerivative/Basic.lean
++++ b/TauCeti/MeasureTheory/Function/MetricDerivative/Basic.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+diff --git a/TauCeti/MeasureTheory/Group/Integral.lean b/TauCeti/MeasureTheory/Group/Integral.lean
+--- a/TauCeti/MeasureTheory/Group/Integral.lean
++++ b/TauCeti/MeasureTheory/Group/Integral.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -137,7 +138,7 @@
+   simp_rw [hcongr]
+   have hqmp : QuasiMeasurePreserving (fun q : G × α ↦ q.1 * hg.mk g q.2) (μ.prod ν) μ :=
+     QuasiMeasurePreserving.prod_of_left
+-      (measurable_fst.mul (hg.measurable_mk.comp measurable_snd)).aemeasurable
++      (measurable_fst.mul (hg.measurable_mk.comp measurable_snd))
+       (Filter.Eventually.of_forall fun z ↦
+         (measurePreserving_mul_right μ (hg.mk g z)).quasiMeasurePreserving)
+   have hm : AEMeasurable (Function.uncurry fun x z ↦ f (x * hg.mk g z)) (μ.prod ν) :=
+diff --git a/TauCeti/MeasureTheory/Group/Measure.lean b/TauCeti/MeasureTheory/Group/Measure.lean
+--- a/TauCeti/MeasureTheory/Group/Measure.lean
++++ b/TauCeti/MeasureTheory/Group/Measure.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -335,7 +336,7 @@
+     (hUV : μ (U \ V) = 0) :
+     μ ((U * s) \ V) = 0 :=
+   hU.measure_mul_sdiff_eq_zero_of_quasiMeasurePreserving hV hVs
+-    (fun g _ ↦ ⟨(continuous_mul_const g⁻¹).measurable.aemeasurable, by
++    (fun g _ ↦ ⟨(continuous_mul_const g⁻¹).measurable, by
+       rw [Measure.map_right_mul_eq_modularCharacterFun_smul]
+       exact Measure.smul_absolutelyContinuous⟩) hUV
+ 
+diff --git a/TauCeti/MeasureTheory/Integral/Average.lean b/TauCeti/MeasureTheory/Integral/Average.lean
+--- a/TauCeti/MeasureTheory/Integral/Average.lean
++++ b/TauCeti/MeasureTheory/Integral/Average.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -637,7 +638,7 @@
+   · simp [setLAverage_eq, htop]
+   refine setLAverage_mono_ae s (ae_of_all _ fun x => ?_)
+   dsimp only
+-  rw [eNorm_sub_rev, laverage_congr (ae_of_all _ fun y => eNorm_sub_rev (f x) (f y))]
++  rw [enorm_sub_rev, laverage_congr (ae_of_all _ fun y => enorm_sub_rev (f x) (f y))]
+   exact enorm_setAverage_sub_le_setLAverage hf h0 htop (f x)
+ 
+ omit [CompleteSpace F] in
+@@ -848,7 +849,7 @@
+     (ha' : a ≠ ∞) (g : Y → ℝ≥0∞) (s : Set Y) :
+     ⨍⁻ x in e ⁻¹' s, g (e x) ∂μ = ⨍⁻ y in s, g y ∂ν := by
+   rw [setLAverage_eq, setLAverage_eq, setLIntegral_comp_preimage_of_map_eq_smul he,
+-    ← e.map_apply, he, _root_.smul_apply, smul_eq_mul, ENNReal.mul_div_mul_left _ _ ha ha']
++    ← e.map_apply, he, Measure.smul_apply, smul_eq_mul, ENNReal.mul_div_mul_left _ _ ha ha']
+ 
+ /-- If a measurable equivalence `e` pushes `μ` forward to `a • ν`, then the integral of `f ∘ e`
+ over `e ⁻¹' s` with respect to `μ` is `a.toReal` times the integral of `f` over `s` with respect
+@@ -863,7 +864,7 @@
+     (ha' : a ≠ ∞) (f : Y → F) (s : Set Y) :
+     ⨍ x in e ⁻¹' s, f (e x) ∂μ = ⨍ y in s, f y ∂ν := by
+   have hmeas : μ.real (e ⁻¹' s) = a.toReal * ν.real s := by
+-    rw [measureReal_def, ← e.map_apply, he, _root_.smul_apply, smul_eq_mul, ENNReal.toReal_mul,
++    rw [measureReal_def, ← e.map_apply, he, Measure.smul_apply, smul_eq_mul, ENNReal.toReal_mul,
+       measureReal_def]
+   rw [setAverage_eq, setAverage_eq, setIntegral_comp_preimage_of_map_eq_smul he, hmeas,
+     smul_smul, mul_inv_rev, inv_mul_cancel_right₀ (ENNReal.toReal_ne_zero.2 ⟨ha, ha'⟩)]
+diff --git a/TauCeti/MeasureTheory/Integral/Bochner/Basic.lean b/TauCeti/MeasureTheory/Integral/Bochner/Basic.lean
+--- a/TauCeti/MeasureTheory/Integral/Bochner/Basic.lean
++++ b/TauCeti/MeasureTheory/Integral/Bochner/Basic.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.MeasureTheory.Integral.Bochner.Set
+ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+diff --git a/TauCeti/MeasureTheory/Integral/Bochner/Set.lean b/TauCeti/MeasureTheory/Integral/Bochner/Set.lean
+--- a/TauCeti/MeasureTheory/Integral/Bochner/Set.lean
++++ b/TauCeti/MeasureTheory/Integral/Bochner/Set.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -242,7 +243,7 @@
+     (h0 : ∫ x, starRingEnd 𝕜 (h x) * h x ∂μ = 0) : h = 0 := by
+   by_contra hne
+   obtain ⟨x, hx⟩ := Function.ne_iff.1 hne
+-  have hpos := MeasureTheory.integral_pos_of_integrable_nonneg_ne_zero (μ := μ) (f :=
++  have hpos := MeasureTheory.integral_pos_of_integrable_nonneg_nonzero (μ := μ) (f :=
+     fun x => ‖h x‖ ^ 2)
+     (x := x) (by fun_prop) (hL.integrable_norm_pow two_ne_zero) (fun _ => by positivity)
+     (by simpa using hx)
+diff --git a/TauCeti/MeasureTheory/Integral/Circle/LIntegral.lean b/TauCeti/MeasureTheory/Integral/Circle/LIntegral.lean
+--- a/TauCeti/MeasureTheory/Integral/Circle/LIntegral.lean
++++ b/TauCeti/MeasureTheory/Integral/Circle/LIntegral.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+@@ -552,7 +555,7 @@
+       integral_of_not_completeSpace hG, norm_zero]
+     exact mul_nonneg (norm_nonneg B) (intervalIntegral.integral_nonneg
+       (by linarith [Real.pi_pos]) fun _ _ => by positivity)
+-  have : CompleteSpace V := FiniteDimensional.completeSpace ℝ V
++  have : CompleteSpace V := FiniteDimensional.complete ℝ V
+   have hc : ContDiff ℝ 1 (fun θ ↦ u (circleMap z₀ r θ)) :=
+     contDiff_iff_contDiffAt.mpr fun θ ↦
+       (hu θ).comp θ (contDiff_circleMap z₀ r).contDiffAt
+diff --git a/TauCeti/MeasureTheory/Integral/Lebesgue/Subsequence.lean b/TauCeti/MeasureTheory/Integral/Lebesgue/Subsequence.lean
+--- a/TauCeti/MeasureTheory/Integral/Lebesgue/Subsequence.lean
++++ b/TauCeti/MeasureTheory/Integral/Lebesgue/Subsequence.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
+ public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+@@ -65,7 +68,7 @@
+     h.eventually (gt_mem_nhds (ENNReal.pow_pos (a := 2⁻¹) (by simp) j))
+   refine ⟨φ, hφ, ?_⟩
+   rw [lintegral_tsum fun j ↦ hF (φ j)]
+-  exact ((_root_.tsum_le_tsum fun j ↦ (hlt j).le).trans_lt (by simp)).ne
++  exact ((ENNReal.tsum_le_tsum fun j ↦ (hlt j).le).trans_lt (by simp)).ne
+ 
+ /-- **A subsequence converging almost everywhere.** If `F n : α → ℝ≥0∞` are almost everywhere
+ measurable and `∫⁻ F n ∂μ → 0`, then along a subsequence `F (φ j) a → 0` for almost every `a`. -/
+@@ -106,7 +109,7 @@
+       have h : ‖x‖₊ ^ p ≤ 2 ^ (p - 1) * (‖a‖₊ ^ p + ‖x - a‖₊ ^ p) :=
+         (pow_le_pow_left₀ zero_le (by simpa using nnNorm_add_le a (x - a)) p).trans
+           (add_pow_le zero_le zero_le p)
+-      simpa only [eNorm, ENNReal.coe_pow, ENNReal.coe_mul, ENNReal.coe_add, ENNReal.coe_ofNat]
++      simpa only [enorm, ENNReal.coe_pow, ENNReal.coe_mul, ENNReal.coe_add, ENNReal.coe_ofNat]
+         using ENNReal.coe_le_coe.2 h
+     refine ⟨fun y ↦ 2 ^ (p - 1) * (Ω.indicator (fun y ↦ ‖H y‖ₑ ^ p) y + ∑' j, D (φ j) y), ?_,
+       fun j y hy ↦ (hle (F (φ j) y) (H y)).trans (mul_le_mul_right (add_le_add ?_ ?_) _)⟩
+@@ -115,7 +118,7 @@
+       exact ENNReal.mul_ne_top hC (ENNReal.add_ne_top.2 ⟨hH, hS⟩)
+     · rw [indicator_of_mem (hUΩ _ hy)]
+     · exact le_trans (le_of_eq (by simp only [D, indicator_of_mem hy]))
+-        (_root_.le_tsum (fun j ↦ D (φ j) y) j)
++        (ENNReal.le_tsum (f := fun j ↦ D (φ j) y) j)
+   -- The errors tend to `0` where the sum is finite, and `y` lies in `U (φ j)` eventually.
+   · filter_upwards [ae_lt_top' (AEMeasurable.tsum fun j ↦ hD (φ j)) hS] with y hy hyΩ
+     have h1 : Tendsto (fun j ↦ ‖F (φ j) y - H y‖ₑ ^ p) atTop (𝓝 0) :=
+diff --git a/TauCeti/MeasureTheory/Integral/NormRpow.lean b/TauCeti/MeasureTheory/Integral/NormRpow.lean
+--- a/TauCeti/MeasureTheory/Integral/NormRpow.lean
++++ b/TauCeti/MeasureTheory/Integral/NormRpow.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+ public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+diff --git a/TauCeti/MeasureTheory/Integral/PolarCoord.lean b/TauCeti/MeasureTheory/Integral/PolarCoord.lean
+--- a/TauCeti/MeasureTheory/Integral/PolarCoord.lean
++++ b/TauCeti/MeasureTheory/Integral/PolarCoord.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -182,7 +183,7 @@
+     filter_upwards [Ioi_ae_eq_Ici (μ := (volume : Measure ℝ)) (a := 0)] with r hr
+     simp only [mem_inter_iff]
+     rw [hr]
+-    exact ⟨And.right, fun h ↦ ⟨ha.trans h.1, h⟩⟩
++    exact propext ⟨And.right, fun h ↦ ⟨ha.trans h.1, h⟩⟩
+   rw [he, Icc_prod_eq, Measure.volume_eq_prod]
+   exact setIntegral_congr_set
+     (Measure.set_prod_ae_eq hrad Ioo_ae_eq_Icc).symm
+diff --git a/TauCeti/MeasureTheory/Measure/Haar/Unique.lean b/TauCeti/MeasureTheory/Measure/Haar/Unique.lean
+--- a/TauCeti/MeasureTheory/Measure/Haar/Unique.lean
++++ b/TauCeti/MeasureTheory/Measure/Haar/Unique.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -57,7 +58,7 @@
+     [MeasurableSpace H] [BorelSpace H]
+     (e : G ≃ₜ* H) (μ : Measure G) (ν : Measure H)
+     [IsHaarMeasure μ] [IsHaarMeasure ν] : QuasiMeasurePreserving e μ ν :=
+-  ⟨e.continuous.measurable.aemeasurable, absolutelyContinuous_isHaarMeasure (μ.map e) ν⟩
++  ⟨e.continuous.measurable, absolutelyContinuous_isHaarMeasure (μ.map e) ν⟩
+ 
+ namespace MeasureTheory.Measure
+ 
+diff --git a/TauCeti/MeasureTheory/Measure/Hausdorff.lean b/TauCeti/MeasureTheory/Measure/Hausdorff.lean
+--- a/TauCeti/MeasureTheory/Measure/Hausdorff.lean
++++ b/TauCeti/MeasureTheory/Measure/Hausdorff.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -136,13 +137,13 @@
+           <| iInf_le_of_le (hst.trans (iUnion_mono fun n ↦ self_subset_thickening
+             (NNReal.coe_pos.2 (hη0 n)) _)) <| iInf_le_of_le (fun n ↦ (hdiam n).trans (hηr n)) le_rfl
+     _ ≤ ∑' n, ((⨆ _ : (t n).Nonempty, ediam (t n) ^ d) + ε' n) := by
+-        refine _root_.tsum_le_tsum fun n ↦ iSup_le fun hne ↦ ?_
++        refine ENNReal.tsum_le_tsum fun n ↦ iSup_le fun hne ↦ ?_
+         have hne' : (t n).Nonempty :=
+           (thickening_nonempty_iff_of_pos (NNReal.coe_pos.2 (hη0 n))).1 hne
+         rw [iSup_pos hne']
+         exact hηd n _ ⟨ediam_mono (self_subset_thickening (NNReal.coe_pos.2 (hη0 n)) _),
+           hdiam n⟩
+-    _ = (∑' n, ⨆ _ : (t n).Nonempty, ediam (t n) ^ d) + ∑' n, (ε' n : ℝ≥0∞) := _root_.tsum_add
++    _ = (∑' n, ⨆ _ : (t n).Nonempty, ediam (t n) ^ d) + ∑' n, (ε' n : ℝ≥0∞) := ENNReal.tsum_add
+     _ ≤ (∑' n, ⨆ _ : (t n).Nonempty, ediam (t n) ^ d) + ε := by gcongr
+ 
+ /-- The open-cover content of the fibers of a map continuous on a compact set is upper
+@@ -255,7 +256,7 @@
+     obtain ⟨i, _⟩ := mem_iUnion.1 (hA n ha)
+     exact (ENNReal.rpow_le_rpow_of_nonpos
+       (ENNReal.ofReal_le_ofReal (by linarith [hrδ n i])) hd.le).trans
+-      ((le_tsum _ i).trans (hsum n))
++      ((ENNReal.le_tsum (f := fun i ↦ ENNReal.ofReal (2 * r n i) ^ d) i).trans (hsum n))
+   -- Instance argument of `hausdorffMeasure_le_liminf_tsum`.
+   have : ∀ n, Countable (ι n) := hι
+   calc μH[d] A ≤ liminf (fun n => ∑' i, ediam (closedBall (x n i) (r n i)) ^ d) atTop :=
+@@ -264,7 +265,7 @@
+             (ENNReal.ofReal_le_ofReal (by linarith [hrδ n i])))
+           (Eventually.of_forall hA)
+     _ ≤ liminf (fun n : ℕ => M + (n : ℝ≥0∞)⁻¹) atTop :=
+-        liminf_le_liminf (Eventually.of_forall fun n => (_root_.tsum_le_tsum fun i =>
++        liminf_le_liminf (Eventually.of_forall fun n => (ENNReal.tsum_le_tsum fun i =>
+           ENNReal.rpow_le_rpow (ediam_closedBall_le _ _) hd).trans (hsum n))
+     _ = M := hlim.liminf_eq
+ 
+diff --git a/TauCeti/MeasureTheory/Measure/InterBall.lean b/TauCeti/MeasureTheory/Measure/InterBall.lean
+--- a/TauCeti/MeasureTheory/Measure/InterBall.lean
++++ b/TauCeti/MeasureTheory/Measure/InterBall.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -203,7 +204,7 @@
+       refine tendsto_const_nhds.congr' ?_
+       have : dist z x < R := hz
+       filter_upwards [Ioo_mem_nhdsLT this] with r hr
+-      rw [indicator_of_mem (show dist z x < r from hr.1)]
++      rw [indicator_of_mem (show z ∈ ball x r from hr.1)]
+     · rw [indicator_of_notMem hz]
+       refine tendsto_const_nhds.congr' ?_
+       filter_upwards [self_mem_nhdsWithin] with r hr
+diff --git a/TauCeti/MeasureTheory/Measure/Lebesgue/BrunnMinkowski/Basic.lean b/TauCeti/MeasureTheory/Measure/Lebesgue/BrunnMinkowski/Basic.lean
+--- a/TauCeti/MeasureTheory/Measure/Lebesgue/BrunnMinkowski/Basic.lean
++++ b/TauCeti/MeasureTheory/Measure/Lebesgue/BrunnMinkowski/Basic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -52,6 +53,10 @@
+ open scoped ENNReal Pointwise
+ 
+ namespace TauCeti
++
++private theorem iSup_rpow_positive {ι : Sort*} {θ : ℝ} (hθ : 0 < θ)
++    (f : ι → ℝ≥0∞) : (⨆ i, f i) ^ θ = ⨆ i, f i ^ θ :=
++  (ENNReal.orderIsoRpow θ hθ).map_iSup f
+ 
+ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+@@ -66,7 +71,8 @@
+   obtain ⟨L, hLB, hL, hLv⟩ := hB.exists_measurable_subset_ae_eq
+   let S := toMeasurable volume ((1 - θ) • A + θ • B)
+   have hS : MeasurableSet S := measurableSet_toMeasurable _ _
+-  have hPL := hasPrekopaLeindler_volume E hθ₀.le hθ₁.le
++  have hPL : (volume : Measure E).HasPrekopaLeindler θ :=
++    hasPrekopaLeindler_volume E hθ₀.le hθ₁.le
+   rw [Measure.hasPrekopaLeindler_def] at hPL
+   have key := hPL (f := K.indicator (fun _ ↦ (1 : ℝ≥0∞)))
+     (g := L.indicator (fun _ ↦ (1 : ℝ≥0∞))) (h := S.indicator (fun _ ↦ (1 : ℝ≥0∞)))
+@@ -112,7 +118,7 @@
+   -- Inner regularity of a measurable representative of `B` reduces to the compact case.
+   obtain ⟨L, hLB, hLm, hL⟩ := hB.exists_measurable_subset_ae_eq
+   rw [← measure_congr hL, hLm.measure_eq_iSup_isCompact]
+-  simp_rw [iSup_and', ENNReal.iSup_rpow_of_pos hθ₀, ENNReal.mul_iSup]
++  simp_rw [iSup_and', iSup_rpow_positive hθ₀, ENNReal.mul_iSup]
+   exact iSup₂_le fun K ⟨hKL, hKc⟩ ↦ (hcpt hKc).trans (measure_mono
+     (add_subset_add_left (smul_set_mono (hKL.trans hLB))))
+ 
+diff --git a/TauCeti/MeasureTheory/Measure/Lebesgue/OrthogonalSlices.lean b/TauCeti/MeasureTheory/Measure/Lebesgue/OrthogonalSlices.lean
+--- a/TauCeti/MeasureTheory/Measure/Lebesgue/OrthogonalSlices.lean
++++ b/TauCeti/MeasureTheory/Measure/Lebesgue/OrthogonalSlices.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -95,7 +96,8 @@
+ theorem lintegral_eq_lintegral_lintegral_line (e : E) (he : ‖e‖ = 1)
+     {g : E → ℝ≥0∞} (hg : AEMeasurable g volume) :
+     ∫⁻ x, g x = ∫⁻ y : (ℝ ∙ e)ᗮ, ∫⁻ t : ℝ, g ((y : E) + t • e) := by
+-  rw [← (measurePreserving_orthogonalLineEquiv e he).lintegral_comp' hg,
++  have hm := measurePreserving_orthogonalLineEquiv e he
++  rw [← hm.map_eq, lintegral_map' (hm.map_eq ▸ hg) hm.measurable.aemeasurable,
+     lintegral_prod (fun p ↦ g (orthogonalLineEquiv e he p))
+       (aemeasurable_comp_orthogonalLineEquiv e he hg)]
+   simp only [orthogonalLineEquiv_apply]
+diff --git a/TauCeti/MeasureTheory/Measure/OpenPos.lean b/TauCeti/MeasureTheory/Measure/OpenPos.lean
+--- a/TauCeti/MeasureTheory/Measure/OpenPos.lean
++++ b/TauCeti/MeasureTheory/Measure/OpenPos.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -69,8 +70,8 @@
+ theorem closure_eq_of_ae_eq (hs : IsOpen s) (ht : IsOpen t) (hst : s =ᵐ[μ] t) :
+     closure s = closure t :=
+   Subset.antisymm
+-    (closure_minimal (hs.subset_closure_of_ae_le (hst.mono fun _ h ↦ h.1)) isClosed_closure)
+-    (closure_minimal (ht.subset_closure_of_ae_le (hst.mono fun _ h ↦ h.2)) isClosed_closure)
++    (closure_minimal (hs.subset_closure_of_ae_le hst.le) isClosed_closure)
++    (closure_minimal (ht.subset_closure_of_ae_le hst.symm.le) isClosed_closure)
+ 
+ /-- A continuous function on the closure of an open set `U` is determined by its values at almost
+ every point of `U`, for a measure which charges every nonempty open set. -/
+diff --git a/TauCeti/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean b/TauCeti/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean
+--- a/TauCeti/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean
++++ b/TauCeti/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -37,8 +38,9 @@
+ /-- A sum of two measures has null singletons if and only if both summands do. -/
+ theorem nullSingletonClass_add_iff {μ ν : Measure α} :
+     NullSingletonClass (μ + ν) ↔ NullSingletonClass μ ∧ NullSingletonClass ν :=
+-  ⟨fun h ↦ ⟨⟨fun x ↦ (add_eq_zero.mp (by simpa using h.measure_singleton x)).1⟩,
+-    ⟨fun x ↦ (add_eq_zero.mp (by simpa using h.measure_singleton x)).2⟩⟩,
++  ⟨fun h ↦ by
++    have hzero (x : α) : μ {x} + ν {x} = 0 := h.measure_singleton x
++    exact ⟨⟨fun x ↦ (add_eq_zero.mp (hzero x)).1⟩, ⟨fun x ↦ (add_eq_zero.mp (hzero x)).2⟩⟩,
+     fun ⟨_, _⟩ ↦ inferInstance⟩
+ 
+ /-- Scaling a measure with null singletons by any scalar acting through `ℝ≥0∞` preserves null
+@@ -46,7 +48,7 @@
+ instance instNullSingletonClassSMul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
+     {μ : Measure α} [NullSingletonClass μ] {c : R} : NullSingletonClass (c • μ) :=
+   ⟨fun x ↦ by
+-    rw [smul_apply, NullSingletonClass.measure_singleton,
++    rw [Measure.smul_apply, NullSingletonClass.measure_singleton,
+       ← smul_one_smul ℝ≥0∞ c (0 : ℝ≥0∞), smul_zero]⟩
+ 
+ /-- Scaling a measure by an extended nonnegative real yields a measure with null singletons if and
+@@ -58,7 +60,7 @@
+     infer_instance
+   · simp only [hc, false_or]
+     exact ⟨fun h ↦ ⟨fun x ↦
+-      (mul_eq_zero.mp (by simpa using h.measure_singleton x)).resolve_left hc⟩,
++      (mul_eq_zero.mp (show c * μ {x} = 0 from h.measure_singleton x)).resolve_left hc⟩,
+       fun _ ↦ inferInstance⟩
+ 
+ /-- A Dirac measure never has null singletons, without any singleton-measurability assumption. -/
+diff --git a/TauCeti/NumberTheory/Modular.lean b/TauCeti/NumberTheory/Modular.lean
+--- a/TauCeti/NumberTheory/Modular.lean
++++ b/TauCeti/NumberTheory/Modular.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -103,7 +104,7 @@
+         gcongr with y; rw [Real.volume_Icc]; norm_num
+     _ = _ := by simp
+     _ < ⊤ := lt_of_le_of_lt (setLIntegral_mono' measurableSet_Ioi
+-        fun y _ ↦ Real.ofReal_le_eNorm _)
++        fun y _ ↦ Real.ofReal_le_enorm _)
+         (integrableOn_zpow_neg_two_Ioi hc).hasFiniteIntegral
+ 
+ private theorem setLIntegral_im_eq_prod (g : ℝ → ENNReal) (T : Set (ℝ × ℝ)) :
+@@ -127,7 +128,7 @@
+         obtain ⟨τ, -, rfl⟩ := hz
+         rw [← ENNReal.ofReal_coe_nnreal]
+         congr 1
+-        push_cast [Real.nnNorm_of_nonneg τ.im_pos.le]
++        push_cast [Real.nnnorm_of_nonneg τ.im_pos.le]
+         rw [one_div, inv_pow, zpow_neg]
+         norm_num
+     _ ≤ ∫⁻ z in measurableEquivRealProd ⁻¹' T, ENNReal.ofReal (z.im ^ (-2 : ℤ)) :=
+diff --git a/TauCeti/NumberTheory/Modular/Stabilizer.lean b/TauCeti/NumberTheory/Modular/Stabilizer.lean
+--- a/TauCeti/NumberTheory/Modular/Stabilizer.lean
++++ b/TauCeti/NumberTheory/Modular/Stabilizer.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -100,7 +101,7 @@
+   · unfold Matrix.GeneralLinearGroup.IsElliptic Matrix.IsElliptic at hell
+     rw [Matrix.discr_fin_two, hd, Matrix.trace_fin_two] at hell
+     simp only [Matrix.SpecialLinearGroup.mapGL_coe_matrix,
+-      Matrix.SpecialLinearGroup.map_apply_coe, Matrix.map_apply,
++      Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply,
+       algebraMap_int_eq, Int.coe_castRingHom] at hell
+     rw [Matrix.trace_fin_two]
+     exact_mod_cast (by linarith :
+diff --git a/TauCeti/NumberTheory/ModularForms/Basic.lean b/TauCeti/NumberTheory/ModularForms/Basic.lean
+--- a/TauCeti/NumberTheory/ModularForms/Basic.lean
++++ b/TauCeti/NumberTheory/ModularForms/Basic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 Chris Birkbeck. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -209,9 +210,13 @@
+   -- `ModularForm.SL_slash` exposes the image of `-I` in `GL (Fin 2) ℝ` through `toGL ∘ map`,
+   -- which is `mapGL` unfolded.
+   have hGL : toGL (map (Int.castRingHom ℝ) (-1 : SL(2, ℤ))) = -1 := mapGL_neg_one
+-  rw [← neg_one_mul, SlashAction.slash_mul, ModularForm.SL_slash f (-1), hGL,
+-    _root_.ModularForm.slash_neg_one]
+-  -- Mathlib states the `-I` law with the constant function `(-1) ^ k`; as a scalar it is `•`.
++  -- The scalar form of Mathlib 4.36's ModularForm.slash_neg_one
++  -- (SlashActions.lean, Chris Birkbeck, Apache 2.0).
++  have hneg : f ∣[k] (-1 : GL (Fin 2) ℝ) = (-1 : ℂ) ^ k • f := by
++    ext z : 1
++    simp [ModularForm.slash_apply, UpperHalfPlane.σ, Matrix.GeneralLinearGroup.val_det_apply,
++      Matrix.det_neg, mul_comm, ← _root_.inv_zpow]
++  rw [← neg_one_mul, SlashAction.slash_mul, ModularForm.SL_slash f (-1), hGL, hneg]
+   exact ModularForm.SL_smul_slash k A f ((-1 : ℂ) ^ k)
+ 
+ /-- The inversion `S` of `SL(2, ℤ)` acts twice by `S² = -I`, hence on the weight-`k` slash action
+@@ -219,7 +224,8 @@
+ @[simp]
+ theorem SL_slash_S_slash_S (k : ℤ) (f : ℍ → ℂ) :
+     (f ∣[k] ModularGroup.S) ∣[k] ModularGroup.S = (-1 : ℂ) ^ k • f := by
+-  rw [← SlashAction.slash_mul, ModularGroup.S_mul_S_eq, SL_slash_neg, SlashAction.slash_one]
++  rw [← SlashAction.slash_mul, show ModularGroup.S * ModularGroup.S = -1 by decide,
++    SL_slash_neg, SlashAction.slash_one]
+ 
+ /-- Invariance under an element of `SL(2, ℤ)` passes to all its integer powers: the
+ `SL(2, ℤ)` form of `slash_zpow_eq_self_of_slash_eq`. -/
+@@ -446,7 +452,7 @@
+ modular form for `Γ` exactly when it is `Γ`-slash invariant. -/
+ lemma mem_range_restrictₗ_iff {R : Type*} [Semiring R] [SMul R ℂ]
+     [Module R (ModularForm Γ k)] [Module R (ModularForm Γ' k)]
+-    [IsSMulApply R (ModularForm Γ k)] [IsSMulApply R (ModularForm Γ' k)] (h : Γ' ≤ Γ)
++    [IsSMulApply R (ModularForm Γ k) ℍ ℂ] [IsSMulApply R (ModularForm Γ' k) ℍ ℂ] (h : Γ' ≤ Γ)
+     (hc : ∀ c, IsCusp c Γ → IsCusp c Γ') (f : ModularForm Γ' k) :
+     f ∈ LinearMap.range (restrictₗ k R h) ↔ ∀ γ ∈ Γ, ⇑f ∣[k] γ = ⇑f :=
+   ⟨by rintro ⟨g, rfl⟩ γ hγ; exact g.slash_action_eq' γ hγ,
+@@ -498,7 +504,7 @@
+ 
+ variable (k) (R : Type*) [Semiring R] [SMul R ℂ]
+   [Module R (CuspForm Γ k)] [Module R (CuspForm Γ' k)]
+-  [IsSMulApply R (CuspForm Γ k)] [IsSMulApply R (CuspForm Γ' k)]
++  [IsSMulApply R (CuspForm Γ k) ℍ ℂ] [IsSMulApply R (CuspForm Γ' k) ℍ ℂ]
+ 
+ /-- Mathlib's restriction `CuspForm.restrict` bundled as a linear map, the cusp-form analogue of
+ Mathlib's `ModularForm.restrictₗ`. The typeclass assumptions are satisfied for `R = ℝ` and any
+@@ -535,7 +541,7 @@
+ form for `Γ` exactly when it is `Γ`-slash invariant. -/
+ lemma mem_range_restrictₗ_iff {R : Type*} [Semiring R] [SMul R ℂ]
+     [Module R (CuspForm Γ k)] [Module R (CuspForm Γ' k)]
+-    [IsSMulApply R (CuspForm Γ k)] [IsSMulApply R (CuspForm Γ' k)] (h : Γ' ≤ Γ)
++    [IsSMulApply R (CuspForm Γ k) ℍ ℂ] [IsSMulApply R (CuspForm Γ' k) ℍ ℂ] (h : Γ' ≤ Γ)
+     (hc : ∀ c, IsCusp c Γ → IsCusp c Γ') (f : CuspForm Γ' k) :
+     f ∈ LinearMap.range (restrictₗ k R h) ↔ ∀ γ ∈ Γ, ⇑f ∣[k] γ = ⇑f :=
+   ⟨by rintro ⟨g, rfl⟩ γ hγ; exact g.slash_action_eq' γ hγ,
+@@ -650,9 +656,9 @@
+     rw [hp, ← zpow_natCast]
+     simp only [coe_mul, ModularGroup.S_inv, coe_neg, coe_S, coe_T_zpow]
+     norm_num [Matrix.mul_apply, Fin.sum_univ_two]
+-  rw [← map_pow, mapGL_coe_matrix, map_apply_coe]
+-  simp only [Matrix.map_apply, he]
+-  simp [algebraMap_int_eq, hn.ne']
++  rw [← map_pow]
++  change algebraMap ℤ ℝ ((u ^ n : SL(2, ℤ)) 1 0) ≠ 0
++  simp [he, algebraMap_int_eq, hn.ne']
+ 
+ /-- A slash-invariant form of nonzero weight whose group has finite-index intersection with the
+ modular group cannot be a nonzero constant. -/
+diff --git a/TauCeti/NumberTheory/ModularForms/DirectSum.lean b/TauCeti/NumberTheory/ModularForms/DirectSum.lean
+--- a/TauCeti/NumberTheory/ModularForms/DirectSum.lean
++++ b/TauCeti/NumberTheory/ModularForms/DirectSum.lean
+@@ -1,3 +1,4 @@
++-- Adapted import for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -7,7 +8,7 @@
+ 
+ public import TauCeti.NumberTheory.ModularForms.Basic
+ 
+-import Mathlib.Algebra.Polynomial.Laurent.Roots
++import Compat.LaurentRoots
+ 
+ /-!
+ # Pointwise evaluation and linear independence across weights
+diff --git a/TauCeti/NumberTheory/ModularForms/LevelOne/GradedRing.lean b/TauCeti/NumberTheory/ModularForms/LevelOne/GradedRing.lean
+--- a/TauCeti/NumberTheory/ModularForms/LevelOne/GradedRing.lean
++++ b/TauCeti/NumberTheory/ModularForms/LevelOne/GradedRing.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -7,7 +8,7 @@
+ 
+ public import Mathlib.Algebra.MvPolynomial.Eval
+ public import Mathlib.Algebra.MvPolynomial.CommRing
+-public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
++public import Compat.ModularGeneration
+ public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+ 
+ /-!
+diff --git a/TauCeti/NumberTheory/ModularForms/QExpansion/Basic.lean b/TauCeti/NumberTheory/ModularForms/QExpansion/Basic.lean
+--- a/TauCeti/NumberTheory/ModularForms/QExpansion/Basic.lean
++++ b/TauCeti/NumberTheory/ModularForms/QExpansion/Basic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -161,7 +162,7 @@
+ /-- Off `q = 0`, the cusp function is evaluated at the logarithm of `q`. -/
+ theorem UpperHalfPlane.cuspFunction_of_ne_zero {q : ℂ} (hq : q ≠ 0) (f : ℍ → ℂ) :
+     cuspFunction h f q = f (ofComplex (Function.Periodic.invQParam h q)) := by
+-  simp [cuspFunction, Function.Periodic.cuspFunction_eq_of_ne_zero _ _ hq]
++  simp [cuspFunction, Function.Periodic.cuspFunction_eq_of_nonzero _ _ hq]
+ 
+ /-- Off `q = 0`, cusp functions commute with pointwise binary operations. -/
+ theorem UpperHalfPlane.cuspFunction_map₂_eventuallyEq (op : ℂ → ℂ → ℂ) (f g : ℍ → ℂ) :
+diff --git a/TauCeti/Probability/ConditionalProbability.lean b/TauCeti/Probability/ConditionalProbability.lean
+--- a/TauCeti/Probability/ConditionalProbability.lean
++++ b/TauCeti/Probability/ConditionalProbability.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -273,7 +274,7 @@
+   have hfib : ∀ b, MeasurableSet (f ⁻¹' {b}) := fun b => hf (measurableSet_singleton b)
+   calc (Measure.sum fun b => μ (f ⁻¹' {b}) • μ[|f ⁻¹' {b}]) E
+       = ∑' b, μ (f ⁻¹' {b} ∩ E) := by
+-        simp only [MeasureTheory.Measure.sum_apply _ hE, _root_.smul_apply, smul_eq_mul]
++        simp only [MeasureTheory.Measure.sum_apply _ hE, MeasureTheory.Measure.smul_apply, smul_eq_mul]
+         simp_rw [mul_comm (μ _), cond_mul_eq_inter (hfib _)]
+     _ = μ E := by
+         rw [← measure_iUnion (fun b c hbc =>
+@@ -427,7 +428,7 @@
+           inter_self]
+         apply Measure.le_iff.mpr
+         intro B _
+-        rw [_root_.smul_apply, smul_eq_mul]
++        rw [MeasureTheory.Measure.smul_apply, smul_eq_mul]
+         have hi : 1 ≤ (μ A)⁻¹ := by
+           simpa using ENNReal.inv_le_inv.mpr (prob_le_one (μ := μ) (s := A))
+         simpa only [one_mul] using mul_le_mul_of_nonneg_right hi
+diff --git a/TauCeti/RingTheory/Polynomial/Monic/OfCoeff.lean b/TauCeti/RingTheory/Polynomial/Monic/OfCoeff.lean
+--- a/TauCeti/RingTheory/Polynomial/Monic/OfCoeff.lean
++++ b/TauCeti/RingTheory/Polynomial/Monic/OfCoeff.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -85,7 +86,7 @@
+ @[simp]
+ theorem coeff_monicOfCoeff (c : Fin n → R) (i : Fin n) : (monicOfCoeff c).coeff (i : ℕ) = c i := by
+   have hne : (i : ℕ) ≠ n := i.2.ne
+-  simp [monicOfCoeff, coeff_X_pow, Finsupp.single_apply, hne, Fin.val_eq_val]
++  simp [monicOfCoeff, coeff_X_pow, coeff_monomial, hne, Fin.val_eq_val]
+ 
+ /-- The coefficient of `X ^ n` in `TauCeti.Polynomial.monicOfCoeff c` is its leading coefficient
+ `1`. -/
+diff --git a/TauCeti/Topology/Algebra/InfiniteSum/IntegralCoefficients.lean b/TauCeti/Topology/Algebra/InfiniteSum/IntegralCoefficients.lean
+--- a/TauCeti/Topology/Algebra/InfiniteSum/IntegralCoefficients.lean
++++ b/TauCeti/Topology/Algebra/InfiniteSum/IntegralCoefficients.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -298,6 +299,7 @@
+   intro b
+   rw [evalIntSeries_apply]
+ 
++set_option maxHeartbeats 600000 in
+ /-- Bivariate evaluation is also the joint sum over the two coefficient indices. Absolute
+ summability permits reindexing this family without retaining the order of evaluation. -/
+ theorem evalIntBivariateSeries_eq_tsum {K : Type*} [NormedCommRing K]
+diff --git a/TauCeti/Topology/Algebra/InfiniteSum/NatInt.lean b/TauCeti/Topology/Algebra/InfiniteSum/NatInt.lean
+--- a/TauCeti/Topology/Algebra/InfiniteSum/NatInt.lean
++++ b/TauCeti/Topology/Algebra/InfiniteSum/NatInt.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -102,6 +103,7 @@
+ 
+ end TauCeti
+ 
++set_option maxHeartbeats 600000 in
+ /-- The tail `∑_{m > n} f m` splits off its first term `f (n + 1)`, provided the tail
+ `∑_{m > n + 1} f m` is summable. -/
+ theorem Summable.tsum_Ioi_eq_add {α : Type*} [AddCommMonoid α] [TopologicalSpace α]
+diff --git a/TauCeti/Topology/Algebra/Module/FiniteDimension.lean b/TauCeti/Topology/Algebra/Module/FiniteDimension.lean
+--- a/TauCeti/Topology/Algebra/Module/FiniteDimension.lean
++++ b/TauCeti/Topology/Algebra/Module/FiniteDimension.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -30,8 +31,7 @@
+ continuous, the continuous dual `E →L[𝕜] 𝕜` has the same dimension as `E`:
+ `ContinuousLinearMap.dual_finrank_eq`.
+ 
+-A multilinear map `f : MultilinearMap (RingHom.id
+-𝕜) M N` on finitely many finite-dimensional Hausdorff
++A multilinear map `f : MultilinearMap 𝕜 M N` on finitely many finite-dimensional Hausdorff
+ topological vector spaces over a complete nontrivially normed field is continuous when addition
+ and scalar multiplication are continuous in the codomain:
+ `MultilinearMap.continuous_of_finiteDimensional`. The codomain need only be an additive
+@@ -150,7 +150,7 @@
+ /-- A multilinear map on finitely many finite-dimensional Hausdorff topological vector spaces
+ over a complete nontrivially normed field is continuous when its codomain is an additive
+ commutative monoid with continuous addition and scalar multiplication. No bound is required. -/
+-theorem continuous_of_finiteDimensional (f : MultilinearMap (RingHom.id 𝕜) M N) : Continuous f := by
++theorem continuous_of_finiteDimensional (f : MultilinearMap 𝕜 M N) : Continuous f := by
+   classical
+   cases nonempty_fintype ι
+   set b : ∀ i, Module.Basis (Fin (Module.finrank 𝕜 (M i))) 𝕜 (M i) :=
+@@ -293,7 +293,7 @@
+     (hD : Dense (D : Set E)) : S ⊔ D = ⊤ := by
+   -- The image of `D` in the finite-dimensional Hausdorff quotient `E ⧸ S` is dense and closed.
+   have hmap : D.map S.mkQ = ⊤ := by
+-    rw [← coe_eq_univ, ← (D.map S.mkQ).isClosed_of_finiteDimensional.closure_eq, map_coe]
++    rw [← coe_eq_univ, ← (D.map S.mkQ).closed_of_finiteDimensional.closure_eq, map_coe]
+     exact (S.mkQ_surjective.denseRange.dense_image S.continuous_mkQ hD).closure_eq
+   rw [← comap_map_mkQ, hmap, comap_top]
+ 
+@@ -338,7 +338,7 @@
+ range is a finite-dimensional, hence closed, subspace of the Hausdorff topological vector space. -/
+ theorem surjective_of_denseRange {f : E →ₗ[𝕜] F} (hf : DenseRange f) :
+     Function.Surjective f := fun y ↦
+-  LinearMap.mem_range.mp <| (LinearMap.range f).isClosed_of_finiteDimensional.closure_subset_iff.mpr
++  LinearMap.mem_range.mp <| (LinearMap.range f).closed_of_finiteDimensional.closure_subset_iff.mpr
+     (LinearMap.coe_range f).ge (hf y)
+ 
+ end LinearMap
+diff --git a/TauCeti/Topology/Compactification/OnePoint/ProjectiveLine.lean b/TauCeti/Topology/Compactification/OnePoint/ProjectiveLine.lean
+--- a/TauCeti/Topology/Compactification/OnePoint/ProjectiveLine.lean
++++ b/TauCeti/Topology/Compactification/OnePoint/ProjectiveLine.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -281,9 +282,9 @@
+     (Function.Embedding.embFinTwo (e.injective.ne h))
+   have h₀ := DFunLike.congr_fun hγ 0
+   have h₁ := DFunLike.congr_fun hγ 1
+-  rw [smul_apply, Function.Embedding.embFinTwo_apply_zero,
++  rw [Function.Embedding.smul_apply, Function.Embedding.embFinTwo_apply_zero,
+     Function.Embedding.embFinTwo_apply_zero] at h₀
+-  rw [smul_apply, Function.Embedding.embFinTwo_apply_one,
++  rw [Function.Embedding.smul_apply, Function.Embedding.embFinTwo_apply_one,
+     Function.Embedding.embFinTwo_apply_one] at h₁
+   refine ⟨γ, by simp, ?_, ?_⟩
+   · rw [← e.symm_apply_apply ((0 : K) : OnePoint K), equivProjectivization_symm_toGL_smul, h₀,
+diff --git a/TauCeti/Topology/Compactness/Normed.lean b/TauCeti/Topology/Compactness/Normed.lean
+--- a/TauCeti/Topology/Compactness/Normed.lean
++++ b/TauCeti/Topology/Compactness/Normed.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -64,7 +65,7 @@
+     (hUV : U ∪ V = univ) (eU : U ≃ₜ H) : ∃ R, 0 ≤ R ∧ ∀ x : U, (x : X) ∉ V → ‖eU x‖ < R := by
+   have hK : IsCompact ((↑) ⁻¹' Vᶜ : Set U) := by
+     rw [Subtype.isCompact_iff, Subtype.image_preimage_coe,
+-      inter_eq_right.2 fun x hx ↦ (eq_univ_iff_forall.1 hUV x).resolve_right hx]
++      inter_eq_right.2 (show Vᶜ ⊆ U from fun x hx ↦ (eq_univ_iff_forall.1 hUV x).resolve_right hx)]
+     exact hV.isClosed_compl.isCompact
+   obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn eU.continuous.continuousOn
+   exact ⟨max C 0 + 1, by positivity, fun x hx ↦ (hC x hx).trans_lt (by linarith [le_max_left C 0])⟩
+diff --git a/TauCeti/Topology/ConnectedComponents.lean b/TauCeti/Topology/ConnectedComponents.lean
+--- a/TauCeti/Topology/ConnectedComponents.lean
++++ b/TauCeti/Topology/ConnectedComponents.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -572,7 +573,7 @@
+   refine ⟨V ∩ f ⁻¹' (f '' frontier V)ᶜ, hVo.inter (hK.isClosed.isOpen_compl.preimage hf),
+     fun y hy ↦ ⟨hLV hy, ?_⟩, fun c ↦ ?_⟩
+   · rintro ⟨z, hz, hzy⟩
+-    exact disjoint_left.mp hVF hz (hzy.trans (connectedComponentIn_subset _ _ hy))
++    exact disjoint_left.mp hVF hz (hzy.trans (connectedComponentIn_subset (f ⁻¹' {f x}) x hy))
+   by_cases hc : c ∈ f '' frontier V
+   · convert isCompact_empty
+     exact eq_empty_of_forall_notMem fun y h ↦ h.1.2 (by rwa [mem_singleton_iff.1 h.2])
+@@ -731,7 +732,7 @@
+   by_contra hya
+   have hyb : b < y := not_le.1 fun hyb => connectedComponentIn_subset _ _ hy ⟨not_lt.1 hya, hyb⟩
+   exact connectedComponentIn_subset _ _ (isPreconnected_connectedComponentIn.Icc_subset
+-    (mem_connectedComponentIn fun h => not_lt.2 h.1 hx) hy ⟨hx.le, (hab.trans_lt hyb).le⟩)
++    (mem_connectedComponentIn (F := (Icc a b)ᶜ) (x := x) fun h => not_lt.2 h.1 hx) hy ⟨hx.le, (hab.trans_lt hyb).le⟩)
+     ⟨le_rfl, hab⟩
+ 
+ /-- In a preconnected space, let `t` and `t'` be closed sets covering the complement of a set `U`
+diff --git a/TauCeti/Topology/ContinuousMap/Ascoli.lean b/TauCeti/Topology/ContinuousMap/Ascoli.lean
+--- a/TauCeti/Topology/ContinuousMap/Ascoli.lean
++++ b/TauCeti/Topology/ContinuousMap/Ascoli.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -229,8 +230,7 @@
+     (ContinuousMap.hasBasis_compactConvergenceUniformity.mem_of_mem (i := (N, V)) ⟨hN, hV⟩)
+   have hnear : ∀ᶠ x' in 𝓝 x, ∀ g ∈ t, (g x, g x') ∈ V :=
+     ht.eventually_all.mpr fun g _ ↦ by
+-      have hg := (g.continuous.tendsto x).eventually (SetRel.ball_mem_nhds _ hV)
+-      exact hg.mono fun x' hx' ↦ hVsymm.symm _ _ hx'
++      exact (g.continuous.tendsto x).eventually (UniformSpace.ball_mem_nhds (g x) hV)
+   filter_upwards [hnear, hNx] with x' hx' hx'N
+   rintro ⟨f, hf⟩
+   obtain ⟨g, hg, hfg⟩ := mem_iUnion₂.mp (hcover hf)
+diff --git a/TauCeti/Topology/EMetricSpace/VariationOnFromTo.lean b/TauCeti/Topology/EMetricSpace/VariationOnFromTo.lean
+--- a/TauCeti/Topology/EMetricSpace/VariationOnFromTo.lean
++++ b/TauCeti/Topology/EMetricSpace/VariationOnFromTo.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+ public import Mathlib.Topology.MetricSpace.Lipschitz
+@@ -194,9 +197,9 @@
+     filter_upwards [self_mem_nhdsWithin] with y hy
+     rw [eDist_eq_eNorm_sub, variationOnFromTo.sub_right hf ha hy hx]
+     rcases le_total x y with hxy | hyx
+-    · simpa [variationOnFromTo.eq_of_le _ _ hxy, Real.eNorm_toReal (hf x y hx hy)] using
++    · simpa [variationOnFromTo.eq_of_le _ _ hxy, Real.enorm_toReal (hf x y hx hy)] using
+         eVariationOn.edist_le f (s := s ∩ Icc x y) ⟨hy, hxy, le_rfl⟩ ⟨hx, le_rfl, hxy⟩
+-    · simpa [variationOnFromTo.eq_of_ge _ _ hyx, Real.eNorm_toReal (hf y x hy hx)] using
++    · simpa [variationOnFromTo.eq_of_ge _ _ hyx, Real.enorm_toReal (hf y x hy hx)] using
+         eVariationOn.edist_le f (s := s ∩ Icc y x) ⟨hy, le_rfl, hyx⟩ ⟨hx, hyx, le_rfl⟩
+   · intro h
+     apply continuousWithinAt_iff_continuous_left'_right'.mpr
+diff --git a/TauCeti/Topology/Instances/ENNReal.lean b/TauCeti/Topology/Instances/ENNReal.lean
+--- a/TauCeti/Topology/Instances/ENNReal.lean
++++ b/TauCeti/Topology/Instances/ENNReal.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Analysis.Normed.Group.Continuity
+ public import Mathlib.Analysis.Normed.Group.Uniform
+diff --git a/TauCeti/Topology/MetricSpace/Holder.lean b/TauCeti/Topology/MetricSpace/Holder.lean
+--- a/TauCeti/Topology/MetricSpace/Holder.lean
++++ b/TauCeti/Topology/MetricSpace/Holder.lean
+@@ -1,9 +1,12 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: The Tau Ceti contributors
+ -/
+ module
++
++public import Compat.Norms
+ 
+ public import Mathlib.Topology.MetricSpace.Equicontinuity
+ public import Mathlib.Topology.MetricSpace.HolderNorm
+@@ -536,8 +539,12 @@
+   obtain ⟨C, hC⟩ := hf
+   obtain ⟨D, hD⟩ := hg
+   have : Nonempty {D // HolderWith D β g} := ⟨⟨D, hD⟩⟩
+-  conv_rhs => rw [eHolderNorm, eHolderNorm, iInf_subtype', iInf_subtype',
+-    ENNReal.iInf_rpow_of_nonneg α.coe_nonneg]
++  have hinf (u : {D // HolderWith D β g} → ℝ≥0∞) :
++      (⨅ i, u i) ^ (α : ℝ) = ⨅ i, u i ^ (α : ℝ) := by
++    rcases eq_or_lt_of_le α.coe_nonneg with h | h
++    · simp [← h]
++    · exact (ENNReal.orderIsoRpow _ h).map_iInf u
++  conv_rhs => rw [eHolderNorm, eHolderNorm, iInf_subtype', iInf_subtype', hinf]
+   refine ENNReal.le_iInf_mul_iInf ⟨⟨C, hC⟩, ENNReal.coe_ne_top⟩
+     ⟨⟨D, hD⟩, ENNReal.rpow_ne_top_of_nonneg α.coe_nonneg ENNReal.coe_ne_top⟩
+     fun C D ↦ ?_
+diff --git a/TauCeti/Topology/Order/ExtendIoo.lean b/TauCeti/Topology/Order/ExtendIoo.lean
+--- a/TauCeti/Topology/Order/ExtendIoo.lean
++++ b/TauCeti/Topology/Order/ExtendIoo.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -96,13 +97,13 @@
+   · exact (subsingleton_Icc_of_ge hab).continuousOn _
+   have hleft : ContinuousWithinAt (extendIoo a b u v g) (Icc a b) a := by
+     refine ContinuousWithinAt.mono ?_ Icc_subset_Ici_self
+-    rw [← insert_Ioi, continuousWithinAt_insert_self]
++    rw [← Ioi_insert, continuousWithinAt_insert_self]
+     have heq : g =ᶠ[𝓝[>] a] extendIoo a b u v g := by
+       filter_upwards [Ioo_mem_nhdsGT hab] with y hy using (extendIoo_apply_of_mem_Ioo hy).symm
+     simpa only [ContinuousWithinAt, extendIoo_apply_of_le_left le_rfl] using hu.congr' heq
+   have hright : ContinuousWithinAt (extendIoo a b u v g) (Icc a b) b := by
+     refine ContinuousWithinAt.mono ?_ Icc_subset_Iic_self
+-    rw [← insert_Iio, continuousWithinAt_insert_self]
++    rw [← Iio_insert, continuousWithinAt_insert_self]
+     have heq : g =ᶠ[𝓝[<] b] extendIoo a b u v g := by
+       filter_upwards [Ioo_mem_nhdsLT hab] with y hy using (extendIoo_apply_of_mem_Ioo hy).symm
+     simpa only [ContinuousWithinAt, extendIoo_apply_of_left_lt_of_right_le hab le_rfl] using
+diff --git a/TauCeti/Topology/Order/Interval.lean b/TauCeti/Topology/Order/Interval.lean
+--- a/TauCeti/Topology/Order/Interval.lean
++++ b/TauCeti/Topology/Order/Interval.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -343,10 +344,10 @@
+   -- By continuity, `f` stays monotone when the two endpoints are added.
+   have hmono : MonotoneOn f (Icc a b) := by
+     have hIco : MonotoneOn f (Ico a b) := by
+-      rw [← insert_left_Ioo hab]
++      rw [← Ioo_insert_left hab]
+       exact h.monotoneOn.insert_of_continuousWithinAt (left_nhdsWithin_Ioo_neBot hab)
+         ((hf a (left_mem_Icc.2 hab.le)).mono Ioo_subset_Icc_self)
+-    rw [← insert_right_Ico hab.le]
++    rw [← Ico_insert_right hab.le]
+     exact hIco.insert_of_continuousWithinAt (right_nhdsWithin_Ico_neBot hab)
+       ((hf b (right_mem_Icc.2 hab.le)).mono Ico_subset_Icc_self)
+   -- Between `x < y` lie two points of `(a, b)`, where `f` increases strictly.

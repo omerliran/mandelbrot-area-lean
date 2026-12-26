@@ -32,6 +32,8 @@ lake build
 lake env lean -DwarningAsError=true Audit.lean
 ```
 
-The dependency can take time to compile. To check the local connectivity theorem itself, run `lake build Solution` from the same directory. The separate area project at the repository root uses Lean 4.35. The multiplier conclusion matches the premise of [Stationary.ample_of_weak](../MandelbrotArea/StationaryRegularity.lean#L71) once one identifies the renormalization witnesses and uses the derivative formula for the quadratic iterates. The combined build in 4.35 is still in progress. Bounded ratios and the finite value of the area sum remain open here.
+The dependency can take time to compile. To check the local connectivity theorem itself, run `lake build Solution` from the same directory. The [combined 4.35 proof](../KurikPort/README.md) uses the derivative formula for the quadratic iterates to feed the multiplier result into [Stationary.ample_of_weak](../MandelbrotArea/StationaryRegularity.lean#L71).
 
-The standalone build and [axiom checks](Audit.lean) passed with only `propext`, `Classical.choice` and `Quot.sound`. Individual Lean kernel replays passed for the five bridge modules, `MLC.Main` and `Solution`. These per-module replays start from the imported environment.
+For bounded ratios, [the geometry theorem](KB/Bounded.lean) proves the frontier and bounded-width conclusions and obtains a family of shifted bushes at the straightened parameter. It gives quantitative separation, nesting, one-step size control and uniform shrinking. A parameter-plane estimate for this branch is still needed.
+
+The standalone build and [axiom checks](Audit.lean) passed with only `propext`, `Classical.choice` and `Quot.sound`. Individual Lean kernel replays passed for the bridge modules, `MLC.Main` and `Solution`. These per-module replays start from the imported environment.

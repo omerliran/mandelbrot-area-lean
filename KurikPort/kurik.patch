@@ -1,0 +1,3362 @@
+diff --git a/MLC/AlignModel.lean b/MLC/AlignModel.lean
+--- a/MLC/AlignModel.lean
++++ b/MLC/AlignModel.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.AmpFinal
+@@ -767,7 +768,7 @@
+     linarith [h.h0', h.h1']
+   have sol : ∀ {u v w : ℝ}, 0 < w → u / w * ε = v / w * ε → u = v := fun hw h => by
+     have := mul_right_cancel₀ hε.ne' h
+-    exact (div_left_inj₀ hw.ne').1 this
++    exact (div_left_inj' hw.ne').1 this
+   intro s t hst
+   rcases h.cases X hε s with ⟨a1, a2, a3⟩ | ⟨c, ρ, a1, a2, a3⟩ <;> rcases h.cases X hε t with ⟨b1, b2, b3⟩ | ⟨c', ρ', b1, b2, b3⟩
+   · exact Subtype.ext (hi (hI _ a2) (hI _ b2) (by rw [← a1, ← b1, hst]))
+diff --git a/MLC/AmpFinal.lean b/MLC/AmpFinal.lean
+--- a/MLC/AmpFinal.lean
++++ b/MLC/AmpFinal.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.WalksB
+@@ -1651,11 +1652,11 @@
+   coord_meas := measurable_const
+   coord_inj := fun _ _ ℓ => ℓ.1.elim
+   meas_label := fun m a I₀ h c c' => by
+-    convert MeasurableSet.empty
+-    rename_i ℓ; exact ℓ.1.elim
++    convert MeasurableSet.empty using 1
++    ext ℓ; exact ℓ.1.elim
+   meas_term := fun m a k _ _ => by
+-    convert MeasurableSet.empty
+-    rename_i z; exact z.1.1.elim
++    convert MeasurableSet.empty using 1
++    ext z; exact z.1.1.elim
+   topo := fun m a I₀ h P V E D _ _ j _ _ =>
+     ⟨Finset.card_le_one.2 fun _ _ _ _ => rfl, Finset.card_le_one.2 fun _ _ _ _ => rfl⟩
+   crossing := fun _ _ _ _ f => f.1.elim
+diff --git a/MLC/Amplification.lean b/MLC/Amplification.lean
+--- a/MLC/Amplification.lean
++++ b/MLC/Amplification.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/ArcOrder.lean b/MLC/ArcOrder.lean
+--- a/MLC/ArcOrder.lean
++++ b/MLC/ArcOrder.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Sides
+@@ -329,7 +330,7 @@
+     ∃ R G, LogForm F a b R G := by
+   set q : ℂ → ℂ := dslope F a with hq
+   have hqa : AnalyticAt ℂ q a := by
+-    obtain ⟨p, hp⟩ := hF; exact ⟨_, hp.dslope_fslope⟩
++    obtain ⟨p, hp⟩ := hF; exact ⟨_, hp.has_fpower_series_dslope_fslope⟩
+   have hq0 : q a = μ := by rw [hq, dslope_same, hd.deriv]
+   have hqe : ∀ x, F x - b = (x - a) * q x := fun x => by rw [← hb]; exact (sub_smul_dslope F a x).symm
+   set ψ : ℂ → ℂ := fun h => log (q (a + h) / μ) with hψ
+diff --git a/MLC/ArmLoop.lean b/MLC/ArmLoop.lean
+--- a/MLC/ArmLoop.lean
++++ b/MLC/ArmLoop.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Cusps
+@@ -1510,7 +1511,8 @@
+ /-- the disk of hyperbolic radius `s` about `a` is connected -/
+ lemma dd_ball {a : ℂ} (ha : ‖a‖ < 1) {s : ℝ} (hs : 0 < s) : IsConnected {b : ℂ | ‖b‖ < 1 ∧ dd a b < s} := by
+   have h0 : IsConnected (mob a '' {b : ℂ | ‖b‖ < 1 ∧ dd 0 b < s}) := by
+-    refine IsConnected.image ⟨⟨0, show _ ∧ _ from ⟨by simp, by rwa [dd_self]⟩⟩, ?_⟩ _ ((differentiableOn_mob ha).continuousOn.mono fun b hb => mem_ball1.2 hb.1)
++    refine IsConnected.image (s := {b : ℂ | ‖b‖ < 1 ∧ dd 0 b < s})
++      ⟨⟨0, by simp, by rwa [dd_self]⟩, ?_⟩ (mob a) ((differentiableOn_mob ha).continuousOn.mono fun b hb => mem_ball1.2 hb.1)
+     refine Convex.isPreconnected ?_
+     have : {b : ℂ | ‖b‖ < 1 ∧ dd 0 b < s} = {b : ℂ | ‖b‖ < 1 ∧ ‖b‖ < (Real.exp s - 1) / (Real.exp s + 1)} := by
+       ext b; refine and_congr_right fun hb => ?_
+@@ -2236,7 +2238,7 @@
+   have ha0 : ∀ t, 0 < t → a t = G.D.arm 1 t := fun t ht => ite_eq_right (not_le.2 ht)
+   have hac : ContinuousOn a (Ici 0) := fun t ht => by
+     rcases eq_or_lt_of_le (show (0 : ℝ) ≤ t from ht) with h | h
+-    · rw [← h, ← insert_Ioi, continuousWithinAt_insert_self]
++    · rw [← h, ← Set.Ioi_insert, continuousWithinAt_insert_self]
+       have h1 : a 0 = 0 := ite_eq_left le_rfl
+       rw [ContinuousWithinAt, h1]
+       exact G.arm_zero.congr' (by filter_upwards [self_mem_nhdsWithin] with t ht using (ha0 t ht).symm)
+diff --git a/MLC/ArmTen.lean b/MLC/ArmTen.lean
+--- a/MLC/ArmTen.lean
++++ b/MLC/ArmTen.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.ArmWire
+@@ -251,7 +252,7 @@
+     simp only [hφ]; nlinarith
+   have hφm' : Monotone φ := fun u v huv => by linarith [hφm u v huv, (hVd u v huv).2]
+   set sg : ℝ → I := fun x => sSup {t | φ t ≤ x} with hsg
+-  have h1 : ∀ x u, sg x < u → x < φ u := fun x u hu => not_le.1 fun h => not_lt.2 (le_sSup h) hu
++  have h1 : ∀ x u, sg x < u → x < φ u := fun x u hu => not_le.1 fun h => not_lt.2 (le_sSup (show u ∈ {t : I | φ t ≤ x} from h)) hu
+   have h2 : ∀ x v, v < sg x → φ v ≤ x := fun x v hv' => by
+     obtain ⟨w, hw, hvw⟩ := lt_sSup_iff.1 hv'
+     exact (hφm' hvw.le).trans hw
+diff --git a/MLC/ArmWire.lean b/MLC/ArmWire.lean
+--- a/MLC/ArmWire.lean
++++ b/MLC/ArmWire.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Sectors
+@@ -99,7 +100,7 @@
+   rw [hcl.frontier_eq]
+   refine ⟨Gr_β G h0 i hb₀.le, fun hint => ?_⟩
+   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 isOpen_interior _ hint
+-  have hK : ∀ z ∈ ball (G.β i b₀) r, Gr G.c z = 0 := fun z hz => interior_subset (hball hz)
++  have hK : ∀ z ∈ ball (G.β i b₀) r, Gr G.c z = 0 := fun z hz => interior_subset (s := {x | Gr G.c x = 0}) (hball hz)
+   -- the center stays away from the circle
+   obtain ⟨ε, hε, hεs⟩ : ∃ ε > 0, ∀ b : ℂ, ‖b‖ = 1 → ε ≤ dist (G.β i b) (G.w i) := by
+     obtain ⟨b, hb, hmin⟩ := (isCompact_sphere (0 : ℂ) 1).exists_isMinOn ⟨1, by simp⟩
+@@ -256,7 +257,7 @@
+   have ha1 : a 0 = 0 := ite_eq_left le_rfl
+   have hac : ContinuousOn a (Ici 0) := fun t ht => by
+     rcases eq_or_lt_of_le (show (0 : ℝ) ≤ t from ht) with h | h
+-    · rw [← h, ← insert_Ioi, continuousWithinAt_insert_self, ContinuousWithinAt, ha1]
++    · rw [← h, ← Set.Ioi_insert, continuousWithinAt_insert_self, ContinuousWithinAt, ha1]
+       have h1 : Tendsto (fun s : ℝ => ω * ycay o (Z.Φ 1 (pt 0 s))) (𝓝[>] 0) (𝓝 (ω * ycay o o)) :=
+         ((Sect.ycay_cont.tendsto o).comp (Z.Φ_zero 1)).const_mul ω
+       rw [ycay_self, mul_zero] at h1
+@@ -368,7 +369,7 @@
+   have hg1 : ∀ s, 0 < s → g s = ω * ycay o (u (-Real.log s / Real.log 2)) := fun s hs => ite_eq_right (not_le.2 hs)
+   have hgc : ContinuousOn g (Ici 0) := fun s hs => by
+     rcases eq_or_lt_of_le (show (0 : ℝ) ≤ s from hs) with h | h
+-    · rw [← h, ← insert_Ioi, continuousWithinAt_insert_self, ContinuousWithinAt, hg0]
++    · rw [← h, ← Set.Ioi_insert, continuousWithinAt_insert_self, ContinuousWithinAt, hg0]
+       have h1 : Tendsto (fun s : ℝ => u (-Real.log s / Real.log 2)) (𝓝[>] 0) (𝓝 v) :=
+         v2.comp ((tendsto_neg_atBot_atTop.comp Real.tendsto_log_nhdsGT_zero).atTop_div_const hl2)
+       exact (((Sect.ycay_cont.tendsto v).comp h1).const_mul ω).congr' (by filter_upwards [self_mem_nhdsWithin] with t ht using (hg1 t ht).symm)
+diff --git a/MLC/BdI.lean b/MLC/BdI.lean
+--- a/MLC/BdI.lean
++++ b/MLC/BdI.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.DhD
+@@ -26,8 +27,8 @@
+   have h2 : Continuous (deriv Real.smoothTransition) := h1.continuous_deriv le_rfl
+   obtain ⟨C, hC⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).exists_bound_of_continuousOn h2.continuousOn
+   have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC 0 ⟨le_rfl, zero_le_one⟩)
+-  refine ⟨C.toNNReal, lipschitzWith_of_nnNorm_deriv_le (h1.differentiable one_ne_zero) fun x => ?_⟩
+-  rw [← NNReal.coe_le_coe, coe_nnNorm, Real.coe_toNNReal _ hC0]
++  refine ⟨C.toNNReal, lipschitzWith_of_nnnorm_deriv_le (h1.differentiable one_ne_zero) fun x => ?_⟩
++  rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal _ hC0]
+   by_cases hx : x ∈ Icc (0 : ℝ) 1
+   · exact hC x hx
+   · have : Real.smoothTransition =ᶠ[𝓝 x] fun _ => Real.smoothTransition x := by
+diff --git a/MLC/BersRD.lean b/MLC/BersRD.lean
+--- a/MLC/BersRD.lean
++++ b/MLC/BersRD.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.TwoCoords
+@@ -238,8 +239,8 @@
+       have h3 : AbsolutelyContinuousOnInterval u (t n) (t (n + 1)) := (hac x x.2).mono (by
+         rw [uIcc_of_le h2, uIcc_of_le ((hp x x.2).trans (hq x x.2)).le]; exact Icc_subset_Icc e1.1.le e2.2.le)
+       have h4 : ENNReal.ofReal |u (t (n + 1)) - u (t n)| ≤ ∫⁻ x in Ioc (t n : ℝ) (t (n + 1)), ‖deriv u x‖ₑ := by
+-        rw [← h3.integral_deriv_eq_sub, intervalIntegral.integral_of_le h2, ← Real.eNorm_eq_ofReal_abs]
+-        exact eNorm_integral_le_lintegral_eNorm _
++        rw [← h3.integral_deriv_eq_sub, intervalIntegral.integral_of_le h2, ← Real.enorm_eq_ofReal_abs]
++        exact enorm_integral_le_lintegral_enorm _
+       rw [← Ioc_union_Ioc_eq_Ioc h1 h2, lintegral_union measurableSet_Ioc (Set.disjoint_left.2 fun y (hy : y ∈ Ioc a (t n : ℝ)) (hy' : y ∈ Ioc (t n : ℝ) (t (n + 1))) => absurd hy.2 (not_le.2 hy'.1))]
+       refine le_trans ?_ (add_le_add ih h4)
+       rw [← ENNReal.ofReal_add (abs_nonneg _) (abs_nonneg _)]
+diff --git a/MLC/BersRE.lean b/MLC/BersRE.lean
+--- a/MLC/BersRE.lean
++++ b/MLC/BersRE.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.BersRD
+@@ -118,7 +119,7 @@
+     have hs : MeasurableSet s := (Rec_open L).measurableSet.inter (measurableSet_of_differentiableAt ℝ G)
+     have e1 : s =ᵐ[volume] Rec L := by
+       filter_upwards [hG.ae_diff] with w hw
+-      exact ⟨fun h => h.1, fun h => ⟨h, hw h⟩⟩
++      exact propext (show w ∈ s ↔ w ∈ Rec L from ⟨fun h => h.1, fun h => ⟨h, hw h⟩⟩)
+     rw [← setLIntegral_congr e1, ← lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hs (fun w hw => hw.2.hasFDerivAt.hasFDerivWithinAt) (hG.inj.mono inter_subset_left) φ]
+     have h3 := NoWanderingDomains.SingularIntegral.annulus_lintegral 1 R' one_pos hR'
+     rw [div_one] at h3
+diff --git a/MLC/BoettP.lean b/MLC/BoettP.lean
+--- a/MLC/BoettP.lean
++++ b/MLC/BoettP.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ public import TauCeti.Analysis.Complex.Conformal.LocalDegree
+ public import TauCeti.Analysis.Analytic.IsolatedCriticalPoints
+ 
+diff --git a/MLC/BuI.lean b/MLC/BuI.lean
+--- a/MLC/BuI.lean
++++ b/MLC/BuI.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.PtZB
+@@ -284,7 +285,8 @@
+   have hi : i < n N := hi
+   by_cases h1 : i % n N = 1 % n N
+   · exact (bsh_mem C' h).2 h1
+-  · exact absurd (Or.inr (mem_iUnion.2 ⟨⟨i, hi, h1⟩, Or.inl h⟩)) (connectedComponentIn_subset _ _ hz.1)
++  · exfalso
++    exact (connectedComponentIn_subset _ _ hz.1) (Or.inr (mem_iUnion.2 ⟨⟨i, hi, h1⟩, Or.inl h⟩))
+ 
+ lemma α_mem (k : ZMod q) : y (N + 1) ∈ Qp c (n N) (n (N + 1)) 1 k := by
+   have h1 := cu_qp (N := N + 1) C (by omega) (i := 1) k
+diff --git a/MLC/CanonD.lean b/MLC/CanonD.lean
+--- a/MLC/CanonD.lean
++++ b/MLC/CanonD.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.CanonC
+@@ -310,7 +311,7 @@
+       omega
+     · exact fun n => (hE i).inter (measurableSet_Ico.preimage measurable_re)
+   calc ∑ i, volume (E i) = ∑' u : κ × ℤ, volume (A u) := by
+-        rw [tsum_prod', tsum_fintype]; exact Finset.sum_congr rfl fun i _ => hAv i
++        rw [ENNReal.tsum_prod', tsum_fintype]; exact Finset.sum_congr rfl fun i _ => hAv i
+     _ = volume (⋃ u, A u) := (measure_iUnion hAd hA).symm
+     _ ≤ volume (Ico (0:ℝ) 1 ×ℂ Ioo 0 h) := measure_mono (iUnion_subset fun u z hz => ⟨hz.2, by simpa [S] using hS _ hz.1⟩)
+     _ = _ := by rw [strip_vol measurableSet_Ico]; simp
+diff --git a/MLC/CanonI.lean b/MLC/CanonI.lean
+--- a/MLC/CanonI.lean
++++ b/MLC/CanonI.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.CanonH
+@@ -113,7 +114,8 @@
+         obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.1 h
+         exact disjoint_left.1 (H.disj j i (by rintro rfl; exact hj hi)) hx hxi⟩
+       convert h1 using 1
+-      rw [Finset.set_biUnion_insert, union_comm, ← sdiff_sdiff_left]
++      rw [Finset.set_biUnion_insert, union_comm, sdiff_sdiff_left]
++      rfl
+   simpa using key Finset.univ
+ 
+ lemma nhds_disj {i j : ZMod p} (hij : i ≠ j) : Disjoint (𝓝ˢ (K i)) (𝓝ˢ (K j)) := (SeparatedNhds.of_isCompact_isCompact (H.compact i) (H.compact j) (H.disj i j hij)).disjoint_nhdsSet
+diff --git a/MLC/Centers.lean b/MLC/Centers.lean
+--- a/MLC/Centers.lean
++++ b/MLC/Centers.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.AreaMap
+@@ -261,7 +262,7 @@
+     (hl : len ρ γ 0 1 ≤ ENNReal.ofReal ℓ) : ∃ N : ℕ, (N : ℝ) ≤ ℓ / δ + 1 ∧ ∃ t : ℕ → ℝ, Monotone t ∧ t 0 = 0 ∧ t N = 1 ∧
+       ∀ i, len ρ γ (t i) (t (i + 1)) ≤ ENNReal.ofReal δ := by
+   set F : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (ρ (γ t)) * ‖deriv γ t‖ₑ with hF
+-  have hFm : Measurable F := ((hρ.comp h.continuous.measurable).ennreal_ofReal).mul (measurable_deriv γ).eNorm
++  have hFm : Measurable F := ((hρ.comp h.continuous.measurable).ennreal_ofReal).mul (measurable_deriv γ).enorm
+   have hfin : ∀ a b : ℝ, 0 ≤ a → b ≤ 1 → len ρ γ a b ≠ ⊤ := fun a b ha hb =>
+     ((len_sub ρ γ ha hb).trans hl).trans_lt ENNReal.ofReal_lt_top |>.ne
+   have hint : IntegrableOn (fun t => (F t).toReal) (Icc 0 1) :=
+@@ -464,7 +465,7 @@
+   have h2 : deriv (fun t => γ (2 * t + b)) t = (2:ℝ) • deriv γ (2 * t + b) := by
+     have h3 := deriv_comp_mul_left (2:ℝ) (fun s => γ (s + b)) t
+     rw [h3, deriv_comp_add_const]
+-  rw [h2, eNorm_smul, abs_two]
++  rw [h2, enorm_smul, abs_two]
+   have : ‖(2:ℝ)‖ₑ = ENNReal.ofReal 2 := by rw [← ofReal_norm]; norm_num
+   rw [this]; ring
+ 
+@@ -1012,7 +1013,7 @@
+   exact mul_le_of_le_one_right (norm_nonneg _) (div_le_one_of_le₀ (norm_sub_le_one_sub h0 h1 hb) (norm_nonneg _))
+ 
+ lemma Qr_sub {r : ℝ} {b : ℂ} (h : 1 - r * b ≠ 0) : Qr r b = b + -(b * ((1 - r : ℝ) : ℂ) * (1 + b) / (1 - r * b)) := by
+-  rw [Qr, ← neg_div, ← sub_eq_iff_eq_add', div_sub' h, div_left_inj₀ h]; push_cast; ring
++  rw [Qr, ← neg_div, ← sub_eq_iff_eq_add', div_sub' h, div_left_inj' h]; push_cast; ring
+ 
+ lemma chi_sub_one {q : ℝ} {b : ℂ} (h : (1 - b) + q * (1 + b) ≠ 0) :
+     chi q b - 1 = -(2 * q * (1 + b)) / ((1 - b) + q * (1 + b)) := by rw [chi]; field_simp; ring
+@@ -1526,16 +1527,16 @@
+   have hg : HasStrictDerivAt g (deriv Ψ b)⁻¹ (Ψ b) := hs.to_localInverse h1
+   have hgr : ∀ᶠ z in 𝓝 (Ψ b), Ψ (g z) = z := (hs.hasStrictFDerivAt_equiv h1).eventually_right_inverse
+   have hgt : Tendsto g (𝓝 (Ψ b)) (𝓝 b) := by have := hg.hasDerivAt.continuousAt.tendsto; rwa [hg0] at this
+-  have hp : 0 < ‖deriv Ψ b‖₊ := nnNorm_pos.2 h1
+-  have hp' : 0 < ‖deriv Ψ (cl b)‖₊ := nnNorm_pos.2 h2
+-  obtain ⟨s1, hs1, hL1⟩ := hg.hasStrictFDerivAt.exists_lipschitzOnWith_of_nnNorm_lt (2 * ‖deriv Ψ b‖₊⁻¹) (by
++  have hp : 0 < ‖deriv Ψ b‖₊ := nnnorm_pos.2 h1
++  have hp' : 0 < ‖deriv Ψ (cl b)‖₊ := nnnorm_pos.2 h2
++  obtain ⟨s1, hs1, hL1⟩ := hg.hasStrictFDerivAt.exists_lipschitzOnWith_of_nnnorm_lt (2 * ‖deriv Ψ b‖₊⁻¹) (by
+     have : ‖ContinuousLinearMap.toSpanSingleton ℂ (deriv Ψ b)⁻¹‖₊ = ‖deriv Ψ b‖₊⁻¹ := by
+-      rw [ContinuousLinearMap.nnNorm_toSpanSingleton, nnNorm_inv]
++      rw [ContinuousLinearMap.nnnorm_toSpanSingleton, nnnorm_inv]
+     rw [this]
+     have h3 : 0 < ‖deriv Ψ b‖₊⁻¹ := inv_pos.2 hp
+     rw [two_mul]; exact lt_add_of_pos_left _ h3)
+-  obtain ⟨s2, hs2, hL2⟩ := hs'.hasStrictFDerivAt.exists_lipschitzOnWith_of_nnNorm_lt (2 * ‖deriv Ψ (cl b)‖₊) (by
+-    rw [ContinuousLinearMap.nnNorm_toSpanSingleton, two_mul]; exact lt_add_of_pos_left _ hp')
++  obtain ⟨s2, hs2, hL2⟩ := hs'.hasStrictFDerivAt.exists_lipschitzOnWith_of_nnnorm_lt (2 * ‖deriv Ψ (cl b)‖₊) (by
++    rw [ContinuousLinearMap.nnnorm_toSpanSingleton, two_mul]; exact lt_add_of_pos_left _ hp')
+   obtain ⟨s3, hs3, hL3⟩ := hcl
+   have hclc : ContinuousAt cl b := (hL3.continuousOn).continuousAt hs3
+   refine ⟨s1 ∩ g ⁻¹' (s3 ∩ cl ⁻¹' s2) ∩ {z | Ψ (g z) = z} ∩ g ⁻¹' {b' | R (Ψ b') = Ψ (cl b')},
+@@ -1904,7 +1905,7 @@
+   conv_rhs => rw [← himg, lintegral_image_eq_lintegral_abs_deriv_mul measurableSet_Icc (f' := fun _ => -1)
+     (fun t _ => by simpa using ((hasDerivAt_id t).const_sub 1).hasDerivWithinAt) (fun s _ t _ h => by simpa using h)]
+   refine lintegral_congr fun t => ?_
+-  rw [deriv_comp_const_sub, eNorm_neg]; simp
++  rw [deriv_comp_const_sub, enorm_neg]; simp
+ 
+ lemma Short.symm {γ : Path x y} {ℓ : ℝ} (h : Short U ρ γ ℓ) : Short U ρ γ.symm ℓ := by
+   obtain ⟨δ, h1, ⟨F, hF⟩, h3⟩ := h
+@@ -2468,7 +2469,7 @@
+     have := L.hp; rw [← h, L.hu] at this; norm_num at this
+   · have ht' : 0 < t := lt_of_le_of_ne unitInterval.nonneg' ht.symm
+     intro h
+-    have h1 : Gr c (R t) = 0 := interior_subset (L.int h)
++    have h1 : Gr c (R t) = 0 := interior_subset (s := {x | Gr c x = 0}) (L.int h)
+     have h2 := Real.log_pos (hw t ht')
+     rw [L.ray t ht', hY.gr _ _ (hw t ht') (by rw [h0]; exact h2)] at h1
+     linarith
+@@ -2561,7 +2562,7 @@
+         exact ((hY.diff v (ψ μ) v.2 (hlog μ hμ v v.2)).comp μ h2).differentiableWithinAt)
+     (by
+       have key : ∀ μ ∈ ball μ₁ (1 - ‖μ₁‖), ∀ i, ∀ v : {v : ℂ // 1 < ‖v‖}, e i μ ≠ Y v (ψ μ) := fun μ hμ i v h => by
+-        have h2 : Gr (ψ μ) (e i μ) = 0 := interior_subset (heK μ hμ i)
++        have h2 : Gr (ψ μ) (e i μ) = 0 := interior_subset (s := {x | Gr (ψ μ) x = 0}) (heK μ hμ i)
+         rw [h, hY.gr _ _ v.2 (hlog μ hμ v v.2)] at h2
+         linarith [Real.log_pos v.2]
+       rintro μ hμ (i | v) (j | v') h
+@@ -2650,7 +2651,7 @@
+       have : rfun Y c ϑ d x 0 = x := by simp [rfun]
+       rw [ContinuousWithinAt, this]; exact h1
+     have h4 := h3.insert
+-    rwa [insert_Ioi] at h4
++    rwa [Set.Ioi_insert] at h4
+   · have h1 : ContinuousAt (fun t : ℝ => ray Y c ϑ (d + (1 / t - 1))) t := by
+       refine (continuous_ray hY h0 ϑ).continuousAt.comp ?_
+       exact continuousAt_const.add ((continuousAt_const.div continuousAt_id ht0.ne').sub continuousAt_const)
+@@ -3417,7 +3418,7 @@
+       have h3 := mem_ball_of_intK hΨ (hB.img μ hμ0 hμ1 0 hm) (b := u) (mem_closedBall_zero_iff.2 hu.le) (h2 ▸ hK i hi b hb)
+       rw [mem_ball_zero_iff, hu] at h3; exact lt_irrefl _ h3
+     · have ht' : 0 < t := lt_of_le_of_ne unitInterval.nonneg' ht.symm
+-      have h3 : Gr c (B μ i b) = 0 := interior_subset (hK i hi b hb)
++      have h3 : Gr c (B μ i b) = 0 := interior_subset (s := {x | Gr c x = 0}) (hK i hi b hb)
+       have h4 := Real.log_pos (one_lt_wd ϑ (d + (1 / (t : ℝ) - 1)))
+       rw [h2, rpath_ray hY hG hl d t ht', wt, hY.gr _ _ (one_lt_wd _ _) (by rw [hG]; exact h4)] at h3
+       linarith
+@@ -4683,7 +4684,7 @@
+   suffices hsub : f c '' intK c ⊆ {z | Gr c z = 0} by
+     exact interior_maximal hsub (hop _ (isOpen_intK c)) (mem_image_of_mem _ h)
+   rintro _ ⟨w, hw, rfl⟩
+-  have : Gr c w = 0 := interior_subset hw
++  have : Gr c w = 0 := interior_subset (s := {x | Gr c x = 0}) hw
+   show Gr c (f c w) = 0
+   rw [Gr_f, this, mul_zero]
+ 
+@@ -4713,7 +4714,7 @@
+   split_ifs with h
+   · exact bdry_notMem hx
+   · intro h1
+-    have h2 : Gr c (ray Y c ϑ (d + (1 / t - 1))) = 0 := interior_subset h1
++    have h2 : Gr c (ray Y c ϑ (d + (1 / t - 1))) = 0 := interior_subset (s := {x | Gr c x = 0}) h1
+     have h3 := Real.log_pos (one_lt_wd ϑ (d + (1 / t - 1)))
+     rw [ray, hY.gr _ _ (one_lt_wd _ _) (by rw [h0]; exact h3)] at h2
+     linarith
+@@ -5022,7 +5023,7 @@
+       exact ⟨this, this.trans (h104 q hq).2.2.2.2⟩
+   · have h1 := F.bdry (-q) (hmem hq)
+     rw [cc_neg hq.1] at h1
+-    exact ray_notMem_intK hY (interior_subset (h0K q hq)) h1 t (Es_intK (h0K q hq) _ hE)
++    exact ray_notMem_intK hY (interior_subset (s := {z | Gr (ψp (rs q * ξ)) z = 0}) (h0K q hq)) h1 t (Es_intK (h0K q hq) _ hE)
+   · intro v hv hI
+     have := root_avoid F v hv hI
+     rw [← neg_zero, cc_neg le_rfl] at this
+@@ -5156,7 +5157,7 @@
+     exact ⟨bs_lt norm_one hq.1 (hlt hq) 0, Or.inl (chi_b0 hq.1)⟩
+   · have h1 := F.bdry q (hmem hq)
+     rw [cc_pos h11 hq.1] at h1
+-    exact ray_notMem_intK hY (interior_subset (h0K q hq)) h1 t (Es_intK (h0K q hq) _ hE)
++    exact ray_notMem_intK hY (interior_subset (s := {z | Gr (ψ (rs q)) z = 0}) (h0K q hq)) h1 t (Es_intK (h0K q hq) _ hE)
+   · intro v hv hI
+     have := root_avoid F v hv hI
+     rw [cc_pos h11 le_rfl] at this
+@@ -5306,7 +5307,7 @@
+     rcases eq_or_ne t 0 with rfl | ht
+     · rw [Path.source] at h2; exact hfr h2
+     · have ht' : 0 < t := lt_of_le_of_ne unitInterval.nonneg' ht.symm
+-      have h3 : Gr c (rpath hY hG1 hl d t) = 0 := interior_subset h2
++      have h3 : Gr c (rpath hY hG1 hl d t) = 0 := interior_subset (s := {x | Gr c x = 0}) h2
+       have h4 := Real.log_pos (one_lt_wd ϑ (d + (1 / (t : ℝ) - 1)))
+       rw [rpath_ray hY hG1 hl d t ht', wt, hY.gr _ _ (one_lt_wd _ _) (by rw [hG1]; exact h4)] at h3
+       linarith
+@@ -5751,7 +5752,7 @@
+     have : B i b ∈ basin c i := by rw [← hB.img i hi]; exact mem_image_of_mem _ (mem_ball_zero_iff.2 hb)
+     exact connectedComponentIn_subset _ _ this
+   have hWK : ∀ e ∈ W, Gr c e = 0 := by
+-    rintro _ ⟨i, hi, rfl⟩; exact interior_subset (hBK i hi 0 (by simp))
++    rintro _ ⟨i, hi, rfl⟩; exact interior_subset (s := {z | Gr c z = 0}) (hBK i hi 0 (by simp))
+   have hhalf : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
+   have hloc : ∀ z ∉ W, _ := fun z hz => S.R_local (η := 1 / 2) (by norm_num) le_rfl (E := W) ⟨0, hW0⟩ (by
+     rintro _ ⟨i, hi, rfl⟩; exact ⟨i, hi, 0, by norm_num, rfl⟩) hWf hz
+@@ -5768,7 +5769,7 @@
+     · rw [Ro_id hY hG h]; exact ⟨h, hz⟩
+     · obtain ⟨w, -, -, -, h2⟩ := Ro_high hY hG h.le
+       refine ⟨h2.le, fun i hi b hb h3 => ?_⟩
+-      have : Gr c (B i b) = 0 := interior_subset (hBK i hi b (by linarith))
++      have : Gr c (B i b) = 0 := interior_subset (s := {x | Gr c x = 0}) (hBK i hi b (by linarith))
+       rw [h3, h2] at this; norm_num at this
+   have hoW : MapsTo (Ro Y c) Wᶜ Wᶜ := fun z hz h => by
+     rcases le_or_gt (Gr c z) 1 with h1 | h1
+@@ -5788,7 +5789,7 @@
+     unfold rfun at h
+     split_ifs at h with h1
+     · exact hfr h
+-    · have h2 : Gr c (ray Y c ϑ (d + (1 / t - 1))) = 0 := interior_subset h
++    · have h2 : Gr c (ray Y c ϑ (d + (1 / t - 1))) = 0 := interior_subset (s := {x | Gr c x = 0}) h
+       have h3 := Real.log_pos (one_lt_wd ϑ (d + (1 / t - 1)))
+       rw [ray, hY.gr _ _ (one_lt_wd _ _) (by rw [hG]; exact h3)] at h2
+       linarith
+@@ -5864,7 +5865,7 @@
+     simp only [g, real_smul]; push_cast; ring
+   have hgL : LipschitzWith ‖y - x‖₊ g := LipschitzWith.of_dist_le_mul fun s t => by
+     rw [dist_eq_norm, show g s - g t = ((max 0 (min 1 s) - max 0 (min 1 t) : ℝ) : ℂ) * (y - x) by simp only [g]; push_cast; ring, norm_mul,
+-      norm_real, Real.norm_eq_abs, Real.dist_eq, coe_nnNorm, mul_comm]
++      norm_real, Real.norm_eq_abs, Real.dist_eq, coe_nnnorm, mul_comm]
+     exact mul_le_mul_of_nonneg_left (clip_sub s t) (norm_nonneg _)
+   let p : Path x y := ⟨⟨fun s => g s, hgL.continuous.comp continuous_subtype_val⟩, by simp [g], by simp [g]⟩
+   have he : p.extend = g := by
+@@ -8661,7 +8662,8 @@
+   simp only [T, Function.comp, cinv_cay (le_of_lt hv)] at h7 h8
+   rw [← h8, h7]
+ 
+-lemma Gr_basin {c z : ℂ} {i : ℕ} (h : z ∈ basin c i) : Gr c z = 0 := interior_subset (connectedComponentIn_subset _ _ h)
++lemma Gr_basin {c z : ℂ} {i : ℕ} (h : z ∈ basin c i) : Gr c z = 0 :=
++  show z ∈ {w | Gr c w = 0} from interior_subset (connectedComponentIn_subset _ _ h)
+ 
+ lemma norm_le_of_Gr' {c z : ℂ} (h : Gr c z = 0) : ‖z‖ ≤ 1 + ‖c‖ := by
+   have h1 := dist_le_of_le_geometric_two_of_tendsto₀ (Gr_dist c z) (Gr_tendsto c z)
+diff --git a/MLC/Chains.lean b/MLC/Chains.lean
+--- a/MLC/Chains.lean
++++ b/MLC/Chains.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ public import MLC.Shrink
+ 
+ @[expose] public section
+@@ -368,7 +369,7 @@
+       intro t ht s hs
+       rw [hn t ht, hn s hs, hpc.constant hn' ht hs]
+     have := hconst 1 (by simp) 0 (by simp)
+-    rw [div_left_inj₀ two_pi_I_ne_zero, h3, h01] at this
++    rw [div_left_inj' two_pi_I_ne_zero, h3, h01] at this
+     have h4 : (2 * π * I : ℂ) * m = 0 := by linear_combination this
+     rcases mul_eq_zero.1 h4 with h | h
+     · exact two_pi_I_ne_zero h
+@@ -1424,7 +1425,7 @@
+     exact (Complex.isClosedEmbedding_intCast.isInducing.continuousOn_iff).2 this
+   intro x hx y hy
+   have h2 : g x / (2 * π * I) = g y / (2 * π * I) := by rw [hn x hx, hn y hy, hS.constant hn' hx hy]
+-  rwa [div_left_inj₀ two_pi_I_ne_zero] at h2
++  rwa [div_left_inj' two_pi_I_ne_zero] at h2
+ 
+ lemma norm_log_le {u : ℂ} (hu : ‖u - 1‖ ≤ 1 / 8) : u ∈ slitPlane ∧ ‖log u‖ ≤ 3 / 16 := by
+   constructor
+@@ -1841,7 +1842,7 @@
+     exact one_ne_zero (left_eq_add.1 this)
+   -- `F` is injective near `α`
+   have hst : HasStrictDerivAt f^[n] 1 α := by
+-    have h1 := ((T.F_diff 1).contDiff (n := 1)).contDiffAt (x := α) |>.hasStrictDerivAt_deriv one_ne_zero
++    have h1 := ((T.F_diff 1).contDiff (n := 1)).contDiffAt (x := α) |>.hasStrictDerivAt one_ne_zero
+     simpa [hα'] using h1
+   have hst' : HasStrictFDerivAt f^[n] ((ContinuousLinearEquiv.refl ℂ ℂ : ℂ ≃L[ℂ] ℂ) : ℂ →L[ℂ] ℂ) α := by
+     convert hst.hasStrictFDerivAt using 1
+diff --git a/MLC/Chart.lean b/MLC/Chart.lean
+--- a/MLC/Chart.lean
++++ b/MLC/Chart.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Record
+@@ -1027,7 +1028,7 @@
+   connectedComponentIn {c ∈ N | ‖μ c - ζ‖ ≤ r} a
+ 
+ lemma mem_of_mem_Q {N : Set ℂ} {μ : ℂ → ℂ} {ζ a c : ℂ} {r : ℝ} (h : c ∈ Q N μ ζ r a) :
+-    c ∈ N ∧ ‖μ c - ζ‖ ≤ r := connectedComponentIn_subset _ _ h
++    c ∈ N ∧ ‖μ c - ζ‖ ≤ r := connectedComponentIn_subset {z ∈ N | ‖μ z - ζ‖ ≤ r} a h
+ 
+ lemma norm_add_lt {ζ : ℂ} {r R : ℝ} (hr : 0 < r) (h : closedBall ζ r ⊆ ball 0 R) : ‖ζ‖ + r < R := by
+   rcases eq_or_ne ζ 0 with rfl | h0
+diff --git a/MLC/Collars.lean b/MLC/Collars.lean
+--- a/MLC/Collars.lean
++++ b/MLC/Collars.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Sides
+@@ -941,7 +942,7 @@
+     simp only [f', ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul]; ring
+   let g : f'.NonlinearRightInverse :=
+     { toFun := fun v => D₀ ω * v
+-      nnNorm := ⟨4 * π, by positivity⟩
++      nnnorm := ⟨4 * π, by positivity⟩
+       bound' := fun v => by rw [norm_mul]; exact mul_le_mul_of_nonneg_right (norm_D₀_le hω0) (norm_nonneg v)
+       right_inv' := fun v => by rw [hf', ← mul_assoc, one_div_mul_cancel (D₀_ne hω0), one_mul] }
+   have hin : ∀ y ∈ closedBall ω r, |y.re| ≤ 2 * π * (2 : ℕ) ∧ y.im ∈ Icc (a / 2) (b + 1) ∧ ‖y - ω‖ ≤ ρ := fun y hy => by
+@@ -965,7 +966,7 @@
+   have hA : ApproximatesLinearOn q f' (closedBall ω r) ⟨2 * η, by positivity⟩ := fun y hy z hz => by
+     rw [hf']; exact hc y hy z hz
+   have hsurj := hA.surjOn_closedBall_of_nonlinearRightInverse g hr0 Subset.rfl
+-  have hu' : q ω + u ∈ closedBall (q ω) ((((g.nnNorm : NNReal) : ℝ)⁻¹ - ((⟨2 * η, by positivity⟩ : NNReal) : ℝ)) * r) := by
++  have hu' : q ω + u ∈ closedBall (q ω) ((((g.nnnorm : NNReal) : ℝ)⁻¹ - ((⟨2 * η, by positivity⟩ : NNReal) : ℝ)) * r) := by
+     rw [mem_closedBall_iff_norm, add_sub_cancel_left]
+     change ‖u‖ ≤ ((4 * π)⁻¹ - 2 * η) * (8 * π * ‖u‖)
+     have : 1 / (8 * π) ≤ (4 * π)⁻¹ - 2 * η := by
+diff --git a/MLC/Contain.lean b/MLC/Contain.lean
+--- a/MLC/Contain.lean
++++ b/MLC/Contain.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Annulus
+@@ -449,7 +450,7 @@
+     ((hψ.deriv Os_open).continuousOn.comp hcc.continuousOn hO).mul (hcc.mul continuous_const).continuousOn
+   have h1 := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := b) (b := x) (fun θ hθ => hd θ (hsub hθ)) (hdc.mono hsub).intervalIntegrable
+   rw [← h1, intervalIntegral.norm_intervalIntegral_eq]
+-  have h2 := eNorm_integral_le_lintegral_eNorm (μ := volume.restrict (uIoc b x)) fun θ : ℝ => deriv ψ (cp r θ) * (cp r θ * I)
++  have h2 := enorm_integral_le_lintegral_enorm (μ := volume.restrict (uIoc b x)) fun θ : ℝ => deriv ψ (cp r θ) * (cp r θ * I)
+   have h3 : ∫⁻ θ in uIoc b x, ‖deriv ψ (cp r θ) * (cp r θ * I)‖ₑ ≤ ∫⁻ θ in Ar r, ENNReal.ofReal (r * dn ψ (cp r θ)) := by
+     refine le_trans (le_of_eq (setLIntegral_congr_fun measurableSet_uIoc fun θ hθ => ?_)) (lintegral_mono_set (uIoc_subset_uIcc.trans hsub))
+     have h4 := hO θ (hsub (uIoc_subset_uIcc hθ))
+diff --git a/MLC/CoverF.lean b/MLC/CoverF.lean
+--- a/MLC/CoverF.lean
++++ b/MLC/CoverF.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Centers
+@@ -93,18 +94,18 @@
+   exact ⟨ψ, h1, fun a ha b hb h => by rw [← h5 a ha, h, h5 b hb], Subset.antisymm (image_subset_iff.2 h2) fun z hz => ⟨χ z, h4 hz, h6 z hz⟩, h7⟩
+ 
+ lemma intK_bdd (c : ℂ) : Bornology.IsBounded (intK c) :=
+-  isBounded_closedBall.subset fun z hz => mem_closedBall_zero_iff.2 (norm_le_of_Gr' (interior_subset hz : Gr c z = 0))
++  isBounded_closedBall.subset fun z hz => mem_closedBall_zero_iff.2 (norm_le_of_Gr' (interior_subset (s := {x | Gr c x = 0}) hz : Gr c z = 0))
+ 
+ lemma intK_hull (c : ℂ) : ∀ K ⊆ intK c, IsCompact K → ∀ D, IsOpen D → D.Nonempty → Bornology.IsBounded D → frontier D ⊆ K → closure D ⊆ intK c := by
+   intro K hK _ D hD _ hDb hf
+   have h1 : D ⊆ intK c := interior_maximal (fun z hz => le_antisymm
+-    (Gr_max hDb (fun w hw => (interior_subset (hK (hf hw)) : Gr c w = 0).le) (subset_closure hz) le_rfl) (Gr_nonneg c z)) hD
++    (Gr_max hDb (fun w hw => (interior_subset (s := {x | Gr c x = 0}) (hK (hf hw)) : Gr c w = 0).le) (subset_closure hz) le_rfl) (Gr_nonneg c z)) hD
+   rw [closure_eq_self_union_frontier]; exact union_subset h1 (hf.trans hK)
+ 
+ lemma f_intK_iff {c z : ℂ} : f c z ∈ intK c ↔ z ∈ intK c := by
+   refine ⟨fun h => ?_, f_intK⟩
+   refine mem_interior.2 ⟨f c ⁻¹' intK c, fun w hw => ?_, (isOpen_intK c).preimage (f_cont c), h⟩
+-  have h1 : Gr c (f c w) = 0 := interior_subset hw
++  have h1 : Gr c (f c w) = 0 := interior_subset (s := {x | Gr c x = 0}) hw
+   rw [Gr_f] at h1
+   exact (mul_eq_zero.1 h1).resolve_left two_ne_zero
+ 
+diff --git a/MLC/CoverFacts.lean b/MLC/CoverFacts.lean
+--- a/MLC/CoverFacts.lean
++++ b/MLC/CoverFacts.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.CoverB
+@@ -1254,7 +1255,7 @@
+   have hf : HasFDerivAt p (A : ℂ →L[ℝ] ℂ) (g z) := by
+     rw [hA, ContinuousLinearMap.coe_toContinuousLinearEquivOfDetNeZero]; exact (hp.differentiableAt hn).hasFDerivAt
+   have h1 := hp.to_localInverse hf hn
+-  have h2 := (hp.hasStrictFDerivAt hf hn).eventually_left_inverse
++  have h2 := (hp.hasStrictFDerivAt' hf hn).eventually_left_inverse
+   refine (h1.comp z hpg).congr_of_eventuallyEq ?_
+   filter_upwards [hg.eventually h2] with v hv
+   exact hv.symm
+diff --git a/MLC/Crossing.lean b/MLC/Crossing.lean
+--- a/MLC/Crossing.lean
++++ b/MLC/Crossing.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Frontier
+@@ -280,7 +281,7 @@
+       hl.congr' (by filter_upwards [self_mem_nhdsWithin] with G hG; rw [ite_eq_left (mem_Ioi.1 hG)])
+     have h2 : ContinuousWithinAt (fun G => if 0 < G then rayG Φ x G else r) (Ioi 0) (0 : ℝ) := by
+       simpa [ContinuousWithinAt] using h1
+-    rw [← insert_Ioi]; exact continuousWithinAt_insert_self.2 h2
++    rw [← Set.Ioi_insert]; exact continuousWithinAt_insert_self.2 h2
+   · have h1 : ContinuousAt (rayG Φ x) G := hc.continuousAt (Ioi_mem_nhds hG')
+     refine (h1.congr ?_).continuousWithinAt
+     filter_upwards [Ioi_mem_nhds hG'] with y hy; rw [ite_eq_left (mem_Ioi.1 hy)]
+diff --git a/MLC/CtC.lean b/MLC/CtC.lean
+--- a/MLC/CtC.lean
++++ b/MLC/CtC.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.CtB
+@@ -84,7 +85,7 @@
+   have h1 : Measure.map C.G (C.AS.restrict S) ≤ (n : ℝ≥0∞) • C.AU := by
+     refine Measure.le_iff.2 fun A hA => ?_
+     rw [Measure.map_apply C.G_meas hA, Measure.restrict_apply (C.G_meas hA),
+-      C.area_eq _ ((C.G_meas hA).inter hS), smul_apply, smul_eq_mul, ← setLIntegral_const,
++      C.area_eq _ ((C.G_meas hA).inter hS), Measure.smul_apply, smul_eq_mul, ← setLIntegral_const,
+       ← lintegral_indicator hA]
+     refine lintegral_mono fun y => ?_
+     by_cases hy : y ∈ A
+diff --git a/MLC/CtG.lean b/MLC/CtG.lean
+--- a/MLC/CtG.lean
++++ b/MLC/CtG.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.CtF
+@@ -63,7 +64,7 @@
+       filter_upwards [h.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin, nhdsWithin_le_nhds (isOpen_ball.mem_nhds m0)] with z h1 h2 h3
+       exact h2 ((h0 z h3).1 h1)
+     exact h1.exists.elim fun _ h => h
+-  obtain ⟨n, g, g1, g2, g3⟩ := han.exists_eventuallyEq_pow_smul_ne_zero_iff.2 hnl
++  obtain ⟨n, g, g1, g2, g3⟩ := han.exists_eventuallyEq_pow_smul_nonzero_iff.2 hnl
+   simp only [sub_zero, smul_eq_mul] at g3
+   let q : ℂ → ℂ := update (fun z => f z / z ^ n) 0 (g 0)
+   have q0 : q 0 = g 0 := update_self _ _ _
+diff --git a/MLC/CtI.lean b/MLC/CtI.lean
+--- a/MLC/CtI.lean
++++ b/MLC/CtI.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Reflection
+@@ -24,8 +25,8 @@
+ lemma exists_prim_ext {f : ℂ → ℂ} {G : Set ℂ} (hG : Convex ℝ G) (hGo : IsOpen G) (hd : DifferentiableOn ℂ f G) {C : ℝ} (hC : ∀ z ∈ G, ‖f z‖ ≤ C) :
+     ∃ h : ℂ → ℂ, Continuous h ∧ ∀ z ∈ G, HasDerivAt h (f z) z := by
+   obtain ⟨F, hF⟩ := Passage.exists_primitive hG hGo hd
+-  have h1 := hG.lipschitzOnWith_of_nnNorm_deriv_le (𝕜 := ℂ) (f := F) (C := C.toNNReal) (fun z hz => (hF z hz).differentiableAt) fun z hz => by
+-    rw [(hF z hz).deriv, ← NNReal.coe_le_coe, coe_nnNorm]; exact (hC z hz).trans (Real.le_coe_toNNReal C)
++  have h1 := hG.lipschitzOnWith_of_nnnorm_deriv_le (𝕜 := ℂ) (f := F) (C := C.toNNReal) (fun z hz => (hF z hz).differentiableAt) fun z hz => by
++    rw [(hF z hz).deriv, ← NNReal.coe_le_coe, coe_nnnorm]; exact (hC z hz).trans (Real.le_coe_toNNReal C)
+   obtain ⟨h, h2, h3⟩ := h1.extend_finite_dimension
+   refine ⟨h, h2.continuous, fun z hz => (hF z hz).congr_of_eventuallyEq ?_⟩
+   filter_upwards [hGo.mem_nhds hz] with w hw using (h3 hw).symm
+diff --git a/MLC/CtO.lean b/MLC/CtO.lean
+--- a/MLC/CtO.lean
++++ b/MLC/CtO.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.CtN
+@@ -252,7 +253,7 @@
+     have r2 : iq O q ℓ'.1.1.1 (Y.vp (Y.pos (ℓ', y'))) = pt (ℓ', y') := by rw [Y.vp_pos _ n2]; exact Y.iq_q (Y.pt_mem n2)
+     rw [hsu, e1, r1, r2]; simp [pt]
+   calc _ ≤ ∑' k, ((ν X L e).prod (ν X L e)) (E k) := (measure_mono hsub).trans (measure_iUnion_le _)
+-    _ ≤ ∑' k, ∫⁻ z in S k, Y.WW z * Y.WW (τ z) ∂AS := tsum_le_tsum fun k => (pairs_le Y.meas_L _ _ _).trans (piece k)
++    _ ≤ ∑' k, ∫⁻ z in S k, Y.WW z * Y.WW (τ z) ∂AS := ENNReal.tsum_le_tsum fun k => (pairs_le Y.meas_L _ _ _).trans (piece k)
+     _ = ∑' k, ∫⁻ z in S k, Y.grad L₁ z * Y.grad L₂ (τ z) ∂AS := tsum_congr fun k => setLIntegral_congr_fun (hS k) fun z hz => by
+         obtain ⟨-, ⟨z1, b1, rfl⟩, z2, c1, d1⟩ := hz
+         rw [← d1, grad, grad, indicator_of_mem (show Y.pos z1 ∈ Y.pos '' Y.DL L₁ from ⟨z1, b1.1, rfl⟩), indicator_of_mem (show Y.pos z2 ∈ Y.pos '' Y.DL L₂ from ⟨z2, c1.1, rfl⟩)]
+diff --git a/MLC/Cusps.lean b/MLC/Cusps.lean
+--- a/MLC/Cusps.lean
++++ b/MLC/Cusps.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Koebe
+@@ -2737,9 +2738,9 @@
+   set h₁ := dslope h 0
+   set h₂ := dslope h₁ 0
+   set h₃ := dslope h₂ 0 with hh₃
+-  have a1 : AnalyticAt ℂ h₁ 0 := hh.dslope 0
+-  have a2 : AnalyticAt ℂ h₂ 0 := a1.dslope 0
+-  have a3 : AnalyticAt ℂ h₃ 0 := a2.dslope 0
++  have a1 : AnalyticAt ℂ h₁ 0 := ⟨_, hh.choose_spec.has_fpower_series_dslope_fslope⟩
++  have a2 : AnalyticAt ℂ h₂ 0 := ⟨_, a1.choose_spec.has_fpower_series_dslope_fslope⟩
++  have a3 : AnalyticAt ℂ h₃ 0 := ⟨_, a2.choose_spec.has_fpower_series_dslope_fslope⟩
+   have e1 : ∀ z, h z = z * h₁ z := fun z => by simpa [h0] using (sub_smul_dslope h 0 z).symm
+   have e2 : ∀ z, h₁ z = h₁ 0 + z * h₂ z := fun z => by
+     have := sub_smul_dslope h₁ 0 z; simp only [sub_zero, smul_eq_mul] at this; rw [this]; ring
+@@ -2773,7 +2774,7 @@
+ lemma four_sq {k : ℂ → ℂ} (hk : AnalyticAt ℂ k 0) (h0 : k 0 = 0) :
+     Tendsto (fun s : ℝ => four (fun z => (k z).re ^ 2) s / s ^ 2) (𝓝[>] 0) (𝓝 (2 * ‖deriv k 0‖ ^ 2)) := by
+   set k₁ := dslope k 0 with hk₁
+-  have a1 : AnalyticAt ℂ k₁ 0 := hk.dslope 0
++  have a1 : AnalyticAt ℂ k₁ 0 := ⟨_, hk.choose_spec.has_fpower_series_dslope_fslope⟩
+   have e1 : ∀ z, k z = z * k₁ z := fun z => by simpa [h0] using (sub_smul_dslope k 0 z).symm
+   have k10 : k₁ 0 = deriv k 0 := dslope_same k 0
+   have hc : ∀ u : ℂ, Tendsto (fun s : ℝ => (u * k₁ (u * s)).re ^ 2) (𝓝[>] 0) (𝓝 ((u * deriv k 0).re ^ 2)) := fun u => by
+@@ -3606,7 +3607,7 @@
+         simp only [dsq]
+         rw [← e1, mul_pow, ENNReal.ofReal_mul (by positivity)]; ring
+     _ ≤ ∑' n, ∫⁻ z in S n, ∑' w : fib P v, k (pd w z) * dsq z := by
+-        refine _root_.tsum_le_tsum fun n => setLIntegral_mono' (hSm n) fun z hz => ?_
++        refine ENNReal.tsum_le_tsum fun n => setLIntegral_mono' (hSm n) fun z hz => ?_
+         rw [ENNReal.tsum_mul_right]
+         gcongr
+         exact hH z (hSb n hz)
+@@ -3620,7 +3621,7 @@
+         have e1 := g6 w w w.2.1 z hzb
+         rw [g4, pd_zero] at e1
+         rw [e1, ← hiso w z hzb]; ring
+-    _ = ∑' q : ℕ × fib P v, ∫⁻ z in γ q.2 '' S q.1, k ‖z‖ * dsq z := (_root_.tsum_prod
++    _ = ∑' q : ℕ × fib P v, ∫⁻ z in γ q.2 '' S q.1, k ‖z‖ * dsq z := (ENNReal.tsum_prod
+         (f := fun n (w : fib P v) => ∫⁻ z in γ w '' S n, k ‖z‖ * dsq z)).symm
+     _ = ∫⁻ z in ⋃ q : ℕ × fib P v, γ q.2 '' S q.1, k ‖z‖ * dsq z := by
+         rw [lintegral_iUnion]
+@@ -3755,7 +3756,7 @@
+     _ = ∑ w ∈ S, Real.log (kk (pd w z)) := Real.log_prod fun w hw => (one_pos.trans_le (hk2 w hw)).ne'
+     _ ≤ T.toReal := by
+       rw [← ENNReal.ofReal_le_iff_le_toReal hTt, ENNReal.ofReal_sum_of_nonneg fun w hw => Real.log_nonneg (hk2 w hw)]
+-      refine le_trans (le_of_eq (Finset.sum_congr rfl fun w hw => ?_)) (_root_.sum_le_tsum S)
++      refine le_trans (le_of_eq (Finset.sum_congr rfl fun w hw => ?_)) (ENNReal.sum_le_tsum S)
+       rw [indicator_of_mem]; exact ((hSmem w).1 hw).1
+ 
+ end PartO
+diff --git a/MLC/Cylinder.lean b/MLC/Cylinder.lean
+--- a/MLC/Cylinder.lean
++++ b/MLC/Cylinder.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/Delay.lean b/MLC/Delay.lean
+--- a/MLC/Delay.lean
++++ b/MLC/Delay.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.FiniteOrbit
+@@ -582,7 +583,8 @@
+   rw [mem_Om, orbit_Gr hc]; positivity
+ 
+ lemma basin_sub_Om (c : ℂ) (i : ℕ) (s : ℝ) : basin c i ⊆ Om c s := fun z hz => by
+-  have h1 : Gr c z = 0 := interior_subset (connectedComponentIn_subset _ _ hz)
++  have h1 : Gr c z = 0 :=
++    show z ∈ {w | Gr c w = 0} from interior_subset (connectedComponentIn_subset _ _ hz)
+   rw [mem_Om, h1]; positivity
+ 
+ /-- the derivative of `f^{n-i}` at `w_i` -/
+diff --git a/MLC/DhF.lean b/MLC/DhF.lean
+--- a/MLC/DhF.lean
++++ b/MLC/DhF.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.TnEF
+@@ -227,7 +228,7 @@
+   refine ⟨⟨n1, n4, n3, s1, s3, s5, s6⟩, ⟨⟨hR, d2, ?_, ?_, fun w hw => ?_⟩, by linarith, fun w hw => ?_, ?_⟩, ?_, ?_, n6, fun w hw => ?_⟩
+   · exact ((hkd.comp (s1.comp (by fun_prop) m3) fun w hw => bbD (m4 w hw)).sub_const v).div_const _
+   · intro x hx y hy e
+-    exact mul_left_cancel₀ hac (s2 (m3 x hx) (m3 y hy) (hki (bbD (m4 x hx)) (bbD (m4 y hy)) (sub_left_injective ((div_left_inj₀ hac2).1 e))))
++    exact mul_left_cancel₀ hac (s2 (m3 x hx) (m3 y hy) (hki (bbD (m4 x hx)) (bbD (m4 y hy)) (sub_left_injective ((div_left_inj' hac2).1 e))))
+   · rw [norm_div, hna, div_le_iff₀ ha2]
+     exact (norm_sub_le _ _).trans (by linarith [hr _ (bbD (m4 w hw))])
+   · rw [hφq w hw, ← c4 _ (n2 _ (m4 w hw)), s5 _ (m3 w hw), mul_pow]
+@@ -376,7 +377,7 @@
+   have hP : Pair p (r / a) ρ := by
+     rw [hpw]
+     have m : MapsTo (fun w : ℂ => (a : ℂ) * w) (ball 0 (r / a)) (ball 0 1) := fun w hw => bbD (ball_subset_ball (by linarith) (mR w hw))
+-    refine ⟨hR, d2, (hkd.comp (by fun_prop) m).div_const _, fun x hx y hy e => mul_left_cancel₀ hac (hki (m hx) (m hy) ((div_left_inj₀ hac2).1 e)), fun w hw => ?_⟩
++    refine ⟨hR, d2, (hkd.comp (by fun_prop) m).div_const _, fun x hx y hy e => mul_left_cancel₀ hac (hki (m hx) (m hy) ((div_left_inj' hac2).1 e)), fun w hw => ?_⟩
+     rw [norm_div, hna, div_le_iff₀ ha2]; exact (hr _ (m hw)).trans d1.le
+   set Z := ψ '' closedBall 0 a₁ with hZ
+   have hZc : IsCompact Z := (isCompact_closedBall _ _).image_of_continuousOn (h1.diff.continuousOn.mono b1D)
+diff --git a/MLC/DiskGeom.lean b/MLC/DiskGeom.lean
+--- a/MLC/DiskGeom.lean
++++ b/MLC/DiskGeom.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/DynRC.lean b/MLC/DynRC.lean
+--- a/MLC/DynRC.lean
++++ b/MLC/DynRC.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.DynRB
+@@ -178,7 +179,7 @@
+   have hln : ‖l‖ = 1 := by
+     refine le_antisymm hl2 (not_lt.1 fun h => ?_)
+     obtain ⟨s, h2⟩ := (hlim.eventually ((Centers.isOpen_intK c).mem_nhds (attr_intK hm hx h))).exists
+-    have h4 : Gr c (p s) = 0 := interior_subset h2
++    have h4 : Gr c (p s) = 0 := interior_subset (s := {x | Gr c x = 0}) h2
+     rw [P.gr_real] at h4
+     exact absurd h4 (Real.exp_pos s).ne'
+   have hK : (KJ c).Nonempty := KJ_nonempty c
+diff --git a/MLC/DynRE.lean b/MLC/DynRE.lean
+--- a/MLC/DynRE.lean
++++ b/MLC/DynRE.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.DynRD
+@@ -68,7 +69,7 @@
+   · have := hGa.localInverse_apply_image hG.hasFDerivAt (by simp)
+     exact congrArg Prod.snd this
+   · have h2 : AnalyticAt ℂ (hGa.localInverse hG.hasFDerivAt (by simp)) (G (c₀, w)) := hinv.analyticAt
+-    filter_upwards [h2.eventually_analyticAt, (hGa.hasStrictFDerivAt hG.hasFDerivAt (by simp)).eventually_right_inverse] with p h3 h4
++    filter_upwards [h2.eventually_analyticAt, (hGa.hasStrictFDerivAt' hG.hasFDerivAt (by simp)).eventually_right_inverse] with p h3 h4
+     refine ⟨(ContinuousLinearMap.snd ℂ ℂ ℂ).analyticAt _ |>.comp h3, ?_⟩
+     have h5 := congrArg Prod.fst h4; have h6 := congrArg Prod.snd h4
+     simp only [G] at h5 h6
+diff --git a/MLC/FbrG.lean b/MLC/FbrG.lean
+--- a/MLC/FbrG.lean
++++ b/MLC/FbrG.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/FlL.lean b/MLC/FlL.lean
+--- a/MLC/FlL.lean
++++ b/MLC/FlL.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/FlowA.lean b/MLC/FlowA.lean
+--- a/MLC/FlowA.lean
++++ b/MLC/FlowA.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/FlowB.lean b/MLC/FlowB.lean
+--- a/MLC/FlowB.lean
++++ b/MLC/FlowB.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.FlowA
+@@ -170,7 +171,7 @@
+     rw [e, h3]; simp
+   have hk : AnalyticAt ℂ (dslope q 0) 0 := by
+     obtain ⟨p, hp⟩ := hq
+-    exact ⟨_, hp.dslope_fslope⟩
++    exact ⟨_, hp.has_fpower_series_dslope_fslope⟩
+   have hun : AnalyticAt ℂ (fun u : ℂ => u ^ N * g u) 0 := (analyticAt_id.pow N).mul E.an
+   have hu0 : (fun u : ℂ => u ^ N * g u) 0 = 0 := by simp [E.hN.ne']
+   refine ⟨fun u => -(N * A)⁻¹ * g u * dslope q 0 (u ^ N * g u) - 1, ?_, ?_, ?_⟩
+@@ -339,8 +340,11 @@
+     have h3 : Zk = ((k : ℝ) : ℂ) * (Zk / k) := by push_cast; field_simp
+     have h4 : Zk ^ (-(1 / (N : ℂ))) = ((k : ℝ) : ℂ) ^ (-(1 / (N : ℂ))) * (Zk / k) ^ (-(1 / (N : ℂ))) := by
+       conv_lhs => rw [h3]
+-      refine mul_cpow ?_ _
+-      rw [arg_ofReal_of_nonneg hk0.le, zero_add]; exact ⟨neg_pi_lt_arg _, arg_le_pi _⟩
++      have ha : ((k : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr hk0.ne'
++      have hz : Zk ≠ 0 := slitPlane_ne_zero (V_slit hR₀0.le ((hAb v hv).iter' (V_mono hRR hZ) k))
++      have hb := div_ne_zero hz hkc
++      rw [cpow_def_of_ne_zero (mul_ne_zero ha hb), cpow_def_of_ne_zero ha,
++        cpow_def_of_ne_zero hb, log_ofReal_mul hk0 hb, ofReal_log hk0.le, add_mul, exp_add]
+     have h5 : (((k : ℝ) ^ (1 / (N : ℝ)) : ℝ) : ℂ) * ((k : ℝ) : ℂ) ^ (-(1 / (N : ℂ))) = 1 := by
+       rw [ofReal_cpow hk0.le, cpow_neg, show ((1 / (N : ℝ) : ℝ) : ℂ) = 1 / (N : ℂ) by push_cast; rfl]
+       exact mul_inv_cancel₀ (by rw [Ne, cpow_eq_zero_iff]; push_cast; tauto)
+diff --git a/MLC/FlowC.lean b/MLC/FlowC.lean
+--- a/MLC/FlowC.lean
++++ b/MLC/FlowC.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.FlowB
+@@ -89,7 +90,7 @@
+     have h1 : HasDerivAt h (deriv h 0) (P 0) := by rw [hP0]; exact hha.differentiableAt.hasDerivAt
+     have h2 := (h1.comp (0 : ℂ) hPd).congr_of_eventuallyEq (f₁ := id) (by filter_upwards [hl'] with u hu using hu.symm)
+     have := h2.unique (hasDerivAt_id 0); rwa [mul_one] at this
+-  have hm : AnalyticAt ℂ (dslope h 0) 0 := by obtain ⟨p, hp⟩ := hha; exact ⟨_, hp.dslope_fslope⟩
++  have hm : AnalyticAt ℂ (dslope h 0) 0 := by obtain ⟨p, hp⟩ := hha; exact ⟨_, hp.has_fpower_series_dslope_fslope⟩
+   have hw : ∀ w, h w = w * dslope h 0 w := fun w => by
+     have := sub_smul_dslope h 0 w; rw [sub_zero, hh0, sub_zero, smul_eq_mul] at this; exact this.symm
+   refine ⟨h, fun w => -(dslope h 0 w) ^ (N + 1) * g (h w), ⟨E.hN, neg_ne_zero.2 E.hA, ?_, ?_, ?_⟩, hl', hr'⟩
+diff --git a/MLC/FlowD.lean b/MLC/FlowD.lean
+--- a/MLC/FlowD.lean
++++ b/MLC/FlowD.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.FlowC
+@@ -56,7 +57,7 @@
+ 
+ lemma int_pre {z : ℂ} (h : f c z ∈ intK c) : z ∈ intK c := by
+   refine interior_maximal (t := f c ⁻¹' intK c) (fun w hw => ?_) ((isOpen_intK c).preimage (differentiable_f c).continuous) h
+-  have h1 : Gr c (f c w) = 0 := interior_subset hw
++  have h1 : Gr c (f c w) = 0 := interior_subset (s := {x | Gr c x = 0}) hw
+   have h2 := Gr_iter c w 1
+   rw [iterate_one, h1] at h2
+   show Gr c w = 0; linarith
+diff --git a/MLC/Funnel.lean b/MLC/Funnel.lean
+--- a/MLC/Funnel.lean
++++ b/MLC/Funnel.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Sides
+@@ -688,7 +689,8 @@
+     · refine lintegral_congr fun t => ?_
+       have hS : (t + y * I : ℂ) ∈ S m := by simp [S]; exact hy
+       by_cases h7 : r₁ < ‖E (t + y * I) - x‖ ∧ ‖E (t + y * I) - x‖ < r₂
+-      · rw [W, indicator_of_mem (by exact h7), indicator_of_mem (show _ ∧ _ from ⟨hS, h7⟩)]
++      · rw [W, indicator_of_mem (by exact h7), indicator_of_mem
++        (show (t + y * I : ℂ) ∈ {z ∈ S m | r₁ < ‖E z - x‖ ∧ ‖E z - x‖ < r₂} from ⟨hS, h7⟩)]
+       · rw [W, indicator_of_notMem (by exact h7), indicator_of_notMem (by exact fun h => h7 h.2)]
+   have h8 : ENNReal.ofReal (m * L ^ 2) ≤ ENNReal.ofReal (2 * π * L) := by
+     refine le_trans ?_ (area_W hE hi (x := x) h1 h2)
+@@ -720,7 +722,8 @@
+     have hS : (t + y * I : ℂ) ∈ S m := by simp [S]; exact hy
+     by_cases h7 : r₁ < ‖E (t + y * I) - x‖ ∧ ‖E (t + y * I) - x‖ < r₂
+     · simp only [W]
+-      rw [indicator_of_mem (by exact h7), indicator_of_mem (show _ ∧ _ from ⟨hS, h7⟩)]; simp
++      rw [indicator_of_mem (by exact h7), indicator_of_mem
++        (show (t + y * I : ℂ) ∈ {z ∈ S m | r₁ < ‖E z - x‖ ∧ ‖E z - x‖ < r₂} from ⟨hS, h7⟩)]; simp
+     · simp only [W]
+       rw [indicator_of_notMem (by exact h7), indicator_of_notMem (by exact fun h => h7 h.2)]
+   have h8 : ENNReal.ofReal (L ^ 2 / m) ≤ ENNReal.ofReal (2 * π * L) := by
+@@ -1192,12 +1195,12 @@
+       · simpa using .inr (by linarith)
+     have h1 := hlow _ (S_mono ht hz) (by simpa using .inl (by linarith))
+     rcases isPreconnected_iff_subset_of_disjoint.1 hρ u v hu hv (subset_union_right.trans huv)
+-      (eq_empty_of_subset (inter_subset_inter_left _ subset_union_right) hd) with h | h
++      (Set.subset_eq_empty (inter_subset_inter_left _ subset_union_right) hd) with h | h
+     · exact union_subset hK h
+     · exact absurd (hd.subset ⟨.inr ⟨_, hz, rfl⟩, h1, h ⟨_, hz, rfl⟩⟩) (notMem_empty _)
+   intro u v hu hv huv hd
+   rcases isPreconnected_iff_subset_of_disjoint.1 C.conn.isPreconnected u v hu hv (subset_union_left.trans huv)
+-    (eq_empty_of_subset (inter_subset_inter_left _ subset_union_left) hd) with h | h
++    (Set.subset_eq_empty (inter_subset_inter_left _ subset_union_left) hd) with h | h
+   · exact .inl (key u v hu hv huv hd h)
+   · exact .inr (key v u hv hu (by rwa [union_comm]) (by rwa [inter_comm v u]) h)
+ 
+@@ -1234,7 +1237,7 @@
+       exact absurd (.inl ha) (h ▸ mem_univ a : a ∈ (D K ρ t)ᶜ ∩ v).1
+   intro u v hu hv huv hd
+   rcases isPreconnected_iff_subset_of_disjoint_closed.1 hlc u v hu hv (hlv.trans huv)
+-    (eq_empty_of_subset (inter_subset_inter_left _ hlv) hd) with h | h
++    (Set.subset_eq_empty (inter_subset_inter_left _ hlv) hd) with h | h
+   · exact .inl (key u v hu hv huv hd h)
+   · exact .inr (key v u hv hu (by rwa [union_comm]) (by rwa [inter_comm v u]) h)
+ 
+diff --git a/MLC/FunnelFacts.lean b/MLC/FunnelFacts.lean
+--- a/MLC/FunnelFacts.lean
++++ b/MLC/FunnelFacts.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.FunnelFactsB
+@@ -99,7 +100,7 @@
+   · have hs : Surjective F := fun w => by
+       by_cases h : w = F x₀
+       · exact ⟨x₀, h.symm⟩
+-      · exact nonempty_of_ncard_ne_zero (by rw [H.two w h]; norm_num)
++      · exact show (F ⁻¹' {w}).Nonempty from nonempty_of_ncard_ne_zero (by rw [H.two w h]; norm_num)
+     rw [← C.pre, zero_add]; exact image_preimage_eq _ hs
+   · exact C.onto i h hi
+ 
+diff --git a/MLC/FunnelFactsB.lean b/MLC/FunnelFactsB.lean
+--- a/MLC/FunnelFactsB.lean
++++ b/MLC/FunnelFactsB.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.FunnelFactsA
+@@ -78,7 +79,7 @@
+   have hz₀ := mid_mem hm
+   obtain ⟨a, b, hab, hf⟩ := Set.ncard_eq_two.1 (B.two _ (h0 _ hz₀))
+   have ha : F a = _ := (hf ▸ mem_insert a {b} : a ∈ F ⁻¹' {E' _})
+-  have hb : F b = _ := (hf ▸ mem_insert_of_mem a rfl : b ∈ F ⁻¹' {E' _})
++  have hb : F b = _ := (hf ▸ mem_insert_of_mem a (mem_singleton b) : b ∈ F ⁻¹' {E' _})
+   obtain ⟨R, r1, r2, r3⟩ := dbl_lift B (convex_S m) hE h0 hz₀ ha
+   obtain ⟨R', r1', r2', r3'⟩ := dbl_lift B (convex_S m) hE h0 hz₀ hb
+   have hne : ∀ z ∈ S m, R z ≠ R' z := fun z hz h => hab (by
+diff --git a/MLC/GehrA.lean b/MLC/GehrA.lean
+--- a/MLC/GehrA.lean
++++ b/MLC/GehrA.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
+@@ -153,7 +154,8 @@
+   have h1 : ∑ q ∈ T, volume.real {x : ℝ | ⌊x / r⌋ = q} = T.card * r := by
+     rw [Finset.sum_congr rfl fun q _ => by rw [h0 q, Real.volume_real_Ico_of_le (by nlinarith)], Finset.sum_congr rfl fun q _ => show _ = r by ring]
+     simp
+-  rw [← h1, ← measureReal_biUnion_finset (fun q _ q' _ h => Set.disjoint_left.2 fun x (h1 : ⌊x / r⌋ = q) (h2 : ⌊x / r⌋ = q') => h (h1.symm.trans h2)) (fun q _ => by rw [h0]; exact measurableSet_Ico) fun q _ => by rw [h0]; exact measure_Ico_lt_top.ne]
++  rw [← h1, ← measureReal_biUnion_finset (f := fun q : ℤ => {x : ℝ | ⌊x / r⌋ = q})
++    (fun q _ q' _ h => Set.disjoint_left.2 fun x (h1 : ⌊x / r⌋ = q) (h2 : ⌊x / r⌋ = q') => h (h1.symm.trans h2)) (fun q _ => by rw [h0]; exact measurableSet_Ico) fun q _ => by rw [h0]; exact measure_Ico_lt_top.ne]
+   refine measureReal_mono (iUnion₂_subset fun q hq x hx => ?_) hF.cthickening.measure_ne_top
+   obtain ⟨x', hx', h2⟩ := hT q hq
+   have h3 : x' ∈ {x : ℝ | ⌊x / r⌋ = q} := h2
+@@ -348,7 +350,7 @@
+   have := Measure.nullSingletonClass_hausdorff ℂ one_pos
+   have h1 : ∀ i ∈ Finset.range E.1, ENNReal.ofReal (dist (g (E.2 i).1) (g (E.2 i).2)) ≤ μH[1] (g '' uIoc (E.2 i).1 (E.2 i).2) := fun i hi => by
+     refine (dist_le_hausdorff (isPreconnected_uIcc.image g (hgc.mono (hsub i hi))) (mem_image_of_mem g left_mem_uIcc) (mem_image_of_mem g right_mem_uIcc)).trans ?_
+-    have e : uIcc (E.2 i).1 (E.2 i).2 = insert (min (E.2 i).1 (E.2 i).2) (uIoc (E.2 i).1 (E.2 i).2) := (insert_left_Ioc min_le_max).symm
++    have e : uIcc (E.2 i).1 (E.2 i).2 = insert (min (E.2 i).1 (E.2 i).2) (uIoc (E.2 i).1 (E.2 i).2) := (Set.Ioc_insert_left min_le_max).symm
+     rw [e, image_insert_eq, insert_eq]
+     exact (measure_union_le _ _).trans (by rw [measure_singleton, zero_add])
+   have h2 : ∑ i ∈ Finset.range E.1, μH[1] (g '' uIoc (E.2 i).1 (E.2 i).2) ≤ μH[1] (g '' S) := by
+diff --git a/MLC/HybridCharts.lean b/MLC/HybridCharts.lean
+--- a/MLC/HybridCharts.lean
++++ b/MLC/HybridCharts.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Return
+@@ -1335,7 +1336,7 @@
+   obtain ⟨h1, h2⟩ := rc_one_two hp hA
+   have h3 : (hR p U c).1 ⟨z, hz⟩ = ∑ k ∈ Finset.range ((FF p).natDegree + 3), if k = 1 ∨ k = 2 then 0 else rc p k c * z ^ k := by
+     rw [hR]
+-    simp only [AddSubmonoidClass.coe_finsetSum, sum_apply]
++    rw [AddSubmonoidClass.coe_finsetSum, ← BoundedContinuousFunction.evalCLM_apply ℂ, map_sum]
+     refine Finset.sum_congr rfl fun k _ => ?_
+     split_ifs with hk
+     · rfl
+@@ -2291,7 +2292,7 @@
+   have hd : ∀ k, iteratedDeriv k (fn h) 0 = iteratedDeriv k (fn h') 0 := fun k => by
+     have h3 : (k.factorial : ℂ) ≠ 0 := by exact_mod_cast k.factorial_ne_zero
+     have := he k
+-    rwa [tc, tc, div_left_inj₀ h3] at this
++    rwa [tc, tc, div_left_inj' h3] at this
+   have h1 : fn h =ᶠ[𝓝 0] fn h' := by
+     have e1 := (ha h 0 h0).hasFPowerSeriesAt
+     have e2 := (ha h' 0 h0).hasFPowerSeriesAt
+diff --git a/MLC/HypJB.lean b/MLC/HypJB.lean
+--- a/MLC/HypJB.lean
++++ b/MLC/HypJB.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.HypJA
+@@ -227,7 +228,7 @@
+     | succ j ih => exact ⟨by rw [iterate_succ_apply']; exact R.B_maps ih.1, by rw [Nat.mul_succ, add_comm, iterate_add_apply, ih.2, R.B_conj _ ih.1, iterate_succ_apply']⟩
+   obtain ⟨α, hα, hα1, hgeo⟩ := geo hϑ0 hϑ1 M
+   have hzK : ∀ ζ ∈ ball (0 : ℂ) 1, ∀ i, ‖(f c)^[i] (φ ζ)‖ ≤ 1 + ‖c‖ := fun ζ hζ i => norm_le_of_Gr' (by
+-    rw [Gr_iter, show Gr c (φ ζ) = 0 from interior_subset (cp_sub (H.maps hζ)), mul_zero])
++    rw [Gr_iter, show Gr c (φ ζ) = 0 from interior_subset (s := {x | Gr c x = 0}) (cp_sub (H.maps hζ)), mul_zero])
+   -- the estimate near the circle
+   set A := (M : ℝ) / (1 - ρ) with hA
+   have hA0 : 0 < A := div_pos (by exact_mod_cast b3) (by linarith)
+diff --git a/MLC/JulExt.lean b/MLC/JulExt.lean
+--- a/MLC/JulExt.lean
++++ b/MLC/JulExt.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.HypJB
+@@ -225,7 +226,7 @@
+ theorem ext_attr (hRM : Ident.RiemannMapping) {w : ℂ} {n : ℕ} (hn : 0 < n) (hw : (f c)^[n] w = w) (hd : ‖deriv (f c)^[n] w‖ < 1) (hΦ : Boettcher c Φ) :
+     ∃ ψ : ℂ → ℂ, ContinuousOn ψ {z | 1 ≤ ‖z‖} ∧ EqOn ψ Φ {z | 1 < ‖z‖} ∧ frontier {z | Gr c z = 0} ⊆ ψ '' sphere 0 1 := by
+   obtain ⟨L, η, -, hLK, T⟩ := exists_trap hn hw hd (crit_to hRM hn hw hd)
+-  exact ext_of_trap hΦ T fun z hz => interior_subset (hLK hz)
++  exact ext_of_trap hΦ T fun z hz => interior_subset (s := {x | Gr c x = 0}) (hLK hz)
+ 
+ /-- **`ArmWire.JuliaExt`**: the case in which `0` is periodic -/
+ theorem juliaExt : ArmWire.JuliaExt := fun c n Φ hn h0 hΦ => by
+@@ -237,6 +238,6 @@
+       rw [← h0]; conv_rhs => rw [show n = n - 1 + 1 by omega, iterate_succ_apply]
+       simp [f]
+     rw [h1]; exact mem_ball_self hs⟩
+-  exact ext_of_trap hΦ T fun z hz => interior_subset (hLK hz)
++  exact ext_of_trap hΦ T fun z hz => interior_subset (s := {x | Gr c x = 0}) (hLK hz)
+ 
+ end MLC.HypJ
+diff --git a/MLC/JulExtB.lean b/MLC/JulExtB.lean
+--- a/MLC/JulExtB.lean
++++ b/MLC/JulExtB.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.JulExt
+@@ -528,7 +529,7 @@
+   have hint : v ∉ Centers.intK c := fun h => by
+     have h1 := hθ.eventually ((Centers.isOpen_intK c).mem_nhds h)
+     obtain ⟨t, h2, h3⟩ := (h1.and self_mem_nhdsWithin).exists
+-    have h4 : Gr c (Crossing.rayG Φ θ t) = 0 := interior_subset h2
++    have h4 : Gr c (Crossing.rayG Φ θ t) = 0 := interior_subset (s := {x | Gr c x = 0}) h2
+     rw [X.gr θ t h3] at h4
+     exact absurd h4 (ne_of_gt h3)
+   have hd : deriv (f c)^[nm] v ≠ 0 := fun h => hint (attr_intK hn hv (by rw [h, norm_zero]; exact one_pos))
+diff --git a/MLC/KahnTreeBase.lean b/MLC/KahnTreeBase.lean
+--- a/MLC/KahnTreeBase.lean
++++ b/MLC/KahnTreeBase.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.AlignModel
+@@ -156,12 +157,12 @@
+   let F := A.fin.toFinset
+   have hF : ∀ {y}, y ∈ F ↔ y ∈ Y := A.fin.mem_toFinset
+   refine ⟨∑ y ∈ F, ν y, ⟨?_⟩, fun w => ?_, ?_⟩
+-  · rw [_root_.sum_apply]
++  · rw [Measure.finsetSum_apply]
+     exact ENNReal.sum_lt_top.2 fun y hy => by have := n1 y (hF.1 hy); exact measure_lt_top _ _
+-  · rw [_root_.sum_apply]; exact Finset.sum_eq_zero fun y hy => n2 y (hF.1 hy) w
++  · rw [Measure.finsetSum_apply]; exact Finset.sum_eq_zero fun y hy => n2 y (hF.1 hy) w
+   have base : ∀ y ∈ Y, ∀ u ∈ ⟦o, y⟧, ∀ v ∈ ⟦o, y⟧, u ≠ v → 0 < (∑ y ∈ F, ν y) ⟦u, v⟧ := fun y hy u hu v hv hne => by
+     have hK := A.segK A.ho (A.hY hy)
+-    rw [_root_.sum_apply]
++    rw [Measure.finsetSum_apply]
+     refine lt_of_lt_of_le ?_ (Finset.single_le_sum (f := fun y => ν y ⟦u, v⟧) (fun _ _ => zero_le) (hF.2 hy))
+     exact n3 y hy u hu v hv hne _ (A.pre (hK hu) (hK hv)) (A.cpt (hK hu) (hK hv)).isClosed (A.sub' A.ho (A.hY hy) hu hv) (A.left (hK hu) (hK hv)) (A.right (hK hu) (hK hv))
+   intro u hu v hv hne
+diff --git a/MLC/LemmaA2.lean b/MLC/LemmaA2.lean
+--- a/MLC/LemmaA2.lean
++++ b/MLC/LemmaA2.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.QuadDiff
+@@ -3458,7 +3459,8 @@
+ 
+ lemma isOpen_W0 : IsOpen (W0 𝒰 B j) := (IdAt.isOpen _ _).connectedComponentIn
+ lemma W0_pre : IsPreconnected (W0 𝒰 B j) := isPreconnected_connectedComponentIn
+-lemma W0_sub {x : ℂ} (hx : x ∈ W0 𝒰 B j) : IdAt 𝒰 (fun n => GG (B n) (j n)) x := connectedComponentIn_subset _ _ hx
++lemma W0_sub {x : ℂ} (hx : x ∈ W0 𝒰 B j) : IdAt 𝒰 (fun n => GG (B n) (j n)) x :=
++  connectedComponentIn_subset {y | IdAt 𝒰 (fun n => GG (B n) (j n)) y} 0 hx
+ 
+ /-- Filled hulls of compact subsets of `W` lie in `W` (the maximum principle). -/
+ lemma W0_hull {K : Set ℂ} (hK : IsCompact K) (hKW : K ⊆ W0 𝒰 B j) {x : ℂ} (hx : x ∉ K)
+diff --git a/MLC/Linearize.lean b/MLC/Linearize.lean
+--- a/MLC/Linearize.lean
++++ b/MLC/Linearize.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Multiplier
+@@ -46,8 +47,8 @@
+     (hμ : HasDerivAt h μ 0) {c : ℝ} (hc : ‖μ‖ < c) (hc1 : c < 1) :
+     ∃ r > 0, ∃ C ≥ 0, DifferentiableOn ℂ h (ball 0 r) ∧
+       ∀ w ∈ ball (0 : ℂ) r, ‖h w - μ * w‖ ≤ C * ‖w‖ ^ 2 ∧ ∀ n : ℕ, ‖h^[n] w‖ ≤ c ^ n * ‖w‖ := by
+-  have hg := hh.dslope 0
+-  have hk := hg.dslope 0
++  have hg : AnalyticAt ℂ (dslope h 0) 0 := ⟨_, hh.choose_spec.has_fpower_series_dslope_fslope⟩
++  have hk : AnalyticAt ℂ (dslope (dslope h 0) 0) 0 := ⟨_, hg.choose_spec.has_fpower_series_dslope_fslope⟩
+   set g := dslope h 0
+   set k := dslope g 0
+   have hg0 : g 0 = μ := by simp [g, dslope_same, hμ.deriv]
+@@ -1123,7 +1124,8 @@
+     rw [h1 n, ← this, ← mul_assoc, ← mul_assoc, ← mul_pow, mul_inv_cancel₀ hD0, one_pow, one_mul]
+   have t1 : Tendsto (fun n : ℕ => ((D : ℂ)⁻¹) ^ n * w) atTop (𝓝 0) := by
+     simpa using (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hDn).mul_const w
+-  have t2 := (((hk.dslope 0).continuousAt.tendsto.comp t1).const_mul w)
++  have hd : AnalyticAt ℂ (dslope k 0) 0 := ⟨_, hk.choose_spec.has_fpower_series_dslope_fslope⟩
++  have t2 := (hd.continuousAt.tendsto.comp t1).const_mul w
+   rw [dslope_same] at t2
+   rw [mul_comm]
+   exact tendsto_nhds_unique (tendsto_const_nhds.congr h2) t2
+diff --git a/MLC/LitRenE.lean b/MLC/LitRenE.lean
+--- a/MLC/LitRenE.lean
++++ b/MLC/LitRenE.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.LitRenD
+@@ -388,7 +389,7 @@
+     have : m < (1 : ℤ) := by exact_mod_cast c2
+     obtain rfl : m = 0 := by omega
+     simp only [θ, Int.cast_zero, add_zero] at hm
+-    rw [div_left_inj₀ h2n.ne'] at hm
++    rw [div_left_inj' h2n.ne'] at hm
+     exact_mod_cast hm.symm
+   have hex : ∀ k, ∃ d w, 0 < d ∧ d ∣ n ∧ PerAng d (θ k) ∧ Asg R c d (θ k) w := fun k => by
+     obtain ⟨d, h1, h2, h3⟩ := exists_perAng hn0 (hθ k)
+diff --git a/MLC/LoopLength.lean b/MLC/LoopLength.lean
+--- a/MLC/LoopLength.lean
++++ b/MLC/LoopLength.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/LyC.lean b/MLC/LyC.lean
+--- a/MLC/LyC.lean
++++ b/MLC/LyC.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ public import NoWanderingDomains.Analysis.SingularIntegral.Beurling.Kernel
+ 
+ @[expose] public section
+diff --git a/MLC/LzA.lean b/MLC/LzA.lean
+--- a/MLC/LzA.lean
++++ b/MLC/LzA.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+@@ -119,7 +120,7 @@
+       (le_principal_iff.2 (show ∀ᶠ n in (U : Filter ℕ), a n v ∈ closedBall (0 : ℂ) (B * ∏ i, ‖v i‖) from Eventually.of_forall fun n => mem_closedBall_zero_iff.2 (hb n v)))
+     exact ⟨z, mem_closedBall_zero_iff.1 h1, h2⟩
+   choose g g1 g2 using hex
+-  let b : MultilinearMap (RingHom.id ℂ) (fun _ : Fin k => E) ℂ :=
++  let b : MultilinearMap ℂ (fun _ : Fin k => E) ℂ :=
+     { toFun := g
+       map_update_add' := fun v i x x' => tendsto_nhds_unique (g2 _) (((g2 _).add (g2 _)).congr fun n => ((a n).map_update_add v i x x').symm)
+       map_update_smul' := fun v i c x => tendsto_nhds_unique (g2 _) (((g2 _).const_smul c).congr fun n => ((a n).map_update_smul v i c x).symm) }
+diff --git a/MLC/Mandelbrot.lean b/MLC/Mandelbrot.lean
+--- a/MLC/Mandelbrot.lean
++++ b/MLC/Mandelbrot.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/McLD.lean b/MLC/McLD.lean
+--- a/MLC/McLD.lean
++++ b/MLC/McLD.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.McLC
+@@ -229,7 +230,7 @@
+     have h2 : HasDerivAt ((f c)^[l])^[n] (deriv (f c)^[l] x ^ n) x := HasDerivAt.iterate x ((iter_diff c l) x).hasDerivAt hx n
+     rw [← norm_pow, ← h2.deriv, ← Function.iterate_mul]
+     refine norm_deriv_le_of_forall_mem_sphere_norm_le (half_pos hr) (iter_diff c _).diffContOnCl fun z hz => hR _ ?_
+-    have h3 : Gr c z = 0 := interior_subset (hb (sphere_subset_ball (by linarith) hz))
++    have h3 : Gr c z = 0 := interior_subset (s := {x | Gr c x = 0}) (hb (sphere_subset_ball (by linarith) hz))
+     show Gr c _ = 0
+     rw [Gr_iter, h3, mul_zero]
+   obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (R / (r / 2)) hrep
+diff --git a/MLC/MilSA.lean b/MLC/MilSA.lean
+--- a/MLC/MilSA.lean
++++ b/MLC/MilSA.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.PullF
+@@ -173,7 +174,7 @@
+     have : m < (1 : ℤ) := by exact_mod_cast c2
+     obtain rfl : m = 0 := by omega
+     simp only [θ, Int.cast_zero, add_zero] at hm
+-    rw [div_left_inj₀ h2n.ne'] at hm
++    rw [div_left_inj' h2n.ne'] at hm
+     exact_mod_cast hm.symm
+   have hex : ∀ k, ∃ d w, 0 < d ∧ d ∣ n ∧ PerAng d (θ k) ∧ Asg R c d (θ k) w := fun k => by
+     obtain ⟨d, h1, h2, h3⟩ := exists_perAng hn0 (hθ k)
+diff --git a/MLC/MilSG.lean b/MLC/MilSG.lean
+--- a/MLC/MilSG.lean
++++ b/MLC/MilSG.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.QuadDiff
+@@ -251,7 +252,7 @@
+   rw [pushR_eq _ hu, ← h9] at h6
+   have hu2 : 0 < ‖2 * u‖ := norm_pos_iff.2 (mul_ne_zero two_ne_zero h5)
+   have e1 : qq c z p u / (2 * u) ^ 2 + qq c z p (-u) / (2 * -u) ^ 2 = (qq c z p u + qq c z p (-u)) / (2 * u) ^ 2 := by rw [add_div]; congr 2; ring
+-  rw [e1, mul_neg, norm_neg, norm_div, norm_pow, ← add_div, div_left_inj₀ (by positivity)] at h6
++  rw [e1, mul_neg, norm_neg, norm_div, norm_pow, ← add_div, div_left_inj' (by positivity)] at h6
+   exact h4.ne h6.symm
+ 
+ /-- **The sum of the residues is not `0`.** -/
+diff --git a/MLC/MilSH.lean b/MLC/MilSH.lean
+--- a/MLC/MilSH.lean
++++ b/MLC/MilSH.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.MilSG
+@@ -159,7 +160,7 @@
+   have hG0 : G (r, y) = (0, 0) := by simp only [G, RootP.Ms]; rw [C.fix, C.mult, sub_self, sub_self]
+   have g0 : g (0, 0) = (r, y) := by rw [← hG0]; exact hGa.localInverse_apply_image hG (by simp)
+   have gan : AnalyticAt ℂ g (0, 0) := by rw [← hG0]; exact (hGa.to_localInverse hG (by simp)).analyticAt
+-  have hs := hGa.hasStrictFDerivAt hG (by simp)
++  have hs := hGa.hasStrictFDerivAt' hG (by simp)
+   have r1 : ∀ᶠ q in 𝓝 ((0, 0) : ℂ × ℂ), G (g q) = q := by rw [← hG0]; exact hs.eventually_right_inverse
+   have r2 : ∀ᶠ x in 𝓝 (r, y), g (G x) = x := hs.eventually_left_inverse
+   have hgt : Tendsto g (𝓝 (0, 0)) (𝓝 (r, y)) := by have := gan.continuousAt.tendsto; rwa [g0] at this
+diff --git a/MLC/MilSI.lean b/MLC/MilSI.lean
+--- a/MLC/MilSI.lean
++++ b/MLC/MilSI.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.MilSH
+@@ -237,7 +238,7 @@
+       have h9 : m / (2 ^ N - 1) < b := by rw [div_lt_iff₀ h3]; linarith
+       exact ⟨⟨by linarith, by linarith, m, by field_simp; ring⟩, h8, h9⟩
+   have hle : ⌊(2 ^ N - 1) * a⌋ < ⌈(2 ^ N - 1) * b⌉ := Int.floor_lt.2 ((mul_lt_mul_of_pos_left h1 h3).trans_le (Int.le_ceil _))
+-  rw [e, ncard_image_of_injective _ fun i j h => by have := (div_left_inj₀ h3.ne').1 h; exact_mod_cast this, ncard_coe_finset, Int.card_Ioo]
++  rw [e, ncard_image_of_injective _ fun i j h => by have := (div_left_inj' h3.ne').1 h; exact_mod_cast this, ncard_coe_finset, Int.card_Ioo]
+   omega
+ 
+ /-- **Parity**: the interval from a preperiodic angle to a periodic one, or conversely -/
+diff --git a/MLC/ModelFactsA.lean b/MLC/ModelFactsA.lean
+--- a/MLC/ModelFactsA.lean
++++ b/MLC/ModelFactsA.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.RootActual
+@@ -290,7 +291,7 @@
+     have h3 : (𝓝[≠] (0 : ℂ)).NeBot := inferInstance
+     obtain ⟨b, h4, h5⟩ := ((h2.filter_mono nhdsWithin_le_nhds).and (self_mem_nhdsWithin : {(0 : ℂ)}ᶜ ∈ 𝓝[≠] (0 : ℂ))).exists
+     exact h5 h4
+-  obtain ⟨d, k, k1, k2, k3⟩ := hBa.exists_eventuallyEq_pow_smul_ne_zero_iff.2 hne
++  obtain ⟨d, k, k1, k2, k3⟩ := hBa.exists_eventuallyEq_pow_smul_nonzero_iff.2 hne
+   simp only [sub_zero, smul_eq_mul] at k3
+   have hd : 0 < d := by
+     rcases Nat.eq_zero_or_pos d with rfl | h1
+diff --git a/MLC/Moving.lean b/MLC/Moving.lean
+--- a/MLC/Moving.lean
++++ b/MLC/Moving.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.MovingC
+@@ -2730,6 +2731,7 @@
+   exact ⟨M', S, s₁, _, _, π i, π' i, hS2, hs.1, by rw [hS', hW 0 zero_D]; exact hπ.based i,
+     by rw [hS', hMk.image hs₁, hW s₁ hs₁]; exact hπ'.based i, hh⟩
+ 
++set_option maxHeartbeats 400000 in
+ /-- **[Jas26b, Lemma 7.3]**. The constants `r` (the `r_*` of a step), `c₈` and `C_E` depend only on `K`: the order is
+ `∃ r c₈ C_E, ∀ H p δ ζ, …`. The exponent `C_E` is a natural number. In (b) the images are taken inside the disk, and the second inclusion of
+ (7.4) is written without `h⁻¹`. `B = exp √L`, `L = log(10 p)`, `B_δ = B + 1/δ`. -/
+diff --git a/MLC/Multiplier.lean b/MLC/Multiplier.lean
+--- a/MLC/Multiplier.lean
++++ b/MLC/Multiplier.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ public section
+ 
+diff --git a/MLC/NcS.lean b/MLC/NcS.lean
+--- a/MLC/NcS.lean
++++ b/MLC/NcS.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ public section
+ 
+diff --git a/MLC/NcT.lean b/MLC/NcT.lean
+--- a/MLC/NcT.lean
++++ b/MLC/NcT.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.NcL
+@@ -26,7 +27,7 @@
+ 
+ /-- `lm` of any set, measurable or not -/
+ lemma lm_out (E : Set (Fin m × ℝ)) : lm X E = ∑ a, volume (Prod.mk a ⁻¹' E ∩ Ioo 0 (X a)) := by
+-  rw [lm, FunLike.coe_sum, Finset.sum_apply]
++  rw [lm, Measure.finsetSum_apply]
+   exact Finset.sum_congr rfl fun a _ => by rw [(measurableEmbedding_prodMk_left a).map_apply, Measure.restrict_apply' measurableSet_Ioo]
+ 
+ /-- without the exceptional set -/
+diff --git a/MLC/NontrivA.lean b/MLC/NontrivA.lean
+--- a/MLC/NontrivA.lean
++++ b/MLC/NontrivA.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.SectA
+@@ -275,7 +276,7 @@
+     have : m < (1 : ℤ) := by exact_mod_cast c2
+     obtain rfl : m = 0 := by omega
+     simp only [θ, Int.cast_zero, add_zero] at hm
+-    rw [div_left_inj₀ h2n.ne'] at hm
++    rw [div_left_inj' h2n.ne'] at hm
+     exact_mod_cast hm.symm
+   have hex : ∀ k, ∃ d w, 0 < d ∧ d ∣ n ∧ PerAng d (θ k) ∧ Asg R c d (θ k) w := fun k => by
+     obtain ⟨d, h1, h2, h3⟩ := exists_perAng hn0 (hθ k)
+diff --git a/MLC/ParaJB.lean b/MLC/ParaJB.lean
+--- a/MLC/ParaJB.lean
++++ b/MLC/ParaJB.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/ParaJD.lean b/MLC/ParaJD.lean
+--- a/MLC/ParaJD.lean
++++ b/MLC/ParaJD.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.ParaJA
+@@ -40,7 +41,7 @@
+ 
+ lemma intK_pre {k : ℕ} {z : ℂ} (h : (f c)^[k] z ∈ intK c) : z ∈ intK c := by
+   refine interior_maximal (t := (f c)^[k] ⁻¹' intK c) (fun w hw => ?_) ((isOpen_intK c).preimage (iter_diff c k).continuous) h
+-  have h1 : Gr c ((f c)^[k] w) = 0 := interior_subset hw
++  have h1 : Gr c ((f c)^[k] w) = 0 := interior_subset (s := {x | Gr c x = 0}) hw
+   rw [Gr_iter] at h1
+   exact (mul_eq_zero.1 h1).resolve_left (by positivity)
+ 
+@@ -301,7 +302,7 @@
+   have hη := T.pos
+   let Y : Set ℂ := closedBall 0 RX ∩ (intK c)ᶜ
+   have hY : IsCompact Y := (isCompact_closedBall _ _).inter_right (isOpen_intK c).isClosed_compl
+-  have hAnnY : Ann c ⊆ Y := fun z hz => ⟨mem_closedBall_zero_iff.2 (hX z hz), fun h => hz.1.ne' (interior_subset h : Gr c z = 0)⟩
++  have hAnnY : Ann c ⊆ Y := fun z hz => ⟨mem_closedBall_zero_iff.2 (hX z hz), fun h => hz.1.ne' (interior_subset (s := {x | Gr c x = 0}) h : Gr c z = 0)⟩
+   have hYL : ∀ z ∈ Y, z ∉ A → z ∉ L := fun z hz hzA h => (hT z h ((mem_closedBall_zero_iff.1 hz.1).trans_lt hR)).elim hz.2 hzA
+   have hAnnL : ∀ z ∈ Ann c, z ∉ L := fun z hz => hYL z (hAnnY hz) fun h => by
+     have h1 : Gr c z = 0 := Gr_zero_of hn (B := ‖z‖) fun j => by rw [Function.iterate_mul, Function.iterate_fixed (D.fix z h)]
+diff --git a/MLC/Passage.lean b/MLC/Passage.lean
+--- a/MLC/Passage.lean
++++ b/MLC/Passage.lean
+@@ -1,6 +1,8 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
++public import Compat.ParametricIntegral
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/PcB.lean b/MLC/PcB.lean
+--- a/MLC/PcB.lean
++++ b/MLC/PcB.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.PbG
+@@ -35,7 +36,7 @@
+   obtain ⟨ε, hε, hεU⟩ := h.isCompact_Kf.exists_thickening_subset_open h.isOpen (fun w hw => hw 0)
+   set R : ℝ := 1 + ‖c‖ with hR
+   have hR0 : 0 < R := by positivity
+-  have hb : ∀ m, ∀ w ∈ ball z r, ‖(f c)^[m] w‖ ≤ R := fun m w hw => norm_le_of_Gr' (interior_subset (iter_intK (hrK hw) m) : Gr c _ = 0)
++  have hb : ∀ m, ∀ w ∈ ball z r, ‖(f c)^[m] w‖ ≤ R := fun m w hw => norm_le_of_Gr' (interior_subset (s := {x | Gr c x = 0}) (iter_intK (hrK hw) m) : Gr c _ = 0)
+   have hzr : z ∈ ball z r := mem_ball_self hr
+   refine mem_interior_iff_mem_nhds.2 (mem_of_superset (ball_mem_nhds z (show 0 < min r (ε * r / (2 * R)) by positivity)) fun w hw j => ?_)
+   have hwr : w ∈ ball z r := ball_subset_ball (min_le_left _ _) hw
+@@ -205,7 +206,7 @@
+   obtain ⟨μ, m1, m2, m3, m4, m5⟩ := entry (c := c) (Ω := Ω) (κ := κ) hΩm (fun w hw => by
+       obtain ⟨j, d, hd, rfl⟩ := mem_iUnion.1 hw
+       exact mem_iUnion.2 ⟨j + 1, d, hd, iterate_succ_apply' _ _ _⟩) (ν := fun w => h (Nat.find (hex w)) w)
+-    (Measurable.find (fun j => by
++    (Measurable.find (p := fun j w => w ∈ S j ∨ w ∉ Ω) (fun j => by
+       have h2 : Measurable ((S j).indicator (ψ j)) := by
+         have := ContinuousOn.measurable_piecewise (f := ψ j) (g := (0 : ℂ → ℂ)) (hψc j) continuous_zero.continuousOn (hSm j)
+         rwa [piecewise_eq_indicator] at this
+diff --git a/MLC/PlanarPairs.lean b/MLC/PlanarPairs.lean
+--- a/MLC/PlanarPairs.lean
++++ b/MLC/PlanarPairs.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.FunnelHeight
+@@ -49,7 +50,7 @@
+     obtain ⟨e, he⟩ := det_ne_equiv (H.loc y hy)
+     have h1 : HasStrictFDerivAt F (e : ℂ →L[ℝ] ℂ) y := by
+       have h2 : ContDiffAt ℝ ∞ F y := H.smooth.contDiffAt
+-      rw [he]; exact h2.hasStrictFDerivAt_fderiv (by simp)
++      rw [he]; exact h2.hasStrictFDerivAt (by simp)
+     exact ⟨h1.toOpenPartialHomeomorph F, h1.mem_toOpenPartialHomeomorph_source, rfl⟩
+   have hsing : ∀ z, F z = F x₀ → z = x₀ := by
+     intro y hy
+@@ -343,7 +344,7 @@
+     · exact absurd h1 (hm w z h3).ne'
+   unfold toBall at h
+   rw [h2] at h
+-  exact (div_left_inj₀ (den_ne hr hR s w)).1 h
++  exact (div_left_inj' (den_ne hr hR s w)).1 h
+ 
+ lemma toBall_back (s : I) {z : ℂ} (hz : ‖toBall r R s z‖ ≤ r) : ‖z‖ ≤ r := by
+   by_contra! h
+diff --git a/MLC/PlaneRestC.lean b/MLC/PlaneRestC.lean
+--- a/MLC/PlaneRestC.lean
++++ b/MLC/PlaneRestC.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.FiniteOrbit
+@@ -184,7 +185,7 @@
+     obtain ⟨k1, k2⟩ := Hp_log (v := ((min ε 1 / 2 : ℝ) : ℂ)) ⟨ball_subset_ball (min_le_right _ _) h3, by simpa using hm.ne'⟩
+     have h4 := h' _ (ball_subset_ball (min_le_left _ _) h3)
+     rw [← k2, he _ k1] at h4; exact exp_ne_zero _ h4
+-  obtain ⟨m, g, g1, g2, g3⟩ := hFa.exists_eventuallyEq_pow_smul_ne_zero_iff.2 hne
++  obtain ⟨m, g, g1, g2, g3⟩ := hFa.exists_eventuallyEq_pow_smul_nonzero_iff.2 hne
+   simp only [sub_zero, smul_eq_mul] at g3
+   refine ⟨m, g, ?_, g1, g2, g3⟩
+   -- a logarithm of `g`
+diff --git a/MLC/PnE.lean b/MLC/PnE.lean
+--- a/MLC/PnE.lean
++++ b/MLC/PnE.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.PnD
+@@ -230,7 +231,7 @@
+     rw [show volume {y | ¬ (y ∈ Ioo 0 (D.XH α) → _)} = 0 from hl, zero_add]
+     refine (measure_biUnion_finset_le _ _).trans ((Finset.sum_le_sum X1).trans (le_of_eq ?_))
+     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+-  simp only [lm, FunLike.coe_sum, Finset.sum_apply]
++  simp only [lm, Measure.finsetSum_apply]
+   calc _ ≤ ∑ _α : Fin D.m, ((N + 1 : ℕ) * (2 ^ N * (p * Lc.lightC p q ϑ)) : ℝ≥0∞) := Finset.sum_le_sum fun α _ => by
+         rw [(measurableEmbedding_prodMk_left α).map_apply]
+         exact (Measure.restrict_apply_le _ _).trans (one α)
+diff --git a/MLC/PnJ.lean b/MLC/PnJ.lean
+--- a/MLC/PnJ.lean
++++ b/MLC/PnJ.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.PnI
+@@ -83,7 +84,7 @@
+     have g3' : ∀ s ∈ Ioo c.a c.b, ft is 0 t (γ s) = c.γ s := fun s hs => by rw [c1, c2] at hs; exact (g3 s hs).trans (c3 s hs).symm
+     set k : Cv := c.lift (T.opn t) I.holo I.imm (g := γ) (by rwa [c1, c2]) fun s hs => ⟨by rw [c1, c2] at hs; exact g2 hs, g3' s hs⟩ with hk
+     exact ⟨res k u v huv hs, ⟨fun s hs' => by have := hs hs'; rw [c1, c2] at this; exact g2 this, hn⟩, res c u v huv hs, ⟨rfl, rfl, fun s hs' => (g3' s (hs hs')).symm⟩, hs, fun s _ => rfl⟩
+-  simp only [lm, FunLike.coe_sum, Finset.sum_apply]
++  simp only [lm, Measure.finsetSum_apply]
+   calc _ ≤ ∑ _α : Fin D.m, (2 ^ t * 4 : ℝ≥0∞) := Finset.sum_le_sum fun α _ => by
+         rw [(measurableEmbedding_prodMk_left α).map_apply]
+         exact (Measure.restrict_apply_le _ _).trans (one α)
+diff --git a/MLC/PnO.lean b/MLC/PnO.lean
+--- a/MLC/PnO.lean
++++ b/MLC/PnO.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.NcF
+@@ -116,7 +117,8 @@
+         · exact ite_eq_left h
+         · rw [ite_eq_right h, m3 _ (mΘ _ h) (by have := hq h; linarith), mul_zero, exp_zero, mul_one, X.φ_Θ _ h]
+       exact (continuous_snd.continuousAt.congr (h1.mono fun _ h => h.symm)).continuousWithinAt
+-    · have h1 : ∀ᶠ q : ℝ × ℂ in 𝓝 (v, w), q.2 ∉ Q := continuous_snd.continuousAt.eventually (hQ.isClosed.isOpen_compl.mem_nhds hw)
++    · have h1 : ∀ᶠ q : ℝ × ℂ in 𝓝 (v, w), q.2 ∉ Q :=
++        (continuous_snd.tendsto (v, w)).eventually (hQ.isClosed.isOpen_compl.mem_nhds hw)
+       have h2 : ContinuousAt (fun q : ℝ × ℂ => Θ q.2) (v, w) := ContinuousAt.comp (f := Prod.snd) (X.Θ_cont hw) continuous_snd.continuousAt
+       have h3 : ContinuousAt (fun q : ℝ × ℂ => M (Θ q.2)) (v, w) := ContinuousAt.comp (f := fun q : ℝ × ℂ => Θ q.2) (m1.continuousAt (Ext.isOpen_ext.mem_nhds (mΘ w hw))) h2
+       have h4 : ContinuousAt (fun q : ℝ × ℂ => Θ q.2 * exp (q.1 * M (Θ q.2))) (v, w) := h2.mul (((continuous_ofReal.comp continuous_fst).continuousAt.mul h3).cexp)
+diff --git a/MLC/PropositionA3.lean b/MLC/PropositionA3.lean
+--- a/MLC/PropositionA3.lean
++++ b/MLC/PropositionA3.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.LemmaA2
+@@ -584,7 +585,7 @@
+ theorem local_id {q h K : ℂ → ℂ} (hh : AnalyticAt ℂ h 0) (hq : ∀ᶠ x in 𝓝[≠] (0 : ℂ), h x = x ^ 2 * q x)
+     (hne : ¬ ∀ᶠ x in 𝓝 (0 : ℂ), h x = 0) (hK : AnalyticAt ℂ K 0) (hK0 : K 0 = 0) (hK1 : deriv K 0 = 1)
+     (hr : ∀ᶠ x in 𝓝[≠] (0 : ℂ), (q (K x) * deriv K x ^ 2 / q x).im = 0) : ∀ᶠ x in 𝓝 (0 : ℂ), K x = x := by
+-  obtain ⟨k, g, hg, hg0, hhg⟩ := hh.exists_eventuallyEq_pow_smul_ne_zero_iff.2 hne
++  obtain ⟨k, g, hg, hg0, hhg⟩ := hh.exists_eventuallyEq_pow_smul_nonzero_iff.2 hne
+   -- `K x = x κ x`
+   obtain ⟨κ, hκ, hKκ⟩ : ∃ κ : ℂ → ℂ, AnalyticAt ℂ κ 0 ∧ ∀ᶠ x in 𝓝 (0 : ℂ), K x = x * κ x := by
+     have h1 : ((1 : ℕ) : ℕ∞) ≤ analyticOrderAt K 0 := by
+@@ -638,7 +639,7 @@
+   by_contra hcon
+   have hcon' : ¬ ∀ᶠ x in 𝓝 (0 : ℂ), κ x - 1 = 0 := fun h => hcon <| by
+     filter_upwards [h, hKκ] with x h1 h2; rw [h2, sub_eq_zero.1 h1, mul_one]
+-  obtain ⟨j, γ, hγ, hγ0, he⟩ := (hκ.sub analyticAt_const).exists_eventuallyEq_pow_smul_ne_zero_iff.2 hcon'
++  obtain ⟨j, γ, hγ, hγ0, he⟩ := (hκ.sub analyticAt_const).exists_eventuallyEq_pow_smul_nonzero_iff.2 hcon'
+   have hj : j ≠ 0 := by
+     rintro rfl
+     have := he.self_of_nhds
+@@ -2757,7 +2758,7 @@
+ lemma order_lemma {q h v : ℂ → ℂ} {κ : ℂ} (hh : AnalyticAt ℂ h 0) (hq : ∀ᶠ x in 𝓝[≠] (0 : ℂ), h x = x ^ 2 * q x)
+     (hne : ¬ ∀ᶠ x in 𝓝 (0 : ℂ), h x = 0) (hv : AnalyticAt ℂ v 0) (hv0 : v 0 = 0)
+     (hS : ∀ᶠ x in 𝓝[≠] (0 : ℂ), SS v q x = κ * q x) : ∃ k : ℕ, κ = k * deriv v 0 := by
+-  obtain ⟨k, g, hg, hg0, he⟩ := hh.exists_eventuallyEq_pow_smul_ne_zero_iff.2 hne
++  obtain ⟨k, g, hg, hg0, he⟩ := hh.exists_eventuallyEq_pow_smul_nonzero_iff.2 hne
+   refine ⟨k, ?_⟩
+   have he' : ∀ᶠ x in 𝓝[≠] (0 : ℂ), x ^ k * g x = x ^ 2 * q x := by
+     filter_upwards [hq, he.filter_mono nhdsWithin_le_nhds] with x h1 h2
+@@ -4187,7 +4188,7 @@
+     filter_upwards [hgF', hinvT.eventually (h.filter_mono nhdsWithin_le_nhds), eventually_ne_cobounded (0 : ℂ)] with x h1 h2 h3
+     rw [h2, inv_inv] at h1
+     exact (mul_eq_zero.1 h1).resolve_left (pow_ne_zero 4 (inv_ne_zero h3))
+-  obtain ⟨k, u, hu, hu0, he⟩ := hg1.exists_eventuallyEq_pow_smul_ne_zero_iff.2 hgne
++  obtain ⟨k, u, hu, hu0, he⟩ := hg1.exists_eventuallyEq_pow_smul_nonzero_iff.2 hgne
+   refine ⟨4 - k, u 0, hu0, ?_⟩
+   refine ((hu.continuousAt.tendsto.comp (hinvT.mono_right nhdsWithin_le_nhds))).congr' ?_
+   filter_upwards [hgF', hinvT.eventually (he.filter_mono nhdsWithin_le_nhds), eventually_ne_cobounded (0 : ℂ)] with x h1 h2 h3
+diff --git a/MLC/Pseudo.lean b/MLC/Pseudo.lean
+--- a/MLC/Pseudo.lean
++++ b/MLC/Pseudo.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Sides
+@@ -3064,7 +3065,7 @@
+   obtain ⟨hs, h0K, -, hnf⟩ := normal_form (hN.connectedComponentIn) isPreconnected_connectedComponentIn (hconv.mono hN₀N) (fun j => (hGd j).differentiableOn)
+     (fun j x hx y hy h => by
+       have h1 : (f (c j))^[p j] (z (c j) (p j) * x) = (f (c j))^[p j] (z (c j) (p j) * y) := by
+-        simp only [hG] at h; exact (div_left_inj₀ (hz j)).1 h
++        simp only [hG] at h; exact (div_left_inj' (hz j)).1 h
+       rcases (hA j).opp (by have := hp j; omega) (hNE j x (hN₀N hx)) (hNE j y (hN₀N hy)) h1 with h2 | h2
+       · exact Or.inl (mul_left_cancel₀ (hz j) h2)
+       · exact Or.inr (mul_left_cancel₀ (hz j) (h2.trans (by ring))))
+@@ -3405,7 +3406,7 @@
+     | succ n ih => simp only [Function.iterate_succ_apply', f]; exact (ih.pow 2).add contDiff_fst
+   set F : ℂ × ℂ → ℂ := fun x => (f x.1)^[L + k] x.2 - (f x.1)^[L] x.2 with hF
+   have hFc : ContDiff ℂ 1 F := (hit _).sub (hit _)
+-  have hs : HasStrictFDerivAt F (fderiv ℂ F (c₀, w)) (c₀, w) := hFc.contDiffAt.hasStrictFDerivAt_fderiv one_ne_zero
++  have hs : HasStrictFDerivAt F (fderiv ℂ F (c₀, w)) (c₀, w) := hFc.contDiffAt.hasStrictFDerivAt one_ne_zero
+   set d := deriv (f c₀)^[L] w * (deriv (f c₀)^[k] ((f c₀)^[L] w) - 1) with hd'
+   have hd0 : d ≠ 0 := mul_ne_zero (deriv_iter_ne c₀ L w fun i _ => h0 i) (sub_ne_zero.2 fun h => by rw [h, norm_one] at hd; exact lt_irrefl _ hd)
+   have hD : ∀ v : ℂ, fderiv ℂ F (c₀, w) (0, v) = d * v := fun v => by
+diff --git a/MLC/PtZE.lean b/MLC/PtZE.lean
+--- a/MLC/PtZE.lean
++++ b/MLC/PtZE.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.PlaneRestA
+@@ -56,12 +57,12 @@
+     intro s hs
+     rcases hs.1.eq_or_lt with rfl | h0
+     · refine ContinuousWithinAt.mono (t := Ici 0) ?_ Icc_subset_Ici_self
+-      rw [← insert_Ioi, continuousWithinAt_insert_self]
++      rw [← Ioi_insert, continuousWithinAt_insert_self]
+       change Tendsto _ _ (𝓝 (L 0)); rw [L0]
+       exact (Lg0.comp b3).congr' (by filter_upwards [Ioo_mem_nhdsGT (hs₀.1.trans hs₀.2)] with s hs; rw [Lm s (hsub hs), ← e1 s hs]; rfl)
+     rcases hs.2.eq_or_lt with rfl | h1
+     · refine ContinuousWithinAt.mono (t := Iic 1) ?_ Icc_subset_Iic_self
+-      rw [← insert_Iio, continuousWithinAt_insert_self]
++      rw [← Iio_insert, continuousWithinAt_insert_self]
+       change Tendsto _ _ (𝓝 (L 1)); rw [L1]
+       exact ((Lg0.comp w3).add_const Δ).congr' (by filter_upwards [Ioo_mem_nhdsLT (show (0 : ℝ) < 1 by norm_num)] with s hs; rw [Lm s hs]; rfl)
+     · have h5 : Ioo (0 : ℝ) 1 ∈ 𝓝 s := isOpen_Ioo.mem_nhds ⟨h0, h1⟩
+diff --git a/MLC/PwA.lean b/MLC/PwA.lean
+--- a/MLC/PwA.lean
++++ b/MLC/PwA.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.SurfaceTrimA
+@@ -231,7 +232,7 @@
+   refine ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_
+   obtain ⟨δ, hδ, hδs⟩ := ENNReal.exists_pos_sum_of_countable (ε := ε) (by exact_mod_cast hε.ne') ι
+   have h1 : ∀ i, ∃ ρ, Adm ρ (Γ i) ∧ ∫⁻ z, ρ z ^ 2 < pw (Γ i) + δ i := fun i => by
+-    have : pw (Γ i) < pw (Γ i) + δ i := ENNReal.lt_add_right (ne_top_of_tsum_ne_top hS i) (by exact_mod_cast (hδ i).ne')
++    have : pw (Γ i) < pw (Γ i) + δ i := ENNReal.lt_add_right (ENNReal.ne_top_of_tsum_ne_top hS i) (by exact_mod_cast (hδ i).ne')
+     simpa only [pw, iInf_lt_iff, exists_prop] using this
+   choose ρ hρ hρa using h1
+   have e1 : ∀ y, ((∑' i, ρ i y ^ 2) ^ (1 / 2 : ℝ)) ^ 2 = ∑' i, ρ i y ^ 2 := fun y => by rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
+@@ -240,12 +241,12 @@
+     obtain ⟨i, hi⟩ := mem_iUnion.1 hc
+     refine ((hρ i).2 c hi).trans (c.len_mono fun t _ => ?_)
+     calc ρ i (c.γ t) = (ρ i (c.γ t) ^ 2) ^ (1 / 2 : ℝ) := by rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
+-      _ ≤ _ := by gcongr; exact le_tsum (f := fun i => ρ i (c.γ t) ^ 2) i
++      _ ≤ _ := by gcongr; exact ENNReal.le_tsum (f := fun i => ρ i (c.γ t) ^ 2) i
+   refine (pw_le h2).trans ?_
+   simp only [e1]
+   rw [lintegral_tsum fun i => ((hρ i).1.pow_const 2).aemeasurable]
+-  calc _ ≤ ∑' i, (pw (Γ i) + δ i) := tsum_le_tsum fun i => (hρa i).le
+-    _ = _ := tsum_add
++  calc _ ≤ ∑' i, (pw (Γ i) + δ i) := ENNReal.tsum_le_tsum fun i => (hρa i).le
++    _ = _ := ENNReal.tsum_add
+     _ ≤ _ := by gcongr
+ 
+ lemma pw_union_le (Γ Γ' : Set Cv) : pw (Γ ∪ Γ') ≤ pw Γ + pw Γ' := by
+diff --git a/MLC/QuadDiff.lean b/MLC/QuadDiff.lean
+--- a/MLC/QuadDiff.lean
++++ b/MLC/QuadDiff.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Mandelbrot
+@@ -436,7 +437,7 @@
+ theorem dmult_eq (h0 : B.mult ≠ 0) (h1 : B.mult ≠ 1) {γ : ℂ → ZMod p → ℂ} (hγ : B.Continuation γ) :
+     B.dmult = deriv (fun c' => ∏ i, 2 * γ c' i) c := by
+   have h : ∃ γ, B.Continuation γ := ⟨γ, hγ⟩
+-  rw [dmult, dite_eq_left h, ← div_left_inj₀ h0, ← B.sum_a_eq h0 h1 h.choose_spec, ← B.sum_a_eq h0 h1 hγ]
++  rw [dmult, dite_eq_left h, ← div_left_inj' h0, ← B.sum_a_eq h0 h1 h.choose_spec, ← B.sum_a_eq h0 h1 hγ]
+ 
+ /-- **Lemma 6.1(b)**, `d = 2`: `∑ a = μ'/μ` and `∑ b a = -p + 2 c ∑ a`. -/
+ theorem lemma_6_1_b (h0 : B.mult ≠ 0) (h1 : B.mult ≠ 1) :
+diff --git a/MLC/QuadMap.lean b/MLC/QuadMap.lean
+--- a/MLC/QuadMap.lean
++++ b/MLC/QuadMap.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/Quotient.lean b/MLC/Quotient.lean
+--- a/MLC/Quotient.lean
++++ b/MLC/Quotient.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ public section
+ 
+diff --git a/MLC/RayLA.lean b/MLC/RayLA.lean
+--- a/MLC/RayLA.lean
++++ b/MLC/RayLA.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ public section
+ 
+diff --git a/MLC/RayLB.lean b/MLC/RayLB.lean
+--- a/MLC/RayLB.lean
++++ b/MLC/RayLB.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ public section
+ 
+diff --git a/MLC/RayLC.lean b/MLC/RayLC.lean
+--- a/MLC/RayLC.lean
++++ b/MLC/RayLC.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.JulExtB
+@@ -280,7 +281,7 @@
+ /-- the landing point of a ray is not in the interior of the filled Julia set -/
+ lemma ld_notMem (hΦ : Boettcher c Φ) {θ : ℝ} {x : ℂ} (hl : Ld (Crossing.rayG Φ) θ x) : x ∉ Centers.intK c := fun h => by
+   obtain ⟨t, h2, h3⟩ := ((hl.eventually ((Centers.isOpen_intK c).mem_nhds h)).and self_mem_nhdsWithin).exists
+-  have h4 : Gr c (Crossing.rayG Φ θ t) = 0 := interior_subset h2
++  have h4 : Gr c (Crossing.rayG Φ θ t) = 0 := interior_subset (s := {x | Gr c x = 0}) h2
+   rw [(boe_dyn hΦ).gr θ t h3] at h4
+   exact absurd h4 (ne_of_gt h3)
+ 
+diff --git a/MLC/ReD.lean b/MLC/ReD.lean
+--- a/MLC/ReD.lean
++++ b/MLC/ReD.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/ReI.lean b/MLC/ReI.lean
+--- a/MLC/ReI.lean
++++ b/MLC/ReI.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.ReH
+@@ -34,7 +35,10 @@
+         obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.1 h
+         exact disjoint_left.1 (h2 j i (by rintro rfl; exact hj hi)) hx hxi⟩
+       convert h3 using 1
+-      rw [Finset.set_biUnion_insert, union_comm, ← sdiff_sdiff_left]
++      rw [Finset.set_biUnion_insert]
++      ext x
++      simp only [Set.mem_sdiff, Set.mem_union]
++      tauto
+   simpa using key Finset.univ
+ 
+ /-- the disk of a coordinate -/
+diff --git a/MLC/Record.lean b/MLC/Record.lean
+--- a/MLC/Record.lean
++++ b/MLC/Record.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ public section
+ 
+diff --git a/MLC/Reflection.lean b/MLC/Reflection.lean
+--- a/MLC/Reflection.lean
++++ b/MLC/Reflection.lean
+@@ -1,6 +1,8 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.StripHarnack
++public import Compat.Norms
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/Return.lean b/MLC/Return.lean
+--- a/MLC/Return.lean
++++ b/MLC/Return.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Frontier
+@@ -58,7 +59,7 @@
+       HasDerivAt (fun c => mult p c (ζ c)) (2 * (Bpoly p).derivative.eval a) a := by
+   let G : ℂ × ℂ → ℂ := fun q => (f q.1)^[p] q.2 - q.2
+   have hG : ContDiff ℂ ⊤ G := (contDiff_iterate p).sub contDiff_snd
+-  have hGd := ((hG.of_le le_top : ContDiff ℂ 1 G).contDiffAt (x := (a, (0 : ℂ)))).hasStrictFDerivAt_fderiv one_ne_zero
++  have hGd := ((hG.of_le le_top : ContDiff ℂ 1 G).contDiffAt (x := (a, (0 : ℂ)))).hasStrictFDerivAt one_ne_zero
+   have hp0 : p ≠ 0 := by omega
+   have hm0 : mult p a 0 = 0 := by
+     rw [mult]; exact Finset.prod_eq_zero (Finset.mem_range.2 hp) (by simp)
+diff --git a/MLC/RingDB.lean b/MLC/RingDB.lean
+--- a/MLC/RingDB.lean
++++ b/MLC/RingDB.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.BersRB
+@@ -31,7 +32,7 @@
+     have hs : MeasurableSet s := hQ.inter (measurableSet_of_differentiableAt ℝ Φ)
+     have e1 : s =ᵐ[volume] Q := by
+       filter_upwards [hd] with z hz
+-      exact ⟨fun h => h.1, fun h => ⟨h, (hz h).1⟩⟩
++      exact propext ⟨fun h => h.1, fun h => ⟨h, (hz h).1⟩⟩
+     rw [← setLIntegral_congr e1, lintegral_abs_det_fderiv_eq_addHaar_image volume hs (fun z hz => hz.2.hasFDerivAt.hasFDerivWithinAt) (hi.mono inter_subset_left)]
+     exact (measure_mono (image_mono inter_subset_left)).trans hvA
+   have h2 : ∀ᵐ z : ℂ, z ∈ Q → ENNReal.ofReal ‖fderiv ℝ Φ z 1‖ ≤ ENNReal.ofReal (1 / (2 * t) * κ) * ENNReal.ofReal |(fderiv ℝ Φ z).det| + ENNReal.ofReal (t / 2) := by
+@@ -354,7 +355,8 @@
+   obtain ⟨t, t1, t2, t3, t4, t5, ht⟩ := ((Uan_sub hV₁o hV₁).and ((Uan_sub isOpen_interior hV₂s).and ((Uan_thin hε₁).and ((Uan_thin hε₂).and
+     ((exp_thin (show 0 < τ / 3 by positivity)).and self_mem_nhdsWithin))))).exists
+   have ht0 : 0 < t := ht
+-  have hd : ∀ w ∈ Uan t, HasDerivAt F (F' w) w ∧ ‖F' w‖ ^ 2 < 1 + τ / 4 := fun w hw => interior_subset (t2 hw)
++  have hd : ∀ w ∈ Uan t, HasDerivAt F (F' w) w ∧ ‖F' w‖ ^ 2 < 1 + τ / 4 :=
++    fun w hw => interior_subset (s := {v : ℂ | HasDerivAt F (F' v) v ∧ ‖F' v‖ ^ 2 < 1 + τ / 4}) (t2 hw)
+   refine ⟨t, ht0, F, fun w hw => (hd w hw).1.differentiableAt.differentiableWithinAt, hV₁i.mono t1, ?_, fun ρ ρ' hρ hρ' h1 h2 => ?_⟩
+   · rw [← lintegral_abs_det_fderiv_eq_addHaar_image volume (Uan_open t).measurableSet (fun w hw => (fderiv_hol (hd w hw).1).1.hasFDerivAt.hasFDerivWithinAt) (hV₁i.mono t1)]
+     calc ∫⁻ w in Uan t, ENNReal.ofReal |(fderiv ℝ F w).det| ≤ ∫⁻ _ in Uan t, ENNReal.ofReal (1 + τ / 4) := by
+diff --git a/MLC/RootCycle.lean b/MLC/RootCycle.lean
+--- a/MLC/RootCycle.lean
++++ b/MLC/RootCycle.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.NearRoot
+@@ -189,7 +190,7 @@
+   split_ifs
+   · refine ((h3 _ ?_).fun_mul (analyticAt_fst.fun_pow m)).fun_mul (analyticAt_snd.fun_pow m)
+     obtain ⟨p, hp⟩ := ha m
+-    exact ⟨_, hp.dslope_fslope⟩
++    exact ⟨_, hp.has_fpower_series_dslope_fslope⟩
+   · exact ((h3 _ (ha m)).fun_mul (analyticAt_fst.fun_pow _)).fun_mul (analyticAt_snd.fun_pow m)
+ 
+ /-! ## The cycle -/
+diff --git a/MLC/RootMap.lean b/MLC/RootMap.lean
+--- a/MLC/RootMap.lean
++++ b/MLC/RootMap.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Sides
+@@ -263,7 +264,7 @@
+   refine Lin.tendstoLocallyUniformlyOn_const hV hVc (fun x hx => ?_) hx₀ hS h
+   obtain ⟨r, hr, hrV⟩ := Metric.isOpen_iff.1 hV x hx
+   refine ⟨r, hr, 1 + ‖c‖, Eventually.of_forall fun k => ⟨((differentiable_f c).iterate _).differentiableOn, fun w hw => ?_⟩⟩
+-  exact norm_le_of_Gr' (interior_subset (iter_intK (hVK (hrV hw)) _))
++  exact norm_le_of_Gr' (interior_subset (s := {x | Gr c x = 0}) (iter_intK (hVK (hrV hw)) _))
+ 
+ /-- a parabolic point that attracts an orbit is in the Julia set -/
+ lemma notMem_intK (hd : HasDerivAt (f c)^[n] 1 α) (hα : (f c)^[n] α = α) (h : Tendsto (fun k => (f c)^[n * k] z) atTop (𝓝 α))
+@@ -860,7 +861,7 @@
+ lemma intK_neg {z : ℂ} (h : z ∈ intK c) : -z ∈ intK c := by
+   have h1 : IsOpen ((fun z : ℂ => -z) ⁻¹' intK c) := (isOpen_intK c).preimage continuous_neg
+   refine interior_maximal (fun w hw => ?_) h1 (show -(-z) ∈ intK c by rwa [neg_neg])
+-  have h2 : Gr c (-w) = 0 := interior_subset hw
++  have h2 : Gr c (-w) = 0 := interior_subset (s := {x | Gr c x = 0}) hw
+   have h3 := Gr_f c w
+   have h4 := Gr_f c (-w)
+   rw [show f c (-w) = f c w by simp [f], h2, mul_zero] at h4
+@@ -869,7 +870,7 @@
+ lemma intK_back {z : ℂ} (k : ℕ) (h : (f c)^[k] z ∈ intK c) : z ∈ intK c := by
+   have h1 : IsOpen ((f c)^[k] ⁻¹' intK c) := (isOpen_intK c).preimage ((differentiable_f c).iterate k).continuous
+   refine interior_maximal (fun w hw => ?_) h1 h
+-  have h2 : Gr c ((f c)^[k] w) = 0 := interior_subset hw
++  have h2 : Gr c ((f c)^[k] w) = 0 := interior_subset (s := {x | Gr c x = 0}) hw
+   rw [Gr_iter] at h2
+   exact (mul_eq_zero.1 h2).resolve_left (by positivity)
+ 
+diff --git a/MLC/RzH.lean b/MLC/RzH.lean
+--- a/MLC/RzH.lean
++++ b/MLC/RzH.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.BuO
+@@ -109,7 +110,8 @@
+   have hl : l < n N := hl
+   by_cases h1 : l % n N = i % n N
+   · exact (bsh_mem C' h).2 h1
+-  · exact absurd (Or.inr (mem_iUnion.2 ⟨⟨l, hl, h1⟩, Or.inl h⟩)) (connectedComponentIn_subset _ _ hz.1)
++  · exfalso
++    exact (connectedComponentIn_subset _ _ hz.1) (Or.inr (mem_iUnion.2 ⟨⟨l, hl, h1⟩, Or.inl h⟩))
+ 
+ variable {q : ℕ} [NeZero q] (hq : n (N + 1) = n N * q)
+ 
+diff --git a/MLC/SatRoot.lean b/MLC/SatRoot.lean
+--- a/MLC/SatRoot.lean
++++ b/MLC/SatRoot.lean
+@@ -1,8 +1,10 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.CriticalOrbit
+ public import MLC.FiniteOrbit
+ public import MLC.RootCycle
++public import Compat.ParametricIntegral
+ 
+ @[expose] public section
+ 
+@@ -54,39 +56,64 @@
+     have : ‖t‖ ≤ 1 := by simpa [k] using ht
+     exact ⟨hp.1, lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) this) hp.2⟩
+   let F : ℂ × ℂ → ℂ → ℂ := fun p t => fderiv ℂ G (p.1, t * p.2) (0, 1)
+-  let ν : Measure ℂ := (volume.restrict (Icc (0 : ℝ) 1)).map ((↑) : ℝ → ℂ)
+-  have hF : ContDiffOn ℂ 1 F.uncurry (B ×ˢ k) := by
++  have hFall : ∀ v ∈ B ×ˢ k, ContDiffAt ℂ 1 F.uncurry v := by
+     intro v hv
+     have a1 : AnalyticAt ℂ G (v.1.1, v.2 * v.1.2) := (hrs _ (hin _ hv.1 _ hv.2)).1
+     have a2 : ContDiffAt ℂ 1 (fderiv ℂ G) (v.1.1, v.2 * v.1.2) := a1.fderiv.contDiffAt
+     have a3 : ContDiffAt ℂ 1 (fun v : (ℂ × ℂ) × ℂ => ((v.1.1, v.2 * v.1.2) : ℂ × ℂ)) v := by fun_prop
+     have a4 : ContDiffAt ℂ 1 (fun v : (ℂ × ℂ) × ℂ => fderiv ℂ G (v.1.1, v.2 * v.1.2)) v := ContDiffAt.comp v a2 a3
+-    exact (a4.clm_apply contDiffAt_const).contDiffWithinAt
+-  have hk : IsCompact k := isCompact_closedBall _ _
+-  have hfin : ν k ≠ ⊤ := by
+-    have : IsFiniteMeasure ν := by
+-      refine ⟨?_⟩
+-      rw [Measure.map_apply Complex.measurable_ofReal MeasurableSet.univ]
+-      simp
+-    exact measure_ne_top _ _
+-  refine ⟨fun p => ∫ a in k, F p a ∂ν, ?_, ?_⟩
+-  · exact (ContDiffOn.parametric_integral (n := 1) isOpen_ball hk subset_rfl hF hfin).contDiffAt
+-      (isOpen_ball.mem_nhds (mem_ball_self hr))
++    exact a4.clm_apply contDiffAt_const
++  have hF : ContDiffOn ℂ 1 F.uncurry (B ×ˢ k) := fun v hv => (hFall v hv).contDiffWithinAt
++  have hk' : ∀ t ∈ uIcc (0 : ℝ) 1, (t : ℂ) ∈ k := by
++    intro t ht
++    rw [uIcc_of_le zero_le_one] at ht
++    simp only [k, mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs, abs_le]
++    constructor <;> linarith [ht.1, ht.2]
++  -- Work on the real integration interval directly. Compactness makes
++  -- convergence of the partial derivatives uniform in the integration variable.
++  refine ⟨fun p => ∫ t in (0 : ℝ)..1, F p t, ?_, ?_⟩
++  · let D := fun p : ℂ × ℂ => fun t : ℝ => fderiv ℂ (fun y => F y t) p
++    have hD (p : ℂ × ℂ) (hp : p ∈ B) (t : ℝ) (ht : t ∈ uIcc (0 : ℝ) 1) :
++        ContinuousAt D.uncurry (p, t) := by
++      have hf : ContDiffAt ℂ 1 (Function.uncurry (fun z : (ℂ × ℂ) × ℂ => fun y => F y z.2))
++          ((p, (t : ℂ)), p) :=
++        (hFall (p, (t : ℂ)) ⟨hp, hk' _ ht⟩).comp ((p, (t : ℂ)), p)
++          (f := fun z : ((ℂ × ℂ) × ℂ) × (ℂ × ℂ) => (z.2, z.1.2))
++          (contDiffAt_snd.prodMk contDiffAt_fst.snd)
++      have hd := (hf.fderiv (g := Prod.fst) (m := 0) contDiffAt_fst (by simp)).continuousAt
++      exact hd.comp (x := (p, t)) (f := fun z : (ℂ × ℂ) × ℝ => (z.1, (z.2 : ℂ))) (by fun_prop)
++    have hdint (p : ℂ × ℂ) (hp : p ∈ B) :
++        HasFDerivAt (fun y => ∫ t in (0 : ℝ)..1, F y t) (∫ t in (0 : ℝ)..1, D p t) p := by
++      apply intervalIntegral.hasFDerivAt_integral_of_continuousOn_fderiv
++        (𝕜 := ℂ) (f := fun y t => F y t) (isOpen_ball.mem_nhds hp)
++      · exact hF.continuousOn.comp (f := fun z : (ℂ × ℂ) × ℝ => (z.1, (z.2 : ℂ)))
++          (by fun_prop) fun _ h => ⟨h.1, hk' _ h.2⟩
++      · intro t ht y hy
++        exact ((hFall (y, (t : ℂ)) ⟨hy, hk' _ ht⟩).differentiableAt one_ne_zero).comp y
++          (f := fun u => (u, (t : ℂ))) (hasFDerivAt_prodMk_left (𝕜 := ℂ) y (t : ℂ)).differentiableAt
++          |>.differentiableWithinAt
++      · exact fun _ h => (hD _ h.1 _ h.2).continuousWithinAt
++    have hcd : ContDiffOn ℂ 1 (fun y => ∫ t in (0 : ℝ)..1, F y t) B := by
++      rw [← zero_add (1 : WithTop ℕ∞), contDiffOn_succ_iff_fderiv_of_isOpen isOpen_ball]
++      refine ⟨fun p hp => (hdint p hp).differentiableAt.differentiableWithinAt, by simp, ?_⟩
++      refine contDiffOn_zero.2 (ContinuousOn.congr (f := fun p => ∫ t in (0 : ℝ)..1, D p t)
++        ?_ fun p hp => (hdint p hp).fderiv)
++      intro p hp
++      refine ContinuousAt.continuousWithinAt ?_
++      refine TendstoUniformlyOn.tendsto_intervalIntegral_of_continuousOn
++        (F := D) (f := D p) ?_ ?_
++      · filter_upwards [isOpen_ball.mem_nhds hp] with q hq t ht
++        exact ((hD q hq t ht).comp (f := fun s => (q, s)) (by fun_prop)).continuousWithinAt
++      rw [Metric.tendstoUniformlyOn_iff]
++      intro ε hε
++      refine isCompact_uIcc.eventually_forall_of_forall_eventually (x₀ := p)
++        (P := fun q t => dist (D p t) (D q t) < ε) ?_
++      intro t ht
++      have hc := ((hD p hp t ht).comp (f := fun z : (ℂ × ℂ) × ℝ => (p, z.2))
++        (x := (p,t)) (by fun_prop)).dist (hD p hp t ht)
++      exact hc.eventually_lt_const (by simpa using hε)
++    exact hcd.contDiffAt (isOpen_ball.mem_nhds (mem_ball_self hr))
+   · filter_upwards [isOpen_ball.mem_nhds (mem_ball_self hr)] with p hp
+-    have e1 : ∫ a in k, F p a ∂ν = ∫ t in (0 : ℝ)..1, F p t := by
+-      have me : MeasurableEmbedding ((↑) : ℝ → ℂ) := Complex.isometry_ofReal.isClosedEmbedding.measurableEmbedding
+-      rw [me.setIntegral_map, Measure.restrict_restrict (me.measurable hk.measurableSet), intervalIntegral.integral_of_le zero_le_one,
+-        ← integral_Icc_eq_integral_Ioc]
+-      congr 2
+-      ext t
+-      simp only [mem_inter_iff, mem_preimage, k, mem_closedBall, dist_zero_right, Complex.norm_real, mem_Icc,
+-        and_iff_right_iff_imp, Real.norm_eq_abs, abs_le]
+-      intro h; constructor <;> linarith [h.1, h.2]
+-    have hk' : ∀ t ∈ uIcc (0 : ℝ) 1, (t : ℂ) ∈ k := by
+-      intro t ht
+-      rw [uIcc_of_le zero_le_one] at ht
+-      simp only [k, mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs, abs_le]
+-      constructor <;> linarith [ht.1, ht.2]
+     have e2 : ∫ t in (0 : ℝ)..1, p.2 * F p t = G (p.1, ((1 : ℝ) : ℂ) * p.2) - G (p.1, ((0 : ℝ) : ℂ) * p.2) := by
+       refine intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun t : ℝ => G (p.1, (t : ℂ) * p.2)) (fun t ht => ?_) ?_
+       · have b1 := (hrs _ (hin _ hp _ (hk' t ht))).1.differentiableAt.hasFDerivAt
+@@ -100,7 +127,7 @@
+         refine continuousOn_const.mul ?_
+         have c1 := hF.continuousOn
+         exact c1.comp (f := fun t : ℝ => (p, (t : ℂ))) (by fun_prop) fun t ht => ⟨hp, hk' t ht⟩
+-    rw [e1, ← intervalIntegral.integral_const_mul, e2]
++    rw [← intervalIntegral.integral_const_mul, e2]
+     simp [(hrs p hp).2]
+ 
+ lemma analyticAt_of_contDiffAt_one {f : ℂ → ℂ} {x : ℂ} (h : ContDiffAt ℂ 1 f x) : AnalyticAt ℂ f x := by
+@@ -286,7 +313,7 @@
+     simp only [A]; field_simp; linear_combination this
+   have hA0 : A ≠ 0 := by rw [hA]; exact div_ne_zero hq0 hξ0
+   set L := fderiv ℂ Φ (ξ, 0)
+-  have hL : HasStrictFDerivAt Φ L (ξ, 0) := hΦ.hasStrictFDerivAt_fderiv (by simp)
++  have hL : HasStrictFDerivAt Φ L (ξ, 0) := hΦ.hasStrictFDerivAt (by simp)
+   have hL1 : L (1, 0) = A := by
+     have b1 : HasDerivAt (fun μ : ℂ => ((μ, 0) : ℂ × ℂ)) (1, 0) ξ := (hasDerivAt_id' _).prodMk (hasDerivAt_const _ _)
+     have b2 : HasDerivAt (fun μ => Φ (μ, 0)) (L (1, 0)) ξ := HasFDerivAt.comp_hasDerivAt ξ hL.hasFDerivAt b1
+diff --git a/MLC/Sectors.lean b/MLC/Sectors.lean
+--- a/MLC/Sectors.lean
++++ b/MLC/Sectors.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.CenterShort
+@@ -336,7 +337,7 @@
+   simp at h2 h3
+   refine ⟨Real.exp_injective ?_, m, h2⟩
+   have := Real.pi_pos
+-  rw [hs, hs, div_left_inj₀ (by positivity)] at h3; exact h3
++  rw [hs, hs, div_left_inj' (by positivity)] at h3; exact h3
+ 
+ lemma ir_add (i : ℤ) (ψ : ℝ) (m : ℤ) : ir Y i (ψ + m) = ir Y i ψ := funext fun σ => by
+   rw [ir, ir, ← tr_pt m (hs_pos σ), coe_tr, ee_add_int]
+diff --git a/MLC/SfA.lean b/MLC/SfA.lean
+--- a/MLC/SfA.lean
++++ b/MLC/SfA.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.PunctB
+@@ -18,6 +19,14 @@
+ 
+ open Set Topology Function
+ open scoped Finset
++
++-- Mathlib 4.35 places these declarations in the root namespace.
++namespace Group
++export _root_ (Abelianization)
++namespace Abelianization
++export _root_.Abelianization (of map lift lift_apply_of)
++end Abelianization
++end Group
+ 
+ noncomputable section
+ namespace MLC.Sf
+diff --git a/MLC/SfB.lean b/MLC/SfB.lean
+--- a/MLC/SfB.lean
++++ b/MLC/SfB.lean
+@@ -1,8 +1,9 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Glue
+ public import Aesop
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/SfC.lean b/MLC/SfC.lean
+--- a/MLC/SfC.lean
++++ b/MLC/SfC.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.SfB
+@@ -95,7 +96,9 @@
+   have hbf : ∀ t, X.B (b t) = f t := fun t => X.B_inv _
+   have hne : ∀ t, (b t).2.2 ≠ 0 := fun t h => h2 t ⟨b t, h, hbf t⟩
+   obtain ⟨s, hs⟩ := exists_sg (hne 0)
+-  refine ⟨(b 0).1, s, fun t => ⟨b t, ⟨(continuous_fst.comp hb).isConst_of_preconnectedSpace _ _, ?_⟩, hbf t⟩⟩
++  have hi : IsLocallyConstant (Prod.fst ∘ b) := fun A =>
++    (isOpen_discrete A).preimage (continuous_fst.comp hb)
++  refine ⟨(b 0).1, s, fun t => ⟨b t, ⟨hi.apply_eq_of_preconnectedSpace t 0, ?_⟩, hbf t⟩⟩
+   obtain ⟨s', hs'⟩ := exists_sg (hne t)
+   by_contra hc
+   have hc2 : Continuous fun t => (b t).2.2 := by fun_prop
+diff --git a/MLC/Shorten.lean b/MLC/Shorten.lean
+--- a/MLC/Shorten.lean
++++ b/MLC/Shorten.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Sides
+@@ -136,7 +137,7 @@
+   intro u v hu hv h1 h2
+   have h3 : ball a r \ {a} ⊆ V \ {a} := sdiff_subset_sdiff_left hrV
+   rcases isPreconnected_iff_subset_of_disjoint.1 (isPreconnected_punctured a hr) u v hu hv (h3.trans h1)
+-    (eq_empty_of_subset (inter_subset_inter_left _ h3) h2) with h4 | h4
++    (eq_empty_of_subset_empty (h2 ▸ inter_subset_inter_left _ h3)) with h4 | h4
+   · exact Or.inl (key u v hu hv h1 h2 h4)
+   · exact Or.inr (key v u hv hu (by rwa [union_comm]) (by rwa [inter_comm v]) h4)
+ 
+@@ -411,7 +412,7 @@
+     eVariationOn (γ.trans γ') univ ≤ eVariationOn γ univ + eVariationOn γ' univ := by
+   set m : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩ with hm
+   have h1 : eVariationOn (γ.trans γ') univ = eVariationOn (γ.trans γ') (Iic m) + eVariationOn (γ.trans γ') (Ici m) := by
+-    rw [← eVariationOn.union _ (x := m) ⟨le_refl m, fun a ha => ha⟩ ⟨le_refl m, fun a ha => ha⟩, Iic_union_Ici]
++    rw [← eVariationOn.union _ (x := m) isGreatest_Iic isLeast_Ici, Iic_union_Ici]
+   rw [h1]
+   gcongr
+   · set φ : unitInterval → unitInterval := fun t => projIcc 0 1 zero_le_one (2 * t : ℝ)
+diff --git a/MLC/Shrink.lean b/MLC/Shrink.lean
+--- a/MLC/Shrink.lean
++++ b/MLC/Shrink.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Cylinder
+@@ -145,7 +146,7 @@
+     Tendsto (fun n => ‖deriv (ψ n) 0‖) atTop (𝓝 0) := by
+   have h1 : ∑' n, ENNReal.ofReal (π * ‖deriv (ψ n) 0‖ ^ 2) ≠ ∞ := by
+     refine ne_top_of_le_ne_top hfin ?_
+-    calc _ ≤ ∑' n, volume (H n) := tsum_le_tsum fun n => (h n).area
++    calc _ ≤ ∑' n, volume (H n) := ENNReal.tsum_le_tsum fun n => (h n).area
+       _ = volume (⋃ n, H n) := (measure_iUnion hd fun n => (h n).measurable).symm
+       _ ≤ _ := measure_mono (iUnion_subset hS)
+   have h2 := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp
+diff --git a/MLC/Sibling19.lean b/MLC/Sibling19.lean
+--- a/MLC/Sibling19.lean
++++ b/MLC/Sibling19.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.ArmLoop
+@@ -1469,7 +1470,7 @@
+     linarith
+   set P := uu X.Y (j + 1) 0 v + ee X.Y (j + 1) 0 v * x with hP
+   have hfP : f (X.Y.ψ (exp v)) P = X.B v (W.yz (j + 1) s) := by
+-    rw [ht, Visits.pc, div_left_inj₀ he1n, sub_left_inj] at hx'
++    rw [ht, Visits.pc, div_left_inj' he1n, sub_left_inj] at hx'
+     simpa using hx'
+   -- (19.6)
+   have hze : W.toRec.ze v j s = (f (X.Y.ψ (exp v)))^[X.n] P := by
+diff --git a/MLC/Sibling21.lean b/MLC/Sibling21.lean
+--- a/MLC/Sibling21.lean
++++ b/MLC/Sibling21.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Sibling21A
+@@ -29,7 +30,7 @@
+ `hw`, `hsh`, `hland` of `exists_sb` are from `MLC/SiblingRayA.lean` to `MLC/SiblingRayH.lean`.
+ -/
+ 
+-/-! ---- part 1 ---- -/
++/-! ## Part 1 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+@@ -86,7 +87,7 @@
+ 
+ end MLC.Sib21
+ 
+-/-! ---- part 2 ---- -/
++/-! ## Part 2 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+@@ -180,7 +181,7 @@
+ 
+ end MLC.Sib21
+ 
+-/-! ---- part 3 ---- -/
++/-! ## Part 3 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+@@ -326,7 +327,7 @@
+ 
+ end MLC.Sib21
+ 
+-/-! ---- part 4 ---- -/
++/-! ## Part 4 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+@@ -434,7 +435,7 @@
+ 
+ end MLC.Sib21
+ 
+-/-! ---- part 5 ---- -/
++/-! ## Part 5 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+@@ -580,7 +581,7 @@
+ 
+ end MLC.Sib21
+ 
+-/-! ---- part 6 ---- -/
++/-! ## Part 6 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+@@ -847,7 +848,7 @@
+ 
+ end MLC.Sib21
+ 
+-/-! ---- part 7 ---- -/
++/-! ## Part 7 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+@@ -951,7 +952,7 @@
+ 
+ end MLC.Sib21
+ 
+-/-! ---- part 8 ---- -/
++/-! ## Part 8 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+@@ -1069,7 +1070,7 @@
+ 
+ end MLC.Sib21
+ 
+-/-! ---- part 9 ---- -/
++/-! ## Part 9 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+@@ -1229,7 +1230,7 @@
+ 
+ end MLC.Sib21
+ 
+-/-! ---- part 10 ---- -/
++/-! ## Part 10 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+@@ -1284,7 +1285,7 @@
+ 
+ end MLC.Sib21
+ 
+-/-! ---- part 11 ---- -/
++/-! ## Part 11 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+@@ -1325,7 +1326,7 @@
+ 
+ end MLC.Sib21
+ 
+-/-! ---- part 12 ---- -/
++/-! ## Part 12 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+@@ -1364,7 +1365,7 @@
+ 
+ end MLC.Sib21
+ 
+-/-! ---- part 13 ---- -/
++/-! ## Part 13 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+@@ -1458,7 +1459,7 @@
+ 
+ end MLC.Sib21
+ 
+-/-! ---- part 14 ---- -/
++/-! ## Part 14 -/
+ 
+ open Set Filter Topology Metric Complex Function
+ open scoped Real
+diff --git a/MLC/SiblingAngles.lean b/MLC/SiblingAngles.lean
+--- a/MLC/SiblingAngles.lean
++++ b/MLC/SiblingAngles.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/SiblingRays.lean b/MLC/SiblingRays.lean
+--- a/MLC/SiblingRays.lean
++++ b/MLC/SiblingRays.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Mandelbrot
+@@ -351,7 +352,7 @@
+         have : Tendsto g (𝓝[>] 1) (𝓝 p) :=
+           h.congr' (by filter_upwards [self_mem_nhdsWithin] with s hs; simp only [g]; rw [ite_eq_left (mem_Ioi.1 hs)])
+         simpa [ContinuousWithinAt, g] using this
+-      rw [← insert_Ioi]; exact continuousWithinAt_insert_self.2 h2
++      rw [← Ioi_insert]; exact continuousWithinAt_insert_self.2 h2
+     · have h1 : ContinuousAt (fun s : ℝ => φ (s * e x)) s := by
+         have := (ray_cont hc).continuousAt ((isOpen_lt continuous_const continuous_fst).mem_nhds (show ((s, x) : ℝ × ℝ) ∈ {p : ℝ × ℝ | 1 < p.1} from hs'))
+         exact ContinuousAt.comp (f := fun s : ℝ => ((s, x) : ℝ × ℝ)) this (by fun_prop)
+diff --git a/MLC/Sides.lean b/MLC/Sides.lean
+--- a/MLC/Sides.lean
++++ b/MLC/Sides.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ public import TauCeti.Analysis.Complex.PlaneSeparation.JordanCurve
+ public import TauCeti.Analysis.Normed.Module.Ball.Exterior
+ 
+diff --git a/MLC/SlodA.lean b/MLC/SlodA.lean
+--- a/MLC/SlodA.lean
++++ b/MLC/SlodA.lean
+@@ -1,6 +1,8 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import TauCeti.Analysis.Complex.Pompeiu.Basic
++public import Compat.Norms
+ public import Mathlib.MeasureTheory.Integral.Prod
+ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+diff --git a/MLC/SlodB.lean b/MLC/SlodB.lean
+--- a/MLC/SlodB.lean
++++ b/MLC/SlodB.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.SlodA
+@@ -193,7 +194,7 @@
+       (BoundedContinuousFunction.continuous _).measurable (fun z => (w - w').norm_coe_le_norm z)
+       (fun z => BoundedContinuousFunction.norm_coe_le_norm _ z) (fun z => ?_) z
+     rw [h.K_sub w w' h2 z]
+-    simp only [FunLike.coe_sub, FunLike.coe_smul, Pi.sub_apply, Pi.smul_apply, real_smul]; ring
++    simp only [BoundedContinuousFunction.sub_apply, BoundedContinuousFunction.smul_apply, real_smul]; ring
+ 
+ /-- the operator with value `0` at `c₀` -/
+ theorem Coef.bij' (h : Coef B L Φ) (c₀ : ℂ) :
+@@ -204,7 +205,7 @@
+   · refine (BoundedContinuousFunction.norm_le (by positivity)).2 fun z => ?_
+     have e : (h.K w - BoundedContinuousFunction.const ℂ (h.K w c₀) - (h.K w' - BoundedContinuousFunction.const ℂ (h.K w' c₀))) z =
+         (h.K w z - h.K w' z) - (h.K w c₀ - h.K w' c₀) := by
+-      simp only [FunLike.coe_sub, Pi.sub_apply, BoundedContinuousFunction.const_apply]; ring
++      simp only [BoundedContinuousFunction.sub_apply, BoundedContinuousFunction.const_apply]; ring
+     rw [e]
+     have h1 := h.K_lip w w' z
+     have h2 := h.K_lip w w' c₀
+@@ -217,7 +218,8 @@
+       (BoundedContinuousFunction.continuous _).measurable (fun z => (w - w').norm_coe_le_norm z)
+       (fun z => BoundedContinuousFunction.norm_coe_le_norm _ z) c₀ (fun z => ?_) z
+     rw [h.K_sub w w' h2 z, h.K_sub w w' h2 c₀]
+-    simp only [FunLike.coe_sub, FunLike.coe_smul, Pi.sub_apply, Pi.smul_apply, real_smul, BoundedContinuousFunction.const_apply]; ring
++    simp only [BoundedContinuousFunction.sub_apply, BoundedContinuousFunction.smul_apply,
++      real_smul, BoundedContinuousFunction.const_apply]; ring
+ 
+ /-- **The equation `w = z + T (Φ(·, w))`** has for each `z` exactly one bounded continuous solution `W z`, and for each `c` the map `z ↦ W z c` is a bijection of
+ the plane. -/
+@@ -227,12 +229,12 @@
+   choose W hW using fun z : ℂ => h.bij.2 (BoundedContinuousFunction.const ℂ z)
+   have hW1 : ∀ z c, W z c = z + T (fun ζ => Φ ζ (W z ζ)) c := fun z c => by
+     have h1 := congrArg (fun f : ℂ →ᵇ ℂ => f c) (hW z)
+-    simp only [FunLike.coe_sub, Pi.sub_apply, BoundedContinuousFunction.const_apply] at h1
++    simp only [BoundedContinuousFunction.sub_apply, BoundedContinuousFunction.const_apply] at h1
+     rw [← h.K_apply]; linear_combination h1
+   have huniq : ∀ (z : ℂ) (w : ℂ →ᵇ ℂ), (∀ c, w c = z + T (fun ζ => Φ ζ (w ζ)) c) → w = W z := fun z w hw => by
+     refine h.bij.1 ((?_ : w - h.K w = _).trans (hW z).symm)
+     ext c
+-    simp only [FunLike.coe_sub, Pi.sub_apply, BoundedContinuousFunction.const_apply]
++    simp only [BoundedContinuousFunction.sub_apply, BoundedContinuousFunction.const_apply]
+     rw [h.K_apply, hw c]; ring
+   refine ⟨fun z => W z, fun z => (W z).continuous, hW1, fun c => ⟨fun z z' hz => ?_, fun ω => ?_⟩, fun z f hf ⟨M, hM⟩ he => ?_⟩
+   · have hz' : W z c = W z' c := hz
+@@ -246,7 +248,7 @@
+   · obtain ⟨w, hw⟩ := (h.bij' c).2 (BoundedContinuousFunction.const ℂ ω)
+     have h1 : ∀ x, w x = ω - h.K w c + T (fun ζ => Φ ζ (w ζ)) x := fun x => by
+       have h1 := congrArg (fun f : ℂ →ᵇ ℂ => f x) hw
+-      simp only [FunLike.coe_sub, Pi.sub_apply, BoundedContinuousFunction.const_apply] at h1
++      simp only [BoundedContinuousFunction.sub_apply, BoundedContinuousFunction.const_apply] at h1
+       rw [← h.K_apply]; linear_combination h1
+     refine ⟨ω - h.K w c, ?_⟩
+     show W (ω - h.K w c) c = ω
+diff --git a/MLC/StarRotA.lean b/MLC/StarRotA.lean
+--- a/MLC/StarRotA.lean
++++ b/MLC/StarRotA.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.PlaneArcsB
+@@ -258,7 +259,9 @@
+ theorem sep (hJ : Fib.Janiszewski) (hA : Ld r A y) (hB : Ld r B y) (hy : ∀ θ t, 0 < t → r θ t ≠ y) (hAB : A < B) (hB1 : B < A + 1) {α β s s' : ℝ} (hα : α ∈ Ioo A B) (hβ : β ∈ Ioo B (A + 1))
+     (hs : 0 < s) (hs' : 0 < s') {C : Set ℂ} (hC : IsPreconnected C) (h1 : r α s ∈ C) (h2 : r β s' ∈ C) (hd : C ⊆ (ry r y A ∪ ry r y B)ᶜ) : False :=
+   E.sep2 hJ (isCompact_singleton (x := y)) isPreconnected_singleton (isConnected_compl_singleton_of_one_lt_rank (by simp [Complex.rank_real_complex]) y).isPreconnected
+-    hy rfl rfl hA hB hAB hB1 hα hβ hs hs' hC h1 h2 (by rwa [union_eq_self_of_subset_left (singleton_subset_iff.2 (Or.inl (Or.inl rfl) : y ∈ ry r y A ∪ ry r y B))])
++    hy rfl rfl hA hB hAB hB1 hα hβ hs hs' hC h1 h2 (by
++      have sub : {y} ⊆ ry r y A ∪ ry r y B := singleton_subset_iff.2 (Or.inl (Or.inl rfl))
++      rwa [union_eq_self_of_subset_left sub])
+ 
+ /-- `sep` for angles that are near to two rays, on the same side -/
+ theorem sep_near (hJ : Fib.Janiszewski) (hA : Ld r A y) (hB : Ld r B y) (hy : ∀ θ t, 0 < t → r θ t ≠ y) (hAB : ∀ n : ℤ, B ≠ A + n) :
+diff --git a/MLC/StripHarnack.lean b/MLC/StripHarnack.lean
+--- a/MLC/StripHarnack.lean
++++ b/MLC/StripHarnack.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/Surface.lean b/MLC/Surface.lean
+--- a/MLC/Surface.lean
++++ b/MLC/Surface.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.FunnelHeight
+@@ -2854,7 +2855,7 @@
+   exact Finset.sum_congr rfl fun a _ => lintegral_map hf measurable_prodMk_left
+ 
+ lemma lm_apply {T : Set (Fin m × ℝ)} (hT : MeasurableSet T) : lm X T = ∑ a, volume ({x | (a, x) ∈ T} ∩ Ioo 0 (X a)) := by
+-  rw [lm, FunLike.coe_sum, Finset.sum_apply]
++  rw [lm, Measure.finsetSum_apply]
+   refine Finset.sum_congr rfl fun a _ => ?_
+   rw [Measure.map_apply measurable_prodMk_left hT, Measure.restrict_apply (measurable_prodMk_left hT)]; rfl
+ 
+diff --git a/MLC/SurfaceCoverA.lean b/MLC/SurfaceCoverA.lean
+--- a/MLC/SurfaceCoverA.lean
++++ b/MLC/SurfaceCoverA.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/SurfaceCoverR.lean b/MLC/SurfaceCoverR.lean
+--- a/MLC/SurfaceCoverR.lean
++++ b/MLC/SurfaceCoverR.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.SurfaceCoverQ
+@@ -358,7 +359,7 @@
+     have r2 : iq X q ℓ'.1.1.1 (Y.vp (Y.pos (ℓ', y'))) = pt (ℓ', y') := by rw [Y.vp_pos _ n2]; exact Y.iq_q (Y.pt_mem n2)
+     rw [hsu, e1, r1, r2]; simp [pt]
+   calc _ ≤ ∑' k, ((ν X L e).prod (ν X L e)) (E k) := (measure_mono hsub).trans (measure_iUnion_le _)
+-    _ ≤ ∑' k, ∫⁻ z in S k, Y.WW z * Y.WW (τ z) ∂AS := tsum_le_tsum fun k => (pairs_le Y.meas_L _ _ _).trans (piece k)
++    _ ≤ ∑' k, ∫⁻ z in S k, Y.WW z * Y.WW (τ z) ∂AS := ENNReal.tsum_le_tsum fun k => (pairs_le Y.meas_L _ _ _).trans (piece k)
+     _ = ∑' k, ∫⁻ z in S k, Y.grad L₁ z * Y.grad L₂ (τ z) ∂AS := tsum_congr fun k => setLIntegral_congr_fun (hS k) fun z hz => by
+         obtain ⟨-, ⟨z1, b1, rfl⟩, z2, c1, d1⟩ := hz
+         rw [← d1, grad, grad, indicator_of_mem (show Y.pos z1 ∈ Y.pos '' Y.DL L₁ from ⟨z1, b1.1, rfl⟩), indicator_of_mem (show Y.pos z2 ∈ Y.pos '' Y.DL L₂ from ⟨z2, c1.1, rfl⟩)]
+diff --git a/MLC/SurfaceTrimA.lean b/MLC/SurfaceTrimA.lean
+--- a/MLC/SurfaceTrimA.lean
++++ b/MLC/SurfaceTrimA.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Surface
+@@ -224,13 +225,13 @@
+       rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
+     simp only [e1]
+     rw [lintegral_tsum fun i => (hr i).aemeasurable]
+-    calc _ ≤ ∑' i, ∫⁻ z in A i, σ z ^ 2 := tsum_le_tsum hint
++    calc _ ≤ ∑' i, ∫⁻ z in A i, σ z ^ 2 := ENNReal.tsum_le_tsum hint
+       _ = ∫⁻ z in ⋃ i, A i, σ z ^ 2 := (lintegral_iUnion hAm hAd _).symm
+       _ ≤ _ := lintegral_mono_set (iUnion_subset hAD)
+   · obtain ⟨i, hi⟩ := hAu z hz
+     have h0 : ENNReal.ofReal ‖deriv P z‖ ≠ 0 := by simpa using hP' z (hDV hz)
+     have h1 : σ z ^ 2 / ENNReal.ofReal ‖deriv P z‖ ^ 2 ≤ ∑' i, r i (Q z) := by
+-      exact (hrQ i z hi).symm.le.trans (le_tsum (fun i => r i (Q z)) i)
++      exact (hrQ i z hi).symm.le.trans (ENNReal.le_tsum (f := fun i => r i (Q z)) i)
+     have h2 : σ z / ENNReal.ofReal ‖deriv P z‖ ≤ (∑' i, r i (Q z)) ^ (1 / 2 : ℝ) := by
+       calc _ = ((σ z / ENNReal.ofReal ‖deriv P z‖) ^ 2) ^ (1 / 2 : ℝ) := by rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
+         _ ≤ _ := by gcongr; rwa [ENNReal.div_eq_inv_mul, mul_pow, ← ENNReal.inv_pow, ← ENNReal.div_eq_inv_mul]
+@@ -253,7 +254,7 @@
+   simpa [mul_comm] using h.symm
+ 
+ lemma infDist_div {H : ℝ} (hH : 0 < H) (x : ℝ) (C : Set ℝ) : infDist (x / H) ((· / H) '' C) = infDist x C / H := by
+-  have := infDist_smul₀ H⁻¹ C x
++  have := infDist_smul₀ (inv_ne_zero hH.ne') C x
+   rw [Real.norm_of_nonneg (by positivity)] at this
+   rw [div_eq_inv_mul (infDist x C), ← this, smul_eq_mul, ← div_eq_inv_mul]
+   congr 1; ext y; simp only [mem_image, mem_smul_set, smul_eq_mul, div_eq_inv_mul]
+diff --git a/MLC/SurfaceTrimB.lean b/MLC/SurfaceTrimB.lean
+--- a/MLC/SurfaceTrimB.lean
++++ b/MLC/SurfaceTrimB.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.SurfaceTrimA
+@@ -245,7 +246,8 @@
+       rw [mul_one_div_cancel hh.ne'] at this
+       have : 0 ≤ 2 * (A.card : ℝ) * H := by positivity
+       linarith
+-    calc _ ≤ ENNReal.ofReal ((H - 2 * η₁)⁻¹ ^ 2) * ((k * ENNReal.ofReal (1 - H * ∑ α ∈ A, D.XH α.1 + 2 * A.card * H)) * ENNReal.ofReal H) := by gcongr
++    calc _ ≤ ENNReal.ofReal ((H - 2 * η₁)⁻¹ ^ 2) * ((k * ENNReal.ofReal (1 - H * ∑ α ∈ A, D.XH α.1 + 2 * A.card * H)) * ENNReal.ofReal H) :=
++          mul_le_mul' le_rfl (mul_le_mul' h5 le_rfl)
+       _ = ENNReal.ofReal (k * ((lw i - ∑ α ∈ A, D.XH α.1 + 2 * A.card) * (H / (H - 2 * η₁)) ^ 2)) := by
+           rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity), hlw]
+           congr 1; field_simp
+diff --git a/MLC/Thurston.lean b/MLC/Thurston.lean
+--- a/MLC/Thurston.lean
++++ b/MLC/Thurston.lean
+@@ -1,7 +1,9 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Mandelbrot
+ public import Aesop
++public import Compat.Norms
+ 
+ @[expose] public section
+ 
+@@ -122,7 +124,8 @@
+     · simp only [indicator_of_notMem h, mul_zero]
+   rw [setLIntegral_congr_fun measurableSet_Ioi h1, lintegral_indicator measurableSet_Ici,
+     Measure.restrict_restrict measurableSet_Ici,
+-    inter_eq_left.2 fun x hx => mem_Ioi.2 (hR.trans_le hx), setLIntegral_congr Ioi_ae_eq_Ici.symm,
++    inter_eq_left.2 (show Ici R ⊆ Ioi 0 from fun _ hx => mem_Ioi.2 (hR.trans_le hx)),
++    setLIntegral_congr Ioi_ae_eq_Ici.symm,
+     ← ofReal_integral_eq_lintegral_ofReal]
+   · apply ENNReal.ofReal_le_ofReal
+     rw [integral_Ioi_rpow_of_lt (by norm_num) hR]
+@@ -1072,7 +1075,7 @@
+     ∃ ε : ℝ≥0∞, ε ≠ 0 ∧ ∀ y ∈ K, ∀ s ∈ QD y, ε * ‖s‖ₑ ≤ qnorm y s := by
+   obtain ⟨ε, h0, h⟩ := fatou_pos (isCompact_unit hK) (fun x z => ‖qd x.1 x.2 z‖ₑ)
+     (fun x => by fun_prop) (fun x hx => (ae_ne_marks x.1).mono fun z hz =>
+-      (continuousAt_param hz).eNorm) (fun x hx h0 => by
++      (continuousAt_param hz).enorm) (fun x hx h0 => by
+         have h1 : x.2 = 0 := by
+           refine eq_zero_of_ae (Y.injective (hKY hx.1)) ?_
+           filter_upwards [(lintegral_eq_zero_iff (by fun_prop)).1 h0] with z hz
+@@ -2071,7 +2074,7 @@
+ lemma xcfg_mem {c : ℂ} (hc : c ∈ Xp (n + 3)) : xcfg n c ∈ Y n := by
+   have h0 := Xp_ne_zero hc
+   refine ⟨by simp [xcfg], by simp [xcfg, h0], fun i j hij => ?_⟩
+-  exact Fin.ext (hc.1 _ _ i.isLt j.isLt ((div_left_inj₀ h0).1 hij))
++  exact Fin.ext (hc.1 _ _ i.isLt j.isLt ((div_left_inj' h0).1 hij))
+ 
+ lemma xcfg_step {c : ℂ} (hc : c ≠ 0) (i : Fin (n + 3)) :
+     1 + (xcfg n c 2 - 1) * xcfg n c i ^ 2 = z c (i.val + 1) / c := by
+@@ -2160,7 +2163,7 @@
+   have hGne : ∀ x, ∀ i, i ≠ L → G x ≠ xcfg n (c (P x.1)) i := fun x i hi hx => by
+     have h2 := hTG x
+     rw [hx, xcfg_step (hne _)] at h2
+-    have h3 := (div_left_inj₀ (hne (P x.1))).1 h2
++    have h3 := (div_left_inj' (hne (P x.1))).1 h2
+     have hlt : i.val + 1 < n + 3 := by
+       have := Fin.lt_last_iff_ne_last.2 hi
+       have h4 : i.val < n + 2 := this
+diff --git a/MLC/TnBB.lean b/MLC/TnBB.lean
+--- a/MLC/TnBB.lean
++++ b/MLC/TnBB.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.TnBA
+@@ -96,13 +97,13 @@
+ lemma not_int {c : ℂ} (hc : c ∈ M) {θ : ℝ} {x : ℂ} (h : Ld (Rb c) θ x) : x ∉ intK c := fun hx => by
+   obtain ⟨s, h1, h2⟩ := ((h.eventually ((isOpen_intK c).mem_nhds hx)).and self_mem_nhdsWithin).exists
+   have X := hyps.dyn hc
+-  have h3 : Gr c (Rb c θ s) = 0 := interior_subset h1
++  have h3 : Gr c (Rb c θ s) = 0 := interior_subset (s := {x | Gr c x = 0}) h1
+   rw [X.gr _ _ h2] at h3
+   exact (mem_Ioi.1 h2).ne' h3
+ 
+ lemma int_fill {c z : ℂ} (h : z ∈ intK c) : z ∈ fill c := by
+   by_contra h1
+-  have h2 : Gr c z = 0 := interior_subset h
++  have h2 : Gr c z = 0 := interior_subset (s := {x | Gr c x = 0}) h
+   exact (Gr_pos h1).ne' h2
+ 
+ /-- a connected set in the interior of `K` that meets the sector is in it -/
+diff --git a/MLC/TnEA.lean b/MLC/TnEA.lean
+--- a/MLC/TnEA.lean
++++ b/MLC/TnEA.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.PullA
+@@ -166,7 +167,7 @@
+     simp only [Function.comp] at h6
+     rw [mul_div_cancel₀ _ hrc, add_sub_cancel] at h6
+     exact orb_one j h6
+-  obtain ⟨m, q, q1, q2, q3⟩ := ((hud 0).analyticAt (isOpen_ball.mem_nhds h0)).exists_eventuallyEq_pow_smul_ne_zero_iff.2 hne
++  obtain ⟨m, q, q1, q2, q3⟩ := ((hud 0).analyticAt (isOpen_ball.mem_nhds h0)).exists_eventuallyEq_pow_smul_nonzero_iff.2 hne
+   -- the derivatives at `0` along the sequence
+   have hlim : ∀ i, Tendsto (fun w => u i w / w ^ m) (𝓝[≠] 0) (𝓝 ((2 * b) ^ i * q 0)) := fun i => by
+     induction i with
+diff --git a/MLC/TnEI.lean b/MLC/TnEI.lean
+--- a/MLC/TnEI.lean
++++ b/MLC/TnEI.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.TnEC
+@@ -253,7 +254,7 @@
+     exact (norm_sub_le _ _).trans (by linarith [hr _ (m2 (s3 (m1 hw)))])
+   have hP : Pair (fun w => (χ (ψ (s (a * w))) - v) / a ^ 2) (a₂ / a) ρ := by
+     refine ⟨hR, hρ, ((c1.comp hk1 hkV).sub_const v).div_const _, fun x hx y hy e => ?_, hkb⟩
+-    have e1 : χ (ψ (s (a * x))) = χ (ψ (s (a * y))) := sub_left_injective ((div_left_inj₀ (pow_ne_zero 2 hac)).1 e)
++    have e1 : χ (ψ (s (a * x))) = χ (ψ (s (a * y))) := sub_left_injective ((div_left_inj' (pow_ne_zero 2 hac)).1 e)
+     exact hk2 hx hy (hχi (hkV x hx) (hkV y hy) e1)
+   have h1R : closedBall (0 : ℂ) 1 ⊆ ball 0 (a₂ / a) := closedBall_subset_ball hR
+   have h1b : ball (0 : ℂ) 1 ⊆ ball 0 (a₂ / a) := ball_subset_closedBall.trans h1R
+diff --git a/MLC/TnMC.lean b/MLC/TnMC.lean
+--- a/MLC/TnMC.lean
++++ b/MLC/TnMC.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.CoverF
+@@ -43,7 +44,7 @@
+   have h0 : (f c)^[p] 0 = 0 := by rw [← hper]; exact Function.iterate_minimalPeriod
+   have hf0 : f c 0 = c := by simp [f]
+   have hi0 : (0 : ℂ) ∈ intK c := CoverFacts.attr_intK hp h0 (by have := mult_zero hp h0 0; rw [Function.iterate_zero_apply] at this; rw [this, norm_zero]; exact one_pos)
+-  have hc : c ∈ M := Btt.mem_M_of_Gr (interior_subset hi0)
++  have hc : c ∈ M := Btt.mem_M_of_Gr (interior_subset (s := {x | Gr c x = 0}) hi0)
+   have hs := simple_center hp h0
+   have hcp : Function.minimalPeriod (f c) c = p := by
+     have h1 := Function.minimalPeriod_apply (f := f c) (x := (0 : ℂ)) (Function.mk_mem_periodicPts hp h0)
+diff --git a/MLC/TnNA.lean b/MLC/TnNA.lean
+--- a/MLC/TnNA.lean
++++ b/MLC/TnNA.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/Top.lean b/MLC/Top.lean
+--- a/MLC/Top.lean
++++ b/MLC/Top.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/Vertex.lean b/MLC/Vertex.lean
+--- a/MLC/Vertex.lean
++++ b/MLC/Vertex.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.NearTools
+@@ -2386,7 +2387,7 @@
+       rw [hZ1] at this; exact this.mono_left nhdsWithin_le_nhds
+     refine h2.congr' ?_
+     filter_upwards [nhdsWithin_le_nhds (hU.mem_nhds h1), self_mem_nhdsWithin] with y hy hy'
+-    exact ((div_left_inj₀ hkc).1 (heq ⟨hy, hy'⟩)).symm
++    exact ((div_left_inj' hkc).1 (heq ⟨hy, hy'⟩)).symm
+   exact ⟨Zd, hZdm, area_bound hk0 D.prim.pow_eq_one D.area (D.V_rep hκ) hZd.continuousOn hZdm hlim⟩
+ 
+ /-- `log β ≤ 8 / t` for `|μ| ≤ 1 - t⁴`. -/
+@@ -2711,7 +2712,7 @@
+     fun U hUc h1U hUs Zn hZn h0 he μ hμ => by
+       have := log_unique hUc ((hZd.continuousOn.mono hUs).div_const ((k : ℂ) ^ 2)) (hZn.continuousOn.div_const _)
+         (fun x hx => mul_left_cancel₀ hξ0 ((hZe x (hUs hx)).symm.trans (he x hx))) h1U (by simp only [hZ1, h0]) hμ
+-      exact (div_left_inj₀ hkc).1 this
++      exact (div_left_inj' hkc).1 this
+   have hZZn := huniq _ (convex_ball _ _).isPreconnected h1U hU1 Zn n1 n2 n5
+   -- the area bound on the disk
+   have harea : ∀ μ ∈ ball (0 : ℂ) 1, ‖Z μ‖ ^ 2 ≤ 2 * lb μ * (Z μ).re := by
+diff --git a/MLC/Visits.lean b/MLC/Visits.lean
+--- a/MLC/Visits.lean
++++ b/MLC/Visits.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.FirstVariation
+@@ -508,7 +509,7 @@
+   let Φ : ℂ → ℂ := fun y => (φ (-y) - Z.w 0 s) / Z.δ 0 s
+   have hΦd : DifferentiableOn ℂ Φ (ball 0 1) := ((hd.comp (by fun_prop) hneg).sub_const _).div_const _
+   have hΦi : InjOn Φ (ball 0 1) := fun x hx y hy hxy => by
+-    have h1 := (div_left_inj₀ hδ).1 hxy
++    have h1 := (div_left_inj' hδ).1 hxy
+     exact neg_injective (hi (hneg x hx) (hneg y hy) (sub_left_injective h1))
+   have hΦ0 : Φ 0 = 0 := by simp only [Φ, neg_zero, h0, sub_self, zero_div]
+   have hΦc : ∀ y ∈ ball (0 : ℂ) 1, Z.ret 0 Z.n s (Φ y) = Φ (Bl ρ y) := fun y hy => by
+diff --git a/MLC/WakeDB.lean b/MLC/WakeDB.lean
+--- a/MLC/WakeDB.lean
++++ b/MLC/WakeDB.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Surface
+@@ -29,7 +30,7 @@
+     · have h1 : ContinuousWithinAt (Pseudo.withEnd y (r A)) (Ioi 0) 0 := by
+         rw [ContinuousWithinAt, Pseudo.withEnd_zero]
+         exact Tendsto.congr' (by filter_upwards [self_mem_nhdsWithin] with u hu using (Pseudo.withEnd_ne _ _ (ne_of_gt hu)).symm) h
+-      exact (continuousWithinAt_insert_self.2 h1).mono fun u hu => by rw [insert_Ioi]; exact hu.1
++      exact (continuousWithinAt_insert_self.2 h1).mono fun u hu => by rw [Ioi_insert]; exact hu.1
+     · refine (((E.cray A).continuousAt (Ioi_mem_nhds h0)).congr ?_).continuousWithinAt
+       filter_upwards [Ioi_mem_nhds h0] with u hu using (Pseudo.withEnd_ne _ _ (ne_of_gt hu)).symm
+   · rcases hs.1.eq_or_lt with rfl | h0 <;> rcases hs'.1.eq_or_lt with rfl | h0'
+diff --git a/MLC/Walks.lean b/MLC/Walks.lean
+--- a/MLC/Walks.lean
++++ b/MLC/Walks.lean
+@@ -1,6 +1,8 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Amplification
++public import Compat.Norms
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/WdF.lean b/MLC/WdF.lean
+--- a/MLC/WdF.lean
++++ b/MLC/WdF.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.Surface
+@@ -93,7 +94,7 @@
+       refine lintegral_congr fun z => ?_
+       by_cases hz : z ∈ q a '' Bx (X a) <;> simp [hz]
+   calc lm X E = ∑ a, volume (Prod.mk a ⁻¹' E ∩ Ioo 0 (X a)) := by
+-        rw [lm, FunLike.coe_sum, Finset.sum_apply]
++        rw [lm, Measure.finsetSum_apply]
+         exact Finset.sum_congr rfl fun a _ => by rw [(measurableEmbedding_prodMk_left a).map_apply, Measure.restrict_apply' measurableSet_Ioo]
+     _ ≤ ∑ a, ∫⁻ z in q a '' Bx (X a), ρ z ^ 2 := Finset.sum_le_sum fun a _ => h1 a
+     _ = ∫⁻ z in ⋃ a, q a '' Bx (X a), ρ z ^ 2 := by rw [lintegral_iUnion (fun a => (ho a).measurableSet) fun a b hab => R.disj a b hab, tsum_fintype]
+diff --git a/MLC/WeightInjB.lean b/MLC/WeightInjB.lean
+--- a/MLC/WeightInjB.lean
++++ b/MLC/WeightInjB.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.WeightInjA
+@@ -35,7 +36,7 @@
+ theorem dil_lift {κ : ℝ} {χ Q E : ℂ → ℂ} {z₀ : ℂ} (hχ : ContinuousAt χ z₀) (hQ : ContDiffAt ℝ ∞ Q (χ z₀)) (hQd : 0 < (fderiv ℝ Q (χ z₀)).det ∧ QR κ (fderiv ℝ Q (χ z₀)))
+     (hE : DifferentiableAt ℂ E z₀) (he : ∀ᶠ z in 𝓝 z₀, Q (χ z) = E z) : DifferentiableAt ℝ χ z₀ ∧ ‖fderiv ℝ χ z₀‖ ^ 2 ≤ κ * (fderiv ℝ χ z₀).det := by
+   obtain ⟨e, he'⟩ := PlanarPairs.det_ne_equiv hQd.1.ne'
+-  have h1 : HasStrictFDerivAt Q (e : ℂ →L[ℝ] ℂ) (χ z₀) := by rw [he']; exact hQ.hasStrictFDerivAt_fderiv (by simp)
++  have h1 : HasStrictFDerivAt Q (e : ℂ →L[ℝ] ℂ) (χ z₀) := by rw [he']; exact hQ.hasStrictFDerivAt (by simp)
+   have h2 : ∀ᶠ z in 𝓝 z₀, χ z = h1.localInverse Q e (χ z₀) (E z) := by
+     filter_upwards [he, hχ.eventually h1.eventually_left_inverse] with z hz hz'
+     rw [← hz, hz']
+diff --git a/MLC/WvG.lean b/MLC/WvG.lean
+--- a/MLC/WvG.lean
++++ b/MLC/WvG.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ public section
+ 
+diff --git a/MLC/WvS.lean b/MLC/WvS.lean
+--- a/MLC/WvS.lean
++++ b/MLC/WvS.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.FlB
+@@ -66,7 +67,7 @@
+     have h5 : IsPreconnected (insert a R) := hRc.subset_closure (subset_insert _ _) (insert_subset haR subset_closure)
+     have h6 := hAc.isPreconnected.union a haA (mem_insert a R) h5
+     rw [eN]; convert h6 using 1
+-    rw [union_insert, insert_eq_of_mem (Or.inl haA)]
++    rw [union_insert, insert_eq_of_mem (show a ∈ A ∪ R from Or.inl haA)]
+   · -- no holes
+     by_contra hx
+     have hxA : x ∉ A := fun h => hx (hAN h)
+diff --git a/MLC/WyD.lean b/MLC/WyD.lean
+--- a/MLC/WyD.lean
++++ b/MLC/WyD.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.WyC
+@@ -36,7 +37,8 @@
+   set m := mt h Ψ {w | 1 < w.re} with hm
+   have mm : Measurable m := mt_meas R hA
+   have m0 : ∀ z, m z ≠ 0 → z ∈ S h ∧ 1 < (Ψ z).re := fun z hz => by
+-    by_contra hcon; exact hz (indicator_of_notMem (fun h => hcon h) _)
++    by_contra hcon
++    exact hz (indicator_of_notMem (show z ∉ S h ∩ Ψ ⁻¹' {w | 1 < w.re} from hcon) _)
+   have hd' : (d : ℤ) ≠ 0 := by exact_mod_cast hd.ne'
+   let J : Bool → ℤ := fun b => if b then ja else jb
+   let o : Bool × ℤ → ℤ := fun i => J i.1 + i.2 * d
+@@ -87,7 +89,7 @@
+       _ = _ := h6.symm
+       _ ≤ _ := κ.len_mono fun t _ => by
+         simp only [hσ]; gcongr
+-        have := le_tsum (f := fun i => m (κ.γ t - o i)) (b, 0)
++        have := ENNReal.le_tsum (f := fun i => m (κ.γ t - o i)) (b, 0)
+         simpa only [hJ] using this
+   have full : ∀ κ, In κ (S h) → Gd Ψ (J true) κ → Gd Ψ (J false) κ → 1 ≤ κ.len σ := fun κ h4 h5 h6 => by
+     have h7 : 2⁻¹ * (κ.len (fun z => m (z - J true)) + κ.len fun z => m (z - J false)) ≤ κ.len (fun z => 2⁻¹ * (m (z - J true) + m (z - J false))) := by
+@@ -100,7 +102,7 @@
+       _ ≤ _ := h7
+       _ ≤ _ := κ.len_mono fun t _ => by
+         simp only [hσ]; gcongr
+-        have := _root_.sum_le_tsum (f := fun i => m (κ.γ t - o i)) {(true, 0), (false, 0)}
++        have := ENNReal.sum_le_tsum (f := fun i => m (κ.γ t - o i)) {(true, 0), (false, 0)}
+         rw [Finset.sum_pair (by simp)] at this
+         simpa only [hJ] using this
+   have hc0 : {z ∈ S h | deriv G z = 0}.Countable := by
+@@ -144,7 +146,7 @@
+     calc ∫⁻ z in Fp d h, σ z ^ 2 = 4⁻¹ * ∑' i, ∫⁻ z in Fp d h, m (z - o i) ^ 2 := by
+           simp_rw [e1]
+           rw [lintegral_const_mul' _ _ (by simp), lintegral_tsum (f := fun i z => m (z - o i) ^ 2) fun i => ((mm.comp (measurable_id.sub_const _)).pow_const 2).aemeasurable]
+-      _ = 4⁻¹ * ∑' b, ∑' k : ℤ, ∫⁻ z in Fp d h, m (z - o (b, k)) ^ 2 := by rw [tsum_prod']
++      _ = 4⁻¹ * ∑' b, ∑' k : ℤ, ∫⁻ z in Fp d h, m (z - o (b, k)) ^ 2 := by rw [ENNReal.tsum_prod']
+       _ ≤ 4⁻¹ * (2 * ENNReal.ofReal (K - 1)) := by
+           gcongr
+           rw [tsum_fintype]
+diff --git a/MLC/YzH.lean b/MLC/YzH.lean
+--- a/MLC/YzH.lean
++++ b/MLC/YzH.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/MLC/YzK.lean b/MLC/YzK.lean
+--- a/MLC/YzK.lean
++++ b/MLC/YzK.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.YzI
+@@ -116,8 +117,8 @@
+       have h2 : HasStrictDerivAt G (deriv G z) z := (hG.analyticAt z).hasStrictDerivAt
+       obtain ⟨s, hs, hs'⟩ := (h2.hasStrictFDerivAt_equiv hz.2).approximates_deriv_on_nhds (c := ‖((ContinuousLinearEquiv.unitsEquivAut ℂ (Units.mk0 _ hz.2)).symm : ℂ →L[ℂ] ℂ)‖₊⁻¹ / 2) (Or.inr (by
+         refine half_pos (inv_pos.2 ?_)
+-        exact (ContinuousLinearEquiv.nnNorm_symm_pos _)))
+-      exact ⟨s, hs, hs'.injOn (Or.inr (NNReal.half_lt_self (inv_pos.2 (ContinuousLinearEquiv.nnNorm_symm_pos _)).ne'))⟩)
++        exact (ContinuousLinearEquiv.nnnorm_symm_pos _)))
++      exact ⟨s, hs, hs'.injOn (Or.inr (NNReal.half_lt_self (inv_pos.2 (ContinuousLinearEquiv.nnnorm_symm_pos _)).ne'))⟩)
+     (N := N) (fun y => (encard_le_encard (s := {z ∈ A' | G z = y}) (t := {z ∈ A | G z = y}) fun z hz => ⟨hz.1.1, hz.2⟩).trans (hN y)) (g := U.indicator 1) (measurable_one.indicator hU)
+   rw [lintegral_indicator_one hU] at h1
+   refine le_trans (le_of_eq ?_) (mul_le_mul_right h1 _)
+diff --git a/MLC/YzP.lean b/MLC/YzP.lean
+--- a/MLC/YzP.lean
++++ b/MLC/YzP.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.YzO
+@@ -174,7 +175,7 @@
+   rcases ht.1.eq_or_lt with rfl | h
+   · rw [ContinuousWithinAt, Pseudo.withEnd_zero]
+     refine Tendsto.mono_left ?_ (nhdsWithin_mono 0 (Icc_subset_Ici_self))
+-    rw [← insert_Ioi, nhdsWithin_insert, tendsto_sup]
++    rw [← Ioi_insert, nhdsWithin_insert, tendsto_sup]
+     refine ⟨tendsto_pure_left.2 fun O hO => by rw [Pseudo.withEnd_zero]; exact mem_of_mem_nhds hO, h2.congr' ?_⟩
+     filter_upwards [self_mem_nhdsWithin] with t ht using (Pseudo.withEnd_ne _ _ (ne_of_gt ht)).symm
+   · refine (((h1.ray le_rfl).cont.continuousAt (Ioi_mem_nhds h)).congr ?_).continuousWithinAt
+diff --git a/MLC/YzR.lean b/MLC/YzR.lean
+--- a/MLC/YzR.lean
++++ b/MLC/YzR.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import MLC.YzP
+@@ -91,7 +92,8 @@
+ 
+ lemma Q_open (n : ℕ) : IsOpen (Q Θ W n d) := (B.open_off n).connectedComponentIn
+ omit B in
+-lemma Q_sub {n : ℕ} (h : c ∈ Q Θ W n d) : c ∈ W ∧ c ∉ G Θ n c := connectedComponentIn_subset _ _ h
++lemma Q_sub {n : ℕ} (h : c ∈ Q Θ W n d) : c ∈ W ∧ c ∉ G Θ n c :=
++  connectedComponentIn_subset {z | z ∈ W ∧ z ∉ G Θ n z} d h
+ omit B in
+ lemma Q_W (n : ℕ) : Q Θ W n d ⊆ W := fun _ h => (Q_sub h).1
+ 
+diff --git a/MLC/YzT.lean b/MLC/YzT.lean
+--- a/MLC/YzT.lean
++++ b/MLC/YzT.lean
+@@ -1,9 +1,10 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+ public import TauCeti.Analysis.Complex.Conformal.Hurwitz
+ public import TauCeti.Analysis.Analytic.ZeroCount
+ public import TauCeti.Analysis.Analytic.Order
+-public import Mathlib
++public import Compat.AreaImports
+ 
+ @[expose] public section
+ 
+diff --git a/Solution.lean b/Solution.lean
+--- a/Solution.lean
++++ b/Solution.lean
+@@ -1,6 +1,7 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ module
+ 
+-public import Mathlib
++public import Compat.AreaImports
+ public import MLC.Main
+ 
+ @[expose] public section
+diff --git a/ported/Carleson/ToMathlib/Distribution.lean b/ported/Carleson/ToMathlib/Distribution.lean
+--- a/ported/Carleson/ToMathlib/Distribution.lean
++++ b/ported/Carleson/ToMathlib/Distribution.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ -- Changed for the MLC project (port to Lean 4.36.0); see ported/CHANGES.md
+ module
+ 
+@@ -252,7 +253,7 @@
+     _ ≤ _ := measure_union_le _ _
+ 
+ -- TODO: make this an iff?
+-lemma distribution_eq_zero_of_ae_zero_enorm {f : α → ε} (h : eNorm ∘ f =ᵐ[μ] 0) :
++lemma distribution_eq_zero_of_ae_zero_enorm {f : α → ε} (h : enorm ∘ f =ᵐ[μ] 0) :
+     distribution f t μ = 0 := by
+   unfold distribution
+   rw [← nonpos_iff_eq_zero]
+diff --git a/ported/Carleson/ToMathlib/ENorm.lean b/ported/Carleson/ToMathlib/ENorm.lean
+--- a/ported/Carleson/ToMathlib/ENorm.lean
++++ b/ported/Carleson/ToMathlib/ENorm.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ -- Changed for the MLC project (port to Lean 4.36.0); see ported/CHANGES.md
+ module
+ 
+@@ -38,7 +39,7 @@
+   enorm_smul_eq_smul : ∀ (c : ℝ≥0) (x : E), ‖c • x‖ₑ = c • ‖x‖ₑ
+ 
+ instance ENormedSpace.enormSMulClass [TopologicalSpace E] [ENormedSpace E] : ENormSMulClass ℝ≥0 E where
+-  eNorm_smul := ENormedSpace.enorm_smul_eq_smul
++  enorm_smul := ENormedSpace.enorm_smul_eq_smul
+ 
+ export ENormedAddCommSubMonoid
+   (sub_add_cancel_of_enorm_le add_right_cancel_of_enorm_lt_top esub_self)
+@@ -48,28 +49,28 @@
+ attribute [simp] ENormedSpace.enorm_smul_eq_smul
+ 
+ instance : ENormedSpace ℝ≥0∞ where
+-  eNorm := id
+-  eNorm_zero := by simp
+-  eNorm_eq_zero := by simp
++  enorm := id
++  enorm_zero := by simp
++  enorm_eq_zero := by simp
+   -- enorm_neg := by simp
+-  eNorm_add_le := by simp
++  enorm_add_le := by simp
+   add_comm := by simp [add_comm]
+-  continuous_eNorm := continuous_id
++  continuous_enorm := continuous_id
+   enorm_smul_eq_smul := by simp
+   add_smul := fun _ _ _ ↦ Module.add_smul ..
+   zero_smul := by simp
+ 
+ instance : ENormedSpace ℝ≥0 where
+-  eNorm := ofNNReal
+-  eNorm_zero := by simp
++  enorm := ofNNReal
++  enorm_zero := by simp
+   add_smul r s x := by
+     simp only [smul_eq_mul]
+     ring
+   zero_smul := by simp
+-  eNorm_eq_zero := by simp
+-  eNorm_add_le := by simp
++  enorm_eq_zero := by simp
++  enorm_add_le := by simp
+   add_comm := by simp [add_comm]
+-  continuous_eNorm := by fun_prop
++  continuous_enorm := by fun_prop
+   enorm_smul_eq_smul c x := by simp [ENNReal.smul_def]
+ 
+ instance [NormedAddCommGroup E] [NormedSpace ℝ E] : ENormedSpace E where
+diff --git a/ported/Carleson/ToMathlib/MeasureTheory/Function/LpSeminorm/Basic.lean b/ported/Carleson/ToMathlib/MeasureTheory/Function/LpSeminorm/Basic.lean
+--- a/ported/Carleson/ToMathlib/MeasureTheory/Function/LpSeminorm/Basic.lean
++++ b/ported/Carleson/ToMathlib/MeasureTheory/Function/LpSeminorm/Basic.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ -- Changed for the MLC project (port to Lean 4.36.0); see ported/CHANGES.md
+ module
+ 
+@@ -21,9 +22,9 @@
+ variable {ε : Type*} [TopologicalSpace ε]
+ 
+ lemma eLpNorm_zero_of_ae_zero' [ESeminormedAddMonoid ε] {f : α → ε}
+-    (hf : AEStronglyMeasurable f μ) (h : eNorm ∘ f =ᵐ[μ] 0) :
++    (hf : AEStronglyMeasurable f μ) (h : enorm ∘ f =ᵐ[μ] 0) :
+     eLpNorm f p μ = 0 :=
+-  eLpNorm_zero_of_ae_eNorm_zero' hf h
++  eLpNorm_zero_of_ae_enorm_zero' hf h
+ 
+ lemma eLpNorm_zero_of_ae_zero [ENormedAddMonoid ε] {f : α → ε} (h : f =ᵐ[μ] 0) :
+     eLpNorm f p μ = 0 := by
+diff --git a/ported/Carleson/ToMathlib/MeasureTheory/Integral/MeanInequalities.lean b/ported/Carleson/ToMathlib/MeasureTheory/Integral/MeanInequalities.lean
+--- a/ported/Carleson/ToMathlib/MeasureTheory/Integral/MeanInequalities.lean
++++ b/ported/Carleson/ToMathlib/MeasureTheory/Integral/MeanInequalities.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ -- Changed for the MLC project (port to Lean 4.36.0); see ported/CHANGES.md
+ module
+ 
+@@ -159,7 +160,7 @@
+ private lemma eLpNorm_enorm_le {ε : Type*} [NormedAddCommGroup ε] {p : ℝ≥0∞} (f : G → ε) :
+     eLpNorm (‖f ·‖ₑ) p μ ≤ eLpNorm f p μ := by
+   by_cases hf : AEStronglyMeasurable f μ
+-  · exact (eLpNorm_eNorm f hf).le
++  · exact (eLpNorm_enorm f hf).le
+   · rw [eLpNorm_of_not_aestronglyMeasurable hf]
+     exact le_top
+ 
+diff --git a/ported/Carleson/ToMathlib/Order/ConditionallyCompleteLattice/Basic.lean b/ported/Carleson/ToMathlib/Order/ConditionallyCompleteLattice/Basic.lean
+--- a/ported/Carleson/ToMathlib/Order/ConditionallyCompleteLattice/Basic.lean
++++ b/ported/Carleson/ToMathlib/Order/ConditionallyCompleteLattice/Basic.lean
+@@ -1,8 +1,9 @@
++-- Adapted import for Lean 4.35.0 in the Mandelbrot area project.
+ -- Changed for the MLC project (port to Lean 4.36.0); see ported/CHANGES.md
+ module
+ 
+ public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+-public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
++public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+ 
+ public section
+ 
+diff --git a/ported/Carleson/ToMathlib/Rearrangement.lean b/ported/Carleson/ToMathlib/Rearrangement.lean
+--- a/ported/Carleson/ToMathlib/Rearrangement.lean
++++ b/ported/Carleson/ToMathlib/Rearrangement.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ -- Changed for the MLC project (port to Lean 4.36.0); see ported/CHANGES.md
+ -- Changed for the MLC project: removed commented-out statements of the original whose proofs were incomplete (never part of the compiled file):
+ --   `eLpNormEssSup_rearrangement`, `lintegral_mul_le_lintegral_rearrangement_mul_rearrangement`, `lintegral_withDensity_le_lintegral_rearrangement_withDensity`, `lintegral_rearrangement_eq'''`, `tendsto_rearrangement`, `liminf_rearrangement`, `ContinuousLinearMap.rearrangement_le`
+@@ -40,7 +41,7 @@
+   unfold rearrangement
+   simp
+ 
+-lemma rearrangement_eq_zero_of_ae_zero_enorm (h : eNorm ∘ f =ᵐ[μ] 0) :
++lemma rearrangement_eq_zero_of_ae_zero_enorm (h : enorm ∘ f =ᵐ[μ] 0) :
+     rearrangement f x μ = 0 := by
+   unfold rearrangement
+   simp_rw [distribution_eq_zero_of_ae_zero_enorm h]
+@@ -784,7 +785,7 @@
+     ∫⁻ x in X, ‖f x‖ₑ ∂μ ≤
+       ∫⁻ t in (Set.Iio (μ X)), rearrangement f t μ := by
+   rw [← lintegral_indicator hX, ← lintegral_indicator measurableSet_Iio]
+-  have : (fun x ↦ ‖f x‖ₑ) = eNorm ∘ f := by
++  have : (fun x ↦ ‖f x‖ₑ) = enorm ∘ f := by
+     ext x
+     simp only [Function.comp_apply]
+   rw [this, Set.indicator_comp_of_zero enorm_zero]
+@@ -800,10 +801,9 @@
+   rw [← lintegral_indicator₀ hX, lintegral_eq_lintegral_distribution _ (by measurability)]
+   congr with t
+   unfold distribution
+-  congr with x
+-  unfold Set.indicator
+-  simp only [enorm_eq_self, Set.mem_inter_iff, Set.mem_ofPred_eq]
+-  split_ifs with hx <;> simp [hx]
++  congr 1
++  ext x
++  by_cases hx : x ∈ X <;> simp [hx]
+ 
+ lemma setLIntegral_eq {f : α → ℝ≥0∞}
+   (hf : AEMeasurable f μ) {X : Set α} (hX : NullMeasurableSet X μ) :
+diff --git a/ported/Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean b/ported/Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean
+--- a/ported/Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean
++++ b/ported/Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ -- Changed for the MLC project (port to Lean 4.36.0); see ported/CHANGES.md
+ module
+ 
+@@ -346,7 +347,7 @@
+       obtain ⟨i, mi, hi⟩ : ∃ i ∈ U,
+           ¬Disjoint (ball x ((depth O x).toReal / 6)) (ball i ((depth O i).toReal / 6)) := by
+         by_contra! h; apply absurd maxU; simp_rw [not_maximal_iff maxU.1]
+-        exact ⟨insert x U, ⟨insert_subset mx maxU.1.1, maxU.1.2.insert_of_notMem h⟩,
++        exact ⟨insert x U, ⟨insert_subset mx maxU.1.1, maxU.1.2.insert_of_notMem mxU h⟩,
+           ssubset_insert mxU⟩
+       use i, mi, depth_bound_1 hO.2 hi
+   · rw [← depth_lt_iff_not_disjoint, ← mul_comm_div, ENNReal.ofReal_mul (by norm_num),
+diff --git a/ported/NoWanderingDomains/Analysis/SingularIntegral/CalderonZygmund.lean b/ported/NoWanderingDomains/Analysis/SingularIntegral/CalderonZygmund.lean
+--- a/ported/NoWanderingDomains/Analysis/SingularIntegral/CalderonZygmund.lean
++++ b/ported/NoWanderingDomains/Analysis/SingularIntegral/CalderonZygmund.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 Will (Ziang) Li. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -194,7 +195,7 @@
+       intro f₁ f₂ heq
+       refine measure_congr ?_
+       filter_upwards [heq] with x hx
+-      change ((t : ℝ≥0∞) < ‖f₁ x‖ₑ) ↔ ((t : ℝ≥0∞) < ‖f₂ x‖ₑ)
++      change ((t : ℝ≥0∞) < ‖f₁ x‖ₑ) = ((t : ℝ≥0∞) < ‖f₂ x‖ₑ)
+       rw [hx]
+     have hdist_eq : ∀ k, distribution (F k) (t : ℝ≥0∞) μ = distribution (F' k) (t : ℝ≥0∞) μ :=
+       fun k => hdc (F k) (F' k) (hF'eq k)
+diff --git a/ported/NoWanderingDomains/Analysis/SingularIntegral/GehringHigherIntegrability/Caccioppoli.lean b/ported/NoWanderingDomains/Analysis/SingularIntegral/GehringHigherIntegrability/Caccioppoli.lean
+--- a/ported/NoWanderingDomains/Analysis/SingularIntegral/GehringHigherIntegrability/Caccioppoli.lean
++++ b/ported/NoWanderingDomains/Analysis/SingularIntegral/GehringHigherIntegrability/Caccioppoli.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 Will (Ziang) Li. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -70,8 +71,8 @@
+     -- Pass from `‖·‖ₑ` to `‖·‖` (real).
+     have hfin : eLpNorm a 2 volume * eLpNorm H 2 volume ≠ ⊤ :=
+       ENNReal.mul_ne_top ha.eLpNorm_lt_top.ne hH.eLpNorm_lt_top.ne
+-    have := (ENNReal.toReal_le_toReal (by simp [eNorm]) hfin).mpr h4
+-    simpa [eNorm, ENNReal.toReal_ofReal, norm_nonneg] using this
++    have := (ENNReal.toReal_le_toReal (by simp [enorm]) hfin).mpr h4
++    simpa [enorm, ENNReal.toReal_ofReal, norm_nonneg] using this
+   -- ====================================================================
+   -- (ℂ) Complex-test-function lift of `hGweak`: the weak IBP identity holds against
+   -- every SMOOTH compactly supported COMPLEX-valued test function `ψ`, with `*`.
+diff --git a/ported/NoWanderingDomains/Analysis/Sobolev/Coarea/Foundations.lean b/ported/NoWanderingDomains/Analysis/Sobolev/Coarea/Foundations.lean
+--- a/ported/NoWanderingDomains/Analysis/Sobolev/Coarea/Foundations.lean
++++ b/ported/NoWanderingDomains/Analysis/Sobolev/Coarea/Foundations.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 Will (Ziang) Li. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -8,6 +9,7 @@
+ 
+ public import Mathlib.MeasureTheory.Measure.Hausdorff
+ public import Mathlib.MeasureTheory.Covering.Besicovitch
++public import Mathlib.MeasureTheory.Function.Jacobian
+ public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+ public import Mathlib.Analysis.Complex.UpperHalfPlane.Measure
+ public import Mathlib.Analysis.Complex.Isometry
+diff --git a/ported/NoWanderingDomains/Analysis/Sobolev/Morrey/OscillationBound.lean b/ported/NoWanderingDomains/Analysis/Sobolev/Morrey/OscillationBound.lean
+--- a/ported/NoWanderingDomains/Analysis/Sobolev/Morrey/OscillationBound.lean
++++ b/ported/NoWanderingDomains/Analysis/Sobolev/Morrey/OscillationBound.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 Will (Ziang) Li. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -374,7 +375,7 @@
+           (((volume : Measure ℂ).restrict (ball x ρ)).prod (volume : Measure ℂ))
+           (volume : Measure ℂ) := by
+         refine QuasiMeasurePreserving.prod_of_left
+-          (measurable_fst.fun_sub measurable_snd).aemeasurable ?_
++          (measurable_fst.fun_sub measurable_snd) ?_
+         filter_upwards with w
+         refine MeasureTheory.QuasiMeasurePreserving.mono_left ?_
+           Measure.restrict_le_self.absolutelyContinuous
+diff --git a/ported/NoWanderingDomains/QC/MRMT/Uniqueness.lean b/ported/NoWanderingDomains/QC/MRMT/Uniqueness.lean
+--- a/ported/NoWanderingDomains/QC/MRMT/Uniqueness.lean
++++ b/ported/NoWanderingDomains/QC/MRMT/Uniqueness.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 Will (Ziang) Li. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -9,6 +10,7 @@
+ public import NoWanderingDomains.QC.MRMT.Existence
+ public import NoWanderingDomains.QC.Calculus.Weyl
+ public import NoWanderingDomains.QC.Calculus.Composition
++public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+ public import Mathlib.Analysis.Complex.TaylorSeries
+ 
+ @[expose] public section
+diff --git a/ported/NoWanderingDomains/QC/Regularity/MetricExtraction.lean b/ported/NoWanderingDomains/QC/Regularity/MetricExtraction.lean
+--- a/ported/NoWanderingDomains/QC/Regularity/MetricExtraction.lean
++++ b/ported/NoWanderingDomains/QC/Regularity/MetricExtraction.lean
+@@ -1,3 +1,4 @@
++-- Adapted for Lean 4.35.0 in the Mandelbrot area project.
+ /-
+ Copyright (c) 2026 Will (Ziang) Li. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+@@ -1743,7 +1744,7 @@
+     intro w; simp only [affineMap_apply, Function.comp_apply]
+   have hpt : affineMap c d p = (fun w => w + d) (c • p) := by
+     simp only [affineMap_apply, smul_eq_mul]
+-  rw [himg, hpt, Metric.infDist_image hisom, infDist_smul₀ c]
++  rw [himg, hpt, Metric.infDist_image hisom, infDist_smul₀ hc]
+ 
+ /-- **The normalized sandwich bound.** Let `f` be geometrically `K`-quasiconformal, `0 < a < b`, in
+ the *normalized* frame of the L-curve lower bound: `f x₀ = 0`, the inner disk image lies in

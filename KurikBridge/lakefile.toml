@@ -1,5 +1,5 @@
 name = "kurikBridge"
-defaultTargets = ["KB.Unbounded"]
+defaultTargets = ["KB.Unbounded", "KB.Bounded"]
 
 [leanOptions]
 autoImplicit = false

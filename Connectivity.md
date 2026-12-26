@@ -6,7 +6,7 @@
 
 I built [Kurik's proof](https://github.com/KaarelKurik/mandelbrot-mlc/blob/1927e00ddc59c199d6968d699b3ab8f20c5e8296/lean/Solution.lean) under Lean 4.36. Both the topological and metric statements depend only on `propext`, `Classical.choice` and `Quot.sound`. The set in the theorem is precisely the set of parameters with bounded orbit of 0 for $z\mapsto z^2+c$. The [authors' account](https://github.com/KaarelKurik/mandelbrot-mlc/blob/1927e00ddc59c199d6968d699b3ab8f20c5e8296/README.md) explains where their proof differs from Jaswal's argument and what it omits.
 
-For the area problem we can reuse a quantitative theorem inside this proof. The [new unbounded-ratio argument](KurikBridge/README.md) extracts weak cycles at the original parameter from records of the satellite ratios. This bypasses the need to transport attracting disks by a parameter map. It proves the contact-to-cycle implication in the separate 4.36 project. The 4.35 project already proves the [cycle-to-coverage implication](MandelbrotArea/StationaryRegularity.lean#L71). The combined formal proof still needs the version port and the translation of the input hypotheses.
+For the area problem we can reuse a quantitative theorem inside this proof. The [new unbounded-ratio argument](KurikBridge/README.md) extracts weak cycles at the original parameter from records of the satellite ratios. This bypasses the need to transport attracting disks by a parameter map. The [combined Lean 4.35 proof](KurikPort/KB/Coverage.lean#L109) translates the contact hypotheses, applies that argument and uses [the cycle-to-coverage implication](MandelbrotArea/StationaryRegularity.lean#L71). The [remaining case](KurikPort/KB/Residual.lean#L30) has bounded ratios and lies on the frontier.
 
 ## Which claim matters
 

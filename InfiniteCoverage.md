@@ -1,6 +1,6 @@
 # From return maps to pointwise coverage
 
-**December 26, 2026.** [Primitive coverage and planar nullity](#primitive-coverage-and-nullity) are proved in Lean via the physical return argument below. [The dichotomy](MandelbrotArea/SimpleDichotomy.lean) confines any counterexample to a tail of direct satellite contacts. For those tails, Steps 2 and 3 in the alternative parameter argument below remain open in this project. Steps 1, 4 and 5 are proved in Lean.
+**December 26, 2026.** The [primitive](#primitive-coverage-and-nullity) and [unbounded satellite](KurikPort/KB/Coverage.lean#L109) cases are proved in Lean. The remaining case consists of [bounded satellite tails on the frontier](KurikPort/KB/Residual.lean#L55). In the alternative parameter argument below, Steps 1, 4 and 5 are proved in Lean. The unbounded case now uses weak cycles in place of the disk argument in Steps 2 and 3.
 
 ## Target and notation
 
