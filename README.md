@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Simultaneous loss for rejected and frequent departures](InfiniteCoverage.md#simultaneous-loss-for-rejected-and-frequent-departures). One outer-width estimate combines failures at arbitrary thresholds with repeated traversals from reachable marks.
+
 [Finite representatives for entire words](InfiniteCoverage.md#finite-representatives-for-entire-words). The count depends on the number of choices at one mark and the length bound, independently of the total number of labels.
 
 [Reachable marks after a new disk is visited](InfiniteCoverage.md#reachable-marks-after-a-new-disk-is-visited). The count per label is independent of how often the path returns to a previously visited mark.

@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PathRejectAccept
+import MandelbrotArea.PathRejectBasic
+import MandelbrotArea.PathRejectLong
+import MandelbrotArea.PathRejectMain
+import MandelbrotArea.PathRejectOuter
+import MandelbrotArea.PathRejectShort
 import MandelbrotArea.LaneWordsBasic
 import MandelbrotArea.LaneWordsChoices
 import MandelbrotArea.LaneWordsCodes
@@ -3795,6 +3801,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Significant.advance
+#check Periods.Renorm.Coverage.Surface.Significant
+#check Periods.Renorm.Coverage.Surface.Layout.rejected
+#check Periods.Renorm.Coverage.Surface.Layout.frequent
+#check Periods.Renorm.Coverage.Surface.Tested.single
+#check Periods.Renorm.Coverage.Surface.AtStage.frequent_test
+#check Periods.Renorm.Coverage.Surface.AtStage.path_loss
+#check Periods.Renorm.Coverage.Surface.Layout.transverse
+#check Periods.Renorm.Coverage.Surface.Layout.test_transverse
+#check Periods.Renorm.Coverage.Surface.Layout.transverse_or
+#check Periods.Renorm.Coverage.Surface.AtStage.rejected_test
 #check Periods.Renorm.Coverage.Surface.Layout.letter
 #check Periods.Renorm.Coverage.Surface.Follows
 #check Periods.Renorm.Coverage.Surface.MatchWord
@@ -15535,6 +15552,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Significant.advance
+#print axioms Periods.Renorm.Coverage.Surface.Significant
+#print axioms Periods.Renorm.Coverage.Surface.Layout.rejected
+#print axioms Periods.Renorm.Coverage.Surface.Layout.frequent
+#print axioms Periods.Renorm.Coverage.Surface.Tested.single
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.frequent_test
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.path_loss
+#print axioms Periods.Renorm.Coverage.Surface.Layout.transverse
+#print axioms Periods.Renorm.Coverage.Surface.Layout.test_transverse
+#print axioms Periods.Renorm.Coverage.Surface.Layout.transverse_or
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.rejected_test
 #print axioms Periods.Renorm.Coverage.Surface.Layout.letter
 #print axioms Periods.Renorm.Coverage.Surface.Follows
 #print axioms Periods.Renorm.Coverage.Surface.MatchWord

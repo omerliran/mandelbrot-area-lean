@@ -1140,3 +1140,17 @@ Each label holds at most $R_s$ marks independently of the number of labels. [The
 Suppose a width threshold allows at most $q$ outgoing directions per label and the map uses at most $N$ periods. At a fixed inverse mark, take [representatives for the possible first steps](MandelbrotArea/LaneWordsChoices.lean) and continue separately from the terminal mark of each representative. A marked homotopy preserves that mark, so the choices at the next step agree.
 
 [The recursive construction](MandelbrotArea/LaneWordsCodes.lean) includes an option to stop. It gives at most $(1+q\,2^N)^b$ [representatives for all words of length at most $b$ per initial mark](MandelbrotArea/LaneWordsMain.lean), independently of the total number of labels. [Two realizations of one code](MandelbrotArea/LaneWordsMatch.lean) have the same initial and terminal marks at every position and the same physical classes in order. This is a count of possible words. To use it for a leaf one must still extract the actual traversals and control their length.
+
+## Simultaneous loss for rejected and frequent departures
+
+Fix $h$ thresholds $\theta_s$ and bounds $q_s$ with each target width at most $q_s\theta_s$ and at most $W$. With $d$ and $R_s$ as above, the total outer width of leaves with **either** of the following properties is bounded in Lean.
+
+* Some nonperipheral capped departure from the pool at step $s<h$ has no selected direction at that step.
+* At least $b>0$ disjoint nonperipheral capped intervals start at marks accessible in the pool after $h$ enlargements.
+
+The [combined estimate](MandelbrotArea/PathRejectMain.lean) for $p$ labels is
+$$
+ dp \sum_{s<h} R_s (4e^\pi+32\theta_s/5)
+    + dR_h pW/b^2.
+$$
+For rejection, [sum one common test for each step](MandelbrotArea/PathRejectShort.lean). For repeated departures [take the empty prescription at all accessible marks](MandelbrotArea/PathRejectLong.lean). Both are tested on [the same family of physical leaf rectangles](MandelbrotArea/PathRejectOuter.lean), even when the starting layout differs from the target of the tests. The hypotheses concern only actual intervals, with no need to construct a word on every leaf first.
