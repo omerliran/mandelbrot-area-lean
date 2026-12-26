@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.BoxCodeBasic
+import MandelbrotArea.BoxCodeCount
+import MandelbrotArea.BoxCodeCover
+import MandelbrotArea.BoxCodeDiagram
+import MandelbrotArea.BoxCodeEndpoint
+import MandelbrotArea.BoxCodeMain
+import MandelbrotArea.BoxCodePrimary
 import MandelbrotArea.LaneTraceBasic
 import MandelbrotArea.LaneTraceDiagram
 import MandelbrotArea.LaneTraceDirection
@@ -4023,6 +4030,16 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Layout.physicalLeaves
+#check Periods.Renorm.Coverage.Surface.fullCode
+#check Periods.Renorm.Coverage.Surface.FixedPair
+#check Periods.Renorm.Coverage.Surface.Layout.transverse_local
+#check Periods.Renorm.Coverage.Surface.label_pool
+#check Periods.Renorm.Coverage.Surface.fullCode.cover
+#check Periods.Renorm.Coverage.Surface.marked_diagram
+#check Periods.Renorm.Coverage.Surface.fixed_pairs
+#check Periods.Renorm.Coverage.Surface.full_code_budget
+#check Periods.Renorm.Coverage.Surface.physical_primary
 #check Periods.Renorm.Coverage.Surface.gateTime
 #check Periods.Renorm.Coverage.Surface.Gates.at_cap
 #check Periods.Renorm.Coverage.Surface.Gates.at_core
@@ -16274,6 +16291,16 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Layout.physicalLeaves
+#print axioms Periods.Renorm.Coverage.Surface.fullCode
+#print axioms Periods.Renorm.Coverage.Surface.FixedPair
+#print axioms Periods.Renorm.Coverage.Surface.Layout.transverse_local
+#print axioms Periods.Renorm.Coverage.Surface.label_pool
+#print axioms Periods.Renorm.Coverage.Surface.fullCode.cover
+#print axioms Periods.Renorm.Coverage.Surface.marked_diagram
+#print axioms Periods.Renorm.Coverage.Surface.fixed_pairs
+#print axioms Periods.Renorm.Coverage.Surface.full_code_budget
+#print axioms Periods.Renorm.Coverage.Surface.physical_primary
 #print axioms Periods.Renorm.Coverage.Surface.gateTime
 #print axioms Periods.Renorm.Coverage.Surface.Gates.at_cap
 #print axioms Periods.Renorm.Coverage.Surface.Gates.at_core

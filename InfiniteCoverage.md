@@ -1413,3 +1413,13 @@ In each closed island assume [every noncentral point of the trace in its open ch
 [Use the exact cap clocks](MandelbrotArea/LaneTraceBasic.lean), assigning the joins at times $1/4$ and $1/2$ to radius one. [Only the two endpoint times meet marks](MandelbrotArea/LaneTraceEnds.lean). [Joint injectivity at all interior times](MandelbrotArea/LaneTraceJoint.lean) follows from the disjoint physical rectangles, the cap collision lemma and separation of the open vertical from the closed islands. A collision on a cap determines the face before the time is recovered.
 
 [A noncentral disk point avoids all marks](MandelbrotArea/LaneTraceUnmarked.lean). If it belongs to a central path, [it is on a cap in that very disk](MandelbrotArea/LaneTraceDisk.lean), so [the full radius in its chart is on the path](MandelbrotArea/LaneTraceDirection.lean). [These are the simultaneous strips and radial segments needed for the framed diagram](MandelbrotArea/LaneTraceMain.lean). Reversing the same central paths does not change the trace.
+
+## Full codes on physical leaves
+
+**[Full-code mass bound](MandelbrotArea/BoxCodeMain.lean).** For $p=m+1$, base widths at most $W$, and at most $C$ complete codes per primary starting mark, the transverse mass represented by those codes at stage $8p$ is at most
+
+$$
+p\left(\frac W5+\frac{44 C}5\right).
+$$
+
+The hypotheses are the marked block, a layered disk family with frames, centered base and final layouts, and the uniform stage fit with tolerance at most $1/100$. [The diagram follows from the base layout](MandelbrotArea/BoxCodeDiagram.lean). [Every physical leaf has an essential primary gap](MandelbrotArea/BoxCodePrimary.lean). There are [exactly $p$ possible starting marks](MandelbrotArea/BoxCodeCount.lean) and [at most $16p/5$ physical ordered pairs](MandelbrotArea/BoxCodeEndpoint.lean), since both labels are fixed across a box. [Uniqueness of the contact labels](MandelbrotArea/BoxCodeCover.lean) puts every complete code under the earlier pair estimate [on precisely the measured leaves](MandelbrotArea/BoxCodeBasic.lean).

@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Full codes on physical leaves](InfiniteCoverage.md#full-codes-on-physical-leaves). The full-code bound now follows from the stage and disk data, including the diagram, primary contacts and pair count.
+
 [The framed diagram exists](InfiniteCoverage.md#the-framed-diagram-exists). Every finite layout with disjoint closed islands admits the diagram needed for the crossing argument in both orientations.
 
 [Simultaneous capped verticals](InfiniteCoverage.md#simultaneous-capped-verticals). All passes through a closed rectangle admit continuous capped paths. A positive-radius cap collision identifies even the end of the lane.
