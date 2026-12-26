@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SignedStopBasic
+import MandelbrotArea.SignedStopChoose
+import MandelbrotArea.SignedStopCount
+import MandelbrotArea.SignedStopIsland
+import MandelbrotArea.SignedStopLane
+import MandelbrotArea.SignedStopMain
+import MandelbrotArea.SignedStopStart
+import MandelbrotArea.SignedStopTarget
+import MandelbrotArea.SignedStopVisits
 import MandelbrotArea.RailLiftBasic
 import MandelbrotArea.RailLiftCommon
 import MandelbrotArea.RailLiftExtend
@@ -4129,6 +4138,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.stopTests
+#check Periods.Renorm.Coverage.Surface.signedRecords
+#check Periods.Renorm.Coverage.Surface.usesRecord
+#check Periods.Renorm.Coverage.Surface.usesRecord.unique_time
+#check Periods.Renorm.Coverage.Surface.usesRecord.time
+#check Periods.Renorm.Coverage.Surface.usesRecord.mark
+#check Periods.Renorm.Coverage.Surface.earlyCode.record
+#check Periods.Renorm.Coverage.Surface.signedRecords_count
+#check Periods.Renorm.Coverage.Surface.usesRecord.island
+#check Periods.Renorm.Coverage.Surface.SignedLane
+#check Periods.Renorm.Coverage.Surface.Lane.signed
+#check Periods.Renorm.Coverage.Surface.Passage.fixed_start
+#check Periods.Renorm.Coverage.Surface.usesRecord.first
+#check Periods.Renorm.Coverage.Surface.Layered.target
+#check Periods.Renorm.Coverage.Surface.usesRecord.visits
+#check Periods.Renorm.Coverage.Surface.usesRecord.miss
+#check Periods.Renorm.Coverage.Surface.usesRecord.end_point
 #check Periods.Renorm.Coverage.Surface.lowerTrace
 #check Periods.Renorm.Coverage.Surface.lower_sub
 #check Periods.Renorm.Coverage.Surface.roof_sub
@@ -16631,6 +16657,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.stopTests
+#print axioms Periods.Renorm.Coverage.Surface.signedRecords
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord.unique_time
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord.time
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord.mark
+#print axioms Periods.Renorm.Coverage.Surface.earlyCode.record
+#print axioms Periods.Renorm.Coverage.Surface.signedRecords_count
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord.island
+#print axioms Periods.Renorm.Coverage.Surface.SignedLane
+#print axioms Periods.Renorm.Coverage.Surface.Lane.signed
+#print axioms Periods.Renorm.Coverage.Surface.Passage.fixed_start
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord.first
+#print axioms Periods.Renorm.Coverage.Surface.Layered.target
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord.visits
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord.miss
+#print axioms Periods.Renorm.Coverage.Surface.usesRecord.end_point
 #print axioms Periods.Renorm.Coverage.Surface.lowerTrace
 #print axioms Periods.Renorm.Coverage.Surface.lower_sub
 #print axioms Periods.Renorm.Coverage.Surface.roof_sub

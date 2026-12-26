@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[A uniform number of terminal components per lane](InfiniteCoverage.md#a-uniform-number-of-terminal-components-per-lane). A physical word budget per starting mark gives a period independent bound after recording only the required signs.
+
 [A common lifted terminal component](InfiniteCoverage.md#a-common-lifted-terminal-component). The stopped code and signs determine the terminal path component over the target disk.
 
 [Recover a whole lane by one analytic inverse](InfiniteCoverage.md#recover-a-whole-lane-by-one-analytic-inverse). One choice over the auxiliary disk recovers all retained physical points and remains valid under a common change of lift.

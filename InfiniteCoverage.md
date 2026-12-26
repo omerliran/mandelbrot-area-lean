@@ -1515,3 +1515,15 @@ To obtain the inverse, [take successive analytic square roots through one prescr
 [Two retained verticals in a lane with matching stopped words and sign sets reach the same lifted component over the terminal target disk](MandelbrotArea/RailLiftLane.lean). Here the raw polynomial must take the physical terminal disk into that target and the projected sets must fit the chosen clipping radius. The comparison uses the one lift of the lane, with a single arbitrary choice of starting value.
 
 [The bottom together with the two sides is connected](MandelbrotArea/RailLiftCommon.lean). [Lift the comparison trace from one point on this connected set](MandelbrotArea/RailLiftExtend.lean). Uniqueness gives the given lift on both sides. The [original analytic inverse also recovers the new connector](MandelbrotArea/RailLiftRecover.lean). [Its image joins the two terminal lifts](MandelbrotArea/RailLiftJoin.lean) within the preimage of the target. [Thus the two path components coincide](MandelbrotArea/RailLiftMain.lean), even though the two sides could have followed very different paths before arriving.
+
+## A uniform number of terminal components per lane
+
+[Fix a lane, the auxiliary projection, the terminal connectors and a word budget $N$ per initial mark](MandelbrotArea/SignedStopMain.lean). Assume the projection radius includes the critical values, projected box and all target islands as specified there. If the paths stop on reaching $h$ new physical disks, the retained paths require at most
+
+$$
+ N\,2^{2048(h+1)}
+$$
+
+[signed records in that lane](MandelbrotArea/SignedStopLane.lean). Every such record determines one actual terminal component over the corresponding target island. Different transverse coordinates may stop at different times.
+
+[The starting mark is fixed by the bottom](MandelbrotArea/SignedStopStart.lean). [Each early path supplies a record](MandelbrotArea/SignedStopChoose.lean) and [the sign count is uniform across its possible words](MandelbrotArea/SignedStopCount.lean). [The target label is read from the pushed orbit](MandelbrotArea/SignedStopTarget.lean), while it is the raw polynomial that maps the entire disk into that target. [The first-arrival information](MandelbrotArea/SignedStopVisits.lean) and [terminal component comparison](MandelbrotArea/SignedStopIsland.lean) hold for any two witnesses of the same record.
