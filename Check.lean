@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RawSheetBasic
+import MandelbrotArea.RawSheetLift
+import MandelbrotArea.RawSheetMain
+import MandelbrotArea.RawSheetMove
+import MandelbrotArea.RawSheetRecover
+import MandelbrotArea.RawSheetRegular
+import MandelbrotArea.RawSheetSquare
+import MandelbrotArea.RawSheetUnique
 import MandelbrotArea.LaneDeformAcross
 import MandelbrotArea.LaneDeformBasic
 import MandelbrotArea.LaneDeformConnect
@@ -4113,6 +4121,26 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.RawSheet
+#check Periods.Renorm.Coverage.Surface.RawSheet.clear
+#check Periods.Renorm.Coverage.Surface.RawSheet.point
+#check Periods.Renorm.Coverage.Surface.rawPost_mono
+#check Periods.Renorm.Coverage.Surface.LiftsOn.raw_regular
+#check Periods.Renorm.Coverage.Surface.LiftsOn.open_image
+#check Periods.Renorm.Coverage.Surface.rawSheet_through
+#check Periods.Renorm.Coverage.Surface.LiftsOn.recover
+#check Periods.Renorm.Coverage.Surface.RawSheet.move
+#check Periods.Renorm.Coverage.Surface.LiftsOn.move
+#check Periods.Renorm.Coverage.Surface.LiftsOn.undo
+#check Periods.Renorm.Coverage.Surface.Recovered
+#check Periods.Renorm.Coverage.Surface.Recovered.inj
+#check Periods.Renorm.Coverage.Surface.Recovered.move
+#check Periods.Renorm.Coverage.Surface.Recovered.align
+#check Periods.Renorm.Coverage.Surface.Lane.recover_trimmed
+#check Periods.Renorm.Coverage.Surface.RawSheet.regular
+#check Periods.Renorm.Coverage.Surface.RawSheet.local_inj
+#check Periods.Renorm.Coverage.Surface.quad_branch
+#check Periods.Renorm.Coverage.Surface.raw_unique
 #check Periods.Renorm.Coverage.Surface.acrossFloor_cont
 #check Periods.Renorm.Coverage.Surface.acrossFloor_maps
 #check Periods.Renorm.Coverage.Surface.riseFromFloor_cont
@@ -16574,6 +16602,26 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.RawSheet
+#print axioms Periods.Renorm.Coverage.Surface.RawSheet.clear
+#print axioms Periods.Renorm.Coverage.Surface.RawSheet.point
+#print axioms Periods.Renorm.Coverage.Surface.rawPost_mono
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn.raw_regular
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn.open_image
+#print axioms Periods.Renorm.Coverage.Surface.rawSheet_through
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn.recover
+#print axioms Periods.Renorm.Coverage.Surface.RawSheet.move
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn.move
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn.undo
+#print axioms Periods.Renorm.Coverage.Surface.Recovered
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.inj
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.move
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.align
+#print axioms Periods.Renorm.Coverage.Surface.Lane.recover_trimmed
+#print axioms Periods.Renorm.Coverage.Surface.RawSheet.regular
+#print axioms Periods.Renorm.Coverage.Surface.RawSheet.local_inj
+#print axioms Periods.Renorm.Coverage.Surface.quad_branch
+#print axioms Periods.Renorm.Coverage.Surface.raw_unique
 #print axioms Periods.Renorm.Coverage.Surface.acrossFloor_cont
 #print axioms Periods.Renorm.Coverage.Surface.acrossFloor_maps
 #print axioms Periods.Renorm.Coverage.Surface.riseFromFloor_cont
