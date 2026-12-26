@@ -1,10 +1,11 @@
 # The exceptional set and the sum of attracting areas
 
-**Status.** I proved reductions of both problems in Lean. I have no proof
-that the exceptional area vanishes and no finite closed form for the sum
-of the attracting areas. The results below give the two geometric
-obstacles, a quantitative restriction on exceptional parameters, and
-two independent ways to recover the exact sum.
+**Status.** The [joint Lean proof](swarm/exceptional/README.md) now establishes
+that the exceptional area is zero and the sum of the attracting areas equals
+the full area of the Mandelbrot set. A finite closed form remains open.
+The earlier reductions and conditional arguments below document how the
+two geometric obstacles arose. The [coverage split](swarm/coverage/README.md)
+isolates the two satellite cases for independent checking.
 
 [A common growth bound in the dynamical plane](Surgery.md#a-common-growth-bound-in-the-dynamical-plane). For almost every parameter with infinite returns, the logarithms of all derivative magnitudes along the first n iterates are uniformly o(√n). The same scale controls approach to zero and to every precritical point.
 

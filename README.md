@@ -6,6 +6,8 @@
 
 **[Infinite-return coverage and nullity are proved in Lean 4.35](KurikPort/KB/InfiniteCoverage.lean).** For every parameter $c$ admitting arbitrarily large quadratic-like returns there is $K>0$ such that for every sufficiently large $N$ one can find $N$ distinct attracting components $H$ with centers $a_H$ satisfying $\pi|c-a_H|^2\le K N |H|$. The set of these parameters has planar measure zero. [The swarm statement](KurikPort/KB/SwarmCoverage.lean#L179) is checked in a separate namespace with its own definitions.
 
+The [coverage proof split and dependency report](swarm/coverage/README.md) isolate the two satellite cases, prove each in Lean and identify their largest shared dependencies.
+
 **[Proof and reproduction](KurikPort/README.md).** The bounded satellite case uses [exponential decay](KurikPort/KB/RateExponential.lean), a [drop in the backward continuation radius](KurikPort/KB/SecantDrop.lean) and [uniform attracting disks](KurikPort/KB/AttractingDisks.lean). The [infinite-return argument](InfiniteCoverage.md) combines this with primitive coverage and the weak-cycle estimate at unbounded satellite ratios.
 
 **[Local connectivity and area](Connectivity.md).** The proof uses quantitative results from Kurik's development. Local connectivity alone does not settle the measure question.

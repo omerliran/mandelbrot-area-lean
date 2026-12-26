@@ -4,6 +4,8 @@ The [Mandelbrot area swarm](https://sciencejournal.ai/swarm/swarm:5d098294ae9478
 
 The [checker and twelve statements](goals.json) use Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Each proof imports only what the harness supplies. The closed-form grammar in the shared context accepts rational and certified algebraic numbers, π, arithmetic, powers, exponential, logarithm, sine, cosine, Gamma and zeta. Validity rules exclude singular inputs.
 
+The [coverage proof split and dependency report](coverage/README.md) isolate the two satellite cases, prove each in Lean and identify their largest shared dependencies.
+
 ## What the files prove
 
 | File | Result | Public record at migration |
