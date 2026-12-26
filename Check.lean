@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CapClockBasic
+import MandelbrotArea.CapClockInner
+import MandelbrotArea.CapClockLeft
+import MandelbrotArea.CapClockMain
+import MandelbrotArea.CapClockOpen
+import MandelbrotArea.CapClockRight
+import MandelbrotArea.CapClockSeams
 import MandelbrotArea.TipLiftBasic
 import MandelbrotArea.TipLiftFinish
 import MandelbrotArea.TipLiftLabels
@@ -3645,6 +3652,28 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.timePart
+#check Periods.Renorm.Coverage.Surface.pathPart
+#check Periods.Renorm.Coverage.Surface.capClock
+#check Periods.Renorm.Coverage.Surface.pathPart_zero
+#check Periods.Renorm.Coverage.Surface.pathPart_one
+#check Periods.Renorm.Coverage.Surface.timePart_left
+#check Periods.Renorm.Coverage.Surface.timePart_right
+#check Periods.Renorm.Coverage.Surface.timePart_mid
+#check Periods.Renorm.Coverage.Surface.timePart_mem
+#check Periods.Renorm.Coverage.Surface.capClock_left
+#check Periods.Renorm.Coverage.Surface.capClock_middle
+#check Periods.Renorm.Coverage.Surface.capClock_inner
+#check Periods.Renorm.Coverage.Surface.CapJoin.recover
+#check Periods.Renorm.Coverage.Surface.cap_witness_parts
+#check Periods.Renorm.Coverage.Surface.cap_join_parts
+#check Periods.Renorm.Coverage.Surface.timePart_back
+#check Periods.Renorm.Coverage.Surface.capClock_right
+#check Periods.Renorm.Coverage.Surface.timePart_self
+#check Periods.Renorm.Coverage.Surface.pathPart_back
+#check Periods.Renorm.Coverage.Surface.cap_times
+#check Periods.Renorm.Coverage.Surface.splice_inside
+#check Periods.Renorm.Coverage.Surface.CapJoin.inside
 #check Periods.Renorm.Coverage.Surface.TipLift
 #check Periods.Renorm.Coverage.Surface.SameEnds
 #check Periods.Renorm.Coverage.Surface.SameEnds.related
@@ -15027,6 +15056,28 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.timePart
+#print axioms Periods.Renorm.Coverage.Surface.pathPart
+#print axioms Periods.Renorm.Coverage.Surface.capClock
+#print axioms Periods.Renorm.Coverage.Surface.pathPart_zero
+#print axioms Periods.Renorm.Coverage.Surface.pathPart_one
+#print axioms Periods.Renorm.Coverage.Surface.timePart_left
+#print axioms Periods.Renorm.Coverage.Surface.timePart_right
+#print axioms Periods.Renorm.Coverage.Surface.timePart_mid
+#print axioms Periods.Renorm.Coverage.Surface.timePart_mem
+#print axioms Periods.Renorm.Coverage.Surface.capClock_left
+#print axioms Periods.Renorm.Coverage.Surface.capClock_middle
+#print axioms Periods.Renorm.Coverage.Surface.capClock_inner
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.recover
+#print axioms Periods.Renorm.Coverage.Surface.cap_witness_parts
+#print axioms Periods.Renorm.Coverage.Surface.cap_join_parts
+#print axioms Periods.Renorm.Coverage.Surface.timePart_back
+#print axioms Periods.Renorm.Coverage.Surface.capClock_right
+#print axioms Periods.Renorm.Coverage.Surface.timePart_self
+#print axioms Periods.Renorm.Coverage.Surface.pathPart_back
+#print axioms Periods.Renorm.Coverage.Surface.cap_times
+#print axioms Periods.Renorm.Coverage.Surface.splice_inside
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.inside
 #print axioms Periods.Renorm.Coverage.Surface.TipLift
 #print axioms Periods.Renorm.Coverage.Surface.SameEnds
 #print axioms Periods.Renorm.Coverage.Surface.SameEnds.related

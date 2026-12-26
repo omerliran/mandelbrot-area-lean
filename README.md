@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Cutting the original path at any two interior times](InfiniteCoverage.md#cutting-the-original-path-at-any-two-interior-times). Marked class membership can be read from an interior portion with suitable tails.
+
 [Detecting the equivalence of ordered passages](InfiniteCoverage.md#detecting-the-equivalence-of-ordered-passages). The marked classes agree exactly when one deck transformation matches both ends.
 
 [Recovering the exact compact middles](InfiniteCoverage.md#recovering-the-exact-compact-middles). Continuous cuts turn a homotopy of marked paths into a motion between the original unmarked middles with the tips in their prescribed neighborhoods.

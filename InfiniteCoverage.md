@@ -954,3 +954,9 @@ For a finite layout with pairwise disjoint closed islands, [Passage.related_iff_
 Choose a common cutoff and read the two physical labels from the endpoints. The moving-cut construction and clearance give an exterior square between the chosen compact middles. [Lift it](MandelbrotArea/TipLiftStart.lean) starting with the full first middle lift. At the far side [one deck map](MandelbrotArea/TipLiftFinish.lean) translates the second lift onto the lifted square. Both tips [remain in their original low bands](MandelbrotArea/TipLiftTracks.lean) throughout. This identifies the two sides under that same map. The argument with arbitrary ordered pairs also shows whether the two lifted ends coincide is independent of the representative.
 
 This result concerns the full marked plane of the original layout. For an inverse covering one still has to identify the physical sheet while all additional marks are retained.
+
+## Cutting the original path at any two interior times
+
+The path class defined using fixed seams also applies to paths supplied with two interior cut times $a,b$. Use the affine clock from zero to $a$, then $a$ to $b$, then $b$ to one. The clock [keeps all interior times interior](MandelbrotArea/CapClockMain.lean), including when $a=b$ and the middle is constant. Interpolation with the identity preserves the marked path class.
+
+In particular, [cap_witness_parts](MandelbrotArea/CapClockMain.lean) accepts an original path avoiding the marks at interior times, whose initial and final tails lie in the two given neighborhoods. A lift of the closed middle with the specified low tips suffices to identify its class. The lift need only be defined on that middle.
