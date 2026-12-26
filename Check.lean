@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PunctureAnalytic
+import MandelbrotArea.PunctureBasic
+import MandelbrotArea.PunctureConnect
+import MandelbrotArea.PunctureCut
+import MandelbrotArea.PunctureMain
+import MandelbrotArea.PuncturePlane
+import MandelbrotArea.PunctureTrace
+import MandelbrotArea.PunctureUnique
 import MandelbrotArea.LaneRoofArm
 import MandelbrotArea.LaneRoofAvoid
 import MandelbrotArea.LaneRoofBasic
@@ -4098,6 +4106,28 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.LiftsOn.analytic
+#check Periods.Renorm.Coverage.Surface.LiftsOn.deriv_ne
+#check Periods.Renorm.Coverage.Surface.punctured
+#check Periods.Renorm.Coverage.Surface.radialCut
+#check Periods.Renorm.Coverage.Surface.punctured_open
+#check Periods.Renorm.Coverage.Surface.LiftsOn
+#check Periods.Renorm.Coverage.Surface.LiftsOn.mono
+#check Periods.Renorm.Coverage.Surface.LiftsOn.congr
+#check Periods.Renorm.Coverage.Surface.LiftsOn.pre
+#check Periods.Renorm.Coverage.Surface.finiteOff_connected
+#check Periods.Renorm.Coverage.Surface.punctured_point
+#check Periods.Renorm.Coverage.Surface.punctured_outside
+#check Periods.Renorm.Coverage.Surface.radialCut_cont
+#check Periods.Renorm.Coverage.Surface.radialCut_fix
+#check Periods.Renorm.Coverage.Surface.radialCut_norm
+#check Periods.Renorm.Coverage.Surface.radialCut_maps
+#check Periods.Renorm.Coverage.Surface.punctured_connected
+#check Periods.Renorm.Coverage.Surface.punctured_projection
+#check Periods.Renorm.Coverage.Surface.Projection.plane
+#check Periods.Renorm.Coverage.Surface.Projection.fix_trace
+#check Periods.Renorm.Coverage.Surface.Projection.on_trace
+#check Periods.Renorm.Coverage.Surface.LiftsOn.unique
 #check Periods.Renorm.Coverage.Surface.Arrival.rail_of_leaf
 #check Periods.Renorm.Coverage.Surface.Arrival.separate_of_leaf
 #check Periods.Renorm.Coverage.Surface.Arrival.roof_avoid
@@ -16514,6 +16544,28 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn.analytic
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn.deriv_ne
+#print axioms Periods.Renorm.Coverage.Surface.punctured
+#print axioms Periods.Renorm.Coverage.Surface.radialCut
+#print axioms Periods.Renorm.Coverage.Surface.punctured_open
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn.mono
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn.congr
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn.pre
+#print axioms Periods.Renorm.Coverage.Surface.finiteOff_connected
+#print axioms Periods.Renorm.Coverage.Surface.punctured_point
+#print axioms Periods.Renorm.Coverage.Surface.punctured_outside
+#print axioms Periods.Renorm.Coverage.Surface.radialCut_cont
+#print axioms Periods.Renorm.Coverage.Surface.radialCut_fix
+#print axioms Periods.Renorm.Coverage.Surface.radialCut_norm
+#print axioms Periods.Renorm.Coverage.Surface.radialCut_maps
+#print axioms Periods.Renorm.Coverage.Surface.punctured_connected
+#print axioms Periods.Renorm.Coverage.Surface.punctured_projection
+#print axioms Periods.Renorm.Coverage.Surface.Projection.plane
+#print axioms Periods.Renorm.Coverage.Surface.Projection.fix_trace
+#print axioms Periods.Renorm.Coverage.Surface.Projection.on_trace
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn.unique
 #print axioms Periods.Renorm.Coverage.Surface.Arrival.rail_of_leaf
 #print axioms Periods.Renorm.Coverage.Surface.Arrival.separate_of_leaf
 #print axioms Periods.Renorm.Coverage.Surface.Arrival.roof_avoid
