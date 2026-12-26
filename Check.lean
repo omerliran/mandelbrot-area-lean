@@ -12,6 +12,7 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ReturnVisitBound
 import MandelbrotArea.SatelliteOrderArm
 import MandelbrotArea.SatelliteOrderBasic
 import MandelbrotArea.SatelliteOrderDivides
@@ -4448,6 +4449,7 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.visits_before_return
 #check Periods.Renorm.Coverage.contact_mark
 #check Periods.Renorm.Coverage.fixed_ray_no_cycle
 #check Periods.Renorm.Coverage.level_ray_dvd
@@ -17505,6 +17507,7 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.visits_before_return
 #print axioms Periods.Renorm.Coverage.contact_mark
 #print axioms Periods.Renorm.Coverage.fixed_ray_no_cycle
 #print axioms Periods.Renorm.Coverage.level_ray_dvd

@@ -74,6 +74,7 @@ import MandelbrotArea.RescaleAbsoluteVisits
 import MandelbrotArea.RescaleRootTime
 import MandelbrotArea.RescaleSuffixTubeWindow
 import MandelbrotArea.RescaleWeightedWindow
+import MandelbrotArea.ReturnVisitBound
 import MandelbrotArea.RimReturnGapNearRegular
 import MandelbrotArea.RimReturnGapPowerArcWide
 import MandelbrotArea.RimReturnGapPowerDiaTest
@@ -147,5 +148,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 10081 do throwError "Expected 10081 project modules, checked {found}"
+  unless found == 10082 do throwError "Expected 10082 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

@@ -2,6 +2,10 @@
 
 **Open problem.** The project proves exact series identities and coverage for all infinitely primitive parameters. General nullity of the nonattracting locus and a finite closed form for the area remain unresolved.
 
+**[What the local connectivity preprint would imply](Connectivity.md).** The small attracting disks asserted in Jaswal's Theorem 1.2 would suffice for the remaining coverage estimate. The link from renormalizations to parameter copies and the existence of these disks remain to be proved in Lean.
+
+**[Visits before a return](ReturnIntersections.md).** A [Lean estimate](MandelbrotArea/ReturnVisitBound.lean) bounds the number of critical visits in terms of the nearest earlier preimage of zero. The informal argument explains how this gives a common neighborhood for inverse branches, provided the bound holds at the scale of entire return sets.
+
 **[Satellite contacts and quadratic growth](InfiniteCoverage.md#satellite-contacts-and-quadratic-growth).** Lean now confines any failure among infinite returns to a satellite tail with an eventual universal bound on the next period divided by the square of the current period. [Main theorem](MandelbrotArea/SatelliteOrderMain.lean).
 
 **[Primitive coverage and nullity](InfiniteCoverage.md#primitive-coverage-and-nullity) are proved in Lean.** Any failure of the center inequality among infinite returns must have a satellite tail. [The theorem](MandelbrotArea/PrimitiveCoverageMain.lean) needs no bounds on the primitive period ratios.
