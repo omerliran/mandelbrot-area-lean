@@ -4,6 +4,8 @@
 
 **[Coverage for unbounded satellite ratios](KurikPort/README.md) is proved in Lean 4.35.** Together with [primitive coverage](InfiniteCoverage.md#primitive-coverage-and-nullity), this gives an [exact reduction of infinite-return area](KurikPort/KB/Residual.lean#L55) to bounded satellite tails on the boundary. The [combined source kit](KurikPort) brings the [weak-cycle argument](KurikBridge/README.md) and [Kurik's local connectivity project](https://github.com/KaarelKurik/mandelbrot-mlc/tree/1927e00ddc59c199d6968d699b3ab8f20c5e8296) into the area project's toolchain.
 
+**[Bounded satellite geometry](KurikPort/KB/Physical.lean).** Lean now proves that any remaining counterexample to coverage has nested separated pieces in the original dynamical plane. [Two proposed arguments](KurikPort/README.md#bounded-satellite-ratios) explain how a fixed loss estimate for rational differentials and a first collision on a backward orbit could settle the remaining case.
+
 **[Local connectivity and area](Connectivity.md).** Jaswal's separate disk assertion would suffice for the remaining coverage estimate. The component sum would still need a finite evaluation.
 
 **[Visits before a return](ReturnIntersections.md).** A [Lean estimate](MandelbrotArea/ReturnVisitBound.lean) bounds the number of critical visits in terms of the nearest earlier preimage of zero. The informal argument explains how this gives a common neighborhood for inverse branches, provided the bound holds at the scale of entire return sets.

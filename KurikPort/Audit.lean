@@ -1,3 +1,7 @@
+import KB.Physical
+import KB.RateSample
+import KB.RateDustUniform
+import KB.RateRigidity
 import KB.Residual
 import Solution
 
@@ -26,3 +30,23 @@ example : volume {c : ℂ | InfiniteReturns c} = 0 ↔
       SatelliteNest c Q Y Z ∧ ∀ j, Q (j+1) ≤ b * Q j} = 0 := by
   rw [infinite_volume_eq_bounded_satellite]
   rfl
+
+#print axioms BoundedSatellite.physical
+#print axioms uncovered_physical
+#print axioms infinite_volume_eq_physical
+
+open MandelbrotArea.Kurik.Rate
+
+#print axioms phases_of_bounded_contact
+#print axioms Phases.sample_of_no_records
+#print axioms Phases.exists_observer_return_family
+#print axioms Phases.phase_observer_inverse
+#print axioms Phases.phase_forward_scaled
+#print axioms Phases.ρ_active
+#print axioms Phases.late_records
+#print axioms Phases.scale_le
+#print axioms Phases.exists_push_observer
+#print axioms observer_normal_subseq
+#print axioms false_of_small_loss_reflected
+#print axioms exists_uniform_diskChain
+#print axioms IsPushDefect.integral_loss_le_affine

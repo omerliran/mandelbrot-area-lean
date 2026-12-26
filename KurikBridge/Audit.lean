@@ -1,3 +1,12 @@
+import KB.PhasePrefix
+import KB.PhaseInverseScale
+import KB.PhaseAddressSelection
+import KB.RateSample
+import KB.RatePolesObserver
+import KB.RateNormalObserver
+import KB.RateRigidity
+import KB.RateBranches
+import KB.RateDustUniform
 import KB.Unbounded
 import KB.Bounded
 
@@ -11,3 +20,19 @@ import KB.Bounded
 #print axioms MandelbrotArea.Kurik.bounded_satellite_family
 #print axioms MandelbrotArea.Kurik.bounded_contact_family
 #print axioms MandelbrotArea.Kurik.shifted_bush_geometry
+
+open MandelbrotArea.Kurik.Rate
+
+#print axioms phases_of_bounded_contact
+#print axioms Phases.sample_of_no_records
+#print axioms Phases.exists_observer_return_family
+#print axioms Phases.phase_observer_inverse
+#print axioms Phases.phase_forward_scaled
+#print axioms Phases.ρ_active
+#print axioms Phases.late_records
+#print axioms Phases.scale_le
+#print axioms Phases.exists_push_observer
+#print axioms observer_normal_subseq
+#print axioms false_of_small_loss_reflected
+#print axioms exists_uniform_diskChain
+#print axioms IsPushDefect.integral_loss_le_affine
