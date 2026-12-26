@@ -12,6 +12,35 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PrimaryLiftAround
+import MandelbrotArea.PrimaryLiftBasic
+import MandelbrotArea.PrimaryLiftChain
+import MandelbrotArea.PrimaryLiftChange
+import MandelbrotArea.PrimaryLiftClear
+import MandelbrotArea.PrimaryLiftClearRadial
+import MandelbrotArea.PrimaryLiftClip
+import MandelbrotArea.PrimaryLiftConfined
+import MandelbrotArea.PrimaryLiftContract
+import MandelbrotArea.PrimaryLiftCount
+import MandelbrotArea.PrimaryLiftDeep
+import MandelbrotArea.PrimaryLiftDisks
+import MandelbrotArea.PrimaryLiftEnclosed
+import MandelbrotArea.PrimaryLiftEnds
+import MandelbrotArea.PrimaryLiftInvariant
+import MandelbrotArea.PrimaryLiftInverse
+import MandelbrotArea.PrimaryLiftLabel
+import MandelbrotArea.PrimaryLiftLifetime
+import MandelbrotArea.PrimaryLiftLocal
+import MandelbrotArea.PrimaryLiftMarked
+import MandelbrotArea.PrimaryLiftMove
+import MandelbrotArea.PrimaryLiftNested
+import MandelbrotArea.PrimaryLiftPeripheral
+import MandelbrotArea.PrimaryLiftPrepare
+import MandelbrotArea.PrimaryLiftRealize
+import MandelbrotArea.PrimaryLiftRepresentative
+import MandelbrotArea.PrimaryLiftSame
+import MandelbrotArea.PrimaryLiftShrink
+import MandelbrotArea.PrimaryLiftSquare
 import MandelbrotArea.PhysicalRoomAmple
 import MandelbrotArea.PhysicalRoomBasic
 import MandelbrotArea.PhysicalRoomBounds
@@ -3001,6 +3030,81 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Windows.Omitted.compare
+#check Periods.Renorm.Coverage.Windows.Omitted.stay
+#check Periods.Renorm.Coverage.Windows.Tower
+#check Periods.Renorm.Coverage.Windows.core
+#check Periods.Renorm.Coverage.Windows.cores
+#check Periods.Renorm.Coverage.Windows.Omitted
+#check Periods.Renorm.Coverage.Windows.Over
+#check Periods.Renorm.Coverage.Windows.Pulls
+#check Periods.Renorm.Coverage.Windows.Pulls.horizontal
+#check Periods.Renorm.Coverage.Windows.Tower.over_avoids
+#check Periods.Renorm.Coverage.Windows.Tower.represent_chain
+#check Periods.Renorm.Coverage.Windows.Tower.change_push
+#check Periods.Renorm.Coverage.Windows.clear_disk
+#check Periods.Renorm.Coverage.Windows.clear_unit
+#check Periods.Renorm.Coverage.Windows.clip
+#check Periods.Renorm.Coverage.Windows.clip_zero
+#check Periods.Renorm.Coverage.Windows.clip_one
+#check Periods.Renorm.Coverage.Windows.clip_eq
+#check Periods.Renorm.Coverage.Windows.clip_mem
+#check Periods.Renorm.Coverage.Windows.Tails
+#check Periods.Renorm.Coverage.Windows.Ready
+#check Periods.Renorm.Coverage.Windows.Tower.confined
+#check Periods.Renorm.Coverage.Windows.contract_supported
+#check Periods.Renorm.Coverage.Windows.turns
+#check Periods.Renorm.Coverage.Windows.turns_step
+#check Periods.Renorm.Coverage.Windows.turns_zero
+#check Periods.Renorm.Coverage.Windows.turns_lower
+#check Periods.Renorm.Coverage.Windows.turns_upper
+#check Periods.Renorm.Coverage.Windows.Tower.deep_push
+#check Periods.Renorm.Coverage.Windows.Tower.initial
+#check Periods.Renorm.Coverage.Windows.Tower.initial_open
+#check Periods.Renorm.Coverage.Windows.Tower.round
+#check Periods.Renorm.Coverage.Windows.Tower.whole
+#check Periods.Renorm.Coverage.Windows.Tower.enclosed
+#check Periods.Renorm.Coverage.Windows.Tower.ends
+#check Periods.Renorm.Coverage.Windows.Tower.disk_center
+#check Periods.Renorm.Coverage.Windows.Tower.omitted
+#check Periods.Renorm.Coverage.Windows.Tower.injective
+#check Periods.Renorm.Coverage.Windows.Tower.tails
+#check Periods.Renorm.Coverage.Windows.Tower.marked
+#check Periods.Renorm.Coverage.Windows.Tower.distinct
+#check Periods.Renorm.Coverage.Windows.Tower.central
+#check Periods.Renorm.Coverage.Windows.Tower.avoids
+#check Periods.Renorm.Coverage.Windows.Tower.cycle
+#check Periods.Renorm.Coverage.Windows.Tower.center_chart
+#check Periods.Renorm.Coverage.Windows.Tower.lifetime
+#check Periods.Renorm.Coverage.Windows.Omitted.local_dist
+#check Periods.Renorm.Coverage.Windows.labels
+#check Periods.Renorm.Coverage.Windows.freePaths
+#check Periods.Renorm.Coverage.Windows.Same
+#check Periods.Renorm.Coverage.Windows.Horizontal
+#check Periods.Renorm.Coverage.Windows.Push
+#check Periods.Renorm.Coverage.Windows.projectPath
+#check Periods.Renorm.Coverage.Windows.Primary
+#check Periods.Renorm.Coverage.Windows.compact_move
+#check Periods.Renorm.Coverage.Windows.Tower.core_compact
+#check Periods.Renorm.Coverage.Windows.Tower.inside
+#check Periods.Renorm.Coverage.Windows.Tower.near
+#check Periods.Renorm.Coverage.Windows.Peripheral
+#check Periods.Renorm.Coverage.Windows.Tower.peripheral
+#check Periods.Renorm.Coverage.Windows.Tower.ready
+#check Periods.Renorm.Coverage.Windows.Tower.realize
+#check Periods.Renorm.Coverage.Windows.Tower.pull_tails
+#check Periods.Renorm.Coverage.Windows.Tower.representative
+#check Periods.Renorm.Coverage.Windows.Same.left
+#check Periods.Renorm.Coverage.Windows.Same.right
+#check Periods.Renorm.Coverage.Windows.Same.zero
+#check Periods.Renorm.Coverage.Windows.Same.one
+#check Periods.Renorm.Coverage.Windows.Same.symm
+#check Periods.Renorm.Coverage.Windows.Same.trans
+#check Periods.Renorm.Coverage.Windows.Same.horizontal
+#check Periods.Renorm.Coverage.Windows.same_square
+#check Periods.Renorm.Coverage.Windows.Same.square
+#check Periods.Renorm.Coverage.Windows.contract_unit
+#check Periods.Renorm.Coverage.Windows.boundary_lift
 #check Periods.Renorm.Coverage.Windows.ample_of_room
 #check Periods.Renorm.Coverage.Windows.primitive_ample
 #check Periods.Renorm.Coverage.Windows.Room
@@ -12727,6 +12831,81 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Windows.Omitted.compare
+#print axioms Periods.Renorm.Coverage.Windows.Omitted.stay
+#print axioms Periods.Renorm.Coverage.Windows.Tower
+#print axioms Periods.Renorm.Coverage.Windows.core
+#print axioms Periods.Renorm.Coverage.Windows.cores
+#print axioms Periods.Renorm.Coverage.Windows.Omitted
+#print axioms Periods.Renorm.Coverage.Windows.Over
+#print axioms Periods.Renorm.Coverage.Windows.Pulls
+#print axioms Periods.Renorm.Coverage.Windows.Pulls.horizontal
+#print axioms Periods.Renorm.Coverage.Windows.Tower.over_avoids
+#print axioms Periods.Renorm.Coverage.Windows.Tower.represent_chain
+#print axioms Periods.Renorm.Coverage.Windows.Tower.change_push
+#print axioms Periods.Renorm.Coverage.Windows.clear_disk
+#print axioms Periods.Renorm.Coverage.Windows.clear_unit
+#print axioms Periods.Renorm.Coverage.Windows.clip
+#print axioms Periods.Renorm.Coverage.Windows.clip_zero
+#print axioms Periods.Renorm.Coverage.Windows.clip_one
+#print axioms Periods.Renorm.Coverage.Windows.clip_eq
+#print axioms Periods.Renorm.Coverage.Windows.clip_mem
+#print axioms Periods.Renorm.Coverage.Windows.Tails
+#print axioms Periods.Renorm.Coverage.Windows.Ready
+#print axioms Periods.Renorm.Coverage.Windows.Tower.confined
+#print axioms Periods.Renorm.Coverage.Windows.contract_supported
+#print axioms Periods.Renorm.Coverage.Windows.turns
+#print axioms Periods.Renorm.Coverage.Windows.turns_step
+#print axioms Periods.Renorm.Coverage.Windows.turns_zero
+#print axioms Periods.Renorm.Coverage.Windows.turns_lower
+#print axioms Periods.Renorm.Coverage.Windows.turns_upper
+#print axioms Periods.Renorm.Coverage.Windows.Tower.deep_push
+#print axioms Periods.Renorm.Coverage.Windows.Tower.initial
+#print axioms Periods.Renorm.Coverage.Windows.Tower.initial_open
+#print axioms Periods.Renorm.Coverage.Windows.Tower.round
+#print axioms Periods.Renorm.Coverage.Windows.Tower.whole
+#print axioms Periods.Renorm.Coverage.Windows.Tower.enclosed
+#print axioms Periods.Renorm.Coverage.Windows.Tower.ends
+#print axioms Periods.Renorm.Coverage.Windows.Tower.disk_center
+#print axioms Periods.Renorm.Coverage.Windows.Tower.omitted
+#print axioms Periods.Renorm.Coverage.Windows.Tower.injective
+#print axioms Periods.Renorm.Coverage.Windows.Tower.tails
+#print axioms Periods.Renorm.Coverage.Windows.Tower.marked
+#print axioms Periods.Renorm.Coverage.Windows.Tower.distinct
+#print axioms Periods.Renorm.Coverage.Windows.Tower.central
+#print axioms Periods.Renorm.Coverage.Windows.Tower.avoids
+#print axioms Periods.Renorm.Coverage.Windows.Tower.cycle
+#print axioms Periods.Renorm.Coverage.Windows.Tower.center_chart
+#print axioms Periods.Renorm.Coverage.Windows.Tower.lifetime
+#print axioms Periods.Renorm.Coverage.Windows.Omitted.local_dist
+#print axioms Periods.Renorm.Coverage.Windows.labels
+#print axioms Periods.Renorm.Coverage.Windows.freePaths
+#print axioms Periods.Renorm.Coverage.Windows.Same
+#print axioms Periods.Renorm.Coverage.Windows.Horizontal
+#print axioms Periods.Renorm.Coverage.Windows.Push
+#print axioms Periods.Renorm.Coverage.Windows.projectPath
+#print axioms Periods.Renorm.Coverage.Windows.Primary
+#print axioms Periods.Renorm.Coverage.Windows.compact_move
+#print axioms Periods.Renorm.Coverage.Windows.Tower.core_compact
+#print axioms Periods.Renorm.Coverage.Windows.Tower.inside
+#print axioms Periods.Renorm.Coverage.Windows.Tower.near
+#print axioms Periods.Renorm.Coverage.Windows.Peripheral
+#print axioms Periods.Renorm.Coverage.Windows.Tower.peripheral
+#print axioms Periods.Renorm.Coverage.Windows.Tower.ready
+#print axioms Periods.Renorm.Coverage.Windows.Tower.realize
+#print axioms Periods.Renorm.Coverage.Windows.Tower.pull_tails
+#print axioms Periods.Renorm.Coverage.Windows.Tower.representative
+#print axioms Periods.Renorm.Coverage.Windows.Same.left
+#print axioms Periods.Renorm.Coverage.Windows.Same.right
+#print axioms Periods.Renorm.Coverage.Windows.Same.zero
+#print axioms Periods.Renorm.Coverage.Windows.Same.one
+#print axioms Periods.Renorm.Coverage.Windows.Same.symm
+#print axioms Periods.Renorm.Coverage.Windows.Same.trans
+#print axioms Periods.Renorm.Coverage.Windows.Same.horizontal
+#print axioms Periods.Renorm.Coverage.Windows.same_square
+#print axioms Periods.Renorm.Coverage.Windows.Same.square
+#print axioms Periods.Renorm.Coverage.Windows.contract_unit
+#print axioms Periods.Renorm.Coverage.Windows.boundary_lift
 #print axioms Periods.Renorm.Coverage.Windows.ample_of_room
 #print axioms Periods.Renorm.Coverage.Windows.primitive_ample
 #print axioms Periods.Renorm.Coverage.Windows.Room
