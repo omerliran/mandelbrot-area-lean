@@ -12,6 +12,18 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FiniteExteriorAgree
+import MandelbrotArea.FiniteExteriorBasic
+import MandelbrotArea.FiniteExteriorChord
+import MandelbrotArea.FiniteExteriorCycles
+import MandelbrotArea.FiniteExteriorFibers
+import MandelbrotArea.FiniteExteriorHoles
+import MandelbrotArea.FiniteExteriorLabels
+import MandelbrotArea.FiniteExteriorRaw
+import MandelbrotArea.FiniteExteriorRepresentative
+import MandelbrotArea.FiniteExteriorSigns
+import MandelbrotArea.FiniteExteriorStep
+import MandelbrotArea.FiniteExteriorTrap
 import MandelbrotArea.PrimaryMotionBasic
 import MandelbrotArea.PrimaryMotionBlock
 import MandelbrotArea.PrimaryMotionClosing
@@ -3048,6 +3060,51 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Windows.Push.keep
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.agree
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.exterior
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.nest
+#check Periods.Renorm.Coverage.Windows.hole
+#check Periods.Renorm.Coverage.Windows.holes
+#check Periods.Renorm.Coverage.Windows.MarkedBlock
+#check Periods.Renorm.Coverage.Windows.turns_bound
+#check Periods.Renorm.Coverage.Windows.turns_mono
+#check Periods.Renorm.Coverage.Windows.turns_full
+#check Periods.Renorm.Coverage.Windows.Chords
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.no_chord
+#check Periods.Renorm.Coverage.Windows.Pulls.add
+#check Periods.Renorm.Coverage.Windows.Pulls.replace
+#check Periods.Renorm.Coverage.Windows.Expires.cycle
+#check Periods.Renorm.Coverage.Windows.Peripheral.equal
+#check Periods.Renorm.Coverage.Windows.Expires.no_cycle
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.push_hole
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.preimage_hole
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.inverse_mark
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.extra_mark
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.decreasing
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.one_step
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.steps
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.trapped
+#check Periods.Renorm.Coverage.Windows.Cycles.iterate_label
+#check Periods.Renorm.Coverage.Windows.Cycles.period
+#check Periods.Renorm.Coverage.Windows.Cycles.negative
+#check Periods.Renorm.Coverage.Windows.Cycles.unique
+#check Periods.Renorm.Coverage.Windows.Cycles.maps
+#check Periods.Renorm.Coverage.Windows.Cycles.raw
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.no_return
+#check Periods.Renorm.Coverage.Windows.Cycles.period_ends
+#check Periods.Renorm.Coverage.Windows.Cycles.representative
+#check Periods.Renorm.Coverage.Windows.Cycles.realize
+#check Periods.Renorm.Coverage.Windows.project_iterate
+#check Periods.Renorm.Coverage.Windows.Cycles.lift_iterate
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.mark
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.hole_disjoint
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.primary_mark
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.opposite
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.forward_hole
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.pull_hole
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.pull_central
+#check Periods.Renorm.Coverage.Windows.pushed_agrees
 #check Periods.Renorm.Coverage.Windows.Expires
 #check Periods.Renorm.Coverage.Windows.moved
 #check Periods.Renorm.Coverage.Windows.Places
@@ -12900,6 +12957,51 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Windows.Push.keep
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.agree
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.exterior
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.nest
+#print axioms Periods.Renorm.Coverage.Windows.hole
+#print axioms Periods.Renorm.Coverage.Windows.holes
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock
+#print axioms Periods.Renorm.Coverage.Windows.turns_bound
+#print axioms Periods.Renorm.Coverage.Windows.turns_mono
+#print axioms Periods.Renorm.Coverage.Windows.turns_full
+#print axioms Periods.Renorm.Coverage.Windows.Chords
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.no_chord
+#print axioms Periods.Renorm.Coverage.Windows.Pulls.add
+#print axioms Periods.Renorm.Coverage.Windows.Pulls.replace
+#print axioms Periods.Renorm.Coverage.Windows.Expires.cycle
+#print axioms Periods.Renorm.Coverage.Windows.Peripheral.equal
+#print axioms Periods.Renorm.Coverage.Windows.Expires.no_cycle
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.push_hole
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.preimage_hole
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.inverse_mark
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.extra_mark
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.decreasing
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.one_step
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.steps
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.trapped
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.iterate_label
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.period
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.negative
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.unique
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.maps
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.raw
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.no_return
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.period_ends
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.representative
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.realize
+#print axioms Periods.Renorm.Coverage.Windows.project_iterate
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.lift_iterate
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.mark
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.hole_disjoint
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.primary_mark
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.opposite
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.forward_hole
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.pull_hole
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.pull_central
+#print axioms Periods.Renorm.Coverage.Windows.pushed_agrees
 #print axioms Periods.Renorm.Coverage.Windows.Expires
 #print axioms Periods.Renorm.Coverage.Windows.moved
 #print axioms Periods.Renorm.Coverage.Windows.Places

@@ -285,3 +285,16 @@ Lean proves [closed_lifetime](MandelbrotArea/PrimaryMotionWindow.lean). Fix char
 4. [Local constancy](MandelbrotArea/PrimaryMotionConnected.lean) follows by applying this construction along every convergent ultrafilter. Connectedness of the window closure now suffices. No path to a prescribed boundary point inside the window is required.
 
 The [remaining estimate](MandelbrotArea/PrimaryMotionGeometry.lean) can now be stated for a **single polynomial** with a finite block, and a push compactly supported inside its smallest central disk closing the marked orbit with finite primary lifetime. One must still construct a separated quadratic-like restriction with the uniform Euclidean bounds above. If this holds for all sufficiently large periods, [ample_of_finite](MandelbrotArea/PrimaryMotionGeometry.lean) proves the original coverage inequality in the primitive branch. The geometric estimate, the satellite branch and the closed-form area remain open.
+
+## One closing push for the finite exterior maps
+
+For a block as above let $N=8p$ and let $D_i^u$ be the closed disk at residue $i$ after $u$ primary inverse steps. Its depth is $k$ plus the number of departures from residue zero. Write $D^u$ for their union and $M$ for the original $p$ marks. Choose a push $P$ supported in $K\subset\operatorname{int}D_0^N$ and put $F=P\circ f$. [Lean verifies](MandelbrotArea/FiniteExteriorAgree.lean)
+$$
+ F^{-t}D^u=f^{-t}D^u,\quad F^{-t}\operatorname{int}D^u=f^{-t}\operatorname{int}D^u,\quad F^t=f^t\text{ off }f^{-t}\operatorname{int}D^u
+ \qquad(t+u\le N).
+$$
+Indeed $f^j K\subset\operatorname{int}D^u$ for every $j<t$. Any first encounter with $K$ forces both iterates inside the removed region, by induction. Thus all geometric tests use the polynomial even on the boundary.
+
+Before filling additional disks the one-step inverse marks are exactly $M\cup(-M)$. Each [inverse disk](MandelbrotArea/FiniteExteriorFibers.lean) contains just its designated inverse mark. [Homotopy lifting](MandelbrotArea/FiniteExteriorRepresentative.lean) keeps every inverse mark for an arbitrary iterate of $F$, including when endpoints are extra inverse marks.
+
+A path between distinct labels has [no return](MandelbrotArea/FiniteExteriorRaw.lean) to its marked class by a positive primary lift. Such a return could be repeated, contradicting finite lifetime. At time $p$ a lift with primary endpoints has the same two endpoints as its projection. Thus in a family with at most one class per distinct ordered pair, the projection and its primary lift cannot both belong to that [family](MandelbrotArea/FiniteExteriorChord.lean). Constructing an appropriate family from the geometric tests and proving the uniform room estimate are still required.
