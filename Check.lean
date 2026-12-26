@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LiftedVisitBasic
+import MandelbrotArea.LiftedVisitEnds
+import MandelbrotArea.LiftedVisitLane
+import MandelbrotArea.LiftedVisitMain
+import MandelbrotArea.LiftedVisitOrder
+import MandelbrotArea.LiftedVisitStop
+import MandelbrotArea.LiftedVisitTrace
 import MandelbrotArea.StartIslandAvoid
 import MandelbrotArea.StartIslandBasic
 import MandelbrotArea.StartIslandConstruct
@@ -4195,6 +4202,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.LiftedLane
+#check Periods.Renorm.Coverage.Surface.FirstOn
+#check Periods.Renorm.Coverage.Surface.Passage.met
+#check Periods.Renorm.Coverage.Surface.FirstOn.flanks
+#check Periods.Renorm.Coverage.Surface.LiftedLane.start_met
+#check Periods.Renorm.Coverage.Surface.FirstOn.end_met
+#check Periods.Renorm.Coverage.Surface.LiftedLane.only_start
+#check Periods.Renorm.Coverage.Surface.SignedLayout.lifted_lane
+#check Periods.Renorm.Coverage.Surface.FirstOn.unique
+#check Periods.Renorm.Coverage.Surface.LiftedLane.between
+#check Periods.Renorm.Coverage.Surface.between_all
+#check Periods.Renorm.Coverage.Surface.LiftedLane.all_visits
+#check Periods.Renorm.Coverage.Surface.between_bound
+#check Periods.Renorm.Coverage.Surface.FirstOn.before_disjoint
+#check Periods.Renorm.Coverage.Surface.LiftedLane.distinct
+#check Periods.Renorm.Coverage.Surface.FirstOn.short_away
+#check Periods.Renorm.Coverage.Surface.LiftedLane.trace_visit
 #check Periods.Renorm.Coverage.Surface.StartIsland.avoids
 #check Periods.Renorm.Coverage.Surface.StartIsland.short
 #check Periods.Renorm.Coverage.Surface.StartIsland
@@ -16823,6 +16847,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane
+#print axioms Periods.Renorm.Coverage.Surface.FirstOn
+#print axioms Periods.Renorm.Coverage.Surface.Passage.met
+#print axioms Periods.Renorm.Coverage.Surface.FirstOn.flanks
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.start_met
+#print axioms Periods.Renorm.Coverage.Surface.FirstOn.end_met
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.only_start
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.lifted_lane
+#print axioms Periods.Renorm.Coverage.Surface.FirstOn.unique
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.between
+#print axioms Periods.Renorm.Coverage.Surface.between_all
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.all_visits
+#print axioms Periods.Renorm.Coverage.Surface.between_bound
+#print axioms Periods.Renorm.Coverage.Surface.FirstOn.before_disjoint
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.distinct
+#print axioms Periods.Renorm.Coverage.Surface.FirstOn.short_away
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.trace_visit
 #print axioms Periods.Renorm.Coverage.Surface.StartIsland.avoids
 #print axioms Periods.Renorm.Coverage.Surface.StartIsland.short
 #print axioms Periods.Renorm.Coverage.Surface.StartIsland
