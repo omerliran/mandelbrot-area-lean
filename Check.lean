@@ -12,6 +12,8 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.UnitCrossBasic
+import MandelbrotArea.UnitCrossMain
 import MandelbrotArea.RimExistAnalytic
 import MandelbrotArea.RimExistBasic
 import MandelbrotArea.RimExistMain
@@ -3720,6 +3722,12 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Passage.testBand
+#check Periods.Renorm.Coverage.Surface.Passage.test_open
+#check Periods.Renorm.Coverage.Surface.Passage.test_near
+#check Periods.Renorm.Coverage.Surface.final_excursion
+#check Periods.Renorm.Coverage.Surface.Passage.far_tips
+#check Periods.Renorm.Coverage.Surface.RimLift.cross
 #check Periods.Renorm.Coverage.Surface.PhysicalSheet.regular
 #check Periods.Renorm.Coverage.Surface.PhysicalSheet.change
 #check Periods.Renorm.Coverage.Surface.Layout.over_time
@@ -15281,6 +15289,12 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Passage.testBand
+#print axioms Periods.Renorm.Coverage.Surface.Passage.test_open
+#print axioms Periods.Renorm.Coverage.Surface.Passage.test_near
+#print axioms Periods.Renorm.Coverage.Surface.final_excursion
+#print axioms Periods.Renorm.Coverage.Surface.Passage.far_tips
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.cross
 #print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet.regular
 #print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet.change
 #print axioms Periods.Renorm.Coverage.Surface.Layout.over_time
