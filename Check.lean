@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.FirstVisitBasic
+import MandelbrotArea.FirstVisitGroup
+import MandelbrotArea.FirstVisitMain
+import MandelbrotArea.FirstVisitPrevious
+import MandelbrotArea.FirstVisitSelect
+import MandelbrotArea.FirstVisitSmall
+import MandelbrotArea.FirstVisitTimes
 import MandelbrotArea.VisitPoolBasic
 import MandelbrotArea.VisitPoolCount
 import MandelbrotArea.VisitPoolGroup
@@ -4265,6 +4272,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.EarlyHit
+#check Periods.Renorm.Coverage.Surface.HitTimes
+#check Periods.Renorm.Coverage.Surface.LiftedLane.early_pool
+#check Periods.Renorm.Coverage.Surface.EarlyHit.time_unique
+#check Periods.Renorm.Coverage.Surface.LiftedLane.select_early
+#check Periods.Renorm.Coverage.Surface.EarlyHit.gap
+#check Periods.Renorm.Coverage.Surface.FirstOn.previous
+#check Periods.Renorm.Coverage.Surface.first_subset
+#check Periods.Renorm.Coverage.Surface.HitTimes.early
+#check Periods.Renorm.Coverage.Surface.LiftedLane.hit_times
+#check Periods.Renorm.Coverage.Surface.HitTimes.inj
 #check Periods.Renorm.Coverage.Surface.Passage.prefixPool
 #check Periods.Renorm.Coverage.Surface.SignedLayout.Data
 #check Periods.Renorm.Coverage.Surface.poolLimit
@@ -17024,6 +17042,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.EarlyHit
+#print axioms Periods.Renorm.Coverage.Surface.HitTimes
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.early_pool
+#print axioms Periods.Renorm.Coverage.Surface.EarlyHit.time_unique
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.select_early
+#print axioms Periods.Renorm.Coverage.Surface.EarlyHit.gap
+#print axioms Periods.Renorm.Coverage.Surface.FirstOn.previous
+#print axioms Periods.Renorm.Coverage.Surface.first_subset
+#print axioms Periods.Renorm.Coverage.Surface.HitTimes.early
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.hit_times
+#print axioms Periods.Renorm.Coverage.Surface.HitTimes.inj
 #print axioms Periods.Renorm.Coverage.Surface.Passage.prefixPool
 #print axioms Periods.Renorm.Coverage.Surface.SignedLayout.Data
 #print axioms Periods.Renorm.Coverage.Surface.poolLimit
