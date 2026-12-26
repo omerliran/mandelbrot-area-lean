@@ -1292,3 +1292,11 @@ For a significant gap at the coarser level, [the fine word cannot be empty](Mand
 For two matching fine words, [transfer an entire significant coarse gap](MandelbrotArea/SewStageMain.lean) by cutting out its block, finding the matching block and trimming the latter in physical time. [The partner has the same ordered endpoints and marked class](MandelbrotArea/SewStageMatch.lean). For a collection with distinct starting marks the [partner intervals have disjoint interiors](MandelbrotArea/SewStageBasic.lean). This does not assert disjointness for arbitrary repeated starts.
 
 The recorded gaps [give a walk](MandelbrotArea/SewStageWalk.lean), and [each used edge has an actual occurrence](MandelbrotArea/SewStageEdge.lean). A common initial mark and matching words also force identical terminal marks, including the empty-word case.
+
+## Closing the family of projected paths
+
+Let p be the number of labels. Record the unoriented base lanes used by projected paths through each depth. Since there are at most 16p/5 lanes, [there is a level between 4p and 8p at which the next step adds none](MandelbrotArea/LaneHistoryStable.lean). This is a single equality of successive sets. Nothing is assumed about still later levels.
+
+Take both orientations and every representative carried by these lanes. [Each has an earlier witness up to orientation and marked homotopy](MandelbrotArea/LaneHistoryEarlier.lean). Given a base lane for each projection and a one-step sewing at every preceding depth, [one equality suffices to realize this family by its own lifts](MandelbrotArea/LaneHistoryMain.lean). [Reversal preserves the lift construction](MandelbrotArea/LaneHistoryReverse.lean).
+
+If a framed diagram depicts the family, [ordered endpoints determine its marked classes](MandelbrotArea/LaneHistoryUnique.lean). A loop would have the same class as its reversal, contradicting [distinct lifted sides](MandelbrotArea/LaneHistoryDistinct.lean). The diagram and lane membership are separate geometric requirements.

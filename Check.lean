@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LaneHistoryBasic
+import MandelbrotArea.LaneHistoryDistinct
+import MandelbrotArea.LaneHistoryEarlier
+import MandelbrotArea.LaneHistoryMain
+import MandelbrotArea.LaneHistoryReverse
+import MandelbrotArea.LaneHistoryStable
+import MandelbrotArea.LaneHistoryUnique
 import MandelbrotArea.SewStageBasic
 import MandelbrotArea.SewStageEdge
 import MandelbrotArea.SewStageMain
@@ -3928,6 +3935,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Layout.usedThrough
+#check Periods.Renorm.Coverage.Surface.Layout.carried
+#check Periods.Renorm.Coverage.Surface.LiftJoin
+#check Periods.Renorm.Coverage.Surface.Layout.usedThrough_mono
+#check Periods.Renorm.Coverage.Surface.Layout.carried_reverse
+#check Periods.Renorm.Coverage.Surface.Layout.carried_horizontal
+#check Periods.Renorm.Coverage.Surface.Layout.carried_distinct
+#check Periods.Renorm.Coverage.Surface.Layout.earlier
+#check Periods.Renorm.Coverage.Surface.Layout.mem_usedThrough
+#check Periods.Renorm.Coverage.Surface.LiftJoin.congr
+#check Periods.Renorm.Coverage.Surface.Layout.realized_at
+#check Periods.Renorm.Coverage.Surface.Layout.realized_history
+#check Periods.Renorm.Coverage.Surface.LiftJoin.mono
+#check Periods.Renorm.Coverage.Surface.LiftJoin.reverse
+#check Periods.Renorm.Coverage.Surface.Layout.stable_level
+#check Periods.Renorm.Coverage.Surface.diagram_unique
 #check Periods.Renorm.Coverage.Surface.DiskHit.promote
 #check Periods.Renorm.Coverage.Surface.Same.not_peripheral
 #check Periods.Renorm.Coverage.Surface.DiskGap.disjoint_of_left_ne
@@ -15967,6 +15990,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Layout.usedThrough
+#print axioms Periods.Renorm.Coverage.Surface.Layout.carried
+#print axioms Periods.Renorm.Coverage.Surface.LiftJoin
+#print axioms Periods.Renorm.Coverage.Surface.Layout.usedThrough_mono
+#print axioms Periods.Renorm.Coverage.Surface.Layout.carried_reverse
+#print axioms Periods.Renorm.Coverage.Surface.Layout.carried_horizontal
+#print axioms Periods.Renorm.Coverage.Surface.Layout.carried_distinct
+#print axioms Periods.Renorm.Coverage.Surface.Layout.earlier
+#print axioms Periods.Renorm.Coverage.Surface.Layout.mem_usedThrough
+#print axioms Periods.Renorm.Coverage.Surface.LiftJoin.congr
+#print axioms Periods.Renorm.Coverage.Surface.Layout.realized_at
+#print axioms Periods.Renorm.Coverage.Surface.Layout.realized_history
+#print axioms Periods.Renorm.Coverage.Surface.LiftJoin.mono
+#print axioms Periods.Renorm.Coverage.Surface.LiftJoin.reverse
+#print axioms Periods.Renorm.Coverage.Surface.Layout.stable_level
+#print axioms Periods.Renorm.Coverage.Surface.diagram_unique
 #print axioms Periods.Renorm.Coverage.Surface.DiskHit.promote
 #print axioms Periods.Renorm.Coverage.Surface.Same.not_peripheral
 #print axioms Periods.Renorm.Coverage.Surface.DiskGap.disjoint_of_left_ne
