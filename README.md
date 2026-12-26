@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Disjoint closures](InfiniteCoverage.md#disjoint-closures). In the presence of a third disjoint lifted arc, two disjoint open arcs cannot share even a single endpoint. Contact would force the fourth power of a nonzero shift to be the identity.
+
 [Endpoints in a finite chart](InfiniteCoverage.md#endpoints-in-a-finite-chart). A Cayley coordinate away from the arc gives two distinct endpoints. Fixing three points of the circle forces a deck transformation to be the identity.
 
 [Open arcs of lifted ends](InfiniteCoverage.md#open-arcs-of-lifted-ends). Boundary overlap forces interior overlap, giving injective analytic arc parametrizations, nonzero derivatives and an exact description of changes of sheet.

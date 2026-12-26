@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ClosedShoreMain
+import MandelbrotArea.ClosedShoreNear
+import MandelbrotArea.ClosedShoreOverlap
+import MandelbrotArea.ClosedShorePeriod
+import MandelbrotArea.ClosedShoreRigid
+import MandelbrotArea.ClosedShoreSquare
 import MandelbrotArea.ShoreChartBasic
 import MandelbrotArea.ShoreChartCoords
 import MandelbrotArea.ShoreChartFixed
@@ -3254,6 +3260,13 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.EndLift.apart
+#check Periods.Renorm.Coverage.Surface.EndLift.separate
+#check Periods.Renorm.Coverage.Surface.Segment.beside
+#check Periods.Renorm.Coverage.Surface.touch_overlap
+#check Periods.Renorm.Coverage.Surface.EndLift.shift_four
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.force
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.fix_pair
 #check Periods.Renorm.Coverage.Surface.flatten
 #check Periods.Renorm.Coverage.Surface.bend
 #check Periods.Renorm.Coverage.Surface.linearize
@@ -13647,6 +13660,13 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.apart
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.separate
+#print axioms Periods.Renorm.Coverage.Surface.Segment.beside
+#print axioms Periods.Renorm.Coverage.Surface.touch_overlap
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.shift_four
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.force
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.fix_pair
 #print axioms Periods.Renorm.Coverage.Surface.flatten
 #print axioms Periods.Renorm.Coverage.Surface.bend
 #print axioms Periods.Renorm.Coverage.Surface.linearize

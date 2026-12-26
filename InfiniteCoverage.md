@@ -466,3 +466,12 @@ $$
 The first map carries the disk to the upper half-plane. The restriction to the circle minus $b$ has inverse $B_b$ on the real line. The [real image of each arc](MandelbrotArea/ShoreChartSegment.lean) is a bounded open interval $(l,r)$, by compactness of the closure away from the pole and connectedness of the arc. Its two endpoints on the circle are exactly $B_b(l)$ and $B_b(r)$.
 
 Any deck transformation fixing three distinct points on the circle is the identity on the closed disk. For the form $v(a-z)/(1-\bar a z)$, the [fixed point equation](MandelbrotArea/ShoreChartFixed.lean) is quadratic. Comparing the three equations forces $a=0$ and $v=-1$. These observations allow us to test whether endpoints can coincide across different lifted ends.
+## Disjoint closures
+
+Suppose two open arcs $I$ and $J$ belonging to lifts of analytic collars are disjoint, with a third lifted arc disjoint from both. Lean proves their [closures are disjoint](MandelbrotArea/ClosedShoreMain.lean). This statement includes two different lifts of the same physical hole.
+
+Take a pole on the third arc and let $g$ be the one-period deck shift of $I$. It maps $I$ and its closure to themselves, so $g^2$ fixes each endpoint. A contact $a$ of the two closed arcs would be an endpoint of both. In the finite chart the two open intervals then fill a punctured neighborhood of $a$ on the circle.
+
+Now $g^2J$ is disjoint from $I$ and approaches $a$. Hence it [meets](MandelbrotArea/ClosedShoreOverlap.lean) $J$ and is equal to $J$ by the lift dichotomy at that end. Thus $g^4$ fixes every endpoint of both arcs. There are at least three different endpoints, which forces $g^4$ to be the identity. But $g^4$ acts on $I$ by a shift of four in an injective parametrization. This contradiction excludes the contact.
+
+The conclusion is pairwise. It asserts no positive lower bound on the distances across an infinite collection of different pairs.
