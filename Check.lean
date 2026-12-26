@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LaneDeformAcross
+import MandelbrotArea.LaneDeformBasic
+import MandelbrotArea.LaneDeformConnect
+import MandelbrotArea.LaneDeformImage
+import MandelbrotArea.LaneDeformLift
+import MandelbrotArea.LaneDeformMain
+import MandelbrotArea.LaneDeformOff
 import MandelbrotArea.PunctureAnalytic
 import MandelbrotArea.PunctureBasic
 import MandelbrotArea.PunctureConnect
@@ -4106,6 +4113,29 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.acrossFloor_cont
+#check Periods.Renorm.Coverage.Surface.acrossFloor_maps
+#check Periods.Renorm.Coverage.Surface.riseFromFloor_cont
+#check Periods.Renorm.Coverage.Surface.riseFromFloor_maps
+#check Periods.Renorm.Coverage.Surface.Passage.retained
+#check Periods.Renorm.Coverage.Surface.Passage.physical
+#check Periods.Renorm.Coverage.Surface.Passage.retained_sub
+#check Periods.Renorm.Coverage.Surface.Passage.retained_floor
+#check Periods.Renorm.Coverage.Surface.Passage.retained_leaf
+#check Periods.Renorm.Coverage.Surface.Passage.floor_physical
+#check Periods.Renorm.Coverage.Surface.Passage.leaf_physical
+#check Periods.Renorm.Coverage.Surface.acrossFloor
+#check Periods.Renorm.Coverage.Surface.riseFromFloor
+#check Periods.Renorm.Coverage.Surface.Passage.physical_eq
+#check Periods.Renorm.Coverage.Surface.Passage.physical_connected
+#check Periods.Renorm.Coverage.Surface.LiftsOn.descend
+#check Periods.Renorm.Coverage.Surface.Projection.deform
+#check Periods.Renorm.Coverage.Surface.Passage.lift_retained
+#check Periods.Renorm.Coverage.Surface.Lane.physical_lift
+#check Periods.Renorm.Coverage.Surface.Lane.lift_trimmed
+#check Periods.Renorm.Coverage.Surface.Passage.physical_clear
+#check Periods.Renorm.Coverage.Surface.Passage.physical_sub
+#check Periods.Renorm.Coverage.Surface.Passage.physical_patch
 #check Periods.Renorm.Coverage.Surface.LiftsOn.analytic
 #check Periods.Renorm.Coverage.Surface.LiftsOn.deriv_ne
 #check Periods.Renorm.Coverage.Surface.punctured
@@ -16544,6 +16574,29 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.acrossFloor_cont
+#print axioms Periods.Renorm.Coverage.Surface.acrossFloor_maps
+#print axioms Periods.Renorm.Coverage.Surface.riseFromFloor_cont
+#print axioms Periods.Renorm.Coverage.Surface.riseFromFloor_maps
+#print axioms Periods.Renorm.Coverage.Surface.Passage.retained
+#print axioms Periods.Renorm.Coverage.Surface.Passage.physical
+#print axioms Periods.Renorm.Coverage.Surface.Passage.retained_sub
+#print axioms Periods.Renorm.Coverage.Surface.Passage.retained_floor
+#print axioms Periods.Renorm.Coverage.Surface.Passage.retained_leaf
+#print axioms Periods.Renorm.Coverage.Surface.Passage.floor_physical
+#print axioms Periods.Renorm.Coverage.Surface.Passage.leaf_physical
+#print axioms Periods.Renorm.Coverage.Surface.acrossFloor
+#print axioms Periods.Renorm.Coverage.Surface.riseFromFloor
+#print axioms Periods.Renorm.Coverage.Surface.Passage.physical_eq
+#print axioms Periods.Renorm.Coverage.Surface.Passage.physical_connected
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn.descend
+#print axioms Periods.Renorm.Coverage.Surface.Projection.deform
+#print axioms Periods.Renorm.Coverage.Surface.Passage.lift_retained
+#print axioms Periods.Renorm.Coverage.Surface.Lane.physical_lift
+#print axioms Periods.Renorm.Coverage.Surface.Lane.lift_trimmed
+#print axioms Periods.Renorm.Coverage.Surface.Passage.physical_clear
+#print axioms Periods.Renorm.Coverage.Surface.Passage.physical_sub
+#print axioms Periods.Renorm.Coverage.Surface.Passage.physical_patch
 #print axioms Periods.Renorm.Coverage.Surface.LiftsOn.analytic
 #print axioms Periods.Renorm.Coverage.Surface.LiftsOn.deriv_ne
 #print axioms Periods.Renorm.Coverage.Surface.punctured

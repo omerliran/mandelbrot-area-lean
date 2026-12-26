@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[One lift of all retained verticals](InfiniteCoverage.md#one-lift-of-all-retained-verticals). Two homotopies give a single continuous lift on the full bottom and all surviving closed verticals.
+
 [Lift the comparison to a punctured ball](InfiniteCoverage.md#lift-the-comparison-to-a-punctured-ball). The plane extension gives a continuous lift with any prescribed starting value over the trace.
 
 [The physical comparison on a closed rectangle](InfiniteCoverage.md#the-physical-comparison-on-a-closed-rectangle). After excluding finitely many transverse parameters the comparison fixes the complete bottom, both sides and their roof.
