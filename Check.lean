@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.NestedBandBasic
+import MandelbrotArea.NestedBandHeight
+import MandelbrotArea.NestedBandImage
+import MandelbrotArea.NestedBandLift
+import MandelbrotArea.NestedBandMain
+import MandelbrotArea.NestedBandRank
+import MandelbrotArea.NestedBandShift
+import MandelbrotArea.NestedBandStage
+import MandelbrotArea.NestedBandTrig
 import MandelbrotArea.NestedLiftBasic
 import MandelbrotArea.NestedLiftClear
 import MandelbrotArea.NestedLiftDeform
@@ -3554,6 +3563,21 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.ThinEnds
+#check Periods.Renorm.Coverage.Surface.LowMatch
+#check Periods.Renorm.Coverage.Surface.Side.height_sum
+#check Periods.Renorm.Coverage.Surface.Side.move_height
+#check Periods.Renorm.Coverage.Surface.Layout.height_pair
+#check Periods.Renorm.Coverage.Surface.LowMatch.bij
+#check Periods.Renorm.Coverage.Surface.ThinEnds.match_strip
+#check Periods.Renorm.Coverage.Surface.ThinEnds.middle
+#check Periods.Renorm.Coverage.Surface.ThinEnds.full_strip
+#check Periods.Renorm.Coverage.Surface.Side.rank_sum
+#check Periods.Renorm.Coverage.Surface.Side.rank_place
+#check Periods.Renorm.Coverage.Surface.LowMatch.shift
+#check Periods.Renorm.Coverage.Surface.choose_thin_ends
+#check Periods.Renorm.Coverage.Surface.strip_cot_eq
+#check Periods.Renorm.Coverage.Surface.strip_cot_sum
 #check Periods.Renorm.Coverage.Surface.Layout.marks
 #check Periods.Renorm.Coverage.Surface.NestedEnds
 #check Periods.Renorm.Coverage.Surface.Clearance
@@ -14731,6 +14755,21 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds
+#print axioms Periods.Renorm.Coverage.Surface.LowMatch
+#print axioms Periods.Renorm.Coverage.Surface.Side.height_sum
+#print axioms Periods.Renorm.Coverage.Surface.Side.move_height
+#print axioms Periods.Renorm.Coverage.Surface.Layout.height_pair
+#print axioms Periods.Renorm.Coverage.Surface.LowMatch.bij
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.match_strip
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.middle
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.full_strip
+#print axioms Periods.Renorm.Coverage.Surface.Side.rank_sum
+#print axioms Periods.Renorm.Coverage.Surface.Side.rank_place
+#print axioms Periods.Renorm.Coverage.Surface.LowMatch.shift
+#print axioms Periods.Renorm.Coverage.Surface.choose_thin_ends
+#print axioms Periods.Renorm.Coverage.Surface.strip_cot_eq
+#print axioms Periods.Renorm.Coverage.Surface.strip_cot_sum
 #print axioms Periods.Renorm.Coverage.Surface.Layout.marks
 #print axioms Periods.Renorm.Coverage.Surface.NestedEnds
 #print axioms Periods.Renorm.Coverage.Surface.Clearance

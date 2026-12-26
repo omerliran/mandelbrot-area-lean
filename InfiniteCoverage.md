@@ -836,3 +836,21 @@ In particular, the image contains every lift of every point of $\Omega_B$.
 The [deformation lemma](MandelbrotArea/NestedLiftClear.lean) moves a compact trace avoiding the centers off all the closed disks while fixing a prescribed compact subset of the exterior. At every time the moving trace still avoids the centers. For [injectivity](MandelbrotArea/NestedLiftInj.lean), project a contraction of the image of a segment whose endpoints have the same $F$ value. Move that projected contraction into $\Omega_B$ fixing the boundary and lift again through $P_B$. Uniqueness on the four edges identifies the segment endpoints.
 
 For surjectivity, project a segment from $F(0)$ to the desired point through $P_D$. [Move the path into $\Omega_B$](MandelbrotArea/NestedLiftDeform.lean) fixing both endpoints. During this motion it could cross some $D_i$. Move the whole square off those smaller disks with the boundary fixed, then lift the final path through $P_B$ and the square through $P_D$. The resulting endpoints agree. This second deformation avoids any assumption of radial nesting in the outer chart.
+
+## A full horizontal band in the lift
+
+For a pair of nested systems, suppose each $B_i$ is contained in the later filled strip of height $\alpha_i$ with $0<\alpha_i\le\varepsilon<1/4$. [choose_thin_ends](MandelbrotArea/NestedBandStage.lean) ensures this for centered stage comparisons at one block accuracy depending only on $\varepsilon$ and the weak data.
+
+[ThinEnds.full_strip](MandelbrotArea/NestedBandMain.lean) gives an analytic injection $f$ of the height-one strip into itself matching the two projections for label $i$. Its image contains the entire horizontal band
+$$
+\alpha_i\le\Im z\le 1-\varepsilon .
+$$
+Near the bottom $\Im f<\alpha_i$. A source period translates $f$ by an integer multiple of the target period.
+
+The geometric input is a [dichotomy for equal physical images](MandelbrotArea/NestedBandHeight.lean). Two strip representatives either share a label and height or their heights sum to more than one. Indeed, bring the two representatives to one disk point by a deck transformation. This preserves rank and hence height, since the rank at height $t$ is $\cot(\pi t)$. For distinct lifted ends with opposite radii $p<q$ and first coordinate $x+iy$, the [rank identity](MandelbrotArea/NestedBandRank.lean) gives
+$$
+(q-p)y(R_1+R_2)=-(x+p)^2-y^2-p(q-p)<0.
+$$
+It follows that no point of the specified band projects to an original hole. The exact image result then gives every representative in that band, by [conjugating the lift with the strip coordinates](MandelbrotArea/NestedBandImage.lean).
+
+The integer translation factor still needs to be determined before this gives a two-sided comparison of the physical widths.

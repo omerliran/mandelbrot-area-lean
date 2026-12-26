@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[A full horizontal band in the lift](InfiniteCoverage.md#a-full-horizontal-band-in-the-lift). The matched strip map reaches every point between the two specified heights, including both boundary lines.
+
 [The exact image of a lifted inclusion](InfiniteCoverage.md#the-exact-image-of-a-lifted-inclusion). For nested systems with the same marks, the inclusion lifts injectively onto all sheets above the original exterior.
 
 [Uniform containment at later stages](InfiniteCoverage.md#uniform-containment-at-later-stages). For any prescribed strip height, one block accuracy puts all original holes in the corresponding later neighborhoods through eight returns.
