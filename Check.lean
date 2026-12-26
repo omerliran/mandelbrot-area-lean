@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SewClockAssoc
+import MandelbrotArea.SewClockBasic
+import MandelbrotArea.SewClockCompact
+import MandelbrotArea.SewClockMain
+import MandelbrotArea.SewClockMiddle
+import MandelbrotArea.SewClockPause
+import MandelbrotArea.SewClockReturn
+import MandelbrotArea.SewClockUndo
 import MandelbrotArea.DiskWordAll
 import MandelbrotArea.DiskWordBasic
 import MandelbrotArea.DiskWordExists
@@ -3886,6 +3894,19 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.ClearArc.assoc
+#check Periods.Renorm.Coverage.Surface.ClearArc
+#check Periods.Renorm.Coverage.Surface.ClearArc.refl
+#check Periods.Renorm.Coverage.Surface.ClearArc.join
+#check Periods.Renorm.Coverage.Surface.ClearArc.back
+#check Periods.Renorm.Coverage.Surface.ClearArc.reparam
+#check Periods.Renorm.Coverage.Surface.compact_propagate
+#check Periods.Renorm.Coverage.Surface.CapJoin.split_at_cap
+#check Periods.Renorm.Coverage.Surface.leafArc_split
+#check Periods.Renorm.Coverage.Surface.ClearArc.pause
+#check Periods.Renorm.Coverage.Surface.back_cancel
+#check Periods.Renorm.Coverage.Surface.ClearArc.undo
+#check Periods.Renorm.Coverage.Surface.ClearArc.remove_cap
 #check Periods.Renorm.Coverage.Surface.PhysicalWord.includes
 #check Periods.Renorm.Coverage.Surface.PhysicalWord
 #check Periods.Renorm.Coverage.Surface.PhysicalWord.ends
@@ -15838,6 +15859,19 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.ClearArc.assoc
+#print axioms Periods.Renorm.Coverage.Surface.ClearArc
+#print axioms Periods.Renorm.Coverage.Surface.ClearArc.refl
+#print axioms Periods.Renorm.Coverage.Surface.ClearArc.join
+#print axioms Periods.Renorm.Coverage.Surface.ClearArc.back
+#print axioms Periods.Renorm.Coverage.Surface.ClearArc.reparam
+#print axioms Periods.Renorm.Coverage.Surface.compact_propagate
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.split_at_cap
+#print axioms Periods.Renorm.Coverage.Surface.leafArc_split
+#print axioms Periods.Renorm.Coverage.Surface.ClearArc.pause
+#print axioms Periods.Renorm.Coverage.Surface.back_cancel
+#print axioms Periods.Renorm.Coverage.Surface.ClearArc.undo
+#print axioms Periods.Renorm.Coverage.Surface.ClearArc.remove_cap
 #print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.includes
 #print axioms Periods.Renorm.Coverage.Surface.PhysicalWord
 #print axioms Periods.Renorm.Coverage.Surface.PhysicalWord.ends

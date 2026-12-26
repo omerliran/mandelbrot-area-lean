@@ -1250,3 +1250,11 @@ Consequently every contact between consecutive significant gaps has the same mar
 [Strong induction on the number of significant gaps](MandelbrotArea/DiskWordExists.lean) records the original capped paths in time order. [Consecutive paths have matching marks](MandelbrotArea/DiskWordLinked.lean). The list includes [every significant gap](MandelbrotArea/DiskWordAll.lean), and [the marks it visits](MandelbrotArea/DiskWordVisit.lean) are exactly the departure marks together with the final mark.
 
 [The original intervals are ordered and disjoint](MandelbrotArea/DiskWordTimes.lean). For any continuous leaf with marked disk contacts at its two ends, [the resulting finite list satisfies the traversal and linking requirements](MandelbrotArea/DiskWordMain.lean) of the stopped-code estimate at each stage with the indicated layout. Compatibility of the lists across different stages is a further topological question.
+
+## Splitting a capped path at a filled disk
+
+When the center of an intermediate disk is removed from the mark set, the entire cap avoids the remaining marks. [Following that cap backwards and forwards cancels](MandelbrotArea/SewClockUndo.lean) up to homotopy with the required avoidance. The proof uses [a change of clock](MandelbrotArea/SewClockBasic.lean) that can pause at an unmarked endpoint and [a homotopy within the retraced path](MandelbrotArea/SewClockReturn.lean).
+
+[The middle segment can be split](MandelbrotArea/SewClockMiddle.lean) even at coincident contact times. [The resulting capped paths splice back to the original marked class](MandelbrotArea/SewClockMain.lean). This requires the intermediate center to be absent from the remaining mark set.
+
+[Compact propagation](MandelbrotArea/SewClockCompact.lean) reduces a statement on a compact set of real times to its value at the least time, local constancy, and a forward implication across consecutive times.

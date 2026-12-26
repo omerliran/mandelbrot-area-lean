@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Splitting a capped path at a filled disk](InfiniteCoverage.md#splitting-a-capped-path-at-a-filled-disk). Retracing the cap through a forgotten mark preserves the path class, even with coincident contact times.
+
 [The ordered list of actual traversals](InfiniteCoverage.md#the-ordered-list-of-actual-traversals). Continuous leaves with endpoint contacts supply the finite linked lists, visited marks and disjoint time intervals used in the path count.
 
 [Every change of disk produces a significant gap](InfiniteCoverage.md#every-change-of-disk-produces-a-significant-gap). Compact contact sets force matching labels across the intervals between significant gaps.
