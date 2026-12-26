@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.WideBandBasic
+import MandelbrotArea.WideBandInject
+import MandelbrotArea.WideBandMove
+import MandelbrotArea.WideBandOutside
+import MandelbrotArea.WideBandPair
+import MandelbrotArea.WideBandRank
+import MandelbrotArea.WideBandResult
+import MandelbrotArea.WideBandTop
+import MandelbrotArea.WideBandWide
 import MandelbrotArea.WindowLengthBasic
 import MandelbrotArea.WindowLengthCharge
 import MandelbrotArea.WindowLengthCost
@@ -3435,6 +3444,30 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Passage.wide
+#check Periods.Renorm.Coverage.Surface.Passage.padded
+#check Periods.Renorm.Coverage.Surface.Passage.rectangle
+#check Periods.Renorm.Coverage.Surface.Passage.top
+#check Periods.Renorm.Coverage.Surface.Passage.rectangle_sub
+#check Periods.Renorm.Coverage.Surface.Passage.sides_ne
+#check Periods.Renorm.Coverage.Surface.Passage.paired_of_padded
+#check Periods.Renorm.Coverage.Surface.Passage.padded_inj
+#check Periods.Renorm.Coverage.Surface.Passage.rectangle_inj
+#check Periods.Renorm.Coverage.Surface.Passage.padded_apart
+#check Periods.Renorm.Coverage.Surface.Passage.rectangle_apart
+#check Periods.Renorm.Coverage.Surface.Passage.top_move
+#check Periods.Renorm.Coverage.Surface.Passage.below
+#check Periods.Renorm.Coverage.Surface.Passage.top_pair
+#check Periods.Renorm.Coverage.Surface.Passage.above
+#check Periods.Renorm.Coverage.Surface.Passage.rectangle_meas
+#check Periods.Renorm.Coverage.Surface.Passage.rectangle_volume
+#check Periods.Renorm.Coverage.Surface.Lane.padded_disjoint
+#check Periods.Renorm.Coverage.Surface.Lane.rectangles
+#check Periods.Renorm.Coverage.Surface.Passage.dominant
+#check Periods.Renorm.Coverage.Surface.Passage.match_padded
+#check Periods.Renorm.Coverage.Surface.Passage.wide_open
+#check Periods.Renorm.Coverage.Surface.Passage.wide_closed
+#check Periods.Renorm.Coverage.Surface.Passage.padded_open
 #check Periods.Renorm.Coverage.Surface.Entry.piece
 #check Periods.Renorm.Coverage.Surface.Layout.kept
 #check Periods.Renorm.Coverage.Surface.Layout.gap
@@ -14366,6 +14399,30 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Passage.wide
+#print axioms Periods.Renorm.Coverage.Surface.Passage.padded
+#print axioms Periods.Renorm.Coverage.Surface.Passage.rectangle
+#print axioms Periods.Renorm.Coverage.Surface.Passage.top
+#print axioms Periods.Renorm.Coverage.Surface.Passage.rectangle_sub
+#print axioms Periods.Renorm.Coverage.Surface.Passage.sides_ne
+#print axioms Periods.Renorm.Coverage.Surface.Passage.paired_of_padded
+#print axioms Periods.Renorm.Coverage.Surface.Passage.padded_inj
+#print axioms Periods.Renorm.Coverage.Surface.Passage.rectangle_inj
+#print axioms Periods.Renorm.Coverage.Surface.Passage.padded_apart
+#print axioms Periods.Renorm.Coverage.Surface.Passage.rectangle_apart
+#print axioms Periods.Renorm.Coverage.Surface.Passage.top_move
+#print axioms Periods.Renorm.Coverage.Surface.Passage.below
+#print axioms Periods.Renorm.Coverage.Surface.Passage.top_pair
+#print axioms Periods.Renorm.Coverage.Surface.Passage.above
+#print axioms Periods.Renorm.Coverage.Surface.Passage.rectangle_meas
+#print axioms Periods.Renorm.Coverage.Surface.Passage.rectangle_volume
+#print axioms Periods.Renorm.Coverage.Surface.Lane.padded_disjoint
+#print axioms Periods.Renorm.Coverage.Surface.Lane.rectangles
+#print axioms Periods.Renorm.Coverage.Surface.Passage.dominant
+#print axioms Periods.Renorm.Coverage.Surface.Passage.match_padded
+#print axioms Periods.Renorm.Coverage.Surface.Passage.wide_open
+#print axioms Periods.Renorm.Coverage.Surface.Passage.wide_closed
+#print axioms Periods.Renorm.Coverage.Surface.Passage.padded_open
 #print axioms Periods.Renorm.Coverage.Surface.Entry.piece
 #print axioms Periods.Renorm.Coverage.Surface.Layout.kept
 #print axioms Periods.Renorm.Coverage.Surface.Layout.gap

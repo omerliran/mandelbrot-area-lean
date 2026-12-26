@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Disjoint full-height rectangles](InfiniteCoverage.md#disjoint-full-height-rectangles). The two largest ranks identify a unique unordered pair even at a tie. The retained horizontal lengths are realized by disjoint embedded open rectangles.
+
 [How much length the long passages retain](InfiniteCoverage.md#how-much-length-the-long-passages-retain). After trimming one unit from each end, the unoriented lengths sum to at least half the total period length minus $2e^\pi p$.
 
 [Counting each interval in one period](InfiniteCoverage.md#counting-each-interval-in-one-period). Each end has a period window whose boundary avoids every open opposite interval. Both directions of each long passage occur exactly once across these windows.

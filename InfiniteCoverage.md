@@ -702,3 +702,15 @@ $$
 $$
 
 for $p$ physical holes. These are statements about horizontal length. The embedding of the entire height above each retained interval needs a second rank comparison.
+
+## Disjoint full-height rectangles
+
+For each long unoriented passage, use one representative with opposite interval $(-q,-p)$. Above its buffered base take **all** heights $0<y<1$. The [full rectangles](MandelbrotArea/WideBandResult.lean) project injectively to the physical region with pairwise disjoint images. Their combined ordinary area in strip coordinates is at least $\tfrac12\sum_i w_i-2e^\pi p_{\rm holes}$.
+
+Here is the distinction from the smaller regions used to count passages. The starting side need no longer win. Instead the [two largest ranks](MandelbrotArea/WideBandTop.lean) determine the unordered pair. Put $Z=e^{\pi(x+iy)}$, $r=|Z|$, $X=\Re Z$ and $Y=\Im Z$. On the [slightly larger base](MandelbrotArea/WideBandWide.lean) given by $4p<r$ and $4r<q$, both ranks multiplied by $Y$ [exceed $-2r$](MandelbrotArea/WideBandRank.lean). For an additional interval $(-b,-a)$ the rank times $Y$ is
+$$
+-\frac{r^2+(a+b)X+ab}{b-a}.
+$$
+Either $b\le p$ or $a\ge q$. In both cases this is [strictly below $-2r$](MandelbrotArea/WideBandOutside.lean), even using $X\ge-r$ throughout.
+
+A collision identifies these two largest ranks as an unordered pair. The trivial pair stabilizer then [forces injectivity](MandelbrotArea/WideBandInject.lean). The argument permits equal ranks within the distinguished pair. It handles open strips and leaves the passage to the physical boundary for a separate argument.
