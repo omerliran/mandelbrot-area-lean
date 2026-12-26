@@ -769,3 +769,15 @@ Two [consequences for lifts](MandelbrotArea/StripMeanMain.lean) use strips of he
 * If the lift sends the lower end to the lower end and the increment is an integer multiple of a positive target period, that integer is positive. Thus the target period is at most $p$ even before computing the exact degree.
 
 These facts require no continuous extension to the boundary. In applications to primary disks it remains to construct the appropriate lifts and verify their hypotheses.
+
+## From a periodic physical strip to a width bound
+
+The lower bands of a layout [approach the corresponding closed disk](MandelbrotArea/LowCollarGrow.lean) in the following uniform sense. The image of a sufficiently low band lies in any given open neighborhood of the disk. Conversely, adjoining the disk to the image of a positive lower band gives an [open neighborhood of the disk](MandelbrotArea/LowCollarOpen.lean). The proof uses the physical collar and the change of strip coordinates in both directions.
+
+Now let $F$ be holomorphic on $0<\Im z<h$, periodic of period $p>0$, with values in the physical exterior. Suppose $F$ approaches the disk at label $i$ in the same sense. [Approaches.width](MandelbrotArea/LowCollarMain.lean) gives
+$$
+h\,w_i\le p.
+$$
+In particular $F$ need not be injective.
+
+Choose a low representative of one point and [lift the map](MandelbrotArea/LowCollarBasis.lean) through the strip of this end. A low connected band stays below height $1/4$ since the lower-half fibers are exactly horizontal translations and no height $1/4$ can occur there. The same fiber property then gives the uniform lower-end condition on the lift. A translation by $p$ on the source gives an integer multiple of $w_i$ on a low fiber. [Uniqueness propagates that translation](MandelbrotArea/LowCollarPeriod.lean) to the entire strip. The integral comparison forces the integer to be positive, which suffices for the inequality.

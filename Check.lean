@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LowCollarBasic
+import MandelbrotArea.LowCollarBasis
+import MandelbrotArea.LowCollarGrow
+import MandelbrotArea.LowCollarLift
+import MandelbrotArea.LowCollarLow
+import MandelbrotArea.LowCollarMain
+import MandelbrotArea.LowCollarOpen
+import MandelbrotArea.LowCollarPeriod
+import MandelbrotArea.LowCollarSign
 import MandelbrotArea.StripMeanBasic
 import MandelbrotArea.StripMeanHeight
 import MandelbrotArea.StripMeanIdentity
@@ -3488,6 +3497,25 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Layout.island
+#check Periods.Renorm.Coverage.Surface.Layout.pool
+#check Periods.Renorm.Coverage.Surface.Approaches
+#check Periods.Renorm.Coverage.Surface.Layout.closedChart
+#check Periods.Renorm.Coverage.Surface.Layout.misses
+#check Periods.Renorm.Coverage.Surface.Layout.fibers
+#check Periods.Renorm.Coverage.Surface.Approaches.into_strip
+#check Periods.Renorm.Coverage.Surface.Approaches.lift
+#check Periods.Renorm.Coverage.Surface.Layout.approaches
+#check Periods.Renorm.Coverage.Surface.Layout.lift_strip
+#check Periods.Renorm.Coverage.Surface.Layout.strip_unique
+#check Periods.Renorm.Coverage.Surface.Layout.same_height
+#check Periods.Renorm.Coverage.Surface.Layout.stays_low
+#check Periods.Renorm.Coverage.Surface.Approaches.period_lift
+#check Periods.Renorm.Coverage.Surface.Approaches.width
+#check Periods.Renorm.Coverage.Surface.Layout.strip_open
+#check Periods.Renorm.Coverage.Surface.Layout.pool_open
+#check Periods.Renorm.Coverage.Surface.Layout.extend_period
+#check Periods.Renorm.Coverage.Surface.Approaches.sign
 #check Periods.Renorm.Coverage.Surface.StripShift
 #check Periods.Renorm.Coverage.Surface.heightIntegral
 #check Periods.Renorm.Coverage.Surface.line_mem
@@ -14541,6 +14569,25 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Layout.island
+#print axioms Periods.Renorm.Coverage.Surface.Layout.pool
+#print axioms Periods.Renorm.Coverage.Surface.Approaches
+#print axioms Periods.Renorm.Coverage.Surface.Layout.closedChart
+#print axioms Periods.Renorm.Coverage.Surface.Layout.misses
+#print axioms Periods.Renorm.Coverage.Surface.Layout.fibers
+#print axioms Periods.Renorm.Coverage.Surface.Approaches.into_strip
+#print axioms Periods.Renorm.Coverage.Surface.Approaches.lift
+#print axioms Periods.Renorm.Coverage.Surface.Layout.approaches
+#print axioms Periods.Renorm.Coverage.Surface.Layout.lift_strip
+#print axioms Periods.Renorm.Coverage.Surface.Layout.strip_unique
+#print axioms Periods.Renorm.Coverage.Surface.Layout.same_height
+#print axioms Periods.Renorm.Coverage.Surface.Layout.stays_low
+#print axioms Periods.Renorm.Coverage.Surface.Approaches.period_lift
+#print axioms Periods.Renorm.Coverage.Surface.Approaches.width
+#print axioms Periods.Renorm.Coverage.Surface.Layout.strip_open
+#print axioms Periods.Renorm.Coverage.Surface.Layout.pool_open
+#print axioms Periods.Renorm.Coverage.Surface.Layout.extend_period
+#print axioms Periods.Renorm.Coverage.Surface.Approaches.sign
 #print axioms Periods.Renorm.Coverage.Surface.StripShift
 #print axioms Periods.Renorm.Coverage.Surface.heightIntegral
 #print axioms Periods.Renorm.Coverage.Surface.line_mem
