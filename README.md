@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Unrolling a collar](InfiniteCoverage.md#unrolling-a-collar). A collar about an omitted disk lifts to an embedded strip. Its stabilizer acts by exactly the integral shifts and its modulus tends to one at the lower edge.
+
 [Changing sheets on the disk](InfiniteCoverage.md#changing-sheets-on-the-disk). Two lifts on a connected open patch differ by a disk automorphism that extends analytically through the circle. The disk projection can have more complicated boundary behavior.
 
 [A holomorphic covering of the whole exterior](InfiniteCoverage.md#a-holomorphic-covering-of-the-whole-exterior). For every connected open planar domain omitting a ball, Lean constructs a surjective holomorphic disk covering with a prescribed center and sections on simply connected patches.

@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.EndStripBand
+import MandelbrotArea.EndStripBasic
+import MandelbrotArea.EndStripConstant
+import MandelbrotArea.EndStripEscape
+import MandelbrotArea.EndStripLog
+import MandelbrotArea.EndStripShift
+import MandelbrotArea.EndStripTurn
+import MandelbrotArea.EndStripUnroll
+import MandelbrotArea.EndStripWind
 import MandelbrotArea.DiskLiftAnalytic
 import MandelbrotArea.DiskLiftBasic
 import MandelbrotArea.DiskLiftBoundary
@@ -3215,6 +3224,39 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.band_open
+#check Periods.Renorm.Coverage.Surface.band_convex
+#check Periods.Renorm.Coverage.Surface.band_connected
+#check Periods.Renorm.Coverage.Surface.band_simple
+#check Periods.Renorm.Coverage.Surface.band_add
+#check Periods.Renorm.Coverage.Surface.band_near
+#check Periods.Renorm.Coverage.Surface.band
+#check Periods.Renorm.Coverage.Surface.wind
+#check Periods.Renorm.Coverage.Surface.Port
+#check Periods.Renorm.Coverage.Surface.Port.large
+#check Periods.Renorm.Coverage.Surface.Port.center
+#check Periods.Renorm.Coverage.Surface.constant_log
+#check Periods.Renorm.Coverage.Surface.Projection.escape
+#check Periods.Renorm.Coverage.Surface.Port.logarithm
+#check Periods.Renorm.Coverage.Surface.Projection.logarithm
+#check Periods.Renorm.Coverage.Surface.Raises.shift
+#check Periods.Renorm.Coverage.Surface.Port.compare
+#check Periods.Renorm.Coverage.Surface.Port.translate
+#check Periods.Renorm.Coverage.Surface.Port.stabilizer
+#check Periods.Renorm.Coverage.Surface.Port.free
+#check Periods.Renorm.Coverage.Surface.wind_eq
+#check Periods.Renorm.Coverage.Surface.wind_add
+#check Periods.Renorm.Coverage.Surface.Port.lift
+#check Periods.Renorm.Coverage.Surface.Port.unroll
+#check Periods.Renorm.Coverage.Surface.Port.injective
+#check Periods.Renorm.Coverage.Surface.Port.edge
+#check Periods.Renorm.Coverage.Surface.wind_reg
+#check Periods.Renorm.Coverage.Surface.wind_norm
+#check Periods.Renorm.Coverage.Surface.wind_unit
+#check Periods.Renorm.Coverage.Surface.wind_inside
+#check Periods.Renorm.Coverage.Surface.Port.wind_mem
+#check Periods.Renorm.Coverage.Surface.Port.wind_into
+#check Periods.Renorm.Coverage.Surface.Port.wind_reg
 #check Periods.Renorm.Coverage.Surface.Projection.through
 #check Periods.Renorm.Coverage.Surface.Projection.local_inj
 #check Periods.Renorm.Coverage.Surface.Raises
@@ -13464,6 +13506,39 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.band_open
+#print axioms Periods.Renorm.Coverage.Surface.band_convex
+#print axioms Periods.Renorm.Coverage.Surface.band_connected
+#print axioms Periods.Renorm.Coverage.Surface.band_simple
+#print axioms Periods.Renorm.Coverage.Surface.band_add
+#print axioms Periods.Renorm.Coverage.Surface.band_near
+#print axioms Periods.Renorm.Coverage.Surface.band
+#print axioms Periods.Renorm.Coverage.Surface.wind
+#print axioms Periods.Renorm.Coverage.Surface.Port
+#print axioms Periods.Renorm.Coverage.Surface.Port.large
+#print axioms Periods.Renorm.Coverage.Surface.Port.center
+#print axioms Periods.Renorm.Coverage.Surface.constant_log
+#print axioms Periods.Renorm.Coverage.Surface.Projection.escape
+#print axioms Periods.Renorm.Coverage.Surface.Port.logarithm
+#print axioms Periods.Renorm.Coverage.Surface.Projection.logarithm
+#print axioms Periods.Renorm.Coverage.Surface.Raises.shift
+#print axioms Periods.Renorm.Coverage.Surface.Port.compare
+#print axioms Periods.Renorm.Coverage.Surface.Port.translate
+#print axioms Periods.Renorm.Coverage.Surface.Port.stabilizer
+#print axioms Periods.Renorm.Coverage.Surface.Port.free
+#print axioms Periods.Renorm.Coverage.Surface.wind_eq
+#print axioms Periods.Renorm.Coverage.Surface.wind_add
+#print axioms Periods.Renorm.Coverage.Surface.Port.lift
+#print axioms Periods.Renorm.Coverage.Surface.Port.unroll
+#print axioms Periods.Renorm.Coverage.Surface.Port.injective
+#print axioms Periods.Renorm.Coverage.Surface.Port.edge
+#print axioms Periods.Renorm.Coverage.Surface.wind_reg
+#print axioms Periods.Renorm.Coverage.Surface.wind_norm
+#print axioms Periods.Renorm.Coverage.Surface.wind_unit
+#print axioms Periods.Renorm.Coverage.Surface.wind_inside
+#print axioms Periods.Renorm.Coverage.Surface.Port.wind_mem
+#print axioms Periods.Renorm.Coverage.Surface.Port.wind_into
+#print axioms Periods.Renorm.Coverage.Surface.Port.wind_reg
 #print axioms Periods.Renorm.Coverage.Surface.Projection.through
 #print axioms Periods.Renorm.Coverage.Surface.Projection.local_inj
 #print axioms Periods.Renorm.Coverage.Surface.Raises

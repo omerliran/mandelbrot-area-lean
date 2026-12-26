@@ -422,3 +422,14 @@ For the covering $P:\mathbb D\to U$, [Projection.lift](MandelbrotArea/DiskLiftRa
 This gives the [deck transformations](MandelbrotArea/DiskLiftDeck.lean) without a classification of the fundamental group. Lift $P$ through itself. Lifting again with the initial values reversed produces the inverse, by uniqueness in each order of composition. The resulting maps act freely and transitively on each fiber. At any fixed interior point a sufficiently small displacement forces the identity by local injectivity of $P$.
 
 Each such map on the disk is a [rotation times a disk involution](MandelbrotArea/DiskLiftForm.lean). Recenter at the preimage of zero and apply Schwarz to the map and its inverse. [ClosedDeck](MandelbrotArea/DiskLiftBoundary.lean) includes the analytic continuation to a neighborhood of the closed disk, with bijectivity on the closed disk and preservation of its circle. For two lifts on a connected open domain, one such map takes the first to the second on the whole domain. This makes the change of sheet available on boundary arcs without claiming that $P$ itself continues across the entire circle.
+## Unrolling a collar
+
+Let $C$ be a univalent chart of a disk on $|z|<R$ with $R>1$. Suppose $C(\overline{\mathbb D})$ misses $U$ and a full annulus immediately outside it lies in $U$, in the sense of [Port](MandelbrotArea/EndStripBasic.lean). For a small positive $\varepsilon$ lift
+$$
+ s\longmapsto C(w(s)),\qquad w(s)=\exp(-2\pi i s),\qquad 0<\Im s<\varepsilon
+$$
+to the disk through $P$. Lean proves [injectivity of the lift](MandelbrotArea/EndStripUnroll.lean), denoted by $u$. Indeed choose continuous logarithms $L$ of $P-C(0)$ on the disk and $B$ of the divided difference $(C(z)-C(0))/z$ on the chart, including zero. The function $L(u(s))+2\pi i s-B(w(s))$ has exponential one, so is constant on the strip. Equal values of $u$ give equal values of $w$ by injectivity of $C$, then equal arguments $s$ by this identity.
+
+The [stabilizer of this lifted collar](MandelbrotArea/EndStripShift.lean) acts by precisely the integral shifts of $s$. If two lifts meet, their arguments there differ by an integer. The shift relates the two lifts everywhere by uniqueness. Conversely each integral translate is another lift, so one closed deck map realizes the shift. A nonzero shift cannot fix an interior point.
+
+At every real $x$, $\lvert u(s)\rvert\to 1$ as $s\to x$ in the strip. The projection of each compact subdisk stays away from the omitted point $C(w(x))$. To get an actual arc on the unit circle one still needs analytic continuation of the lift through its lower boundary.
