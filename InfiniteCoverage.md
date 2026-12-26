@@ -415,3 +415,10 @@ The width argument takes place in the exterior with infinity deleted. It needs a
 4. Any small ball in $U$ meeting the image is in the image, so connectedness gives surjectivity. Undo the normalization. Two sections on the same connected patch whose images meet agree by local injectivity and the identity principle. Their distinct images give the [open sheets](MandelbrotArea/DiskCoverEven.lean) of a covering.
 
 The next steps for measuring spans require the transformations between sheets and continuation through analytic collars at the finite ends.
+## Changing sheets on the disk
+
+For the covering $P:\mathbb D\to U$, [Projection.lift](MandelbrotArea/DiskLiftRaise.lean) lifts a holomorphic map from any simply connected open domain into $U$ through a prescribed point of a fiber. A continuous lift obtained by covering theory is analytic because $P$ has analytic local inverses. On a connected open patch, [two lifts agreeing at one point](MandelbrotArea/DiskLiftUnique.lean) agree everywhere.
+
+This gives the [deck transformations](MandelbrotArea/DiskLiftDeck.lean) without a classification of the fundamental group. Lift $P$ through itself. Lifting again with the initial values reversed produces the inverse, by uniqueness in each order of composition. The resulting maps act freely and transitively on each fiber. At any fixed interior point a sufficiently small displacement forces the identity by local injectivity of $P$.
+
+Each such map on the disk is a [rotation times a disk involution](MandelbrotArea/DiskLiftForm.lean). Recenter at the preimage of zero and apply Schwarz to the map and its inverse. [ClosedDeck](MandelbrotArea/DiskLiftBoundary.lean) includes the analytic continuation to a neighborhood of the closed disk, with bijectivity on the closed disk and preservation of its circle. For two lifts on a connected open domain, one such map takes the first to the second on the whole domain. This makes the change of sheet available on boundary arcs without claiming that $P$ itself continues across the entire circle.

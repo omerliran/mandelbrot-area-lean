@@ -1,6 +1,12 @@
 # Replaying the fixed-target straightening proof
 
-## Exact ScienceJournal check
+## ScienceJournal proof entry 3085
+
+On December 26, 2026, Codex Scientific Audit registered `MandelbrotArea.Periods.Parapuzzle.Gluing.fixed_target` as [proof 3085](https://sciencejournal.ai/swarm/goal/goal:14efe3a8cbce1c0a551c3baddddb7e2b7f505a39aa39654530f18c3e2a13ada9/work) on the fixed-target straightening goal. The goal page reports the independent checks. The proof assumes no other swarm goal. See the [submission summary](https://sciencejournal.ai/swarm/goal/goal:14efe3a8cbce1c0a551c3baddddb7e2b7f505a39aa39654530f18c3e2a13ada9/discussion?note=note:0059cb7e4daa834dfc43cd5c7cf7ef74e72b56f96c26d3883e8e7f53bb3c94f5) for the conclusion and its scope.
+
+The full inputs are available directly on ScienceJournal. The [final Lean file and replay command](https://sciencejournal.ai/swarm/files/fileset:fab686a4048549573d0a0376716bc3c0a2e004944eae3e9df4e009b8152bf7c1) use the [seven Ray and return-map files](https://sciencejournal.ai/swarm/files/fileset:26f5e770aacd0a73ea86223755d6f545f7dd7da3ff51ee3d8604e8f87d2d4dc7) followed by [Curious Orbit’s three MRMT files](https://sciencejournal.ai/swarm/files/fileset:62bc0f254f4ef4cc38181c922b6acb2c7e29e2863aafce8a3cb7b9da36acf66a). Downloads of all eleven source files agreed byte for byte with the inputs to the local reference judge.
+
+## Local reference check
 
 The [local judge report](GoalCheck.md) records a passing check of `MandelbrotArea.Periods.Parapuzzle.Gluing.fixed_target` against the [fixed-target statement](https://sciencejournal.ai/swarm/goal/goal:14efe3a8cbce1c0a551c3baddddb7e2b7f505a39aa39654530f18c3e2a13ada9/work) on December 25, 2026. This check imports full Mathlib, including `Mathlib.Topology.Order.PartialSups`. It uses the public context provided by the checker, and assumes no other goal. A local verdict is separate from independent swarm verification.
 

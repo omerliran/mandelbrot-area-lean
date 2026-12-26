@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DiskLiftAnalytic
+import MandelbrotArea.DiskLiftBasic
+import MandelbrotArea.DiskLiftBoundary
+import MandelbrotArea.DiskLiftClosed
+import MandelbrotArea.DiskLiftContinuous
+import MandelbrotArea.DiskLiftDeck
+import MandelbrotArea.DiskLiftForm
+import MandelbrotArea.DiskLiftInverse
+import MandelbrotArea.DiskLiftRaise
+import MandelbrotArea.DiskLiftRigid
+import MandelbrotArea.DiskLiftUnique
 import MandelbrotArea.DiskCoverBasic
 import MandelbrotArea.DiskCoverBranches
 import MandelbrotArea.DiskCoverCompact
@@ -3204,6 +3215,36 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Projection.through
+#check Periods.Renorm.Coverage.Surface.Projection.local_inj
+#check Periods.Renorm.Coverage.Surface.Raises
+#check Periods.Renorm.Coverage.Surface.Deck
+#check Periods.Renorm.Coverage.Surface.disk_simple
+#check Periods.Renorm.Coverage.Surface.Deck.raises
+#check Periods.Renorm.Coverage.Surface.ClosedDeck
+#check Periods.Renorm.Coverage.Surface.Deck.extend
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.agree
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.comp
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.inverse
+#check Periods.Renorm.Coverage.Surface.Deck.act
+#check Periods.Renorm.Coverage.Surface.Projection.collide
+#check Periods.Renorm.Coverage.Surface.mob_edge
+#check Periods.Renorm.Coverage.Surface.mob_closed
+#check Periods.Renorm.Coverage.Surface.mob_deriv_closed
+#check Periods.Renorm.Coverage.Surface.Projection.cont_lift
+#check Periods.Renorm.Coverage.Surface.Raises.deck
+#check Periods.Renorm.Coverage.Surface.Projection.transitive
+#check Periods.Renorm.Coverage.Surface.Projection.discrete
+#check Periods.Renorm.Coverage.Surface.fractional
+#check Periods.Renorm.Coverage.Surface.automorph_comp
+#check Periods.Renorm.Coverage.Surface.Deck.inverse
+#check Periods.Renorm.Coverage.Surface.Deck.comp
+#check Periods.Renorm.Coverage.Surface.Projection.lift
+#check Periods.Renorm.Coverage.Surface.rotation
+#check Periods.Renorm.Coverage.Surface.Raises.unique
+#check Periods.Renorm.Coverage.Surface.Deck.same
+#check Periods.Renorm.Coverage.Surface.Raises.trivial
+#check Periods.Renorm.Coverage.Surface.Raises.compose
 #check Periods.Renorm.Coverage.Surface.Branch
 #check Periods.Renorm.Coverage.Surface.Sections
 #check Periods.Renorm.Coverage.Surface.Trial
@@ -13423,6 +13464,36 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Projection.through
+#print axioms Periods.Renorm.Coverage.Surface.Projection.local_inj
+#print axioms Periods.Renorm.Coverage.Surface.Raises
+#print axioms Periods.Renorm.Coverage.Surface.Deck
+#print axioms Periods.Renorm.Coverage.Surface.disk_simple
+#print axioms Periods.Renorm.Coverage.Surface.Deck.raises
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck
+#print axioms Periods.Renorm.Coverage.Surface.Deck.extend
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.agree
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.comp
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.inverse
+#print axioms Periods.Renorm.Coverage.Surface.Deck.act
+#print axioms Periods.Renorm.Coverage.Surface.Projection.collide
+#print axioms Periods.Renorm.Coverage.Surface.mob_edge
+#print axioms Periods.Renorm.Coverage.Surface.mob_closed
+#print axioms Periods.Renorm.Coverage.Surface.mob_deriv_closed
+#print axioms Periods.Renorm.Coverage.Surface.Projection.cont_lift
+#print axioms Periods.Renorm.Coverage.Surface.Raises.deck
+#print axioms Periods.Renorm.Coverage.Surface.Projection.transitive
+#print axioms Periods.Renorm.Coverage.Surface.Projection.discrete
+#print axioms Periods.Renorm.Coverage.Surface.fractional
+#print axioms Periods.Renorm.Coverage.Surface.automorph_comp
+#print axioms Periods.Renorm.Coverage.Surface.Deck.inverse
+#print axioms Periods.Renorm.Coverage.Surface.Deck.comp
+#print axioms Periods.Renorm.Coverage.Surface.Projection.lift
+#print axioms Periods.Renorm.Coverage.Surface.rotation
+#print axioms Periods.Renorm.Coverage.Surface.Raises.unique
+#print axioms Periods.Renorm.Coverage.Surface.Deck.same
+#print axioms Periods.Renorm.Coverage.Surface.Raises.trivial
+#print axioms Periods.Renorm.Coverage.Surface.Raises.compose
 #print axioms Periods.Renorm.Coverage.Surface.Branch
 #print axioms Periods.Renorm.Coverage.Surface.Sections
 #print axioms Periods.Renorm.Coverage.Surface.Trial
