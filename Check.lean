@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SatelliteOrderArm
+import MandelbrotArea.SatelliteOrderBasic
+import MandelbrotArea.SatelliteOrderDivides
+import MandelbrotArea.SatelliteOrderGap
+import MandelbrotArea.SatelliteOrderMain
+import MandelbrotArea.SatelliteOrderPower
+import MandelbrotArea.SatelliteOrderSeparation
 import MandelbrotArea.PrimitiveCoverageBasic
 import MandelbrotArea.PrimitiveCoverageMain
 import MandelbrotArea.PhysicalReturnBasic
@@ -4441,6 +4448,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.contact_mark
+#check Periods.Renorm.Coverage.fixed_ray_no_cycle
+#check Periods.Renorm.Coverage.level_ray_dvd
+#check Periods.Renorm.Coverage.high_contact_gap
+#check Periods.Renorm.Coverage.SatelliteNest.infinite
+#check Periods.Renorm.Coverage.satellite_jump_coverage
+#check Periods.Renorm.Coverage.remaining_satellites
+#check Periods.Renorm.Coverage.angle_return
+#check Periods.Renorm.Coverage.radial_bound
+#check Periods.Renorm.Coverage.level_radial
+#check Periods.Renorm.Coverage.contact_separation
 #check Periods.Renorm.Coverage.Surface.finite_room
 #check Periods.Renorm.Coverage.Surface.primitive_coverage
 #check Periods.Renorm.Coverage.Surface.primitive_null
@@ -17487,6 +17505,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.contact_mark
+#print axioms Periods.Renorm.Coverage.fixed_ray_no_cycle
+#print axioms Periods.Renorm.Coverage.level_ray_dvd
+#print axioms Periods.Renorm.Coverage.high_contact_gap
+#print axioms Periods.Renorm.Coverage.SatelliteNest.infinite
+#print axioms Periods.Renorm.Coverage.satellite_jump_coverage
+#print axioms Periods.Renorm.Coverage.remaining_satellites
+#print axioms Periods.Renorm.Coverage.angle_return
+#print axioms Periods.Renorm.Coverage.radial_bound
+#print axioms Periods.Renorm.Coverage.level_radial
+#print axioms Periods.Renorm.Coverage.contact_separation
 #print axioms Periods.Renorm.Coverage.Surface.finite_room
 #print axioms Periods.Renorm.Coverage.Surface.primitive_coverage
 #print axioms Periods.Renorm.Coverage.Surface.primitive_null

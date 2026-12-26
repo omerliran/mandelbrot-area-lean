@@ -1810,3 +1810,13 @@ A very large centered disk inside the initial pool would contain [a round annulu
 * [The nullity theorem for the coverage test](MandelbrotArea/CoverageFrontier.lean) now gives zero planar measure for the entire infinitely primitive locus.
 
 By [the primitive or satellite alternative](MandelbrotArea/SimpleDichotomy.lean), a failure of coverage at an infinitely renormalizable parameter must have a tail of direct satellite contacts. Such a tail may have unbounded period ratios. General coverage for that case and a finite expression for the attracting sum remain open.
+
+## Satellite contacts and quadratic growth
+
+**Proved in Lean.** [Remaining satellites](MandelbrotArea/SatelliteOrderMain.lean) gives a universal $C>0$ such that every parameter with infinite returns that fails the center inequality has a satellite tail with $Q_{i+1}\le C Q_i^2$ for all sufficiently large $i$. Equivalently for the application, arbitrarily late jumps above that threshold in any satellite nest give the center inequality at the parameter. This covers unbounded $Q_{i+1}/Q_i^2$. An unbounded sequence of ratios $Q_{i+1}/Q_i$ alone need not meet this test.
+
+1. [The fixed ray argument](MandelbrotArea/SatelliteOrderBasic.lean) uses a logarithm based on a single landing ray and local linearization. A fixed ray rules out a nontrivial cyclic family of compact arms with only the landing point in common. Apply it to the [central filled set of a level](MandelbrotArea/SatelliteOrderDivides.lean) of period $q$. If an iterate fixes a point in the set and a ray landing there, its time must be divisible by $q$. Otherwise the time to come back to the central tile yields the forbidden cycle.
+2. At a [contact between positions](MandelbrotArea/SatelliteOrderArm.lean) $i<j<q$ there is a marked point of exact period $d$ in the central filled set, with $d$ dividing both $q$ and $j-i$. A landing angle of orbit length $h$ under the degree $2^d$ map satisfies $q\mid dh$. The [radial packing bound](MandelbrotArea/SatelliteOrderPower.lean) therefore gives $q\log|\lambda_d|\le 256\,\mathrm{rate}\,d^2$ for the multiplier there.
+3. [Weak repulsion gives nearby centers](MandelbrotArea/SatelliteOrderGap.lean). If coverage fails, every such multiplier at sufficiently high levels has modulus at least a universal $R>1$. The [resulting separation estimate](MandelbrotArea/SatelliteOrderSeparation.lean) gives $q\le C\gcd(q,j-i)^2$ with $C=256\,\mathrm{rate}/\log R$. Apply it at $i=0$, $j=Q_k$ and $q=Q_{k+1}$.
+
+The remaining case includes tails with bounded period ratios. This argument supplies no coverage conclusion for that whole class.

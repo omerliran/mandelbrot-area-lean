@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and coverage for all infinitely primitive parameters. General nullity of the nonattracting locus and a finite closed form for the area remain unresolved.
 
+**[Satellite contacts and quadratic growth](InfiniteCoverage.md#satellite-contacts-and-quadratic-growth).** Lean now confines any failure among infinite returns to a satellite tail with an eventual universal bound on the next period divided by the square of the current period. [Main theorem](MandelbrotArea/SatelliteOrderMain.lean).
+
 **[Primitive coverage and nullity](InfiniteCoverage.md#primitive-coverage-and-nullity) are proved in Lean.** Any failure of the center inequality among infinite returns must have a satellite tail. [The theorem](MandelbrotArea/PrimitiveCoverageMain.lean) needs no bounds on the primitive period ratios.
 
 [Building the separated return](InfiniteCoverage.md#building-the-separated-return). One fixed cut gives a physical quadratic-like return with a source ball, an outer radius and a gap proportional to the piece diameter.
