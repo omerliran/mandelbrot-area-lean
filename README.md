@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Counting all long passages](InfiniteCoverage.md#counting-all-long-passages). There are at most $16p/5$ long passages up to deck action and reversal in a layout with $p$ holes. This includes loops and needs no bound on the periods.
+
 [A charge for every opposite interval](InfiniteCoverage.md#a-charge-for-every-opposite-interval). Each long span carries an embedded region in the core with Euclidean area in strip coordinates greater than $99/(100\pi^2)$.
 
 [Identifying passages under the covering](InfiniteCoverage.md#identifying-passages-under-the-covering). A unique maximum and a boundary point identify both lifted ends. This allows disjoint counting on the physical surface even for returns to the same hole.

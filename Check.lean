@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ColumnBudgetBasic
+import MandelbrotArea.ColumnBudgetBound
+import MandelbrotArea.ColumnBudgetCost
+import MandelbrotArea.ColumnBudgetCount
+import MandelbrotArea.ColumnBudgetFinite
+import MandelbrotArea.ColumnBudgetLanes
+import MandelbrotArea.ColumnBudgetMeasure
+import MandelbrotArea.ColumnBudgetPatch
+import MandelbrotArea.ColumnBudgetPull
+import MandelbrotArea.ColumnBudgetSum
 import MandelbrotArea.CoreColumnAngle
 import MandelbrotArea.CoreColumnArea
 import MandelbrotArea.CoreColumnBasic
@@ -3403,6 +3413,37 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Passage.patch
+#check Periods.Renorm.Coverage.Surface.Layout.mass
+#check Periods.Renorm.Coverage.Surface.Side.reg
+#check Periods.Renorm.Coverage.Surface.Side.metric
+#check Periods.Renorm.Coverage.Surface.bandDensity_ge
+#check Periods.Renorm.Coverage.Surface.band_mass
+#check Periods.Renorm.Coverage.Surface.Side.charge
+#check Periods.Renorm.Coverage.Surface.Passage.patch_meas
+#check Periods.Renorm.Coverage.Surface.Passage.patch_cost
+#check Periods.Renorm.Coverage.Surface.Passage.ordered_budget
+#check Periods.Renorm.Coverage.Surface.Passage.count
+#check Periods.Renorm.Coverage.Surface.Lane.finite
+#check Periods.Renorm.Coverage.Surface.Lane.card
+#check Periods.Renorm.Coverage.Surface.Passage.paired.symm
+#check Periods.Renorm.Coverage.Surface.Passage.paired.trans
+#check Periods.Renorm.Coverage.Surface.Passage.longEquiv
+#check Periods.Renorm.Coverage.Surface.Lane
+#check Periods.Renorm.Coverage.Surface.Lane.rep
+#check Periods.Renorm.Coverage.Surface.Lane.long
+#check Periods.Renorm.Coverage.Surface.Lane.separate
+#check Periods.Renorm.Coverage.Surface.Lane.oriented
+#check Periods.Renorm.Coverage.Surface.Lane.exhaustive
+#check Periods.Renorm.Coverage.Surface.Lane.distinct
+#check Periods.Renorm.Coverage.Surface.Side.image_meas
+#check Periods.Renorm.Coverage.Surface.Side.mass_eq
+#check Periods.Renorm.Coverage.Surface.Passage.column_in
+#check Periods.Renorm.Coverage.Surface.Passage.column_inj
+#check Periods.Renorm.Coverage.Surface.Passage.patch_in
+#check Periods.Renorm.Coverage.Surface.Passage.patch_disjoint
+#check Periods.Renorm.Coverage.Surface.Side.integrable
+#check Periods.Renorm.Coverage.Surface.Layout.sum_mass
 #check Periods.Renorm.Coverage.Surface.unfold_norm
 #check Periods.Renorm.Coverage.Surface.unfold_re
 #check Periods.Renorm.Coverage.Surface.tilt_sign
@@ -14222,6 +14263,37 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Passage.patch
+#print axioms Periods.Renorm.Coverage.Surface.Layout.mass
+#print axioms Periods.Renorm.Coverage.Surface.Side.reg
+#print axioms Periods.Renorm.Coverage.Surface.Side.metric
+#print axioms Periods.Renorm.Coverage.Surface.bandDensity_ge
+#print axioms Periods.Renorm.Coverage.Surface.band_mass
+#print axioms Periods.Renorm.Coverage.Surface.Side.charge
+#print axioms Periods.Renorm.Coverage.Surface.Passage.patch_meas
+#print axioms Periods.Renorm.Coverage.Surface.Passage.patch_cost
+#print axioms Periods.Renorm.Coverage.Surface.Passage.ordered_budget
+#print axioms Periods.Renorm.Coverage.Surface.Passage.count
+#print axioms Periods.Renorm.Coverage.Surface.Lane.finite
+#print axioms Periods.Renorm.Coverage.Surface.Lane.card
+#print axioms Periods.Renorm.Coverage.Surface.Passage.paired.symm
+#print axioms Periods.Renorm.Coverage.Surface.Passage.paired.trans
+#print axioms Periods.Renorm.Coverage.Surface.Passage.longEquiv
+#print axioms Periods.Renorm.Coverage.Surface.Lane
+#print axioms Periods.Renorm.Coverage.Surface.Lane.rep
+#print axioms Periods.Renorm.Coverage.Surface.Lane.long
+#print axioms Periods.Renorm.Coverage.Surface.Lane.separate
+#print axioms Periods.Renorm.Coverage.Surface.Lane.oriented
+#print axioms Periods.Renorm.Coverage.Surface.Lane.exhaustive
+#print axioms Periods.Renorm.Coverage.Surface.Lane.distinct
+#print axioms Periods.Renorm.Coverage.Surface.Side.image_meas
+#print axioms Periods.Renorm.Coverage.Surface.Side.mass_eq
+#print axioms Periods.Renorm.Coverage.Surface.Passage.column_in
+#print axioms Periods.Renorm.Coverage.Surface.Passage.column_inj
+#print axioms Periods.Renorm.Coverage.Surface.Passage.patch_in
+#print axioms Periods.Renorm.Coverage.Surface.Passage.patch_disjoint
+#print axioms Periods.Renorm.Coverage.Surface.Side.integrable
+#print axioms Periods.Renorm.Coverage.Surface.Layout.sum_mass
 #print axioms Periods.Renorm.Coverage.Surface.unfold_norm
 #print axioms Periods.Renorm.Coverage.Surface.unfold_re
 #print axioms Periods.Renorm.Coverage.Surface.tilt_sign

@@ -661,3 +661,17 @@ $$
 $$
 
 When $b-a>2$ we have $q>200p$. The [scaled area](MandelbrotArea/CoreColumnQuantity.lean) then exceeds $99/100$ for each direction. This charge concerns the region near midheight. The full-height rectangles need a separate embedding argument.
+
+## Counting all long passages
+
+For a layout with $p$ physical holes, let $E$ be the number of passages of span greater than two, modulo deck transformations and reversal. The result is
+
+$$
+E\ \le\ \frac{16}{5}\,p.
+$$
+
+The proof needs no preliminary finiteness or bound on the strip periods. For any finite list of inequivalent passages, [use both directions](MandelbrotArea/CorePassageDirection.lean). Their projected columns are [disjoint measurable subsets of the core](MandelbrotArea/ColumnBudgetPatch.lean). Under the strip map the area density pulls back to $\pi^2/\sin^2(\pi y)$. [Integrability after the change of variables](MandelbrotArea/ColumnBudgetPull.lean) justifies comparison with the constant $\pi^2$. Thus each direction [uses more than $99/100$](MandelbrotArea/ColumnBudgetCost.lean) of hyperbolic area.
+
+For a list of size $m$ the [combined charge](MandelbrotArea/ColumnBudgetCount.lean) gives $2m(99/100)\le 2\pi p$. The [quotient of all long passages](MandelbrotArea/ColumnBudgetLanes.lean) cannot be infinite since that would give finite lists of arbitrary size. Taking the whole quotient gives [the claimed bound](MandelbrotArea/ColumnBudgetFinite.lean).
+
+This uses the covering and analytic collar data in the layout. It does not assume that the parameter family already realizes such a layout or that the long passages account for most of its horizontal length. Those questions are separate from the counting estimate.
