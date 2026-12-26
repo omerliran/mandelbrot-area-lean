@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.HullRailsBase
+import MandelbrotArea.HullRailsBasic
+import MandelbrotArea.HullRailsMain
+import MandelbrotArea.HullRailsPrior
+import MandelbrotArea.HullRailsRoof
+import MandelbrotArea.HullRailsSeparate
+import MandelbrotArea.HullRailsTrace
 import MandelbrotArea.HullEntryBall
 import MandelbrotArea.HullEntryBasic
 import MandelbrotArea.HullEntryFloor
@@ -4174,6 +4181,21 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Recovered.rise_off_foot
+#check Periods.Renorm.Coverage.Surface.Flanks.in_disk
+#check Periods.Renorm.Coverage.Surface.Flanks
+#check Periods.Renorm.Coverage.Surface.Passage.rails
+#check Periods.Renorm.Coverage.Surface.Passage.shortRails
+#check Periods.Renorm.Coverage.Surface.Flanks.base
+#check Periods.Renorm.Coverage.Surface.Flanks.cover
+#check Periods.Renorm.Coverage.Surface.Encloses
+#check Periods.Renorm.Coverage.Surface.Flanks.encloses
+#check Periods.Renorm.Coverage.Surface.Flanks.before
+#check Periods.Renorm.Coverage.Surface.Flanks.join
+#check Periods.Renorm.Coverage.Surface.Flanks.ends
+#check Periods.Renorm.Coverage.Surface.Recovered.rise_inj
+#check Periods.Renorm.Coverage.Surface.Flanks.misses_middle
+#check Periods.Renorm.Coverage.Surface.Flanks.trace
 #check Periods.Renorm.Coverage.Surface.Recovered.foot_ball
 #check Periods.Renorm.Coverage.Surface.Passage.rise
 #check Periods.Renorm.Coverage.Surface.Passage.foot
@@ -16760,6 +16782,21 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.rise_off_foot
+#print axioms Periods.Renorm.Coverage.Surface.Flanks.in_disk
+#print axioms Periods.Renorm.Coverage.Surface.Flanks
+#print axioms Periods.Renorm.Coverage.Surface.Passage.rails
+#print axioms Periods.Renorm.Coverage.Surface.Passage.shortRails
+#print axioms Periods.Renorm.Coverage.Surface.Flanks.base
+#print axioms Periods.Renorm.Coverage.Surface.Flanks.cover
+#print axioms Periods.Renorm.Coverage.Surface.Encloses
+#print axioms Periods.Renorm.Coverage.Surface.Flanks.encloses
+#print axioms Periods.Renorm.Coverage.Surface.Flanks.before
+#print axioms Periods.Renorm.Coverage.Surface.Flanks.join
+#print axioms Periods.Renorm.Coverage.Surface.Flanks.ends
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.rise_inj
+#print axioms Periods.Renorm.Coverage.Surface.Flanks.misses_middle
+#print axioms Periods.Renorm.Coverage.Surface.Flanks.trace
 #print axioms Periods.Renorm.Coverage.Surface.Recovered.foot_ball
 #print axioms Periods.Renorm.Coverage.Surface.Passage.rise
 #print axioms Periods.Renorm.Coverage.Surface.Passage.foot
