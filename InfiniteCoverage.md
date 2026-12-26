@@ -1527,3 +1527,11 @@ $$
 [signed records in that lane](MandelbrotArea/SignedStopLane.lean). Every such record determines one actual terminal component over the corresponding target island. Different transverse coordinates may stop at different times.
 
 [The starting mark is fixed by the bottom](MandelbrotArea/SignedStopStart.lean). [Each early path supplies a record](MandelbrotArea/SignedStopChoose.lean) and [the sign count is uniform across its possible words](MandelbrotArea/SignedStopCount.lean). [The target label is read from the pushed orbit](MandelbrotArea/SignedStopTarget.lean), while it is the raw polynomial that maps the entire disk into that target. [The first-arrival information](MandelbrotArea/SignedStopVisits.lean) and [terminal component comparison](MandelbrotArea/SignedStopIsland.lean) hold for any two witnesses of the same record.
+
+## The full early mass in one auxiliary cover
+
+[Under the same marked block, fitted stages and centered base hypotheses as the early mass bound, one can now choose a single auxiliary cover for all lanes and stopping counts](MandelbrotArea/SignedBoxMain.lean). The radius, projection, disks, labels and terminal connectors in the preceding arguments are supplied by this construction.
+
+[One radius contains all projected boxes, all critical values and the pools up to height $2/5$](MandelbrotArea/SignedBoxRadius.lean). [Each target island contains between one and eight distinct punctures in its interior](MandelbrotArea/SignedBoxPost.lean). [The pushed orbit fixes the primary labels at depth $8p$](MandelbrotArea/SignedBoxOrigin.lean). [The finite deletion leaves transverse mass unchanged](MandelbrotArea/SignedBoxMass.lean), even for arbitrary membership tests.
+
+For every $h>0$, [choose one lift for each lane](MandelbrotArea/SignedBoxLayout.lean). The surviving early paths have mass at least $p(301W/10000-E(h))$ for each base width $W$. In each lane they use at most $\mathrm{codeLimit}(256,h)2^{2048(h+1)}$ signed records. [Each realized record gives an actual first arrival after a bounded physical word](MandelbrotArea/SignedBoxVisit.lean) and determines the terminal lifted component. Controlling all the earlier lifted components and their simultaneous transverse cost is still required.

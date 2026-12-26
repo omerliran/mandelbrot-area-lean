@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SignedBoxBasic
+import MandelbrotArea.SignedBoxLayout
+import MandelbrotArea.SignedBoxMain
+import MandelbrotArea.SignedBoxMass
+import MandelbrotArea.SignedBoxOrigin
+import MandelbrotArea.SignedBoxPost
+import MandelbrotArea.SignedBoxRadius
+import MandelbrotArea.SignedBoxVisit
 import MandelbrotArea.SignedStopBasic
 import MandelbrotArea.SignedStopChoose
 import MandelbrotArea.SignedStopCount
@@ -4138,6 +4146,18 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.AuxCover
+#check Periods.Renorm.Coverage.Surface.AuxCover.islands
+#check Periods.Renorm.Coverage.Surface.Layout.trimmedMass
+#check Periods.Renorm.Coverage.Surface.signedLimit
+#check Periods.Renorm.Coverage.Surface.SignedLayout
+#check Periods.Renorm.Coverage.Surface.FitsStages.signed_layout
+#check Periods.Renorm.Coverage.Surface.Layout.trimmed_mass
+#check Periods.Renorm.Coverage.Surface.MarkedBlock.primary_label
+#check Periods.Renorm.Coverage.Surface.AtStage.raw_post
+#check Periods.Renorm.Coverage.Surface.AtStage.raw_misses
+#check Periods.Renorm.Coverage.Surface.auxCover_exists
+#check Periods.Renorm.Coverage.Surface.SignedLane.realize
 #check Periods.Renorm.Coverage.Surface.stopTests
 #check Periods.Renorm.Coverage.Surface.signedRecords
 #check Periods.Renorm.Coverage.Surface.usesRecord
@@ -16657,6 +16677,18 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.AuxCover
+#print axioms Periods.Renorm.Coverage.Surface.AuxCover.islands
+#print axioms Periods.Renorm.Coverage.Surface.Layout.trimmedMass
+#print axioms Periods.Renorm.Coverage.Surface.signedLimit
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout
+#print axioms Periods.Renorm.Coverage.Surface.FitsStages.signed_layout
+#print axioms Periods.Renorm.Coverage.Surface.Layout.trimmed_mass
+#print axioms Periods.Renorm.Coverage.Surface.MarkedBlock.primary_label
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.raw_post
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.raw_misses
+#print axioms Periods.Renorm.Coverage.Surface.auxCover_exists
+#print axioms Periods.Renorm.Coverage.Surface.SignedLane.realize
 #print axioms Periods.Renorm.Coverage.Surface.stopTests
 #print axioms Periods.Renorm.Coverage.Surface.signedRecords
 #print axioms Periods.Renorm.Coverage.Surface.usesRecord

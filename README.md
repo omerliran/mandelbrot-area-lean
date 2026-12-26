@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[The full early mass in one auxiliary cover](InfiniteCoverage.md#the-full-early-mass-in-one-auxiliary-cover). A common projection works for all lanes and all stopping counts, with the entire lower bound on transverse mass preserved.
+
 [A uniform number of terminal components per lane](InfiniteCoverage.md#a-uniform-number-of-terminal-components-per-lane). A physical word budget per starting mark gives a period independent bound after recording only the required signs.
 
 [A common lifted terminal component](InfiniteCoverage.md#a-common-lifted-terminal-component). The stopped code and signs determine the terminal path component over the target disk.
