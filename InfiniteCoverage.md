@@ -1014,3 +1014,9 @@ $$
 After one application of $D$, the tips lie in $E_{j-1}(D(a))$. Each image has at most two inverse values. When $a\ne0$, two lifts with the same image tip have identical projected paths by uniqueness from that tip. Then [the quadratic sign](MandelbrotArea/TipCountInject.lean) is fixed by the initial point. Thus only a visit to zero can cost a factor two.
 
 For a marked cycle of period $p$, successive visits to zero are [at least $p$ steps apart](MandelbrotArea/TipCountGap.lean). Hence for $j\le np$ the bound is $2^n$, including when the specified starting point is an extra inverse mark.
+
+## A uniform count of accessible sheets
+
+At a prescribed inverse mark $a$ and lifted target side $X$, consider the sheets for which a cap from $a$ reaches some low point over $X$. [Extend this cap](MandelbrotArea/SheetCountPath.lean) along a low path to a common test point $w$. In the target chart take one radial path to the projection of $w$. By [fixed-tip comparison and lifting](MandelbrotArea/SheetCountLift.lean), each sheet's value at $w$ is a tip of an exact lift of that path starting at $a$. Those values distinguish the restrictions of the sheets to the entire disk.
+
+[The resulting bound](MandelbrotArea/SheetCountMain.lean) is $2^n$ over at most $n$ periods. It holds simultaneously for all cutoffs below $1/2$. Indeed the sets increase with cutoff and their cardinalities have a finite upper bound. A cutoff realizing the largest cardinality contains every other set. The count also permits [all changes of lift fixing the initial side](MandelbrotArea/SheetCountMove.lean). The initial inverse mark and target side must stay fixed, and the count does not require every possible sheet to occur.

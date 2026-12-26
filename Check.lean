@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SheetCountBasic
+import MandelbrotArea.SheetCountEvaluate
+import MandelbrotArea.SheetCountLift
+import MandelbrotArea.SheetCountMain
+import MandelbrotArea.SheetCountMove
+import MandelbrotArea.SheetCountPath
+import MandelbrotArea.SheetCountTest
 import MandelbrotArea.TipCountBasic
 import MandelbrotArea.TipCountGap
 import MandelbrotArea.TipCountInject
@@ -3694,6 +3701,21 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.FromMark
+#check Periods.Renorm.Coverage.Surface.sheetSet
+#check Periods.Renorm.Coverage.Surface.FullClass.fromMark
+#check Periods.Renorm.Coverage.Surface.FromMark.mem
+#check Periods.Renorm.Coverage.Surface.sheetSet_eval
+#check Periods.Renorm.Coverage.Surface.sheetSet_bound
+#check Periods.Renorm.Coverage.Surface.tipValues_of_cap
+#check Periods.Renorm.Coverage.Surface.sheetSet_count
+#check Periods.Renorm.Coverage.Surface.sheetSet_largest
+#check Periods.Renorm.Coverage.Surface.sheetSet_periods
+#check Periods.Renorm.Coverage.Surface.FromMark.mono
+#check Periods.Renorm.Coverage.Surface.sheetSet_mono
+#check Periods.Renorm.Coverage.Surface.FromMark.predeck
+#check Periods.Renorm.Coverage.Surface.FromMark.reach
+#check Periods.Renorm.Coverage.Surface.sheet_test
 #check Periods.Renorm.Coverage.Surface.tipValues
 #check Periods.Renorm.Coverage.Surface.criticalTimes
 #check Periods.Renorm.Coverage.Surface.mem_criticalTimes
@@ -15193,6 +15215,21 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.FromMark
+#print axioms Periods.Renorm.Coverage.Surface.sheetSet
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.fromMark
+#print axioms Periods.Renorm.Coverage.Surface.FromMark.mem
+#print axioms Periods.Renorm.Coverage.Surface.sheetSet_eval
+#print axioms Periods.Renorm.Coverage.Surface.sheetSet_bound
+#print axioms Periods.Renorm.Coverage.Surface.tipValues_of_cap
+#print axioms Periods.Renorm.Coverage.Surface.sheetSet_count
+#print axioms Periods.Renorm.Coverage.Surface.sheetSet_largest
+#print axioms Periods.Renorm.Coverage.Surface.sheetSet_periods
+#print axioms Periods.Renorm.Coverage.Surface.FromMark.mono
+#print axioms Periods.Renorm.Coverage.Surface.sheetSet_mono
+#print axioms Periods.Renorm.Coverage.Surface.FromMark.predeck
+#print axioms Periods.Renorm.Coverage.Surface.FromMark.reach
+#print axioms Periods.Renorm.Coverage.Surface.sheet_test
 #print axioms Periods.Renorm.Coverage.Surface.tipValues
 #print axioms Periods.Renorm.Coverage.Surface.criticalTimes
 #print axioms Periods.Renorm.Coverage.Surface.mem_criticalTimes
