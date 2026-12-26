@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Choosing four paths from an area bound](InfiniteCoverage.md#choosing-four-paths-from-an-area-bound). An outer area bound of 48 leaves a disjoint choice of two open paths from each family.
+
 [Leaving room to choose paths on both sides](InfiniteCoverage.md#leaving-room-to-choose-paths-on-both-sides). Each necessary target gets two buffers, with a simultaneous loss controlled by the finite set of target components.
 
 [Disjoint tests at first arrival](InfiniteCoverage.md#disjoint-tests-at-first-arrival). A strip weight bound along the selected crossings gives an energy test on each disjoint real-time gap.

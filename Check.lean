@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RailSelectionAvoid
+import MandelbrotArea.RailSelectionBasic
+import MandelbrotArea.RailSelectionEnds
+import MandelbrotArea.RailSelectionImage
+import MandelbrotArea.RailSelectionLane
+import MandelbrotArea.RailSelectionMain
+import MandelbrotArea.RailSelectionRow
 import MandelbrotArea.BaseBufferBasic
 import MandelbrotArea.BaseBufferCont
 import MandelbrotArea.BaseBufferCover
@@ -4287,6 +4294,20 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.avoid_pair
+#check Periods.Renorm.Coverage.Surface.crossPairs_miss
+#check Periods.Renorm.Coverage.Surface.rowBand
+#check Periods.Renorm.Coverage.Surface.openRail
+#check Periods.Renorm.Coverage.Surface.crossPairs
+#check Periods.Renorm.Coverage.Surface.rowBand_volume
+#check Periods.Renorm.Coverage.Surface.rowBand_open
+#check Periods.Renorm.Coverage.Surface.short_disjoint
+#check Periods.Renorm.Coverage.Surface.crossPairs_image
+#check Periods.Renorm.Coverage.Surface.openRail_rise
+#check Periods.Renorm.Coverage.Surface.Passage.rowBand_sub
+#check Periods.Renorm.Coverage.Surface.Recovered.rowBand_inj
+#check Periods.Renorm.Coverage.Surface.select_rails
+#check Periods.Renorm.Coverage.Surface.light_row
 #check Periods.Renorm.Coverage.Surface.bufferedBase
 #check Periods.Renorm.Coverage.Surface.Passage.earlyBase
 #check Periods.Renorm.Coverage.Surface.Passage.earlyBase_sub
@@ -17080,6 +17101,20 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.avoid_pair
+#print axioms Periods.Renorm.Coverage.Surface.crossPairs_miss
+#print axioms Periods.Renorm.Coverage.Surface.rowBand
+#print axioms Periods.Renorm.Coverage.Surface.openRail
+#print axioms Periods.Renorm.Coverage.Surface.crossPairs
+#print axioms Periods.Renorm.Coverage.Surface.rowBand_volume
+#print axioms Periods.Renorm.Coverage.Surface.rowBand_open
+#print axioms Periods.Renorm.Coverage.Surface.short_disjoint
+#print axioms Periods.Renorm.Coverage.Surface.crossPairs_image
+#print axioms Periods.Renorm.Coverage.Surface.openRail_rise
+#print axioms Periods.Renorm.Coverage.Surface.Passage.rowBand_sub
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.rowBand_inj
+#print axioms Periods.Renorm.Coverage.Surface.select_rails
+#print axioms Periods.Renorm.Coverage.Surface.light_row
 #print axioms Periods.Renorm.Coverage.Surface.bufferedBase
 #print axioms Periods.Renorm.Coverage.Surface.Passage.earlyBase
 #print axioms Periods.Renorm.Coverage.Surface.Passage.earlyBase_sub
