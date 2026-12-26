@@ -12,6 +12,10 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PrimitiveCoverageBasic
+import MandelbrotArea.PrimitiveCoverageMain
+import MandelbrotArea.PhysicalReturnBasic
+import MandelbrotArea.PhysicalReturnMain
 import MandelbrotArea.DoubleReturnBasic
 import MandelbrotArea.DoubleReturnFibers
 import MandelbrotArea.DoubleReturnIntermediate
@@ -4437,6 +4441,12 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.finite_room
+#check Periods.Renorm.Coverage.Surface.primitive_coverage
+#check Periods.Renorm.Coverage.Surface.primitive_null
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.apart
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.room
+#check Periods.Renorm.Coverage.Surface.RoomScale.has_room
 #check Periods.Renorm.Coverage.Surface.ReturnStrip.double
 #check Periods.Renorm.Coverage.Surface.ReturnStrip.period
 #check Periods.Renorm.Coverage.Surface.ReturnStrip.fibers
@@ -17477,6 +17487,12 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.finite_room
+#print axioms Periods.Renorm.Coverage.Surface.primitive_coverage
+#print axioms Periods.Renorm.Coverage.Surface.primitive_null
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.apart
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.room
+#print axioms Periods.Renorm.Coverage.Surface.RoomScale.has_room
 #print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.double
 #print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.period
 #print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.fibers

@@ -1,6 +1,6 @@
 # From return maps to pointwise coverage
 
-**Research argument, updated December 26, 2026.** Steps 1, 4 and 5 are proved in Lean. The parameter estimates in Steps 2 and 3 remain open in this project. The proposed route there uses recent preprints. It does not assume local connectivity of the Mandelbrot set or nullity of its boundary.
+**December 26, 2026.** [Primitive coverage and planar nullity](#primitive-coverage-and-nullity) are proved in Lean via the physical return argument below. [The dichotomy](MandelbrotArea/SimpleDichotomy.lean) confines any counterexample to a tail of direct satellite contacts. For those tails, Steps 2 and 3 in the alternative parameter argument below remain open in this project. Steps 1, 4 and 5 are proved in Lean.
 
 ## Target and notation
 
@@ -1794,3 +1794,19 @@ A very large centered disk inside the initial pool would contain [a round annulu
 [The period doubles exactly](MandelbrotArea/DoubleReturnFibers.lean). Two lifted values agree precisely at an even number of the original periods. [The full quadratic preimage of the regular inverse disk](MandelbrotArea/DoubleReturnSource.lean) is the filled low strip, including its entire central island. Both signs occur by the one-turn switch.
 
 [Push the end forward](MandelbrotArea/DoubleReturnIterate.lean) and [locate it in the region at the appropriate remaining depth](MandelbrotArea/DoubleReturnIntermediate.lean). [The image of the filled end](MandelbrotArea/DoubleReturnWindow.lean) uses exactly the island indexed by the elapsed time. [The separation estimate now applies to the actual intermediate domains](MandelbrotArea/DoubleReturnMain.lean), including their islands. It uses the comparison with the layout at that depth.
+
+## Building the separated return
+
+[At each intermediate time](MandelbrotArea/PhysicalReturnBasic.lean), choose the comparison layout at the remaining depth. Thin ends there give disjointness from the target. Pushing a putative overlap forward until the later image returns gives pairwise disjointness. Compact inclusion of the filled end gives an actual quadratic-like map via the chosen inverse.
+
+[Choose the physical cut only from the ceiling](MandelbrotArea/PhysicalReturnMain.lean). For an initial width $w\le W$ use height $tw$ with $0<t\le1/10$ and $tW\le1/10$. Write $d_j=1/(2\cdot4^j)$, take $Nt\ge12$, then $L(d_N/4)t\ge3$. Compare layouts at tolerance $d_N/4$. The source contains the piece $K$ at depth $k+1$ and the ball about zero of radius $d_L\operatorname{diam}K$. The distance from the entire closed source to the outside of the target is at least that radius. The target lies inside the ball about zero of radius $(2e^{2\pi}/d_L)\operatorname{diam} K$.
+
+## Primitive coverage and nullity
+
+**Proved in Lean.** [Primitive coverage and nullity](MandelbrotArea/PrimitiveCoverageMain.lean) hold for the exact [nested primitive restrictions](MandelbrotArea/QuadraticLike.lean) of this project. The periods strictly increase and divide their successors. At each level the compact connected filled set contains zero and its translates up to the return are pairwise disjoint. The estimates require no lower bound on the gaps between the translates and no control of period ratios.
+
+* [Uniform finite room](MandelbrotArea/PrimitiveCoverageBasic.lean) fixes the width ceiling before choosing the tolerance, then uses the separated return. Its two constants are universal and only the accuracy depends on the weak sizes. It works for every period at least three.
+* [The passage through parameter windows](MandelbrotArea/PrimaryMotionGeometry.lean) applies this at the initial and frontier parameters. [Recovery](MandelbrotArea/PhysicalRoomAmple.lean) gives the [area inequality](MandelbrotArea/AreaDisks.lean). For some $K>0$ and all sufficiently large $n$, there are $n$ distinct attracting components $H$ with $\pi|c-a_H|^2\le Kn |H|$ for each one.
+* [The nullity theorem for the coverage test](MandelbrotArea/CoverageFrontier.lean) now gives zero planar measure for the entire infinitely primitive locus.
+
+By [the primitive or satellite alternative](MandelbrotArea/SimpleDichotomy.lean), a failure of coverage at an infinitely renormalizable parameter must have a tail of direct satellite contacts. Such a tail may have unbounded period ratios. General coverage for that case and a finite expression for the attracting sum remain open.

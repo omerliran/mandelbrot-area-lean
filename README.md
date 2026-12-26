@@ -1,6 +1,10 @@
 # Mandelbrot area in Lean
 
-**Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
+**Open problem.** The project proves exact series identities and coverage for all infinitely primitive parameters. General nullity of the nonattracting locus and a finite closed form for the area remain unresolved.
+
+**[Primitive coverage and nullity](InfiniteCoverage.md#primitive-coverage-and-nullity) are proved in Lean.** Any failure of the center inequality among infinite returns must have a satellite tail. [The theorem](MandelbrotArea/PrimitiveCoverageMain.lean) needs no bounds on the primitive period ratios.
+
+[Building the separated return](InfiniteCoverage.md#building-the-separated-return). One fixed cut gives a physical quadratic-like return with a source ball, an outer radius and a gap proportional to the piece diameter.
 
 [The physical domain and intermediate images](InfiniteCoverage.md#the-physical-domain-and-intermediate-images). The doubled end equals the full chosen preimage. Its intermediate images avoid the target under the strip estimates.
 
