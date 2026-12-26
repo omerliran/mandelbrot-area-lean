@@ -714,3 +714,11 @@ $$
 Either $b\le p$ or $a\ge q$. In both cases this is [strictly below $-2r$](MandelbrotArea/WideBandOutside.lean), even using $X\ge-r$ throughout.
 
 A collision identifies these two largest ranks as an unordered pair. The trivial pair stabilizer then [forces injectivity](MandelbrotArea/WideBandInject.lean). The argument permits equal ranks within the distinguished pair. It handles open strips and leaves the passage to the physical boundary for a separate argument.
+
+## Reaching both physical boundaries
+
+The same chosen passages have [pairwise disjoint compact images](MandelbrotArea/EndAccessBox.lean) on the **closed** buffered rectangles. This includes the endpoints of each vertical segment, both outer verticals and the four corners. The map is a continuous injection and has a [local analytic extension of nonzero derivative](MandelbrotArea/EndAccessRegular.lean) at every point, agreeing on the strip side.
+
+Here is how to exclude new identifications along the two horizontal faces. At a boundary point of the lifted collar, the physical limit is $C(\operatorname{wind}(x))$ on the rim of a hole. The physical chart composed with winding is [locally open](MandelbrotArea/EndAccessRim.lean). All sufficiently close exterior points come from positive heights since the image of the closed unit disk misses the exterior. Thus the images of arbitrarily small interior neighborhoods contain a relative neighborhood on the physical side.
+
+Both the lower line of the strip and the [appropriate part of its upper line](MandelbrotArea/EndAccessLid.lean) correspond to lifted collar arcs. The strip lift [has nonzero derivative](MandelbrotArea/EndAccessLift.lean) there, and near the strip only [interior points lift to the disk](MandelbrotArea/EndAccessSide.lean). We can therefore use the relative neighborhood property on both faces. If two boundary points had the same image, the two corresponding [interior images would meet](MandelbrotArea/EndAccessMeet.lean) in every pair of neighborhoods. This contradicts the open-rectangle result above. The strict horizontal enlargement is what makes the same argument work at the corners.

@@ -12,6 +12,7 @@ import MandelbrotArea.DiskJetOscillation
 import MandelbrotArea.DistortionRim
 import MandelbrotArea.DistortionSurgery
 import MandelbrotArea.Dyadic
+import MandelbrotArea.EndAccessBox
 import MandelbrotArea.EscapeWindow
 import MandelbrotArea.ExceptionalIntegral
 import MandelbrotArea.FaberChartCertificate
@@ -126,7 +127,6 @@ import MandelbrotArea.TreeFilterCount
 import MandelbrotArea.TwinCoverage
 import MandelbrotArea.TwoSlopes
 import MandelbrotArea.WeakPullbackMain
-import MandelbrotArea.WideBandResult
 
 open Lean Elab Command
 
@@ -149,5 +149,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 9077 do throwError "Expected 9077 project modules, checked {found}"
+  unless found == 9089 do throwError "Expected 9089 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"
