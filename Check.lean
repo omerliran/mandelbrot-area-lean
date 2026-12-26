@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LaneTraceBasic
+import MandelbrotArea.LaneTraceDiagram
+import MandelbrotArea.LaneTraceDirection
+import MandelbrotArea.LaneTraceDisk
+import MandelbrotArea.LaneTraceEnds
+import MandelbrotArea.LaneTraceJoint
+import MandelbrotArea.LaneTraceMain
+import MandelbrotArea.LaneTraceUnmarked
 import MandelbrotArea.LaneSquareBasic
 import MandelbrotArea.LaneSquareCap
 import MandelbrotArea.LaneSquareCollision
@@ -4015,6 +4023,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.gateTime
+#check Periods.Renorm.Coverage.Surface.Gates.at_cap
+#check Periods.Renorm.Coverage.Surface.Gates.at_core
+#check Periods.Renorm.Coverage.Surface.gate_times
+#check Periods.Renorm.Coverage.Surface.Gates.depicts
+#check Periods.Renorm.Coverage.Surface.Layout.base_diagram
+#check Periods.Renorm.Coverage.Surface.Gate.from_chart
+#check Periods.Renorm.Coverage.Surface.Gates.disk_time
+#check Periods.Renorm.Coverage.Surface.Gates.start
+#check Periods.Renorm.Coverage.Surface.Gates.finish
+#check Periods.Renorm.Coverage.Surface.Gates.away
+#check Periods.Renorm.Coverage.Surface.Gates.joint
+#check Periods.Renorm.Coverage.Surface.Gates.sweep
+#check Periods.Renorm.Coverage.Surface.Gates.on_trace
+#check Periods.Renorm.Coverage.Surface.Gates.spokes
+#check Periods.Renorm.Coverage.Surface.Gates.framed
+#check Periods.Renorm.Coverage.Surface.Layout.chart_unmarked
 #check Periods.Renorm.Coverage.Surface.Lane.along
 #check Periods.Renorm.Coverage.Surface.Lane.depth
 #check Periods.Renorm.Coverage.Surface.Lane.along_mem
@@ -16249,6 +16274,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.gateTime
+#print axioms Periods.Renorm.Coverage.Surface.Gates.at_cap
+#print axioms Periods.Renorm.Coverage.Surface.Gates.at_core
+#print axioms Periods.Renorm.Coverage.Surface.gate_times
+#print axioms Periods.Renorm.Coverage.Surface.Gates.depicts
+#print axioms Periods.Renorm.Coverage.Surface.Layout.base_diagram
+#print axioms Periods.Renorm.Coverage.Surface.Gate.from_chart
+#print axioms Periods.Renorm.Coverage.Surface.Gates.disk_time
+#print axioms Periods.Renorm.Coverage.Surface.Gates.start
+#print axioms Periods.Renorm.Coverage.Surface.Gates.finish
+#print axioms Periods.Renorm.Coverage.Surface.Gates.away
+#print axioms Periods.Renorm.Coverage.Surface.Gates.joint
+#print axioms Periods.Renorm.Coverage.Surface.Gates.sweep
+#print axioms Periods.Renorm.Coverage.Surface.Gates.on_trace
+#print axioms Periods.Renorm.Coverage.Surface.Gates.spokes
+#print axioms Periods.Renorm.Coverage.Surface.Gates.framed
+#print axioms Periods.Renorm.Coverage.Surface.Layout.chart_unmarked
 #print axioms Periods.Renorm.Coverage.Surface.Lane.along
 #print axioms Periods.Renorm.Coverage.Surface.Lane.depth
 #print axioms Periods.Renorm.Coverage.Surface.Lane.along_mem

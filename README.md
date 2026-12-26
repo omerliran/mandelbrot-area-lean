@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[The framed diagram exists](InfiniteCoverage.md#the-framed-diagram-exists). Every finite layout with disjoint closed islands admits the diagram needed for the crossing argument in both orientations.
+
 [Simultaneous capped verticals](InfiniteCoverage.md#simultaneous-capped-verticals). All passes through a closed rectangle admit continuous capped paths. A positive-radius cap collision identifies even the end of the lane.
 
 [Radial charts at the marks](InfiniteCoverage.md#radial-charts-at-the-marks). The simultaneous strips give a framed inverted diagram if every noncentral point inside a marked disk lies on a full radius of the trace.

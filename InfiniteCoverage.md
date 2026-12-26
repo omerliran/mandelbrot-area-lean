@@ -1405,3 +1405,11 @@ In each closed island assume [every noncentral point of the trace in its open ch
 [The verticals miss every mark](MandelbrotArea/LaneSquareRegion.lean). [The outward radial caps vary continuously on the square](MandelbrotArea/LaneSquareCap.lean). A cap collision at positive radius [identifies the radius and direction](MandelbrotArea/LaneSquareUnit.lean) by taking norms, hence [the physical rim points, transverse coordinates, lanes and faces coincide](MandelbrotArea/LaneSquareCollision.lean). This still identifies the face when both labels agree.
 
 [Joining the caps and verticals gives a continuous square per lane with the required marked class](MandelbrotArea/LaneSquareMain.lean). The separate time classification is needed to turn this into injectivity across the whole family.
+
+## The framed diagram exists
+
+**[Every finite layout with pairwise disjoint closed islands has a framed diagram representing all its lanes in both orientations](MandelbrotArea/LaneTraceDiagram.lean).** This supplies the diagram assumed in the complete-code estimate without choosing a new representative for each word.
+
+[Use the exact cap clocks](MandelbrotArea/LaneTraceBasic.lean), assigning the joins at times $1/4$ and $1/2$ to radius one. [Only the two endpoint times meet marks](MandelbrotArea/LaneTraceEnds.lean). [Joint injectivity at all interior times](MandelbrotArea/LaneTraceJoint.lean) follows from the disjoint physical rectangles, the cap collision lemma and separation of the open vertical from the closed islands. A collision on a cap determines the face before the time is recovered.
+
+[A noncentral disk point avoids all marks](MandelbrotArea/LaneTraceUnmarked.lean). If it belongs to a central path, [it is on a cap in that very disk](MandelbrotArea/LaneTraceDisk.lean), so [the full radius in its chart is on the path](MandelbrotArea/LaneTraceDirection.lean). [These are the simultaneous strips and radial segments needed for the framed diagram](MandelbrotArea/LaneTraceMain.lean). Reversing the same central paths does not change the trace.
