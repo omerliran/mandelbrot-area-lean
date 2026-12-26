@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TipLiftBasic
+import MandelbrotArea.TipLiftFinish
+import MandelbrotArea.TipLiftLabels
+import MandelbrotArea.TipLiftMain
+import MandelbrotArea.TipLiftMiddles
+import MandelbrotArea.TipLiftStart
+import MandelbrotArea.TipLiftTracks
 import MandelbrotArea.TipCutBasic
 import MandelbrotArea.TipCutChoice
 import MandelbrotArea.TipCutClear
@@ -3638,6 +3645,20 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.TipLift
+#check Periods.Renorm.Coverage.Surface.SameEnds
+#check Periods.Renorm.Coverage.Surface.SameEnds.related
+#check Periods.Renorm.Coverage.Surface.SameEnds.eq
+#check Periods.Renorm.Coverage.Surface.TipLift.finish
+#check Periods.Renorm.Coverage.Surface.Layout.label_center
+#check Periods.Renorm.Coverage.Surface.AtSides.common
+#check Periods.Renorm.Coverage.Surface.AtSides.compare
+#check Periods.Renorm.Coverage.Surface.ByEnds.compare
+#check Periods.Renorm.Coverage.Surface.Passage.related_iff_same
+#check Periods.Renorm.Coverage.Surface.CapWitness.middles
+#check Periods.Renorm.Coverage.Surface.TipSquare.lift
+#check Periods.Renorm.Coverage.Surface.TipLift.track
+#check Periods.Renorm.Coverage.Surface.TipLift.ends
 #check Periods.Renorm.Coverage.Surface.TipSquare
 #check Periods.Renorm.Coverage.Surface.leftCut
 #check Periods.Renorm.Coverage.Surface.rightCut
@@ -15006,6 +15027,20 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.TipLift
+#print axioms Periods.Renorm.Coverage.Surface.SameEnds
+#print axioms Periods.Renorm.Coverage.Surface.SameEnds.related
+#print axioms Periods.Renorm.Coverage.Surface.SameEnds.eq
+#print axioms Periods.Renorm.Coverage.Surface.TipLift.finish
+#print axioms Periods.Renorm.Coverage.Surface.Layout.label_center
+#print axioms Periods.Renorm.Coverage.Surface.AtSides.common
+#print axioms Periods.Renorm.Coverage.Surface.AtSides.compare
+#print axioms Periods.Renorm.Coverage.Surface.ByEnds.compare
+#print axioms Periods.Renorm.Coverage.Surface.Passage.related_iff_same
+#print axioms Periods.Renorm.Coverage.Surface.CapWitness.middles
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare.lift
+#print axioms Periods.Renorm.Coverage.Surface.TipLift.track
+#print axioms Periods.Renorm.Coverage.Surface.TipLift.ends
 #print axioms Periods.Renorm.Coverage.Surface.TipSquare
 #print axioms Periods.Renorm.Coverage.Surface.leftCut
 #print axioms Periods.Renorm.Coverage.Surface.rightCut

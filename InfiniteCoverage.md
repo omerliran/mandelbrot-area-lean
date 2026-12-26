@@ -946,3 +946,11 @@ $$
 These conditions hold for $s=0$ at every $u$, and for every $s$ at $u=0,1$. The [tube lemma](MandelbrotArea/TipCutTube.lean) gives a common positive $s_0$ and a neighborhood of the two ends in which every $s$ works. [Interpolate continuously](MandelbrotArea/TipCutChoice.lean) from $s_0$ to one in that neighborhood, taking value one at both ends.
 
 [CapJoin.cut](MandelbrotArea/TipCutMain.lean) uses the resulting moving cuts to produce a square avoiding all marks. Its initial and final paths are exactly the two original compact middles. The two tips stay in their respective open sets. [Relative clearance](MandelbrotArea/TipCutClear.lean) moves this square into the exterior when the end neighborhoods are filled strips and the two middles already lie in the exterior. Both middles remain fixed.
+
+## Detecting the equivalence of ordered passages
+
+For a finite layout with pairwise disjoint closed islands, [Passage.related_iff_same](MandelbrotArea/TipLiftMain.lean) proves the converse. Given paths represented by two ordered passages, they are homotopic in the marked plane with fixed endpoints **if and only if** a single deck transformation carries both lifted ends of one passage to their counterparts.
+
+Choose a common cutoff and read the two physical labels from the endpoints. The moving-cut construction and clearance give an exterior square between the chosen compact middles. [Lift it](MandelbrotArea/TipLiftStart.lean) starting with the full first middle lift. At the far side [one deck map](MandelbrotArea/TipLiftFinish.lean) translates the second lift onto the lifted square. Both tips [remain in their original low bands](MandelbrotArea/TipLiftTracks.lean) throughout. This identifies the two sides under that same map. The argument with arbitrary ordered pairs also shows whether the two lifted ends coincide is independent of the representative.
+
+This result concerns the full marked plane of the original layout. For an inverse covering one still has to identify the physical sheet while all additional marks are retained.
