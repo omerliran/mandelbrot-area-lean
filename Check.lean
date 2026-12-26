@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.HeightDeficitBarrier
+import MandelbrotArea.HeightDeficitBasic
+import MandelbrotArea.HeightDeficitChain
+import MandelbrotArea.HeightDeficitDisk
+import MandelbrotArea.HeightDeficitMain
+import MandelbrotArea.HeightDeficitMean
+import MandelbrotArea.HeightDeficitPeriod
+import MandelbrotArea.HeightDeficitRatio
 import MandelbrotArea.ExactTurnBasic
 import MandelbrotArea.ExactTurnCollision
 import MandelbrotArea.ExactTurnConnect
@@ -4379,6 +4387,18 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.LowShift.le
+#check Periods.Renorm.Coverage.Surface.LowShift
+#check Periods.Renorm.Coverage.Surface.LowShift.difference
+#check Periods.Renorm.Coverage.Surface.height_compare
+#check Periods.Renorm.Coverage.Surface.StripShift.uniform_mean
+#check Periods.Renorm.Coverage.Surface.height_disk
+#check Periods.Renorm.Coverage.Surface.height_parameter
+#check Periods.Renorm.Coverage.Surface.LowShift.deficit
+#check Periods.Renorm.Coverage.Surface.Approaches.in_pool
+#check Periods.Renorm.Coverage.Surface.StripShift.mean_lower
+#check Periods.Renorm.Coverage.Surface.StripShift.close_height
+#check Periods.Renorm.Coverage.Surface.nonneg_harnack
 #check Periods.Renorm.Coverage.Surface.EndMap
 #check Periods.Renorm.Coverage.Surface.slide
 #check Periods.Renorm.Coverage.Surface.slide_open
@@ -17321,6 +17341,18 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.LowShift.le
+#print axioms Periods.Renorm.Coverage.Surface.LowShift
+#print axioms Periods.Renorm.Coverage.Surface.LowShift.difference
+#print axioms Periods.Renorm.Coverage.Surface.height_compare
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.uniform_mean
+#print axioms Periods.Renorm.Coverage.Surface.height_disk
+#print axioms Periods.Renorm.Coverage.Surface.height_parameter
+#print axioms Periods.Renorm.Coverage.Surface.LowShift.deficit
+#print axioms Periods.Renorm.Coverage.Surface.Approaches.in_pool
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.mean_lower
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.close_height
+#print axioms Periods.Renorm.Coverage.Surface.nonneg_harnack
 #print axioms Periods.Renorm.Coverage.Surface.EndMap
 #print axioms Periods.Renorm.Coverage.Surface.slide
 #print axioms Periods.Renorm.Coverage.Surface.slide_open

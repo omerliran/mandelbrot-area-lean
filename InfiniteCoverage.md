@@ -1744,3 +1744,11 @@ The constants are intentionally left [symbolic](MandelbrotArea/VisitWidthBasic.l
 [A low band of the physical strip has open image under the lift](MandelbrotArea/ExactTurnOpen.lean). If this image meets its translate by $k$ ordinary periods then [the integer increment divides $k$](MandelbrotArea/ExactTurnCollision.lean), because equal physical values have exactly the source period fibers. In that case [the two open images coincide](MandelbrotArea/ExactTurnSlide.lean).
 
 [These translates cover a sufficiently low ordinary band](MandelbrotArea/ExactTurnCover.lean) since the filled source strip is open around the island. [Connectedness puts the entire ordinary band in the original image](MandelbrotArea/ExactTurnConnect.lean). In particular it contains two points one ordinary period apart. [The positive integer increment must therefore equal one](MandelbrotArea/ExactTurnMain.lean). This compares the strip coordinates. The degree of the physical polynomial return is a separate matter.
+
+## Height loss from the period ratio
+
+[A strip lift with vanishing lower height cannot increase height](MandelbrotArea/HeightDeficitBarrier.lean). Apply the maximum principle to the lift minus the identity with periodic imaginary part. For the opposite difference, the height is nonnegative and [its mean is bounded below by the ratio of the period loss to the original period, times the height](MandelbrotArea/HeightDeficitMean.lean).
+
+[Rescale a disk](MandelbrotArea/HeightDeficitDisk.lean) and [use the real-part inequality with a vanishing positive perturbation](MandelbrotArea/HeightDeficitRatio.lean). [Periodicity](MandelbrotArea/HeightDeficitPeriod.lean) and [a chain of at most $N$ steps](MandelbrotArea/HeightDeficitChain.lean) bound the mean by $4^N$ times the value anywhere on the horizontal line.
+
+[For target period at most half the source period, the whole band up through height $h$ maps below or onto $(1-1/(2\cdot4^N))h$](MandelbrotArea/HeightDeficitMain.lean), provided $h\le1/2$ and $Nh\ge6$ times the source period. Intermediate images need only the first, nonincrease estimate.
