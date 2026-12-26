@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RoundBoundAnnulus
+import MandelbrotArea.RoundBoundBasic
+import MandelbrotArea.RoundBoundCompose
+import MandelbrotArea.RoundBoundIncrement
+import MandelbrotArea.RoundBoundLift
+import MandelbrotArea.RoundBoundLog
+import MandelbrotArea.RoundBoundMain
+import MandelbrotArea.RoundBoundTest
 import MandelbrotArea.FoldedRoomAvoid
 import MandelbrotArea.FoldedRoomBasic
 import MandelbrotArea.FoldedRoomGap
@@ -4401,6 +4409,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.roundTurn_inside
+#check Periods.Renorm.Coverage.Surface.roundTurn
+#check Periods.Renorm.Coverage.Surface.roundTurn_reg
+#check Periods.Renorm.Coverage.Surface.roundTurn_step
+#check Periods.Renorm.Coverage.Surface.roundTurn_norm
+#check Periods.Renorm.Coverage.Surface.Layout.round_log
+#check Periods.Renorm.Coverage.Surface.StripShift.zero_increment
+#check Periods.Renorm.Coverage.Surface.Layout.low_round
+#check Periods.Renorm.Coverage.Surface.roundTurn_changed
+#check Periods.Renorm.Coverage.Surface.Layout.outer_radius
+#check Periods.Renorm.Coverage.Surface.Layout.round_test
 #check Periods.Renorm.Coverage.Surface.FoldedEnd.avoid
 #check Periods.Renorm.Coverage.Surface.FoldedEnd
 #check Periods.Renorm.Coverage.Surface.FoldedEnd.compact
@@ -17379,6 +17398,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.roundTurn_inside
+#print axioms Periods.Renorm.Coverage.Surface.roundTurn
+#print axioms Periods.Renorm.Coverage.Surface.roundTurn_reg
+#print axioms Periods.Renorm.Coverage.Surface.roundTurn_step
+#print axioms Periods.Renorm.Coverage.Surface.roundTurn_norm
+#print axioms Periods.Renorm.Coverage.Surface.Layout.round_log
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.zero_increment
+#print axioms Periods.Renorm.Coverage.Surface.Layout.low_round
+#print axioms Periods.Renorm.Coverage.Surface.roundTurn_changed
+#print axioms Periods.Renorm.Coverage.Surface.Layout.outer_radius
+#print axioms Periods.Renorm.Coverage.Surface.Layout.round_test
 #print axioms Periods.Renorm.Coverage.Surface.FoldedEnd.avoid
 #print axioms Periods.Renorm.Coverage.Surface.FoldedEnd
 #print axioms Periods.Renorm.Coverage.Surface.FoldedEnd.compact
