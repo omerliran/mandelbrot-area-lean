@@ -21,7 +21,7 @@ $$
  \ \longrightarrow\ \mathbf 1_M(c)\qquad\text{in } L^s(\mathbb C,dm).
  \tag{2}
 $$
-This gives a version for moments, a version involving only squared distances, and a way to test the formula against the exterior series. The choice 64 is for explicit separation in the estimates.
+This gives a version for moments, a version involving only squared distances, and a way to test the formula against the exterior series. The choice 64 is for explicit separation in the first proof. A [shorter proof](#every-fixed-target-outside-the-disk-of-radius-four) allows any fixed target of modulus greater than 4.
 
 ## Inside the Mandelbrot set
 
@@ -54,6 +54,22 @@ $$
 $$
 since $|u-u_k|^{-s}$ has uniformly bounded integral on the disk for $s<2$. The disjoint images all lie in $0<\log|\Phi(c)|<(\log96)/d$, whose area tends to zero by continuity from above. This proves (2). The endpoint $s=2$ fails at each simple pole.
 
+## Every fixed target outside the disk of radius four
+
+Here is a shorter proof that works for any fixed complex $t$ with $|t|>4$ in place of 64. It needs only connectedness of $M$, elementary polynomial properties and the interior result above. Convergence is uniform on compact subsets of this target region.
+
+All zeros of $Q_n$ lie in $M$, since equality of two orbit points gives a finite orbit. For any regular radius $R>4$ the set $\{|Q_n|<R\}$ is connected. Every component contains a zero by properness and surjectivity onto the disk, and all zeros belong to its connected subset $M$. The exterior is connected by the maximum principle. Thus the restriction is a proper map of simply connected domains of degree $d=2^n$. Riemann–Hurwitz gives $d-1$ critical points there with multiplicities, accounting for all finite critical points. Let $R$ decrease to 4. Every finite critical value has modulus at most 4.
+
+Choose $D(t,2\delta)$ disjoint from the closed disk of radius 4. On it there are $d$ disjoint analytic inverse branches $c_j$. Put $L_n(u)=\sum_j|c_j'(u)|^2$. Then
+$$
+ \int_{D(t,2\delta)} L_n\,dm=m\{c:Q_n(c)\in D(t,2\delta)\}\longrightarrow0.
+$$
+Indeed these preimages avoid $M$, stay uniformly bounded, and $|Q_n|\to\infty$ at each exterior point by escape. The submean inequality gives $\sup_{D(t,\delta)}L_n\to0$. On the preimage of that smaller disk, the integral of $|t/(t-Q_n)|^s$ is bounded by
+$$
+ |t|^s\sup_{D(t,\delta)} L_n\int_{D(t,\delta)}|t-u|^{-s}dm(u),
+$$
+which tends to zero for $1\le s<2$. Elsewhere use dominated convergence with the same fourth-power tail bound at infinity. Compact target sets allow a common $\delta$ and a common bounded target region avoiding the closed disk of radius 4.
+
 ## The residue and its sign
 
 For a disk of radius $D>|b|$ centered at 0, direct angular integration gives
@@ -76,7 +92,7 @@ In fact replacing $q$ in the integral by $q(c)\overline c^{\,k}$ just replaces $
 
 Suppose one could replace $\overline b$ in (5) by rational functions $R_n(b)$ of uniformly bounded degree, with no poles at the labels, and retain the limit for every polynomial $q$. The coefficients could even depend arbitrarily on $n$. This is impossible.
 
-Write $R_n=A_n/D_n$ and normalize the coefficient vector of $D_n$ to have norm one. Along a subsequence $D_n\to D$ for a nonzero polynomial $D$. For each fixed $q$ the sum in the proposed replacement, tested with $qD_n$, is eventually zero by partial fractions at infinity for $q A_n/Q_n$. On the other hand it tends to $\int_M q D\,dm$ by finite linear combination of the assumed moment limits. Thus every such integral vanishes. In particular the exterior Cauchy transform
+Write $R_n=A_n/D_n$ and normalize the coefficient vector of $D_n$ to have norm one. Along a subsequence $D_n\to D$ for a nonzero polynomial $D$. For each fixed $q$ the sum in the proposed replacement, tested with $qD_n$, is eventually zero by partial fractions at infinity for $q A_n/(Q_n-64)$. On the other hand it tends to $\int_M q D\,dm$ by finite linear combination of the assumed moment limits. Thus every such integral vanishes. In particular the exterior Cauchy transform
 $$
  C_M(z)=\int_M\frac{dm(c)}{z-c}
 $$

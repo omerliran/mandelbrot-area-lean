@@ -225,6 +225,8 @@ $$
 $$
 for some absolute $c_0>0$ and all sufficiently large $N$. In particular no uniform polynomial bound in $N$ is possible. This argument uses [positive transversality at real centers](MandelbrotArea/PositiveCrossing.lean#L97) in addition to the earlier algebra. Here is a proof that accounts for the possible exceptions to the simplest prime counting argument.
 
+The relation between real centers and the irreducible factors of the center polynomial modulo 2 is classical. See [Buff, Floyd, Koch and Parry](https://doi.org/10.5802/jtnb.1228) and the [necklace description by Baker, Chen, Li and Qian](https://arxiv.org/abs/2508.12924). We give the odd-period counts needed for the orbit argument below.
+
 Let $r_p$ count real centers of exact period $p$. For odd $n$ we claim
 $$
  \sum_{p\mid n}p r_p=2^{n-1}.

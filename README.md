@@ -4,6 +4,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+**[A sum over the saddles of a real polynomial](SaddleTrace.md).** The area divided by $\pi$ is a limit of polynomial values at saddle points. Equivalently one can select just the period-two pairs exchanged by conjugation. The sum over all period-two points tends to zero. The argument is informal and uses no exceptional-area assumption.
+
 **[A single polynomial target for all area moments](FixedTargetMoments.md).** The equation $P_n(c)-P_{n-r_n}(c)=64$ gives an informal residue formula for $|M|/\pi$. The Cauchy transform of area has a natural boundary, which rules out one analytic formula for the entire family of moments in the stated functions. This leaves the constant coefficient open. A [related calculation](OrbitSamples.md) counts exactly $2^j$ roots in each exterior ring.
 
 **[A critical-orbit residue formula](CenterResidues.md).** An informal calculation recovers all inverse multiplier coefficients from one rational recurrence. It gives the normalized area as a positive series. The degrees of its partial sums grow without bound, so this generating function cannot satisfy an algebraic differential equation. The endpoint value remains open.
