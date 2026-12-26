@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.OpenSeamAvoid
+import MandelbrotArea.OpenSeamBasic
+import MandelbrotArea.OpenSeamDiff
+import MandelbrotArea.OpenSeamMain
+import MandelbrotArea.OpenSeamMin
+import MandelbrotArea.OpenSeamOdd
+import MandelbrotArea.OpenSeamSphere
 import MandelbrotArea.VerticalGapBasic
 import MandelbrotArea.VerticalGapClass
 import MandelbrotArea.VerticalGapHit
@@ -3982,6 +3989,25 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.seamDiff_ne
+#check Periods.Renorm.Coverage.Surface.seamScale
+#check Periods.Renorm.Coverage.Surface.seamBack
+#check Periods.Renorm.Coverage.Surface.seamDiff
+#check Periods.Renorm.Coverage.Surface.seamScale_cont
+#check Periods.Renorm.Coverage.Surface.seamBack_cont
+#check Periods.Renorm.Coverage.Surface.seamScale_nonneg
+#check Periods.Renorm.Coverage.Surface.seamScale_le
+#check Periods.Renorm.Coverage.Surface.seamBack_maps
+#check Periods.Renorm.Coverage.Surface.seamScale_unit
+#check Periods.Renorm.Coverage.Surface.seamBack_neg
+#check Periods.Renorm.Coverage.Surface.seamBack_ne
+#check Periods.Renorm.Coverage.Surface.seamDiff_cont
+#check Periods.Renorm.Coverage.Surface.seamDiff_odd
+#check Periods.Renorm.Coverage.Surface.seamDiff_inner
+#check Periods.Renorm.Coverage.Surface.disk_image_mem
+#check Periods.Renorm.Coverage.Surface.seam_min
+#check Periods.Renorm.Coverage.Surface.seam_odd_zero
+#check Periods.Renorm.Coverage.Surface.seam_antipodal
 #check Periods.Renorm.Coverage.Surface.Layout.AtDisks
 #check Periods.Renorm.Coverage.Surface.Layout.AtDisks.center
 #check Periods.Renorm.Coverage.Surface.Passage.rim_islands
@@ -16131,6 +16157,25 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.seamDiff_ne
+#print axioms Periods.Renorm.Coverage.Surface.seamScale
+#print axioms Periods.Renorm.Coverage.Surface.seamBack
+#print axioms Periods.Renorm.Coverage.Surface.seamDiff
+#print axioms Periods.Renorm.Coverage.Surface.seamScale_cont
+#print axioms Periods.Renorm.Coverage.Surface.seamBack_cont
+#print axioms Periods.Renorm.Coverage.Surface.seamScale_nonneg
+#print axioms Periods.Renorm.Coverage.Surface.seamScale_le
+#print axioms Periods.Renorm.Coverage.Surface.seamBack_maps
+#print axioms Periods.Renorm.Coverage.Surface.seamScale_unit
+#print axioms Periods.Renorm.Coverage.Surface.seamBack_neg
+#print axioms Periods.Renorm.Coverage.Surface.seamBack_ne
+#print axioms Periods.Renorm.Coverage.Surface.seamDiff_cont
+#print axioms Periods.Renorm.Coverage.Surface.seamDiff_odd
+#print axioms Periods.Renorm.Coverage.Surface.seamDiff_inner
+#print axioms Periods.Renorm.Coverage.Surface.disk_image_mem
+#print axioms Periods.Renorm.Coverage.Surface.seam_min
+#print axioms Periods.Renorm.Coverage.Surface.seam_odd_zero
+#print axioms Periods.Renorm.Coverage.Surface.seam_antipodal
 #print axioms Periods.Renorm.Coverage.Surface.Layout.AtDisks
 #print axioms Periods.Renorm.Coverage.Surface.Layout.AtDisks.center
 #print axioms Periods.Renorm.Coverage.Surface.Passage.rim_islands

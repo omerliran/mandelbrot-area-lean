@@ -1367,3 +1367,13 @@ For any compatible caps, [the identity projection now identifies the marked clas
 [At the primary stage the disk and layout data agree](MandelbrotArea/VerticalGapStage.lean) on the marked centers and their closed islands. [There is a single gap spanning the full time interval](MandelbrotArea/VerticalGapHit.lean). Its vertical arc is the original strip vertical, so [any disk caps give a nonperipheral path](MandelbrotArea/VerticalGapClass.lean), even if the disk charts differ from the layout charts.
 
 [The same two primary labels work throughout each closed box](MandelbrotArea/VerticalGapMain.lean). This supplies the primary-leaf input for the counting argument. The construction of the simultaneous framed diagram is a separate step.
+
+## Open images at the seams
+
+[A continuous injection on the closed unit disk maps it onto a neighborhood of the image of its center](MandelbrotArea/OpenSeamMain.lean). This is useful where a vertical is joined to a cap, since the crossing need not have a derivative there.
+
+Set $\lambda(z)=\max(0,2|z|-1)$ and $b(z)=-\lambda(z)z$. [The back map](MandelbrotArea/OpenSeamBasic.lean) fixes only zero. On the outer half-annulus [compactness gives a positive minimum](MandelbrotArea/OpenSeamMin.lean) of $|f(z)-f(b(z))|$. For $y$ closer than this to $f(0)$, the continuous function
+
+$$H_y(z)=f(z)-f(b(z))-(1-\lambda(z))(y-f(0))$$
+
+[cannot vanish on that annulus](MandelbrotArea/OpenSeamAvoid.lean). It [is odd on the unit circle and equals $f-y$ on the inner disk](MandelbrotArea/OpenSeamDiff.lean). If $H_y$ never vanished, its continuous logarithm would have [equal imaginary parts at some antipodal pair](MandelbrotArea/OpenSeamSphere.lean). [The ratio there would be positive and equal to $-1$](MandelbrotArea/OpenSeamOdd.lean). Thus $y$ has a preimage on the inner disk.
