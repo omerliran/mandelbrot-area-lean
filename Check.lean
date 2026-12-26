@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.MoveHitBasic
+import MandelbrotArea.MoveHitCard
+import MandelbrotArea.MoveHitFirst
+import MandelbrotArea.MoveHitIsland
+import MandelbrotArea.MoveHitLane
+import MandelbrotArea.MoveHitMain
+import MandelbrotArea.MoveHitMet
 import MandelbrotArea.ActiveMassBasic
 import MandelbrotArea.ActiveMassBound
 import MandelbrotArea.ActiveMassCount
@@ -4347,6 +4354,16 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Deck.mem_image_on
+#check Periods.Renorm.Coverage.Surface.Deck.undo_set
+#check Periods.Renorm.Coverage.Surface.Deck.card_move
+#check Periods.Renorm.Coverage.Surface.LiftedLane.first_move
+#check Periods.Renorm.Coverage.Surface.Deck.lifted_image
+#check Periods.Renorm.Coverage.Surface.LiftedLane.move
+#check Periods.Renorm.Coverage.Surface.LiftedLane.early_move
+#check Periods.Renorm.Coverage.Surface.LiftedLane.base_move
+#check Periods.Renorm.Coverage.Surface.EarlyHit.moved_patch
+#check Periods.Renorm.Coverage.Surface.LiftedLane.met_move
 #check Periods.Renorm.Coverage.Surface.sheetCount
 #check Periods.Renorm.Coverage.Surface.AnchoredBand.pays
 #check Periods.Renorm.Coverage.Surface.active_total
@@ -17242,6 +17259,16 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Deck.mem_image_on
+#print axioms Periods.Renorm.Coverage.Surface.Deck.undo_set
+#print axioms Periods.Renorm.Coverage.Surface.Deck.card_move
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.first_move
+#print axioms Periods.Renorm.Coverage.Surface.Deck.lifted_image
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.move
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.early_move
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.base_move
+#print axioms Periods.Renorm.Coverage.Surface.EarlyHit.moved_patch
+#print axioms Periods.Renorm.Coverage.Surface.LiftedLane.met_move
 #print axioms Periods.Renorm.Coverage.Surface.sheetCount
 #print axioms Periods.Renorm.Coverage.Surface.AnchoredBand.pays
 #print axioms Periods.Renorm.Coverage.Surface.active_total

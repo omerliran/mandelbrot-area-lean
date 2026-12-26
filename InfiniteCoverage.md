@@ -1709,3 +1709,9 @@ At a coordinate in this window require that the projection is inside the clippin
 [Count the open sheets using indicators](MandelbrotArea/ActiveMassCount.lean) and [integrate the count](MandelbrotArea/ActiveMassIntegral.lean). At each coordinate the family of active sheets has cardinality at most $256(4h+5)$. Thus [their total coordinate area](MandelbrotArea/ActiveMassBound.lean) is at most this factor times [twice the label width](MandelbrotArea/ActiveMassWidth.lean). [Combine their physical tests](MandelbrotArea/ActiveMassSum.lean) and [sum over the labels](MandelbrotArea/ActiveMassTotal.lean).
 
 [The common density](MandelbrotArea/ActiveMassMain.lean) has squared integral at most $2pW \cdot 256(4h+5)$ for $p$ labels of width at most $W$. This linear dependence on the visit budget $h$ is essential when comparing with a lower bound quadratic in $h$. One still has to show that the physical passages to the selected first hits are tested by this density.
+
+## Changing lift preserves the entire buffered group
+
+[A deck transformation carries every lifted island onto a lifted island](MandelbrotArea/MoveHitIsland.lean), by mapping paths in both directions. It [preserves first arrivals](MandelbrotArea/MoveHitFirst.lean) and transports [the entire set of visits](MandelbrotArea/MoveHitMet.lean) with [the same cardinality](MandelbrotArea/MoveHitCard.lean). The [inverse on the disk](MandelbrotArea/MoveHitLane.lean) supplies the new recovery map.
+
+[The base set of early first hits therefore stays identical](MandelbrotArea/MoveHitMain.lean). No measurability of this set is required. Both cuts defining the buffer are unchanged, so the new patch contains every original open prefix position of each buffered early first hit.

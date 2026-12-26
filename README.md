@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Changing lift preserves the entire buffered group](InfiniteCoverage.md#changing-lift-preserves-the-entire-buffered-group). The two cuts are invariant under a common deck transformation.
+
 [A common density for all active strips](InfiniteCoverage.md#a-common-density-for-all-active-strips). Integrating local multiplicities charges all sheets together at a cost linear in the visit budget.
 
 [Finite sheet families on the ordinary strip](InfiniteCoverage.md#finite-sheet-families-on-the-ordinary-strip). Indexing at one disk point includes all regular sheets and allows a separate cost for each active set.
