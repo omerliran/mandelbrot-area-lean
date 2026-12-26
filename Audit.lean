@@ -9,6 +9,7 @@ import MandelbrotArea.CubicCarveCoverage
 import MandelbrotArea.CubicWindowTest
 import MandelbrotArea.DirectBoundary
 import MandelbrotArea.DiskJetOscillation
+import MandelbrotArea.DiskPairMain
 import MandelbrotArea.DistortionRim
 import MandelbrotArea.DistortionSurgery
 import MandelbrotArea.Dyadic
@@ -17,7 +18,6 @@ import MandelbrotArea.ExceptionalIntegral
 import MandelbrotArea.FaberChartCertificate
 import MandelbrotArea.FaberEdgeVelocity
 import MandelbrotArea.FatouCore
-import MandelbrotArea.FiniteExteriorFibers
 import MandelbrotArea.FoldResidueShrinking
 import MandelbrotArea.ForcedCrossingMain
 import MandelbrotArea.GenericCoverage
@@ -121,7 +121,6 @@ import MandelbrotArea.TerminalCoverage
 import MandelbrotArea.ThirdBoundary
 import MandelbrotArea.TipCoverage
 import MandelbrotArea.TraceRowsProjection
-import MandelbrotArea.TraceScanCodes
 import MandelbrotArea.TransportCoverage
 import MandelbrotArea.TreeFilterCount
 import MandelbrotArea.TwinCoverage
@@ -149,5 +148,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 9448 do throwError "Expected 9448 project modules, checked {found}"
+  unless found == 9456 do throwError "Expected 9456 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

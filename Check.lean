@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DiskPairBasic
+import MandelbrotArea.DiskPairCover
+import MandelbrotArea.DiskPairMain
+import MandelbrotArea.DiskPairPredecessor
+import MandelbrotArea.DiskPairPrimary
+import MandelbrotArea.DiskPairRoot
+import MandelbrotArea.DiskPairSigns
+import MandelbrotArea.DiskPairSupport
 import MandelbrotArea.TraceScanBasic
 import MandelbrotArea.TraceScanCodes
 import MandelbrotArea.TraceScanInduction
@@ -3815,6 +3823,26 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.PointedChart
+#check Periods.Renorm.Coverage.Surface.DiskPair
+#check Periods.Renorm.Coverage.Surface.signDisk
+#check Periods.Renorm.Coverage.Surface.PointedChart.interior
+#check Periods.Renorm.Coverage.Surface.PointedChart.compact
+#check Periods.Renorm.Coverage.Surface.quad_even
+#check Periods.Renorm.Coverage.Surface.DiskPair.signs
+#check Periods.Renorm.Coverage.Surface.DiskPair.preimage
+#check Periods.Renorm.Coverage.Surface.DiskPair.cover
+#check Periods.Renorm.Coverage.Surface.DiskPair.pushed
+#check Periods.Renorm.Coverage.Surface.disk_pair_exists
+#check Periods.Renorm.Coverage.Surface.primary_predecessor
+#check Periods.Renorm.Coverage.Surface.predecessor_unique
+#check Periods.Renorm.Coverage.Surface.primary_chart
+#check Periods.Renorm.Coverage.Surface.primary_pair
+#check Periods.Renorm.Coverage.Surface.PointedChart.unramified
+#check Periods.Renorm.Coverage.Surface.PointedChart.opposite
+#check Periods.Renorm.Coverage.Surface.DiskPair.choose
+#check Periods.Renorm.Coverage.Surface.DiskPair.distinct
+#check Periods.Renorm.Coverage.Surface.extra_support
 #check Periods.Renorm.Coverage.Surface.LinkedFrom
 #check Periods.Renorm.Coverage.Surface.sourcesOf
 #check Periods.Renorm.Coverage.Surface.Traversals
@@ -15602,6 +15630,26 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.PointedChart
+#print axioms Periods.Renorm.Coverage.Surface.DiskPair
+#print axioms Periods.Renorm.Coverage.Surface.signDisk
+#print axioms Periods.Renorm.Coverage.Surface.PointedChart.interior
+#print axioms Periods.Renorm.Coverage.Surface.PointedChart.compact
+#print axioms Periods.Renorm.Coverage.Surface.quad_even
+#print axioms Periods.Renorm.Coverage.Surface.DiskPair.signs
+#print axioms Periods.Renorm.Coverage.Surface.DiskPair.preimage
+#print axioms Periods.Renorm.Coverage.Surface.DiskPair.cover
+#print axioms Periods.Renorm.Coverage.Surface.DiskPair.pushed
+#print axioms Periods.Renorm.Coverage.Surface.disk_pair_exists
+#print axioms Periods.Renorm.Coverage.Surface.primary_predecessor
+#print axioms Periods.Renorm.Coverage.Surface.predecessor_unique
+#print axioms Periods.Renorm.Coverage.Surface.primary_chart
+#print axioms Periods.Renorm.Coverage.Surface.primary_pair
+#print axioms Periods.Renorm.Coverage.Surface.PointedChart.unramified
+#print axioms Periods.Renorm.Coverage.Surface.PointedChart.opposite
+#print axioms Periods.Renorm.Coverage.Surface.DiskPair.choose
+#print axioms Periods.Renorm.Coverage.Surface.DiskPair.distinct
+#print axioms Periods.Renorm.Coverage.Surface.extra_support
 #print axioms Periods.Renorm.Coverage.Surface.LinkedFrom
 #print axioms Periods.Renorm.Coverage.Surface.sourcesOf
 #print axioms Periods.Renorm.Coverage.Surface.Traversals

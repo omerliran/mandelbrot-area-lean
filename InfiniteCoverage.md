@@ -1177,3 +1177,12 @@ Start with a consecutive list of nonperipheral capped segments on a leaf, with d
 Outside the rejected family, [induct on the ordered list](MandelbrotArea/TraceScanInduction.lean) with the set of marks seen so far. The pool index is the size of that set less one. Each new arrival advances the index, while every revisit keeps the old certificates. The final threshold is small enough to keep all accepted directions. Outside the frequent family the [stopped list is shorter than the visit limit](MandelbrotArea/TraceScanStopped.lean).
 
 For the $N$-period map and $d=2^N$, [a single finite set of at most $(1+dq_h)^b$ representatives](MandelbrotArea/TraceScanCodes.lean) now covers all these stopped lists per primary. The time intervals belong to the particular realization. This assumes the consecutive list of actual traversals is given. Constructing such lists from the disk contacts, and controlling the case of many distinct disks, are separate problems.
+
+## Taking preimages of the marked disks
+
+For a fixed marked block, consider one closed analytic disk containing its specified mark. At a primary mark use the prescribed disk. Every other disk must be disjoint from the primary disks at this stage.
+
+* At a primary, [the unique primary predecessor](MandelbrotArea/DiskPairPredecessor.lean) specifies [the correct preimage disk](MandelbrotArea/DiskPairPrimary.lean). Its negative gives the other sign, with a single symmetric disk at the critical predecessor.
+* A nonprimary disk [avoids the support of the push and the critical value](MandelbrotArea/DiskPairSupport.lean). On a slightly enlarged parameter disk one can [take an analytic square root](MandelbrotArea/DiskPairRoot.lean). Both signs give injective charts with disjoint closed images.
+
+[One choice over each target](MandelbrotArea/DiskPairMain.lean) thus suffices. [Selecting a sign by its inverse mark](MandelbrotArea/DiskPairSigns.lean) gives [the exact preimage](MandelbrotArea/DiskPairCover.lean) for both maps. The pushed map supplies the mark labels. The polynomial sends the disks onto the specified disks even when its value at the chosen center differs from the pushed center.
