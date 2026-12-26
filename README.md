@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[A charge for every opposite interval](InfiniteCoverage.md#a-charge-for-every-opposite-interval). Each long span carries an embedded region in the core with Euclidean area in strip coordinates greater than $99/(100\pi^2)$.
+
 [Identifying passages under the covering](InfiniteCoverage.md#identifying-passages-under-the-covering). A unique maximum and a boundary point identify both lifted ends. This allows disjoint counting on the physical surface even for returns to the same hole.
 
 [Area of the full core](InfiniteCoverage.md#area-of-the-full-core). Lean proves the integral of the squared covering density over the unbounded core is at most $2\pi$ per hole. This is the area budget needed to count long opposite intervals.

@@ -12,6 +12,17 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CoreColumnAngle
+import MandelbrotArea.CoreColumnArea
+import MandelbrotArea.CoreColumnBasic
+import MandelbrotArea.CoreColumnGeo
+import MandelbrotArea.CoreColumnHeight
+import MandelbrotArea.CoreColumnOutside
+import MandelbrotArea.CoreColumnPrimitive
+import MandelbrotArea.CoreColumnQuantity
+import MandelbrotArea.CoreColumnRadius
+import MandelbrotArea.CoreColumnScore
+import MandelbrotArea.CoreColumnWinner
 import MandelbrotArea.CorePassageBasic
 import MandelbrotArea.CorePassageChoice
 import MandelbrotArea.CorePassageCore
@@ -3392,6 +3403,37 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.unfold_norm
+#check Periods.Renorm.Coverage.Surface.unfold_re
+#check Periods.Renorm.Coverage.Surface.tilt_sign
+#check Periods.Renorm.Coverage.Surface.above_meas
+#check Periods.Renorm.Coverage.Surface.above_area
+#check Periods.Renorm.Coverage.Surface.abscissa
+#check Periods.Renorm.Coverage.Surface.baseSpan
+#check Periods.Renorm.Coverage.Surface.above
+#check Periods.Renorm.Coverage.Surface.roof
+#check Periods.Renorm.Coverage.Surface.column
+#check Periods.Renorm.Coverage.Surface.tilt
+#check Periods.Renorm.Coverage.Surface.abscissa_exp
+#check Periods.Renorm.Coverage.Surface.exp_abscissa
+#check Periods.Renorm.Coverage.Surface.span_length
+#check Periods.Renorm.Coverage.Surface.roof_cont
+#check Periods.Renorm.Coverage.Surface.roof_pos
+#check Periods.Renorm.Coverage.Surface.Passage.column_select
+#check Periods.Renorm.Coverage.Surface.roof_identity
+#check Periods.Renorm.Coverage.Surface.roof_bound
+#check Periods.Renorm.Coverage.Surface.lead_outside
+#check Periods.Renorm.Coverage.Surface.lead_height
+#check Periods.Renorm.Coverage.Surface.roof_integral
+#check Periods.Renorm.Coverage.Surface.column_meas
+#check Periods.Renorm.Coverage.Surface.column_volume
+#check Periods.Renorm.Coverage.Surface.Passage.column_cost
+#check Periods.Renorm.Coverage.Surface.base_iff
+#check Periods.Renorm.Coverage.Surface.span_large
+#check Periods.Renorm.Coverage.Surface.ratio_large
+#check Periods.Renorm.Coverage.Surface.column_angle
+#check Periods.Renorm.Coverage.Surface.column_lead
+#check Periods.Renorm.Coverage.Surface.Passage.select
 #check Periods.Renorm.Coverage.Surface.Side
 #check Periods.Renorm.Coverage.Surface.Layout.side
 #check Periods.Renorm.Coverage.Surface.Side.coord
@@ -14180,6 +14222,37 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.unfold_norm
+#print axioms Periods.Renorm.Coverage.Surface.unfold_re
+#print axioms Periods.Renorm.Coverage.Surface.tilt_sign
+#print axioms Periods.Renorm.Coverage.Surface.above_meas
+#print axioms Periods.Renorm.Coverage.Surface.above_area
+#print axioms Periods.Renorm.Coverage.Surface.abscissa
+#print axioms Periods.Renorm.Coverage.Surface.baseSpan
+#print axioms Periods.Renorm.Coverage.Surface.above
+#print axioms Periods.Renorm.Coverage.Surface.roof
+#print axioms Periods.Renorm.Coverage.Surface.column
+#print axioms Periods.Renorm.Coverage.Surface.tilt
+#print axioms Periods.Renorm.Coverage.Surface.abscissa_exp
+#print axioms Periods.Renorm.Coverage.Surface.exp_abscissa
+#print axioms Periods.Renorm.Coverage.Surface.span_length
+#print axioms Periods.Renorm.Coverage.Surface.roof_cont
+#print axioms Periods.Renorm.Coverage.Surface.roof_pos
+#print axioms Periods.Renorm.Coverage.Surface.Passage.column_select
+#print axioms Periods.Renorm.Coverage.Surface.roof_identity
+#print axioms Periods.Renorm.Coverage.Surface.roof_bound
+#print axioms Periods.Renorm.Coverage.Surface.lead_outside
+#print axioms Periods.Renorm.Coverage.Surface.lead_height
+#print axioms Periods.Renorm.Coverage.Surface.roof_integral
+#print axioms Periods.Renorm.Coverage.Surface.column_meas
+#print axioms Periods.Renorm.Coverage.Surface.column_volume
+#print axioms Periods.Renorm.Coverage.Surface.Passage.column_cost
+#print axioms Periods.Renorm.Coverage.Surface.base_iff
+#print axioms Periods.Renorm.Coverage.Surface.span_large
+#print axioms Periods.Renorm.Coverage.Surface.ratio_large
+#print axioms Periods.Renorm.Coverage.Surface.column_angle
+#print axioms Periods.Renorm.Coverage.Surface.column_lead
+#print axioms Periods.Renorm.Coverage.Surface.Passage.select
 #print axioms Periods.Renorm.Coverage.Surface.Side
 #print axioms Periods.Renorm.Coverage.Surface.Layout.side
 #print axioms Periods.Renorm.Coverage.Surface.Side.coord

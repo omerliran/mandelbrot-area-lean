@@ -643,3 +643,21 @@ At a point of the covering disk suppose $I$ has strictly larger rank than every 
 There is a convenient way to identify the second arc as well. For the $I$ coordinate $Z$, take the boundary point whose coordinate is $-|Z|$. This choice is [equivariant](MandelbrotArea/CorePassageFoot.lean) because the half-plane coordinate changes only by positive scale. Require this boundary point to belong to $J$. Now any coincidence of projections gives a deck transformation matching $I$ by the unique maximum, then $J$ by the boundary point. The stabilizer of the pair is trivial.
 
 Consequently the [whole selected region embeds](MandelbrotArea/CorePassageMatch.lean) and distinct ordered classes give disjoint images. The [two directions](MandelbrotArea/CorePassageDirection.lean) of each unoriented representative give different ordered classes even in the case of a return to the same physical hole.
+
+## A charge for every opposite interval
+
+Let the opposite interval be $(-q,-p)$ with $0<p<q$, put $a=\log p/\pi$, $b=\log q/\pi$ and $r=e^{\pi x}$. In the starting strip take the [open column](MandelbrotArea/CoreColumnBasic.lean)
+
+$$
+a<x<b,\qquad 0<y-\tfrac12<h(x)=\frac{r+pq/r}{2\pi(p+q)} .
+$$
+
+Since $(r-p)(q-r)>0$, we have $\pi h(x)\le 1/2$. Write $t=\pi(y-1/2)$. The inequality $2qr\sin t<2(p+q)r\pi h(x)=r^2+pq$ gives the [strict rank comparison](MandelbrotArea/CoreColumnScore.lean) with this opposite interval. Every other opposite interval misses the radius $r$, so $2\sin t<1$ suffices there. Thus [every point selects this pair](MandelbrotArea/CoreColumnGeo.lean), and the preceding injectivity and disjointness results apply.
+
+The [area between the graphs](MandelbrotArea/CoreColumnArea.lean) and an [exponential primitive](MandelbrotArea/CoreColumnPrimitive.lean) give the exact Euclidean area scaled by $\pi^2$,
+
+$$
+\pi^2\int_a^b h(x)\,dx=\frac{q-p}{q+p}.
+$$
+
+When $b-a>2$ we have $q>200p$. The [scaled area](MandelbrotArea/CoreColumnQuantity.lean) then exceeds $99/100$ for each direction. This charge concerns the region near midheight. The full-height rectangles need a separate embedding argument.
