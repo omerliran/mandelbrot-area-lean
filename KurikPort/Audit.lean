@@ -1,3 +1,5 @@
+import KB.Consequences
+import KB.MarkedCover
 import KB.SwarmCoverage
 import KB.InfiniteCoverage
 import KB.RateParameter
@@ -90,3 +92,16 @@ example : ∀ c : ℂ, MandelbrotArea.Periods.Renorm.InfiniteReturns c →
 
 example : volume {c : ℂ | MandelbrotArea.Periods.Renorm.InfiniteReturns c} = 0 :=
   infinite_returns_null
+
+#print axioms ScienceJournal.no_interior
+#print axioms ScienceJournal.neutral_null
+#print axioms ScienceJournal.nonrecurrent_null
+#print axioms ScienceJournal.assemble
+#print axioms ScienceJournal.Branches.project_null
+#print axioms ScienceJournal.Branches.grid
+#print axioms ScienceJournal.Branches.component_sum
+#print axioms ScienceJournal.Branches.lambert_limit
+#print axioms ScienceJournal.Branches.radial_sum
+#print axioms MandelbrotArea.Periods.Renorm.Transfer.persistent
+#print axioms MandelbrotArea.Periods.Renorm.Transfer.multiply
+#print axioms MandelbrotArea.Periods.Renorm.Transfer.maximal_null

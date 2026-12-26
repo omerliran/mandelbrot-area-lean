@@ -1,0 +1,91 @@
+{
+  "entry": 2413,
+  "goal": "goal:4f6cde68a5eb9db734d6522e19f2a065ab3f323d90220783cebcfcb7dd7c6560",
+  "proof": "proof:c33a41140230d15e25b0699a0114ed0e6c200b75eca7d56ab5f805ba18594330",
+  "theorem": "MandelbrotArea.Periods.Parapuzzle.boundary_nr_null",
+  "checker": {
+    "checker": "lean4",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "files": [
+    {
+      "name": "Part1_PuzzleAndRiemann.lean",
+      "fileset": "fileset:8e62bed28b19c374a3676a8aab9d98303ac30269a1c44e0350e977f178a0bc60",
+      "sha256": "4a76aa22fa5f152d177b088a1cd3c9c053b1017498bf8fe9f0f28535a99d4f7b",
+      "bytes": 773631
+    },
+    {
+      "name": "Part2_YoccozDynamical.lean",
+      "fileset": "fileset:8e62bed28b19c374a3676a8aab9d98303ac30269a1c44e0350e977f178a0bc60",
+      "sha256": "b9f882aa11d68889ef779c9a3169c0fa7e129baafc3c64e3f888aa6d6d76b095",
+      "bytes": 988138
+    },
+    {
+      "name": "Part3_ParameterAndMotion.lean",
+      "fileset": "fileset:8e62bed28b19c374a3676a8aab9d98303ac30269a1c44e0350e977f178a0bc60",
+      "sha256": "9635d55bfea570bcf3d649ee3da89f0a42a71a96f2ffa81986866e95622b404b",
+      "bytes": 698800
+    },
+    {
+      "name": "Part4_FatouAndLyubichNull.lean",
+      "fileset": "fileset:8e62bed28b19c374a3676a8aab9d98303ac30269a1c44e0350e977f178a0bc60",
+      "sha256": "b55b662d758e9634502c344bb1470dc33e4b802c0d842cc4ca8a3ba61aa97a8e",
+      "bytes": 573603
+    },
+    {
+      "name": "Part5_BNR.lean",
+      "fileset": "fileset:3260f50342cabb85028622e215b9566d73e9862542d7c39552880fc3e31178e3",
+      "sha256": "856412122654db8ab6458b82bb713830ba717f564c90d38835124f4e6f63bb6d",
+      "bytes": 736150
+    },
+    {
+      "name": "Part6_BNR.lean",
+      "fileset": "fileset:3260f50342cabb85028622e215b9566d73e9862542d7c39552880fc3e31178e3",
+      "sha256": "4801214af5e0675a1cf6c4e6d66be054d8a8400d66c7425364b60151e4647b8d",
+      "bytes": 769931
+    },
+    {
+      "name": "Part7_BNR.lean",
+      "fileset": "fileset:3260f50342cabb85028622e215b9566d73e9862542d7c39552880fc3e31178e3",
+      "sha256": "8d3fa50b902520bd49caff7db6368c64730c592b4cbc7cc6ef9cb3867163117b",
+      "bytes": 945190
+    },
+    {
+      "name": "Part8_BNR.lean",
+      "fileset": "fileset:3260f50342cabb85028622e215b9566d73e9862542d7c39552880fc3e31178e3",
+      "sha256": "0f0b38c96b06470e65cb84f31428698032dfe87b9a6879d3b04e336514fe6312",
+      "bytes": 832097
+    },
+    {
+      "name": "Part9_BNR.lean",
+      "fileset": "fileset:3260f50342cabb85028622e215b9566d73e9862542d7c39552880fc3e31178e3",
+      "sha256": "5b0dbf5b8c798f57b6a83450d5b51acbcdc0c4e1c053ebc6c309204f24eee417",
+      "bytes": 752441
+    },
+    {
+      "name": "Part10_BNR.lean",
+      "fileset": "fileset:3260f50342cabb85028622e215b9566d73e9862542d7c39552880fc3e31178e3",
+      "sha256": "5a7884aaf7f082db18c14c34f8c3505a76c324510893ef847244ce4bbfaab2bd",
+      "bytes": 905910
+    },
+    {
+      "name": "Part11_BNR.lean",
+      "fileset": "fileset:3260f50342cabb85028622e215b9566d73e9862542d7c39552880fc3e31178e3",
+      "sha256": "398a31adb5dee6cd1b2049c50161fbc791fc66f165a195cc747252ebc1650119",
+      "bytes": 765935
+    },
+    {
+      "name": "Part12_BNR.lean",
+      "fileset": "fileset:3260f50342cabb85028622e215b9566d73e9862542d7c39552880fc3e31178e3",
+      "sha256": "a6fb4daae50f6d051420b8af959ee1ea30ecf09d0667c5986fa6d3bccbb47849",
+      "bytes": 930344
+    },
+    {
+      "name": "BoundaryNRNull_Main.lean",
+      "fileset": "fileset:3260f50342cabb85028622e215b9566d73e9862542d7c39552880fc3e31178e3",
+      "sha256": "f26b2c8561d002f0916f6173ad6cb8558b57c3e3fe19637e545fd8b41afe13df",
+      "bytes": 698294
+    }
+  ]
+}

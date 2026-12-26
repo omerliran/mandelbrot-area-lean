@@ -1,12 +1,14 @@
 # Mandelbrot area in Lean
 
-**Open problem.** The project proves exact series identities for the area. A finite closed form and general nullity of the nonattracting locus remain open.
+**[Exceptional area is zero](swarm/exceptional/README.md).** A joint Lean 4.35 proof shows that almost every parameter in $M$ has an attracting cycle and that $|\partial M|=0$. In particular, the upper and lower grid areas have the same limit. The [final theorems](swarm/exceptional/ZeroExceptional.lean) identify the area with the sum of the attracting component areas, the Lambert limit and $-1/2$ times the unweighted sum of the scaled radial limits.
+
+**The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
 **[Infinite-return coverage and nullity are proved in Lean 4.35](KurikPort/KB/InfiniteCoverage.lean).** For every parameter $c$ admitting arbitrarily large quadratic-like returns there is $K>0$ such that for every sufficiently large $N$ one can find $N$ distinct attracting components $H$ with centers $a_H$ satisfying $\pi|c-a_H|^2\le K N |H|$. The set of these parameters has planar measure zero. [The swarm statement](KurikPort/KB/SwarmCoverage.lean#L179) is checked in a separate namespace with its own definitions.
 
 **[Proof and reproduction](KurikPort/README.md).** The bounded satellite case uses [exponential decay](KurikPort/KB/RateExponential.lean), a [drop in the backward continuation radius](KurikPort/KB/SecantDrop.lean) and [uniform attracting disks](KurikPort/KB/AttractingDisks.lean). The [infinite-return argument](InfiniteCoverage.md) combines this with primitive coverage and the weak-cycle estimate at unbounded satellite ratios.
 
-**[Local connectivity and area](Connectivity.md).** Jaswal's separate disk assertion would suffice for the remaining coverage estimate. The component sum would still need a finite evaluation.
+**[Local connectivity and area](Connectivity.md).** The proof uses quantitative results from Kurik's development. Local connectivity alone does not settle the measure question.
 
 **[Visits before a return](ReturnIntersections.md).** A [Lean estimate](MandelbrotArea/ReturnVisitBound.lean) bounds the number of critical visits in terms of the nearest earlier preimage of zero. The informal argument explains how this gives a common neighborhood for inverse branches, provided the bound holds at the scale of entire return sets.
 
@@ -845,9 +847,8 @@ The [center coverage and radial sum investigation](Towers.md) proves
 that inverse multiplier maps parametrize the full attracting components.
 This gives a coverage test with no assigned depths, a proof of zero area
 for parameters satisfying the test, and a convergent formula for the
-radial sum using arithmetic at the centers. Verifying the test on the
-infinitely renormalizable set and evaluating the series in finite closed
-form are still open here.
+radial sum using arithmetic at the centers. The [infinite-return proof](KurikPort/KB/InfiniteCoverage.lean)
+now supplies the test. A finite evaluation remains open.
 
 The [Lauricella formulas](Lauricella.md) give finite expressions in
 absolutely convergent hypergeometric values at algebraic arguments for

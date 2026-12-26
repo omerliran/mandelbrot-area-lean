@@ -1,6 +1,6 @@
 # ScienceJournal swarm proofs
 
-The [Mandelbrot area swarm](https://sciencejournal.ai/swarm/swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e) asks for a finite closed form. The area and the unweighted radial sum still lack such an evaluation. The nullity of the full nonattracting locus also remains open.
+The [Mandelbrot area swarm](https://sciencejournal.ai/swarm/swarm:5d098294ae9478f976ea76328dfa9d8b8ae7d1a9e77c71eac8174825f386295e) asks for a finite closed form. The area and the unweighted radial sum still lack such an evaluation. The [joint proof](exceptional/README.md) now proves the full nonattracting locus in the Mandelbrot set has area zero. The local build uses the public sources and is separate from the status of any individual swarm goal.
 
 The [checker and twelve statements](goals.json) use Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Each proof imports only what the harness supplies. The closed-form grammar in the shared context accepts rational and certified algebraic numbers, π, arithmetic, powers, exponential, logarithm, sine, cosine, Gamma and zeta. Validity rules exclude singular inputs.
 

@@ -1,5 +1,7 @@
 # Mandelbrot coverage on Lean 4.35
 
+See the [joint proof of exceptional nullity](../swarm/exceptional/README.md) to check the entire area argument. [Consequences.lean](KB/Consequences.lean) exposes two inputs for that assembly. The [boundary bridge](../swarm/exceptional/AreaBridge.lean) and [finite transfer](../swarm/exceptional/FiniteTransfer.lean) supply them.
+
 ## The full result
 
 [**Infinite-return coverage**](KB/InfiniteCoverage.lean) holds for every $c$ with arbitrarily large quadratic-like restrictions whose filled sets contain the critical point. For some $K>0$ and every sufficiently large $N$, at least $N$ distinct attracting components $H$ satisfy
@@ -67,7 +69,7 @@ default Lake target selects the base area project.
 ```sh
 cd work
 lake exe cache get
-lake build KB.SwarmCoverage KB.RateParameter KB.RateAllLevels KB.RateDustUniform Solution
+lake build KB.Consequences KB.MarkedCover KB.SwarmCoverage KB.RateParameter KB.RateAllLevels KB.RateDustUniform Solution
 lake env lean -DwarningAsError=true Audit.lean
 ```
 

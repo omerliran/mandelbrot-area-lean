@@ -1,5 +1,9 @@
 # Evaluating the single number F(1)
 
+The [joint proof](swarm/exceptional/ZeroExceptional.lean) now shows that the
+nonattracting parameters contribute zero area. Its theorem `F_at_one` gives
+$F(1)=1-\sum_{q\ge1}|H_q|/\pi$ unconditionally.
+
 **The closed form is unresolved.** I proved a direct identity that separates
 the first three periods, all higher periods, and the parameters with no
 attracting cycle. This approach uses the value at $1$ alone. It does not

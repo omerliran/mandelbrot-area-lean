@@ -1,10 +1,10 @@
 # The grid gap and the Lambert limit
 
-**What remains open here.** I have no proof that the gap tends to zero
-and no finite closed form for the limit. Lean proves a geometric criterion
-for the first assertion, a natural boundary for the function in the second,
-and a conditional implication connecting the two. All theorem names below
-are in the namespace `MandelbrotArea.Periods`.
+**The grid gap tends to zero.** The [joint proof](swarm/exceptional/README.md)
+discharges the exceptional-area condition below. Lean now proves both
+$u_n-a_n\to 0$ and that the Lambert limit equals $|M|$. Evaluating
+the limit in finite closed form remains open. Earlier reductions below
+use the namespace `MandelbrotArea.Periods`.
 
 Use planar area $|\cdot|$. For $f_c(z)=z^2+c$, put
 $P_n(c)=f_c^{\circ n}(c)=f_c^{\circ(n+1)}(0)$. The Mandelbrot set $M$

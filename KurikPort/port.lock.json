@@ -9,11 +9,11 @@
   },
   "format": 1,
   "output": {
-    "files": 12266,
-    "sha256": "e041718d7e89c4228b1e08a53398e7cfca92f968212f0bb183760c6a2bc816b8"
+    "files": 12272,
+    "sha256": "e7b735042f56676a249c3e19349413bd0e018675c91e8b57609d96685d64ac1b"
   },
   "project": {
-    "Audit.lean": "c33f67b895aa9532e15597a7a31cff43bcb7e2f1f84616ae9c50bba1b42477f5",
+    "Audit.lean": "de5fdfa4dd30f6f9bf4c985ce79c18497a771531b005b58ac300a038320e123a",
     "Compat/AreaImports.lean": "c23a1fd509901a23306ba68dd68d4b2d0e501a1b12795dbdf44bf215029f4dc9",
     "Compat/LaurentRoots.lean": "8707609eb1780898c254c875502c211297582504a4ecb50bd16376e09bae92df",
     "Compat/ModularGeneration.lean": "3112ab1fe0a0a4bc367d975a7f4fcb50a33d01418e2f530db502fd3ccccde28b",
@@ -32,8 +32,12 @@
     "KB/BackSchottky.lean": "36ed2857ca8a811af4efc501123ea7b8a1c45acb1cf043ef47a6605504a95da5",
     "KB/BackShrink.lean": "6557c0b4301bf1d4a7e0387036fe929db9cc73ee003fd1f2d0ad78f9ef030a1d",
     "KB/Bounded.lean": "b76fe33f11749792364fb989dba3f56dac538b7a48af826a663eb9a239a9a16a",
+    "KB/Consequences.lean": "ba49ced0cc75317496acb14052b3acff528d46bf5dcd735a3ba0114a01a08173",
     "KB/Coverage.lean": "2a260ee8824c8e57cd9ee275e2017f4bc4d2f7cce9529c932b7fa8bf2c410ab0",
+    "KB/Exceptional.lean": "3f4f4925a0f48c6a0776b2d5edc8f11854e158d891302644a4a99204c3603bd5",
+    "KB/HybridPull.lean": "dc987cbe160da962a4e9380e552a81d35177c453d2be4d8997e99f10548daa97",
     "KB/InfiniteCoverage.lean": "3f1433faf194d4e268339e082d7b65422b448f7c8da256d20cc071bf5a13e452",
+    "KB/MarkedCover.lean": "687178541daa0a984295f1ec9c91882c45e56d9a653786387ced527b2005e2d6",
     "KB/MovingCharts.lean": "f4910f982a7968bdbfb6f0efb083b1c6111ff41a2f28aaf221cb93c9528d85be",
     "KB/MovingClosed.lean": "e298315364327da1e15d3be326a4c7a68bc9d5cfeb780d1cb4f3acfd0e876830",
     "KB/MovingDisk.lean": "3c22e9ff6eec1e248751489b691f28e49d5f799d70a326691a8376a062b5240f",
@@ -113,6 +117,7 @@
     "KB/RateWindow.lean": "b09746de7a2a759171e2e02a9666c6a8d4a2a60926ea153cebbec27126af792f",
     "KB/Records.lean": "e54e2567490c323f9b43891bfc67070ab124fe4b890baa929f739d3d96b240a1",
     "KB/Residual.lean": "a432f089010b23ed22f0a32850b283dcee61aa28cdcd962613f108b98b202f15",
+    "KB/ReturnBuffer.lean": "6652ce444bbafb7eb608f4f9abb6b3aa3c39ec8fc8cfb9b8bfe192989c8d137a",
     "KB/SecantCenters.lean": "c3584f040255f93a056777247d32ec17382bce9f5b0237d1e40e9bfc28512164",
     "KB/SecantComparison.lean": "a61c22db829ca0cec4e068bb6a404321660aa0802e571d7a91df383a6893f325",
     "KB/SecantContradiction.lean": "4126f2851716b06486ae4355105caa08e2e245970025322611e3479e440ccbc3",
@@ -131,6 +136,7 @@
     "KB/TrapJoin.lean": "714ac1989501c00733688414fab01a816902f914db1ea7bdda245c66025a9819",
     "KB/TrapTracks.lean": "f0353f1db6def9bb0cd23315aad3422c26d0a29970b14553ec827bd9a3402cd0",
     "KB/Unbounded.lean": "ba028953ffe44b1e98a6e6cc05d7e5b0fe7c7f8d4076d4b8e1f24d0703e7abd0",
+    "KB/YoccozInterior.lean": "92996d4b06494d9869bf199166414d3850c6875ca35de2368b89f076abde1153",
     "LICENSE-Kurik": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "LICENSE-Mathlib": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
     "LICENSE-TauCeti": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
