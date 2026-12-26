@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LiftRetractionBasic
+import MandelbrotArea.LiftRetractionClip
+import MandelbrotArea.LiftRetractionContinuous
+import MandelbrotArea.LiftRetractionGrow
+import MandelbrotArea.LiftRetractionInverse
+import MandelbrotArea.LiftRetractionMain
+import MandelbrotArea.LiftRetractionSquare
 import MandelbrotArea.VisitWordBasic
 import MandelbrotArea.VisitWordCount
 import MandelbrotArea.VisitWordFirst
@@ -4230,6 +4237,26 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Grown
+#check Periods.Renorm.Coverage.Surface.clipAt
+#check Periods.Renorm.Coverage.Surface.clipChart
+#check Periods.Renorm.Coverage.Surface.clip_radius
+#check Periods.Renorm.Coverage.Surface.clipAt_zero
+#check Periods.Renorm.Coverage.Surface.clipAt_one
+#check Periods.Renorm.Coverage.Surface.clipAt_fix
+#check Periods.Renorm.Coverage.Surface.clipAt_in
+#check Periods.Renorm.Coverage.Surface.clipAt_out
+#check Periods.Renorm.Coverage.Surface.clipAt_cont
+#check Periods.Renorm.Coverage.Surface.clipAt_square
+#check Periods.Renorm.Coverage.Surface.ClosedChart.grown
+#check Periods.Renorm.Coverage.Surface.Grown.image_open
+#check Periods.Renorm.Coverage.Surface.Grown.inv_cont
+#check Periods.Renorm.Coverage.Surface.Grown.contains
+#check Periods.Renorm.Coverage.Surface.Grown.safe
+#check Periods.Renorm.Coverage.Surface.Grown.fixed
+#check Periods.Renorm.Coverage.Surface.Grown.square_cont
+#check Periods.Renorm.Coverage.Surface.Grown.retract
+#check Periods.Renorm.Coverage.Surface.Projection.move_path
 #check Periods.Renorm.Coverage.Surface.Passage.seen
 #check Periods.Renorm.Coverage.Surface.ReturnsOn
 #check Periods.Renorm.Coverage.Surface.seen_count
@@ -16918,6 +16945,26 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Grown
+#print axioms Periods.Renorm.Coverage.Surface.clipAt
+#print axioms Periods.Renorm.Coverage.Surface.clipChart
+#print axioms Periods.Renorm.Coverage.Surface.clip_radius
+#print axioms Periods.Renorm.Coverage.Surface.clipAt_zero
+#print axioms Periods.Renorm.Coverage.Surface.clipAt_one
+#print axioms Periods.Renorm.Coverage.Surface.clipAt_fix
+#print axioms Periods.Renorm.Coverage.Surface.clipAt_in
+#print axioms Periods.Renorm.Coverage.Surface.clipAt_out
+#print axioms Periods.Renorm.Coverage.Surface.clipAt_cont
+#print axioms Periods.Renorm.Coverage.Surface.clipAt_square
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.grown
+#print axioms Periods.Renorm.Coverage.Surface.Grown.image_open
+#print axioms Periods.Renorm.Coverage.Surface.Grown.inv_cont
+#print axioms Periods.Renorm.Coverage.Surface.Grown.contains
+#print axioms Periods.Renorm.Coverage.Surface.Grown.safe
+#print axioms Periods.Renorm.Coverage.Surface.Grown.fixed
+#print axioms Periods.Renorm.Coverage.Surface.Grown.square_cont
+#print axioms Periods.Renorm.Coverage.Surface.Grown.retract
+#print axioms Periods.Renorm.Coverage.Surface.Projection.move_path
 #print axioms Periods.Renorm.Coverage.Surface.Passage.seen
 #print axioms Periods.Renorm.Coverage.Surface.ReturnsOn
 #print axioms Periods.Renorm.Coverage.Surface.seen_count

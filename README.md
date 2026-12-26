@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Enlarging a target disk preserves its lifted components](InfiniteCoverage.md#enlarging-a-target-disk-preserves-its-lifted-components). A relative path above a small enlargement retracts without changing endpoints.
+
 [Counting lifted visits in a physical word](InfiniteCoverage.md#counting-lifted-visits-in-a-physical-word). A one-gap return property suffices for the word-length bound.
 
 [A change of lifted component gives a physical gap](InfiniteCoverage.md#a-change-of-lifted-component-gives-a-physical-gap). Compactness on each side isolates a genuine change, even among infinitely many contacts.

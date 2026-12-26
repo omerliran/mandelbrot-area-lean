@@ -1613,3 +1613,9 @@ Consequently if each closed prefix visits at most $b$ components, the union of a
 For the upper bound, [a part of the word containing no significant gap stays on one component at all its contact times](MandelbrotArea/VisitWordQuiet.lean). Otherwise the change lemma gives a gap contradicting the peripheral return assumption. [A significant gap contributes no open-time contacts](MandelbrotArea/VisitWordSplit.lean). [Induction counts one component per intervening part](MandelbrotArea/VisitWordCount.lean), including the final one. [The actual word and the recorded word have the same length](MandelbrotArea/VisitWordRealize.lean). [The first hit of each visited component is attained](MandelbrotArea/VisitWordFirst.lean).
 
 The peripheral return assumption requires comparing an ordinary lift of the gap with the lift in the common punctured cover.
+
+## Enlarging a target disk preserves its lifted components
+
+[Two lifts above the original disk that can be joined over a sufficiently small enlargement were already joined over the original disk](MandelbrotArea/LiftRetractionMain.lean). [Choose the larger chart to contain no new punctures](MandelbrotArea/LiftRetractionGrow.lean). The original punctures are all strictly interior.
+
+[In chart coordinates](MandelbrotArea/LiftRetractionInverse.lean) [clip to a radius decreasing continuously from the enlarged radius to one](MandelbrotArea/LiftRetractionContinuous.lean). [All exterior points stay outside the old interior and the closed old disk stays fixed](MandelbrotArea/LiftRetractionClip.lean). The projected path therefore deforms without crossing any puncture. [Lifting with both ends fixed](MandelbrotArea/LiftRetractionSquare.lean) places the new path above the original disk.
