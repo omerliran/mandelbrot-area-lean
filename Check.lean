@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StripMeanBasic
+import MandelbrotArea.StripMeanHeight
+import MandelbrotArea.StripMeanIdentity
+import MandelbrotArea.StripMeanInverse
+import MandelbrotArea.StripMeanMain
+import MandelbrotArea.StripMeanRect
+import MandelbrotArea.StripMeanTwo
 import MandelbrotArea.AnalyticPieceBasic
 import MandelbrotArea.AnalyticPieceMain
 import MandelbrotArea.AnalyticPiecePointed
@@ -3481,6 +3488,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.StripShift
+#check Periods.Renorm.Coverage.Surface.heightIntegral
+#check Periods.Renorm.Coverage.Surface.line_mem
+#check Periods.Renorm.Coverage.Surface.StripShift.cont
+#check Periods.Renorm.Coverage.Surface.StripShift.integral_im
+#check Periods.Renorm.Coverage.Surface.StripShift.pos_integral
+#check Periods.Renorm.Coverage.Surface.StripShift.le_integral
+#check Periods.Renorm.Coverage.Surface.StripShift.difference
+#check Periods.Renorm.Coverage.Surface.StripShift.width
+#check Periods.Renorm.Coverage.Surface.StripShift.positive
+#check Periods.Renorm.Coverage.Surface.StripShift.inverse
+#check Periods.Renorm.Coverage.Surface.StripShift.compare
+#check Periods.Renorm.Coverage.Surface.StripShift.period_bound
+#check Periods.Renorm.Coverage.Surface.StripShift.rect
+#check Periods.Renorm.Coverage.Surface.slope_limit
+#check Periods.Renorm.Coverage.Surface.slope_pos
 #check Periods.Renorm.Coverage.Windows.Weak.layer_closed
 #check Periods.Renorm.Coverage.Windows.Weak.coords_closed
 #check Periods.Renorm.Coverage.Windows.Block.rectangles
@@ -14518,6 +14541,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.StripShift
+#print axioms Periods.Renorm.Coverage.Surface.heightIntegral
+#print axioms Periods.Renorm.Coverage.Surface.line_mem
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.cont
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.integral_im
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.pos_integral
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.le_integral
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.difference
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.width
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.positive
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.inverse
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.compare
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.period_bound
+#print axioms Periods.Renorm.Coverage.Surface.StripShift.rect
+#print axioms Periods.Renorm.Coverage.Surface.slope_limit
+#print axioms Periods.Renorm.Coverage.Surface.slope_pos
 #print axioms Periods.Renorm.Coverage.Windows.Weak.layer_closed
 #print axioms Periods.Renorm.Coverage.Windows.Weak.coords_closed
 #print axioms Periods.Renorm.Coverage.Windows.Block.rectangles

@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Comparing widths by integration](InfiniteCoverage.md#comparing-widths-by-integration). A horizontal mean gives both width inequalities for an injective strip lift containing a full substrip, and detects the sign of a covering increment.
+
 [Disjoint rectangles for the primary return disks](InfiniteCoverage.md#disjoint-rectangles-for-the-primary-return-disks). The finite block itself supplies the analytic charts, the covering and both passage estimates at each stage through eight turns.
 
 [Closed analytic disks under degree two](InfiniteCoverage.md#closed-analytic-disks-under-degree-two). The complete quadratic pullback of a closed analytic disk containing the critical value in its interior has a chart injective past the rim.

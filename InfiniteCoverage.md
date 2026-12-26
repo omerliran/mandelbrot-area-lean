@@ -752,3 +752,20 @@ $$
 where $w_i$ is the horizontal period in the strip of height one at that label.
 
 The base layer uses a scaled chart. For each successive layer the [marked itinerary puts the critical value in the previous interior](MandelbrotArea/AnalyticPieceBasic.lean), so the complete pullback has an enlarged analytic chart. The [physical branches transport these charts](MandelbrotArea/AnalyticPiecePointed.lean), with distinct labels disjoint even at different depths. The [stage bound](MandelbrotArea/AnalyticPieceSystem.lean) ensures there are enough turns to mark all centers. No independent layout or rectangle hypothesis remains in this step. The estimates apply stage by stage. They leave open the comparison of periods at different stages and the polynomial crossing estimates needed for uniform separation.
+
+## Comparing widths by integration
+
+Let $f$ be analytic on $0<\Im z<h$ and satisfy $f(z+p)=f(z)+q$, where $p>0$ and $q$ is real. Write $I(t)$ for the integral of $\Im f(x+it)$ over $0\le x\le p$. Integrating around a [rectangle between heights $s,t$](MandelbrotArea/StripMeanRect.lean) gives
+
+$$
+I(t)-I(s)=(t-s)q.
+$$
+
+The two vertical integrals cancel except for the translation increment. If the image lies in $0<\Im z<H$, then [taking interior heights to the two ends](MandelbrotArea/StripMeanIdentity.lean) gives $hq\le pH$. If the image height tends uniformly to zero at the bottom, $q>0$ since $I(h/2)>0$.
+
+Two [consequences for lifts](MandelbrotArea/StripMeanMain.lean) use strips of height one.
+
+* An injective lift with $q>0$ whose image contains the full strip $a<\Im z<b$ satisfies $(b-a)p\le q\le p$. For the first inequality apply the same bound to the [inverse on this smaller strip](MandelbrotArea/StripMeanInverse.lean).
+* If the lift sends the lower end to the lower end and the increment is an integer multiple of a positive target period, that integer is positive. Thus the target period is at most $p$ even before computing the exact degree.
+
+These facts require no continuous extension to the boundary. In applications to primary disks it remains to construct the appropriate lifts and verify their hypotheses.
