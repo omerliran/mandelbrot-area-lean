@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SingleCutAway
+import MandelbrotArea.SingleCutBasic
+import MandelbrotArea.SingleCutDiagonal
+import MandelbrotArea.SingleCutDown
+import MandelbrotArea.SingleCutEdge
+import MandelbrotArea.SingleCutFixed
+import MandelbrotArea.SingleCutHull
+import MandelbrotArea.SingleCutInject
+import MandelbrotArea.SingleCutLift
+import MandelbrotArea.SingleCutPath
+import MandelbrotArea.SingleCutReflect
+import MandelbrotArea.SingleCutRetract
+import MandelbrotArea.SingleCutTurn
 import MandelbrotArea.SeedStripBasic
 import MandelbrotArea.SeedStripCone
 import MandelbrotArea.SeedStripContact
@@ -3149,6 +3162,35 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Windows.Away.start
+#check Periods.Renorm.Coverage.Windows.Away.finish
+#check Periods.Renorm.Coverage.Windows.Away.trans
+#check Periods.Renorm.Coverage.Windows.Away.back
+#check Periods.Renorm.Coverage.Windows.Away.map
+#check Periods.Renorm.Coverage.Windows.Away
+#check Periods.Renorm.Coverage.Windows.Diagonals
+#check Periods.Renorm.Coverage.Windows.SingleCut
+#check Periods.Renorm.Coverage.Windows.webGraph
+#check Periods.Renorm.Coverage.Windows.pushed_zero
+#check Periods.Renorm.Coverage.Windows.SingleCut.diagonals
+#check Periods.Renorm.Coverage.Windows.Rays.single_cut
+#check Periods.Renorm.Coverage.Windows.Rays.diagonals
+#check Periods.Renorm.Coverage.Windows.Rays.edge_cut
+#check Periods.Renorm.Coverage.Windows.Rays.exact_path
+#check Periods.Renorm.Coverage.Windows.Rays.unique_above
+#check Periods.Renorm.Coverage.Windows.joined_on_cut
+#check Periods.Renorm.Coverage.Windows.Rays.off_cut
+#check Periods.Renorm.Coverage.Windows.Rays.off_injective
+#check Periods.Renorm.Coverage.Windows.Rays.down
+#check Periods.Renorm.Coverage.Windows.Rays.different
+#check Periods.Renorm.Coverage.Windows.webGraph.lift
+#check Periods.Renorm.Coverage.Windows.projectPath.inject
+#check Periods.Renorm.Coverage.Windows.SingleCut.distinct
+#check Periods.Renorm.Coverage.Windows.SingleCut.reflect
+#check Periods.Renorm.Coverage.Windows.SingleCut.detour
+#check Periods.Renorm.Coverage.Windows.Same.back
+#check Periods.Renorm.Coverage.Windows.late_back
+#check Periods.Renorm.Coverage.Windows.webGraph.back
 #check Periods.Renorm.Coverage.Windows.invertAt
 #check Periods.Renorm.Coverage.Windows.undoAt
 #check Periods.Renorm.Coverage.Windows.seedMap
@@ -13252,6 +13294,35 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Windows.Away.start
+#print axioms Periods.Renorm.Coverage.Windows.Away.finish
+#print axioms Periods.Renorm.Coverage.Windows.Away.trans
+#print axioms Periods.Renorm.Coverage.Windows.Away.back
+#print axioms Periods.Renorm.Coverage.Windows.Away.map
+#print axioms Periods.Renorm.Coverage.Windows.Away
+#print axioms Periods.Renorm.Coverage.Windows.Diagonals
+#print axioms Periods.Renorm.Coverage.Windows.SingleCut
+#print axioms Periods.Renorm.Coverage.Windows.webGraph
+#print axioms Periods.Renorm.Coverage.Windows.pushed_zero
+#print axioms Periods.Renorm.Coverage.Windows.SingleCut.diagonals
+#print axioms Periods.Renorm.Coverage.Windows.Rays.single_cut
+#print axioms Periods.Renorm.Coverage.Windows.Rays.diagonals
+#print axioms Periods.Renorm.Coverage.Windows.Rays.edge_cut
+#print axioms Periods.Renorm.Coverage.Windows.Rays.exact_path
+#print axioms Periods.Renorm.Coverage.Windows.Rays.unique_above
+#print axioms Periods.Renorm.Coverage.Windows.joined_on_cut
+#print axioms Periods.Renorm.Coverage.Windows.Rays.off_cut
+#print axioms Periods.Renorm.Coverage.Windows.Rays.off_injective
+#print axioms Periods.Renorm.Coverage.Windows.Rays.down
+#print axioms Periods.Renorm.Coverage.Windows.Rays.different
+#print axioms Periods.Renorm.Coverage.Windows.webGraph.lift
+#print axioms Periods.Renorm.Coverage.Windows.projectPath.inject
+#print axioms Periods.Renorm.Coverage.Windows.SingleCut.distinct
+#print axioms Periods.Renorm.Coverage.Windows.SingleCut.reflect
+#print axioms Periods.Renorm.Coverage.Windows.SingleCut.detour
+#print axioms Periods.Renorm.Coverage.Windows.Same.back
+#print axioms Periods.Renorm.Coverage.Windows.late_back
+#print axioms Periods.Renorm.Coverage.Windows.webGraph.back
 #print axioms Periods.Renorm.Coverage.Windows.invertAt
 #print axioms Periods.Renorm.Coverage.Windows.undoAt
 #print axioms Periods.Renorm.Coverage.Windows.seedMap

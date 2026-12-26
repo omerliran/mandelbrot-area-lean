@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Separating fibers with one cut](InfiniteCoverage.md#separating-fibers-with-one-cut). One escaping ray separates the two preimages along any walk off zero. Lean proves fixed-end uniqueness before filling and transfers the diagonal property to all depths.
+
 [Starting from a framed diagram](InfiniteCoverage.md#starting-from-a-framed-diagram). The distance bound at five periods now uses just lift-and-join realizations and a compact diagram with explicit local conditions. Lean constructs the seed from a short segment in inverted coordinates.
 
 [Removing the rays one at a time](InfiniteCoverage.md#removing-the-rays-one-at-a-time). Lean now derives uniqueness and doubling from a single seed strip and bypass, constructing every local deformation in an arbitrarily small neighborhood of the corresponding ray.

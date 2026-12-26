@@ -375,3 +375,16 @@ Lean now [constructs the seed](MandelbrotArea/SeedStripDiagram.lean) with its st
 3. Inside that component [move the other end](MandelbrotArea/SeedStripMove.lean) to the inverted infinity with a translation and rotation near the end. Invert back and change time to obtain exactly the negative real tail. A thin rectangle around the segment gives the chart. The local [V-shaped detour](MandelbrotArea/SeedStripDetour.lean) uses coordinates $r(2|u|-1,u)$ for $-1\le u\le1$. It crosses the axis at the negative coordinate $-r$, missing the open ray.
 
 The explicit hypotheses on the diagram still need to be supplied by the metric construction. The theorem does not assume disjointness of arbitrary chosen representatives or of all the lifted strips.
+
+## Separating fibers with one cut
+
+Let $M$ be the primary marks, $M_j=F^{-j}M$, and $G_j$ the [graph](MandelbrotArea/SingleCutBasic.lean) on $M_j$ obtained by lifting the full family of paths passing all sufficiently late tests. Edges have distinct endpoints. Even if the projected ends are initially allowed to coincide, Lean [proves they differ](MandelbrotArea/SingleCutInject.lean).
+
+For a finite walk in $G_{j+1}$ off zero, choose one late ray whose $j$-th successor starts at $P(x)$. For each edge lift the homotopy to its avoidance witness through all $j+1$ steps. The resulting one-step image misses the successor ray, including its start. This uses both the open-path condition and avoidance of zero at the vertices. The compact one-step image of the concatenation has entire-function hull missing $P(x)$, since the ray escapes. A [continuous square root](MandelbrotArea/SingleCutHull.lean) of $P^{-1}(z)-x$ on this hull therefore separates opposite points. Equal one-step images force equal endpoints.
+
+Two consequences will be useful.
+
+* [A fixed pair of distinct endpoints](MandelbrotArea/SingleCutFixed.lean) determines at most one class relative to **all** the marks of $M_j$, given uniqueness at the base. Prescribing just one endpoint can allow branching at intermediate visits to zero.
+* [Diagonals pull back](MandelbrotArea/SingleCutDown.lean). Suppose two distinct neighbors of a vertex can reach one another off that vertex. The desired conclusion is an edge between them with different base labels. It suffices to show this in $G_0$. To transfer one step, retain the component of the middle vertex after deleting zero, adjoin zero, and [send all other vertices to zero](MandelbrotArea/SingleCutRetract.lean). An edge stays an edge or collapses to a point. On the retained set projection is injective and reflects adjacency by lifting from a nonzero end. When the middle vertex is zero, use the component containing the detour itself.
+
+These arguments require no assumption on how all edges lift together. The diagonal at the base, the use of disjoint groups of forced crossings and the analytic width estimates are separate steps.
