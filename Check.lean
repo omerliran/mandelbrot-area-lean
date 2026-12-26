@@ -12,6 +12,31 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CommonReturnAlong
+import MandelbrotArea.CommonReturnBasic
+import MandelbrotArea.CommonReturnCarry
+import MandelbrotArea.CommonReturnCenter
+import MandelbrotArea.CommonReturnCommon
+import MandelbrotArea.CommonReturnConnected
+import MandelbrotArea.CommonReturnDepth
+import MandelbrotArea.CommonReturnEquality
+import MandelbrotArea.CommonReturnHull
+import MandelbrotArea.CommonReturnIsolate
+import MandelbrotArea.CommonReturnIterate
+import MandelbrotArea.CommonReturnJoint
+import MandelbrotArea.CommonReturnLifts
+import MandelbrotArea.CommonReturnLimit
+import MandelbrotArea.CommonReturnModel
+import MandelbrotArea.CommonReturnPull
+import MandelbrotArea.CommonReturnShared
+import MandelbrotArea.CommonReturnSurvive
+import MandelbrotArea.CommonReturnTests
+import MandelbrotArea.CommonReturnTrailDisk
+import MandelbrotArea.CommonReturnTrailGlue
+import MandelbrotArea.CommonReturnTrailMove
+import MandelbrotArea.CommonReturnTrailShift
+import MandelbrotArea.CommonReturnTrailShiftJoin
+import MandelbrotArea.CommonReturnTrails
 import MandelbrotArea.ReturnFrameAmple
 import MandelbrotArea.ReturnFrameApart
 import MandelbrotArea.ReturnFrameBasic
@@ -2924,6 +2949,77 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Windows.inverse_move
+#check Periods.Renorm.Coverage.Windows.chart_along
+#check Periods.Renorm.Coverage.Windows.Along
+#check Periods.Renorm.Coverage.Windows.Model
+#check Periods.Renorm.Coverage.Windows.Model.forward
+#check Periods.Renorm.Coverage.Windows.Model.inside
+#check Periods.Renorm.Coverage.Windows.Model.compact
+#check Periods.Renorm.Coverage.Windows.Model.value
+#check Periods.Renorm.Coverage.Windows.Model.maps
+#check Periods.Renorm.Coverage.Windows.Model.mem
+#check Periods.Renorm.Coverage.Windows.Model.back
+#check Periods.Renorm.Coverage.Windows.central_existence
+#check Periods.Renorm.Coverage.Windows.central_persists
+#check Periods.Renorm.Coverage.Windows.automatic_carry
+#check Periods.Renorm.Coverage.Windows.centralChoices
+#check Periods.Renorm.Coverage.Windows.central_trails
+#check Periods.Renorm.Coverage.Windows.Weak.round
+#check Periods.Renorm.Coverage.Windows.Weak.no_intermediate
+#check Periods.Renorm.Coverage.Windows.Weak.value_mem
+#check Periods.Renorm.Coverage.Windows.mark_orbit
+#check Periods.Renorm.Coverage.Windows.Weak.delay
+#check Periods.Renorm.Coverage.Windows.central_overlap
+#check Periods.Renorm.Coverage.Windows.common_points
+#check Periods.Renorm.Coverage.Windows.pull_preconnected
+#check Periods.Renorm.Coverage.Windows.Model.connected
+#check Periods.Renorm.Coverage.Windows.common_depth
+#check Periods.Renorm.Coverage.Windows.Model.subset_of_joint
+#check Periods.Renorm.Coverage.Windows.Along.same
+#check Periods.Renorm.Coverage.Windows.Along.hull_image
+#check Periods.Renorm.Coverage.Windows.Model.hull_inside
+#check Periods.Renorm.Coverage.Windows.Model.exit
+#check Periods.Renorm.Coverage.Windows.local_isolated
+#check Periods.Renorm.Coverage.Windows.Along.agree
+#check Periods.Renorm.Coverage.Windows.Along.iterate
+#check Periods.Renorm.Coverage.Windows.Along.filled_image
+#check Periods.Renorm.Coverage.Windows.Along.upper
+#check Periods.Renorm.Coverage.Windows.Along.joint
+#check Periods.Renorm.Coverage.Windows.Model.lifts
+#check Periods.Renorm.Coverage.Windows.weak_model
+#check Periods.Renorm.Coverage.Windows.Frame.odd
+#check Periods.Renorm.Coverage.Windows.chart_model
+#check Periods.Renorm.Coverage.Windows.pull_disk
+#check Periods.Renorm.Coverage.Windows.intersect_disk
+#check Periods.Renorm.Coverage.Windows.Model.open_image
+#check Periods.Renorm.Coverage.Windows.Model.common_back
+#check Periods.Renorm.Coverage.Windows.survives
+#check Periods.Renorm.Coverage.Windows.survives_mono
+#check Periods.Renorm.Coverage.Windows.Weak.early_point
+#check Periods.Renorm.Coverage.Windows.Weak.long
+#check Periods.Renorm.Coverage.Windows.survives_limit
+#check Periods.Renorm.Coverage.Windows.Along.tested
+#check Periods.Renorm.Coverage.Windows.Round.path
+#check Periods.Renorm.Coverage.Windows.Round.join
+#check Periods.Renorm.Coverage.Windows.Round.bridge
+#check Periods.Renorm.Coverage.Windows.Persists.local_paths
+#check Periods.Renorm.Coverage.Windows.ratio_carry
+#check Periods.Renorm.Coverage.Windows.shift_eval
+#check Periods.Renorm.Coverage.Windows.shift_range
+#check Periods.Renorm.Coverage.Windows.physical_move
+#check Periods.Renorm.Coverage.Windows.shift_continuous
+#check Periods.Renorm.Coverage.Windows.shift_ends
+#check Periods.Renorm.Coverage.Windows.shift_self
+#check Periods.Renorm.Coverage.Windows.shift_join
+#check Periods.Renorm.Coverage.Windows.trails
+#check Periods.Renorm.Coverage.Windows.Round
+#check Periods.Renorm.Coverage.Windows.trails_mono
+#check Periods.Renorm.Coverage.Windows.Round.opened
+#check Periods.Renorm.Coverage.Windows.Round.connected
+#check Periods.Renorm.Coverage.Windows.shiftPath
+#check Periods.Renorm.Coverage.Windows.avoid
+#check Periods.Renorm.Coverage.Windows.Persists
 #check Periods.Renorm.Coverage.Windows.Paths
 #check Periods.Renorm.Coverage.Windows.frames_suffice
 #check Periods.Renorm.Coverage.Windows.fixed_apart
@@ -12444,6 +12540,77 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Windows.inverse_move
+#print axioms Periods.Renorm.Coverage.Windows.chart_along
+#print axioms Periods.Renorm.Coverage.Windows.Along
+#print axioms Periods.Renorm.Coverage.Windows.Model
+#print axioms Periods.Renorm.Coverage.Windows.Model.forward
+#print axioms Periods.Renorm.Coverage.Windows.Model.inside
+#print axioms Periods.Renorm.Coverage.Windows.Model.compact
+#print axioms Periods.Renorm.Coverage.Windows.Model.value
+#print axioms Periods.Renorm.Coverage.Windows.Model.maps
+#print axioms Periods.Renorm.Coverage.Windows.Model.mem
+#print axioms Periods.Renorm.Coverage.Windows.Model.back
+#print axioms Periods.Renorm.Coverage.Windows.central_existence
+#print axioms Periods.Renorm.Coverage.Windows.central_persists
+#print axioms Periods.Renorm.Coverage.Windows.automatic_carry
+#print axioms Periods.Renorm.Coverage.Windows.centralChoices
+#print axioms Periods.Renorm.Coverage.Windows.central_trails
+#print axioms Periods.Renorm.Coverage.Windows.Weak.round
+#print axioms Periods.Renorm.Coverage.Windows.Weak.no_intermediate
+#print axioms Periods.Renorm.Coverage.Windows.Weak.value_mem
+#print axioms Periods.Renorm.Coverage.Windows.mark_orbit
+#print axioms Periods.Renorm.Coverage.Windows.Weak.delay
+#print axioms Periods.Renorm.Coverage.Windows.central_overlap
+#print axioms Periods.Renorm.Coverage.Windows.common_points
+#print axioms Periods.Renorm.Coverage.Windows.pull_preconnected
+#print axioms Periods.Renorm.Coverage.Windows.Model.connected
+#print axioms Periods.Renorm.Coverage.Windows.common_depth
+#print axioms Periods.Renorm.Coverage.Windows.Model.subset_of_joint
+#print axioms Periods.Renorm.Coverage.Windows.Along.same
+#print axioms Periods.Renorm.Coverage.Windows.Along.hull_image
+#print axioms Periods.Renorm.Coverage.Windows.Model.hull_inside
+#print axioms Periods.Renorm.Coverage.Windows.Model.exit
+#print axioms Periods.Renorm.Coverage.Windows.local_isolated
+#print axioms Periods.Renorm.Coverage.Windows.Along.agree
+#print axioms Periods.Renorm.Coverage.Windows.Along.iterate
+#print axioms Periods.Renorm.Coverage.Windows.Along.filled_image
+#print axioms Periods.Renorm.Coverage.Windows.Along.upper
+#print axioms Periods.Renorm.Coverage.Windows.Along.joint
+#print axioms Periods.Renorm.Coverage.Windows.Model.lifts
+#print axioms Periods.Renorm.Coverage.Windows.weak_model
+#print axioms Periods.Renorm.Coverage.Windows.Frame.odd
+#print axioms Periods.Renorm.Coverage.Windows.chart_model
+#print axioms Periods.Renorm.Coverage.Windows.pull_disk
+#print axioms Periods.Renorm.Coverage.Windows.intersect_disk
+#print axioms Periods.Renorm.Coverage.Windows.Model.open_image
+#print axioms Periods.Renorm.Coverage.Windows.Model.common_back
+#print axioms Periods.Renorm.Coverage.Windows.survives
+#print axioms Periods.Renorm.Coverage.Windows.survives_mono
+#print axioms Periods.Renorm.Coverage.Windows.Weak.early_point
+#print axioms Periods.Renorm.Coverage.Windows.Weak.long
+#print axioms Periods.Renorm.Coverage.Windows.survives_limit
+#print axioms Periods.Renorm.Coverage.Windows.Along.tested
+#print axioms Periods.Renorm.Coverage.Windows.Round.path
+#print axioms Periods.Renorm.Coverage.Windows.Round.join
+#print axioms Periods.Renorm.Coverage.Windows.Round.bridge
+#print axioms Periods.Renorm.Coverage.Windows.Persists.local_paths
+#print axioms Periods.Renorm.Coverage.Windows.ratio_carry
+#print axioms Periods.Renorm.Coverage.Windows.shift_eval
+#print axioms Periods.Renorm.Coverage.Windows.shift_range
+#print axioms Periods.Renorm.Coverage.Windows.physical_move
+#print axioms Periods.Renorm.Coverage.Windows.shift_continuous
+#print axioms Periods.Renorm.Coverage.Windows.shift_ends
+#print axioms Periods.Renorm.Coverage.Windows.shift_self
+#print axioms Periods.Renorm.Coverage.Windows.shift_join
+#print axioms Periods.Renorm.Coverage.Windows.trails
+#print axioms Periods.Renorm.Coverage.Windows.Round
+#print axioms Periods.Renorm.Coverage.Windows.trails_mono
+#print axioms Periods.Renorm.Coverage.Windows.Round.opened
+#print axioms Periods.Renorm.Coverage.Windows.Round.connected
+#print axioms Periods.Renorm.Coverage.Windows.shiftPath
+#print axioms Periods.Renorm.Coverage.Windows.avoid
+#print axioms Periods.Renorm.Coverage.Windows.Persists
 #print axioms Periods.Renorm.Coverage.Windows.Paths
 #print axioms Periods.Renorm.Coverage.Windows.frames_suffice
 #print axioms Periods.Renorm.Coverage.Windows.fixed_apart

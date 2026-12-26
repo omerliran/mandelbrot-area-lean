@@ -2,7 +2,9 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
-[Constructing the parameter windows](InfiniteCoverage.md#constructing-the-parameter-windows). Lean proves openness and compactness at the boundary for normalized return disks. A uniform bound on the number of further returns before exit implies the required boundary separation. The disk estimates and comparison of path classes still need geometric proofs.
+[Comparing different return disks](InfiniteCoverage.md#comparing-different-return-disks). For any two weak witnesses, a fixed survival depth puts every surviving point in the component of the overlap containing zero. Lean proves equality of the two limiting filled sets and removes the central path assumption for the uniqueness of a center.
+
+[Constructing the parameter windows](InfiniteCoverage.md#constructing-the-parameter-windows). Lean proves openness and compactness at the boundary for normalized return disks. A uniform bound on the number of further returns before exit implies the required boundary separation. The disk estimates and frontier path comparisons still need geometric proofs.
 
 [A finite parameter test](InfiniteCoverage.md#a-finite-parameter-test). Lean derives a center estimate from finitely many nested parameter windows, with one depth bound valid across all periods. The proof counts roots with multiplicities and identifies the exact center.
 
