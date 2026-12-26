@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PaidArcActive
+import MandelbrotArea.PaidArcAlign
+import MandelbrotArea.PaidArcBasic
+import MandelbrotArea.PaidArcCost
+import MandelbrotArea.PaidArcEligible
+import MandelbrotArea.PaidArcMain
+import MandelbrotArea.PaidArcPatch
+import MandelbrotArea.PaidArcShift
+import MandelbrotArea.PaidArcTest
 import MandelbrotArea.MoveHitBasic
 import MandelbrotArea.MoveHitCard
 import MandelbrotArea.MoveHitFirst
@@ -4354,6 +4363,17 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.HitGap.active
+#check Periods.Renorm.Coverage.Surface.StripArc.align
+#check Periods.Renorm.Coverage.Surface.shiftedInverse
+#check Periods.Renorm.Coverage.Surface.shiftedInverse_cancel
+#check Periods.Renorm.Coverage.Surface.StripArc.ball_at
+#check Periods.Renorm.Coverage.Surface.shiftedInverse_weight
+#check Periods.Renorm.Coverage.Surface.StripArc.eligible
+#check Periods.Renorm.Coverage.Surface.SignedLayout.test_gap
+#check Periods.Renorm.Coverage.Surface.HitGap.arc_patch
+#check Periods.Renorm.Coverage.Surface.OverStrip.shift
+#check Periods.Renorm.Coverage.Surface.HitGap.paid
 #check Periods.Renorm.Coverage.Surface.Deck.mem_image_on
 #check Periods.Renorm.Coverage.Surface.Deck.undo_set
 #check Periods.Renorm.Coverage.Surface.Deck.card_move
@@ -17259,6 +17279,17 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.HitGap.active
+#print axioms Periods.Renorm.Coverage.Surface.StripArc.align
+#print axioms Periods.Renorm.Coverage.Surface.shiftedInverse
+#print axioms Periods.Renorm.Coverage.Surface.shiftedInverse_cancel
+#print axioms Periods.Renorm.Coverage.Surface.StripArc.ball_at
+#print axioms Periods.Renorm.Coverage.Surface.shiftedInverse_weight
+#print axioms Periods.Renorm.Coverage.Surface.StripArc.eligible
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.test_gap
+#print axioms Periods.Renorm.Coverage.Surface.HitGap.arc_patch
+#print axioms Periods.Renorm.Coverage.Surface.OverStrip.shift
+#print axioms Periods.Renorm.Coverage.Surface.HitGap.paid
 #print axioms Periods.Renorm.Coverage.Surface.Deck.mem_image_on
 #print axioms Periods.Renorm.Coverage.Surface.Deck.undo_set
 #print axioms Periods.Renorm.Coverage.Surface.Deck.card_move

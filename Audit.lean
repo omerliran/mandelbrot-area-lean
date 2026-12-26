@@ -29,8 +29,8 @@ import MandelbrotArea.LocalCubicLapTwice
 import MandelbrotArea.LocalCubicRateCoverage
 import MandelbrotArea.LocalCubicTargetCoverage
 import MandelbrotArea.MissedReturns
-import MandelbrotArea.MoveHitMain
 import MandelbrotArea.OptimalSublevel
+import MandelbrotArea.PaidArcMain
 import MandelbrotArea.PairedCoverage
 import MandelbrotArea.PassageTest
 import MandelbrotArea.PerturbCriterion
@@ -147,5 +147,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 9987 do throwError "Expected 9987 project modules, checked {found}"
+  unless found == 9996 do throwError "Expected 9996 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

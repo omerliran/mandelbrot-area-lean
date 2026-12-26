@@ -1715,3 +1715,9 @@ At a coordinate in this window require that the projection is inside the clippin
 [A deck transformation carries every lifted island onto a lifted island](MandelbrotArea/MoveHitIsland.lean), by mapping paths in both directions. It [preserves first arrivals](MandelbrotArea/MoveHitFirst.lean) and transports [the entire set of visits](MandelbrotArea/MoveHitMet.lean) with [the same cardinality](MandelbrotArea/MoveHitCard.lean). The [inverse on the disk](MandelbrotArea/MoveHitLane.lean) supplies the new recovery map.
 
 [The base set of early first hits therefore stays identical](MandelbrotArea/MoveHitMain.lean). No measurability of this set is required. Both cuts defining the buffer are unchanged, so the new patch contains every original open prefix position of each buffered early first hit.
+
+## Charging each actual first arrival
+
+[Align the recovered gap to the chosen anchor at one open point](MandelbrotArea/PaidArcAlign.lean). By uniqueness of lifts the paths agree throughout the open gap. [Their terminal component attaches to the low band](MandelbrotArea/PaidArcEligible.lean). [Invariance of the buffers](MandelbrotArea/PaidArcPatch.lean) places [the same physical point in the active patch](MandelbrotArea/PaidArcActive.lean).
+
+For every point choose an integer period putting it strictly inside the doubled window. [Translate the physical inverse in the opposite direction](MandelbrotArea/PaidArcShift.lean). [Its weight is unchanged](MandelbrotArea/PaidArcCost.lean), so [the one physical density dominates along the original gap](MandelbrotArea/PaidArcTest.lean). No continuity of the chosen integer is needed. [An actual gap to a different lifted component departs high and arrives low](MandelbrotArea/PaidArcMain.lean), giving the full energy test.

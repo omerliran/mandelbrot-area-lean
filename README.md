@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Charging each actual first arrival](InfiniteCoverage.md#charging-each-actual-first-arrival). Changing the lift and translating the inverse puts each crossing under the common density.
+
 [Changing lift preserves the entire buffered group](InfiniteCoverage.md#changing-lift-preserves-the-entire-buffered-group). The two cuts are invariant under a common deck transformation.
 
 [A common density for all active strips](InfiniteCoverage.md#a-common-density-for-all-active-strips). Integrating local multiplicities charges all sheets together at a cost linear in the visit budget.
