@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Using one period for all unprescribed departures](InfiniteCoverage.md#using-one-period-for-all-unprescribed-departures). Periodic reindexing charges only the remaining width times the sheet count, including tests across a seam.
+
 [Bounding total transverse width by area](InfiniteCoverage.md#bounding-total-transverse-width-by-area). For a common squared density of cost $r$, families with $n>0$ disjoint tested crossings have total outer width at most $r/n^2$.
 
 [One area cost for an entire marked class](InfiniteCoverage.md#one-area-cost-for-an-entire-marked-class). One density of integral at most the span plus two tests every actual capped realization in either direction.

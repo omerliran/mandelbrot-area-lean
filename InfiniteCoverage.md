@@ -1092,3 +1092,11 @@ $$
 for **outer** length. In particular, choices of crossings can vary from leaf to leaf without a measurable selection.
 
 [Change variables on each physical rectangle](MandelbrotArea/LeafMassJacobian.lean), then [integrate along verticals](MandelbrotArea/LeafMassFubini.lean). The squared speed on a vertical is [the chart Jacobian](MandelbrotArea/LeafMassDerivative.lean). Almost every vertical has finite energy, so the disjoint crossing estimate bounds the energy below by $n^2$ on the selected set outside a null set. [Restrict the lower bound](MandelbrotArea/LeafMassOuter.lean) and [sum over disjoint physical rectangles](MandelbrotArea/LeafMassMain.lean). This uses the one global area budget just once. Constructing the required disjoint crossings in the general dynamical setting remains a separate step.
+
+## Using one period for all unprescribed departures
+
+Choose any set $R$ of directed lanes. At a fixed starting label $i$ remove the open middles of the selected entries from a half-open period of width $w_i$. Write $D_i$ for what remains. [Its exact length](MandelbrotArea/OmitBandMeasure.lean) is $w_i$ less the sum of the removed lengths.
+
+For the test, use the **open union** of enlarged strips for every unprescribed passage starting at the chosen lift of $i$. [Translate a point into the period](MandelbrotArea/OmitBandFrame.lean). Its passage translates with it. The translated passage has ordered base disjoint from each prescribed base, so the enlargement by one unit still misses each prescribed open middle. The translated point therefore lies over $D_i$.
+
+[The same translation reindexes the accessible sheets](MandelbrotArea/OmitBandPeriod.lean) at a fixed inverse mark. [Both the physical value and the Jacobian are preserved](MandelbrotArea/OmitBandCover.lean), even at the seam. Thus [the common cost for all these passages](MandelbrotArea/OmitBandMain.lean) is at most $d\,|D_i|$ for $d$ accessible sheets satisfying the indicated regularity and projection hypotheses. There is no cost per winding or per omitted class.

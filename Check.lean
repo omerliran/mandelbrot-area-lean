@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.OmitBandBasic
+import MandelbrotArea.OmitBandCover
+import MandelbrotArea.OmitBandDerivative
+import MandelbrotArea.OmitBandFamily
+import MandelbrotArea.OmitBandFrame
+import MandelbrotArea.OmitBandMain
+import MandelbrotArea.OmitBandMeasure
+import MandelbrotArea.OmitBandPeriod
 import MandelbrotArea.LeafMassBasic
 import MandelbrotArea.LeafMassDerivative
 import MandelbrotArea.LeafMassFubini
@@ -3755,6 +3763,25 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Passage.avoids
+#check Periods.Renorm.Coverage.Surface.Layout.freeStrips
+#check Periods.Renorm.Coverage.Surface.Layout.rest
+#check Periods.Renorm.Coverage.Surface.Layout.freeFrame
+#check Periods.Renorm.Coverage.Surface.PermutesSheets
+#check Periods.Renorm.Coverage.Surface.Layout.free_open
+#check Periods.Renorm.Coverage.Surface.Layout.free_sub
+#check Periods.Renorm.Coverage.Surface.Layout.free_cover
+#check Periods.Renorm.Coverage.Surface.Layout.free_cost
+#check Periods.Renorm.Coverage.Surface.stripWeight_shift
+#check Periods.Renorm.Coverage.Surface.stripWeight_eqOn
+#check Periods.Renorm.Coverage.Surface.StripTest.from_eq
+#check Periods.Renorm.Coverage.Surface.sheet_family
+#check Periods.Renorm.Coverage.Surface.Layout.rest_le
+#check Periods.Renorm.Coverage.Surface.Layout.frame_point
+#check Periods.Renorm.Coverage.Surface.Layout.sheet_cost
+#check Periods.Renorm.Coverage.Surface.Layout.frame_volume
+#check Periods.Renorm.Coverage.Surface.Layout.rest_sum
+#check Periods.Renorm.Coverage.Surface.permutes_of_complete
 #check Periods.Renorm.Coverage.Surface.Passage.leaf
 #check Periods.Renorm.Coverage.Surface.areaPull
 #check Periods.Renorm.Coverage.Surface.leafTotal
@@ -15409,6 +15436,25 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Passage.avoids
+#print axioms Periods.Renorm.Coverage.Surface.Layout.freeStrips
+#print axioms Periods.Renorm.Coverage.Surface.Layout.rest
+#print axioms Periods.Renorm.Coverage.Surface.Layout.freeFrame
+#print axioms Periods.Renorm.Coverage.Surface.PermutesSheets
+#print axioms Periods.Renorm.Coverage.Surface.Layout.free_open
+#print axioms Periods.Renorm.Coverage.Surface.Layout.free_sub
+#print axioms Periods.Renorm.Coverage.Surface.Layout.free_cover
+#print axioms Periods.Renorm.Coverage.Surface.Layout.free_cost
+#print axioms Periods.Renorm.Coverage.Surface.stripWeight_shift
+#print axioms Periods.Renorm.Coverage.Surface.stripWeight_eqOn
+#print axioms Periods.Renorm.Coverage.Surface.StripTest.from_eq
+#print axioms Periods.Renorm.Coverage.Surface.sheet_family
+#print axioms Periods.Renorm.Coverage.Surface.Layout.rest_le
+#print axioms Periods.Renorm.Coverage.Surface.Layout.frame_point
+#print axioms Periods.Renorm.Coverage.Surface.Layout.sheet_cost
+#print axioms Periods.Renorm.Coverage.Surface.Layout.frame_volume
+#print axioms Periods.Renorm.Coverage.Surface.Layout.rest_sum
+#print axioms Periods.Renorm.Coverage.Surface.permutes_of_complete
 #print axioms Periods.Renorm.Coverage.Surface.Passage.leaf
 #print axioms Periods.Renorm.Coverage.Surface.areaPull
 #print axioms Periods.Renorm.Coverage.Surface.leafTotal
