@@ -8,7 +8,7 @@
 
 [A uniform multiplier gap at centers](CenterMultiplierGap.md). Lean proves an absolute lower bound above one for the modulus of every nonzero multiplier of exact period at least the critical period, at every quadratic center. The proof uses one deep inverse branch, propagation around a critical point and finite packing across scales.
 
-[From arbitrary returns to disjoint cycles](InfiniteCoverage.md). Lean proves the hypotheses of McMullen’s Theorem 8.5 for arbitrarily large periods, including when the original returns have overlapping translates. At the other end of the argument Lean proves pointwise coverage given attracting disks. The intermediate geometric steps remain open in Lean.
+[From arbitrary returns to nested restrictions](InfiniteCoverage.md#realizing-the-group-periods). Lean proves that every grouping period above one is a genuine quadratic-like return. Each tile stays connected after deleting its contacts. The [dichotomy](MandelbrotArea/SimpleDichotomy.lean) gives either infinitely many primitive levels or an infinite satellite tail with exact predecessor periods. The uniform parameter estimates for these alternatives remain open here.
 
 [The fixed-target straightening proof](swarm/straightening/README.md#exact-sciencejournal-check) passed the local ScienceJournal judge with the original statement, full Mathlib and only standard Lean axioms. This supplies the fixed-family result needed in the finite-renormalization argument.
 

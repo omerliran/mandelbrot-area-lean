@@ -12,6 +12,40 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SimpleArc
+import MandelbrotArea.SimpleArcDefs
+import MandelbrotArea.SimpleArms
+import MandelbrotArea.SimpleAvoid
+import MandelbrotArea.SimpleChain
+import MandelbrotArea.SimpleCocycle
+import MandelbrotArea.SimpleCollapse
+import MandelbrotArea.SimpleCompare
+import MandelbrotArea.SimpleContact
+import MandelbrotArea.SimpleDichotomy
+import MandelbrotArea.SimpleDomain
+import MandelbrotArea.SimpleDomainRoot
+import MandelbrotArea.SimpleFan
+import MandelbrotArea.SimpleGrouped
+import MandelbrotArea.SimpleLadder
+import MandelbrotArea.SimpleLevel
+import MandelbrotArea.SimpleLift
+import MandelbrotArea.SimpleLinearize
+import MandelbrotArea.SimpleNesting
+import MandelbrotArea.SimpleOrbit
+import MandelbrotArea.SimpleOrder
+import MandelbrotArea.SimpleProjection
+import MandelbrotArea.SimplePush
+import MandelbrotArea.SimpleRealization
+import MandelbrotArea.SimpleRim
+import MandelbrotArea.SimpleRotation
+import MandelbrotArea.SimpleSaturation
+import MandelbrotArea.SimpleSeparate
+import MandelbrotArea.SimpleShrink
+import MandelbrotArea.SimpleSubdisks
+import MandelbrotArea.SimpleSuccessor
+import MandelbrotArea.SimpleTransfer
+import MandelbrotArea.SimpleTurns
+import MandelbrotArea.SimpleWindow
 import MandelbrotArea.StationaryAbsorb
 import MandelbrotArea.StationaryBase
 import MandelbrotArea.StationaryCentral
@@ -2841,6 +2875,98 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Fan.arc_log
+#check Periods.Renorm.Coverage.Fan.arcSet
+#check Periods.Renorm.Coverage.Fan.ArcLog
+#check Periods.Renorm.Coverage.Uncut
+#check Periods.Renorm.Coverage.primitive_of_grouping
+#check Periods.Renorm.Coverage.uncut_primitive
+#check Periods.Renorm.Coverage.uncut_saturation
+#check Periods.Renorm.Coverage.Grouped.uncut
+#check Periods.Renorm.Coverage.bridge
+#check Periods.Renorm.Coverage.Nest
+#check Periods.Renorm.Coverage.all_periods
+#check Periods.Renorm.Coverage.Nest.divides
+#check Periods.Renorm.Coverage.Nest.nested
+#check Periods.Renorm.Coverage.Nest.transition
+#check Periods.Renorm.Coverage.Nest.tail
+#check Periods.Renorm.Coverage.Fan.chart_power
+#check Periods.Renorm.Coverage.Fan.cocycle
+#check Periods.Renorm.Coverage.Fan.small_continuum
+#check Periods.Renorm.Coverage.Fan.collapse
+#check Periods.Renorm.Coverage.Fan.chartLog
+#check Periods.Renorm.Coverage.Fan.compare
+#check Periods.Renorm.Coverage.Grouping.period
+#check Periods.Renorm.Coverage.Grouping.meet
+#check Periods.Renorm.Coverage.consecutive
+#check Periods.Renorm.Coverage.SatelliteNest
+#check Periods.Renorm.Coverage.primitive_or_satellite
+#check Periods.Renorm.Coverage.hull_root
+#check Periods.Renorm.Coverage.riemann
+#check Periods.Renorm.Coverage.solid_root
+#check Periods.Renorm.Coverage.no_fan
+#check Periods.Renorm.Coverage.Grouping.saturate
+#check Periods.Renorm.Coverage.Grouping.realize
+#check Periods.Renorm.Coverage.Grouped.level
+#check Periods.Renorm.Coverage.component_iterate_succ
+#check Periods.Renorm.Coverage.Cycle.ladder
+#check Periods.Renorm.Coverage.protected_fiber_eq
+#check Periods.Renorm.Coverage.protected_fiber
+#check Periods.Renorm.Coverage.window_level
+#check Periods.Renorm.Coverage.Lift
+#check Periods.Renorm.Coverage.Lift.degree_two
+#check Periods.Renorm.Coverage.Lift.open_source
+#check Periods.Renorm.Coverage.Lift.open_target
+#check Periods.Renorm.Coverage.Lift.critical_mem
+#check Periods.Renorm.Coverage.Lift.critical_fiber
+#check Periods.Renorm.Coverage.Lift.unique
+#check Periods.Renorm.Coverage.Lift.maps
+#check Periods.Renorm.Coverage.Lift.onto
+#check Periods.Renorm.Coverage.Lift.image_eq
+#check Periods.Renorm.Coverage.Lift.proper
+#check Periods.Renorm.Coverage.Lift.component
+#check Periods.Renorm.Coverage.lift
+#check Periods.Renorm.Coverage.lift_critical
+#check Periods.Renorm.Coverage.Fan.linearize
+#check Periods.Renorm.Coverage.window_step
+#check Periods.Renorm.Coverage.in_window
+#check Periods.Renorm.Coverage.window_nesting
+#check Periods.Renorm.Coverage.Fan.match_orbit
+#check Periods.Renorm.Coverage.Grouped
+#check Periods.Renorm.Coverage.Cycle.move
+#check Periods.Renorm.Coverage.Cycle.critical_at
+#check Periods.Renorm.Coverage.Grouped.dvd
+#check Periods.Renorm.Coverage.Fan.compact_projection
+#check Periods.Renorm.Coverage.Fan.outward
+#check Periods.Renorm.Coverage.recover
+#check Periods.Renorm.Coverage.realize_saturation
+#check Periods.Renorm.Coverage.enclosed
+#check Periods.Renorm.Coverage.rim_lift
+#check Periods.Renorm.Coverage.bounded_stage
+#check Periods.Renorm.Coverage.Fan.rotation_log
+#check Periods.Renorm.Coverage.NoFan
+#check Periods.Renorm.Coverage.saturation
+#check Periods.Renorm.Coverage.stage_subset_saturation
+#check Periods.Renorm.Coverage.Saturated
+#check Periods.Renorm.Coverage.full_in_body
+#check Periods.Renorm.Coverage.Cycle.return_piece
+#check Periods.Renorm.Coverage.Grouping.saturated
+#check Periods.Renorm.Coverage.solid_connected
+#check Periods.Renorm.Coverage.component_hull
+#check Periods.Renorm.Coverage.disk_hull
+#check Periods.Renorm.Coverage.separate_disk
+#check Periods.Renorm.Coverage.shrink
+#check Periods.Renorm.Coverage.subdisks
+#check Periods.Renorm.Coverage.Grouping.dvd_larger
+#check Periods.Renorm.Coverage.Grouping.predecessor
+#check Periods.Renorm.Coverage.unbounded_grouped
+#check Periods.Renorm.Coverage.transfer
+#check Periods.Renorm.Coverage.Fan.pitch
+#check Periods.Renorm.Coverage.Fan.pitch_ne
+#check Periods.Renorm.Coverage.Fan.full_turn
+#check Periods.Renorm.Coverage.Fan.projection_log
+#check Periods.Renorm.Coverage.window
+#check Periods.Renorm.Coverage.window_chart
 #check Periods.Stationary.derivative_estimate
 #check Periods.Stationary.absorb
 #check Periods.Stationary.Focus.displ
@@ -12117,6 +12243,98 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Fan.arc_log
+#print axioms Periods.Renorm.Coverage.Fan.arcSet
+#print axioms Periods.Renorm.Coverage.Fan.ArcLog
+#print axioms Periods.Renorm.Coverage.Uncut
+#print axioms Periods.Renorm.Coverage.primitive_of_grouping
+#print axioms Periods.Renorm.Coverage.uncut_primitive
+#print axioms Periods.Renorm.Coverage.uncut_saturation
+#print axioms Periods.Renorm.Coverage.Grouped.uncut
+#print axioms Periods.Renorm.Coverage.bridge
+#print axioms Periods.Renorm.Coverage.Nest
+#print axioms Periods.Renorm.Coverage.all_periods
+#print axioms Periods.Renorm.Coverage.Nest.divides
+#print axioms Periods.Renorm.Coverage.Nest.nested
+#print axioms Periods.Renorm.Coverage.Nest.transition
+#print axioms Periods.Renorm.Coverage.Nest.tail
+#print axioms Periods.Renorm.Coverage.Fan.chart_power
+#print axioms Periods.Renorm.Coverage.Fan.cocycle
+#print axioms Periods.Renorm.Coverage.Fan.small_continuum
+#print axioms Periods.Renorm.Coverage.Fan.collapse
+#print axioms Periods.Renorm.Coverage.Fan.chartLog
+#print axioms Periods.Renorm.Coverage.Fan.compare
+#print axioms Periods.Renorm.Coverage.Grouping.period
+#print axioms Periods.Renorm.Coverage.Grouping.meet
+#print axioms Periods.Renorm.Coverage.consecutive
+#print axioms Periods.Renorm.Coverage.SatelliteNest
+#print axioms Periods.Renorm.Coverage.primitive_or_satellite
+#print axioms Periods.Renorm.Coverage.hull_root
+#print axioms Periods.Renorm.Coverage.riemann
+#print axioms Periods.Renorm.Coverage.solid_root
+#print axioms Periods.Renorm.Coverage.no_fan
+#print axioms Periods.Renorm.Coverage.Grouping.saturate
+#print axioms Periods.Renorm.Coverage.Grouping.realize
+#print axioms Periods.Renorm.Coverage.Grouped.level
+#print axioms Periods.Renorm.Coverage.component_iterate_succ
+#print axioms Periods.Renorm.Coverage.Cycle.ladder
+#print axioms Periods.Renorm.Coverage.protected_fiber_eq
+#print axioms Periods.Renorm.Coverage.protected_fiber
+#print axioms Periods.Renorm.Coverage.window_level
+#print axioms Periods.Renorm.Coverage.Lift
+#print axioms Periods.Renorm.Coverage.Lift.degree_two
+#print axioms Periods.Renorm.Coverage.Lift.open_source
+#print axioms Periods.Renorm.Coverage.Lift.open_target
+#print axioms Periods.Renorm.Coverage.Lift.critical_mem
+#print axioms Periods.Renorm.Coverage.Lift.critical_fiber
+#print axioms Periods.Renorm.Coverage.Lift.unique
+#print axioms Periods.Renorm.Coverage.Lift.maps
+#print axioms Periods.Renorm.Coverage.Lift.onto
+#print axioms Periods.Renorm.Coverage.Lift.image_eq
+#print axioms Periods.Renorm.Coverage.Lift.proper
+#print axioms Periods.Renorm.Coverage.Lift.component
+#print axioms Periods.Renorm.Coverage.lift
+#print axioms Periods.Renorm.Coverage.lift_critical
+#print axioms Periods.Renorm.Coverage.Fan.linearize
+#print axioms Periods.Renorm.Coverage.window_step
+#print axioms Periods.Renorm.Coverage.in_window
+#print axioms Periods.Renorm.Coverage.window_nesting
+#print axioms Periods.Renorm.Coverage.Fan.match_orbit
+#print axioms Periods.Renorm.Coverage.Grouped
+#print axioms Periods.Renorm.Coverage.Cycle.move
+#print axioms Periods.Renorm.Coverage.Cycle.critical_at
+#print axioms Periods.Renorm.Coverage.Grouped.dvd
+#print axioms Periods.Renorm.Coverage.Fan.compact_projection
+#print axioms Periods.Renorm.Coverage.Fan.outward
+#print axioms Periods.Renorm.Coverage.recover
+#print axioms Periods.Renorm.Coverage.realize_saturation
+#print axioms Periods.Renorm.Coverage.enclosed
+#print axioms Periods.Renorm.Coverage.rim_lift
+#print axioms Periods.Renorm.Coverage.bounded_stage
+#print axioms Periods.Renorm.Coverage.Fan.rotation_log
+#print axioms Periods.Renorm.Coverage.NoFan
+#print axioms Periods.Renorm.Coverage.saturation
+#print axioms Periods.Renorm.Coverage.stage_subset_saturation
+#print axioms Periods.Renorm.Coverage.Saturated
+#print axioms Periods.Renorm.Coverage.full_in_body
+#print axioms Periods.Renorm.Coverage.Cycle.return_piece
+#print axioms Periods.Renorm.Coverage.Grouping.saturated
+#print axioms Periods.Renorm.Coverage.solid_connected
+#print axioms Periods.Renorm.Coverage.component_hull
+#print axioms Periods.Renorm.Coverage.disk_hull
+#print axioms Periods.Renorm.Coverage.separate_disk
+#print axioms Periods.Renorm.Coverage.shrink
+#print axioms Periods.Renorm.Coverage.subdisks
+#print axioms Periods.Renorm.Coverage.Grouping.dvd_larger
+#print axioms Periods.Renorm.Coverage.Grouping.predecessor
+#print axioms Periods.Renorm.Coverage.unbounded_grouped
+#print axioms Periods.Renorm.Coverage.transfer
+#print axioms Periods.Renorm.Coverage.Fan.pitch
+#print axioms Periods.Renorm.Coverage.Fan.pitch_ne
+#print axioms Periods.Renorm.Coverage.Fan.full_turn
+#print axioms Periods.Renorm.Coverage.Fan.projection_log
+#print axioms Periods.Renorm.Coverage.window
+#print axioms Periods.Renorm.Coverage.window_chart
 #print axioms Periods.Stationary.derivative_estimate
 #print axioms Periods.Stationary.absorb
 #print axioms Periods.Stationary.Focus.displ
