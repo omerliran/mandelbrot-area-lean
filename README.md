@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Transport to the closed window](InfiniteCoverage.md#transport-to-the-closed-window). Finite primary lifetime extends to every weak frame on the window closure. The remaining geometric estimate for primitive coverage involves a single polynomial and a finite system of disks, with no parameter family in its statement.
+
 [Finite lifetime for primary lifts](InfiniteCoverage.md#finite-lifetime-for-primary-lifts). Lean proves that for a fixed marked path at a full separated return, every sufficiently long chain of primary lifts ends in a class representable arbitrarily close to one mark. The threshold can depend on the path and return.
 
 [A Euclidean estimate for primitive coverage](InfiniteCoverage.md#a-euclidean-estimate-for-primitive-coverage). Lean derives the coverage inequality from one physical estimate on the finite disks. The required separated return must have a uniform gap between source and target, a lower source inradius and an upper target radius at the scale of the central piece. These estimates remain open.

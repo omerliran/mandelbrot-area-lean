@@ -270,3 +270,18 @@ For every such starting class there is a threshold after which **all** chains en
 * [Disjointness](MandelbrotArea/PrimaryLiftEnclosed.lean) now places the second tail in the same disk as the first. Scaling by an arbitrarily small positive factor in its chart centered at the label gives the peripheral representatives.
 
 This argument uses only the original polynomial for the middle of each lift. Its conclusion is qualitative. A width bound for the finite disk systems, and hence the uniform physical estimate in the preceding section, remains open.
+
+## Transport to the closed window
+
+Lean proves [closed_lifetime](MandelbrotArea/PrimaryMotionWindow.lean). Fix chart bounds $b$ and a full separated return at $c$, of period $p=m+1>1$. For all depths $n$ above a threshold depending only on $b$, take any $x$ in the closure of the depth-$n$ parameter window through $c$. Every weak frame there, with any push supported compactly in its physical target carrying $z_p(x)$ to zero, has finite primary lifetime.
+
+1. The frame targets each contain $0,z_p$ and miss the other marks. At one parameter two sufficiently deep weak frames have a [common push](MandelbrotArea/PrimaryMotionWeak.lean) by the connected intersection result. Contraction in a centered disk chart shows [independence of the push](MandelbrotArea/PrimaryMotionPocket.lean).
+2. For a weak limit at $x$, choose a push with compact support in the limiting target. Include a small closed ball about $z_p(x)$ in the chosen support bound. The enlarged compact set [persists](MandelbrotArea/PrimaryMotionCompact.lean) in the nearby targets along the convergent family. Move $z_p$ back inside that ball, composing with the fixed push. Move the ordered marks themselves using disjoint local rotations. The resulting family of positions $A_t$ and pushes $P_t$ along a short segment $x_t$ requires frames only at the endpoints.
+3. To transport the projection of an upstairs path $\rho$, [lift the square root](MandelbrotArea/PrimaryMotionLift.lean) of
+   $$
+   P_t^{-1} A_t P_0 f_{x_0}(\rho(u))-x_t
+   $$
+   starting at $\rho(u)$. The zero set is fixed because the critical value of the pushed map is a label. Extension by zero is continuous. Each endpoint follows its assigned label, since the ratio to a nonzero label has constant sign. Undoing $A_t$ gives a marked homotopy, so [the primary relation transfers](MandelbrotArea/PrimaryMotionStep.lean). Reversing the segment gives equivalence.
+4. [Local constancy](MandelbrotArea/PrimaryMotionConnected.lean) follows by applying this construction along every convergent ultrafilter. Connectedness of the window closure now suffices. No path to a prescribed boundary point inside the window is required.
+
+The [remaining estimate](MandelbrotArea/PrimaryMotionGeometry.lean) can now be stated for a **single polynomial** with a finite block, and a push compactly supported inside its smallest central disk closing the marked orbit with finite primary lifetime. One must still construct a separated quadratic-like restriction with the uniform Euclidean bounds above. If this holds for all sufficiently large periods, [ample_of_finite](MandelbrotArea/PrimaryMotionGeometry.lean) proves the original coverage inequality in the primitive branch. The geometric estimate, the satellite branch and the closed-form area remain open.
