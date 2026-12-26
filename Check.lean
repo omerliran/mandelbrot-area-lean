@@ -12,6 +12,24 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StripEndBasic
+import MandelbrotArea.StripEndChain
+import MandelbrotArea.StripEndClear
+import MandelbrotArea.StripEndCompact
+import MandelbrotArea.StripEndCut
+import MandelbrotArea.StripEndEdge
+import MandelbrotArea.StripEndGrowth
+import MandelbrotArea.StripEndHull
+import MandelbrotArea.StripEndKoebe
+import MandelbrotArea.StripEndLocal
+import MandelbrotArea.StripEndMain
+import MandelbrotArea.StripEndMax
+import MandelbrotArea.StripEndOpen
+import MandelbrotArea.StripEndRange
+import MandelbrotArea.StripEndRatio
+import MandelbrotArea.StripEndShell
+import MandelbrotArea.StripEndStage
+import MandelbrotArea.StripEndUniform
 import MandelbrotArea.AnnulusTurnAdjust
 import MandelbrotArea.AnnulusTurnBasic
 import MandelbrotArea.AnnulusTurnCentered
@@ -3526,6 +3544,43 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.StripEnd
+#check Periods.Renorm.Coverage.Surface.filledStrip
+#check Periods.Renorm.Coverage.Surface.stripLevel
+#check Periods.Renorm.Coverage.Surface.Layout.stripEnd
+#check Periods.Renorm.Coverage.Surface.height_chain
+#check Periods.Renorm.Coverage.Surface.StripEnd.ball_subset
+#check Periods.Renorm.Coverage.Surface.StripEnd.clearance_at
+#check Periods.Renorm.Coverage.Surface.StripEnd.periodic
+#check Periods.Renorm.Coverage.Surface.StripEnd.compact_band
+#check Periods.Renorm.Coverage.Surface.StripEnd.compact_level
+#check Periods.Renorm.Coverage.Surface.StripEnd.connected_level
+#check Periods.Renorm.Coverage.Surface.StripEnd.truncate
+#check Periods.Renorm.Coverage.Surface.StripEnd.disk_compact
+#check Periods.Renorm.Coverage.Surface.StripEnd.bounded
+#check Periods.Renorm.Coverage.Surface.StripEnd.closure_image
+#check Periods.Renorm.Coverage.Surface.StripEnd.level_out
+#check Periods.Renorm.Coverage.Surface.StripEnd.level_in
+#check Periods.Renorm.Coverage.Surface.StripEnd.image_open
+#check Periods.Renorm.Coverage.Surface.clearance
+#check Periods.Renorm.Coverage.Surface.clearance_pos
+#check Periods.Renorm.Coverage.Surface.clearance_half
+#check Periods.Renorm.Coverage.Surface.disk_of_connected_frontier
+#check Periods.Renorm.Coverage.Surface.ball_distortion
+#check Periods.Renorm.Coverage.Surface.StripEnd.ball_low
+#check Periods.Renorm.Coverage.Surface.StripEnd.small_inj
+#check Periods.Renorm.Coverage.Surface.StripEnd.frontier_eq
+#check Periods.Renorm.Coverage.Surface.StripEnd.closure_eq
+#check Periods.Renorm.Coverage.Surface.StripEnd.disk
+#check Periods.Renorm.Coverage.Surface.boundary_dist
+#check Periods.Renorm.Coverage.Surface.StripEnd.fills
+#check Periods.Renorm.Coverage.Surface.StripEnd.domain
+#check Periods.Renorm.Coverage.Surface.StripEnd.level_rep
+#check Periods.Renorm.Coverage.Surface.hline_dist
+#check Periods.Renorm.Coverage.Surface.StripEnd.level_ratio
+#check Periods.Renorm.Coverage.Surface.ClosedChart.shell
+#check Periods.Renorm.Coverage.Surface.AtStage.contained
+#check Periods.Renorm.Coverage.Surface.choose_clearance
 #check Periods.Renorm.Coverage.Surface.Layout.collar_turn
 #check Periods.Renorm.Coverage.Surface.Layout.OneTurn
 #check Periods.Renorm.Coverage.Surface.lap
@@ -14644,6 +14699,43 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd
+#print axioms Periods.Renorm.Coverage.Surface.filledStrip
+#print axioms Periods.Renorm.Coverage.Surface.stripLevel
+#print axioms Periods.Renorm.Coverage.Surface.Layout.stripEnd
+#print axioms Periods.Renorm.Coverage.Surface.height_chain
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.ball_subset
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.clearance_at
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.periodic
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.compact_band
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.compact_level
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.connected_level
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.truncate
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.disk_compact
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.bounded
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.closure_image
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.level_out
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.level_in
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.image_open
+#print axioms Periods.Renorm.Coverage.Surface.clearance
+#print axioms Periods.Renorm.Coverage.Surface.clearance_pos
+#print axioms Periods.Renorm.Coverage.Surface.clearance_half
+#print axioms Periods.Renorm.Coverage.Surface.disk_of_connected_frontier
+#print axioms Periods.Renorm.Coverage.Surface.ball_distortion
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.ball_low
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.small_inj
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.frontier_eq
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.closure_eq
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.disk
+#print axioms Periods.Renorm.Coverage.Surface.boundary_dist
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.fills
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.domain
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.level_rep
+#print axioms Periods.Renorm.Coverage.Surface.hline_dist
+#print axioms Periods.Renorm.Coverage.Surface.StripEnd.level_ratio
+#print axioms Periods.Renorm.Coverage.Surface.ClosedChart.shell
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.contained
+#print axioms Periods.Renorm.Coverage.Surface.choose_clearance
 #print axioms Periods.Renorm.Coverage.Surface.Layout.collar_turn
 #print axioms Periods.Renorm.Coverage.Surface.Layout.OneTurn
 #print axioms Periods.Renorm.Coverage.Surface.lap

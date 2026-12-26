@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Uniform containment at later stages](InfiniteCoverage.md#uniform-containment-at-later-stages). For any prescribed strip height, one block accuracy puts all original holes in the corresponding later neighborhoods through eight returns.
+
 [A period bound from the outer disk charts](InfiniteCoverage.md#a-period-bound-from-the-outer-disk-charts). Every primary disk satisfies the initial width bound depending only on the weak data, for arbitrary stage layouts.
 
 [Quadratic width comparison along the return cycle](InfiniteCoverage.md#quadratic-width-comparison-along-the-return-cycle). Lean proves the inverse width inequality for the physical stages. At most a factor of two is lost during one full turn.

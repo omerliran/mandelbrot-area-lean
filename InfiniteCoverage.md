@@ -811,3 +811,16 @@ Each closed hole is contained in $G_i(\overline D_R)$ inside its open leg chart 
 Recenter the inner chart $C$ at $G_i(0)$. On a slightly enlarged disk the map $G_i^{-1}C$ has the form $z\exp B(z)$ with [a continuous logarithm of the divided difference](MandelbrotArea/AnnulusTurnChart.lean). In these coordinates the thin collar loop can be deformed into a round loop by [interpolating the exponents](MandelbrotArea/AnnulusTurnExp.lean). The homotopy avoids the center. Its compact image can be [pushed off the entire hole](MandelbrotArea/AnnulusTurnFill.lean) while both loops stay fixed. [Lifting the resulting square](MandelbrotArea/AnnulusTurnMove.lean) shows that one turn is preserved even though the basepoint may move. [The strip mean estimate](MandelbrotArea/AnnulusTurnMain.lean) now applies.
 
 The width bound is uniform in the period. Its dependence on $b$ is still present. The remaining improvement seeks an absolute constant after taking enough returns.
+
+## Uniform containment at later stages
+
+[choose_clearance](MandelbrotArea/StripEndUniform.lean) fixes a height tolerance $\varepsilon>0$ and weak geometry $b$ **before** the block is chosen. There are $a>0$ and $0<r\le1/2$ such that in every block of accuracy $r$ and period $p\ge3$, for every $u\le8p$, every layout at $u$ and every label $i$,
+$$
+a w_i^{(u)}\le\min(\varepsilon,1/4),\qquad
+K_i^{(0)}\subset V_i^{(u)}(a w_i^{(u)}).
+$$
+Here $V(t)$ is the union of the closed hole $K$ and the projection of the open strip of heights between zero and $t$. Thus the original holes are covered by thin neighborhoods of the later ones. There is no lower bound on $w_i^{(u)}$ in this argument.
+
+For $0<t<1/2$ the [frontier of the filled strip](MandelbrotArea/StripEndMain.lean) is exactly the projected line at height $t$. Period reduction controls compactness away from height zero. In a slightly enlarged chart the shell outside $K$ is connected. It misses that level and meets the open strip image, which is relatively closed in the shell. This proves openness across the rim without requiring a continuous boundary parametrization of the strip projection.
+
+At height $t=a w$, choose $0<a\le1/2$ with $4t\le1$. Balls of radius $t$ about the line lie in the embedded half, and their interiors do not overlap their own nonzero period translates. For $N a\ge3$, a [chain of at most $N$ steps](MandelbrotArea/StripEndRatio.lean) bounds the ratio of distances to any point of $K$ by $4^N$ along the level. The [maximum modulus principle](MandelbrotArea/StripEndMax.lean) then puts the open ball of radius $\operatorname{diam}(K)/(2\cdot 4^N)$ about each point of $K$ inside $V(t)$. Use this fraction as the block accuracy and the preceding period bound to choose $a$. This is physical containment. The comparison of the lifted regions requires a further argument.
