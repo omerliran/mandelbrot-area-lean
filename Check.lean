@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.NestedLiftBasic
+import MandelbrotArea.NestedLiftClear
+import MandelbrotArea.NestedLiftDeform
+import MandelbrotArea.NestedLiftDomain
+import MandelbrotArea.NestedLiftInj
+import MandelbrotArea.NestedLiftMain
+import MandelbrotArea.NestedLiftOne
+import MandelbrotArea.NestedLiftPaths
+import MandelbrotArea.NestedLiftSegments
+import MandelbrotArea.NestedLiftStage
 import MandelbrotArea.StripEndBasic
 import MandelbrotArea.StripEndChain
 import MandelbrotArea.StripEndClear
@@ -3544,6 +3554,28 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Layout.marks
+#check Periods.Renorm.Coverage.Surface.NestedEnds
+#check Periods.Renorm.Coverage.Surface.Clearance
+#check Periods.Renorm.Coverage.Surface.Layout.outside
+#check Periods.Renorm.Coverage.Surface.Layout.center_in
+#check Periods.Renorm.Coverage.Surface.Layout.avoids_marks
+#check Periods.Renorm.Coverage.Surface.Layout.clear_trace
+#check Periods.Renorm.Coverage.Surface.NestedEnds.deform
+#check Periods.Renorm.Coverage.Surface.NestedEnds.region
+#check Periods.Renorm.Coverage.Surface.NestedEnds.inner_apart
+#check Periods.Renorm.Coverage.Surface.NestedEnds.marks
+#check Periods.Renorm.Coverage.Surface.NestedEnds.lift
+#check Periods.Renorm.Coverage.Surface.NestedEnds.inj
+#check Periods.Renorm.Coverage.Surface.NestedEnds.surj
+#check Periods.Renorm.Coverage.Surface.NestedEnds.bij
+#check Periods.Renorm.Coverage.Surface.NestedEnds.disk_map
+#check Periods.Renorm.Coverage.Surface.Layout.clear_one
+#check Periods.Renorm.Coverage.Surface.Projection.path
+#check Periods.Renorm.Coverage.Surface.Projection.same_end
+#check Periods.Renorm.Coverage.Surface.disk_path
+#check Periods.Renorm.Coverage.Surface.disk_path_contract
+#check Periods.Renorm.Coverage.Surface.AtStage.nested
 #check Periods.Renorm.Coverage.Surface.StripEnd
 #check Periods.Renorm.Coverage.Surface.filledStrip
 #check Periods.Renorm.Coverage.Surface.stripLevel
@@ -14699,6 +14731,28 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Layout.marks
+#print axioms Periods.Renorm.Coverage.Surface.NestedEnds
+#print axioms Periods.Renorm.Coverage.Surface.Clearance
+#print axioms Periods.Renorm.Coverage.Surface.Layout.outside
+#print axioms Periods.Renorm.Coverage.Surface.Layout.center_in
+#print axioms Periods.Renorm.Coverage.Surface.Layout.avoids_marks
+#print axioms Periods.Renorm.Coverage.Surface.Layout.clear_trace
+#print axioms Periods.Renorm.Coverage.Surface.NestedEnds.deform
+#print axioms Periods.Renorm.Coverage.Surface.NestedEnds.region
+#print axioms Periods.Renorm.Coverage.Surface.NestedEnds.inner_apart
+#print axioms Periods.Renorm.Coverage.Surface.NestedEnds.marks
+#print axioms Periods.Renorm.Coverage.Surface.NestedEnds.lift
+#print axioms Periods.Renorm.Coverage.Surface.NestedEnds.inj
+#print axioms Periods.Renorm.Coverage.Surface.NestedEnds.surj
+#print axioms Periods.Renorm.Coverage.Surface.NestedEnds.bij
+#print axioms Periods.Renorm.Coverage.Surface.NestedEnds.disk_map
+#print axioms Periods.Renorm.Coverage.Surface.Layout.clear_one
+#print axioms Periods.Renorm.Coverage.Surface.Projection.path
+#print axioms Periods.Renorm.Coverage.Surface.Projection.same_end
+#print axioms Periods.Renorm.Coverage.Surface.disk_path
+#print axioms Periods.Renorm.Coverage.Surface.disk_path_contract
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.nested
 #print axioms Periods.Renorm.Coverage.Surface.StripEnd
 #print axioms Periods.Renorm.Coverage.Surface.filledStrip
 #print axioms Periods.Renorm.Coverage.Surface.stripLevel

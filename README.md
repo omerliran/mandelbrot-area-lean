@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[The exact image of a lifted inclusion](InfiniteCoverage.md#the-exact-image-of-a-lifted-inclusion). For nested systems with the same marks, the inclusion lifts injectively onto all sheets above the original exterior.
+
 [Uniform containment at later stages](InfiniteCoverage.md#uniform-containment-at-later-stages). For any prescribed strip height, one block accuracy puts all original holes in the corresponding later neighborhoods through eight returns.
 
 [A period bound from the outer disk charts](InfiniteCoverage.md#a-period-bound-from-the-outer-disk-charts). Every primary disk satisfies the initial width bound depending only on the weak data, for arbitrary stage layouts.

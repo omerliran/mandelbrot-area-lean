@@ -824,3 +824,15 @@ Here $V(t)$ is the union of the closed hole $K$ and the projection of the open s
 For $0<t<1/2$ the [frontier of the filled strip](MandelbrotArea/StripEndMain.lean) is exactly the projected line at height $t$. Period reduction controls compactness away from height zero. In a slightly enlarged chart the shell outside $K$ is connected. It misses that level and meets the open strip image, which is relatively closed in the shell. This proves openness across the rim without requiring a continuous boundary parametrization of the strip projection.
 
 At height $t=a w$, choose $0<a\le1/2$ with $4t\le1$. Balls of radius $t$ about the line lie in the embedded half, and their interiors do not overlap their own nonzero period translates. For $N a\ge3$, a [chain of at most $N$ steps](MandelbrotArea/StripEndRatio.lean) bounds the ratio of distances to any point of $K$ by $4^N$ along the level. The [maximum modulus principle](MandelbrotArea/StripEndMax.lean) then puts the open ball of radius $\operatorname{diam}(K)/(2\cdot 4^N)$ about each point of $K$ inside $V(t)$. Use this fraction as the block accuracy and the preceding period bound to choose $a$. This is physical containment. The comparison of the lifted regions requires a further argument.
+
+## The exact image of a lifted inclusion
+
+Suppose the later disks $D_i$ lie in the pairwise disjoint original disks $B_i$ with the same chart centers. This is [automatic for the centered stage layouts](MandelbrotArea/NestedLiftStage.lean). Write $\Omega_B\subseteq\Omega_D$ for the two exteriors and $P_B,P_D$ for their disk coverings. [NestedEnds.disk_map](MandelbrotArea/NestedLiftMain.lean) gives an analytic lift $P_D F=P_B$ and proves that $F$ maps the unit disk bijectively onto
+$$
+\{z\in\mathbb D\mid P_D(z)\in\Omega_B\}.
+$$
+In particular, the image contains every lift of every point of $\Omega_B$.
+
+The [deformation lemma](MandelbrotArea/NestedLiftClear.lean) moves a compact trace avoiding the centers off all the closed disks while fixing a prescribed compact subset of the exterior. At every time the moving trace still avoids the centers. For [injectivity](MandelbrotArea/NestedLiftInj.lean), project a contraction of the image of a segment whose endpoints have the same $F$ value. Move that projected contraction into $\Omega_B$ fixing the boundary and lift again through $P_B$. Uniqueness on the four edges identifies the segment endpoints.
+
+For surjectivity, project a segment from $F(0)$ to the desired point through $P_D$. [Move the path into $\Omega_B$](MandelbrotArea/NestedLiftDeform.lean) fixing both endpoints. During this motion it could cross some $D_i$. Move the whole square off those smaller disks with the boundary fixed, then lift the final path through $P_B$ and the square through $P_D$. The resulting endpoints agree. This second deformation avoids any assumption of radial nesting in the outer chart.
