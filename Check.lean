@@ -12,6 +12,20 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LateAccessApart
+import MandelbrotArea.LateAccessBasic
+import MandelbrotArea.LateAccessCompact
+import MandelbrotArea.LateAccessCross
+import MandelbrotArea.LateAccessLabels
+import MandelbrotArea.LateAccessNear
+import MandelbrotArea.LateAccessNegative
+import MandelbrotArea.LateAccessProject
+import MandelbrotArea.LateAccessSeed
+import MandelbrotArea.LateAccessSequence
+import MandelbrotArea.LateAccessSlits
+import MandelbrotArea.LateAccessSquare
+import MandelbrotArea.LateAccessUniform
+import MandelbrotArea.LateAccessWindow
 import MandelbrotArea.FiniteExteriorAgree
 import MandelbrotArea.FiniteExteriorBasic
 import MandelbrotArea.FiniteExteriorChord
@@ -3060,6 +3074,39 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Windows.closed_labels
+#check Periods.Renorm.Coverage.Windows.Rays.meet_down
+#check Periods.Renorm.Coverage.Windows.Rays.apart
+#check Periods.Renorm.Coverage.Windows.FromMark
+#check Periods.Renorm.Coverage.Windows.Rays
+#check Periods.Renorm.Coverage.Windows.meetings
+#check Periods.Renorm.Coverage.Windows.Rays.project
+#check Periods.Renorm.Coverage.Windows.Rays.compact
+#check Periods.Renorm.Coverage.Windows.cross
+#check Periods.Renorm.Coverage.Windows.cross_cont
+#check Periods.Renorm.Coverage.Windows.cross_left
+#check Periods.Renorm.Coverage.Windows.cross_right
+#check Periods.Renorm.Coverage.Windows.cross_middle
+#check Periods.Renorm.Coverage.Windows.Rays.distinct
+#check Periods.Renorm.Coverage.Windows.Rays.all
+#check Periods.Renorm.Coverage.Windows.Rays.positive
+#check Periods.Renorm.Coverage.Windows.cross_zero
+#check Periods.Renorm.Coverage.Windows.cross_one
+#check Periods.Renorm.Coverage.Windows.cross_near
+#check Periods.Renorm.Coverage.Windows.negative_escape
+#check Periods.Renorm.Coverage.Windows.cross_marked
+#check Periods.Renorm.Coverage.Windows.Rays.project_cross
+#check Periods.Renorm.Coverage.Windows.simple_seed
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.has_slits
+#check Periods.Renorm.Coverage.Windows.Cycles.rays
+#check Periods.Renorm.Coverage.Windows.Rays.simple
+#check Periods.Renorm.Coverage.Windows.Rays.escape
+#check Periods.Renorm.Coverage.Windows.Slits
+#check Periods.Renorm.Coverage.Windows.ray_root
+#check Periods.Renorm.Coverage.Windows.Pulls.replace_start
+#check Periods.Renorm.Coverage.Windows.Expires.uniform
+#check Periods.Renorm.Coverage.Windows.Rays.window
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.slits
 #check Periods.Renorm.Coverage.Windows.Push.keep
 #check Periods.Renorm.Coverage.Windows.MarkedBlock.agree
 #check Periods.Renorm.Coverage.Windows.MarkedBlock.exterior
@@ -12957,6 +13004,39 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Windows.closed_labels
+#print axioms Periods.Renorm.Coverage.Windows.Rays.meet_down
+#print axioms Periods.Renorm.Coverage.Windows.Rays.apart
+#print axioms Periods.Renorm.Coverage.Windows.FromMark
+#print axioms Periods.Renorm.Coverage.Windows.Rays
+#print axioms Periods.Renorm.Coverage.Windows.meetings
+#print axioms Periods.Renorm.Coverage.Windows.Rays.project
+#print axioms Periods.Renorm.Coverage.Windows.Rays.compact
+#print axioms Periods.Renorm.Coverage.Windows.cross
+#print axioms Periods.Renorm.Coverage.Windows.cross_cont
+#print axioms Periods.Renorm.Coverage.Windows.cross_left
+#print axioms Periods.Renorm.Coverage.Windows.cross_right
+#print axioms Periods.Renorm.Coverage.Windows.cross_middle
+#print axioms Periods.Renorm.Coverage.Windows.Rays.distinct
+#print axioms Periods.Renorm.Coverage.Windows.Rays.all
+#print axioms Periods.Renorm.Coverage.Windows.Rays.positive
+#print axioms Periods.Renorm.Coverage.Windows.cross_zero
+#print axioms Periods.Renorm.Coverage.Windows.cross_one
+#print axioms Periods.Renorm.Coverage.Windows.cross_near
+#print axioms Periods.Renorm.Coverage.Windows.negative_escape
+#print axioms Periods.Renorm.Coverage.Windows.cross_marked
+#print axioms Periods.Renorm.Coverage.Windows.Rays.project_cross
+#print axioms Periods.Renorm.Coverage.Windows.simple_seed
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.has_slits
+#print axioms Periods.Renorm.Coverage.Windows.Cycles.rays
+#print axioms Periods.Renorm.Coverage.Windows.Rays.simple
+#print axioms Periods.Renorm.Coverage.Windows.Rays.escape
+#print axioms Periods.Renorm.Coverage.Windows.Slits
+#print axioms Periods.Renorm.Coverage.Windows.ray_root
+#print axioms Periods.Renorm.Coverage.Windows.Pulls.replace_start
+#print axioms Periods.Renorm.Coverage.Windows.Expires.uniform
+#print axioms Periods.Renorm.Coverage.Windows.Rays.window
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.slits
 #print axioms Periods.Renorm.Coverage.Windows.Push.keep
 #print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.agree
 #print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.exterior

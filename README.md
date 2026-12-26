@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Disjoint rays at all sufficiently late times](InfiniteCoverage.md#disjoint-rays-at-all-sufficiently-late-times). For each marked block, Lean constructs a coherent sequence of lifted rays. Every sufficiently late group of one period gives disjoint rays reaching all marks, even when the early rays have infinitely many crossings.
+
 [One closing push for the finite exterior maps](InfiniteCoverage.md#one-closing-push-for-the-finite-exterior-maps). The marked and polynomial iterates agree on the finite test exteriors up to and including their boundaries. The proof tracks inverse marks before filling extra disks and rules out a primary return of a chord to its own class.
 
 [Transport to the closed window](InfiniteCoverage.md#transport-to-the-closed-window). Finite primary lifetime extends to every weak frame on the window closure. The remaining geometric estimate for primitive coverage involves a single polynomial and a finite system of disks, with no parameter family in its statement.

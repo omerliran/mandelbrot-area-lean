@@ -298,3 +298,16 @@ Indeed $f^j K\subset\operatorname{int}D^u$ for every $j<t$. Any first encounter 
 Before filling additional disks the one-step inverse marks are exactly $M\cup(-M)$. Each [inverse disk](MandelbrotArea/FiniteExteriorFibers.lean) contains just its designated inverse mark. [Homotopy lifting](MandelbrotArea/FiniteExteriorRepresentative.lean) keeps every inverse mark for an arbitrary iterate of $F$, including when endpoints are extra inverse marks.
 
 A path between distinct labels has [no return](MandelbrotArea/FiniteExteriorRaw.lean) to its marked class by a positive primary lift. Such a return could be repeated, contradicting finite lifetime. At time $p$ a lift with primary endpoints has the same two endpoints as its projection. Thus in a family with at most one class per distinct ordered pair, the projection and its primary lift cannot both belong to that [family](MandelbrotArea/FiniteExteriorChord.lean). Constructing an appropriate family from the geometric tests and proving the uniform room estimate are still required.
+
+## Disjoint rays at all sufficiently late times
+
+Lean proves [MarkedBlock.has_slits](MandelbrotArea/LateAccessSeed.lean). Write $F=P\circ f$ for the marked closing map. There is a sequence of rays $a_j$ satisfying $F a_{j+1}=a_j$, starting at marks and missing all marks thereafter. Every sufficiently late group of $p$ consecutive rays is disjoint, simple, escapes to infinity and starts at all $p$ marks. The [same conclusion](MandelbrotArea/LateAccessWindow.lean) holds from any prescribed simple seed that starts at a mark, misses the other marks and never returns to its initial mark, with $a_0(t)=-t$ for large $t$. The general seed used for existence starts at a leftmost mark. Avoiding a particular diagram of arcs requires a suitable choice of seed.
+
+Here is why the waiting time exists.
+
+1. [Lift one ray at a time](MandelbrotArea/LateAccessSequence.lean) from the predecessor of its marked start. The square root extends by modulus at a critical endpoint. Projection back to the seed gives simplicity and escape to infinity.
+2. For $0<d<p$, the [meeting parameters](MandelbrotArea/LateAccessCompact.lean) of $a_0,a_d$ lie in a compact set away from the starting ends. For large $t$, the real part of $F^d(-t)$ tends to positive infinity, ruling out escaping meetings with the negative tail.
+3. At a meeting, join the two initial portions by reversing the second. The resulting marked class is [locally constant](MandelbrotArea/LateAccessNear.lean). Move both endpoints slightly and bridge the tips by a straight segment inside a ball free of marks. Compactness makes the [lifetime bound uniform](MandelbrotArea/LateAccessUniform.lean) over this whole family, even with infinitely many crossings.
+4. A meeting of $a_i,a_{i+d}$ would project to one of those initial meetings. Its joined prefixes give an $i$-step primary chain. They have distinct endpoints and cannot be peripheral. Thus [all such meetings cease](MandelbrotArea/LateAccessApart.lean) after a finite time. Take a common threshold over the finitely many offsets.
+
+The waiting time can exceed the duration of the finite exterior tests. Only the marked map is used for these late rays. No equality with polynomial iterates beyond the proved range is needed.
