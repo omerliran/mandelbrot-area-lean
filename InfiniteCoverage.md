@@ -1258,3 +1258,9 @@ When the center of an intermediate disk is removed from the mark set, the entire
 [The middle segment can be split](MandelbrotArea/SewClockMiddle.lean) even at coincident contact times. [The resulting capped paths splice back to the original marked class](MandelbrotArea/SewClockMain.lean). This requires the intermediate center to be absent from the remaining mark set.
 
 [Compact propagation](MandelbrotArea/SewClockCompact.lean) reduces a statement on a compact set of real times to its value at the least time, local constancy, and a forward implication across consecutive times.
+
+## Comparing subintervals through forgotten centers
+
+[A closed piece](MandelbrotArea/SewPieceBasic.lean) may run between contacts at marks that have been removed. Its entire middle, including both tips, must miss the retained marks. If a tip is a forgotten center, its cap can be constant at that center. [An actual gap gives the same path](MandelbrotArea/SewPieceGap.lean) in this description.
+
+[Cutting at a forgotten center](MandelbrotArea/SewPieceSplit.lean) splits the path up to homotopy. In a chart disjoint from the retained marks [a loop contracts to its base](MandelbrotArea/SewPieceLoop.lean). [A peripheral extension at a forgotten center leaves the prefix class unchanged](MandelbrotArea/SewPieceMain.lean) even if the original loop leaves the chart, because a small representative suffices.

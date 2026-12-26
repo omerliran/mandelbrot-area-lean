@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SewPieceBasic
+import MandelbrotArea.SewPieceGap
+import MandelbrotArea.SewPieceLocal
+import MandelbrotArea.SewPieceLoop
+import MandelbrotArea.SewPieceMain
+import MandelbrotArea.SewPieceSplit
+import MandelbrotArea.SewPieceSub
 import MandelbrotArea.SewClockAssoc
 import MandelbrotArea.SewClockBasic
 import MandelbrotArea.SewClockCompact
@@ -3894,6 +3901,26 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.CutPiece
+#check Periods.Renorm.Coverage.Surface.DiskFrames.filledCap
+#check Periods.Renorm.Coverage.Surface.CutPiece.arc
+#check Periods.Renorm.Coverage.Surface.CutPiece.caps
+#check Periods.Renorm.Coverage.Surface.CutPiece.path
+#check Periods.Renorm.Coverage.Surface.CutPiece.zero
+#check Periods.Renorm.Coverage.Surface.CutPiece.one
+#check Periods.Renorm.Coverage.Surface.CutPiece.clear
+#check Periods.Renorm.Coverage.Surface.DiskGap.closed_miss
+#check Periods.Renorm.Coverage.Surface.CutPiece.at_gap
+#check Periods.Renorm.Coverage.Surface.DiskCollar.no_kept
+#check Periods.Renorm.Coverage.Surface.CutPiece.inside
+#check Periods.Renorm.Coverage.Surface.disk_loop_contract
+#check Periods.Renorm.Coverage.Surface.DiskCollar.contract
+#check Periods.Renorm.Coverage.Surface.CutPiece.unchanged
+#check Periods.Renorm.Coverage.Surface.CutPiece.split
+#check Periods.Renorm.Coverage.Surface.CutPiece.part
+#check Periods.Renorm.Coverage.Surface.DiskHit.enlarge
+#check Periods.Renorm.Coverage.Surface.DiskGap.cutPiece
+#check Periods.Renorm.Coverage.Surface.DiskGap.forgotten
 #check Periods.Renorm.Coverage.Surface.ClearArc.assoc
 #check Periods.Renorm.Coverage.Surface.ClearArc
 #check Periods.Renorm.Coverage.Surface.ClearArc.refl
@@ -15859,6 +15886,26 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.filledCap
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.arc
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.caps
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.path
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.zero
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.one
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.clear
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.closed_miss
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.at_gap
+#print axioms Periods.Renorm.Coverage.Surface.DiskCollar.no_kept
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.inside
+#print axioms Periods.Renorm.Coverage.Surface.disk_loop_contract
+#print axioms Periods.Renorm.Coverage.Surface.DiskCollar.contract
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.unchanged
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.split
+#print axioms Periods.Renorm.Coverage.Surface.CutPiece.part
+#print axioms Periods.Renorm.Coverage.Surface.DiskHit.enlarge
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.cutPiece
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.forgotten
 #print axioms Periods.Renorm.Coverage.Surface.ClearArc.assoc
 #print axioms Periods.Renorm.Coverage.Surface.ClearArc
 #print axioms Periods.Renorm.Coverage.Surface.ClearArc.refl
