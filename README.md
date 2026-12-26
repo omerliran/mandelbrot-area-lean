@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Clearing the first tip track](InfiniteCoverage.md#clearing-the-first-tip-track). After clearance on the target, the initial tip track still lifts with its original two physical endpoints.
+
 [Projecting a path with all inverse marks retained](InfiniteCoverage.md#projecting-a-path-with-all-inverse-marks-retained). Equality of target sides detects peripheral status before filling. The unmarked tip determines the class of an inverse cap.
 
 [Reversal and peripheral paths](InfiniteCoverage.md#reversal-and-peripheral-paths). A represented path is peripheral exactly when the two lifted sides coincide, equivalently when it is homotopic to its reversal.

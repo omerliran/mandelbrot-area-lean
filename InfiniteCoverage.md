@@ -980,3 +980,11 @@ Let $Q$ be the iterate of the pushed quadratic and $M$ the target marks. Retain 
 [FullClass.project](MandelbrotArea/PhysicalSheetMain.lean) sends the complete witness to the target at the same height. When the marks form the indicated nontrivial cycle, peripheral status is equivalent to equality of the two target sides even upstairs. One direction projects the homotopy. In the other direction a small representative lifts into a prescribed neighborhood by the [finite-fiber argument](MandelbrotArea/MarkedJoinPeripheral.lean).
 
 Two inverse caps over the same marked chart disk with the same unmarked tip are homotopic with fixed endpoints. Project the caps, straighten and lift the resulting homotopy. On positive times the lift is [unique from its tip](MandelbrotArea/PhysicalSheetTip.lean), by [induction through the quadratic signs](MandelbrotArea/PhysicalSheetUnique.lean). Continuity gives agreement at the initial mark. In particular the initial inverse marks must be equal.
+
+## Clearing the first tip track
+
+The first tip of a moving middle traces a path between two exterior points. A clearance map preserving the pools could in principle change the homotopy class of that path. [Two successive constructions](MandelbrotArea/TipTraceBuild.lean) ensure it stays in its original class.
+
+First move the compact square off the disks, keeping both end paths fixed. This motion avoids the marks. Next clear the whole trace of that motion by a map preserving every pool. Require the map to fix both end paths and the entire final image of the first motion. The original tip track and its image under the map are now [both homotopic to the same path](MandelbrotArea/TipTraceCompare.lean) with fixed endpoints.
+
+[TipSquare.clear_project](MandelbrotArea/TipTraceMain.lean) applies this to a projected square. The first tip track in the cleared target square lifts through the pushed iterate with exactly its original two physical endpoints. This needs the homotopy lifting result for a single path, even when the inverse neighborhoods have several components.

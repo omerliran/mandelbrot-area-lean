@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TipTraceApply
+import MandelbrotArea.TipTraceBasic
+import MandelbrotArea.TipTraceBuild
+import MandelbrotArea.TipTraceCompare
+import MandelbrotArea.TipTraceMain
+import MandelbrotArea.TipTraceProject
+import MandelbrotArea.TipTraceSets
 import MandelbrotArea.PhysicalSheetBasic
 import MandelbrotArea.PhysicalSheetCaps
 import MandelbrotArea.PhysicalSheetMain
@@ -3666,6 +3673,19 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.TipSquare.apply_clear
+#check Periods.Renorm.Coverage.Surface.TipSquare.track
+#check Periods.Renorm.Coverage.Surface.TipClearance
+#check Periods.Renorm.Coverage.Surface.Clearance.traceSet
+#check Periods.Renorm.Coverage.Surface.Clearance.keep
+#check Periods.Renorm.Coverage.Surface.Layout.track_clear
+#check Periods.Renorm.Coverage.Surface.Clearance.same_track
+#check Periods.Renorm.Coverage.Surface.TipSquare.pool_track
+#check Periods.Renorm.Coverage.Surface.TipSquare.clear_project
+#check Periods.Renorm.Coverage.Surface.TipSquare.project
+#check Periods.Renorm.Coverage.Surface.TipSquare.project_track
+#check Periods.Renorm.Coverage.Surface.Clearance.trace_data
+#check Periods.Renorm.Coverage.Surface.Clearance.trace_subset
 #check Periods.Renorm.Coverage.Surface.PhysicalSheet
 #check Periods.Renorm.Coverage.Surface.FullClass
 #check Periods.Renorm.Coverage.Surface.FullClass.horizontal
@@ -15111,6 +15131,19 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare.apply_clear
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare.track
+#print axioms Periods.Renorm.Coverage.Surface.TipClearance
+#print axioms Periods.Renorm.Coverage.Surface.Clearance.traceSet
+#print axioms Periods.Renorm.Coverage.Surface.Clearance.keep
+#print axioms Periods.Renorm.Coverage.Surface.Layout.track_clear
+#print axioms Periods.Renorm.Coverage.Surface.Clearance.same_track
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare.pool_track
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare.clear_project
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare.project
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare.project_track
+#print axioms Periods.Renorm.Coverage.Surface.Clearance.trace_data
+#print axioms Periods.Renorm.Coverage.Surface.Clearance.trace_subset
 #print axioms Periods.Renorm.Coverage.Surface.PhysicalSheet
 #print axioms Periods.Renorm.Coverage.Surface.FullClass
 #print axioms Periods.Renorm.Coverage.Surface.FullClass.horizontal
