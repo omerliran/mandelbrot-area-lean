@@ -555,3 +555,19 @@ For a desired excess $\eta>0$ choose $N$ with $(1+\eta)^N>C$. If $|\mu|$ is suff
 The [joint proof with the straightening construction](swarm/straightening/WeakJoint.lean) gives the contrapositive directly for every connected restriction. If coverage fails, the restriction has a straightening with a uniform positive lower bound on the excess of **all** periodic multiplier norms above one. The bound can depend on the restriction. See the [replay instructions](swarm/straightening/README.md#weak-repellers-after-straightening).
 
 This removes any need to transport parameter disks back through a fixed prefix when weak cycles are available. Existence of the required cycles in a general satellite nest remains open in this proof.
+
+## The covering metric in the plane and on strips
+
+On the unbounded exterior $U$ take the holomorphic disk projection $P$. Define the density by
+$$
+ \lambda(P(z))|P'(z)|=2/(1-|z|^2).
+$$
+The [disk Schwarz inequality in both directions](MandelbrotArea/CoverMetricPick.lean) makes every disk automorphism an isometry for this density. Applying this to a deck map between any two preimages proves [independence of the preimage and strict positivity](MandelbrotArea/CoverMetricPull.lean).
+
+At each point $a$ we get a [local analytic coordinate](MandelbrotArea/CoverMetricLocal.lean) $v$ with $v(a)=0$, $v'(a)\ne 0$ and $\lambda=2|v'|/(1-|v|^2)$ on a neighborhood. This is a local inverse of $P$ followed by a disk automorphism. A [test disk](MandelbrotArea/CoverMetricTest.lean) $f$ with image in $U$ satisfies $\lambda(f(0))|f'(0)|\le 2$ by lifting it to the disk. When $U^c$ is compact the affine test centered at $z$ of radius $|z|/2$ gives $\lambda(z)\le4/|z|$ for all sufficiently large $|z|$.
+
+For an end strip $F$ the [exact pullback](MandelbrotArea/CoverMetricStrip.lean) on $0<\Im s<1$ is
+$$
+ \lambda(F(s))|F'(s)|=\pi/\sin(\pi\Im s).
+$$
+Indeed the [Cayley transform](MandelbrotArea/CoverMetricCayley.lean) carries the disk density to $1/\Im Z$ and $Z=\exp(\pi s)$. The logarithm of the strip density has [zero differential on the middle line](MandelbrotArea/CoverMetricExp.lean). These are local identities needed for a global estimate on core area.

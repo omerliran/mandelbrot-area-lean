@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[The covering metric in the plane and on strips](InfiniteCoverage.md#the-covering-metric-in-the-plane-and-on-strips). Lean verifies that the density is independent of the sheet, computes the exact metric on every end strip and bounds it near infinity.
+
 [Weak cycles through one fixed dynamical straightening](InfiniteCoverage.md#weak-cycles-through-one-fixed-dynamical-straightening). Arbitrarily weak periodic multipliers of the straightened map imply pointwise coverage for the original parameter. The transfer includes Julia set points.
 
 [Embedded lower half-cylinders](InfiniteCoverage.md#embedded-lower-half-cylinders). A half-open period of the lower half of each normalized strip maps one-to-one onto its physical image. Different labels have disjoint images.
