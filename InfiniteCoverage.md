@@ -1397,3 +1397,11 @@ For finitely many strips [one can choose a real pole outside the full squares an
 In each closed island assume [every noncentral point of the trace in its open chart lies on a full radius in the trace](MandelbrotArea/SweepRadialBasic.lean). If a positive contraction landed on such a radius, [it would still be a nonzero disk point](MandelbrotArea/SweepRadialPoint.lean) and [cancellation would recover the original direction and radius](MandelbrotArea/SweepRadialCancel.lean). Thus the chart complement is stable under positive contraction.
 
 [The inverse on the open disk supplies the local derivative and inverse data](MandelbrotArea/SweepRadialInverse.lean). [Choose a real pole avoiding every closed island and strip](MandelbrotArea/SweepRadialPole.lean). [Composition with inversion preserves the closed charts](MandelbrotArea/SweepRadialInvert.lean). [This gives a framed inverted diagram from the strip and radius conditions](MandelbrotArea/SweepRadialMain.lean), allowing isolated marks and loops.
+
+## Simultaneous capped verticals
+
+[Traverse the full closed base interval of each long passage](MandelbrotArea/LaneSquareBasic.lean). [The physical rectangles identify the lane and both coordinates](MandelbrotArea/LaneSquareJoint.lean), including both rims. [Each entire rim has a continuous unit direction in one fixed chart](MandelbrotArea/LaneSquareGate.lean).
+
+[The verticals miss every mark](MandelbrotArea/LaneSquareRegion.lean). [The outward radial caps vary continuously on the square](MandelbrotArea/LaneSquareCap.lean). A cap collision at positive radius [identifies the radius and direction](MandelbrotArea/LaneSquareUnit.lean) by taking norms, hence [the physical rim points, transverse coordinates, lanes and faces coincide](MandelbrotArea/LaneSquareCollision.lean). This still identifies the face when both labels agree.
+
+[Joining the caps and verticals gives a continuous square per lane with the required marked class](MandelbrotArea/LaneSquareMain.lean). The separate time classification is needed to turn this into injectivity across the whole family.

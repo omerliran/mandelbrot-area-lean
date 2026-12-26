@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LaneSquareBasic
+import MandelbrotArea.LaneSquareCap
+import MandelbrotArea.LaneSquareCollision
+import MandelbrotArea.LaneSquareGate
+import MandelbrotArea.LaneSquareJoint
+import MandelbrotArea.LaneSquareMain
+import MandelbrotArea.LaneSquareRegion
+import MandelbrotArea.LaneSquareUnit
 import MandelbrotArea.SweepRadialBasic
 import MandelbrotArea.SweepRadialCancel
 import MandelbrotArea.SweepRadialInverse
@@ -4007,6 +4015,32 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Lane.along
+#check Periods.Renorm.Coverage.Surface.Lane.depth
+#check Periods.Renorm.Coverage.Surface.Lane.along_mem
+#check Periods.Renorm.Coverage.Surface.Lane.along_inj
+#check Periods.Renorm.Coverage.Surface.Lane.core
+#check Periods.Renorm.Coverage.Surface.Lane.core_cont
+#check Periods.Renorm.Coverage.Surface.rimTime
+#check Periods.Renorm.Coverage.Surface.Gate
+#check Periods.Renorm.Coverage.Surface.Gate.input
+#check Periods.Renorm.Coverage.Surface.Gate.cap
+#check Periods.Renorm.Coverage.Surface.Gate.cap_cont
+#check Periods.Renorm.Coverage.Surface.Gate.cap_ok
+#check Periods.Renorm.Coverage.Surface.Layout.island_label
+#check Periods.Renorm.Coverage.Surface.Gate.collision
+#check Periods.Renorm.Coverage.Surface.gate_exists
+#check Periods.Renorm.Coverage.Surface.core_joint
+#check Periods.Renorm.Coverage.Surface.Gates
+#check Periods.Renorm.Coverage.Surface.Layout.gates
+#check Periods.Renorm.Coverage.Surface.Gates.join
+#check Periods.Renorm.Coverage.Surface.Gates.path
+#check Periods.Renorm.Coverage.Surface.Gates.cont
+#check Periods.Renorm.Coverage.Surface.Gates.class_of
+#check Periods.Renorm.Coverage.Surface.core_region
+#check Periods.Renorm.Coverage.Surface.core_miss
+#check Periods.Renorm.Coverage.Surface.unit_ray_eq
+#check Periods.Renorm.Coverage.Surface.rimTime_inj
 #check Periods.Renorm.Coverage.Surface.Spokes
 #check Periods.Renorm.Coverage.Surface.Spokes.push
 #check Periods.Renorm.Coverage.Surface.spoke_cancel
@@ -16215,6 +16249,32 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Lane.along
+#print axioms Periods.Renorm.Coverage.Surface.Lane.depth
+#print axioms Periods.Renorm.Coverage.Surface.Lane.along_mem
+#print axioms Periods.Renorm.Coverage.Surface.Lane.along_inj
+#print axioms Periods.Renorm.Coverage.Surface.Lane.core
+#print axioms Periods.Renorm.Coverage.Surface.Lane.core_cont
+#print axioms Periods.Renorm.Coverage.Surface.rimTime
+#print axioms Periods.Renorm.Coverage.Surface.Gate
+#print axioms Periods.Renorm.Coverage.Surface.Gate.input
+#print axioms Periods.Renorm.Coverage.Surface.Gate.cap
+#print axioms Periods.Renorm.Coverage.Surface.Gate.cap_cont
+#print axioms Periods.Renorm.Coverage.Surface.Gate.cap_ok
+#print axioms Periods.Renorm.Coverage.Surface.Layout.island_label
+#print axioms Periods.Renorm.Coverage.Surface.Gate.collision
+#print axioms Periods.Renorm.Coverage.Surface.gate_exists
+#print axioms Periods.Renorm.Coverage.Surface.core_joint
+#print axioms Periods.Renorm.Coverage.Surface.Gates
+#print axioms Periods.Renorm.Coverage.Surface.Layout.gates
+#print axioms Periods.Renorm.Coverage.Surface.Gates.join
+#print axioms Periods.Renorm.Coverage.Surface.Gates.path
+#print axioms Periods.Renorm.Coverage.Surface.Gates.cont
+#print axioms Periods.Renorm.Coverage.Surface.Gates.class_of
+#print axioms Periods.Renorm.Coverage.Surface.core_region
+#print axioms Periods.Renorm.Coverage.Surface.core_miss
+#print axioms Periods.Renorm.Coverage.Surface.unit_ray_eq
+#print axioms Periods.Renorm.Coverage.Surface.rimTime_inj
 #print axioms Periods.Renorm.Coverage.Surface.Spokes
 #print axioms Periods.Renorm.Coverage.Surface.Spokes.push
 #print axioms Periods.Renorm.Coverage.Surface.spoke_cancel
