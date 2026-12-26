@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ReturnStripAgree
+import MandelbrotArea.ReturnStripBasic
+import MandelbrotArea.ReturnStripMain
+import MandelbrotArea.ReturnStripNear
+import MandelbrotArea.ReturnStripPeriodic
+import MandelbrotArea.ReturnStripSelect
+import MandelbrotArea.ReturnStripSign
 import MandelbrotArea.ChosenReturnBasic
 import MandelbrotArea.ChosenReturnChart
 import MandelbrotArea.ChosenReturnExist
@@ -4423,6 +4430,18 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.ReturnPair.agree
+#check Periods.Renorm.Coverage.Surface.ReturnStrip
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.misses
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.nonzero
+#check Periods.Renorm.Coverage.Surface.ReturnPair.lift
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.turns
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.chart
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.switch
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.near
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.periodic
+#check Periods.Renorm.Coverage.Surface.ReturnPair.select
+#check Periods.Renorm.Coverage.Surface.ReturnStrip.sign
 #check Periods.Renorm.Coverage.Surface.ReturnInverse
 #check Periods.Renorm.Coverage.Surface.chosenSource
 #check Periods.Renorm.Coverage.Surface.ReturnInverse.inj
@@ -17439,6 +17458,18 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.ReturnPair.agree
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.misses
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.nonzero
+#print axioms Periods.Renorm.Coverage.Surface.ReturnPair.lift
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.turns
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.chart
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.switch
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.near
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.periodic
+#print axioms Periods.Renorm.Coverage.Surface.ReturnPair.select
+#print axioms Periods.Renorm.Coverage.Surface.ReturnStrip.sign
 #print axioms Periods.Renorm.Coverage.Surface.ReturnInverse
 #print axioms Periods.Renorm.Coverage.Surface.chosenSource
 #print axioms Periods.Renorm.Coverage.Surface.ReturnInverse.inj

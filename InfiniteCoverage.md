@@ -1782,3 +1782,9 @@ A very large centered disk inside the initial pool would contain [a round annulu
 [Take the regular inverse $H$ of the last $p-1$ steps over the base pool $V$](MandelbrotArea/ChosenReturnExist.lean), selecting the value $x$ over $f^p(0)$ for $f(z)=z^2+x$. [Uniqueness on the connected physical central piece $K$](MandelbrotArea/ChosenReturnIdentify.lean) gives $H(f^p(z))=f(z)$ there. [The source $U=f^{-1}(H(V))$ contains $K$ and its intersection with the inverse of the initial central island is exactly $K$](MandelbrotArea/ChosenReturnFull.lean).
 
 [Properness follows by pulling compact sets back through the translated square](MandelbrotArea/ChosenReturnProper.lean). [A square chart supplies the degree](MandelbrotArea/ChosenReturnChart.lean). [The result is a quadratic-like return once compact inclusion is established](MandelbrotArea/ChosenReturnMain.lean). The geometric estimates require a representation of this particular source by a full physical end.
+
+## Why the inverse branches switch
+
+[Select a lift of the full iterate over the ordinary disk at one low strip point](MandelbrotArea/ReturnStripSelect.lean). [Its quadratic image agrees with the regular inverse on the entire low band](MandelbrotArea/ReturnStripAgree.lean), [is periodic on the full strip](MandelbrotArea/ReturnStripPeriodic.lean) and [determines the lift up to a single sign](MandelbrotArea/ReturnStripSign.lean). [The lifted strip approaches the actual physical piece](MandelbrotArea/ReturnStripNear.lean).
+
+[The sign must be negative](MandelbrotArea/ReturnStripMain.lean). If the lift had the original period, its filled low band would be open around the symmetric piece. Negatives of sufficiently low points would lie in the same band outside the piece. Equal projections would then differ by an integer period and would give the same lifted value. A point and its negative could coincide only at zero, which the lift omits.
