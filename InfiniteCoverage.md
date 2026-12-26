@@ -1050,3 +1050,17 @@ First lift the projected path [on the open interval](MandelbrotArea/RimExistPath
 For a passage between distinct lifted sides, enlarge the interval on the far edge by one on each side. For every $0<d<1$, [the original lift travels distance $d$](MandelbrotArea/UnitCrossMain.lean) on a compact interior subinterval while staying in the resulting open band.
 
 Take two interior times where the end heights are below $(1-d)/2$. In the strip of the starting end their separation in height exceeds $d$, and the later point lies over the far interval. By continuity the distance to that point is exactly $d$ at some intermediate time. The [last such time](MandelbrotArea/UnitCrossBasic.lean) exists by compactness. All subsequent points through the later time stay within distance $d$, so their horizontal coordinates remain in the enlarged interval. This avoids any loss from choosing a fixed height for a cut or from a boundary extension.
+
+## Energy of disjoint physical crossings
+
+Take a real analytic vertical path $F$ on $(0,1)$ and a common nonnegative squared density $V$ with integrable energy $W(t)=V(F(t))|F'(t)|^2$. Let $H$ map a test band to the physical plane. The metric requirement is pointwise,
+$$
+V(H(z)) |H'(z)|^2 \ge 1.
+$$
+For a tested segment, [return to physical time in either orientation](MandelbrotArea/StripTraceReal.lean), writing $F=H\circ Z$ on the segment. On compact portions inside the band the [local inverse and chain rule](MandelbrotArea/StripTraceSpeed.lean) give $|Z'|^2\le W$. For every $k>0$, integrate $2k |Z'|\le W+k^2$ on a compact portion that travels distance $d<1$. The integral of $W+k^2$ on the entire open segment is at least $2kd$. Taking $d$ up to one gives $2k$ with no endpoint term.
+
+If $k$ disjoint open time segments are tested, possibly by different strip charts, [their total cost](MandelbrotArea/StripTraceMain.lean) gives
+$$
+2k^2\le\int_0^1 (W+k^2),\qquad \int_0^1 W\ge k^2 .
+$$
+The disjointness is in time. Counting different certificates of the same passage would not justify this estimate. A separate area bound on the common density is needed to use the estimate over many leaves.

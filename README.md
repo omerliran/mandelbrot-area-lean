@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Energy of disjoint physical crossings](InfiniteCoverage.md#energy-of-disjoint-physical-crossings). With one admissible squared density, k disjoint tested segments force at least k² energy on the leaf.
+
 [A compact crossing in the enlarged band](InfiniteCoverage.md#a-compact-crossing-in-the-enlarged-band). For every distance below one the actual open lift travels that distance on a compact subinterval of the test band.
 
 [Constructing the lift for an actual block](InfiniteCoverage.md#constructing-the-lift-for-an-actual-block). The open segment has a single regular holomorphic sheet compatible with both the polynomial and the pushed iterate.

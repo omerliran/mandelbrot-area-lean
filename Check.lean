@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StripTraceBasic
+import MandelbrotArea.StripTraceCharge
+import MandelbrotArea.StripTraceChart
+import MandelbrotArea.StripTraceClock
+import MandelbrotArea.StripTraceIntegral
+import MandelbrotArea.StripTraceInterior
+import MandelbrotArea.StripTraceMain
+import MandelbrotArea.StripTraceReal
+import MandelbrotArea.StripTraceSpeed
 import MandelbrotArea.UnitCrossBasic
 import MandelbrotArea.UnitCrossMain
 import MandelbrotArea.RimExistAnalytic
@@ -3722,6 +3731,28 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.leafTime
+#check Periods.Renorm.Coverage.Surface.stripTime
+#check Periods.Renorm.Coverage.Surface.StripTrace
+#check Periods.Renorm.Coverage.Surface.StripTest
+#check Periods.Renorm.Coverage.Surface.StripTest.ne
+#check Periods.Renorm.Coverage.Surface.leafEnergy
+#check Periods.Renorm.Coverage.Surface.leafEnergy_nonneg
+#check Periods.Renorm.Coverage.Surface.StripTrace.charge
+#check Periods.Renorm.Coverage.Surface.Side.physical_regular
+#check Periods.Renorm.Coverage.Surface.stripTime_cont
+#check Periods.Renorm.Coverage.Surface.stripTime_in
+#check Periods.Renorm.Coverage.Surface.leafTime_stripTime
+#check Periods.Renorm.Coverage.Surface.test_integral
+#check Periods.Renorm.Coverage.Surface.stripTime_leafTime
+#check Periods.Renorm.Coverage.Surface.leafTime_in
+#check Periods.Renorm.Coverage.Surface.stripTime_maps
+#check Periods.Renorm.Coverage.Surface.Tested
+#check Periods.Renorm.Coverage.Surface.RimLift.tested
+#check Periods.Renorm.Coverage.Surface.Tested.charge
+#check Periods.Renorm.Coverage.Surface.tested_energy
+#check Periods.Renorm.Coverage.Surface.RimLift.trace
+#check Periods.Renorm.Coverage.Surface.StripTrace.speed
 #check Periods.Renorm.Coverage.Surface.Passage.testBand
 #check Periods.Renorm.Coverage.Surface.Passage.test_open
 #check Periods.Renorm.Coverage.Surface.Passage.test_near
@@ -15289,6 +15320,28 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.leafTime
+#print axioms Periods.Renorm.Coverage.Surface.stripTime
+#print axioms Periods.Renorm.Coverage.Surface.StripTrace
+#print axioms Periods.Renorm.Coverage.Surface.StripTest
+#print axioms Periods.Renorm.Coverage.Surface.StripTest.ne
+#print axioms Periods.Renorm.Coverage.Surface.leafEnergy
+#print axioms Periods.Renorm.Coverage.Surface.leafEnergy_nonneg
+#print axioms Periods.Renorm.Coverage.Surface.StripTrace.charge
+#print axioms Periods.Renorm.Coverage.Surface.Side.physical_regular
+#print axioms Periods.Renorm.Coverage.Surface.stripTime_cont
+#print axioms Periods.Renorm.Coverage.Surface.stripTime_in
+#print axioms Periods.Renorm.Coverage.Surface.leafTime_stripTime
+#print axioms Periods.Renorm.Coverage.Surface.test_integral
+#print axioms Periods.Renorm.Coverage.Surface.stripTime_leafTime
+#print axioms Periods.Renorm.Coverage.Surface.leafTime_in
+#print axioms Periods.Renorm.Coverage.Surface.stripTime_maps
+#print axioms Periods.Renorm.Coverage.Surface.Tested
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.tested
+#print axioms Periods.Renorm.Coverage.Surface.Tested.charge
+#print axioms Periods.Renorm.Coverage.Surface.tested_energy
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.trace
+#print axioms Periods.Renorm.Coverage.Surface.StripTrace.speed
 #print axioms Periods.Renorm.Coverage.Surface.Passage.testBand
 #print axioms Periods.Renorm.Coverage.Surface.Passage.test_open
 #print axioms Periods.Renorm.Coverage.Surface.Passage.test_near
