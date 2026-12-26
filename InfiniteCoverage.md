@@ -232,3 +232,28 @@ for a common $a>0$. The nested $T_j$ lie in the closed radius-$r^2$ disk from $j
 Take $n\ge k+20$. All critical values through time $8p$ are [interior to the smallest pieces](MandelbrotArea/DiskSystemBlock.lean) in their indicated residues. At positive residue $i$ the corresponding target coordinate uses $h_{l+1}$ for $z_{lp+i}$. At zero it uses $h_l$. The [primitive construction](MandelbrotArea/DiskSystemApplication.lean) puts every $z_{jp}$ in $B_{0,k+1}$. For a weak frame, choose $J$ at least one more than the largest allowed $k$. If the orbit survives through $n+J$, every $z_{jp}$ through $j=n$ belongs to $B_{0,k+1}$. At sufficiently large periods [escape](MandelbrotArea/DiskSystemEscape.lean) also puts this disk inside the physical radius-five disk.
 
 The relative closeness concerns a nested sequence at each residue. It does not give a lower bound on the relative distance between two different residues. That distinction matters for the missing uniform geometric estimates.
+
+## A Euclidean estimate for primitive coverage
+
+Lean proves [primitive_ample](MandelbrotArea/PhysicalRoomAmple.lean) conditional on a single [physical improvement](MandelbrotArea/PhysicalRoomImprove.lean). The estimate is open. It applies to the actual finite disks of the previous section.
+
+Fix a primitive period $p$ at $c$. At $c$ start with a full frame, meaning one pair of charts carrying the entire marked orbit. Use the same bounds $b$ on its parameter windows. At $c$ itself or on the frontier of a depth-$n$ window, take a weak frame with those bounds and the block of disks above. Let $K=B_{0,k+1}$ in the physical plane, $d=\operatorname{diam}K$. It lies in the radius-five disk in both applications. We need a separated quadratic-like restriction $f_x^p:U\to V$ such that
+$$
+ K\subseteq U,\qquad D(0,\alpha d)\subseteq U,\qquad
+ V\subseteq D(0,Cd),\qquad D(y,\alpha d)\subseteq V\quad(y\in\overline U).
+$$
+Here separated means that the images $f_x^i(U)$ for $0<i<p$ are pairwise disjoint and miss $V$. The constants $\alpha,C>0$ must be common across periods and initial bounds. The required accuracy of the block and minimum depth can depend on $b$. It suffices that this assertion hold at arbitrarily large primitive periods for the given parameter.
+
+### Why a physical gap gives the chart bounds
+
+The [normalized radius calculation](MandelbrotArea/PhysicalRoomBounds.lean) puts the source radius $a$ and target radius $a^2$ between $\alpha d_0/2$ and $2Cd_0$, where $d_0=|A|d$. Indeed $0,z_p$ belong to $K$. Apply Cauchy or Schwarz to the two physical charts and their inverses at their respective centers. Their normalized derivatives satisfy the square relation by the return equation. Hence
+$$
+ a\ge\alpha/(4C),\qquad d_0\le 8C/\alpha^2.
+$$
+The radius-five bound gives $d\le10$.
+
+For the [subdisk bound](MandelbrotArea/PhysicalRoomCollar.lean) write $F$ for the inverse physical target chart and $H=1-|F|$ on $\overline U$. Then $H(z_p)=1$. For $|y-w|<\alpha d/2$ apply [Harnack](MandelbrotArea/PhysicalRoomLocal.lean) to the real part of $1-\overline{F(w)}F(z)$ on $D(y,\alpha d)$. This gives $H(y)\le6H(w)$. If $H$ were arbitrarily small, connectedness would give arbitrarily many levels $8^{-j}$. Points realizing different levels are separated by at least $\alpha d/2$. After dividing by $d$ this contradicts [packing in a fixed disk](MandelbrotArea/PhysicalRoomPacked.lean). Thus one strict inner radius works for every chart.
+
+### Where uniformity enters
+
+At $c$, the initial full frame permits as many steps as desired. The geometric estimate gives a new full frame with [common bounds](MandelbrotArea/PhysicalRoomSizes.lean). Fixing these bounds now gives a single allowance $J$ for every frontier test. Survival through $n+J$ keeps the whole itinerary through $n$ in $K$, so the same geometric estimate gives a strict frame through $n$. This is exactly the replacement criterion. In particular there is no assumption on escape time, path choices or parameter derivatives in the geometric estimate. Obtaining the requisite physical separation from the primitive dynamics is the remaining problem along this route.

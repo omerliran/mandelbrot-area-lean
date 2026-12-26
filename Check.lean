@@ -12,6 +12,18 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.PhysicalRoomAmple
+import MandelbrotArea.PhysicalRoomBasic
+import MandelbrotArea.PhysicalRoomBounds
+import MandelbrotArea.PhysicalRoomCollar
+import MandelbrotArea.PhysicalRoomImprove
+import MandelbrotArea.PhysicalRoomLocal
+import MandelbrotArea.PhysicalRoomPacked
+import MandelbrotArea.PhysicalRoomPiece
+import MandelbrotArea.PhysicalRoomRadii
+import MandelbrotArea.PhysicalRoomScale
+import MandelbrotArea.PhysicalRoomSizes
+import MandelbrotArea.PhysicalRoomTransfer
 import MandelbrotArea.DiskSystemApart
 import MandelbrotArea.DiskSystemApplication
 import MandelbrotArea.DiskSystemBasic
@@ -2989,6 +3001,30 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Windows.ample_of_room
+#check Periods.Renorm.Coverage.Windows.primitive_ample
+#check Periods.Renorm.Coverage.Windows.Room
+#check Periods.Renorm.Coverage.Windows.HasRoom
+#check Periods.Renorm.Coverage.Windows.Room.normalized
+#check Periods.Renorm.Coverage.Windows.Frame.centered
+#check Periods.Renorm.Coverage.Windows.Room.connected
+#check Periods.Renorm.Coverage.Windows.inner_radius
+#check Periods.Renorm.Coverage.Windows.Improve
+#check Periods.Renorm.Coverage.Windows.Improve.initial
+#check Periods.Renorm.Coverage.Windows.frontier_room
+#check Periods.Renorm.Coverage.Windows.local_margin
+#check Periods.Renorm.Coverage.Windows.packed_lower
+#check Periods.Renorm.Coverage.Windows.Block.zero
+#check Periods.Renorm.Coverage.Windows.Block.value
+#check Periods.Renorm.Coverage.Windows.small_diam
+#check Periods.Renorm.Coverage.Windows.chart_radii
+#check Periods.Renorm.Coverage.Windows.Frame.bounds
+#check Periods.Renorm.Coverage.Windows.radius_bounds
+#check Periods.Renorm.Coverage.Windows.Room.diam
+#check Periods.Renorm.Coverage.Windows.sizes_of_room
+#check Periods.Renorm.Coverage.Windows.scale_collar
+#check Periods.Renorm.Coverage.Windows.scale_bound
+#check Periods.Renorm.Coverage.Windows.scale_visit
 #check Periods.Renorm.Coverage.Windows.primitive_tower
 #check Periods.Renorm.Coverage.Windows.scale_back
 #check Periods.Renorm.Coverage.Windows.normalized_subset
@@ -12691,6 +12727,30 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Windows.ample_of_room
+#print axioms Periods.Renorm.Coverage.Windows.primitive_ample
+#print axioms Periods.Renorm.Coverage.Windows.Room
+#print axioms Periods.Renorm.Coverage.Windows.HasRoom
+#print axioms Periods.Renorm.Coverage.Windows.Room.normalized
+#print axioms Periods.Renorm.Coverage.Windows.Frame.centered
+#print axioms Periods.Renorm.Coverage.Windows.Room.connected
+#print axioms Periods.Renorm.Coverage.Windows.inner_radius
+#print axioms Periods.Renorm.Coverage.Windows.Improve
+#print axioms Periods.Renorm.Coverage.Windows.Improve.initial
+#print axioms Periods.Renorm.Coverage.Windows.frontier_room
+#print axioms Periods.Renorm.Coverage.Windows.local_margin
+#print axioms Periods.Renorm.Coverage.Windows.packed_lower
+#print axioms Periods.Renorm.Coverage.Windows.Block.zero
+#print axioms Periods.Renorm.Coverage.Windows.Block.value
+#print axioms Periods.Renorm.Coverage.Windows.small_diam
+#print axioms Periods.Renorm.Coverage.Windows.chart_radii
+#print axioms Periods.Renorm.Coverage.Windows.Frame.bounds
+#print axioms Periods.Renorm.Coverage.Windows.radius_bounds
+#print axioms Periods.Renorm.Coverage.Windows.Room.diam
+#print axioms Periods.Renorm.Coverage.Windows.sizes_of_room
+#print axioms Periods.Renorm.Coverage.Windows.scale_collar
+#print axioms Periods.Renorm.Coverage.Windows.scale_bound
+#print axioms Periods.Renorm.Coverage.Windows.scale_visit
 #print axioms Periods.Renorm.Coverage.Windows.primitive_tower
 #print axioms Periods.Renorm.Coverage.Windows.scale_back
 #print axioms Periods.Renorm.Coverage.Windows.normalized_subset
