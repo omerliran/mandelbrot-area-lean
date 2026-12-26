@@ -12,6 +12,15 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SingleTestBasic
+import MandelbrotArea.SingleTestCost
+import MandelbrotArea.SingleTestMain
+import MandelbrotArea.SingleTestMatch
+import MandelbrotArea.SingleTestMove
+import MandelbrotArea.SingleTestOne
+import MandelbrotArea.SingleTestReverse
+import MandelbrotArea.SingleTestSum
+import MandelbrotArea.SingleTestVolume
 import MandelbrotArea.StripBudgetBasic
 import MandelbrotArea.StripBudgetBound
 import MandelbrotArea.StripBudgetImage
@@ -3739,6 +3748,26 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.StripCost
+#check Periods.Renorm.Coverage.Surface.StripCost.mono
+#check Periods.Renorm.Coverage.Surface.StripTest.increase
+#check Periods.Renorm.Coverage.Surface.StripTest.restrict
+#check Periods.Renorm.Coverage.Surface.Tested.increase
+#check Periods.Renorm.Coverage.Surface.CoversStrip.cost
+#check Periods.Renorm.Coverage.Surface.CappedRun
+#check Periods.Renorm.Coverage.Surface.CappedRun.tested
+#check Periods.Renorm.Coverage.Surface.AtStage.single_cost
+#check Periods.Renorm.Coverage.Surface.RimLift.matched
+#check Periods.Renorm.Coverage.Surface.FullClass.tested
+#check Periods.Renorm.Coverage.Surface.LowStart.move
+#check Periods.Renorm.Coverage.Surface.LowFinish.move
+#check Periods.Renorm.Coverage.Surface.RimLift.align
+#check Periods.Renorm.Coverage.Surface.Passage.single_test
+#check Periods.Renorm.Coverage.Surface.Passage.physical_test
+#check Periods.Renorm.Coverage.Surface.RimLift.reversed
+#check Periods.Renorm.Coverage.Surface.StripCost.sum
+#check Periods.Renorm.Coverage.Surface.strip_volume
+#check Periods.Renorm.Coverage.Surface.Passage.test_volume
 #check Periods.Renorm.Coverage.Surface.StripMap
 #check Periods.Renorm.Coverage.Surface.stripJac
 #check Periods.Renorm.Coverage.Surface.stripWeight
@@ -15357,6 +15386,26 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.StripCost
+#print axioms Periods.Renorm.Coverage.Surface.StripCost.mono
+#print axioms Periods.Renorm.Coverage.Surface.StripTest.increase
+#print axioms Periods.Renorm.Coverage.Surface.StripTest.restrict
+#print axioms Periods.Renorm.Coverage.Surface.Tested.increase
+#print axioms Periods.Renorm.Coverage.Surface.CoversStrip.cost
+#print axioms Periods.Renorm.Coverage.Surface.CappedRun
+#print axioms Periods.Renorm.Coverage.Surface.CappedRun.tested
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.single_cost
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.matched
+#print axioms Periods.Renorm.Coverage.Surface.FullClass.tested
+#print axioms Periods.Renorm.Coverage.Surface.LowStart.move
+#print axioms Periods.Renorm.Coverage.Surface.LowFinish.move
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.align
+#print axioms Periods.Renorm.Coverage.Surface.Passage.single_test
+#print axioms Periods.Renorm.Coverage.Surface.Passage.physical_test
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.reversed
+#print axioms Periods.Renorm.Coverage.Surface.StripCost.sum
+#print axioms Periods.Renorm.Coverage.Surface.strip_volume
+#print axioms Periods.Renorm.Coverage.Surface.Passage.test_volume
 #print axioms Periods.Renorm.Coverage.Surface.StripMap
 #print axioms Periods.Renorm.Coverage.Surface.stripJac
 #print axioms Periods.Renorm.Coverage.Surface.stripWeight

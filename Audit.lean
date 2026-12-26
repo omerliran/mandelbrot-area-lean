@@ -94,11 +94,11 @@ import MandelbrotArea.RimReturnTimingCoverage
 import MandelbrotArea.SatelliteBudget
 import MandelbrotArea.SingleDifferential
 import MandelbrotArea.SingleScale
+import MandelbrotArea.SingleTestMain
 import MandelbrotArea.SmallReturn
 import MandelbrotArea.SparseGrowthAvoid
 import MandelbrotArea.SparseRuns
 import MandelbrotArea.SquareRadial
-import MandelbrotArea.StripBudgetMain
 import MandelbrotArea.SummableLevels
 import MandelbrotArea.SurgeryFlightResponseDual
 import MandelbrotArea.SurgeryModulusReturn
@@ -149,5 +149,5 @@ run_cmd do
         if ci.isTheorem && !n.isInternal && !isPrivateName n then
           elabCommand (← `(command| #print axioms $(mkIdent n)))
           printed := printed + 1
-  unless found == 9372 do throwError "Expected 9372 project modules, checked {found}"
+  unless found == 9381 do throwError "Expected 9381 project modules, checked {found}"
   logInfo m!"Checked {count} declarations and printed {printed} theorem dependencies in {found} MandelbrotArea modules"

@@ -1074,3 +1074,11 @@ $$
 \int_{\mathbb C} V\,dA \ \le\ \#\{i\}\,|D|.
 $$
 Indeed, for positive $t$, the superlevel of $V$ is covered by the images of the corresponding superlevels in $D$. The [Jacobian inequality](MandelbrotArea/StripBudgetImage.lean) bounds the outer areas of those images. [Integrating in $t$](MandelbrotArea/StripBudgetLayer.lean) leaves a product of the assigned weight and the Jacobian. [Their product is one](MandelbrotArea/StripBudgetMeasure.lean) on $D$. This permits overlaps and allows the cost to be measured on a fundamental interval even when the test includes all windings.
+
+## One area cost for an entire marked class
+
+Fix a normalized passage of span $u$ with a sheet for a marked block. The open strip over its base interval enlarged by one at each end has flat area $u+2$. [Use this one chart as the family](MandelbrotArea/SingleTestOne.lean) in the preceding area estimate.
+
+On the actual stage, [one integrable squared density of integral at most $u+2$](MandelbrotArea/SingleTestMain.lean) tests **every** capped segment in the indicated marked class, including its reversal. Each segment supplies a lift, its two sides and a witness at a low height. A marked homotopy before filling gives a simultaneous identification of both sides and of the physical sheet. [Changing the disk lift](MandelbrotArea/SingleTestMove.lean) places the original segment in the fixed test chart. This argument allows the traversal times, end caps and number of representatives to vary.
+
+To pay for several classes, [sum their squared densities](MandelbrotArea/SingleTestSum.lean). The resulting integral is bounded by the sum of the class costs and every pointwise test remains valid. Reusing a class does not increase the cost. The time intervals must still be disjoint to obtain the quadratic energy estimate.
