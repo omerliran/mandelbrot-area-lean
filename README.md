@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Embedded lower half-cylinders](InfiniteCoverage.md#embedded-lower-half-cylinders). A half-open period of the lower half of each normalized strip maps one-to-one onto its physical image. Different labels have disjoint images.
+
 [Comparing two ideal intervals](InfiniteCoverage.md#comparing-two-ideal-intervals). The horizontal length of an opposite interval is unchanged by reversal and deck translation. A direct inequality decides which end has the larger ratio.
 
 [Comparing thin collars in both coordinates](InfiniteCoverage.md#comparing-thin-collars-in-both-coordinates). The lifted collar contains an entire band in the strip chart, and the physical projection identifies exactly the integer translates there.

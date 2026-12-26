@@ -12,6 +12,19 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.HalfCylinderApart
+import MandelbrotArea.HalfCylinderBasic
+import MandelbrotArea.HalfCylinderBuild
+import MandelbrotArea.HalfCylinderCollision
+import MandelbrotArea.HalfCylinderEmbed
+import MandelbrotArea.HalfCylinderInt
+import MandelbrotArea.HalfCylinderLayout
+import MandelbrotArea.HalfCylinderMatch
+import MandelbrotArea.HalfCylinderOpen
+import MandelbrotArea.HalfCylinderPole
+import MandelbrotArea.HalfCylinderRatio
+import MandelbrotArea.HalfCylinderShift
+import MandelbrotArea.HalfCylinderWindow
 import MandelbrotArea.OppositeSpanBasic
 import MandelbrotArea.OppositeSpanCarry
 import MandelbrotArea.OppositeSpanChange
@@ -3307,6 +3320,46 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Collars.apart
+#check Periods.Renorm.Coverage.Surface.Collars.closed_apart
+#check Periods.Renorm.Coverage.Surface.Collars
+#check Periods.Renorm.Coverage.Surface.ideals
+#check Periods.Renorm.Coverage.Surface.window
+#check Periods.Renorm.Coverage.Surface.funnel
+#check Periods.Renorm.Coverage.Surface.EndLift.ideal
+#check Periods.Renorm.Coverage.Surface.Collars.layout
+#check Periods.Renorm.Coverage.Surface.Projection.closed_transitive
+#check Periods.Renorm.Coverage.Surface.Ends.exchange
+#check Periods.Renorm.Coverage.Surface.Collars.invariant
+#check Periods.Renorm.Coverage.Surface.Circuit.window_image
+#check Periods.Renorm.Coverage.Surface.Collars.fibers
+#check Periods.Renorm.Coverage.Surface.Collars.window_inj
+#check Periods.Renorm.Coverage.Surface.Collars.window_bij
+#check Periods.Renorm.Coverage.Surface.band_translate
+#check Periods.Renorm.Coverage.Surface.Circuit.project_int
+#check Periods.Renorm.Coverage.Surface.Layout
+#check Periods.Renorm.Coverage.Surface.Layout.width
+#check Periods.Renorm.Coverage.Surface.Layout.strip
+#check Periods.Renorm.Coverage.Surface.Layout.lower
+#check Periods.Renorm.Coverage.Surface.Layout.core
+#check Periods.Renorm.Coverage.Surface.Layout.width_pos
+#check Periods.Renorm.Coverage.Surface.Layout.lower_open
+#check Periods.Renorm.Coverage.Surface.Layout.lower_in
+#check Periods.Renorm.Coverage.Surface.Layout.separate
+#check Periods.Renorm.Coverage.Surface.Layout.embed
+#check Periods.Renorm.Coverage.Surface.Collars.positive_match
+#check Periods.Renorm.Coverage.Surface.Collars.disjoint
+#check Periods.Renorm.Coverage.Surface.Ends.onto
+#check Periods.Renorm.Coverage.Surface.Ends.project_simple
+#check Periods.Renorm.Coverage.Surface.Ends.funnel_open
+#check Periods.Renorm.Coverage.Surface.Oriented.pole
+#check Periods.Renorm.Coverage.Surface.Oriented.unique
+#check Periods.Renorm.Coverage.Surface.Ends.strip_rank
+#check Periods.Renorm.Coverage.Surface.Ends.low_pos
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.horiz
+#check Periods.Renorm.Coverage.Surface.Circuit.action_int
+#check Periods.Renorm.Coverage.Surface.in_window
+#check Periods.Renorm.Coverage.Surface.window_unique
 #check Periods.Renorm.Coverage.Surface.across
 #check Periods.Renorm.Coverage.Surface.reach
 #check Periods.Renorm.Coverage.Surface.rankAt
@@ -13854,6 +13907,46 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Collars.apart
+#print axioms Periods.Renorm.Coverage.Surface.Collars.closed_apart
+#print axioms Periods.Renorm.Coverage.Surface.Collars
+#print axioms Periods.Renorm.Coverage.Surface.ideals
+#print axioms Periods.Renorm.Coverage.Surface.window
+#print axioms Periods.Renorm.Coverage.Surface.funnel
+#print axioms Periods.Renorm.Coverage.Surface.EndLift.ideal
+#print axioms Periods.Renorm.Coverage.Surface.Collars.layout
+#print axioms Periods.Renorm.Coverage.Surface.Projection.closed_transitive
+#print axioms Periods.Renorm.Coverage.Surface.Ends.exchange
+#print axioms Periods.Renorm.Coverage.Surface.Collars.invariant
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.window_image
+#print axioms Periods.Renorm.Coverage.Surface.Collars.fibers
+#print axioms Periods.Renorm.Coverage.Surface.Collars.window_inj
+#print axioms Periods.Renorm.Coverage.Surface.Collars.window_bij
+#print axioms Periods.Renorm.Coverage.Surface.band_translate
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.project_int
+#print axioms Periods.Renorm.Coverage.Surface.Layout
+#print axioms Periods.Renorm.Coverage.Surface.Layout.width
+#print axioms Periods.Renorm.Coverage.Surface.Layout.strip
+#print axioms Periods.Renorm.Coverage.Surface.Layout.lower
+#print axioms Periods.Renorm.Coverage.Surface.Layout.core
+#print axioms Periods.Renorm.Coverage.Surface.Layout.width_pos
+#print axioms Periods.Renorm.Coverage.Surface.Layout.lower_open
+#print axioms Periods.Renorm.Coverage.Surface.Layout.lower_in
+#print axioms Periods.Renorm.Coverage.Surface.Layout.separate
+#print axioms Periods.Renorm.Coverage.Surface.Layout.embed
+#print axioms Periods.Renorm.Coverage.Surface.Collars.positive_match
+#print axioms Periods.Renorm.Coverage.Surface.Collars.disjoint
+#print axioms Periods.Renorm.Coverage.Surface.Ends.onto
+#print axioms Periods.Renorm.Coverage.Surface.Ends.project_simple
+#print axioms Periods.Renorm.Coverage.Surface.Ends.funnel_open
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.pole
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.unique
+#print axioms Periods.Renorm.Coverage.Surface.Ends.strip_rank
+#print axioms Periods.Renorm.Coverage.Surface.Ends.low_pos
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.horiz
+#print axioms Periods.Renorm.Coverage.Surface.Circuit.action_int
+#print axioms Periods.Renorm.Coverage.Surface.in_window
+#print axioms Periods.Renorm.Coverage.Surface.window_unique
 #print axioms Periods.Renorm.Coverage.Surface.across
 #print axioms Periods.Renorm.Coverage.Surface.reach
 #print axioms Periods.Renorm.Coverage.Surface.rankAt

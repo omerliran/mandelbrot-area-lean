@@ -532,3 +532,14 @@ $$
 In particular if $q_I\ge0$ then $q_J<0$.
 
 The [stabilizer of an unordered pair](MandelbrotArea/OppositeSpanFree.lean) is trivial. A deck map preserving both arcs individually fixes their ordered endpoints, hence at least three boundary points. A map interchanging them has square the identity. A disk involution would fix an interior point, which forces the identity by uniqueness of lifting. This applies also to two different lifts above the same hole.
+
+## Embedded lower half-cylinders
+
+Take at least three analytic holes with disjoint physical collars. For the end of label $i$ write $F_i$ for the normalized strip projection and $w_i$ for its positive period. The exact physical covering and collar data give [a family of strip charts](MandelbrotArea/HalfCylinderBuild.lean). In particular, the following properties hold without a width bound.
+
+* The physical images $\Omega_i=F_i(\{0<\Im z<1/2\})$ are [pairwise disjoint](MandelbrotArea/HalfCylinderMatch.lean).
+* The map $F_i$ is [bijective](MandelbrotArea/HalfCylinderEmbed.lean) from $0\le\Re z<w_i,\ 0<\Im z<1/2$ onto $\Omega_i$. Its derivative is nonzero on the open height-one strip.
+
+For the first claim, pull any coincidence to the covering disk by one deck change. The ratio for each chosen arc is $\cot(\pi\Im z)>0$ at the corresponding strip point. This is impossible for distinct arcs by the preceding comparison. Hence the labels agree and the deck change preserves the arc when we started from one chosen lift. For the second claim, a deck change preserving its arc fixes the ordered endpoints and therefore [translates the whole strip](MandelbrotArea/HalfCylinderShift.lean). Evaluating at a single sufficiently low point and using the thin-collar criterion forces this translation to be an integer multiple of $w_i$. A half-open period has just one representative.
+
+This proves that the lower cylinders can be removed disjointly when estimating the area of the remaining region in the covering metric. The measure estimate on that region is a separate step.
