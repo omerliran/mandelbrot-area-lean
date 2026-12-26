@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Area of the full core](InfiniteCoverage.md#area-of-the-full-core). Lean proves the integral of the squared covering density over the unbounded core is at most $2\pi$ per hole. This is the area budget needed to count long opposite intervals.
+
 [The flux of a removed half-cylinder](InfiniteCoverage.md#the-flux-of-a-removed-half-cylinder). The signed integral is exactly $-2\pi$ for any continuously differentiable field with the specified low and middle values.
 
 [The signed contribution from a middle line](InfiniteCoverage.md#the-signed-contribution-from-a-middle-line). A logarithm of the strip projection’s derivative loses one turn per period. Its increment determines the signed boundary integral exactly.

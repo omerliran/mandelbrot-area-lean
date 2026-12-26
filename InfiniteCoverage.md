@@ -615,3 +615,21 @@ $$
 The [holomorphic change of variables](MandelbrotArea/StripFluxPull.lean) sends the integral to that of $DG$ on one half-open period for $G=(B\circ F_i)F_i'$. The factor $|F_i'|^2$ is exactly the Jacobian. The [trim](MandelbrotArea/StripFluxTrim.lean) to a strictly positive lower height removes only points where the integrand is zero.
 
 We can now [include the seams](MandelbrotArea/StripFluxSeam.lean) in the source rectangle. The real [divergence theorem](MandelbrotArea/StripFluxTile.lean) applied to $G$ and $iG$ gives the four boundary integrals. The bottom vanishes and the vertical integrals cancel by periodicity. The surviving top integral is exactly the signed contribution from the previous section. This uses no injectivity on the middle line.
+
+## Area of the full core
+
+For a finite layout of $p$ holes let $K$ be the part of the exterior left after removing all open lower half-cylinders, and let $\lambda$ be the covering metric of curvature $-1$. Lean proves [integrability and the bound](MandelbrotArea/CoreCutoffMain.lean)
+$$
+ \int_K \lambda(z)^2\,dA(z)\ \le\ 2\pi p .
+$$
+The estimate is independent of the periods, the sizes of the holes and the sizes of their collars. It concerns hyperbolic area on the exterior.
+
+The two collar comparisons do different jobs. The images of sufficiently thin physical collars lie in the lower cylinders, so [the core is closed in the plane](MandelbrotArea/CoreCutoffNear.lean). Conversely a sufficiently low strip at each end lands where [the inner cutoff vanishes](MandelbrotArea/CoreCutoffLow.lean). Choose this smooth cutoff $\chi$ equal to one near $K$ and all projected middle lines.
+
+Given a compact $T\subseteq K$, let $h=\log\lambda$ and $A=h_x-i h_y$. Take a smooth nondecreasing transition $b$ from zero to one and shift it far enough that $b(h-s)=1$ near $T$ and all middle lines. This gives [one plane field](MandelbrotArea/CoreCutoffAssembly.lean) $B=\chi b(h-s)A$. It is zero outside some large disk by the test disk estimate at infinity. For $D=\partial_x+i\partial_y$, the [product rule on the core](MandelbrotArea/CoreCutoffSign.lean) gives
+$$
+ \Re DB=b(h-s)\lambda^2+b'(h-s)|A|^2\ge0 ,
+$$
+with equality to $\lambda^2$ on $T$. The integral of $DB$ on the plane is [zero by Green's formula](MandelbrotArea/CoreCutoffCompact.lean). It vanishes on the holes, while the removed half-cylinders each contribute $-2\pi$. Their [finite sum](MandelbrotArea/CoreCutoffRegion.lean) leaves $2\pi p$ on $K$. Thus every such $T$ has area at most $2\pi p$. [Exhaustion by balls](MandelbrotArea/CoreCutoffExhaust.lean) gives the full statement, including the end at infinity.
+
+This supplies the area budget for a counting argument. To count long opposite intervals one still has to put disjoint regions of sufficient area inside $K$.
