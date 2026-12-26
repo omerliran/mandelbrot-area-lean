@@ -781,3 +781,19 @@ $$
 In particular $F$ need not be injective.
 
 Choose a low representative of one point and [lift the map](MandelbrotArea/LowCollarBasis.lean) through the strip of this end. A low connected band stays below height $1/4$ since the lower-half fibers are exactly horizontal translations and no height $1/4$ can occur there. The same fiber property then gives the uniform lower-end condition on the lift. A translation by $p$ on the source gives an integer multiple of $w_i$ on a low fiber. [Uniqueness propagates that translation](MandelbrotArea/LowCollarPeriod.lean) to the entire strip. The integral comparison forces the integer to be positive, which suffices for the inequality.
+
+## Quadratic width comparison along the return cycle
+
+Write $p=m+1\ge3$ for the period. Let $w_i^{(u)}$ be the width of the primary disk at label $i$ after $u$ inverse steps. For a marked finite block and $u+\ell\le8p$, [AtStage.transfer](MandelbrotArea/ReturnWidthTransfer.lean) proves
+
+$$
+w_i^{(u+\ell)}\le 2^{N(i,\ell)} w_{i+\ell\bmod p}^{(u)},
+$$
+
+where $N(i,\ell)$ counts occurrences of label zero in the $\ell$ visits starting at $i$. For [one full turn or less](MandelbrotArea/ReturnWidthCycle.lean) the factor is at most two. The statements allow independent choices of covering and analytic parametrizations at every stage. The proof uses the actual quadratic map.
+
+For [one step](MandelbrotArea/ReturnWidthMain.lean), write $K$ for the source disk and $J$ for its image. On the entire target strip take an analytic root $g$ with $g^2+c$ equal to the projection. The strip misses $c$. The root takes values in the source exterior because all source disks map into target disks. The full preimage of $J$ is $K\cup(-K)$. For any open neighborhood $V$ of that union, the image of $V\cap(-V)$ is open, contains $J$ and [all roots above it lie in $V$](MandelbrotArea/ReturnWidthNear.lean).
+
+At the central disk $K=-K$. One target turn can change the sign of the root, so use two turns. Away from the central disk $K$ and $-K$ are disjoint. One sign of the root approaches $K$ by connectedness of low bands. Changing sign would force a sufficiently low band to meet both separated neighborhoods. Thus [a single turn suffices](MandelbrotArea/ReturnWidthBound.lean). Applying the preceding strip estimate gives the claimed factors.
+
+This controls how much the widths can grow under inverse steps. It leaves the lower comparison for nearly coincident nested holes open.

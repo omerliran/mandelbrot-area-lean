@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Quadratic width comparison along the return cycle](InfiniteCoverage.md#quadratic-width-comparison-along-the-return-cycle). Lean proves the inverse width inequality for the physical stages. At most a factor of two is lost during one full turn.
+
 [From a periodic physical strip to a width bound](InfiniteCoverage.md#from-a-periodic-physical-strip-to-a-width-bound). A strip of height $h$ and period $p$ in the exterior approaching disk $i$ gives $hw_i\le p$, without a separate lift or winding hypothesis.
 
 [Comparing widths by integration](InfiniteCoverage.md#comparing-widths-by-integration). A horizontal mean gives both width inequalities for an injective strip lift containing a full substrip, and detects the sign of a covering increment.

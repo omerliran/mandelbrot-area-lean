@@ -12,6 +12,16 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.ReturnWidthBasic
+import MandelbrotArea.ReturnWidthBound
+import MandelbrotArea.ReturnWidthCycle
+import MandelbrotArea.ReturnWidthMain
+import MandelbrotArea.ReturnWidthNear
+import MandelbrotArea.ReturnWidthRoot
+import MandelbrotArea.ReturnWidthSeparate
+import MandelbrotArea.ReturnWidthStage
+import MandelbrotArea.ReturnWidthStep
+import MandelbrotArea.ReturnWidthTransfer
 import MandelbrotArea.LowCollarBasic
 import MandelbrotArea.LowCollarBasis
 import MandelbrotArea.LowCollarGrow
@@ -3497,6 +3507,20 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.RootStrip
+#check Periods.Renorm.Coverage.Surface.RootStrip.neg
+#check Periods.Renorm.Coverage.Surface.branched_width
+#check Periods.Renorm.Coverage.Surface.unbranched_width
+#check Periods.Renorm.Coverage.Surface.AtStage.turn_bound
+#check Periods.Renorm.Coverage.Surface.AtStage.previous
+#check Periods.Renorm.Coverage.Surface.RootStrip.approaches
+#check Periods.Renorm.Coverage.Surface.rootStrip
+#check Periods.Renorm.Coverage.Surface.Approaches.no_negative
+#check Periods.Renorm.Coverage.Surface.AtStage
+#check Periods.Renorm.Coverage.Surface.stage_exists
+#check Periods.Renorm.Coverage.Surface.RootStrip.step
+#check Periods.Renorm.Coverage.Surface.AtStage.same
+#check Periods.Renorm.Coverage.Surface.AtStage.transfer
 #check Periods.Renorm.Coverage.Surface.Layout.island
 #check Periods.Renorm.Coverage.Surface.Layout.pool
 #check Periods.Renorm.Coverage.Surface.Approaches
@@ -14569,6 +14593,20 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.RootStrip
+#print axioms Periods.Renorm.Coverage.Surface.RootStrip.neg
+#print axioms Periods.Renorm.Coverage.Surface.branched_width
+#print axioms Periods.Renorm.Coverage.Surface.unbranched_width
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.turn_bound
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.previous
+#print axioms Periods.Renorm.Coverage.Surface.RootStrip.approaches
+#print axioms Periods.Renorm.Coverage.Surface.rootStrip
+#print axioms Periods.Renorm.Coverage.Surface.Approaches.no_negative
+#print axioms Periods.Renorm.Coverage.Surface.AtStage
+#print axioms Periods.Renorm.Coverage.Surface.stage_exists
+#print axioms Periods.Renorm.Coverage.Surface.RootStrip.step
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.same
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.transfer
 #print axioms Periods.Renorm.Coverage.Surface.Layout.island
 #print axioms Periods.Renorm.Coverage.Surface.Layout.pool
 #print axioms Periods.Renorm.Coverage.Surface.Approaches
