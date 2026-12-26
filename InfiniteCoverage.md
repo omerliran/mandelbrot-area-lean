@@ -1200,3 +1200,15 @@ Fix a marked block of period $p=m+1$, with polynomial $f$, pushed map $F$, and p
 For every $j\le h$, the inverse image of the stage $h-j$ primary disk at $i$ is the union of exactly the $Y_a$ with $F^{[j]}a=c_i$. [The same disks work](MandelbrotArea/DiskDepthCut.lean) for the two choices of map, $f$ and $F$. The chosen family does not depend on $j$.
 
 [For any finite target set](MandelbrotArea/DiskDepthCount.lean) $U$, the number of points in $Y_a$ mapping into $U$ under $f^{[j]}$ is at most $2^v |U|$, where $v$ counts visits of the pushed mark to zero at times $0,\ldots,j-1$. Through eight periods [each fiber therefore has at most 256 points per disk](MandelbrotArea/DiskDepthDegree.lean). The polynomial is used for the fibers even where a center moves under the push.
+
+## Exceptional points above critical values
+
+Write $N=8p$ and $V=\{f^{[r]}(0):1\le r\le N\}$. [A critical value at time $r$](MandelbrotArea/DiskPostLocate.lean) lies strictly inside the primary disk with index $r\bmod p$. [Each residue occurs at most eight times](MandelbrotArea/DiskPostResidues.lean) in this range, so every base disk contains between one and eight distinct values from $V$.
+
+[Localizing the count](MandelbrotArea/DiskPostLocal.lean) to the one base disk hit by a terminal disk gives
+
+$$
+\#(Y_a\cap (f^{[N]})^{-1} V)\le 8\cdot 256=2048 .
+$$
+
+[This bound](MandelbrotArea/DiskPostMain.lean) is independent of the period. [Outside the finite exceptional set](MandelbrotArea/DiskPostRegular.lean) the raw iterate has nonzero derivative. These facts supply local data for path lifting. The count of overlapping families of paths is a separate problem.

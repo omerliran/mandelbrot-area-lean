@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DiskPostBasic
+import MandelbrotArea.DiskPostLocal
+import MandelbrotArea.DiskPostLocate
+import MandelbrotArea.DiskPostMain
+import MandelbrotArea.DiskPostRegular
+import MandelbrotArea.DiskPostResidues
+import MandelbrotArea.DiskPostUnion
 import MandelbrotArea.DiskDepthBasic
 import MandelbrotArea.DiskDepthCount
 import MandelbrotArea.DiskDepthCut
@@ -3837,6 +3844,22 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.rawPost
+#check Periods.Renorm.Coverage.Surface.rawBad
+#check Periods.Renorm.Coverage.Surface.rawPost_finite
+#check Periods.Renorm.Coverage.Surface.mem_rawPost
+#check Periods.Renorm.Coverage.Surface.Layered.mapsTo_hole
+#check Periods.Renorm.Coverage.Surface.Layered.local_count
+#check Periods.Renorm.Coverage.Surface.rawBad_finite
+#check Periods.Renorm.Coverage.Surface.rawPost_location
+#check Periods.Renorm.Coverage.Surface.rawPost_in_hole
+#check Periods.Renorm.Coverage.Surface.rawPost_bound
+#check Periods.Renorm.Coverage.Surface.Layered.rawBad_bound
+#check Periods.Renorm.Coverage.Surface.rawBad_avoid
+#check Periods.Renorm.Coverage.Surface.rawBad_regular
+#check Periods.Renorm.Coverage.Surface.rawPost_times
+#check Periods.Renorm.Coverage.Surface.Layered.union_eq
+#check Periods.Renorm.Coverage.Surface.Layered.restrict
 #check Periods.Renorm.Coverage.Surface.markSet
 #check Periods.Renorm.Coverage.Surface.markSet_succ
 #check Periods.Renorm.Coverage.Surface.markSet_mono
@@ -15672,6 +15695,22 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.rawPost
+#print axioms Periods.Renorm.Coverage.Surface.rawBad
+#print axioms Periods.Renorm.Coverage.Surface.rawPost_finite
+#print axioms Periods.Renorm.Coverage.Surface.mem_rawPost
+#print axioms Periods.Renorm.Coverage.Surface.Layered.mapsTo_hole
+#print axioms Periods.Renorm.Coverage.Surface.Layered.local_count
+#print axioms Periods.Renorm.Coverage.Surface.rawBad_finite
+#print axioms Periods.Renorm.Coverage.Surface.rawPost_location
+#print axioms Periods.Renorm.Coverage.Surface.rawPost_in_hole
+#print axioms Periods.Renorm.Coverage.Surface.rawPost_bound
+#print axioms Periods.Renorm.Coverage.Surface.Layered.rawBad_bound
+#print axioms Periods.Renorm.Coverage.Surface.rawBad_avoid
+#print axioms Periods.Renorm.Coverage.Surface.rawBad_regular
+#print axioms Periods.Renorm.Coverage.Surface.rawPost_times
+#print axioms Periods.Renorm.Coverage.Surface.Layered.union_eq
+#print axioms Periods.Renorm.Coverage.Surface.Layered.restrict
 #print axioms Periods.Renorm.Coverage.Surface.markSet
 #print axioms Periods.Renorm.Coverage.Surface.markSet_succ
 #print axioms Periods.Renorm.Coverage.Surface.markSet_mono

@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Exceptional points above critical values](InfiniteCoverage.md#exceptional-points-above-critical-values). At most eight distinct critical values per base disk and 2048 marked exceptions per inverse disk.
+
 [One physical filtration for all iterates](InfiniteCoverage.md#one-physical-filtration-for-all-iterates). Both maps cut out the same disks through eight periods, with at most 256 points of a polynomial fiber per disk.
 
 [Simultaneous preimages for both maps](InfiniteCoverage.md#simultaneous-preimages-for-both-maps). One disjoint disk per inverse mark and a multiplicity estimate valid at critical values.
