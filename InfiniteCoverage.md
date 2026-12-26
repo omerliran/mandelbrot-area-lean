@@ -880,3 +880,19 @@ There are at most $16p/5$ rectangles. The estimate applies to the same closed ch
 Indeed, [compare any two labels](MandelbrotArea/StageMassRelative.lean). Given an initial label $i$ of width $W$ and another label $j$, take $\ell\le p$ with $i+\ell=j\bmod p$. Nesting gives $w_i^{(\ell)}\ge (1-2\varepsilon)W$, and the inverse cycle estimate gives $w_i^{(\ell)}\le2w_j^{(0)}$. Nesting once more gives $2w_j^{(u)}\ge(1-2\varepsilon)^2W$. [Sum over $j$](MandelbrotArea/StageMassSum.lean) and apply the retained-length bound. The argument works for any initial layout and uses no compatibility between its covering and the later coverings.
 
 For $\varepsilon=1/100$ the coefficient of $pW$ is $2401/10000$. To bound $W$ absolutely, an upper estimate for the very same rectangles is still needed.
+
+## Testing a passage at a single point
+
+[ThinEnds.base_lane](MandelbrotArea/MatchedSideMain.lean) gives a threshold comparison. If $\varepsilon\le 1/100$, every passage of span at least six at a later stage matches a passage of span **greater than two** in the original system. The latter belongs to the finite collection counted above. This threshold suffices for selecting the long classes. The physical path interpretation of the correspondence still requires a proof.
+
+Use the same disk lift $F$ at both ends. Two sides match when the normalized heights at $z$ and $F(z)$ differ by at most $\varepsilon$ throughout the disk. The canonical strip comparison and the exact image of $F$ give matches [in both directions](MandelbrotArea/MatchedSideAlign.lean). Two distinct ends cannot both match a given one, by testing a source point of height $1/4$ and using the strict sum of heights. This also [preserves and reflects passage equivalence](MandelbrotArea/MatchedSideRel.lean) for both orders, even when the representatives use different inclusion lifts.
+
+Let $P,Q$ be the later radii, so $Q/P\ge e^{6\pi}>10^6$. In the first half-plane coordinate [test the point](MandelbrotArea/MatchedSideProbe.lean) $1000P\,\mathrm i$. The first height is $1/2$, so this point has a preimage under $F$. Its two ranks are
+$$
+0,\qquad -\frac{(1000P)^2+PQ}{(Q-P)1000P}.
+$$
+Both have absolute value below $1/400$. By the [cosine difference bound](MandelbrotArea/MatchedSideCos.lean), both original ranks exceed $-1/25$ at that preimage. Write $p,q$ for the original radii and $x+iy$ for its first coordinate. The other rank formula gives
+$$
+x^2+y^2+pq < 2qy/25.
+$$
+[Completing the square](MandelbrotArea/MatchedSideLarge.lean) yields $q>625p$. Since $e^{2\pi}<625$, the original span exceeds two.

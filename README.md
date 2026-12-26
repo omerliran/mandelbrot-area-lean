@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Testing a passage at a single point](InfiniteCoverage.md#testing-a-passage-at-a-single-point). At tolerance at most one percent, every later passage of span at least six matches an original passage of span greater than two.
+
 [Relative mass through eight returns](InfiniteCoverage.md#relative-mass-through-eight-returns). The disjoint physical rectangles at every stage retain a fixed fraction of the largest initial width times the period, up to a loss linear in the period.
 
 [Two-sided width and height control](InfiniteCoverage.md#two-sided-width-and-height-control). The strip lift carries one turn to one turn. Both the period and the height of every point now have two-sided estimates.

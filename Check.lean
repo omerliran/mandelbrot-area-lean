@@ -12,6 +12,21 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.MatchedSideAlign
+import MandelbrotArea.MatchedSideBasic
+import MandelbrotArea.MatchedSideCanonical
+import MandelbrotArea.MatchedSideCos
+import MandelbrotArea.MatchedSideDeck
+import MandelbrotArea.MatchedSideExp
+import MandelbrotArea.MatchedSideHalf
+import MandelbrotArea.MatchedSideLabel
+import MandelbrotArea.MatchedSideLarge
+import MandelbrotArea.MatchedSideMain
+import MandelbrotArea.MatchedSideMove
+import MandelbrotArea.MatchedSidePair
+import MandelbrotArea.MatchedSideProbe
+import MandelbrotArea.MatchedSideRel
+import MandelbrotArea.MatchedSideUnique
 import MandelbrotArea.StageMassBasic
 import MandelbrotArea.StageMassMain
 import MandelbrotArea.StageMassRect
@@ -3580,6 +3595,37 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Layout.base_label
+#check Periods.Renorm.Coverage.Surface.ThinEnds.match_right
+#check Periods.Renorm.Coverage.Surface.ThinEnds.match_left
+#check Periods.Renorm.Coverage.Surface.Side.atLabel
+#check Periods.Renorm.Coverage.Surface.Aligned
+#check Periods.Renorm.Coverage.Surface.ThinEnds.aligned_canonical
+#check Periods.Renorm.Coverage.Surface.cot_change
+#check Periods.Renorm.Coverage.Surface.Raises.predeck
+#check Periods.Renorm.Coverage.Surface.NestedEnds.change_source
+#check Periods.Renorm.Coverage.Surface.reach_six
+#check Periods.Renorm.Coverage.Surface.reach_two
+#check Periods.Renorm.Coverage.Surface.Side.mid_height
+#check Periods.Renorm.Coverage.Surface.ThinEnds.reach_zero
+#check Periods.Renorm.Coverage.Surface.Side.atLabel.move
+#check Periods.Renorm.Coverage.Surface.Side.atLabel.unique
+#check Periods.Renorm.Coverage.Surface.ThinEnds.over_middle
+#check Periods.Renorm.Coverage.Surface.Passage.large_ratio
+#check Periods.Renorm.Coverage.Surface.Aligned.near_zero
+#check Periods.Renorm.Coverage.Surface.Passage.matched.long
+#check Periods.Renorm.Coverage.Surface.ThinEnds.base_lane
+#check Periods.Renorm.Coverage.Surface.Aligned.move
+#check Periods.Renorm.Coverage.Surface.Passage.matched
+#check Periods.Renorm.Coverage.Surface.Passage.matched.flip
+#check Periods.Renorm.Coverage.Surface.Aligned.label
+#check Periods.Renorm.Coverage.Surface.ThinEnds.later
+#check Periods.Renorm.Coverage.Surface.ThinEnds.original
+#check Periods.Renorm.Coverage.Surface.Passage.probe
+#check Periods.Renorm.Coverage.Surface.Passage.matched.related
+#check Periods.Renorm.Coverage.Surface.Passage.matched.paired
+#check Periods.Renorm.Coverage.Surface.Aligned.right
+#check Periods.Renorm.Coverage.Surface.Aligned.left
 #check Periods.Renorm.Coverage.Surface.FitsStages
 #check Periods.Renorm.Coverage.Surface.fits_stages
 #check Periods.Renorm.Coverage.Surface.choose_relative_mass
@@ -14798,6 +14844,37 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Layout.base_label
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.match_right
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.match_left
+#print axioms Periods.Renorm.Coverage.Surface.Side.atLabel
+#print axioms Periods.Renorm.Coverage.Surface.Aligned
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.aligned_canonical
+#print axioms Periods.Renorm.Coverage.Surface.cot_change
+#print axioms Periods.Renorm.Coverage.Surface.Raises.predeck
+#print axioms Periods.Renorm.Coverage.Surface.NestedEnds.change_source
+#print axioms Periods.Renorm.Coverage.Surface.reach_six
+#print axioms Periods.Renorm.Coverage.Surface.reach_two
+#print axioms Periods.Renorm.Coverage.Surface.Side.mid_height
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.reach_zero
+#print axioms Periods.Renorm.Coverage.Surface.Side.atLabel.move
+#print axioms Periods.Renorm.Coverage.Surface.Side.atLabel.unique
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.over_middle
+#print axioms Periods.Renorm.Coverage.Surface.Passage.large_ratio
+#print axioms Periods.Renorm.Coverage.Surface.Aligned.near_zero
+#print axioms Periods.Renorm.Coverage.Surface.Passage.matched.long
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.base_lane
+#print axioms Periods.Renorm.Coverage.Surface.Aligned.move
+#print axioms Periods.Renorm.Coverage.Surface.Passage.matched
+#print axioms Periods.Renorm.Coverage.Surface.Passage.matched.flip
+#print axioms Periods.Renorm.Coverage.Surface.Aligned.label
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.later
+#print axioms Periods.Renorm.Coverage.Surface.ThinEnds.original
+#print axioms Periods.Renorm.Coverage.Surface.Passage.probe
+#print axioms Periods.Renorm.Coverage.Surface.Passage.matched.related
+#print axioms Periods.Renorm.Coverage.Surface.Passage.matched.paired
+#print axioms Periods.Renorm.Coverage.Surface.Aligned.right
+#print axioms Periods.Renorm.Coverage.Surface.Aligned.left
 #print axioms Periods.Renorm.Coverage.Surface.FitsStages
 #print axioms Periods.Renorm.Coverage.Surface.fits_stages
 #print axioms Periods.Renorm.Coverage.Surface.choose_relative_mass
