@@ -868,3 +868,15 @@ To determine the integer, first write $f(z+p)=f(z)+nq$. Injectivity gives $n\ne0
 A [strict upper bound](MandelbrotArea/StripBarrierStrict.lean) for the imaginary part of an analytic function with real increment holds throughout the strip if it holds on both horizontal tails. A counterexample gives a global maximum on the remaining compact rectangle by periodicity. Apply maximum modulus to the exponential of the function times $-i$. Thus the image near the top [must be above height $b$](MandelbrotArea/StripBarrierHigh.lean), since $b$ is attained and the lower tail is below $a$. The horizontal mean then gives $n>0$. The same argument applied to $f(z)-z$ and $bz-f(z)$ gives the pointwise inequalities.
 
 Finally take two target points at height $1/4$ separated by $q$. Both have inverse points, and both inverse heights are below $1/2$. They project to the same physical point. Their difference is $mp$ for an integer $m$, so [one target turn](MandelbrotArea/StripBarrierTurn.lean) gives $mn=1$. This proves $n=1$. The width bounds follow by integration on the strip and on the part covered by the inverse.
+
+## Relative mass through eight returns
+
+[choose_relative_mass](MandelbrotArea/StageMassMain.lean) gives the following estimate with a single accuracy chosen from the weak data and any $0<\varepsilon<1/4$. For a marked block of period $p\ge3$, let $W$ be the largest initial width. At **every** stage $u\le8p$, the disjoint physical rectangles constructed above have total horizontal length at least
+$$
+p\left(\frac{(1-2\varepsilon)^2}{4}W-2e^\pi\right).
+$$
+There are at most $16p/5$ rectangles. The estimate applies to the same closed charts that are continuous, injective and pairwise disjoint.
+
+Indeed, [compare any two labels](MandelbrotArea/StageMassRelative.lean). Given an initial label $i$ of width $W$ and another label $j$, take $\ell\le p$ with $i+\ell=j\bmod p$. Nesting gives $w_i^{(\ell)}\ge (1-2\varepsilon)W$, and the inverse cycle estimate gives $w_i^{(\ell)}\le2w_j^{(0)}$. Nesting once more gives $2w_j^{(u)}\ge(1-2\varepsilon)^2W$. [Sum over $j$](MandelbrotArea/StageMassSum.lean) and apply the retained-length bound. The argument works for any initial layout and uses no compatibility between its covering and the later coverings.
+
+For $\varepsilon=1/100$ the coefficient of $pW$ is $2401/10000$. To bound $W$ absolutely, an upper estimate for the very same rectangles is still needed.

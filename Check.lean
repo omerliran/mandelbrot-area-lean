@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StageMassBasic
+import MandelbrotArea.StageMassMain
+import MandelbrotArea.StageMassRect
+import MandelbrotArea.StageMassRelative
+import MandelbrotArea.StageMassSum
 import MandelbrotArea.StripBarrierBasic
 import MandelbrotArea.StripBarrierBounds
 import MandelbrotArea.StripBarrierCap
@@ -3575,6 +3580,15 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.FitsStages
+#check Periods.Renorm.Coverage.Surface.fits_stages
+#check Periods.Renorm.Coverage.Surface.choose_relative_mass
+#check Periods.Renorm.Coverage.Surface.FitsStages.rectangles
+#check Periods.Renorm.Coverage.Surface.FitsStages.relative
+#check Periods.Renorm.Coverage.Surface.stage_distance
+#check Periods.Renorm.Coverage.Surface.FitsStages.spread
+#check Periods.Renorm.Coverage.Surface.FitsStages.total
+#check Periods.Renorm.Coverage.Surface.FitsStages.length
 #check Periods.Renorm.Coverage.Surface.StripWindow
 #check Periods.Renorm.Coverage.Surface.StripWindow.upper
 #check Periods.Renorm.Coverage.Surface.StripWindow.lower
@@ -14784,6 +14798,15 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.FitsStages
+#print axioms Periods.Renorm.Coverage.Surface.fits_stages
+#print axioms Periods.Renorm.Coverage.Surface.choose_relative_mass
+#print axioms Periods.Renorm.Coverage.Surface.FitsStages.rectangles
+#print axioms Periods.Renorm.Coverage.Surface.FitsStages.relative
+#print axioms Periods.Renorm.Coverage.Surface.stage_distance
+#print axioms Periods.Renorm.Coverage.Surface.FitsStages.spread
+#print axioms Periods.Renorm.Coverage.Surface.FitsStages.total
+#print axioms Periods.Renorm.Coverage.Surface.FitsStages.length
 #print axioms Periods.Renorm.Coverage.Surface.StripWindow
 #print axioms Periods.Renorm.Coverage.Surface.StripWindow.upper
 #print axioms Periods.Renorm.Coverage.Surface.StripWindow.lower
