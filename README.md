@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Peripheral gaps preserve the lifted component](InfiniteCoverage.md#peripheral-gaps-preserve-the-lifted-component). The full inverse mark test now detects every gap that changes the component of a recovered lane.
+
 [How a physical gap meets the terminal edge](InfiniteCoverage.md#how-a-physical-gap-meets-the-terminal-edge). A return along the low edge preserves the lifted component even if the horizontal coordinate fails to converge.
 
 [A unique component at the low end of a lifted strip](InfiniteCoverage.md#a-unique-component-at-the-low-end-of-a-lifted-strip). Joining through the enlarged disk identifies a single component for all attached endpoints.

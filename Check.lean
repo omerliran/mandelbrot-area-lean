@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.GapStripBasic
+import MandelbrotArea.GapStripClass
+import MandelbrotArea.GapStripEnds
+import MandelbrotArea.GapStripLift
+import MandelbrotArea.GapStripMain
+import MandelbrotArea.GapStripPhysical
+import MandelbrotArea.GapStripRoom
 import MandelbrotArea.StripArcBasic
 import MandelbrotArea.StripArcHeight
 import MandelbrotArea.StripArcMain
@@ -4251,6 +4258,16 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.GapChart
+#check Periods.Renorm.Coverage.Surface.RimLift.chart_of_class
+#check Periods.Renorm.Coverage.Surface.DiskGap.strip_ends
+#check Periods.Renorm.Coverage.Surface.DiskGap.lifts
+#check Periods.Renorm.Coverage.Surface.SignedLayout.chart
+#check Periods.Renorm.Coverage.Surface.SignedLayout.returnsOn
+#check Periods.Renorm.Coverage.Surface.DiskGap.arc_physical
+#check Periods.Renorm.Coverage.Surface.SignedLayout.arc_ball
+#check Periods.Renorm.Coverage.Surface.AuxCover.room
+#check Periods.Renorm.Coverage.Surface.SignedLayout.gap_labels
 #check Periods.Renorm.Coverage.Surface.StripArc
 #check Periods.Renorm.Coverage.Surface.LowDeparture
 #check Periods.Renorm.Coverage.Surface.HighDeparture
@@ -16989,6 +17006,16 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.GapChart
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.chart_of_class
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.strip_ends
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.lifts
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.chart
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.returnsOn
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.arc_physical
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.arc_ball
+#print axioms Periods.Renorm.Coverage.Surface.AuxCover.room
+#print axioms Periods.Renorm.Coverage.Surface.SignedLayout.gap_labels
 #print axioms Periods.Renorm.Coverage.Surface.StripArc
 #print axioms Periods.Renorm.Coverage.Surface.LowDeparture
 #print axioms Periods.Renorm.Coverage.Surface.HighDeparture
