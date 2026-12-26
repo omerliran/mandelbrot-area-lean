@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Reversal and peripheral paths](InfiniteCoverage.md#reversal-and-peripheral-paths). A represented path is peripheral exactly when the two lifted sides coincide, equivalently when it is homotopic to its reversal.
+
 [Cutting the original path at any two interior times](InfiniteCoverage.md#cutting-the-original-path-at-any-two-interior-times). Marked class membership can be read from an interior portion with suitable tails.
 
 [Detecting the equivalence of ordered passages](InfiniteCoverage.md#detecting-the-equivalence-of-ordered-passages). The marked classes agree exactly when one deck transformation matches both ends.

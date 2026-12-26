@@ -960,3 +960,15 @@ This result concerns the full marked plane of the original layout. For an invers
 The path class defined using fixed seams also applies to paths supplied with two interior cut times $a,b$. Use the affine clock from zero to $a$, then $a$ to $b$, then $b$ to one. The clock [keeps all interior times interior](MandelbrotArea/CapClockMain.lean), including when $a=b$ and the middle is constant. Interpolation with the identity preserves the marked path class.
 
 In particular, [cap_witness_parts](MandelbrotArea/CapClockMain.lean) accepts an original path avoiding the marks at interior times, whose initial and final tails lie in the two given neighborhoods. A lift of the closed middle with the specified low tips suffices to identify its class. The lift need only be defined on that middle.
+
+## Reversal and peripheral paths
+
+Reversing a capped path exchanges its two sides. [Changing its clock](MandelbrotArea/EndReversalWitness.lean) handles the shift of the two seams to $1/2$ and $3/4$. Consequently two passages are paired without regard to order exactly when the corresponding marked classes agree, possibly after reversing one.
+
+A path is called peripheral when its class has representatives in every neighborhood of the initial mark. For any path represented by two lifted sides in the finite layout, the following are [equivalent](MandelbrotArea/EndReversalMain.lean).
+
+* The path is peripheral.
+* It is homotopic to its reversal in the marked plane.
+* Its two lifted sides coincide.
+
+A peripheral path has a representative inside one centered chart disk. There it agrees with its reversal up to homotopy by [comparing two caps](MandelbrotArea/EndReversalLoop.lean). An exchange of distinct sides cannot preserve a class since no deck transformation can flip a passage. For equal sides choose a constant exterior middle at a low point and identical radial caps. The resulting loop lies inside one disk with a single mark and shrinks there by positive factors. The two physical endpoint marks can agree even for distinct lifted sides.
