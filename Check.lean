@@ -12,6 +12,23 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.SeedStripBasic
+import MandelbrotArea.SeedStripCone
+import MandelbrotArea.SeedStripContact
+import MandelbrotArea.SeedStripDetour
+import MandelbrotArea.SeedStripDiagram
+import MandelbrotArea.SeedStripDirection
+import MandelbrotArea.SeedStripMap
+import MandelbrotArea.SeedStripMove
+import MandelbrotArea.SeedStripPlace
+import MandelbrotArea.SeedStripRadial
+import MandelbrotArea.SeedStripRotate
+import MandelbrotArea.SeedStripSeed
+import MandelbrotArea.SeedStripSegment
+import MandelbrotArea.SeedStripShort
+import MandelbrotArea.SeedStripSteps
+import MandelbrotArea.SeedStripTime
+import MandelbrotArea.SeedStripTranslate
 import MandelbrotArea.RayFoldBasic
 import MandelbrotArea.RayFoldConnect
 import MandelbrotArea.RayFoldCoords
@@ -3132,6 +3149,40 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Windows.invertAt
+#check Periods.Renorm.Coverage.Windows.undoAt
+#check Periods.Renorm.Coverage.Windows.seedMap
+#check Periods.Renorm.Coverage.Windows.seedTime
+#check Periods.Renorm.Coverage.Windows.seedLine
+#check Periods.Renorm.Coverage.Windows.Positioned
+#check Periods.Renorm.Coverage.Windows.invert_undo
+#check Periods.Renorm.Coverage.Windows.undo_invert
+#check Periods.Renorm.Coverage.Windows.seed_inj
+#check Periods.Renorm.Coverage.Windows.stay_exterior
+#check Periods.Renorm.Coverage.Windows.stay_radius
+#check Periods.Renorm.Coverage.Windows.contact_mark
+#check Periods.Renorm.Coverage.Windows.exposed_mark
+#check Periods.Renorm.Coverage.Windows.Positioned.bypass
+#check Periods.Renorm.Coverage.Windows.Framed.segment
+#check Periods.Renorm.Coverage.Windows.seed_for_diagram
+#check Periods.Renorm.Coverage.Windows.straight_after_slope
+#check Periods.Renorm.Coverage.Windows.Positioned.cont
+#check Periods.Renorm.Coverage.Windows.Positioned.region
+#check Periods.Renorm.Coverage.Windows.Positioned.escape
+#check Periods.Renorm.Coverage.Windows.send_to_pole
+#check Periods.Renorm.Coverage.Windows.place_strip
+#check Periods.Renorm.Coverage.Windows.RadialAt
+#check Periods.Renorm.Coverage.Windows.Framed
+#check Periods.Renorm.Coverage.Windows.germ_turn
+#check Periods.Renorm.Coverage.Windows.Positioned.seed
+#check Periods.Renorm.Coverage.Windows.RadialAt.segment
+#check Periods.Renorm.Coverage.Windows.short_segment
+#check Periods.Renorm.Coverage.Windows.Depicts
+#check Periods.Renorm.Coverage.Windows.Depicts.avoids
+#check Periods.Renorm.Coverage.Windows.MarkedBlock.steps_of_diagram
+#check Periods.Renorm.Coverage.Windows.Positioned.time
+#check Periods.Renorm.Coverage.Windows.Positioned.tail
+#check Periods.Renorm.Coverage.Windows.germ_move
 #check Periods.Renorm.Coverage.Windows.Taper
 #check Periods.Renorm.Coverage.Windows.Row
 #check Periods.Renorm.Coverage.Windows.openRows
@@ -13201,6 +13252,40 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Windows.invertAt
+#print axioms Periods.Renorm.Coverage.Windows.undoAt
+#print axioms Periods.Renorm.Coverage.Windows.seedMap
+#print axioms Periods.Renorm.Coverage.Windows.seedTime
+#print axioms Periods.Renorm.Coverage.Windows.seedLine
+#print axioms Periods.Renorm.Coverage.Windows.Positioned
+#print axioms Periods.Renorm.Coverage.Windows.invert_undo
+#print axioms Periods.Renorm.Coverage.Windows.undo_invert
+#print axioms Periods.Renorm.Coverage.Windows.seed_inj
+#print axioms Periods.Renorm.Coverage.Windows.stay_exterior
+#print axioms Periods.Renorm.Coverage.Windows.stay_radius
+#print axioms Periods.Renorm.Coverage.Windows.contact_mark
+#print axioms Periods.Renorm.Coverage.Windows.exposed_mark
+#print axioms Periods.Renorm.Coverage.Windows.Positioned.bypass
+#print axioms Periods.Renorm.Coverage.Windows.Framed.segment
+#print axioms Periods.Renorm.Coverage.Windows.seed_for_diagram
+#print axioms Periods.Renorm.Coverage.Windows.straight_after_slope
+#print axioms Periods.Renorm.Coverage.Windows.Positioned.cont
+#print axioms Periods.Renorm.Coverage.Windows.Positioned.region
+#print axioms Periods.Renorm.Coverage.Windows.Positioned.escape
+#print axioms Periods.Renorm.Coverage.Windows.send_to_pole
+#print axioms Periods.Renorm.Coverage.Windows.place_strip
+#print axioms Periods.Renorm.Coverage.Windows.RadialAt
+#print axioms Periods.Renorm.Coverage.Windows.Framed
+#print axioms Periods.Renorm.Coverage.Windows.germ_turn
+#print axioms Periods.Renorm.Coverage.Windows.Positioned.seed
+#print axioms Periods.Renorm.Coverage.Windows.RadialAt.segment
+#print axioms Periods.Renorm.Coverage.Windows.short_segment
+#print axioms Periods.Renorm.Coverage.Windows.Depicts
+#print axioms Periods.Renorm.Coverage.Windows.Depicts.avoids
+#print axioms Periods.Renorm.Coverage.Windows.MarkedBlock.steps_of_diagram
+#print axioms Periods.Renorm.Coverage.Windows.Positioned.time
+#print axioms Periods.Renorm.Coverage.Windows.Positioned.tail
+#print axioms Periods.Renorm.Coverage.Windows.germ_move
 #print axioms Periods.Renorm.Coverage.Windows.Taper
 #print axioms Periods.Renorm.Coverage.Windows.Row
 #print axioms Periods.Renorm.Coverage.Windows.openRows

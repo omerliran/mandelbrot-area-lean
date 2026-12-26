@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Starting from a framed diagram](InfiniteCoverage.md#starting-from-a-framed-diagram). The distance bound at five periods now uses just lift-and-join realizations and a compact diagram with explicit local conditions. Lean constructs the seed from a short segment in inverted coordinates.
+
 [Removing the rays one at a time](InfiniteCoverage.md#removing-the-rays-one-at-a-time). Lean now derives uniqueness and doubling from a single seed strip and bypass, constructing every local deformation in an arbitrarily small neighborhood of the corresponding ray.
 
 [A lifted strip with a detour around the mark](InfiniteCoverage.md#a-lifted-strip-with-a-detour-around-the-mark). A strip with a local detour on the seed propagates through every quadratic lift. If a detour ends on the opposite branch, Lean verifies a repair using the reflected strip and path.

@@ -359,3 +359,19 @@ Fix any open neighborhood $O$ of the entire ray, including its initial mark. [Na
 For a sufficiently small $\delta>0$ the bypasses of radii at most $\delta$ lie entirely in $O$ and $w(r)=r$ there. At level $s$, replace the transverse interval by the path down one edge to $r=\min(s,\delta)$, around the bypass at $r$, and back along the other edge. This [replacement](MandelbrotArea/RayFoldConnect.lean) fixes the two side edges and all values on the collapsed end. Off the slit, [slide](MandelbrotArea/RayFoldSlide.lean) each point transversely to the side on which it lies and then trace the replacement path from that end back to the specified parameter. This never encounters the open slit, and the homotopies on both sides agree all along the collapsed end.
 
 [Closed-map descent](MandelbrotArea/RayFoldDescent.lean) extends the replacement continuously by the identity to the plane, and the deformation to the complement of the open slit, including all marks. The resulting plane map need not extend continuously to infinity. The lift of a geometric diagram to this setting, the compulsory edge sets and the analytic width comparisons still remain to be proved.
+
+## Starting from a framed diagram
+
+[MarkedBlock.steps_of_diagram](MandelbrotArea/SeedStripSteps.lean) derives the distance of at least 32 at depth $5p$ from the same lift-and-join realizations and the following diagram hypothesis. The diagram $K$ contains the marks and some representative of each required class. After inversion $z\mapsto 1/(z-A)$ about a real point outside $K$, the diagram is [framed](MandelbrotArea/SeedStripRadial.lean).
+
+* It is compact. Through any nonmarked point runs a connected portion away from the marks, with a mark in its closure.
+* Near a nonmarked point the complement is covered by two connected sides, both of whose closures contain the nearby diagram.
+* Near a mark there is a coordinate with nonzero derivative, centered there and with continuous local inverse. Contracting a nearby point of the complement radially by any positive factor at most one in this coordinate keeps it in the complement.
+
+Lean now [constructs the seed](MandelbrotArea/SeedStripDiagram.lean) with its strip and local detour.
+
+1. The component containing the inverted infinity touches the diagram. Contact at an ordinary point propagates to nearby points of the diagram along a side meeting the component. Thus contact is open and closed on each connected portion away from the marks and [reaches a mark](MandelbrotArea/SeedStripContact.lean).
+2. In the local coordinate choose a point of this component near that mark. A small ball about its coordinate value, and every contraction of the ball toward zero, stay in the component in these coordinates. The [derivative test](MandelbrotArea/SeedStripSegment.lean) now puts a short straight segment in the component, apart from its marked end.
+3. Inside that component [move the other end](MandelbrotArea/SeedStripMove.lean) to the inverted infinity with a translation and rotation near the end. Invert back and change time to obtain exactly the negative real tail. A thin rectangle around the segment gives the chart. The local [V-shaped detour](MandelbrotArea/SeedStripDetour.lean) uses coordinates $r(2|u|-1,u)$ for $-1\le u\le1$. It crosses the axis at the negative coordinate $-r$, missing the open ray.
+
+The explicit hypotheses on the diagram still need to be supplied by the metric construction. The theorem does not assume disjointness of arbitrary chosen representatives or of all the lifted strips.
