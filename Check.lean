@@ -12,6 +12,12 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LaneWordsBasic
+import MandelbrotArea.LaneWordsChoices
+import MandelbrotArea.LaneWordsCodes
+import MandelbrotArea.LaneWordsMain
+import MandelbrotArea.LaneWordsMatch
+import MandelbrotArea.LaneWordsStep
 import MandelbrotArea.LaneReachAdvance
 import MandelbrotArea.LaneReachBasic
 import MandelbrotArea.LaneReachMain
@@ -3789,6 +3795,20 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Layout.letter
+#check Periods.Renorm.Coverage.Surface.Follows
+#check Periods.Renorm.Coverage.Surface.MatchWord
+#check Periods.Renorm.Coverage.Surface.Layout.letter_mono
+#check Periods.Renorm.Coverage.Surface.Layout.letter_start
+#check Periods.Renorm.Coverage.Surface.Layout.letter_choices
+#check Periods.Renorm.Coverage.Surface.word_codes
+#check Periods.Renorm.Coverage.Surface.Layout.word_choices
+#check Periods.Renorm.Coverage.Surface.Follows.mono
+#check Periods.Renorm.Coverage.Surface.MatchWord.compare
+#check Periods.Renorm.Coverage.Surface.MatchWord.terminal
+#check Periods.Renorm.Coverage.Surface.MatchWord.initial
+#check Periods.Renorm.Coverage.Surface.CappedRun.letter
+#check Periods.Renorm.Coverage.Surface.CappedRun.letter_or_departure
 #check Periods.Renorm.Coverage.Surface.CappedRun.advance
 #check Periods.Renorm.Coverage.Surface.Layout.enlarge
 #check Periods.Renorm.Coverage.Surface.Layout.reached
@@ -15515,6 +15535,20 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Layout.letter
+#print axioms Periods.Renorm.Coverage.Surface.Follows
+#print axioms Periods.Renorm.Coverage.Surface.MatchWord
+#print axioms Periods.Renorm.Coverage.Surface.Layout.letter_mono
+#print axioms Periods.Renorm.Coverage.Surface.Layout.letter_start
+#print axioms Periods.Renorm.Coverage.Surface.Layout.letter_choices
+#print axioms Periods.Renorm.Coverage.Surface.word_codes
+#print axioms Periods.Renorm.Coverage.Surface.Layout.word_choices
+#print axioms Periods.Renorm.Coverage.Surface.Follows.mono
+#print axioms Periods.Renorm.Coverage.Surface.MatchWord.compare
+#print axioms Periods.Renorm.Coverage.Surface.MatchWord.terminal
+#print axioms Periods.Renorm.Coverage.Surface.MatchWord.initial
+#print axioms Periods.Renorm.Coverage.Surface.CappedRun.letter
+#print axioms Periods.Renorm.Coverage.Surface.CappedRun.letter_or_departure
 #print axioms Periods.Renorm.Coverage.Surface.CappedRun.advance
 #print axioms Periods.Renorm.Coverage.Surface.Layout.enlarge
 #print axioms Periods.Renorm.Coverage.Surface.Layout.reached

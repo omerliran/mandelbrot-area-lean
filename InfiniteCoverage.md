@@ -1134,3 +1134,9 @@ $$
  R_0=1,\qquad R_{s+1}=(1+dq_s)R_s.
 $$
 Each label holds at most $R_s$ marks independently of the number of labels. [The rejection test](MandelbrotArea/LaneReachMetric.lean) applies to all nonperipheral capped departures from the resulting pools at once.
+
+## Finite representatives for entire words
+
+Suppose a width threshold allows at most $q$ outgoing directions per label and the map uses at most $N$ periods. At a fixed inverse mark, take [representatives for the possible first steps](MandelbrotArea/LaneWordsChoices.lean) and continue separately from the terminal mark of each representative. A marked homotopy preserves that mark, so the choices at the next step agree.
+
+[The recursive construction](MandelbrotArea/LaneWordsCodes.lean) includes an option to stop. It gives at most $(1+q\,2^N)^b$ [representatives for all words of length at most $b$ per initial mark](MandelbrotArea/LaneWordsMain.lean), independently of the total number of labels. [Two realizations of one code](MandelbrotArea/LaneWordsMatch.lean) have the same initial and terminal marks at every position and the same physical classes in order. This is a count of possible words. To use it for a leaf one must still extract the actual traversals and control their length.
