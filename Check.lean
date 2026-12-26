@@ -12,6 +12,22 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.OppositeSpanBasic
+import MandelbrotArea.OppositeSpanCarry
+import MandelbrotArea.OppositeSpanChange
+import MandelbrotArea.OppositeSpanColumn
+import MandelbrotArea.OppositeSpanCoord
+import MandelbrotArea.OppositeSpanExist
+import MandelbrotArea.OppositeSpanFree
+import MandelbrotArea.OppositeSpanInvolution
+import MandelbrotArea.OppositeSpanParts
+import MandelbrotArea.OppositeSpanPos
+import MandelbrotArea.OppositeSpanRange
+import MandelbrotArea.OppositeSpanRank
+import MandelbrotArea.OppositeSpanSlide
+import MandelbrotArea.OppositeSpanSwap
+import MandelbrotArea.OppositeSpanTransport
+import MandelbrotArea.OppositeSpanUnique
 import MandelbrotArea.StripCollarBasic
 import MandelbrotArea.StripCollarCompact
 import MandelbrotArea.StripCollarFace
@@ -3291,6 +3307,45 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.across
+#check Periods.Renorm.Coverage.Surface.reach
+#check Periods.Renorm.Coverage.Surface.rankAt
+#check Periods.Renorm.Coverage.Surface.Opposite
+#check Periods.Renorm.Coverage.Surface.Opposite.far_pos
+#check Periods.Renorm.Coverage.Surface.Opposite.length_pos
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.orient
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.endpoints
+#check Periods.Renorm.Coverage.Surface.change_chart
+#check Periods.Renorm.Coverage.Surface.Opposite.transition
+#check Periods.Renorm.Coverage.Surface.Opposite.line
+#check Periods.Renorm.Coverage.Surface.Opposite.intervals
+#check Periods.Renorm.Coverage.Surface.Oriented.positive_iff
+#check Periods.Renorm.Coverage.Surface.Oriented.other_coord
+#check Periods.Renorm.Coverage.Surface.Oriented.miss
+#check Periods.Renorm.Coverage.Surface.Oriented.opposed
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.keep_pair
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.pair_free
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.no_involution
+#check Periods.Renorm.Coverage.Surface.across_im
+#check Periods.Renorm.Coverage.Surface.across_re
+#check Periods.Renorm.Coverage.Surface.across_order
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.positive_factor
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.rank
+#check Periods.Renorm.Coverage.Surface.across_positive
+#check Periods.Renorm.Coverage.Surface.across_zero
+#check Periods.Renorm.Coverage.Surface.Opposite.rank
+#check Periods.Renorm.Coverage.Surface.Opposite.lead
+#check Periods.Renorm.Coverage.Surface.Opposite.lower
+#check Periods.Renorm.Coverage.Surface.reach_scale
+#check Periods.Renorm.Coverage.Surface.Opposite.translate
+#check Periods.Renorm.Coverage.Surface.Opposite.swap
+#check Periods.Renorm.Coverage.Surface.Opposite.symmetry
+#check Periods.Renorm.Coverage.Surface.Opposite.unique
+#check Periods.Renorm.Coverage.Surface.Opposite.same_reach
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.carry
+#check Periods.Renorm.Coverage.Surface.ClosedDeck.factor
+#check Periods.Renorm.Coverage.Surface.Segment.endpoints
+#check Periods.Renorm.Coverage.Surface.Bank.ordered_unique
 #check Periods.Renorm.Coverage.Surface.Repeats
 #check Periods.Renorm.Coverage.Surface.adjust
 #check Periods.Renorm.Coverage.Surface.band_shift
@@ -13799,6 +13854,45 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.across
+#print axioms Periods.Renorm.Coverage.Surface.reach
+#print axioms Periods.Renorm.Coverage.Surface.rankAt
+#print axioms Periods.Renorm.Coverage.Surface.Opposite
+#print axioms Periods.Renorm.Coverage.Surface.Opposite.far_pos
+#print axioms Periods.Renorm.Coverage.Surface.Opposite.length_pos
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.orient
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.endpoints
+#print axioms Periods.Renorm.Coverage.Surface.change_chart
+#print axioms Periods.Renorm.Coverage.Surface.Opposite.transition
+#print axioms Periods.Renorm.Coverage.Surface.Opposite.line
+#print axioms Periods.Renorm.Coverage.Surface.Opposite.intervals
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.positive_iff
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.other_coord
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.miss
+#print axioms Periods.Renorm.Coverage.Surface.Oriented.opposed
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.keep_pair
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.pair_free
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.no_involution
+#print axioms Periods.Renorm.Coverage.Surface.across_im
+#print axioms Periods.Renorm.Coverage.Surface.across_re
+#print axioms Periods.Renorm.Coverage.Surface.across_order
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.positive_factor
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.rank
+#print axioms Periods.Renorm.Coverage.Surface.across_positive
+#print axioms Periods.Renorm.Coverage.Surface.across_zero
+#print axioms Periods.Renorm.Coverage.Surface.Opposite.rank
+#print axioms Periods.Renorm.Coverage.Surface.Opposite.lead
+#print axioms Periods.Renorm.Coverage.Surface.Opposite.lower
+#print axioms Periods.Renorm.Coverage.Surface.reach_scale
+#print axioms Periods.Renorm.Coverage.Surface.Opposite.translate
+#print axioms Periods.Renorm.Coverage.Surface.Opposite.swap
+#print axioms Periods.Renorm.Coverage.Surface.Opposite.symmetry
+#print axioms Periods.Renorm.Coverage.Surface.Opposite.unique
+#print axioms Periods.Renorm.Coverage.Surface.Opposite.same_reach
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.carry
+#print axioms Periods.Renorm.Coverage.Surface.ClosedDeck.factor
+#print axioms Periods.Renorm.Coverage.Surface.Segment.endpoints
+#print axioms Periods.Renorm.Coverage.Surface.Bank.ordered_unique
 #print axioms Periods.Renorm.Coverage.Surface.Repeats
 #print axioms Periods.Renorm.Coverage.Surface.adjust
 #print axioms Periods.Renorm.Coverage.Surface.band_shift

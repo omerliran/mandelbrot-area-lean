@@ -516,3 +516,19 @@ $$
  \Pi(x)=\Pi(y)\quad\Longleftrightarrow\quad x-y\in w\mathbb Z .
 $$
 Indeed every point there comes from $F$, the chart $C$ is injective, and a full turn in the annulus translates $F$ by $w$. This is a local embedding of the cylinder at the end. Embedding the whole lower half of the cylinder requires separation from all other lifted arcs.
+
+## Comparing two ideal intervals
+
+Let $I,J$ be two lifted arcs with disjoint closures and let $M_I,M_J$ be the half-plane coordinates from their ordered endpoints. There are [positive real numbers](MandelbrotArea/OppositeSpanExist.lean) $0<a<b$ and $k>0$ such that $J$ occupies $(-b,-a)$ in the first chart. For $w=M_I(z)$,
+$$
+ M_J(z)=-k\frac{w+b}{w+a}.
+$$
+The [identity](MandelbrotArea/OppositeSpanChange.lean) follows by multiplying through and canceling differences in the Cayley maps. The sign of the imaginary part inside the disk proves $a<b$. Reversing the arcs replaces $a,b$ by $k,kb/a$. A deck change scales both radii by one positive constant. Thus the opposite interval has the same horizontal length $\log(b/a)/\pi$ in the strip under [reversal](MandelbrotArea/OppositeSpanSwap.lean) and [deck translation](MandelbrotArea/OppositeSpanSlide.lean).
+
+At any point of the open disk compare the ratios $q_I=\mathrm{Re}(M_I)/\mathrm{Im}(M_I)$. Their ordering is independent of the sheet. In the first coordinate the [exact comparison](MandelbrotArea/OppositeSpanRank.lean) is
+$$
+ q_I>q_J\quad\Longleftrightarrow\quad |w|^2+2b\mathrm{Re}(w)+ab>0.
+$$
+In particular if $q_I\ge0$ then $q_J<0$.
+
+The [stabilizer of an unordered pair](MandelbrotArea/OppositeSpanFree.lean) is trivial. A deck map preserving both arcs individually fixes their ordered endpoints, hence at least three boundary points. A map interchanging them has square the identity. A disk involution would fix an interior point, which forces the identity by uniqueness of lifting. This applies also to two different lifts above the same hole.
