@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Every change of disk produces a significant gap](InfiniteCoverage.md#every-change-of-disk-produces-a-significant-gap). Compact contact sets force matching labels across the intervals between significant gaps.
+
 [Finitely many significant intervals](InfiniteCoverage.md#finitely-many-significant-intervals). Every continuous leaf has only finitely many nonperipheral gaps for the fixed finite disk family.
 
 [From consecutive contacts to actual traversals](InfiniteCoverage.md#from-consecutive-contacts-to-actual-traversals). Keep the original time interval, lift its middle through the layout and use the fixed caps.

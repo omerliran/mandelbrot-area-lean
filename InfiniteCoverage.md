@@ -1238,3 +1238,9 @@ Fix any continuous leaf on the closed unit interval. [An enlarged chart around a
 [Multiplication by a positive scalar in the chart](MandelbrotArea/DiskShortShrink.lean) gives representatives in arbitrarily small neighborhoods of the mark. Open times stay unmarked throughout the homotopy. Such a gap is peripheral.
 
 Thus [the significant gaps have a positive lower bound on length](MandelbrotArea/DiskShortMain.lean) for the fixed leaf and finite family. [Disjointness gives finiteness](MandelbrotArea/DiskShortFinite.lean) even when the full contact set and the collection of peripheral gaps are infinite. This argument requires no bound on the number of contacts across different leaves.
+
+## Every change of disk produces a significant gap
+
+[Contact times with any subset of the disks are compact](MandelbrotArea/DiskGapContact.lean). If the two ends of a closed interval meet different disks, take [the first contact with a different disk](MandelbrotArea/DiskVisitFirst.lean), then [the last preceding contact with the original disk](MandelbrotArea/DiskVisitLast.lean). [The intervening open interval is a significant gap](MandelbrotArea/DiskVisitMain.lean) because a peripheral traversal has equal endpoint marks.
+
+Consequently every contact between consecutive significant gaps has the same mark. [The first significant gap](MandelbrotArea/DiskVisitLeast.lean) leaves an interval with [strictly fewer significant gaps](MandelbrotArea/DiskVisitFewer.lean). These conclusions also apply when the contact set has accumulation points.

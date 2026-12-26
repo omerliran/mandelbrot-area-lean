@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DiskVisitBasic
+import MandelbrotArea.DiskVisitFewer
+import MandelbrotArea.DiskVisitFirst
+import MandelbrotArea.DiskVisitLast
+import MandelbrotArea.DiskVisitLeast
+import MandelbrotArea.DiskVisitMain
+import MandelbrotArea.DiskVisitQuiet
 import MandelbrotArea.DiskShortBasic
 import MandelbrotArea.DiskShortCollar
 import MandelbrotArea.DiskShortContained
@@ -3872,6 +3879,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.gapsWithin
+#check Periods.Renorm.Coverage.Surface.gapsWithin_finite
+#check Periods.Renorm.Coverage.Surface.Connector
+#check Periods.Renorm.Coverage.Surface.DiskGap.active
+#check Periods.Renorm.Coverage.Surface.activeGaps.lt
+#check Periods.Renorm.Coverage.Surface.DiskHit.ordered
+#check Periods.Renorm.Coverage.Surface.gapsWithin_subset
+#check Periods.Renorm.Coverage.Surface.gapsWithin_fewer
+#check Periods.Renorm.Coverage.Surface.DiskLayer.first_in
+#check Periods.Renorm.Coverage.Surface.DiskLayer.last_at
+#check Periods.Renorm.Coverage.Surface.gapsWithin_first
+#check Periods.Renorm.Coverage.Surface.DiskLayer.change_gap
+#check Periods.Renorm.Coverage.Surface.mark_of_quiet
+#check Periods.Renorm.Coverage.Surface.Connector.mark
+#check Periods.Renorm.Coverage.Surface.Connector.part
+#check Periods.Renorm.Coverage.Surface.Connector.peripheral
+#check Periods.Renorm.Coverage.Surface.Connector.same_mark
 #check Periods.Renorm.Coverage.Surface.DiskCollar
 #check Periods.Renorm.Coverage.Surface.DiskGap.essential
 #check Periods.Renorm.Coverage.Surface.DiskGap.of_ne
@@ -15794,6 +15818,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.gapsWithin
+#print axioms Periods.Renorm.Coverage.Surface.gapsWithin_finite
+#print axioms Periods.Renorm.Coverage.Surface.Connector
+#print axioms Periods.Renorm.Coverage.Surface.DiskGap.active
+#print axioms Periods.Renorm.Coverage.Surface.activeGaps.lt
+#print axioms Periods.Renorm.Coverage.Surface.DiskHit.ordered
+#print axioms Periods.Renorm.Coverage.Surface.gapsWithin_subset
+#print axioms Periods.Renorm.Coverage.Surface.gapsWithin_fewer
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer.first_in
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer.last_at
+#print axioms Periods.Renorm.Coverage.Surface.gapsWithin_first
+#print axioms Periods.Renorm.Coverage.Surface.DiskLayer.change_gap
+#print axioms Periods.Renorm.Coverage.Surface.mark_of_quiet
+#print axioms Periods.Renorm.Coverage.Surface.Connector.mark
+#print axioms Periods.Renorm.Coverage.Surface.Connector.part
+#print axioms Periods.Renorm.Coverage.Surface.Connector.peripheral
+#print axioms Periods.Renorm.Coverage.Surface.Connector.same_mark
 #print axioms Periods.Renorm.Coverage.Surface.DiskCollar
 #print axioms Periods.Renorm.Coverage.Surface.DiskGap.essential
 #print axioms Periods.Renorm.Coverage.Surface.DiskGap.of_ne
