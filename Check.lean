@@ -12,6 +12,11 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.CodeLeafBasic
+import MandelbrotArea.CodeLeafCenters
+import MandelbrotArea.CodeLeafMain
+import MandelbrotArea.CodeLeafTest
+import MandelbrotArea.CodeLeafWord
 import MandelbrotArea.ExitChargeBasic
 import MandelbrotArea.ExitChargeCount
 import MandelbrotArea.ExitChargeLabels
@@ -3950,6 +3955,16 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.CodeLeaf
+#check Periods.Renorm.Coverage.Surface.CheapCode
+#check Periods.Renorm.Coverage.Surface.CodeLeaf.terminal
+#check Periods.Renorm.Coverage.Surface.CodeLeaf.continuous
+#check Periods.Renorm.Coverage.Surface.StripCost.at_centers
+#check Periods.Renorm.Coverage.Surface.CodeLeaf.cheap_of_gap
+#check Periods.Renorm.Coverage.Surface.CodeLeaf.lanes_of_gap
+#check Periods.Renorm.Coverage.Surface.CodeLeaf.departure
+#check Periods.Renorm.Coverage.Surface.CodeLeaf.transfer
+#check Periods.Renorm.Coverage.Surface.CodeLeaf.refine_marks
 #check Periods.Renorm.Coverage.Surface.RunTest
 #check Periods.Renorm.Coverage.Surface.RunTest.increase
 #check Periods.Renorm.Coverage.Surface.RunTest.same
@@ -16034,6 +16049,16 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.CodeLeaf
+#print axioms Periods.Renorm.Coverage.Surface.CheapCode
+#print axioms Periods.Renorm.Coverage.Surface.CodeLeaf.terminal
+#print axioms Periods.Renorm.Coverage.Surface.CodeLeaf.continuous
+#print axioms Periods.Renorm.Coverage.Surface.StripCost.at_centers
+#print axioms Periods.Renorm.Coverage.Surface.CodeLeaf.cheap_of_gap
+#print axioms Periods.Renorm.Coverage.Surface.CodeLeaf.lanes_of_gap
+#print axioms Periods.Renorm.Coverage.Surface.CodeLeaf.departure
+#print axioms Periods.Renorm.Coverage.Surface.CodeLeaf.transfer
+#print axioms Periods.Renorm.Coverage.Surface.CodeLeaf.refine_marks
 #print axioms Periods.Renorm.Coverage.Surface.RunTest
 #print axioms Periods.Renorm.Coverage.Surface.RunTest.increase
 #print axioms Periods.Renorm.Coverage.Surface.RunTest.same

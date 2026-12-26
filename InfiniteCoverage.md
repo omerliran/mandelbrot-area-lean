@@ -1322,3 +1322,9 @@ Fix a crossing center and choose one exit per representative. Take the **set** o
 All these lanes have the same source label. [Their buffered spans sum to at most the width of that label](MandelbrotArea/ExitChargeWidth.lean). The cost of a lane is its buffered span plus four. Thus [one density costing at most W + 4C](MandelbrotArea/ExitChargeMain.lean) works for the whole center when the width is at most W and there are at most C representatives. Repeated exits cost nothing extra.
 
 [Different starting marks supply disjoint testing intervals](MandelbrotArea/ExitChargeCount.lean) on any leaf where the selected exits are realized.
+
+## A single departure for each complete code
+
+[Match a full word to a code](MandelbrotArea/CodeLeafBasic.lean) by comparing physical paths before filling. The code itself can be an abstract list. A shared test at any significant gap of the representative [transfers to all matching leaves](MandelbrotArea/CodeLeafTest.lean) with the same initial mark. It preserves the ordered labels at the ends of the tested interval.
+
+Consequently [one gap with a test costing eight suffices for the whole code](MandelbrotArea/CodeLeafMain.lean). Outside these codes every significant occurrence has the two lane witnesses. At a selected depth [record the word on the surviving marks](MandelbrotArea/CodeLeafWord.lean). For each prescribed center a single departure on the representative suffices for all matching leaves. Summing densities over distinct centers [gives the corresponding number of disjoint tested intervals](MandelbrotArea/CodeLeafCenters.lean).
