@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.RailLiftBasic
+import MandelbrotArea.RailLiftCommon
+import MandelbrotArea.RailLiftExtend
+import MandelbrotArea.RailLiftJoin
+import MandelbrotArea.RailLiftLane
+import MandelbrotArea.RailLiftMain
+import MandelbrotArea.RailLiftPaths
+import MandelbrotArea.RailLiftRecover
 import MandelbrotArea.RawSheetBasic
 import MandelbrotArea.RawSheetLift
 import MandelbrotArea.RawSheetMain
@@ -4121,6 +4129,27 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.lowerTrace
+#check Periods.Renorm.Coverage.Surface.lower_sub
+#check Periods.Renorm.Coverage.Surface.roof_sub
+#check Periods.Renorm.Coverage.Surface.lower_ends
+#check Periods.Renorm.Coverage.Surface.overIsland
+#check Periods.Renorm.Coverage.Surface.islandAt
+#check Periods.Renorm.Coverage.Surface.RailPair.lower_connected
+#check Periods.Renorm.Coverage.Surface.RailPair.trace_connected
+#check Periods.Renorm.Coverage.Surface.Projection.extend_lift
+#check Periods.Renorm.Coverage.Surface.LiftsOn.terminals
+#check Periods.Renorm.Coverage.Surface.Arrival.path_physical
+#check Periods.Renorm.Coverage.Surface.Arrival.path_one
+#check Periods.Renorm.Coverage.Surface.Arrival.same_island
+#check Periods.Renorm.Coverage.Surface.RailPair.recover_roof
+#check Periods.Renorm.Coverage.Surface.RailPair.same_island
+#check Periods.Renorm.Coverage.Surface.islandAt_sub
+#check Periods.Renorm.Coverage.Surface.islandAt_self
+#check Periods.Renorm.Coverage.Surface.islandAt_eq
+#check Periods.Renorm.Coverage.Surface.islandAt_path
+#check Periods.Renorm.Coverage.Surface.islandAt_apart
+#check Periods.Renorm.Coverage.Surface.Recovered.extend
 #check Periods.Renorm.Coverage.Surface.RawSheet
 #check Periods.Renorm.Coverage.Surface.RawSheet.clear
 #check Periods.Renorm.Coverage.Surface.RawSheet.point
@@ -16602,6 +16631,27 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.lowerTrace
+#print axioms Periods.Renorm.Coverage.Surface.lower_sub
+#print axioms Periods.Renorm.Coverage.Surface.roof_sub
+#print axioms Periods.Renorm.Coverage.Surface.lower_ends
+#print axioms Periods.Renorm.Coverage.Surface.overIsland
+#print axioms Periods.Renorm.Coverage.Surface.islandAt
+#print axioms Periods.Renorm.Coverage.Surface.RailPair.lower_connected
+#print axioms Periods.Renorm.Coverage.Surface.RailPair.trace_connected
+#print axioms Periods.Renorm.Coverage.Surface.Projection.extend_lift
+#print axioms Periods.Renorm.Coverage.Surface.LiftsOn.terminals
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.path_physical
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.path_one
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.same_island
+#print axioms Periods.Renorm.Coverage.Surface.RailPair.recover_roof
+#print axioms Periods.Renorm.Coverage.Surface.RailPair.same_island
+#print axioms Periods.Renorm.Coverage.Surface.islandAt_sub
+#print axioms Periods.Renorm.Coverage.Surface.islandAt_self
+#print axioms Periods.Renorm.Coverage.Surface.islandAt_eq
+#print axioms Periods.Renorm.Coverage.Surface.islandAt_path
+#print axioms Periods.Renorm.Coverage.Surface.islandAt_apart
+#print axioms Periods.Renorm.Coverage.Surface.Recovered.extend
 #print axioms Periods.Renorm.Coverage.Surface.RawSheet
 #print axioms Periods.Renorm.Coverage.Surface.RawSheet.clear
 #print axioms Periods.Renorm.Coverage.Surface.RawSheet.point

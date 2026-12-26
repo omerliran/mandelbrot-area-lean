@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[A common lifted terminal component](InfiniteCoverage.md#a-common-lifted-terminal-component). The stopped code and signs determine the terminal path component over the target disk.
+
 [Recover a whole lane by one analytic inverse](InfiniteCoverage.md#recover-a-whole-lane-by-one-analytic-inverse). One choice over the auxiliary disk recovers all retained physical points and remains valid under a common change of lift.
 
 [One lift of all retained verticals](InfiniteCoverage.md#one-lift-of-all-retained-verticals). Two homotopies give a single continuous lift on the full bottom and all surviving closed verticals.
