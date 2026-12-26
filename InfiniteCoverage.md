@@ -936,3 +936,13 @@ For a physical layout of disjoint closed disks choose the indicated projection o
 For nested layouts with the same marks and thin ends, [ThinEnds.by_ends](MandelbrotArea/ByEndsMain.lean) proves that a matched ordered pair specifies exactly the same set of marked paths in both layouts. Transfer a witness at height $1/4$ to the later layout at height $1/4+\varepsilon$ using the same physical path and the inclusion lift. Apply uniqueness in the later layout for the reverse implication.
 
 Consequently, for $\varepsilon\le1/100$, **every later passage of span at least six specifies the same marked path class as an oriented member of the initial finite list**. This combines the one-point geometric test with invariance under a [common deck transformation](MandelbrotArea/ByEndsDeck.lean). Distinctness of the classes of inequivalent pairs, and the tests on actual paths that reach the boundary circles, require further arguments.
+
+## Recovering the exact compact middles
+
+Suppose two capped paths with the same marked endpoints are homotopic through marked paths. Write the homotopy as $H(u,t)$. The ends of the two paths are capped in the same two open sets $U,V$. A cut parameter $s$ is good at $u$ when
+$$
+H(u,s/4)\in U,\qquad H(u,1-s/2)\in V .
+$$
+These conditions hold for $s=0$ at every $u$, and for every $s$ at $u=0,1$. The [tube lemma](MandelbrotArea/TipCutTube.lean) gives a common positive $s_0$ and a neighborhood of the two ends in which every $s$ works. [Interpolate continuously](MandelbrotArea/TipCutChoice.lean) from $s_0$ to one in that neighborhood, taking value one at both ends.
+
+[CapJoin.cut](MandelbrotArea/TipCutMain.lean) uses the resulting moving cuts to produce a square avoiding all marks. Its initial and final paths are exactly the two original compact middles. The two tips stay in their respective open sets. [Relative clearance](MandelbrotArea/TipCutClear.lean) moves this square into the exterior when the end neighborhoods are filled strips and the two middles already lie in the exterior. Both middles remain fixed.

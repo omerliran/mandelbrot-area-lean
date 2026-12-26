@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.TipCutBasic
+import MandelbrotArea.TipCutChoice
+import MandelbrotArea.TipCutClear
+import MandelbrotArea.TipCutGood
+import MandelbrotArea.TipCutMain
+import MandelbrotArea.TipCutTimes
+import MandelbrotArea.TipCutTube
 import MandelbrotArea.ByEndsBasic
 import MandelbrotArea.ByEndsDeck
 import MandelbrotArea.ByEndsHeight
@@ -3631,6 +3638,24 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.TipSquare
+#check Periods.Renorm.Coverage.Surface.leftCut
+#check Periods.Renorm.Coverage.Surface.rightCut
+#check Periods.Renorm.Coverage.Surface.tipGood
+#check Periods.Renorm.Coverage.Surface.tipTime
+#check Periods.Renorm.Coverage.Surface.tip_choice
+#check Periods.Renorm.Coverage.Surface.TipSquare.clear
+#check Periods.Renorm.Coverage.Surface.TipSquare.pool
+#check Periods.Renorm.Coverage.Surface.tipGood_open
+#check Periods.Renorm.Coverage.Surface.tipGood_mark
+#check Periods.Renorm.Coverage.Surface.CapJoin.good
+#check Periods.Renorm.Coverage.Surface.CapJoin.cut
+#check Periods.Renorm.Coverage.Surface.tipTime_cont
+#check Periods.Renorm.Coverage.Surface.tipTime_zero
+#check Periods.Renorm.Coverage.Surface.tipTime_one
+#check Periods.Renorm.Coverage.Surface.tipTime_ne
+#check Periods.Renorm.Coverage.Surface.CapJoin.tipTime
+#check Periods.Renorm.Coverage.Surface.tip_tube
 #check Periods.Renorm.Coverage.Surface.AtSides
 #check Periods.Renorm.Coverage.Surface.ByEnds
 #check Periods.Renorm.Coverage.Surface.AtSides.byEnds
@@ -14981,6 +15006,24 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare
+#print axioms Periods.Renorm.Coverage.Surface.leftCut
+#print axioms Periods.Renorm.Coverage.Surface.rightCut
+#print axioms Periods.Renorm.Coverage.Surface.tipGood
+#print axioms Periods.Renorm.Coverage.Surface.tipTime
+#print axioms Periods.Renorm.Coverage.Surface.tip_choice
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare.clear
+#print axioms Periods.Renorm.Coverage.Surface.TipSquare.pool
+#print axioms Periods.Renorm.Coverage.Surface.tipGood_open
+#print axioms Periods.Renorm.Coverage.Surface.tipGood_mark
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.good
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.cut
+#print axioms Periods.Renorm.Coverage.Surface.tipTime_cont
+#print axioms Periods.Renorm.Coverage.Surface.tipTime_zero
+#print axioms Periods.Renorm.Coverage.Surface.tipTime_one
+#print axioms Periods.Renorm.Coverage.Surface.tipTime_ne
+#print axioms Periods.Renorm.Coverage.Surface.CapJoin.tipTime
+#print axioms Periods.Renorm.Coverage.Surface.tip_tube
 #print axioms Periods.Renorm.Coverage.Surface.AtSides
 #print axioms Periods.Renorm.Coverage.Surface.ByEnds
 #print axioms Periods.Renorm.Coverage.Surface.AtSides.byEnds
