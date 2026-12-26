@@ -12,6 +12,14 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LaneRoofArm
+import MandelbrotArea.LaneRoofAvoid
+import MandelbrotArea.LaneRoofBasic
+import MandelbrotArea.LaneRoofBottom
+import MandelbrotArea.LaneRoofEdge
+import MandelbrotArea.LaneRoofMain
+import MandelbrotArea.LaneRoofTip
+import MandelbrotArea.LaneRoofTrim
 import MandelbrotArea.SpokeBasic
 import MandelbrotArea.SpokeBranch
 import MandelbrotArea.SpokeCenter
@@ -4090,6 +4098,27 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Arrival.rail_of_leaf
+#check Periods.Renorm.Coverage.Surface.Arrival.separate_of_leaf
+#check Periods.Renorm.Coverage.Surface.Arrival.roof_avoid
+#check Periods.Renorm.Coverage.Surface.Layered.floor_raw
+#check Periods.Renorm.Coverage.Surface.Passage.floorSet
+#check Periods.Renorm.Coverage.Surface.Passage.trimmed
+#check Periods.Renorm.Coverage.Surface.Passage.trimmed_base
+#check Periods.Renorm.Coverage.Surface.roofExceptions
+#check Periods.Renorm.Coverage.Surface.DiskFrames.roofs
+#check Periods.Renorm.Coverage.Surface.Passage.leaf_joint
+#check Periods.Renorm.Coverage.Surface.Passage.floor_compact
+#check Periods.Renorm.Coverage.Surface.Passage.floor_preconnected
+#check Periods.Renorm.Coverage.Surface.Lane.floor_branches
+#check Periods.Renorm.Coverage.Surface.Passage.floor_edge
+#check Periods.Renorm.Coverage.Surface.Arrival.floor_in
+#check Periods.Renorm.Coverage.Surface.Arrival.lane_pair
+#check Periods.Renorm.Coverage.Surface.roofExceptions_finite
+#check Periods.Renorm.Coverage.Surface.Arrival.good_tip
+#check Periods.Renorm.Coverage.Surface.Arrival.path_off
+#check Periods.Renorm.Coverage.Surface.Passage.trimmed_loss
+#check Periods.Renorm.Coverage.Surface.Passage.trimmed_open
 #check Periods.Renorm.Coverage.Surface.spoke
 #check Periods.Renorm.Coverage.Surface.ClosedChart.spoke_range
 #check Periods.Renorm.Coverage.Surface.spoke_center
@@ -16485,6 +16514,27 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.rail_of_leaf
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.separate_of_leaf
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.roof_avoid
+#print axioms Periods.Renorm.Coverage.Surface.Layered.floor_raw
+#print axioms Periods.Renorm.Coverage.Surface.Passage.floorSet
+#print axioms Periods.Renorm.Coverage.Surface.Passage.trimmed
+#print axioms Periods.Renorm.Coverage.Surface.Passage.trimmed_base
+#print axioms Periods.Renorm.Coverage.Surface.roofExceptions
+#print axioms Periods.Renorm.Coverage.Surface.DiskFrames.roofs
+#print axioms Periods.Renorm.Coverage.Surface.Passage.leaf_joint
+#print axioms Periods.Renorm.Coverage.Surface.Passage.floor_compact
+#print axioms Periods.Renorm.Coverage.Surface.Passage.floor_preconnected
+#print axioms Periods.Renorm.Coverage.Surface.Lane.floor_branches
+#print axioms Periods.Renorm.Coverage.Surface.Passage.floor_edge
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.floor_in
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.lane_pair
+#print axioms Periods.Renorm.Coverage.Surface.roofExceptions_finite
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.good_tip
+#print axioms Periods.Renorm.Coverage.Surface.Arrival.path_off
+#print axioms Periods.Renorm.Coverage.Surface.Passage.trimmed_loss
+#print axioms Periods.Renorm.Coverage.Surface.Passage.trimmed_open
 #print axioms Periods.Renorm.Coverage.Surface.spoke
 #print axioms Periods.Renorm.Coverage.Surface.ClosedChart.spoke_range
 #print axioms Periods.Renorm.Coverage.Surface.spoke_center

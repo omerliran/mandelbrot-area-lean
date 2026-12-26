@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[The physical comparison on a closed rectangle](InfiniteCoverage.md#the-physical-comparison-on-a-closed-rectangle). After excluding finitely many transverse parameters the comparison fixes the complete bottom, both sides and their roof.
+
 [Terminal connectors with finitely many excluded tips](InfiniteCoverage.md#terminal-connectors-with-finitely-many-excluded-tips). A common choice of branches works for every pair of retained endpoints in a punctured closed disk.
 
 [A finite sign test for the actual punctures](InfiniteCoverage.md#a-finite-sign-test-for-the-actual-punctures). Equal signs on visited disks suffice for a plane map fixing the trace and avoiding all inverse critical values.
