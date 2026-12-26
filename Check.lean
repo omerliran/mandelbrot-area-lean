@@ -12,6 +12,24 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.DiskCoverBasic
+import MandelbrotArea.DiskCoverBranches
+import MandelbrotArea.DiskCoverCompact
+import MandelbrotArea.DiskCoverDegree
+import MandelbrotArea.DiskCoverDerivative
+import MandelbrotArea.DiskCoverEven
+import MandelbrotArea.DiskCoverExistence
+import MandelbrotArea.DiskCoverImprove
+import MandelbrotArea.DiskCoverInf
+import MandelbrotArea.DiskCoverLimit
+import MandelbrotArea.DiskCoverMain
+import MandelbrotArea.DiskCoverMax
+import MandelbrotArea.DiskCoverNormal
+import MandelbrotArea.DiskCoverOnto
+import MandelbrotArea.DiskCoverPatch
+import MandelbrotArea.DiskCoverSheet
+import MandelbrotArea.DiskCoverSquare
+import MandelbrotArea.DiskCoverUndo
 import MandelbrotArea.BaseDiagonalArc
 import MandelbrotArea.BaseDiagonalBasic
 import MandelbrotArea.BaseDiagonalBypass
@@ -3186,6 +3204,46 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Branch
+#check Periods.Renorm.Coverage.Surface.Sections
+#check Periods.Renorm.Coverage.Surface.Trial
+#check Periods.Renorm.Coverage.Surface.Projection
+#check Periods.Renorm.Coverage.Surface.twin
+#check Periods.Renorm.Coverage.Surface.open_disk
+#check Periods.Renorm.Coverage.Surface.center_disk
+#check Periods.Renorm.Coverage.Surface.Projection.into
+#check Periods.Renorm.Coverage.Surface.onDisk
+#check Periods.Renorm.Coverage.Surface.sheet
+#check Periods.Renorm.Coverage.Surface.Branch.left
+#check Periods.Renorm.Coverage.Surface.Branch.univalent
+#check Periods.Renorm.Coverage.Surface.Branch.open_sheet
+#check Periods.Renorm.Coverage.Surface.Branch.left_on
+#check Periods.Renorm.Coverage.Surface.Branch.meet
+#check Periods.Renorm.Coverage.Surface.Trial.limit
+#check Periods.Renorm.Coverage.Surface.minimum
+#check Periods.Renorm.Coverage.Surface.twin.basic
+#check Periods.Renorm.Coverage.Surface.twin.contract
+#check Periods.Renorm.Coverage.Surface.Sections.nonzero
+#check Periods.Renorm.Coverage.Surface.Projection.even
+#check Periods.Renorm.Coverage.Surface.bounded_projection
+#check Periods.Renorm.Coverage.Surface.disk_projection
+#check Periods.Renorm.Coverage.Surface.Trial.improve
+#check Periods.Renorm.Coverage.Surface.trial_sequence
+#check Periods.Renorm.Coverage.Surface.normal_disk
+#check Periods.Renorm.Coverage.Surface.eval_disk
+#check Periods.Renorm.Coverage.Surface.branch_limit
+#check Periods.Renorm.Coverage.Surface.Projection.cover
+#check Periods.Renorm.Coverage.Surface.disk_cover
+#check Periods.Renorm.Coverage.Surface.into_of_limit_disk
+#check Periods.Renorm.Coverage.Surface.bounded_coordinate
+#check Periods.Renorm.Coverage.Surface.Sections.onto
+#check Periods.Renorm.Coverage.Surface.chart_open
+#check Periods.Renorm.Coverage.Surface.chart_inverse
+#check Periods.Renorm.Coverage.Surface.chart_simple
+#check Periods.Renorm.Coverage.Surface.Branch.sheet_bij
+#check Periods.Renorm.Coverage.Surface.Branch.sheet_open_iff
+#check Periods.Renorm.Coverage.Surface.twin.lift
+#check Periods.Renorm.Coverage.Surface.Projection.undo
 #check Periods.Renorm.Coverage.Windows.DualArc.back
 #check Periods.Renorm.Coverage.Windows.DualArc.splice
 #check Periods.Renorm.Coverage.Windows.DualArc.of_joined
@@ -13365,6 +13423,46 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Branch
+#print axioms Periods.Renorm.Coverage.Surface.Sections
+#print axioms Periods.Renorm.Coverage.Surface.Trial
+#print axioms Periods.Renorm.Coverage.Surface.Projection
+#print axioms Periods.Renorm.Coverage.Surface.twin
+#print axioms Periods.Renorm.Coverage.Surface.open_disk
+#print axioms Periods.Renorm.Coverage.Surface.center_disk
+#print axioms Periods.Renorm.Coverage.Surface.Projection.into
+#print axioms Periods.Renorm.Coverage.Surface.onDisk
+#print axioms Periods.Renorm.Coverage.Surface.sheet
+#print axioms Periods.Renorm.Coverage.Surface.Branch.left
+#print axioms Periods.Renorm.Coverage.Surface.Branch.univalent
+#print axioms Periods.Renorm.Coverage.Surface.Branch.open_sheet
+#print axioms Periods.Renorm.Coverage.Surface.Branch.left_on
+#print axioms Periods.Renorm.Coverage.Surface.Branch.meet
+#print axioms Periods.Renorm.Coverage.Surface.Trial.limit
+#print axioms Periods.Renorm.Coverage.Surface.minimum
+#print axioms Periods.Renorm.Coverage.Surface.twin.basic
+#print axioms Periods.Renorm.Coverage.Surface.twin.contract
+#print axioms Periods.Renorm.Coverage.Surface.Sections.nonzero
+#print axioms Periods.Renorm.Coverage.Surface.Projection.even
+#print axioms Periods.Renorm.Coverage.Surface.bounded_projection
+#print axioms Periods.Renorm.Coverage.Surface.disk_projection
+#print axioms Periods.Renorm.Coverage.Surface.Trial.improve
+#print axioms Periods.Renorm.Coverage.Surface.trial_sequence
+#print axioms Periods.Renorm.Coverage.Surface.normal_disk
+#print axioms Periods.Renorm.Coverage.Surface.eval_disk
+#print axioms Periods.Renorm.Coverage.Surface.branch_limit
+#print axioms Periods.Renorm.Coverage.Surface.Projection.cover
+#print axioms Periods.Renorm.Coverage.Surface.disk_cover
+#print axioms Periods.Renorm.Coverage.Surface.into_of_limit_disk
+#print axioms Periods.Renorm.Coverage.Surface.bounded_coordinate
+#print axioms Periods.Renorm.Coverage.Surface.Sections.onto
+#print axioms Periods.Renorm.Coverage.Surface.chart_open
+#print axioms Periods.Renorm.Coverage.Surface.chart_inverse
+#print axioms Periods.Renorm.Coverage.Surface.chart_simple
+#print axioms Periods.Renorm.Coverage.Surface.Branch.sheet_bij
+#print axioms Periods.Renorm.Coverage.Surface.Branch.sheet_open_iff
+#print axioms Periods.Renorm.Coverage.Surface.twin.lift
+#print axioms Periods.Renorm.Coverage.Surface.Projection.undo
 #print axioms Periods.Renorm.Coverage.Windows.DualArc.back
 #print axioms Periods.Renorm.Coverage.Windows.DualArc.splice
 #print axioms Periods.Renorm.Coverage.Windows.DualArc.of_joined

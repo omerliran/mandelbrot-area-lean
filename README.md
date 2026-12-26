@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[A holomorphic covering of the whole exterior](InfiniteCoverage.md#a-holomorphic-covering-of-the-whole-exterior). For every connected open planar domain omitting a ball, Lean constructs a surjective holomorphic disk covering with a prescribed center and sections on simply connected patches.
+
 [Forced groups of crossings](InfiniteCoverage.md#forced-groups-of-crossings). The base diagonal and its transfer give at least 32 disjoint groups of edges after five returns under the diagram and realization hypotheses. Every walk uses every group, with different projected labels within each group.
 
 [Separating fibers with one cut](InfiniteCoverage.md#separating-fibers-with-one-cut). One escaping ray separates the two preimages along any walk off zero. Lean proves fixed-end uniqueness before filling and transfers the diagonal property to all depths.
