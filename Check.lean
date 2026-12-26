@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.StripArcBasic
+import MandelbrotArea.StripArcHeight
+import MandelbrotArea.StripArcMain
+import MandelbrotArea.StripArcNormalize
+import MandelbrotArea.StripArcPlace
+import MandelbrotArea.StripArcShift
+import MandelbrotArea.StripArcWidth
 import MandelbrotArea.StripAnchorBasic
 import MandelbrotArea.StripAnchorExists
 import MandelbrotArea.StripAnchorJoin
@@ -4244,6 +4251,23 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.StripArc
+#check Periods.Renorm.Coverage.Surface.LowDeparture
+#check Periods.Renorm.Coverage.Surface.HighDeparture
+#check Periods.Renorm.Coverage.Surface.shiftArc
+#check Periods.Renorm.Coverage.Surface.LowStart.low
+#check Periods.Renorm.Coverage.Surface.LowStart.high
+#check Periods.Renorm.Coverage.Surface.LowStart.high_move
+#check Periods.Renorm.Coverage.Surface.RimLift.strip_arc
+#check Periods.Renorm.Coverage.Surface.StripArc.returns
+#check Periods.Renorm.Coverage.Surface.RimLift.to_side
+#check Periods.Renorm.Coverage.Surface.RimLift.terminal
+#check Periods.Renorm.Coverage.Surface.RimLift.physical_arc
+#check Periods.Renorm.Coverage.Surface.StripArc.shift
+#check Periods.Renorm.Coverage.Surface.LowDeparture.shift
+#check Periods.Renorm.Coverage.Surface.HighDeparture.shift
+#check Periods.Renorm.Coverage.Surface.StripArc.displaced
+#check Periods.Renorm.Coverage.Surface.StripArc.crosses
 #check Periods.Renorm.Coverage.Surface.StripRoom
 #check Periods.Renorm.Coverage.Surface.Anchors
 #check Periods.Renorm.Coverage.Surface.AttachedAt
@@ -16965,6 +16989,23 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.StripArc
+#print axioms Periods.Renorm.Coverage.Surface.LowDeparture
+#print axioms Periods.Renorm.Coverage.Surface.HighDeparture
+#print axioms Periods.Renorm.Coverage.Surface.shiftArc
+#print axioms Periods.Renorm.Coverage.Surface.LowStart.low
+#print axioms Periods.Renorm.Coverage.Surface.LowStart.high
+#print axioms Periods.Renorm.Coverage.Surface.LowStart.high_move
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.strip_arc
+#print axioms Periods.Renorm.Coverage.Surface.StripArc.returns
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.to_side
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.terminal
+#print axioms Periods.Renorm.Coverage.Surface.RimLift.physical_arc
+#print axioms Periods.Renorm.Coverage.Surface.StripArc.shift
+#print axioms Periods.Renorm.Coverage.Surface.LowDeparture.shift
+#print axioms Periods.Renorm.Coverage.Surface.HighDeparture.shift
+#print axioms Periods.Renorm.Coverage.Surface.StripArc.displaced
+#print axioms Periods.Renorm.Coverage.Surface.StripArc.crosses
 #print axioms Periods.Renorm.Coverage.Surface.StripRoom
 #print axioms Periods.Renorm.Coverage.Surface.Anchors
 #print axioms Periods.Renorm.Coverage.Surface.AttachedAt

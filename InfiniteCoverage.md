@@ -1625,3 +1625,9 @@ The peripheral return assumption requires comparing an ordinary lift of the gap 
 [Fix one ordinary target strip and lift it into the auxiliary cover](MandelbrotArea/StripAnchorExists.lean), clipping the projection outside the radius used by the physical boxes. [There is a sufficiently thin lower band inside a grown target chart](MandelbrotArea/StripAnchorRoom.lean). [Its lifted image is path connected over the enlargement](MandelbrotArea/StripAnchorJoin.lean).
 
 [All points over the original closed target that attach to this band are on the same lifted component](MandelbrotArea/StripAnchorMain.lean). Indeed their connecting paths concatenate over the enlargement, so the retraction applies. [A terminal tail supplies such a connection by continuity of the physical lift](MandelbrotArea/StripAnchorTail.lean). [Agreement at one open time fixes the comparison along the whole open path](MandelbrotArea/StripAnchorMatch.lean). This requires neither a limiting horizontal coordinate at the rim nor periodicity of the auxiliary strip lift.
+
+## How a physical gap meets the terminal edge
+
+[Normalize the inverse sheet at the arrival side](MandelbrotArea/StripArcNormalize.lean) and [take coordinates on its ordinary strip](MandelbrotArea/StripArcPlace.lean). [A departure on the same side starts at height zero. Every different side starts at height one](MandelbrotArea/StripArcHeight.lean). [Integer period shifts preserve both alternatives](MandelbrotArea/StripArcShift.lean), and [a crossing contains a pair of points at any prescribed distance strictly between zero and one](MandelbrotArea/StripArcWidth.lean).
+
+[For a return along the low edge, any continuous auxiliary lift over the closed path has both endpoints on the same component above the target](MandelbrotArea/StripArcMain.lean). Choose a common anchor at one interior time. Both tails then attach to its thin band. Only the height has to converge at either end.
