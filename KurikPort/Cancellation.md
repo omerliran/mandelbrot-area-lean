@@ -1,6 +1,6 @@
 # A finite cancellation proof for the parameter scale
 
-26 December 2026 UTC. Candidate argument with partial Lean verification. The full contraction claim is open. Assume the physical partitions of [the bounded-return argument](Backward.md) at a fixed c. Only their numerical geometry, compact connected pieces, and exact forward images are used here. No invariant-field theorem, differentiable holomorphic motion, parameter holonomy, or straightening differential is assumed.
+26 December 2026 UTC. [The contraction theorem](KB/RateAllLevels.lean) and [exponential decay](KB/RateExponential.lean) are proved in Lean. The account below records the mathematical argument. The formal proof uses the local version of the branch construction described at the end. Assume the physical partitions of [the bounded-return argument](Backward.md) at a fixed c. Only their numerical geometry, compact connected pieces, and exact forward images are used here. No invariant-field theorem, differentiable holomorphic motion, parameter holonomy, or straightening differential is assumed.
 
 ## 1. Test the velocities with rational quadratic differentials
 
@@ -15,7 +15,7 @@ $$
 $$
 The new moment constraints follow immediately. The pairing is preserved because $v_0=0,v_1=1,v_{j+1}=2x_jv_j+1$. Thus $f_*^tQ$ has the same pairing and lies supported on $E_{n+h}$ in the sense of poles when $0\le t\le p_{n+h}-p_n$.
 
-**Key claim.** There exist h and $\kappa<1$ such that
+**[Uniform contraction](KB/RateAllLevels.lean).** There exist h and $\kappa<1$ such that
 $$
  N((f^{p_{n+h}-p_n})_*Q)\le\kappa N(Q)
 $$
@@ -125,4 +125,10 @@ Here $J(0)\ne0$ is the value from the regular branch in §3, independent of the 
 $$
  \Psi'(u)^2\Psi(-u)=\lambda\Psi'(-u)^2\Psi(u).
 $$
-The identity extends through a, where its left side is nonzero and the right side is zero. This contradiction proves the proposed contraction. The slow choice of $L_i$ avoids any uniform choice of inverse paths over all depth offsets.
+The identity extends through a, where its left side is nonzero and the right side is zero. This contradiction proves contraction. The slow choice of $L_i$ avoids any uniform choice of inverse paths over all depth offsets.
+
+## 5. Implementation in Lean
+
+The [formal proof](KB/RateContradiction.lean) uses two local coordinates in §4. A [finite chain of disks](KB/RateLiftCost.lean) continues the regular inverse from one marked neighborhood to the other. At the first endpoint the normalized local map vanishes, and at the second its value stays [uniformly away from zero](KB/RateEndpoints.lean). The two [limiting maps](KB/RateProfile.lean) need only be defined near their separate endpoints. In a common translated coordinate, exactly one vanishes at zero. A [single smaller disk](KB/RatePatch.lean) supports both square roots. [The normalized pullbacks](KB/RatePullback.lean) have the same nonzero prefactor, and their squared derivatives remove the sign choices. The integrated defect estimate allows a factor of two, which disappears in the limit.
+
+[Uniform loss from level three](KB/RateContraction.lean) gives [loss from every level](KB/RateAllLevels.lean) by first pushing the differential three levels without increasing its mass. The constants are uniform in the starting level and in the differential for one fixed phase family. Neither a universal factor for all families nor an effective numerical value is required.

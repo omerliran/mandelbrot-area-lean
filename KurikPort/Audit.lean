@@ -1,3 +1,5 @@
+import KB.RateParameter
+import KB.RateAllLevels
 import KB.Physical
 import KB.RateSample
 import KB.RateDustUniform
@@ -50,3 +52,12 @@ open MandelbrotArea.Kurik.Rate
 #print axioms false_of_small_loss_reflected
 #print axioms exists_uniform_diskChain
 #print axioms IsPushDefect.integral_loss_le_affine
+
+#print axioms uncovered_exponential
+#print axioms Phases.Landing.impossible
+#print axioms Phases.hasRecords
+#print axioms Phases.uniform_loss
+#print axioms Phases.block_contraction
+#print axioms Phases.exponential_radii
+
+#print axioms Phases.all_levels_loss

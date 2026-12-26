@@ -16,10 +16,11 @@ parent area project and the separate Lean 4.36 build remain unchanged.
 
 ## Bounded satellite ratios
 
-The following are two proposed arguments for the outstanding coverage estimate. Both are open to review.
+Fix one phase family in the original plane. Write $p_n$ for its periods. The radius $\rho_n$ is the distance to the nearest parameter for which some difference of two critical orbit points through time $p_n$ moves by a quarter of its original length in the complex plane. The [complex ratio](KB/RateRadius.lean) detects rotations as well as changes of length.
 
-1. [Finite cancellation](Cancellation.md) aims to force exponential shrinkage of the parameter radii. [Lean proves the geometric rate under a fixed loss estimate](KB/RateDecay.lean), using the conserved pairing of a [three-pole differential](KB/RateSeed.lean) and the [Cauchy estimate](KB/RateScale.lean). If the [weighted records](KB/RateRadius.lean) fail, [a sequence of normalized tests](KB/RateSample.lean) has a holomorphic limit away from the limiting marks. The formal proof still needs to produce the two inverse branches in §4 on one common patch and verify their limit estimates. The [strict loss at such a limit](KB/RateRigidity.lean) is proved.
-2. [A first collision on one backward orbit](Backward.md) aims to turn those records into attracting disks in the parameter plane. Lean gives [the backward addresses](KB/PhaseAddress.lean) and [regular inverse estimates at the base parameter](KB/PhaseInverse.lean). The argument for moving parameters, including §5 on all complex secants and the trap in §7, is informal.
+1. **Proved in Lean.** [Finite cancellation](Cancellation.md) gives [one block length and a factor below one](KB/RateAllLevels.lean) for all integrable marked simple-pole differentials at all levels. The [two branches](KB/RateFold.lean) reach the same point. [Dividing out their common scale](KB/RatePullback.lean) and using the [vanishing defect](KB/RateContradiction.lean) would force equality in the triangle inequality on an open disk. The limiting coefficients cannot have constant ratio because just one has a pole at the origin.
+2. **Proved in Lean.** Applying the [three-pole pairing](KB/RateScale.lean) to the resulting [contraction](KB/RateContraction.lean) gives [exponential decay](KB/RateExponential.lean) at every level. At [any uncovered parameter](KB/RateParameter.lean) there is a $\gamma>1$ for which $\gamma^n\rho_n\to0$. The same phase family has arbitrarily late [weighted records](KB/RateTests.lean). The constants may depend on the family.
+3. **Open.** [A first collision on one backward orbit](Backward.md) aims to turn those records into attracting disks in the parameter plane. Lean gives [the backward addresses](KB/PhaseAddress.lean) and [regular inverse estimates at the base parameter](KB/PhaseInverse.lean). The argument for moving parameters, including §5 on all complex secants and the trap in §7, is informal.
 
 ## Reproduce
 
@@ -56,7 +57,7 @@ default Lake target selects the base area project.
 ```sh
 cd work
 lake exe cache get
-lake build KB.Physical KB.RateSample KB.RateDustUniform KB.RateRigidity Solution
+lake build KB.RateParameter KB.RateAllLevels KB.RateDustUniform Solution
 lake env lean -DwarningAsError=true Audit.lean
 ```
 

@@ -1,5 +1,5 @@
 name = "kurikBridge"
-defaultTargets = ["KB.Unbounded", "KB.Bounded", "KB.PhasePrefix", "KB.PhaseInverseScale", "KB.PhaseAddressSelection", "KB.RateSample", "KB.RatePolesObserver", "KB.RateNormalObserver", "KB.RateRigidity", "KB.RateBranches", "KB.RateDustUniform"]
+defaultTargets = ["KB.Unbounded", "KB.Bounded", "KB.PhasePrefix", "KB.PhaseInverseScale", "KB.PhaseAddressSelection", "KB.RateSample", "KB.RatePolesObserver", "KB.RateNormalObserver", "KB.RateRigidity", "KB.RateBranches", "KB.RateDustUniform", "KB.RateExponential", "KB.RateAllLevels"]
 
 [leanOptions]
 autoImplicit = false

@@ -1,6 +1,6 @@
 # From a backward critical orbit to attracting disks
 
-26 December 2026. Proposed proof for review. The hypotheses are the phase geometry and an exponential estimate from [finite cancellation](Cancellation.md). The full implication still needs Lean verification.
+26 December 2026. The inputs to §1 are proved in Lean. The implication from these estimates to attracting disks is proposed for review.
 
 ## 1. Data
 
@@ -110,4 +110,4 @@ The connected disk $B(u_*,d_*R)$ lies in a single attracting component and in $B
 
 ## 8. Verification status
 
-[The phase transfer](KB/Physical.lean) is proved in Lean. Each remaining counterexample would have the phase geometry in §1. The other input to §1 is the weighted record estimate. [Lean proves it under a mass contraction estimate](KB/RateRadius.lean). The general contraction argument in [Cancellation.md](Cancellation.md) is still being verified. The continuation and comparison estimates in §§2–7 above are proposed arguments, including the new reference pair in §5. The goal of these steps is pointwise coverage and nullity. A finite evaluation of the area is a separate question.
+[The phase transfer](KB/Physical.lean) and [the exponential estimate](KB/RateParameter.lean) hold for every remaining counterexample to coverage. The [uniform contraction](KB/RateAllLevels.lean) proves the rate without an additional hypothesis. The continuation and comparison estimates in §§2–7 are proposed arguments, including the reference pair in §5. These steps aim at pointwise coverage and nullity. A finite evaluation of the area is a separate question.
