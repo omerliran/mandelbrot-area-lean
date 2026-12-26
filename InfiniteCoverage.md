@@ -1118,3 +1118,9 @@ $$
 If a label has width at most $q\theta$, [at most $q$ directed lanes enter and at most $q$ leave](MandelbrotArea/LaneSelectDegree.lean). The outgoing estimate sums disjoint open middles within its period. [Reversing a path](MandelbrotArea/LaneSelectEnds.lean) interchanges the endpoint labels and preserves the selected width, giving the incoming estimate even for loops.
 
 For up to $b$ possible inverse marks per label and at most $N$ periods, [one common density](MandelbrotArea/LaneSelectMain.lean) tests every rejected departure at cost at most $b\,2^N p(4e^\pi+32\theta/5)$. If all label widths are at most $W$, testing every nonperipheral departure from those marks costs at most $b\,2^N pW$. These bounds leave the count of possible inverse marks as a separate task.
+
+## Counting physical choices at a fixed departure
+
+Fix a directed lane, an inverse starting mark and $j$ iterates within $N$ periods. The projected class fixes the target pair of ends. [Use a simultaneous deck transformation](MandelbrotArea/LaneRecordMove.lean) to put both lifted ends of an actual capped path at that exact pair. Its inverse sheet restricted to the open disk then belongs to the finite set of sheets accessible from the starting mark at height $1/4$.
+
+[Two paths with the same restriction](MandelbrotArea/LaneRecordMatch.lean) represent the same class with **all** inverse marks retained. Choosing just one path from each used restriction therefore gives [at most $2^N$ representatives and at most $2^N$ terminal marks](MandelbrotArea/LaneRecordMain.lean). Each representative can itself be [tested at the cost of the span plus two](MandelbrotArea/LaneRecordCost.lean). One needs neither a global choice of homotopies nor a bound on the number of path parametrizations.

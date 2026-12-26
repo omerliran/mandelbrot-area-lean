@@ -12,6 +12,13 @@ import MandelbrotArea.DistortionRim
 import MandelbrotArea.SurgeryFractional
 import MandelbrotArea.RimReturnCoverage
 import MandelbrotArea.RadialSumRemote
+import MandelbrotArea.LaneRecordArrivals
+import MandelbrotArea.LaneRecordBasic
+import MandelbrotArea.LaneRecordCost
+import MandelbrotArea.LaneRecordMain
+import MandelbrotArea.LaneRecordMatch
+import MandelbrotArea.LaneRecordMove
+import MandelbrotArea.LaneRecordReps
 import MandelbrotArea.LaneSelectBasic
 import MandelbrotArea.LaneSelectBudget
 import MandelbrotArea.LaneSelectDegree
@@ -3776,6 +3783,19 @@ open MandelbrotArea
 #check Periods.RadialSum.sample_cancellation
 #check Periods.RadialSum.unweighted_roots
 #check Periods.RadialSum.algebraic
+#check Periods.Renorm.Coverage.Surface.Lane.arrivals
+#check Periods.Renorm.Coverage.Surface.Lane.arrivals_bound
+#check Periods.Renorm.Coverage.Surface.Lane.record
+#check Periods.Renorm.Coverage.Surface.Lane.records
+#check Periods.Renorm.Coverage.Surface.Lane.record.sheet
+#check Periods.Renorm.Coverage.Surface.Lane.record.carries
+#check Periods.Renorm.Coverage.Surface.AtStage.record_cost
+#check Periods.Renorm.Coverage.Surface.Lane.representatives
+#check Periods.Renorm.Coverage.Surface.Lane.arrivals_count
+#check Periods.Renorm.Coverage.Surface.Lane.record.same
+#check Periods.Renorm.Coverage.Surface.Lane.record.ends
+#check Periods.Renorm.Coverage.Surface.CappedRun.record
+#check Periods.Renorm.Coverage.Surface.finite_representatives
 #check Periods.Renorm.Coverage.Surface.Layout.selected
 #check Periods.Renorm.Coverage.Surface.Lane.opposite
 #check Periods.Renorm.Coverage.Surface.Lane.source
@@ -15477,6 +15497,19 @@ open MandelbrotArea
 #print axioms Periods.RadialSum.sample_cancellation
 #print axioms Periods.RadialSum.unweighted_roots
 #print axioms Periods.RadialSum.algebraic
+#print axioms Periods.Renorm.Coverage.Surface.Lane.arrivals
+#print axioms Periods.Renorm.Coverage.Surface.Lane.arrivals_bound
+#print axioms Periods.Renorm.Coverage.Surface.Lane.record
+#print axioms Periods.Renorm.Coverage.Surface.Lane.records
+#print axioms Periods.Renorm.Coverage.Surface.Lane.record.sheet
+#print axioms Periods.Renorm.Coverage.Surface.Lane.record.carries
+#print axioms Periods.Renorm.Coverage.Surface.AtStage.record_cost
+#print axioms Periods.Renorm.Coverage.Surface.Lane.representatives
+#print axioms Periods.Renorm.Coverage.Surface.Lane.arrivals_count
+#print axioms Periods.Renorm.Coverage.Surface.Lane.record.same
+#print axioms Periods.Renorm.Coverage.Surface.Lane.record.ends
+#print axioms Periods.Renorm.Coverage.Surface.CappedRun.record
+#print axioms Periods.Renorm.Coverage.Surface.finite_representatives
 #print axioms Periods.Renorm.Coverage.Surface.Layout.selected
 #print axioms Periods.Renorm.Coverage.Surface.Lane.opposite
 #print axioms Periods.Renorm.Coverage.Surface.Lane.source

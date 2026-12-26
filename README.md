@@ -2,6 +2,8 @@
 
 **Open problem.** The project proves exact series identities and conditional coverage theorems. A finite closed form for the area and the general nullity of the nonattracting locus remain unresolved.
 
+[Counting physical choices at a fixed departure](InfiniteCoverage.md#counting-physical-choices-at-a-fixed-departure). A directed lane and starting mark allow at most $2^N$ physical classes before filling, with the same bound for terminal marks.
+
 [Selecting lanes by buffered width](InfiniteCoverage.md#selecting-lanes-by-buffered-width). The same threshold controls the cost of rejected departures and the number of choices at both ends.
 
 [Omission cost for actual capped segments](InfiniteCoverage.md#omission-cost-for-actual-capped-segments). One common test at a prescribed inverse mark covers every unselected departure with a factor of at most two per period.
