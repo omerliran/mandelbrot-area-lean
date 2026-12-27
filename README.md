@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[When the shifted roots reach a small copy](TipLattice.md) explains why the cubic constant does not immediately give the squared-root sum. The transition occurs around $n\log_2 n$ iterations. A gamma quotient sums the correction from the last group of iterations. The leading error remains that of the exterior area series at the effective radius. [Symbolic checks](check_tip_lattice.py) accompany the informal proof.
+
 [A closed moment law on roots near the negative tip](CubicTip.md) gives a cubic sum with limit $1/54$ and Gamma and zeta formulas for all its moments. Each odd $q$ has the same relative weight $q^{-4}$ in this statistic as in the inverted area. Their ratio is still $4|M|/\pi$. See the [exact checks](check_cubic_tip.py).
 
 [Balancing the sparse orbit matrix in blocks](BlockBalance.md) gives an exact two-scalar recursion. For $P_h/c$ at target modulus $D=2^h$, blocks of size much greater than $D/\log D$ recover the root-sum limit. Blocks much smaller lose it entirely, with an explicit logarithmic correction. [Exact checks](check_block_balance.py) cover the scalar-block balance equations and symbolic characteristic polynomials. The surviving regime still needs the unrestricted response.
