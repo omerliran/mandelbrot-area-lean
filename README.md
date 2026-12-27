@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[The divided differences of the orbit polynomials](RootChords.md) combine ordered products with equal indices before squaring. This would give the correct fixed-input determinant limit for every ellipse in the preceding test. For the actual roots the grouped square sum diverges as $D^{1+o(1)}$, even though the required sum is finite. This excludes one shortcut only.
+
 [Continuing a root sum around a circle](CyclicRoots.md) gives a first change tending to $4i|M|$. The product of all normalized changes tends to one. A determinant centered at one value instead tends to $e^{\pi\xi/|M|}-1$. Changing only the radius cancels the area in this formula, while translating the roots retains it. The [finite identities](check_cyclic_roots.py) have exact checks. The scalar is still open.
 
 [Testing a finite Grunsky inverse](InverseTip.md) detects a pole near $-2$ whose residue dominates the true local root comparison. Even subtracting the pole loses a leading area term with an [explicit coefficient](check_inverse_tip.py). The proof gives a limiting determinant in terms of Bessel functions. This is a local obstruction to replacing conjugate roots and leaves the full sum open. Informal proof.
