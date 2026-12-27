@@ -173,6 +173,30 @@ nullity. So is the existence of any eventual constant-coefficient
 linear recurrence for $G$. The entries here are exact infinite sums.
 No such relation or finite value of the unweighted sum has been proved.
 
+## Absolute convergence of the signed correction
+
+At the scale $s=4/3$, [the single product sum in Lean](MandelbrotArea/RadialSumAbsoluteProduct.lean#L162-L177) gives
+$$
+ \boxed{\quad
+    \sum_{(i,j,V):\,p(V)\ge3} d_{V,ij}
+      = |M|-\frac{155X-298Y+143Z}{576},\qquad
+    \sum_{V,i,j}|d_{V,ij}|<\infty .
+ \quad}
+$$
+Here $d_{V,ij}$ is the signed cell in [the mixed moment formula](#finite-evaluation-of-every-mixed-moment). The code gives the sum over all triples with zero entries at the two low periods, using the area of the attracting locus. We use [exceptional nullity](swarm/exceptional/ZeroExceptional.lean) to identify that area with $|M|$. Thus every grouping and order of the triple sum gives the same value.
+
+### Where the absolute bound comes from
+
+The [common multiplier sheets](MultiplierSheets.md) supply $r>1$ and $D<\infty$ independent of the component $U$. The sheet agrees with $g_U$ in the open unit disk and is within $D|g'_U(0)|$ of $g_U(0)$ on the radius-$r$ disk. Apply Cauchy's estimate after subtracting the center. For $a_{Ui}=[z^i]g'_U(z)$ this gives the [uniform envelope](MandelbrotArea/RadialSumAbsoluteProduct.lean#L28-L78)
+$$
+ |a_{Ui}|\le D(i+1)r^{-i-1}|a_{U0}|.
+$$
+The factors on the right are summable in $i$ and $\pi|a_{U0}|^2\le |U|$. Summing the squares of the resulting bounds for $\sum_i|a_{Ui}|$ over the disjoint components proves the [Wiener estimate](MandelbrotArea/RadialSumAbsoluteProduct.lean#L80-L94).
+
+Put $X=\pi/(1-m_4)$ as below. At each $U,i,j$ the direct absolute value is bounded by $X|a_{Ui}||a_{Uj}|$. The corresponding term inherited by a child at a turn of order $q$ is bounded by $q^{-4}$ times this same majorant for its parent. These bounds use only the disk image property of the affine insertions. The orders sum to $m_4<1$ with their turn multiplicities, and each child has a unique incoming edge. This proves [absolute convergence on the full product](MandelbrotArea/RadialSumAbsoluteProduct.lean#L96-L160) for every allowed scale.
+
+In particular, terms with $\max(i,j)\ge k$ have total absolute value $O((1+k)r^{-k})$ over **all** components by the same envelope. This last rate follows on paper from the displayed inequalities. It controls the Taylor orders, leaving the sum over component labels. Summing over labels at each pair first gives exactly the diagonal below. This cancellation alone yields no second equation for $|M|$.
+
 ## Summing over components before Taylor orders
 
 Use [the mixed moments](#finite-evaluation-of-every-mixed-moment) below,
@@ -229,8 +253,7 @@ $$
  +\sum_{(i,j)\in\mathbb N^2}
     \left(\sum_{p(V)\ge3} d_{V,ij}\right).
 $$
-This proves both iterated summations. Absolute summability on the
-full product of components and pairs is not assumed or claimed.
+This proves both iterated summations. [The stronger product estimate above](#absolute-convergence-of-the-signed-correction) also permits arbitrary regrouping.
 The diagonal area series still needs a finite evaluation.
 
 ## Finite evaluation of every mixed moment
@@ -321,7 +344,7 @@ by expanding $\psi_w$. The [resulting signed sum](MandelbrotArea/RadialSumPacked
 is $C_s(V)$. The analytic collar of each fixed chart suffices
 for absolute convergence in the two orders $i,j$ there.
 The outer component sum converges absolutely after this evaluation.
-No unrestricted exchange of all three indices is asserted.
+The common collar now gives [absolute convergence in all three indices](#absolute-convergence-of-the-signed-correction).
 
 ## Interior disks at every attachment
 
@@ -386,8 +409,8 @@ through every generation. The [outward quadratic model](#quadratic-terms-at-ever
 has a different sign at this component.
 
 The bound concerns the generations of the model. It gives no rate
-for the sum of the differences over actual periods. A finite evaluation
-of that sum and the exceptional-area question remain open.
+for the sum of the differences over actual periods. The [exceptional area is zero](swarm/exceptional/ZeroExceptional.lean). A finite evaluation
+of the sum of differences remains open.
 
 ## Taylor errors at satellite contacts
 
@@ -2250,8 +2273,7 @@ $$
 $$
 Every remaining term uses at least one order three or higher of an
 inverse multiplier chart. The proof preserves the displayed summation
-order in the remainder. An unrestricted exchange would require further
-estimates. The factors are explicit, while the sums of products over all
+order in the remainder. The [Wiener estimate](MandelbrotArea/RadialSumAbsoluteProduct.lean#L80-L94) now permits an unrestricted exchange. The factors are explicit, while the sums of products over all
 centers and the higher-order remainder still require evaluation.
 
 ### Exact test for exchanging the two sums
@@ -2264,8 +2286,8 @@ $$
 $$
 The inner sum on the right is the Wiener norm of $g'_U$. Under this
 hypothesis [exchanged](MandelbrotArea/RadialSumExchange.lean) gives
-$\sum_V E_V=\sum_{i,j}G_{ij}M_{ij}$. Establishing the hypothesis and
-evaluating the resulting scalar remain separate problems.
+$\sum_V E_V=\sum_{i,j}G_{ij}M_{ij}$. The hypothesis now follows from [wiener_summable](MandelbrotArea/RadialSumAbsoluteProduct.lean#L80-L94).
+Evaluating the resulting scalar remains open.
 
 For the converse direction fix a finite set $I$ of frequencies. Write
 $P_{ij}=\pi\sum_{U\ne U_0}|a_{U,i}||a_{U,j}|$,
@@ -2294,8 +2316,7 @@ In the forward estimate $W_{ij}\le(1+\kappa)P_{ij}$ termwise.
 ### A convergent expansion without boundary norm assumptions
 
 The namespace `Affine.Flow` uses a different transport to keep all
-Taylor orders in the area norm. This avoids the unproved Wiener norm
-condition. Take vectors indexed by components $U$ and $i\ge0$ with
+Taylor orders in the area norm. This argument works independently of the Wiener norm estimate. Take vectors indexed by components $U$ and $i\ge0$ with
 the ordinary square-summable norm and real inner product. Set
 $$
  X_{U,i}=\sqrt{\frac{\pi}{i+1}}\,a_{U,i}\quad(U\ne U_0),\qquad
