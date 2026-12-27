@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[A single pair with unit resultant](UnitPair.md) gives the normalized area times $2\log 2$ as the limit of individual differences of squared root sums for most times in each block. Every cross difference of roots is an algebraic unit. The quotient eventually equals two on every fixed finite critical orbit. A counterexample with repeated centers tests the limits of the arithmetic data. [Exact checks](check_unit_pair.py). Informal.
+
 [Fixed products on attracting cycles](CycleTest.md) classifies rational functions whose product has modulus depending only on multiplier modulus on one open patch at each of unboundedly many periods. For monic polynomials the resulting root sums have an explicit finite decomposition. One two-gap comparison gives $9/64$. In the part common to all periods the coefficients of the integrated Lyapunov exponent and of normalized area stay tied. The growing-gap problem remains. [Exact sample checks](check_cycle_test.py). Informal.
 
 [Integer coefficients at two separated depths](IntegralExterior.md) force a smooth exterior deformation back to the original set up to integer translation. This works without any smallness condition, even if a fixed number of low coefficients are exempted. The rigidity argument combines compactness of the orbit errors with a common denominator derived by Laurent division. [Exact checks](check_integral_exterior.py) accompany the proof.

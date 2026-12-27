@@ -9,6 +9,8 @@ $$
 $$
 Here $f=f_c$, $f(z)=z^2+c$, $P_m=f^m(c)$ and $J$ is the sum of squared root moduli with multiplicities in the parameter plane. The restriction explains why (1) misses the full area. The argument below gives no obstruction for a sequence of substitutions of growing degree.
 
+[The earlier bounded-degree argument](CycleProducts.md) deals with constant modulus at a single sufficiently large period, uniformly over varying normalized rational functions of bounded degree. Below we keep one function fixed, allow arbitrary radial dependence on the multiplier and derive the list of polynomial factors and the integral formula. This also allows a direct proof without the local ideal argument of that note.
+
 ## 1. A rational classification
 
 Let $H\in\mathbb C(c)(z)$ be nonzero. For a cycle of exact period $p$ define
