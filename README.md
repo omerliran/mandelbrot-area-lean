@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[Matching and joining the boundary roots](MatchingRoots.md) gives a signed polygon formula for the area using simple strictly preperiodic parameters, ordered by matching to an exterior list. For center roots, summing their squared distances to their own component boundaries gives the optimal matching cost up to an error tending to zero in mean. Even vanishing total matching cost added to all three squarefree tests still permits unbounded differences of squared norms.
+
 [Using only neighboring dynamical roots](NearbyRoots.md) recovers the original area limit after shifts of one to four places with weights $(56,-28,8,-1)/35$. Another rule skips the first $c m/\log m$ places with bounded total weight. For a single fixed shift $\ell$ the lower limit is $a-\ell^2 L$. Whether $L=0$ is equivalent to a growth estimate for rational coefficients of the dynamical derivative.
 
 [Infinitely many frequencies in the center root sums](BasinFrequencies.md) decides the periodicity question below. Inverting at zero packs the attracting basins into a fixed disk. This forces infinitely many nonzero averages against roots of unity, even with arbitrary period corrections bounded by component area. The sums of squared center moduli and the boundary sums satisfy no linear recurrence with polynomial coefficients. The squarefree tests therefore allow unbounded discrepancies. This leaves the area at frequency one open.
