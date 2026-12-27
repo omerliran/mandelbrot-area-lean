@@ -1,5 +1,7 @@
 # Mandelbrot area in Lean
 
+[Licensing and source notices](LICENSE.md) · The project's original Lean code is available under Apache 2.0.
+
 **[Exceptional area is zero](swarm/exceptional/README.md).** A joint Lean 4.35 proof shows that almost every parameter in $M$ has an attracting cycle and that $|\partial M|=0$. In particular, the upper and lower grid areas have the same limit. The [final theorems](swarm/exceptional/ZeroExceptional.lean) identify the area with the sum of the attracting component areas, the Lambert limit and $-1/2$ times the unweighted sum of the scaled radial limits.
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
