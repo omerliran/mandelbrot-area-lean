@@ -30,8 +30,9 @@ This is a special-function representation. Allowing arbitrary polynomial
 zeta functions is a very broad convention for closed forms. The
 construction encodes grid computations and works for a large class
 of other limits. It supplies neither an evaluation in familiar constants
-nor an effective truncation bound. The equality on the right in the
-last equivalence is still unproved.
+nor an effective truncation bound. The [joint Lean proof](swarm/exceptional/ZeroExceptional.lean#L54) now proves
+`MandelbrotArea.Periods.Exact.exceptional_null`. Thus the equality in
+the last equivalence follows from `null_iff`.
 
 ## Finite instructions for all four polynomials
 
