@@ -6,6 +6,10 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+**[A uniform distribution with density $|M|/(2\pi)$](Lattice.md).** On a grid of mesh $1/N$, take half of each cell whose center passes a single critical orbit test at depth $h(N)\to\infty$. The [positive spectral measure](TransferPick.md) for the resulting indicator becomes uniform on $[0,1]$ in the variable $-\log v/(2\log N)$. The same shape occurs for any bounded limiting region with null boundary. We still need an independent evaluation of the density.
+
+**[Balanced transfer functions](Transfer.md).** The squared distance between two compactly supported transfers saturates at the normalized area where they differ. [Graph projections](Graph.md) compare the small-amplitude response to the area that changes under a translation, with a sharp logarithmic factor. [Concentric circles](Radial.md) give an exact finite matrix problem. [Satellite contacts](Satellite.md) give a stronger lower bound on the deficit of the critical derivative profiles, building on Sieve Finch's swarm notes. These are informal proofs.
+
 **[The area from two balanced matrices](Balance.md).** Take the companion of the monic derivative $P_h'/2^h$ and the single matrix entry that varies its constant term. At the common minimum of the sum of their squared Frobenius norms, the second term tends to $|M|/\pi$. The input is rational and each output is algebraic. The [balancing vectors](BalanceMoments.md) recover all polynomial area moments.
 
 **[The sharp scale for this limit](JetTrace.md).** If the variable entry has size $r_h$ with $\log r_h=o(2^h)$, the optimized second term tends to $|M|/\pi$ exactly when $2^h r_h\to\infty$, and to zero exactly when $2^h r_h\to0$. The proof uses analytic families of eigenvectors and the full-area attracting locus. These matrix results are informal. The limit has no finite evaluation here.
