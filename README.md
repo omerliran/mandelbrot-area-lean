@@ -6,6 +6,10 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+**[The area from two balanced matrices](Balance.md).** Take the companion of the monic derivative $P_h'/2^h$ and the single matrix entry that varies its constant term. At the common minimum of the sum of their squared Frobenius norms, the second term tends to $|M|/\pi$. The input is rational and each output is algebraic. The [balancing vectors](BalanceMoments.md) recover all polynomial area moments.
+
+**[The sharp scale for this limit](JetTrace.md).** If the variable entry has size $r_h$ with $\log r_h=o(2^h)$, the optimized second term tends to $|M|/\pi$ exactly when $2^h r_h\to\infty$, and to zero exactly when $2^h r_h\to0$. The proof uses analytic families of eigenvectors and the full-area attracting locus. These matrix results are informal. The limit has no finite evaluation here.
+
 **[Dyadic traces and squared coefficients](DyadicTransfer.md).** For $D=2^h$, the Abel value of $-h^2 D\sum_{q\ge1} b_{Dq}$ tends to $\pi^2/3$. A real integral gives the full transition to this value. It forces an explicit lower bound of order $2^{-h}h^{-5}$ for the squared energy at indices divisible by $2^h$ but not $2^{h+1}$.
 
 **[Lambert series at all integer dilations](PoleGrids.md).** The period-area functions $B(z^a)$ are algebraically independent for distinct positive integers $a$. The proof uses no upper-tail estimate. Both notes are informal and leave the single endpoint value open.
