@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[The thresholds at the negative tip](TipThreshold.md) tend after rescaling to odd multiples of $\pi/4$. Their probabilities are $96/(\pi^4q^4)$ for odd positive $q$. Every Fourier coefficient of the relative contribution has a [finite zeta expression](TipThreshold.md#5-a-global-obstruction-and-closed-values-for-the-relative-oscillation). The determinant error times the squared parameter has no finite limit. The unnormalized contribution still contains the unknown area. Informal proof.
+
 [A determinant for the collision polynomials](CollisionDeterminant.md) gives a limit that vanishes on an explicit initial interval and increases to the normalized area from below. For the shifted pair, uncancelled zeros or poles accumulate near the positive real axis. The negative tip forces at least an inverse square error at large parameters. The proof is informal and the limiting area remains unevaluated.
 
 [Splitting the centers](SplitCenters.md) uses only the original center roots. Eight critical-point sums with a linear total number of terms recover the area in mean. There is also a deterministic combination using all subsets at three sizes. The proof controls cancellations in the logarithms even at the closest pair. It leaves the finite value of the limiting combination open.
