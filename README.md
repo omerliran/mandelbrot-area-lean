@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[Recovering velocities from paired shifted roots](VelocityPairs.md) gives a uniform estimate at satellite attachments. A sparse selection from one list recovers the area. Combining velocities before squaring instead gives two finite values, with an exact cancellation in every period from three on. Informal, December 27.
+
 [Self-reproduction at the tip](ReproducingTip.md) tests the normalization of the shifted root sum. Even if each rescaled copy converges in area to the same set being measured, the cubic root law, the main cardioid and arbitrarily small uniform recurrence error admit an interval of answers. The examples use dyadic Faber polynomials and change the exact recurrence. Informal proof.
 
 [Matching and joining the boundary roots](MatchingRoots.md) gives a signed polygon formula for the area using simple strictly preperiodic parameters, ordered by matching to an exterior list. For center roots, summing their squared distances to their own component boundaries gives the optimal matching cost up to an error tending to zero in mean. Even vanishing total matching cost added to all three squarefree tests still permits unbounded differences of squared norms.
