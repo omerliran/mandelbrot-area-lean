@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[A small affine change of the starting problem](TiltedRoots.md) recovers the original parameter root sum. At a sequence of real centers the fixed-parameter comparison has closed limit $3/2$. A slope tending to zero eliminates every noncentral contribution and changes the central limit to $|M|/\pi$. The proof covers a finite cutoff at $n^2$ and a ratio of algebraic root sums. Its limiting scalar has no known finite value. Informal proof.
+
 [Closed limits for matched dynamical roots](DyadicTipRoots.md) at $D$ and $D^2$ near $-2$ give an absolute difference of parameter offsets and an explicit $3/2$ power law. A [polynomial calculation](check_tip_matrix.py) checks the derivative formula for the odd Grunsky block. The Mellin transform of the limiting frequencies has a finite gamma formula. These dynamical limits allow the starting point to vary independently. The original parameter root sum remains open. Informal proof.
 
 [A difference of two roots in an unsigned count](TwoExtraRoots.md) gives the same limit. A harmonic polynomial takes precisely two extra preimages inside a simple closed curve containing $M$. Its normalized area converges to the answer and agrees to $O(D^{-1/4})$ with a sum over one real target of the original orbit polynomial. The proof gives an explicit polynomial sign test. The limiting area of the sign region remains open. Informal proof.
