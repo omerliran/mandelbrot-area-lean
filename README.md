@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[Fixing the cardioid and its attachment angles](CardioidScreen.md) still lets the squared-root limit range over an interval for comparison polynomials with dyadic coefficients. Their cubic law stays fixed and the uniform recurrence error can be arbitrarily small. Requiring integer coefficients makes that error vanish at once. The argument uses a harmonic measure estimate on disks in the direct satellites. [Exact checks](check_cardioid_screen.py) cover the algebra.
+
 [When the shifted roots reach a small copy](TipLattice.md) explains why the cubic constant does not immediately give the squared-root sum. The transition occurs around $n\log_2 n$ iterations. A gamma quotient sums the correction from the last group of iterations. The leading error remains that of the exterior area series at the effective radius. [Symbolic checks](check_tip_lattice.py) accompany the informal proof.
 
 [A closed moment law on roots near the negative tip](CubicTip.md) gives a cubic sum with limit $1/54$ and Gamma and zeta formulas for all its moments. Each odd $q$ has the same relative weight $q^{-4}$ in this statistic as in the inverted area. Their ratio is still $4|M|/\pi$. See the [exact checks](check_cubic_tip.py).
