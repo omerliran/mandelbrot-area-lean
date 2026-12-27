@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[Balancing the sparse orbit matrix in blocks](BlockBalance.md) gives an exact two-scalar recursion. For $P_h/c$ at target modulus $D=2^h$, blocks of size much greater than $D/\log D$ recover the root-sum limit. Blocks much smaller lose it entirely, with an explicit logarithmic correction. [Exact checks](check_block_balance.py) cover the scalar-block balance equations and symbolic characteristic polynomials. The surviving regime still needs the unrestricted response.
+
 [The divided differences of the orbit polynomials](RootChords.md) combine ordered products with equal indices before squaring. This would give the correct fixed-input determinant limit for every ellipse in the preceding test. For the actual roots the grouped square sum diverges as $D^{1+o(1)}$, even though the required sum is finite. This excludes one shortcut only.
 
 [Continuing a root sum around a circle](CyclicRoots.md) gives a first change tending to $4i|M|$. The product of all normalized changes tends to one. A determinant centered at one value instead tends to $e^{\pi\xi/|M|}-1$. Changing only the radius cancels the area in this formula, while translating the roots retains it. The [finite identities](check_cyclic_roots.py) have exact checks. The scalar is still open.
