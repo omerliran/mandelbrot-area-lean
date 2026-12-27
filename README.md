@@ -6,6 +6,10 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+**[The unique minimum at $-2$](Extremum.md).** The potential $X(c)=\int_M |z-c|^{-2}\,dA(z)/\pi$ has a unique minimum on $M$ and on each closed Green sublevel. In each case the minimizer is the leftmost real point. The proof includes a reproducible integer calculation.
+
+**[The full exponential rate](Rates.md).** The minimum theorem gives a single formula for the exponential rate of the exterior coefficient table. One endpoint gives $1-|M|/\pi$. Inverting the formula recovers an integral over $M$ on the whole exterior real ray. This is an informal result. An independent finite evaluation of the integral is still missing.
+
 **[All Faber degrees and the area coefficient](ExteriorTrace.md).** The normalized derivative energy on the Mandelbrot set tends to zero in every degree. Taking powers of the complementary kernel gives a uniform limit law. Its absolute error still hides the exponential decay that determines the area. [Sparse powers](SparseRate.md) give a different decay rate governed by a boundary potential. [Three consecutive orbit derivatives](DyadicEnergy.md) force a uniform logarithmic energy bound.
 
 **[Harmonic measure near the negative tip](HarmonicTip.md).** The potential at $-2$ belongs to its essential range on the boundary. A contracting density and an estimate for critical returns control the singular integral on moving disks. These arguments are informal and leave the finite area evaluation open.
