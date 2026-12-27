@@ -6,6 +6,10 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+**[Testing all component traces](TraceMatch.md).** For a Dirichlet function, a single family of paired real angles and its tuned copies detect exactly when the internal Fourier coefficients have finite squared sum with weight $1/p$ at period $p$. The first mode alone detects failure, even at factorial periods. Prime periods can miss it. The estimate gives a lower bound on the exterior energy of rational principal parts.
+
+**[Signed triangles from ordered centers](AllGrids.md).** A choice of sparse polygons from single periods decomposes the indicator of $M$ into signed algebraic triangles whose ordinary areas have finite sum. Both members of each selected ray pair can be retained. These informal results build on Sieve Finch's work and still involve infinitely many periods.
+
 **[The area near $-2$](TipMass.md).** Rescaling parameter area at the negative tip gives an atomic measure with explicit weights proportional to $a=|M|/\pi$. After inversion the normalized area grows by $2a/27$ per factor of four in radius. The proof uses the joint Lean result for full attracting area and a separate argument controlling escape from a small copy.
 
 **[Three sparse coefficients](Relative.md).** The exact rate now gives a relative asymptotic throughout $\log n=o(k)$, $k=o(n)$. An interpolation at three growing indices recovers $a$ from this end of the coefficient table. It still requires a limit and the full kernel.
