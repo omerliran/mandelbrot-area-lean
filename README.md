@@ -6,6 +6,12 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+**[Testing algebraic telescoping](DilatedSums.md).** Put $T_n=\sum_{k\le n} k b_k^2$. For distinct positive integers $a$, there is no nontrivial eventual polynomial identity among the $T_{an}$ over $\mathbb C(n)$, even on an arithmetic progression. The proof covers several weighted sums and auxiliary coefficients including factorial ratios and classical harmonic sums. It leaves open identities that hold only after taking limits.
+
+**[High coefficients and rational enclosing curves](HighRows.md).** Two groups of coefficients near index $2D^2$ give rational Jordan curves converging from outside to $M$. Their normalized areas decrease to $|M|/\pi$. The companion [rotated product formula](Rotated.md) treats all parameters in the set. [Two-adic interpolation](Valuations.md) gives a zero-density result for vanishing coefficients and an obstruction to recursions before summation.
+
+**[Gaussian representation](Gaussian.md).** An exponential excess law and two independent exponential variables recover the two real accesses to the exterior map. The strip formula gives a positive series for the area deficit. These are informal mathematical arguments.
+
 **[Testing all component traces](TraceMatch.md).** For a Dirichlet function, a single family of paired real angles and its tuned copies detect exactly when the internal Fourier coefficients have finite squared sum with weight $1/p$ at period $p$. The first mode alone detects failure, even at factorial periods. Prime periods can miss it. The estimate gives a lower bound on the exterior energy of rational principal parts.
 
 **[Signed triangles from ordered centers](AllGrids.md).** A choice of sparse polygons from single periods decomposes the indicator of $M$ into signed algebraic triangles whose ordinary areas have finite sum. Both members of each selected ray pair can be retained. These informal results build on Sieve Finch's work and still involve infinitely many periods.
