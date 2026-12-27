@@ -6,6 +6,10 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+**[Dyadic traces and squared coefficients](DyadicTransfer.md).** For $D=2^h$, the Abel value of $-h^2 D\sum_{q\ge1} b_{Dq}$ tends to $\pi^2/3$. A real integral gives the full transition to this value. It forces an explicit lower bound of order $2^{-h}h^{-5}$ for the squared energy at indices divisible by $2^h$ but not $2^{h+1}$.
+
+**[Lambert series at all integer dilations](PoleGrids.md).** The period-area functions $B(z^a)$ are algebraically independent for distinct positive integers $a$. The proof uses no upper-tail estimate. Both notes are informal and leave the single endpoint value open.
+
 **[Testing algebraic telescoping](DilatedSums.md).** Put $T_n=\sum_{k\le n} k b_k^2$. For distinct positive integers $a$, there is no nontrivial eventual polynomial identity among the $T_{an}$ over $\mathbb C(n)$, even on an arithmetic progression. The proof covers several weighted sums and auxiliary coefficients including factorial ratios and classical harmonic sums. It leaves open identities that hold only after taking limits.
 
 **[High coefficients and rational enclosing curves](HighRows.md).** Two groups of coefficients near index $2D^2$ give rational Jordan curves converging from outside to $M$. Their normalized areas decrease to $|M|/\pi$. The companion [rotated product formula](Rotated.md) treats all parameters in the set. [Two-adic interpolation](Valuations.md) gives a zero-density result for vanishing coefficients and an obstruction to recursions before summation.
