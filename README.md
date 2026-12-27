@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[Splitting the centers](SplitCenters.md) uses only the original center roots. Eight critical-point sums with a linear total number of terms recover the area in mean. There is also a deterministic combination using all subsets at three sizes. The proof controls cancellations in the logarithms even at the closest pair. It leaves the finite value of the limiting combination open.
+
 [The squared root sum through repeated differentiation](DerivativeArc.md) has an initial logarithmic coefficient equal to normalized area, with a small auxiliary polynomial and rational averaging. At the other end the ordinary derivatives have entirely real roots and the sum is rational. The [exact coefficient tests](check_derivative_arc.py) separate two ranges. A single low term can change the initial coefficient while every fixed positive fraction of the differentiation sequence stays identical. The finite value of the initial coefficient remains open.
 
 [Keeping the two minors separately](TwoMinors.md) gives a continuous profile between $1/16$ and the normalized area. Its first correction at zero is explicit. At the other end it approaches the area from above, so it crosses the answer at a finite parameter. The location of a crossing and the area remain unknown. The addendum bounds the error of the fully signed comparison relative to the area of the exterior approximation.
