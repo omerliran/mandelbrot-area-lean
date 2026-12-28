@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[Disjoint ranges of periods](PeriodBands.md) recover the area at a single scale using five reciprocal powers. The same answer comes from a sum of logarithms of algebraic units or any fixed number of rational factors with distinct period denominators. A finite evaluation remains open. [Exact algebra check](check_bands.py). Informal, December 28.
+
 [The multiplier roots at one phase](BinaryPencil.md) recover the area from two sparse matrices at a single period, with a uniform upper error of order $p^{-1/2}$ for the potentials. For the original shifted roots, [a binary reflection identity](Reflect.md) gives an explicit inverse change of basis. The squared coefficient sum now has a sparse input with opposite weights at doubled indices. Evaluating its norm remains open. [Pencil check](check_pencil.py) and [basis check](check_reflect.py). Informal, December 28.
 
 [Only the first multiplier coefficient survives](LinearPhase.md) in a logarithmic average over periods. The normalized area also equals a limit using the same multiplier polynomial at $-1$ and $1$, with no matching between the two root lists. [Fixed orders](OrbitOrders.md), [uniform cycle count](CyclePacking.md) and [exact algebra check](check_orders.py). A finite evaluation of the surviving coefficient remains open. Informal, December 28.
