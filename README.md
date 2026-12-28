@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[A pair of integers supported on arbitrarily thin prime progressions](SquareTower.md) gives a uniform shifted-root formula for the area. Every prime on either side can be required to equal $\pm1$ modulo an arbitrarily large power of two. The first surviving bit of a grouped ratio has an exact formula. A comparison with the disk shows why the bit and the prime classes alone cannot determine the area. The real prime sum remains open. [Exact checks](check_square_tower.py). Informal, December 28.
+
 [Two shifts and one large prime](PrimeBall.md) compares the largest prime factors of two integer resultants. A fixed shear of the input gives $|M|/\pi$ after rescaling. A different shear gives exactly two in the limit, with the unknown area in its first correction. The estimates discard all smaller prime powers uniformly. The surviving difference remains to be evaluated. [Exact checks](check_prime_ball.py). Informal, December 28.
 
 [A product over cyclotomic orders](Horizontal.md) has complete character cancellation at every finite prime in the domain of absolute convergence. A functional equation for its partial products has a surviving coefficient equal, after averaging, to $|M|/\pi$. One prime can recover all signs in a finite truncation. The infinite product loses this coefficient, so its continuation alone gives no finite evaluation. [Finite field checks](check_horizontal.py). Informal, December 28.
