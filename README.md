@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[A polynomial sufficient bound](Polynomial.md) for the transition to area, [all charge sectors](Charges.md) with an explicit Gamma value, and [the first correction](Displacements.md) to the first cosine variance. Two coordinates of the rare displacements recover exterior measure. The area integral remains unevaluated. See [exact charge and kernel tests](check_charges.py) and [trace tests](check_displacements.py). Informal, December 28.
+
 [Allowing double and empty pairs](Transition.md) on the same orbit roots recovers the area for an explicit range of weights tending to zero. Every bounded range of $Dt^2$ gives $7/16$. A [positive charge sum](Activity.md) approximates the entire transition uniformly. See the [first derivative](Gates.md), [matching estimates](Loops.md) and [finite checks](check_transition.py). The jump between the two orders of limits remains unevaluated. Informal, December 28.
 
 [Three sums on the same algebraic roots](Spin.md) give different answers. The unrestricted signed covariance tends to $|M|/\pi$. Choosing one root per conjugate pair gives $7/8$ with the absolute Vandermonde weight and [exactly $7/16$ in the limit](Disk.md) with its square. [The signed moments](SignedMoments.md) identify the coefficient lost by the restriction. A finite evaluation of the unrestricted sum remains open. [Root checks](check_spin.py) and [disk checks](check_disk.py). Informal, December 28.
