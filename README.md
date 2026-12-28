@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[A moving root difference](OverlapRoots.md) has a sharp sixth-order coefficient at first contact. Its ratio to the original area limit is $64/(15625\pi^4)$. The [period-three projection](FoldedMarks.md) explains why counting excesses on separate branches gives a different answer. Informal, December 28. [VelocityPairs §1](VelocityPairs.md#1-the-finite-sums) also separates the two errors in the coherent sums.
+
 [Recovering velocities from paired shifted roots](VelocityPairs.md) gives a uniform estimate at satellite attachments. A sparse selection from one list recovers the area. Combining velocities before squaring instead gives two finite values, with an exact cancellation in every period from three on. Informal, December 27.
 
 [Self-reproduction at the tip](ReproducingTip.md) tests the normalization of the shifted root sum. Even if each rescaled copy converges in area to the same set being measured, the cubic root law, the main cardioid and arbitrarily small uniform recurrence error admit an interval of answers. The examples use dyadic Faber polynomials and change the exact recurrence. Informal proof.

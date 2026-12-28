@@ -57,11 +57,15 @@ $$
 $$
 Indeed (1) and discrete Parseval give the first error even without the factors $1/j$. The samples of $d$ give the coefficients $j b_{U,j}$ plus aliases at $j+hQ$ with signs $(-1)^h$, $h>0$. The sum of absolute values of the omitted coefficients is $O(s_U R^{-Q})$. This proves the first limit with error bounded by a constant times the displayed parenthesis plus the omitted normalized area.
 
-There are at most $2^P$ parents since period-$p$ centers solve $P_{p-1}=0$. For sums before squaring we may therefore pay an extra $O(2^{P/2})$ in the norm estimate by Cauchy–Schwarz. The first two charts are $z/2-z^2/4$ and $-1+z/4$. For every $p\ge3$,
+There are at most $2^P$ parents since period-$p$ centers solve $P_{p-1}=0$. Let $V^0_U$ use the exact velocities $d$ on the same grid. By discrete Parseval and Cauchy–Schwarz,
+$
+   \sum_U \|V_U-V^0_U\|_* \le C\,2^{P/2}\sqrt{(2PQ)^3/m},
+$
+which tends to zero for $P=Q$, $m=4^P$. We handle the aliases separately. The first two charts are $z/2-z^2/4$ and $-1+z/4$. For every $p\ge3$,
 $$
                          \sum_{p(U)=p}g'_U(z)=0.                       \tag{4}
 $$
-By the [exact-period partial fractions](PeriodTrace.md#2-all-the-weak-multipliers-together) the left side is the $1/c$ coefficient of the sum of $1/(\mu_C(c)-z)$ over exact period-$p$ cycles of multiplier $\mu_C$. At infinity each orbit point has modulus asymptotic to $\sqrt{|c|}$, so each summand is $O_p(|c|^{-p/2})$ for fixed $z$. This proves (4). The two separate norms squared are $1/4+1/8$ and $1/16$. The combined vector starts with $3/4,-1/2$ and has no further entries. This proves (2).
+By the [exact-period partial fractions](PeriodTrace.md#2-all-the-weak-multipliers-together) the left side is the $1/c$ coefficient of the sum of $1/(\mu_C(c)-z)$ over exact period-$p$ cycles of multiplier $\mu_C$. At infinity each orbit point has modulus asymptotic to $\sqrt{|c|}$, so each summand is $O_p(|c|^{-p/2})$ for fixed $z$. This proves (4). Thus for $p\ge3$ the sum of the $V^0_U$ in that period vanishes at every grid size, including all aliases. For $p=1,2$ we have $V^0_U=v_U$ since $Q\ge2$. There is no need for $2^{P/2}R^{-Q}$ to tend to zero. The two separate norms squared are $1/4+1/8$ and $1/16$. The combined vector starts with $3/4,-1/2$ and has no further entries. This proves (2).
 
 For each $p\ge3$ the exact signed cross term $\sum_{U\ne U',\ p(U)=p(U')=p}\langle v_U,v_{U'}\rangle_*$ is thus **minus** the normalized area of that period. Discarding it on grounds of cancellation would discard the desired answer.
 
