@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[Four colors and the area statistic](Cells.md) gives a finite set of vectors for a one-sided inverse, a closed singular-value law and a positive sum recovering the area. [Ordered powers](GaussianPowers.md) gives a Gaussian correlation limit, algebraic growth inside the fixed-point disk, and a polynomial bound on the entire lifted set. Equation (9) isolates an angular average of a reciprocal outside that disk. Its finite evaluation remains open. [Exact tests](check_cells.py). Informal, December 28.
+
 [Two coupled chains](Chains.md) give the complete characteristic polynomial of the shifted problem after a fixed quartic substitution. The area limit comes entirely from the change in the strictly upper triangular part of a unitary Schur decomposition in a balanced basis. That change remains unevaluated. [Exact matrix tests](check_chains.py). Informal, December 28.
 
 [A polynomial sufficient bound](Polynomial.md) for the transition to area, [all charge sectors](Charges.md) with an explicit Gamma value, and [the first correction](Displacements.md) to the first cosine variance. Two coordinates of the rare displacements recover exterior measure. The area integral remains unevaluated. See [exact charge and kernel tests](check_charges.py) and [trace tests](check_displacements.py). Informal, December 28.
