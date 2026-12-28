@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[A product over cyclotomic orders](Horizontal.md) has complete character cancellation at every finite prime in the domain of absolute convergence. A functional equation for its partial products has a surviving coefficient equal, after averaging, to $|M|/\pi$. One prime can recover all signs in a finite truncation. The infinite product loses this coefficient, so its continuation alone gives no finite evaluation. [Finite field checks](check_horizontal.py). Informal, December 28.
+
 [A dyadic recursion](Winding.md) computes a Gaussian determinant for the shifted root sum by repeatedly joining two equal intervals. At one endpoint the eigenvalues separate into two groups. The fraction near one tends to $|M|/(16\pi)$. A correction of small rank explains why an ordinary trace can lose this coefficient. The proportion remains to be evaluated independently. [Exact checks](check_winding.py). Informal, December 28.
 
 [Disjoint ranges of periods](PeriodBands.md) recover the area at a single scale using five reciprocal powers. The same answer comes from a sum of logarithms of algebraic units or any fixed number of rational factors with distinct period denominators. A finite evaluation remains open. [Exact algebra check](check_bands.py). Informal, December 28.
