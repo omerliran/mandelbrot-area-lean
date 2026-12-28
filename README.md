@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[Phases of a signed root sum](OrbitPhase.md) select the area from all periods divisible by a given integer. Restricting the indices gives exact limits $3/8$ and $1/2$ even when every low period is omitted. The proof controls the logarithm of a critical-orbit series uniformly in the angle. The unrestricted limit still needs a finite evaluation. [Integer check](check_orbit_phase.py). Informal, December 28.
+
 [A moving root difference](OverlapRoots.md) has a sharp sixth-order coefficient at first contact. Its ratio to the original area limit is $64/(15625\pi^4)$. The [period-three projection](FoldedMarks.md) explains why counting excesses on separate branches gives a different answer. Informal, December 28. [VelocityPairs §1](VelocityPairs.md#1-the-finite-sums) also separates the two errors in the coherent sums.
 
 [Recovering velocities from paired shifted roots](VelocityPairs.md) gives a uniform estimate at satellite attachments. A sparse selection from one list recovers the area. Combining velocities before squaring instead gives two finite values, with an exact cancellation in every period from three on. Informal, December 27.
