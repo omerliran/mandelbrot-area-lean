@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[Only the first multiplier coefficient survives](LinearPhase.md) in a logarithmic average over periods. The normalized area also equals a limit using the same multiplier polynomial at $-1$ and $1$, with no matching between the two root lists. [Fixed orders](OrbitOrders.md), [uniform cycle count](CyclePacking.md) and [exact algebra check](check_orders.py). A finite evaluation of the surviving coefficient remains open. Informal, December 28.
+
 [Phases of a signed root sum](OrbitPhase.md) select the area from all periods divisible by a given integer. Restricting the indices gives exact limits $3/8$ and $1/2$ even when every low period is omitted. The proof controls the logarithm of a critical-orbit series uniformly in the angle. The unrestricted limit still needs a finite evaluation. [Integer check](check_orbit_phase.py). Informal, December 28.
 
 [A moving root difference](OverlapRoots.md) has a sharp sixth-order coefficient at first contact. Its ratio to the original area limit is $64/(15625\pi^4)$. The [period-three projection](FoldedMarks.md) explains why counting excesses on separate branches gives a different answer. Informal, December 28. [VelocityPairs §1](VelocityPairs.md#1-the-finite-sums) also separates the two errors in the coherent sums.
