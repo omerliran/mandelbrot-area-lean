@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+A [uniform inverse-square bound](SquareTail.md) controls the large multipliers on each period at every parameter in a bounded disk. The tail above $\log|\mu|\ge K_A\sqrt{p\log(ep)}$ is $O(p^{-A})$ for any prescribed $A>0$ with a suitable constant. The proof counts the disks on which an orbit escapes, using their radial widths at many scales. It also gives a convergent sum over all periods with the squared Lyapunov exponent divided by a power of a logarithm. Removing the weight at intermediate multipliers remains open. This is an informal argument.
+
 A [repelling cycle estimate](PowerPacking.md) now covers every inverse multiplier power strictly above two. The cubic case gives [two area formulas](QuarterTurn.md) on a single range of periods. The first compares squared root moduli at multipliers $i$ and $1$ for the same iterate. The second uses residues at roots of its ordinary discriminant. See the [exact algebra checks](check_quarter_turn.py). These are informal convergence proofs. The finite value remains open.
 
 [One displacement in a periodic orbit](Displacement.md) computes the logarithmic contribution of every satellite crossing. Summing fixed rotation orders after taking the length limit misses exactly $|M|/\pi$. The growing orders supply this amount uniformly in log order. See the [finite checks](check_displacement.py). The limiting coefficients remain unevaluated in finite form.
