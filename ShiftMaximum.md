@@ -41,9 +41,9 @@ $$
 The same works at $n=\operatorname{lcm}(1,\ldots,j)$, or along any sequence tending to infinity eventually divisible by each positive integer. At prime periods the limit instead is $a_1=3/8$.
 
 An equivalent formulation uses the sum of squared moduli alone. Maximize
-$
+$$
                   J\left((c^2+v-5)(P(c)-nvQ(c))\right)
-$
+$$
 over the same interval. The extra two roots contribute $10-2v$, including multiplicity at $v=5$.
 
 The degree in the original root calculation is $D$, at most $\exp(O(\sqrt{n\log(2n)}))$ in the sparse version. The full-list $P,Q$ have rational coefficients since the exact centers are a Galois-stable set of algebraic numbers and $u_b$ is a rational function of $b$ over the rationals. The sparse input is still algebraic for any chosen subset. All finite maximizers can be described by real algebraic equations and inequalities with quantifiers. Indeed one can quantify the real and imaginary parts of an ordered list of roots, requiring equality of the coefficients of the factored monic polynomial. Root continuity gives existence, and real quantifier elimination shows the least maximizer is algebraic. There is no claim that determining the maximum is inexpensive.
