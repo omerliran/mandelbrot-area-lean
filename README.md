@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[One displacement in a periodic orbit](Displacement.md) computes the logarithmic contribution of every satellite crossing. Summing fixed rotation orders after taking the length limit misses exactly $|M|/\pi$. The growing orders supply this amount uniformly in log order. See the [finite checks](check_displacement.py). The limiting coefficients remain unevaluated in finite form.
+
 The [five special values](FiveValues.md) from [ThreeFactors](ThreeFactors.md) and the five related products are jointly algebraically independent. Thus the three-factor contribution to one linear projection is transcendental. This informal proof with [exact checks](check_five_values.py) gives no arithmetic classification of the full projection or the area.
 
 [Binary residues](BinaryResidues.md) cancel all products of distinct levels beyond first order in one linear projection of the parameter map. Its first two orders total $11/30$. [Three factors](ThreeFactors.md) reduce to five special values of one series. At one level, a family with [arbitrarily many repetitions](RepeatedLevels.md) gives a positive algebraic number of degree eight. See the [exact checks](check_binary_residues.py). These are informal results. The subtotals give no bound on the area, and the finite evaluation remains open.
