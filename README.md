@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[The center comparison](TerminalWindow.md) now holds on every compact subset of $|t|<2$. The two polynomials separate near $2$. At $2$ their difference tends to $|M|/\pi$. The proof uses [an exterior estimate](ExteriorDisk.md) and [a derivative bound through the attracting components](FilledDisk.md). These are informal results for review. Evaluating the limiting difference remains open.
+
 [A single derivative level](DerivativeList.md) gives a strictly decreasing upper bound tending to $|M|/\pi$. It uses the roots of $P_m'=2^{40m}$ and has a second version using rational arithmetic alone. [Critical values](CriticalMotion.md) give another decreasing comparison and remove the maximization for the single-period inputs. These are informal proofs for review. The limiting constant has no finite evaluation here.
 
 [One period at a time](ShiftMaximum.md) gives a real maximization whose solution approaches $|M|/\pi$ along factorial periods. It also gives a deterministic pair of root sums at that same period. The [weak inverse-square bound](WeakSquare.md) controls the absolute weights by a polynomial. The [derivative band estimate](DerivativeBands.md) reduces the retained list at period $n$ to $\exp(O(\sqrt{n\log(2n)}))$ centers. These are informal proofs for review. The limit still needs a finite evaluation.
