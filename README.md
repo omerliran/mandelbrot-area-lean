@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[Two logarithms](LogReturns.md) compares the exterior derivative with differences along dyadic powers. In the growing range around $3\cdot 2^n$ infinitely many common contributions cancel, leaving two polynomials and a signed sum tending to $|M|/\pi$. The comparison with the truncated area has a power bound. The remaining Laurent tail still needs evaluation. Informal proof with [exact checks](check_log_returns.py).
+
 [Moving the critical value](MarkContact.md) gives a Mellin transform with rational coefficient rows after one Gamma factor. Groups containing all the poles cancel at the area endpoint, including one explicitly evaluated Gamma value. [ContactWindows](ContactWindows.md) proves convergence with ordinary cutoffs using [uniform integral means](PositiveMeans.md). The remaining term is exactly the original area series. These are informal proofs with [finite rational checks](check_mark_contact.py).
 
 The [undamped coefficient sum](InverseMean.md) has a sharp transition. The new terms contribute exactly $e^\tau/36$ in the limit at a family of cutoffs. This follows from a mean-square estimate for the coefficients of the reciprocal exterior derivative and the actual quadratic recurrence. Changing the last step tests which part of the answer comes from area. The limiting argument is informal, with [exact checks](check_inverse_mean.py) of the finite identities. The original area is still unevaluated.
