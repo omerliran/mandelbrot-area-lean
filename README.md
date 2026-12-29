@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[Two angular columns](AngularMass.md) give a positive formula for the area using any growing Fourier cutoff below the polynomial degree. A single column sees only the central disk at that scale. Both columns separately admit an exact weighted sum in terms of a polynomial resultant. A different weighting would give the area from just two centers. The proof is informal and leaves that weighting unevaluated.
+
 The [inverse square estimate](ReturnRadii.md) now counts every multiplier size at once. The full sum of inverse squared multiplier moduli over repelling cycles, weighted by **any** positive power of their Lyapunov exponents, has a positive exponential moment in the parameter. There is also an unweighted estimate for cycles whose inverses cover a range of scales at zero. This is an informal proof. Unweighted decay for all cycles and finite evaluation of the area remain open.
 
 Take just the [sum of the real roots](RealCycle.md) of a monic integer polynomial formed from two-cycles. These sums eventually decrease strictly to $|M|/\pi$, with no normalization and no assumption on the boundary. All roots have modulus below $73$. A comparison polynomial has the same real-root count and the same early power sums, but its real roots sum to zero. The [exact checks](check_real_cycle.py) include the first coefficient where the two differ. This is an informal proof. The limit still needs a finite evaluation.
