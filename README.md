@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+The [undamped coefficient sum](InverseMean.md) has a sharp transition. The new terms contribute exactly $e^\tau/36$ in the limit at a family of cutoffs. This follows from a mean-square estimate for the coefficients of the reciprocal exterior derivative and the actual quadratic recurrence. Changing the last step tests which part of the answer comes from area. The limiting argument is informal, with [exact checks](check_inverse_mean.py) of the finite identities. The original area is still unevaluated.
+
 [Two angular columns](AngularMass.md) give a positive formula for the area using any growing Fourier cutoff below the polynomial degree. A single column sees only the central disk at that scale. Both columns separately admit an exact weighted sum in terms of a polynomial resultant. A different weighting would give the area from just two centers. The proof is informal and leaves that weighting unevaluated.
 
 The [inverse square estimate](ReturnRadii.md) now counts every multiplier size at once. The full sum of inverse squared multiplier moduli over repelling cycles, weighted by **any** positive power of their Lyapunov exponents, has a positive exponential moment in the parameter. There is also an unweighted estimate for cycles whose inverses cover a range of scales at zero. This is an informal proof. Unweighted decay for all cycles and finite evaluation of the area remain open.
