@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[Rational entries and the area trace](RationalTrace.md) gives a fixed infinite matrix with spectrum exactly $M$ and a sum of rational squares for its normalized area. An infinite normal matrix on the circle can realize every inverse multiplier curve using Laurent polynomial entries. A finite rational matrix already fails on one curve of period three or higher. The construction is informal. Summing the trace in finite form remains open.
+
 [A correction using period-doubling roots](DoublingCorrection.md) gives convergence in mean absolute error for a root sum. For the original sharp and smooth averages, the remaining error reduces to one Taylor coefficient per period. Separately, [a slit approximation](SlitDefect.md) matches arbitrarily many exterior coefficients but retains excess Dirichlet energy near one. These arguments are informal and leave the finite value open.
 
 [Finite recursion](FiniteLift.md) recovers the full odd Grunsky section at every size from the section at half the size rounded up. There is no boundary truncation error. An auxiliary determinant factors by the quadratic Jacobi recurrence. A deformation toward that product becomes singular at every positive Laurent order after size interpolation. The area evaluation remains open. See the [exact checks](check_finite_lift.py). These results are informal.
