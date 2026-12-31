@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[Positive jumps of the Laplace transforms](PositiveJumps.md) give a nonconstant periodic leading term at small inputs. Its mean times $\log 2$ is $1-|M|/\pi$. [Independence of the transforms](LaplaceIndependence.md) rules out algebraic updates from earlier values and derivatives at the same input at every depth, and rules out a bounded number of new derivative orders at large depths. [A short prefix can miss a sign](ShortSigns.md) even at degree 32. These informal results include [exact checks](check_laplace_jumps.py). The mean has no independent evaluation here.
+
 [A Laplace transform determines the next iterate](LaplaceStep.md) from fewer than $d^5$ exact coefficients at degree $d$. The rule acts on a normalized family of real polynomials and recovers signs lost on integration. A uniform expansion relates it to exterior Green levels. Direct summation still gives the classical area series. [Exact rational checks](check_laplace_step.py) include the first Bessel case.
 
 [One loop of multiplier roots](RootLoop.md) and [one fixed target with derivatives](OneSpeed.md) give positive area formulas. [Relative orbit distance](OrbitDistance.md) controls the logarithmic multiplier moment at one period. [Exact polynomial checks](check_root_loop.py) accompany the arguments. These are informal results.
