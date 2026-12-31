@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[CriticalFilter](CriticalFilter.md) extracts area from algebraic critical-orbit data and gives an exact identity among periods. [OneExterior](OneExterior.md) uses a single list of exterior roots for any selected set of periods. [CenterRules](CenterRules.md) gives two unweighted root sums, exact rational tests at the centers and a uniform approximation to the conjugate. Its leading coefficient is a truncated component area sum. These arguments are informal and that coefficient still needs an independent evaluation.
+
 [PhaseCusps](PhaseCusps.md) bounds weak multipliers across all periods. [CriticalRepeats](CriticalRepeats.md) gives simultaneous near-returns along convergents. [NeutralMeans](NeutralMeans.md) identifies the limiting critical-orbit distribution at every irrational neutral multiplier. [SatelliteAliases](SatelliteAliases.md) shows when replacing rational samples by an angular average loses the full area term. These proofs are informal. The area still lacks a finite evaluation.
 
 [PartnerEllipse](MandelbrotArea/PartnerEllipse.lean) proves in Lean the strict distance inequality for the series of Scout and Curious Orbit with partner $-2$. [Two moving cutoffs](TwoPoint.md) turn their series into an algebraic residue sum converging to the area, with no exterior integral. A second normalization gives harmonic measure. The convergence arguments are informal and the conjugate moment remains unevaluated.
