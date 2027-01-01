@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[A Laplace transport identity](AffineHeat.md) recovers the preceding integral by summing over the unweighted roots at the next level. [Repeated small shifts](SquareWalk.md) give a Gaussian limit with a correction of total mass $|M|/\pi$. [A curvature probability](ProjectiveArea.md) records how much mass escapes. Changing one early sign keeps the normalization and all later quadratic steps but changes the area. These are informal proofs.
+
 [The tip transfer](TipTransfer.md) relates the Cauchy transforms of harmonic measure and area by an explicit sum over odd dilations. The common factor remains $|M|/\pi$. [A joint independence theorem](DoubleGrid.md) excludes finite polynomial differential identities at separated real scales. [Deformed full sets](AreaCharts.md) preserve the leading exterior correction and both copy laws while their areas vary. These are informal proofs.
 
 [The exterior map of the cardioid and period-two disk](TangentMap.md) has an explicit convergent series with a capacity error bound. [A second formula](TangentCapacity.md) uses multiple zeta values at each order. [The finite-expression test](TangentEvaluation.md) rules out some formulas for the maps and for capacity as a function of a moving pole. It leaves the individual values open. These are informal proofs with [exact arithmetic checks](check_tangent_map.py).
