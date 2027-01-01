@@ -860,6 +860,36 @@ $$
 $$
 Each summand has valuation at least $-8j+v(\delta_j)$, with equality at $j=N$. The estimates (36) give a unique minimum $5-8N$ for $N=2^k$, $k\ge3$. For $N=2^k-1$, $k\ge5$ the minimum is $k+4-8N$ by (37), since $8r-2-s(r)>0$ for every $r=N-j\ge1$.
 
-In the opposite embedding $b$ is a unit, so division by $b$ leaves these values unchanged. In the original embedding $v(b)=-2$ and $v(R_N^*/b)=5-N-v((N-1)!)$ by (26), strictly greater on both indicated subsequences. Taking the sum of the two conjugates and dividing by two gives exactly (A). In particular the real part cannot be analyzed by taking half the trace at only the original dominant prime of (26).
+In the opposite embedding $b$ is a unit, so division by $b$ leaves these values unchanged. In the original embedding $v(b)=-2$ and $v(R_N^*/b)=5-N-v((N-1)!)$ by (26), strictly greater on both indicated subsequences. Taking the sum of the two conjugates and dividing by two gives exactly (30). In particular the real part cannot be analyzed by taking half the trace at only the original dominant prime of (26).
 
 The arithmetic inputs from the Laurent coefficients in this proof are the divisibility identities (1), (28) and the initial normalizations. Thus all conclusions persist under the perturbations in §13. The one-period expression remains an infinite calculation even if those extra denominator data are imposed.
+
+### A growing number of low digits
+
+At $N=2^k$, $k\ge3$, one can go further. In the opposite embedding with $x=\lambda$,
+$$
+      \boxed{\displaystyle
+       2^{8N-4}r_N\equiv \frac{\delta_N}{32b}
+                     \pmod{2^{k+2}}.}                                \tag{38}
+$$
+The right side is a unit depending only on the elliptic equation, the two row indices and the chosen algebraic point. It is **independent of the Laurent data**. The only assumptions on that data used below are (1), (2) and the valuation from (26). This holds simultaneously at all $k$ for any one of the controls constructed in §13 above.
+
+To prove this, use (33), (34) and (35) for $j=N-r$, $1\le r\le N$. Here $s(j)=k-s(r-1)$, $\nu(c_J)\ge6$, $v(\beta_J)=2-k$. These imply
+$$
+                    v(\delta_j)\ge k+2-s(r-1).
+$$
+After multiplication by $2^{8N-5}/b$ all earlier summands of the opposite embedding in the sum for $R_N^*$ have valuation at least $k+8r-3-s(r-1)\ge k+5$. The other embedding also vanishes at this precision.
+
+Put $F_0=1$ and $F_m=T_m/C_m$ for $m\ge1$. All $F_m$ are units. By (2) one has $F_N\equiv1\bmod 2^{k+4}$, since $R(N)\equiv1\bmod2^{k+3}$ and $v(C_N)=0$. Hence
+$$
+ u^{-2N}(\Delta^N L)_0
+       =\sum_{l=0}^N(-1)^l\binom Nl u^{-2l}F_{N-l}
+                      \equiv 1\pmod{2^{k+4}},
+$$
+using $v\binom Nl=k-v(l)$ for $1\le l\le N$ and $v(u^{-2l})=4l$. Since $\xi=16x$ and $u^2=1/(16x)$, the surviving summand gives
+$$
+       2^{8N-4}r_N\equiv
+         \frac{\delta_N}{32b}\left(\frac1{3x^2}\right)^N
+                   \pmod {2^{k+4}}.
+$$
+Every odd $2$-adic unit raised to $2^k$ equals one modulo $2^{k+2}$, proving (38). In particular even this growing list of digits, taken across the entire subsequence, still allows multiple different real totals. The calculation supplies no finite evaluation of (29).

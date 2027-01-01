@@ -246,7 +246,11 @@ def check_denominators(samples):
         for j in range(n+1):
             projected += difference(seq,j)*values[0]*(a[j]-r*b[j])/factorial(j)
             values = [x-y for x,y in zip(values,values[1:])]
-        assert valuation((projected/B).a) == m-1-8*n
+        real = (projected/B).a
+        assert valuation(real) == m-1-8*n
+        if n == 2**k:
+            delta = (a[n]-r*b[n])*xi**n/factorial(n)
+            assert (real*2**(8*n-4) - star(delta/(32*B))).v() >= k+2
 
 
 def main():
