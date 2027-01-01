@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[A real density from the quadratic recurrence](ChordalHeat.md) recovers the area from the initial rate of change of its entropy and from a Laplace derivative. The [left edge changes at time two](CriticalEdge.md). A [second scaling limit](EdgeAtoms.md) resolves the missing mass into semicircle profiles with explicit weights. Their cubic moments reproduce the relative areas of the copies near the tip. The common area factor remains open. See the [exact checks](check_chordal_heat.py).
+
 [One real maximum](ProductPeak.md) for the product of derivatives recovers the normalized area. A [single dyadic target tending to one](PairedRoots.md) gives every mixed moment on the same list of roots, with a finite selection rule independent of the area. The paired sum still needs a closed form. [Exact checks](check_product_peak.py) also show why a simple analytic substitution cannot identify the maximizing target.
 
 [A short exact recurrence](FastReturnTrace.md) computes a signed sum on all the first return roots in quadratically many rational operations in the depth. Its [last target coefficient](ReturnGenerator.md) has a differentially transcendental generating function, even though its leading limit is rational. This tests the reach of the algebraic recurrence. The absolute-square pairing in the area remains open. See the [exact calculations](check_return_trace.py).
