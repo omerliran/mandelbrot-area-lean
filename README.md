@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[A sharp transition in the Fourier formula](LagTransition.md) separates convergence to area from divergence to minus infinity. [Two orbit times](LagProfile.md) settle equality, and [an exterior zero](LagInstability.md) forces growth at every sublinear shift. The [local calculation](LagRecovery.md) recovers the area from the slope and curvature at one algebraic zero, or from three rational samples. Both still require growing input. See [exact checks](check_lag_transition.py).
+
 [Any single positive Fourier mode](OrbitCharacter.md) of a translated Laplace product determines the critical polynomial by exact integer rounding. [Cusp corrections](CuspCharacter.md) give a rational area limit and three moments. A [fixed target in the slit coordinate](SlitTrace.md) gives all mixed moments, and [two holomorphic traces](CharacterTraces.md) recover the conjugate pairing without root finding. The remaining area limit has no known finite evaluation here. See [exact checks](check_orbit_character.py).
 
 [Two frequency grids of a single real Laplace transform](OrbitSeam.md) separate the area of the full preimage from the area of one inverse branch. [Two centers](SeamArea.md) give an exact correction of $63\zeta(3)$. [Moving centers](SeamLimit.md) resolve every surviving frequency class and rule out replacing the selected real ray by its angular mean. The full area remains open. See [exact checks](check_orbit_seam.py).
