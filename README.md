@@ -6,6 +6,8 @@
 
 **The finite closed form remains open.** The series converge and determine a common value. Finding a finite expression for that value is the remaining problem. The [proof map and reproduction instructions](swarm/exceptional/README.md#reproduce-the-proof) include the contributions from the local connectivity project and the ScienceJournal swarm.
 
+[The exterior map of the cardioid and period-two disk](TangentMap.md) has an explicit convergent series with a capacity error bound. [A second formula](TangentCapacity.md) uses multiple zeta values at each order. [The finite-expression test](TangentEvaluation.md) rules out some formulas for the maps and for capacity as a function of a moving pole. It leaves the individual values open. These are informal proofs with [exact arithmetic checks](check_tangent_map.py).
+
 [Splitting dynamical contours](ContourPressure.md) gives a quantitative inverse-square estimate near the Mandelbrot boundary. [Polynomial and Laurent tests](FilteredMoments.md) show a limitation on replacing conjugation. In fact [the full exterior Faber energy](EscapeBands.md) tends to zero even without damping. The surviving mixed moment is still unevaluated. These are informal proofs.
 
 [A cyclic projection](TraceProjection.md) computes the contact moment using only proper divisors of the iterate. [The first nonconstant Fourier mode](TraceSpectrum.md) removes the linear term, and [a fixed change of one power](MultiplierPlateau.md) gives limits for ordinary scale differences and Laplace derivatives. [Consecutive values](LagIndependence.md) admit no fixed polynomial recurrence even on a progression. The logarithmic coefficient remains unevaluated. These are informal proofs with [finite exact checks](check_trace_spectrum.py).
